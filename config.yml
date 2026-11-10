@@ -1,0 +1,56 @@
+# ⚙️ CONFIGURAÇÃO DO ROBÔ JARARACA
+# Pode editar pelo próprio site do GitHub (clique no lápis ✏️ e depois em "Commit changes").
+# Cuidado: mantenha os espaços do começo das linhas e os ":" como estão.
+
+modelo: gemini-3.5-flash-lite   # modelo do Google AI Studio
+pautas_por_dia: 2               # quantas pautas o robô produz por dia
+janela_horas: 24                # só notícias das últimas X horas
+max_candidatos: 50              # quantas manchetes a IA analisa para escolher
+dias_busca: 4                   # a Tavily procura matérias dos últimos X dias
+memoria_dias: 5                 # não repete pauta usada nos últimos X dias
+
+# Palavras que geram ALERTA nas travas (imputação de crime / risco de moderação)
+palavras_proibidas:
+  - mentiu
+  - mentiram
+  - mentiroso
+  - roubou
+  - roubaram
+  - roubo
+  - ladrão
+  - ladrões
+  - corrupto
+  - corruptos
+  - crime
+  - crimes
+  - criminoso
+  - criminosos
+  - ilegal
+  - ilegais
+  - bandido
+  - bandidos
+
+# Fontes de notícia. Use "url" para um feed RSS ou "busca" para uma busca no Google News (últimas 24h).
+fontes:
+  - nome: Google News – Manchetes
+    url: https://news.google.com/rss?hl=pt-BR&gl=BR&ceid=BR:pt-419
+  - nome: Google News – Impostos
+    busca: '(imposto OR tributo OR alíquota OR taxação OR taxa) governo'
+  - nome: Google News – Congresso
+    busca: '(Câmara OR Senado OR Congresso) (aprova OR votação OR PEC OR "medida provisória" OR projeto)'
+  - nome: Google News – STF/Regulação
+    busca: '(STF OR Anvisa OR Anatel OR ANP OR Aneel OR "agência reguladora") decisão'
+  - nome: Google News – Gastos/Privilégios
+    busca: '(gastos OR auxílio OR penduricalho OR "fundo eleitoral" OR "fundo partidário" OR estatal OR subsídio)'
+  - nome: Google News – Censura/Expressão
+    busca: '(censura OR "liberdade de expressão" OR "regulação das redes" OR "fake news") STF OR governo'
+  - nome: Agência Câmara
+    busca: 'site:camara.leg.br'
+  - nome: Agência Senado
+    busca: 'site:senado.leg.br'
+  - nome: Poder360
+    url: https://www.poder360.com.br/feed/
+  - nome: g1 Política
+    url: https://g1.globo.com/rss/g1/politica/
+  - nome: g1 Economia
+    url: https://g1.globo.com/rss/g1/economia/

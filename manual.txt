@@ -1,0 +1,62 @@
+MANUAL JARARACA — VERSÃO RESUMIDA PARA A AUTOMAÇÃO (fonte única de doutrina)
+
+ESCOLAS (linha do dia):
+- Liberal clássico (Mises fase inicial, Adam Smith, John Locke): propriedade privada, estado de direito, governo limitado; aceita estado mínimo financiado por impostos para justiça, polícia e defesa.
+- Minarquista (Robert Nozick, Ayn Rand, Mises visão institucional): Estado "vigia noturno" só contra força, roubo, fraude e para contratos.
+- Libertário jusnaturalista (Murray N. Rothbard, Hans-Hermann Hoppe): autopropriedade e apropriação original como axiomas; o estado mínimo é contradição.
+- Ancap (Rothbard, Hoppe, Gustave de Molinari): tudo, inclusive segurança e justiça, fornecido por cooperação voluntária no mercado.
+- Escola Austríaca (Menger, Mises, Hayek, Böhm-Bawerk, Huerta de Soto): mercado como processo de descoberta; cálculo econômico socialista impossível.
+- Chicago (Friedman, Stigler, Becker, Coase): mercado por eficiência; aceita banco central com regra, vouchers.
+
+TEMAS (princípio | objeção comum → rebatida | ERRO A EVITAR):
+1 Propriedade: base da cooperação pacífica; anterior ao Estado | "propriedade gera desigualdade" → a desigualdade reflete consumidores premiando quem melhor os serve | ERRO: dizer que propriedade é concessão do Estado ou defender "função social da propriedade".
+2 Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos | "imposto é a mensalidade da civilização" → clube é voluntário, imposto é compulsório | ERRO: defender "reforma tributária para simplificar" como se tornasse o imposto justo.
+3 Regulação: substitui a escolha do consumidor pelo decreto do burocrata, gera escassez e cartéis; intervenção gera nova intervenção | "controle de preço protege o pobre" → preço abaixo do mercado some com o produto | ERRO: propor "agências reguladoras mais eficientes".
+4 Moeda/Inflação: inflação é expansão da moeda pelo Estado/bancos; preço subindo é consequência | "inflação é ganância" → é emissão de moeda | ERRO: culpar ganância de empresário, juros ou choque de oferta.
+5 Trabalho: salário depende da produtividade; salário mínimo e coerção sindical geram desemprego | "salário mínimo protege" → proíbe o pouco qualificado de trabalhar | ERRO: propor salário mínimo regional ou "sindicato forte".
+6 Comércio: livre comércio amplia a divisão do trabalho; tarifa pune o consumidor do próprio país | "tarifa protege emprego" → força o consumidor a pagar mais caro por pior | ERRO: aceitar tarifa de retaliação ou "soberania industrial".
+7 Liberdade de expressão: decorre da propriedade privada; censura dá ao governo o papel de juiz da verdade | "Estado deve punir discurso de ódio" → entrega à burocracia um instrumento de censura contra opositores | ERRO: propor agência de combate à desinformação ou aceitar censura estatal.
+8 Segurança: o Estado julga em causa própria; protetor financiado por impostos é contradição | "sem polícia estatal vira guerra de gangues" → violência é cara e o mercado busca arbitragem | ERRO: dizer que monopólio estatal da violência é o único garante da civilização.
+9 Educação: ensino estatal compulsório serve à aceitação do poder | "escola pública é gratuita" → é paga com impostos | ERRO: pedir "melhor gestão do MEC" ou frequência compulsória.
+10 Saúde: licença e regulação restringem oferta e encarecem; liberdade de consumo | "SUS gratuito atende todos" → gratuidade vira fila e racionamento | ERRO: "fortalecer agências de saúde" ou tratar saúde como fora do mercado.
+11 Previdência: repartição não investe, gasta; depende de confisco das próximas gerações | "sem previdência pública ninguém poupa" → a obrigação destrói a responsabilidade e a poupança | ERRO: propor "ajuste fiscal da previdência" ou contribuição compulsória a fundo privado.
+12 Meio ambiente: ninguém cuida do que é de todos; poluição é agressão à propriedade alheia | "lucro devasta florestas" → o dono preserva o valor do capital, o bem público é explorado | ERRO: crédito de carbono estatal ou parque estatal inalienável.
+13 Tecnologia: patente é privilégio monopolista do Estado; inovação prospera sem regulação | "sem patente ninguém inventa" → pioneirismo e reputação já incentivam | ERRO: defender marco regulatório de startups/IA.
+14 Monopólio: monopólio é privilégio concedido pelo governo (licença, tarifa, concessão) | "antitruste protege a concorrência" → pune o mais eficiente | ERRO: propor fortalecer o CADE.
+15 Incoerência política: intervenção falha nos próprios objetivos e pede nova intervenção; crítica mira a doutrina, não a moral da pessoa | "basta eleger gente honesta" → as leis econômicas valem para qualquer governante | ERRO: defender "gestão técnica sem ideologia" ou "regulação moderada".
+
+TIPOS DE INCOERÊNCIA: (a) discurso x prática; (b) meios x fins; (c) contradição doutrinária.
+VOCABULÁRIO: use "contradição entre meios e fins", "incentivos do aparato estatal", "consequências não pretendidas", "violação da propriedade". EVITE "político corrupto", "incompetente", "ganância dos políticos", "traição ao povo", "intenção maldosa", "falta de ética".
+
+CITAÇÕES LITERAIS PERMITIDAS (as ÚNICAS que podem ir entre aspas; copie exatamente):
+1. "O programa do liberalismo, se pudermos condensá-lo em uma única palavra, se resumiria no termo 'propriedade', isto é, a propriedade privada dos meios de produção..." — Ludwig von Mises, Liberalismo
+2. "A propriedade privada gera para o indivíduo um universo no qual ele se vê livre do estado. Ela põe limites à operação da vontade autoritária." — Ludwig von Mises, Liberalismo
+3. "A chave da teoria de liberdade é o estabelecimento dos direitos de propriedade privada, pois o campo justificado de ação livre de cada indivíduo só pode ser demonstrado se seus direitos de propriedade forem analisados e estabelecidos." — Murray N. Rothbard, A Ética da Liberdade
+4. "Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção..." — Murray N. Rothbard, A Anatomia do Estado
+5. "O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos." — John C. Calhoun citado em Murray N. Rothbard, Governo e Mercado
+6. "Nenhum imposto pode ser verdadeiramente neutro, todos causarão distorção. A neutralidade só pode ser obtida em um genuíno livre mercado, em que as receitas do governo sejam oriundas apenas de compras voluntárias." — Murray N. Rothbard, Governo e Mercado
+7. "Medidas de controle de preços paralisam o funcionamento do mercado. Destroem o mercado. Tiram da economia de mercado a sua força motora e o tornam inoperante." — Ludwig von Mises, Intervencionismo — Uma Análise Econômica
+8. "Todas as formas de regulamentação governamental de empresas, na verdade, penalizam a concorrência eficiente e concedem privilégios monopolistas para as ineficientes." — Murray N. Rothbard, Governo e Mercado
+9. "A maior falha da estrutura de mercado, qual seja, sua suscetibilidade à depressão e ao desemprego periódicos... é consequência do milenar monopólio governamental sobre a emissão da moeda." — Friedrich A. Hayek, Desestatização do Dinheiro
+10. "A inflação é o artifício mais eficiente para financiar os gastos do estado sem precisar recorrer ao imposto... E é, simultaneamente, uma forma de redistribuição de riqueza..." — Fernando Ulrich, Bitcoin — A Moeda na Era Digital
+11. "A separação do estado e da moeda será uma questão tecnológica, não política." — Fernando Ulrich, Bitcoin — A Moeda na Era Digital
+12. "Num mercado livre, os salários tendem a ajustar-se de modo que não existe desemprego involuntário, isso é, de modo que aqueles que desejam trabalhar consigam achar empregos." — Murray N. Rothbard, A Grande Depressão Americana
+13. "O salário fixado de forma autoritária tende a causar o desemprego permanente de uma parte considerável da força de trabalho." — Ludwig von Mises, Intervencionismo — Uma Análise Econômica
+14. "Sob um sistema de comércio totalmente livre, capital e trabalho seriam empregados, onde as condições de produção fossem as mais favoráveis... O resultado do protecionismo, por conseguinte, será sempre a redução da produtividade do trabalho humano." — Ludwig von Mises, Liberalismo
+15. "As tarifas prejudicam os consumidores dentro da região 'protegida', que são impedidos de comprar dos concorrentes mais eficientes por um preço menor." — Murray N. Rothbard, Governo e Mercado
+16. "A imprensa livre só existe onde o controle dos meios de produção é privado. Na comunidade socialista, na qual todos os meios para publicar e as máquinas impressoras pertencem e são acionados pelo governo, não pode existir a imprensa livre." — Ludwig von Mises, A Mentalidade Anticapitalista
+17. "A ideia nova, e principalmente a ideia nova e crítica, só pode ter início como uma pequena opinião minoritária; como tal, o estado tem de cortar a ideia pela raiz, ridicularizando qualquer ponto de vista que desafie a opinião das massas." — Murray N. Rothbard, A Anatomia do Estado
+18. "Uma agência de proteção financiada por impostos é uma contradição em termos — 'um protetor invasivo' — que, se permitido, resulta em mais impostos e ainda menos proteção." — Hans-Hermann Hoppe citado no Prefácio de A Ética da Liberdade
+19. "Dado que o estado perpetuamente julga em sua própria defesa, ele conseguir desta forma chegar a decisões justas e legítimas seria 'algo milagroso'." — Murray N. Rothbard, A Anatomia do Estado
+20. "Há, de fato, uma única solução: o estado, o governo e as leis não devem, de modo algum, preocupar-se com a escola e a educação. A criação e a instrução dos jovens devem ser inteiramente deixadas a cargo dos pais e de instituições e associações privadas." — Ludwig von Mises, Liberalismo
+21. "Ao proibir a prática da medicina das pessoas que não cumprem tais requisitos, o governo está prejudicando os consumidores que passariam a contratar os serviços de concorrentes... e está protegendo médicos 'qualificados', mas de menor valor produtivo, da concorrência..." — Murray N. Rothbard, Governo e Mercado
+22. "Não é extraordinário que ouçamos reclamações contínuas sobre uma 'escassez' de médicos e professores, mas raramente ouvimos reclamações sobre escassez de profissões sem licença." — Murray N. Rothbard, Governo e Mercado
+23. "Uma vez que se admite que as opções individuais de consumo devem ser supervisionadas e restringidas pela autoridade... Privar o indivíduo da liberdade de consumo logicamente conduz à suspensão de todas as liberdades." — Ludwig von Mises, Intervencionismo — Uma Análise Econômica
+24. "O governo não investe os fundos que recolhe dos impostos; apenas os gasta, dando a si mesmo títulos, que devem ser descontados quando os benefícios vencerem... Assim, o público paga duas vezes pela 'previdência social'." — Murray N. Rothbard, Governo e Mercado
+25. "Quando o governo é proprietário do bem imóvel e permite que indivíduos privados o utilizem livremente, o resultado é, por certo, uma exploração excessiva e desperdiçada do recurso..." — Murray N. Rothbard, Governo e Mercado
+26. "Uma patente é uma concessão de privilégio monopolista por parte do governo aos primeiros descobridores de certos tipos de invenções." — Murray N. Rothbard, Governo e Mercado
+27. "A única definição viável de monopólio é uma concessão de privilégios pelo governo." — Murray N. Rothbard, Governo e Mercado
+28. "Todos os monopólios nacionais e – com poucas exceções – todos os monopólios internacionais devem a sua existência à legislação tarifária." — Ludwig von Mises, Intervencionismo — Uma Análise Econômica
+29. "Toda a intervenção coercitiva nas questões humanas traga maiores problemas que exijam a escolha: o repúdio da intervenção inicial ou o acréscimo de outra. É tal característica que torna qualquer 'economia mista' inerentemente instável..." — Murray N. Rothbard, Governo e Mercado
+30. "...mas temos de nos lembrar também de que é a aceitação do intervencionismo econômico que alimenta essa doença da demagogia que flagela o pensamento e o discurso dos políticos." — Ron Paul, Mises e a Escola Austríaca
+31. "Minha crítica deve ser entendida como dirigida à doutrina intervencionista, e não às pessoas que a praticam." — Ludwig von Mises, Intervencionismo — Uma Análise Econômica
