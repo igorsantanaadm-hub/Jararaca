@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const yaml = require('js-yaml');
-const { SYS_PAUTA, SYS_CHECA, SYS_CONTEUDO } = require('./prompts');
+const { SYS_PAUTA, SYS_CHECA, SYS_CONTEUDO, SYS_REVISOR } = require('./prompts');
 
 const RAIZ = path.join(__dirname, '..');
 const cfg = yaml.load(fs.readFileSync(path.join(RAIZ, 'config.yml'), 'utf8'));
@@ -75,6 +75,7 @@ async function gemini(sistema, pedido, schema, temperatura, rotulo) {
   };
   let ultimo = '';
   for (let t = 1; t <= 4; t++) {
+    await dormir((cfg.pausa_ia_seg || 4) * 1000);  // respeita o limite por minuto da cota grátis
     let r;
     try {
       r = await buscar('https://generativelanguage.googleapis.com/v1beta/models/' + cfg.modelo + ':generateContent', {
@@ -148,26 +149,32 @@ async function escolherPautas(candidatos, temasRecentes) {
     busca: { type: 'STRING' }, foto: { type: 'STRING' }, nota: { type: 'INTEGER' }
   }, required: ['id', 'titulo_curto', 'tema_manual', 'formato', 'busca', 'foto', 'nota'] } } }, required: ['pautas'] };
   const usadas = (temasRecentes || []).map(t => '- ' + t.t).join('\n');
-  const r = await gemini(SYS_PAUTA, 'Escolha as ' + cfg.pautas_por_dia + ' melhores pautas (ou menos, se não houver boas). Ordene da mais forte para a mais fraca.'
+  const qtd = cfg.pautas_candidatas || cfg.pautas_por_dia;
+  const r = await gemini(SYS_PAUTA, 'Escolha as ' + qtd + ' melhores pautas (ou menos, se não houver boas). Ordene da mais forte para a mais fraca.'
     + (usadas ? '\n\nASSUNTOS JÁ USADOS NOS ÚLTIMOS DIAS (NÃO repita o mesmo assunto, mesmo que a manchete seja de outro veículo ou tenha outro título):\n' + usadas : '')
     + '\n\nMANCHETES:\n' + lista, schema, 0.4, 'Escolha de pautas');
   const porId = new Map(candidatos.map(c => [c.id, c])); const usados = new Set();
   return (r.pautas || []).filter(p => porId.has(Number(p.id)) && !usados.has(Number(p.id)) && usados.add(Number(p.id)))
-    .sort((a, b) => (b.nota || 0) - (a.nota || 0)).slice(0, cfg.pautas_por_dia)
+    .sort((a, b) => (b.nota || 0) - (a.nota || 0)).slice(0, qtd)
     .map(p => Object.assign({}, p, { noticia: porId.get(Number(p.id)) }));
 }
 
 // ------------------------------------------------------------------ 3. pesquisa (Tavily)
-async function pesquisar(consulta) {
+// sites oficiais (fonte primária)
+const OFICIAIS = ['in.gov.br', 'gov.br', 'planalto.gov.br', 'camara.leg.br', 'senado.leg.br', 'congressonacional.leg.br', 'stf.jus.br', 'stj.jus.br', 'tse.jus.br', 'tcu.gov.br', 'bcb.gov.br', 'cnj.jus.br'];
+const limpa = t => String(t || '').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[#*_>|`]+/g, ' ').replace(/\s+/g, ' ').trim();
+async function pesquisar(consulta, oficial, avancada) {
+  const corpo = oficial
+    ? { query: String(consulta).slice(0, 380), topic: 'general', time_range: 'month', max_results: 5, search_depth: 'basic', include_answer: false, include_raw_content: true, include_domains: OFICIAIS }
+    : { query: String(consulta).slice(0, 380), topic: 'news', days: cfg.dias_busca, max_results: 8, search_depth: avancada ? 'advanced' : 'basic', include_answer: false, include_raw_content: true, exclude_domains: FORA_DA_BUSCA };
   const r = await buscar('https://api.tavily.com/search', {
-    method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + segredo('TAVILY_API_KEY') },
-    body: JSON.stringify({ query: String(consulta).slice(0, 380), topic: 'news', days: cfg.dias_busca, max_results: 7, search_depth: 'basic', include_answer: false, exclude_domains: FORA_DA_BUSCA })
-  }, 60000);
+    method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + segredo('TAVILY_API_KEY') }, body: JSON.stringify(corpo)
+  }, 90000);
   if (!r.ok) throw new Error('Tavily: HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
   const j = await r.json();
   return (j.results || []).filter(x => x && x.url && !FORA_DA_BUSCA.some(d => host(x.url) === d || host(x.url).endsWith('.' + d))).map(x => ({
-    titulo: x.title || '', url: x.url, dominio: host(x.url), data: x.published_date || '',
-    trecho: String(x.content || '').replace(/\s+/g, ' ').slice(0, 900)
+    titulo: x.title || '', url: x.url, dominio: host(x.url), data: x.published_date || '', oficial: !!oficial,
+    trecho: limpa(x.content).slice(0, 900), completo: limpa(x.raw_content).slice(0, 5000)
   }));
 }
 
@@ -181,19 +188,28 @@ function relevantes(lista, manchete) {
 }
 async function pesquisarPauta(p) {
   const manchete = p.noticia.titulo;
-  let lista = relevantes(await pesquisar(p.busca || manchete), manchete);
+  const juntar = (a, b) => { const urls = new Set(a.map(m => m.url)); return a.concat(b.filter(m => !urls.has(m.url))); };
+  let lista = relevantes(await pesquisar(p.busca || manchete, false, cfg.busca_avancada !== false), manchete);
   if (new Set(lista.map(m => m.dominio)).size < 2) {
     log('busca fraca (' + lista.length + ' matérias relevantes) — tentando com a manchete');
-    const extra = relevantes(await pesquisar(manchete).catch(() => []), manchete);
-    const urls = new Set(lista.map(m => m.url));
-    lista = lista.concat(extra.filter(m => !urls.has(m.url)));
+    lista = juntar(lista, relevantes(await pesquisar(manchete, false, false).catch(() => []), manchete));
   }
-  return lista.slice(0, 8).map((m, i) => Object.assign(m, { n: i + 1 }));
+  lista = lista.slice(0, 7);
+  let oficiais = [];
+  if (cfg.busca_oficial !== false) {
+    oficiais = relevantes(await pesquisar(p.busca || manchete, true).catch(e => { log('busca oficial falhou:', e.message); return []; }), manchete).slice(0, 3);
+    log('fontes oficiais encontradas:', oficiais.map(m => m.dominio).join(', ') || 'nenhuma');
+  }
+  lista = juntar(lista, oficiais);
+  // texto completo só das primeiras matérias de imprensa e das oficiais (o resto vai com o trecho)
+  let completas = 0;
+  for (const m of lista) { if (m.oficial || completas < (cfg.materias_texto_completo || 3)) { if (!m.oficial) completas++; } else m.completo = ''; }
+  return lista.map((m, i) => Object.assign(m, { n: i + 1 }));
 }
 
 // ------------------------------------------------------------------ 4. checagem + travas da checagem
 async function checar(p, materias) {
-  const texto = materias.map(m => '[' + m.n + '] ' + m.dominio + (m.data ? ' (' + m.data + ')' : '') + ' — ' + m.titulo + '\n' + m.trecho).join('\n\n');
+  const texto = materias.map(m => '[' + m.n + '] ' + (m.oficial ? 'OFICIAL ' : '') + m.dominio + (m.data ? ' (' + m.data + ')' : '') + ' — ' + m.titulo + '\n' + (m.completo || m.trecho)).join('\n\n');
   const schema = { type: 'OBJECT', properties: {
     afirmacoes: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
       texto: { type: 'STRING' }, status: { type: 'STRING', enum: ['CONFIRMADO', 'FONTE ÚNICA', 'NÃO ENCONTRADO', 'OPINIÃO'] },
@@ -211,17 +227,24 @@ async function checar(p, materias) {
     if (a.status === 'FONTE ÚNICA' && veiculos === 0) a.status = 'NÃO ENCONTRADO';
   }
   // trava 2: sem nada confirmado, não passa
-  if (!(c.afirmacoes || []).some(a => a.status === 'CONFIRMADO') && c.veredito === 'PASSA') {
+  const confirmadas = (c.afirmacoes || []).filter(a => a.status === 'CONFIRMADO').length;
+  if (!confirmadas && c.veredito === 'PASSA') {
     c.veredito = 'NÃO PUBLICAR'; c.motivo = 'Nenhuma afirmação confirmada por 2 veículos. ' + (c.motivo || ''); ajustes.push('veredito trocado para NÃO PUBLICAR');
+  }
+  // trava 3: fato central (1ª afirmação) confirmado + pelo menos 2 confirmações → passa, mesmo que a IA tenha travado por opinião na manchete
+  const central = (c.afirmacoes || [])[0];
+  if (c.veredito === 'NÃO PUBLICAR' && central && central.status === 'CONFIRMADO' && confirmadas >= 2) {
+    ajustes.push('a IA sugeriu NÃO PUBLICAR ("' + String(c.motivo || '').slice(0, 120) + '"), mas o fato central está confirmado: segue para o texto — avalie o motivo');
+    c.veredito = 'PASSA';
   }
   c.ajustes = ajustes;
   return c;
 }
 
 // ------------------------------------------------------------------ 5. conteúdo
-async function escrever(p, c) {
-  const fatos = c.afirmacoes.map(a => '- [' + a.status + '] ' + a.texto + (a.fontes.length ? ' (matérias ' + a.fontes.join(', ') + ')' : '')).join('\n');
-  const lados = c.envolve_politico ? '\nLado A: ' + c.lado_a + '\nLado B: ' + c.lado_b : '';
+const listaFatos = c => c.afirmacoes.map(a => '- [' + a.status + '] ' + a.texto + (a.fontes.length ? ' (matérias ' + a.fontes.join(', ') + ')' : '')).join('\n')
+  + (c.envolve_politico ? '\nLado A: ' + c.lado_a + '\nLado B: ' + c.lado_b : '');
+function schemaConteudo(p) {
   const schema = { type: 'OBJECT', properties: {
     linha: { type: 'STRING', enum: LINHAS }, linha_motivo: { type: 'STRING' },
     principio: { type: 'STRING' }, contra: { type: 'STRING' }, rebatida: { type: 'STRING' }, evitar: { type: 'STRING' },
@@ -237,7 +260,12 @@ async function escrever(p, c) {
   if (reel) { schema.required.push('roteiro'); schema.properties.roteiro.minItems = 4; }
   else if (p.formato === 'carrossel') { schema.required.push('slides'); schema.properties.slides.minItems = 4; schema.properties.slides.maxItems = 6; }
   else schema.required.push('manchete');
-  const pedido = 'FORMATO: ' + p.formato + '\nPAUTA: ' + p.titulo_curto + ' — ' + p.noticia.titulo + '\nTema do manual sugerido: ' + p.tema_manual + '\n\nFATOS CHECADOS:\n' + fatos + lados + '\nFalta confirmar: ' + (c.falta || 'nada');
+  return schema;
+}
+async function escrever(p, c) {
+  const schema = schemaConteudo(p);
+  const reel = p.formato === 'reel_trecho' || p.formato === 'reel_narrado';
+  const pedido = 'FORMATO: ' + p.formato + '\nPAUTA: ' + p.titulo_curto + ' — ' + p.noticia.titulo + '\nTema do manual sugerido: ' + p.tema_manual + '\n\nFATOS CHECADOS:\n' + listaFatos(c) + '\nFalta confirmar: ' + (c.falta || 'nada');
   const completo = k => reel ? (k.roteiro || []).length >= 3 : p.formato === 'carrossel' ? (k.slides || []).length >= 3 : !!String(k.manchete || '').trim();
   let k = await gemini(SYS_CONTEUDO + '\n\n=== MANUAL JARARACA ===\n' + MANUAL, pedido, schema, 0.7, 'Conteúdo');
   if (!completo(k)) {
@@ -247,6 +275,34 @@ async function escrever(p, c) {
       schema, 0.7, 'Conteúdo (2ª tentativa)');
   }
   return k;
+}
+
+// ------------------------------------------------------------------ 5b. revisor final (IA independente)
+// aplica uma troca de texto em qualquer campo publicado
+function trocar(k, trecho, nova) {
+  if (!trecho) return false;
+  const t = s => typeof s === 'string' && s.includes(trecho) ? s.split(trecho).join(nova) : s;
+  let achou = false;
+  const marca = (antes, depois) => { if (antes !== depois) achou = true; return depois; };
+  for (const c of ['gancho', 'legenda', 'story', 'manchete', 'subtitulo']) k[c] = marca(k[c], t(k[c]));
+  for (const b of (k.roteiro || [])) { b.fala = marca(b.fala, t(b.fala)); b.tela = marca(b.tela, t(b.tela)); }
+  for (const x of (k.slides || [])) { x.titulo = marca(x.titulo, t(x.titulo)); x.texto = marca(x.texto, t(x.texto)); }
+  return achou;
+}
+async function revisar(p, c, k) {
+  const reel = p.formato === 'reel_trecho' || p.formato === 'reel_narrado';
+  const publicado = { gancho: k.gancho, legenda: k.legenda, story: k.story };
+  if (reel) publicado.roteiro = k.roteiro; else if (p.formato === 'carrossel') publicado.slides = k.slides; else { publicado.manchete = k.manchete; publicado.subtitulo = k.subtitulo; }
+  const schema = { type: 'OBJECT', properties: { problemas: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
+    trecho: { type: 'STRING' }, tipo: { type: 'STRING', enum: ['fato sem apoio', 'imprecisão', 'intenção atribuída', 'acusação velada', 'vida privada'] },
+    motivo: { type: 'STRING' }, correcao: { type: 'STRING' } }, required: ['trecho', 'tipo', 'motivo', 'correcao'] } } }, required: ['problemas'] };
+  const r = await gemini(SYS_REVISOR, 'FATOS CHECADOS:\n' + listaFatos(c) + '\n\nTEXTO PARA PUBLICAR (JSON):\n' + JSON.stringify(publicado), schema, 0.1, 'Revisor');
+  const linhas = [];
+  for (const x of (r.problemas || []).slice(0, 8)) {
+    const ok = trocar(k, x.trecho, x.correcao);
+    linhas.push((ok ? '✏️ corrigido' : '⚠️ revisar') + ' [' + x.tipo + '] "' + x.trecho + '" → "' + x.correcao + '" — ' + x.motivo);
+  }
+  return linhas;
 }
 
 // ------------------------------------------------------------------ 6. travas do conteúdo
@@ -316,31 +372,42 @@ function blocoChecagem(c, erro) {
   if (c.ajustes && c.ajustes.length) L.push('🛡️ Ajustes do código: ' + c.ajustes.join('; '));
   return L;
 }
-const blocoFontes = (p, materias) => ['', '🔗 MATÉRIAS', '[0] Notícia original — ' + p.noticia.link].concat((materias || []).map(m => '[' + m.n + '] ' + m.dominio + ' — ' + m.url));
+const blocoFontes = (p, materias) => ['', '🔗 MATÉRIAS', '[0] Notícia original — ' + p.noticia.link].concat((materias || []).map(m => '[' + m.n + '] ' + (m.oficial ? '📜 OFICIAL ' : '') + m.dominio + ' — ' + m.url));
 
-async function produzir(p, ordem, total, pautaId) {
-  const cab = ['🐍 JARARACA · ' + hoje() + ' · PAUTA ' + ordem + '/' + total + ' · nota ' + p.nota + '/10', 'ID: ' + pautaId,
+async function produzir(p, ordem, pautaId) {
+  const cab = ['🐍 JARARACA · ' + hoje() + ' · PAUTA ' + ordem + ' · nota ' + p.nota + '/10', 'ID: ' + pautaId,
     FORMATOS[p.formato] || p.formato, p.titulo_curto, '📰 ' + p.noticia.titulo + ' — ' + p.noticia.veiculo, ''];
   let materias = [], c = null, erro = '';
   try { materias = await pesquisarPauta(p); if (!materias.length) erro = 'a busca não encontrou matérias sobre o fato'; }
   catch (e) { erro = e.message; }
   if (!erro) { try { c = await checar(p, materias); } catch (e) { erro = e.message; } }
-  if (erro || c.veredito !== 'PASSA') {
-    return cab.concat(blocoChecagem(c, erro), ['', '🧾 VEREDITO: NÃO PUBLICAR — ' + (erro || c.motivo)], blocoFontes(p, materias)).join('\n');
-  }
+  if (erro || c.veredito !== 'PASSA') return { ok: false, motivo: erro || c.motivo };
   let k;
   try { k = await escrever(p, c); }
-  catch (e) { return cab.concat(blocoChecagem(c), ['', '⚠️ ' + e.message, 'A checagem passou, mas o texto falhou. Rode de novo ou escreva à mão.'], blocoFontes(p, materias)).join('\n'); }
+  catch (e) { return { ok: true, msg: cab.concat(blocoChecagem(c), ['', '⚠️ ' + e.message, 'A checagem passou, mas o texto falhou. Rode de novo ou escreva à mão.'], blocoFontes(p, materias)).join('\n') }; }
+  // revisor final independente
+  let revisao = [];
+  try { revisao = await revisar(p, c, k); } catch (e) { revisao = ['⚠️ revisor falhou: ' + e.message]; }
+  // travas + correção automática (uma vez)
   let { alertas, corpo } = travas(p, k, c);
-  if (k.legendaCopiada) {  // conserto automático: reescreve só a legenda, sem a frase do autor
+  let notaCorrecao = '';
+  const corrigiveis = alertas.filter(a => !/FONTE ÚNICA/.test(a));
+  if (corrigiveis.length) {
     try {
-      log('legenda copiou a citação — reescrevendo');
-      const nova = await gemini('Você revisa legendas do Jararaca (perfil de Instagram pró-liberdade econômica, tom irônico, português do Brasil). Reescreva a legenda mantendo os fatos, a ironia e o CTA, com no máximo 600 caracteres. NÃO use nenhuma frase, trecho ou paráfrase próxima de citações de autores. Nunca use "mentiu", "roubou", "corrupto", "crime", "ilegal", "ladrão", "bandido".',
-        'LEGENDA ATUAL:\n' + k.legenda, { type: 'OBJECT', properties: { legenda: { type: 'STRING' } }, required: ['legenda'] }, 0.6, 'Legenda');
-      if (nova && nova.legenda) { k.legenda = nova.legenda; ({ alertas, corpo } = travas(p, k, c)); if (!k.legendaCopiada) alertas.push('legenda reescrita automaticamente (copiava a citação)'); }
-    } catch (e) { log('não consegui reescrever a legenda:', e.message); }
+      log('travas acharam ' + corrigiveis.length + ' problema(s) — pedindo correção');
+      const novo = await gemini(SYS_CONTEUDO + '\n\n=== MANUAL JARARACA ===\n' + MANUAL,
+        'FORMATO: ' + p.formato + '\nFATOS CHECADOS:\n' + listaFatos(c) + '\n\nCONTEÚDO ATUAL (JSON):\n' + JSON.stringify(k) +
+        '\n\nCORRIJA SOMENTE estes problemas e mantenha todo o resto igual:\n- ' + corrigiveis.join('\n- ') +
+        '\n(Regras: gancho até 10 palavras; Reel de 20 a 45 s, ~2,5 palavras/s; texto na tela até 6 palavras; citação literal só copiada exatamente da lista do Manual, senão paráfrase sem aspas começando com "na linha de Autor"; a legenda não pode repetir a citação.)',
+        schemaConteudo(p), 0.4, 'Correção');
+      const antes = corrigiveis.length;
+      const k2 = Object.assign({}, k, novo);
+      const r2 = travas(p, k2, c);
+      const depois = r2.alertas.filter(a => !/FONTE ÚNICA/.test(a)).length;
+      if (depois < antes) { k = k2; notaCorrecao = '🔧 Corrigido automaticamente: ' + corrigiveis.filter(a => !r2.alertas.includes(a)).join('; '); alertas = r2.alertas; corpo = r2.corpo; }
+    } catch (e) { log('correção automática falhou:', e.message); }
   }
-  return cab.concat(blocoChecagem(c), [
+  const msg = cab.concat(blocoChecagem(c), [
     '', '🧭 Linha: ' + k.linha + ' — ' + k.linha_motivo,
     '📚 Princípio: ' + k.principio + ' · Contra: ' + k.contra + ' → ' + k.rebatida + ' · Evitar: ' + k.evitar,
     '', '🪝 Gancho: ' + k.gancho
@@ -349,9 +416,13 @@ async function produzir(p, ordem, total, pautaId) {
     '', '✍️ LEGENDA:', k.legenda,
     '', '📱 STORY: ' + k.story,
     '', '📷 Foto sugerida: ' + (String(p.foto || '').replace(/https?:\/\/\S+/g, '').trim() || '(descreva a foto)'),
-    '', '🛡️ TRAVAS: ' + (alertas.length ? '⚠️ ' + alertas.join(' | ') : '✅ nenhum alerta'),
+    '', '🧐 REVISOR:' + (revisao.length ? '\n' + revisao.join('\n') : ' ✅ nada a corrigir'),
+    '🛡️ TRAVAS: ' + (alertas.length ? '⚠️ ' + alertas.join(' | ') : '✅ nenhum alerta') + (notaCorrecao ? '\n' + notaCorrecao : ''),
     '🧾 VEREDITO DA IA: ' + k.veredito + ' — ' + k.veredito_motivo + (alertas.length ? ' (revise os alertas)' : '')
-  ], blocoFontes(p, materias)).join('\n');
+  ], blocoFontes(p, materias));
+  const oficiais = materias.filter(m => m.oficial);
+  if (oficiais.length) msg.splice(cab.length, 0, '📜 Fonte oficial encontrada: ' + oficiais.map(m => m.dominio).join(', '), '');
+  return { ok: true, msg: msg.join('\n') };
 }
 
 // ------------------------------------------------------------------ principal
@@ -363,17 +434,23 @@ async function principal() {
   const pautas = await escolherPautas(candidatos, memoria._temas);
   if (!pautas.length) { await telegram('🐍 Jararaca ' + hoje() + ': nenhuma pauta forte hoje (' + candidatos.length + ' notícias analisadas).'); return; }
   const prefixo = 'J' + new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: '2-digit', month: '2-digit', day: '2-digit' }).format(new Date()).replace(/-/g, '');
-  for (let i = 0; i < pautas.length; i++) {
-    const p = pautas[i];
+  const meta = cfg.pautas_por_dia || 2;
+  let entregues = 0; const barradas = []; let checadas = 0;
+  for (const p of pautas) {
+    if (entregues >= meta) break;
+    checadas++;
     memoria[p.noticia.chave] = Date.now();
     memoria._temas = (memoria._temas || []).concat([{ t: p.titulo_curto + ' (' + p.noticia.titulo + ')', ts: Date.now() }]);
-    log('produzindo pauta', i + 1, '—', p.titulo_curto, '(' + p.formato + ')');
-    let msg;
-    try { msg = await produzir(p, i + 1, pautas.length, prefixo + '-' + (i + 1)); }
-    catch (e) { msg = '⚠️ Jararaca ' + hoje() + ' · pauta ' + (i + 1) + ': erro inesperado — ' + e.message; }
-    await telegram(msg);
+    log('checando candidata', checadas, '—', p.titulo_curto, '(' + p.formato + ')');
+    let r;
+    try { r = await produzir(p, entregues + 1, prefixo + '-' + (entregues + 1)); }
+    catch (e) { r = { ok: false, motivo: 'erro inesperado: ' + e.message }; }
+    if (r.ok) { entregues++; await telegram(r.msg); }
+    else barradas.push('• ' + p.titulo_curto + ' — ' + String(r.motivo || '').slice(0, 200) + '\n  ' + p.noticia.link);
+    salvarMemoria(memoria);
   }
-  salvarMemoria(memoria);
+  await telegram('🐍 Jararaca ' + hoje() + ' — resumo: ' + entregues + ' pauta(s) entregue(s), ' + checadas + ' checada(s).'
+    + (barradas.length ? '\n\n❌ Barradas na checagem:\n' + barradas.join('\n') : ''));
   log('pronto.');
 }
 
