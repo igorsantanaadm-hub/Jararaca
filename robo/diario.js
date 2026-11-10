@@ -1,4 +1,4 @@
-// 🐍 Robô diário do Jararaca — v2.2
+// 🐍 Robô diário do Jararaca — v2.3
 // Fluxo: notícias → triagem (nota por manchete) → 8 candidatas de assuntos diferentes
 //        → para cada uma, até aprovar 2: pesquisa (Tavily) → checagem → busca dirigida dos fatos fracos
 //        → rechecagem → ato oficial conferido → texto → revisor → travas + correção → Telegram.
@@ -281,12 +281,14 @@ async function checar(p, materias) {
 // regras no código (não confia só na IA)
 function aplicarRegras(c, materias) {
   const dom = new Map(materias.map(m => [m.n, m.dominio])); const ajustes = [];
+  const nomeVeiculo = d => String(d || '').replace(/^(www\d*|m|noticias|economia|politica)\./, '').replace(/\.(com|org|net|gov|jus|leg)(\.br)?$|\.br$/, '');
   c.afirmacoes = c.afirmacoes || [];
   for (const a of c.afirmacoes) {
     a.fontes = [...new Set((a.fontes || []).filter(n => dom.has(n)))];
     const veiculos = new Set(a.fontes.map(n => dom.get(n))).size;
     if (a.status === 'CONFIRMADO' && veiculos < 2) { a.status = veiculos === 1 ? 'FONTE ÚNICA' : 'NÃO ENCONTRADO'; ajustes.push('rebaixei "' + a.texto.slice(0, 50) + '…" (só ' + veiculos + ' veículo)'); }
     if (a.status === 'FONTE ÚNICA' && veiculos === 0) a.status = 'NÃO ENCONTRADO';
+    a.veiculos = [...new Set(a.fontes.map(n => nomeVeiculo(dom.get(n))))];
   }
   const confirmadas = c.afirmacoes.filter(a => a.status === 'CONFIRMADO').length;
   if (!confirmadas && c.veredito === 'PASSA') {
@@ -311,7 +313,8 @@ async function reforcarChecagem(p, c, materias) {
   let novas = [];
   for (const a of fracas) {
     try {
-      const achadas = relevantes(await pesquisar(a.texto.replace(/\[\d+\]/g, ''), 'basica'), a.texto + ' ' + p.noticia.titulo);
+      const achadas = relevantes(await pesquisar(a.texto.replace(/\[\d+\]/g, ''), 'basica'), a.texto + ' ' + p.noticia.titulo)
+        .filter(m => emComum(chaves(p.noticia.titulo), chaves(m.titulo + ' ' + m.trecho)) >= 1);
       novas = juntar(novas, achadas);
     } catch (e) { log('  busca do fato falhou:', e.message); }
   }
@@ -342,7 +345,7 @@ async function acharOficial(p, c) {
 }
 
 // ------------------------------------------------------------------ 5. texto
-const listaFatos = c => c.afirmacoes.map(a => '- [' + a.status + '] ' + a.texto + (a.fontes.length ? ' (matérias ' + a.fontes.join(', ') + ')' : '')).join('\n')
+const listaFatos = c => c.afirmacoes.map(a => '- [' + a.status + '] ' + String(a.texto).replace(/\s*\[\d+\]/g, '') + ((a.veiculos || []).length ? ' (veículos: ' + a.veiculos.join(', ') + ')' : '')).join('\n')
   + (c.ato_oficial ? '\nAto oficial: ' + c.ato_oficial : '')
   + (c.envolve_politico ? '\nLado A: ' + c.lado_a + '\nLado B: ' + c.lado_b : '');
 const ehReel = p => p.formato === 'reel_trecho' || p.formato === 'reel_narrado';
@@ -363,9 +366,27 @@ function schemaConteudo(p) {
   return schema;
 }
 const SISTEMA_TEXTO = () => P.SYS_CONTEUDO + '\n\n=== MANUAL JARARACA ===\n' + MANUAL;
+// acha no manual o tema que mais combina com a pauta (palavras-chave), para a IA não cair sempre em "Tributação"
+const TEMAS_MANUAL = (MANUAL.split('TEMAS (')[1] || '').split('\n').filter(l => /^\d+ /.test(l));
+const PISTAS = { 1: 'propriedade terra invasao desapropriacao imovel', 2: 'imposto tributo aliquota taxa fundo penduricalho privilegio verba salario teto gasto orcamento credito', 3: 'regulacao agencia anatel aneel anp licenca proibe proibicao norma controle preco', 4: 'inflacao juros selic copom banco central moeda dolar emissao divida fiscal', 5: 'salario minimo sindicato trabalho emprego jornada escala clt', 6: 'importacao tarifa exportacao comercio protecionismo camex gecex', 7: 'censura expressao redes fake news inquerito plataforma imprensa', 8: 'seguranca policia violencia armas', 9: 'escola educacao mec ensino universidade', 10: 'saude sus anvisa medico remedio hospital', 11: 'previdencia aposentadoria inss', 12: 'ambiente desmatamento carbono clima floresta', 13: 'tecnologia patente cripto bitcoin inteligencia artificial', 14: 'estatal monopolio concessao cade petrobras correios', 15: 'incoerencia defendeu votou contradicao promessa' };
+function temaDaPauta(p) {
+  const k = chaves(p.titulo_curto + ' ' + p.noticia.titulo + ' ' + p.tema_manual);
+  let melhor = null, pontos = 0;
+  for (const [n, pistas] of Object.entries(PISTAS)) {
+    let s = emComum(k, chaves(pistas));
+    if (n === '6' && k.has('impor')) s += 1;   // importação/importados pesa mais que "imposto"
+    if (s > pontos) { pontos = s; melhor = n; }
+  }
+  const linha = melhor && TEMAS_MANUAL.find(l => l.startsWith(melhor + ' '));
+  const extra = melhor && (MANUAL.split('OBJEÇÕES EXTRAS')[1] || '').split('\n').find(l => l.startsWith(melhor + ' '));
+  return linha ? linha + (extra ? '\nObjeções extras: ' + extra : '') : '';
+}
 async function escrever(p, c) {
   const schema = schemaConteudo(p);
-  const pedido = 'FORMATO: ' + p.formato + '\nPAUTA: ' + p.titulo_curto + ' — ' + p.noticia.titulo + '\nTema do manual sugerido: ' + p.tema_manual + '\n\nFATOS CHECADOS:\n' + listaFatos(c) + '\nFalta confirmar: ' + (c.falta || 'nada');
+  const tema = temaDaPauta(p);
+  const pedido = 'FORMATO: ' + p.formato + '\nPAUTA: ' + p.titulo_curto + ' — ' + p.noticia.titulo + '\nTema do manual sugerido: ' + p.tema_manual
+    + (tema ? '\n\nTEMA DO MANUAL MAIS PRÓXIMO (use o princípio, a objeção e o erro DESTE tema, escolhendo a objeção que mais combina com o caso; só troque de tema se outro for claramente melhor):\n' + tema : '')
+    + '\n\nFATOS CHECADOS:\n' + listaFatos(c) + '\nFalta confirmar: ' + (c.falta || 'nada');
   const completo = k => ehReel(p) ? (k.roteiro || []).length >= 3 : p.formato === 'carrossel' ? (k.slides || []).length >= 3 : !!String(k.manchete || '').trim();
   let k = await gemini(SISTEMA_TEXTO(), pedido, schema, 0.7, 'Texto');
   if (!completo(k)) {
@@ -379,7 +400,8 @@ async function escrever(p, c) {
 function trocar(k, trecho, nova) {
   if (!trecho) return false;
   let achou = false;
-  const t = s => { if (typeof s === 'string' && s.includes(trecho)) { achou = true; return s.split(trecho).join(nova); } return s; };
+  const re = new RegExp(String(trecho).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  const t = s => { if (typeof s === 'string' && re.test(s)) { achou = true; re.lastIndex = 0; return s.replace(re, nova); } return s; };
   for (const c of ['gancho', 'legenda', 'story', 'manchete', 'subtitulo']) k[c] = t(k[c]);
   for (const b of (k.roteiro || [])) { b.fala = t(b.fala); b.tela = t(b.tela); }
   for (const x of (k.slides || [])) { x.titulo = t(x.titulo); x.texto = t(x.texto); }
@@ -492,7 +514,8 @@ function travasExtras(p, k, c, alertas) {
 function blocoChecagem(c) {
   const L = ['🔎 CHECAGEM (Tavily + Gemini, regras no código)'];
   for (const a of c.afirmacoes) L.push((ICONE[a.status] || '•') + ' ' + a.texto + ' — ' + a.status + (a.fontes.length ? ' [' + a.fontes.join('][') + ']' : ''));
-  if (c.envolve_politico) { L.push('🅰️ Lado A: ' + c.lado_a); L.push('🅱️ Lado B: ' + c.lado_b); }
+  const doc = x => x && !/n[aã]o documentado/i.test(x);
+  if (c.envolve_politico && (doc(c.lado_a) || doc(c.lado_b))) { L.push('🅰️ Lado A: ' + c.lado_a); L.push('🅱️ Lado B: ' + c.lado_b); }
   if (c.ato_oficial) L.push('🏛️ Ato: ' + c.ato_oficial);
   L.push('⚠️ Falta: ' + (c.falta || 'nada'));
   if (c.ajustes && c.ajustes.length) L.push('🛡️ Ajustes do código: ' + c.ajustes.join('; '));

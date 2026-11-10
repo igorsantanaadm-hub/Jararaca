@@ -25,6 +25,23 @@ TEMAS (princípio | objeção comum → rebatida | ERRO A EVITAR):
 14 Monopólio: monopólio é privilégio concedido pelo governo (licença, tarifa, concessão) | "antitruste protege a concorrência" → pune o mais eficiente | ERRO: propor fortalecer o CADE.
 15 Incoerência política: intervenção falha nos próprios objetivos e pede nova intervenção; crítica mira a doutrina, não a moral da pessoa | "basta eleger gente honesta" → as leis econômicas valem para qualquer governante | ERRO: defender "gestão técnica sem ideologia" ou "regulação moderada".
 
+OBJEÇÕES EXTRAS POR TEMA (objeção → rebatida), use a que mais combina com o caso:
+1 Propriedade: "recursos naturais são de toda a humanidade" → propriedade coletiva exige um ditador real para exercê-la | "o Estado é necessário para definir o dono" → os direitos de propriedade vêm antes do Estado, que é seu principal violador.
+2 Tributação: "imposto pode ser repassado ao consumidor" → nenhum imposto é repassado de graça; ele reduz a renda de quem produz | "o governo devolve em serviços" → a ação fiscal divide a sociedade entre pagadores e consumidores de impostos (privilégio pago por quem trabalha).
+3 Regulação: "licença garante qualidade" → licença compulsória é privilégio que restringe a oferta e encarece | "a regulação pode ser pontual" → toda intervenção pede outra para corrigir a anterior.
+4 Moeda/Inflação: "economia que cresce precisa de mais moeda" → qualquer quantidade de moeda basta, os preços se ajustam | "deflação é ruim" → queda de preço por produtividade distribui o progresso a todos | "o governo pode gastar sem cobrar imposto" → a inflação é o jeito mais eficiente de o Estado financiar gastos sem imposto, e quem paga é quem tem o dinheiro corroído (na linha de Ulrich).
+5 Trabalho: "sindicato conquista aumento para todos" → só eleva o salário dos membros às custas dos de fora | "reduzir jornada combate desemprego" → encarece a hora, reduz a produção e espalha o subemprego.
+6 Comércio: "tarifa mantém a riqueza no país" → o consumidor paga mais caro por pior e a exportação sofre | "déficit comercial empobrece" → a compra externa é escolha voluntária e vantajosa | "indústria nascente precisa de proteção temporária" → é subsídio compulsório pago pelo consumidor.
+7 Liberdade de expressão: "ninguém pode gritar fogo no teatro" → é violação de contrato e de propriedade, não regra geral de censura | "imprensa pública/regulada também é livre" → quem controla os meios decide o que é publicado.
+8 Segurança: "segurança é bem público indivisível" → proteção é fracionável, como mostra o mercado de segurança privada | "o Estado protege contra criminosos" → o Estado julga em causa própria.
+9 Educação: "frequência obrigatória evita negligência" → a obrigatoriedade vira custódia forçada | "currículo nacional garante qualidade" → impõe a visão da burocracia a famílias com valores diferentes.
+10 Saúde: "licença médica impede charlatães" → privilégio corporativo que reduz a oferta e encarece a consulta | "a Anvisa evita remédios perigosos" → a demora da aprovação custa vidas de quem espera.
+11 Previdência: "é direito adquirido pago pelo trabalhador" → na repartição não há reserva em nome do trabalhador, depende do confisco das próximas gerações | "reforma paramétrica resolve" → só adia a conta.
+12 Meio ambiente: "ar e oceano não podem ser privatizados" → dá para definir direitos e punir quem polui o alheio | "leis de conservação protegem o futuro" → confiscam o uso produtivo da terra.
+13 Tecnologia: "cripto deve ser regulada contra lavagem" → a regulação protege o monopólio do dinheiro estatal e vigia o cidadão | "o governo deve financiar a ciência" → a pesquisa passa a servir a interesses políticos.
+14 Monopólio: "sem Estado, cartéis dominariam" → cartel voluntário é instável e atrai concorrentes | "existem monopólios naturais (água, energia)" → é privilégio exclusivo dado a empresas amigas do poder.
+15 Incoerência política: "economia mista junta o melhor dos dois" → é instável e repele a produção | "políticos erram por não saber economia" → a intervenção persiste porque dá poder e verba a quem decide.
+
 TIPOS DE INCOERÊNCIA: (a) discurso x prática; (b) meios x fins; (c) contradição doutrinária.
 VOCABULÁRIO: use "contradição entre meios e fins", "incentivos do aparato estatal", "consequências não pretendidas", "violação da propriedade". EVITE "político corrupto", "incompetente", "ganância dos políticos", "traição ao povo", "intenção maldosa", "falta de ética".
 
