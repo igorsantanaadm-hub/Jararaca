@@ -3,11 +3,18 @@
 # Cuidado: mantenha os espaços do começo das linhas e os ":" como estão.
 
 modelo: gemini-3.5-flash-lite   # modelo do Google AI Studio
-pautas_por_dia: 2               # quantas pautas o robô produz por dia
+pautas_por_dia: 2               # quantas pautas APROVADAS na checagem o robô entrega por dia
+pautas_candidatas: 4            # quantas pautas ele checa, no máximo, para chegar nas aprovadas
 janela_horas: 24                # só notícias das últimas X horas
-max_candidatos: 50              # quantas manchetes a IA analisa para escolher
+max_candidatos: 150             # quantas manchetes a IA analisa para escolher
 dias_busca: 4                   # a Tavily procura matérias dos últimos X dias
-memoria_dias: 5                 # não repete pauta usada nos últimos X dias
+memoria_dias: 5                 # não repete pauta/assunto usado nos últimos X dias
+
+# Checagem
+busca_avancada: true            # busca mais completa (gasta 2 créditos da Tavily em vez de 1)
+busca_oficial: true             # procura também em sites oficiais (Diário Oficial, Câmara, Senado, STF, gov.br)
+materias_texto_completo: 3      # quantas matérias a IA lê inteiras (as outras, só o trecho)
+pausa_ia_seg: 4                 # pausa entre chamadas à IA (evita o limite por minuto da cota grátis)
 
 # Palavras que geram ALERTA nas travas (imputação de crime / risco de moderação)
 palavras_proibidas:
