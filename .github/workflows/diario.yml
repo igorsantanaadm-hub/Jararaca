@@ -15,7 +15,7 @@ concurrency:
 jobs:
   diario:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - name: Baixar o código
         uses: actions/checkout@v4
