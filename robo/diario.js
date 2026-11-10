@@ -155,14 +155,26 @@ async function escolherPautas(candidatos) {
 async function pesquisar(consulta) {
   const r = await buscar('https://api.tavily.com/search', {
     method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + segredo('TAVILY_API_KEY') },
-    body: JSON.stringify({ query: String(consulta).slice(0, 380), topic: 'news', days: cfg.dias_busca, max_results: 7, search_depth: 'basic', include_answer: false })
+    body: JSON.stringify({ query: String(consulta).slice(0, 380), topic: 'news', days: cfg.dias_busca, max_results: 7, search_depth: 'basic', include_answer: false, exclude_domains: ['tavily.com'] })
   }, 60000);
   if (!r.ok) throw new Error('Tavily: HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
   const j = await r.json();
-  return (j.results || []).filter(x => x && x.url).slice(0, 7).map((x, i) => ({
-    n: i + 1, titulo: x.title || '', url: x.url, dominio: host(x.url), data: x.published_date || '',
+  return (j.results || []).filter(x => x && x.url && host(x.url) !== 'tavily.com').map(x => ({
+    titulo: x.title || '', url: x.url, dominio: host(x.url), data: x.published_date || '',
     trecho: String(x.content || '').replace(/\s+/g, ' ').slice(0, 900)
   }));
+}
+
+// pesquisa com a consulta da IA; se vier menos de 2 veículos, tenta de novo com a própria manchete
+async function pesquisarPauta(p) {
+  let lista = await pesquisar(p.busca || p.noticia.titulo);
+  if (new Set(lista.map(m => m.dominio)).size < 2) {
+    log('busca fraca (' + lista.length + ' resultados) — tentando com a manchete');
+    const extra = await pesquisar(p.noticia.titulo).catch(() => []);
+    const urls = new Set(lista.map(m => m.url));
+    lista = lista.concat(extra.filter(m => !urls.has(m.url)));
+  }
+  return lista.slice(0, 8).map((m, i) => Object.assign(m, { n: i + 1 }));
 }
 
 // ------------------------------------------------------------------ 4. checagem + travas da checagem
@@ -206,27 +218,49 @@ async function escrever(p, c) {
     citacao_tipo: { type: 'STRING', enum: ['literal', 'parafrase', 'nenhuma'] }, citacao: { type: 'STRING' },
     veredito: { type: 'STRING', enum: ['APROVÁVEL', 'AJUSTAR', 'NÃO PUBLICAR'] }, veredito_motivo: { type: 'STRING' }
   }, required: ['linha', 'linha_motivo', 'principio', 'contra', 'rebatida', 'evitar', 'gancho', 'legenda', 'story', 'citacao_tipo', 'citacao', 'veredito', 'veredito_motivo'] };
-  return gemini(SYS_CONTEUDO + '\n\n=== MANUAL JARARACA ===\n' + MANUAL,
-    'FORMATO: ' + p.formato + '\nPAUTA: ' + p.titulo_curto + ' — ' + p.noticia.titulo + '\nTema do manual sugerido: ' + p.tema_manual + '\n\nFATOS CHECADOS:\n' + fatos + lados + '\nFalta confirmar: ' + (c.falta || 'nada'),
-    schema, 0.7, 'Conteúdo');
+  // campos obrigatórios conforme o formato (antes, a IA às vezes deixava o carrossel sem slides)
+  const reel = p.formato === 'reel_trecho' || p.formato === 'reel_narrado';
+  if (reel) { schema.required.push('roteiro'); schema.properties.roteiro.minItems = 4; }
+  else if (p.formato === 'carrossel') { schema.required.push('slides'); schema.properties.slides.minItems = 4; schema.properties.slides.maxItems = 6; }
+  else schema.required.push('manchete');
+  const pedido = 'FORMATO: ' + p.formato + '\nPAUTA: ' + p.titulo_curto + ' — ' + p.noticia.titulo + '\nTema do manual sugerido: ' + p.tema_manual + '\n\nFATOS CHECADOS:\n' + fatos + lados + '\nFalta confirmar: ' + (c.falta || 'nada');
+  const completo = k => reel ? (k.roteiro || []).length >= 3 : p.formato === 'carrossel' ? (k.slides || []).length >= 3 : !!String(k.manchete || '').trim();
+  let k = await gemini(SYS_CONTEUDO + '\n\n=== MANUAL JARARACA ===\n' + MANUAL, pedido, schema, 0.7, 'Conteúdo');
+  if (!completo(k)) {
+    log('conteúdo incompleto para o formato ' + p.formato + ' — pedindo de novo');
+    k = await gemini(SYS_CONTEUDO + '\n\n=== MANUAL JARARACA ===\n' + MANUAL,
+      pedido + '\n\nATENÇÃO: a resposta anterior veio sem o conteúdo do formato. Preencha obrigatoriamente ' + (reel ? "o 'roteiro' (4 a 8 blocos)" : p.formato === 'carrossel' ? "os 'slides' (4 a 6 telas)" : "a 'manchete'") + '.',
+      schema, 0.7, 'Conteúdo (2ª tentativa)');
+  }
+  return k;
 }
 
 // ------------------------------------------------------------------ 6. travas do conteúdo
 function travas(p, k, c) {
   const alertas = [];
   const proibidas = (cfg.palavras_proibidas || []).map(norm).filter(Boolean);
-  const tudo = [k.gancho, k.manchete, k.subtitulo, k.legenda, k.story, k.citacao]
-    .concat((k.roteiro || []).flatMap(b => [b.fala, b.tela])).concat((k.slides || []).flatMap(s => [s.titulo, s.texto]));
-  const achadas = new Set();
-  for (const t of tudo) for (const w of norm(t).split(' ')) if (proibidas.includes(w)) achadas.add(w);
-  if (achadas.size) alertas.push('palavra proibida: ' + [...achadas].join(', '));
+  // só confere o que vai ser publicado neste formato
+  const reel = p.formato === 'reel_trecho' || p.formato === 'reel_narrado';
+  const campos = { gancho: k.gancho, legenda: k.legenda, story: k.story, citação: k.citacao };
+  if (reel) (k.roteiro || []).forEach((b, i) => { campos['bloco ' + (i + 1)] = b.fala + ' ' + b.tela; });
+  else if (p.formato === 'carrossel') (k.slides || []).forEach((s, i) => { campos['slide ' + (i + 1)] = s.titulo + ' ' + s.texto; });
+  else { campos.manchete = k.manchete; campos.subtítulo = k.subtitulo; }
+  const achadas = [];
+  for (const [onde, t] of Object.entries(campos)) for (const w of norm(t).split(' ')) if (proibidas.includes(w)) achadas.push('"' + w + '" (' + onde + ')');
+  if (achadas.length) alertas.push('palavra proibida: ' + [...new Set(achadas)].join(', '));
   if (palavras(k.gancho) > 10) alertas.push('gancho com ' + palavras(k.gancho) + ' palavras (máx. 10)');
   if (!LINHAS.includes(k.linha)) alertas.push('linha inválida: ' + k.linha);
+  k.citacaoExibida = k.citacao || '—';
   if (k.citacao_tipo === 'literal') {
     const q = norm(String(k.citacao).replace(/—.*$/, ''));
-    const ok = q.split(' ').length >= 6 && CITACOES.some(x => norm(x.frase).includes(q) || q.includes(norm(x.frase)));
-    if (!ok) alertas.push('citação literal NÃO bate com o Manual (troque por uma da lista ou use paráfrase)');
+    const achou = q.split(' ').length >= 6 && CITACOES.find(x => norm(x.frase).includes(q) || q.includes(norm(x.frase)));
+    if (!achou) alertas.push('citação literal NÃO bate com o Manual (troque por uma da lista ou use paráfrase)');
+    else k.citacaoExibida = '"' + achou.frase + '" — ' + achou.autor;  // mostra a frase exata do Manual, com autor e obra
   }
+  // citação copiada na legenda sem atribuição
+  const leg = ' ' + norm(k.legenda) + ' ';
+  const copiada = CITACOES.find(x => { const w = norm(x.frase).split(' '); for (let i = 0; i + 8 <= w.length; i++) if (leg.includes(' ' + w.slice(i, i + 8).join(' ') + ' ')) return true; return false; });
+  if (copiada) alertas.push('a legenda copia trecho da citação de ' + copiada.autor.split(',')[0] + ' sem atribuir');
   if (k.citacao_tipo === 'parafrase' && /["“”]/.test(k.citacao || '')) alertas.push('paráfrase com aspas (tire as aspas)');
   let corpo;
   if (p.formato === 'reel_trecho' || p.formato === 'reel_narrado') {
@@ -264,7 +298,7 @@ async function produzir(p, ordem, total, pautaId) {
   const cab = ['🐍 JARARACA · ' + hoje() + ' · PAUTA ' + ordem + '/' + total + ' · nota ' + p.nota + '/10', 'ID: ' + pautaId,
     FORMATOS[p.formato] || p.formato, p.titulo_curto, '📰 ' + p.noticia.titulo + ' — ' + p.noticia.veiculo, ''];
   let materias = [], c = null, erro = '';
-  try { materias = await pesquisar(p.busca || p.noticia.titulo); if (!materias.length) erro = 'a busca não encontrou matérias sobre o fato'; }
+  try { materias = await pesquisarPauta(p); if (!materias.length) erro = 'a busca não encontrou matérias sobre o fato'; }
   catch (e) { erro = e.message; }
   if (!erro) { try { c = await checar(p, materias); } catch (e) { erro = e.message; } }
   if (erro || c.veredito !== 'PASSA') {
@@ -279,7 +313,7 @@ async function produzir(p, ordem, total, pautaId) {
     '📚 Princípio: ' + k.principio + ' · Contra: ' + k.contra + ' → ' + k.rebatida + ' · Evitar: ' + k.evitar,
     '', '🪝 Gancho: ' + k.gancho
   ], corpo, [
-    '', '💬 Citação (' + k.citacao_tipo + '): ' + (k.citacao || '—'),
+    '', '💬 Citação (' + k.citacao_tipo + '): ' + k.citacaoExibida,
     '', '✍️ LEGENDA:', k.legenda,
     '', '📱 STORY: ' + k.story,
     '', '📷 Foto sugerida: ' + p.foto,
