@@ -15,6 +15,8 @@ const CITACOES = (MANUAL.split('CITAÇÕES LITERAIS PERMITIDAS')[1] || '').split
   .filter(Boolean);
 const LINHAS = ['liberal clássico', 'minarquista', 'libertário', 'ancap'];
 const FORMATOS = { reel_trecho: '🎬 Reel com trecho real (você encaixa o trecho)', reel_narrado: '🎙️ Reel narrado', carrossel: '🗂️ Carrossel', imagem: '🖼️ Imagem única' };
+// redes sociais e agregadores não contam como veículo de imprensa
+const FORA_DA_BUSCA = ['tavily.com', 'instagram.com', 'facebook.com', 'fb.com', 'reddit.com', 'x.com', 'twitter.com', 'tiktok.com', 'youtube.com', 'threads.net', 'threads.com', 'linkedin.com', 'kwai.com', 'pinterest.com', 'telegram.me', 't.me', 'whatsapp.com', 'news.google.com', 'msn.com'];
 const ICONE = { 'CONFIRMADO': '✅', 'FONTE ÚNICA': '🟡', 'NÃO ENCONTRADO': '❔', 'OPINIÃO': '💭' };
 
 // ------------------------------------------------------------------ utilidades
@@ -36,7 +38,8 @@ async function buscar(url, opcoes = {}, tempo = 60000) {
 function lerMemoria() { try { return JSON.parse(fs.readFileSync(ARQ_MEMORIA, 'utf8')) || {}; } catch (e) { return {}; } }
 function salvarMemoria(m) {
   const limite = Date.now() - (cfg.memoria_dias || 5) * 86400000;
-  for (const k of Object.keys(m)) if (m[k] < limite) delete m[k];
+  for (const k of Object.keys(m)) if (!k.startsWith('_') && m[k] < limite) delete m[k];
+  m._temas = (m._temas || []).filter(t => t.ts >= limite);
   fs.writeFileSync(ARQ_MEMORIA, JSON.stringify(m, null, 2) + '\n');
 }
 
@@ -137,14 +140,17 @@ async function coletar(memoria) {
 }
 
 // ------------------------------------------------------------------ 2. escolha de pautas
-async function escolherPautas(candidatos) {
+async function escolherPautas(candidatos, temasRecentes) {
   const lista = candidatos.map(c => '[' + c.id + '] (' + c.veiculo + ', ' + fmtData(new Date(c.data), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ') ' + c.titulo).join('\n');
   const schema = { type: 'OBJECT', properties: { pautas: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
     id: { type: 'INTEGER' }, titulo_curto: { type: 'STRING' }, tema_manual: { type: 'STRING' },
     formato: { type: 'STRING', enum: Object.keys(FORMATOS) },
     busca: { type: 'STRING' }, foto: { type: 'STRING' }, nota: { type: 'INTEGER' }
   }, required: ['id', 'titulo_curto', 'tema_manual', 'formato', 'busca', 'foto', 'nota'] } } }, required: ['pautas'] };
-  const r = await gemini(SYS_PAUTA, 'Escolha as ' + cfg.pautas_por_dia + ' melhores pautas (ou menos, se não houver boas). Ordene da mais forte para a mais fraca.\n\nMANCHETES:\n' + lista, schema, 0.4, 'Escolha de pautas');
+  const usadas = (temasRecentes || []).map(t => '- ' + t.t).join('\n');
+  const r = await gemini(SYS_PAUTA, 'Escolha as ' + cfg.pautas_por_dia + ' melhores pautas (ou menos, se não houver boas). Ordene da mais forte para a mais fraca.'
+    + (usadas ? '\n\nASSUNTOS JÁ USADOS NOS ÚLTIMOS DIAS (NÃO repita o mesmo assunto, mesmo que a manchete seja de outro veículo ou tenha outro título):\n' + usadas : '')
+    + '\n\nMANCHETES:\n' + lista, schema, 0.4, 'Escolha de pautas');
   const porId = new Map(candidatos.map(c => [c.id, c])); const usados = new Set();
   return (r.pautas || []).filter(p => porId.has(Number(p.id)) && !usados.has(Number(p.id)) && usados.add(Number(p.id)))
     .sort((a, b) => (b.nota || 0) - (a.nota || 0)).slice(0, cfg.pautas_por_dia)
@@ -155,22 +161,30 @@ async function escolherPautas(candidatos) {
 async function pesquisar(consulta) {
   const r = await buscar('https://api.tavily.com/search', {
     method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + segredo('TAVILY_API_KEY') },
-    body: JSON.stringify({ query: String(consulta).slice(0, 380), topic: 'news', days: cfg.dias_busca, max_results: 7, search_depth: 'basic', include_answer: false, exclude_domains: ['tavily.com'] })
+    body: JSON.stringify({ query: String(consulta).slice(0, 380), topic: 'news', days: cfg.dias_busca, max_results: 7, search_depth: 'basic', include_answer: false, exclude_domains: FORA_DA_BUSCA })
   }, 60000);
   if (!r.ok) throw new Error('Tavily: HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
   const j = await r.json();
-  return (j.results || []).filter(x => x && x.url && host(x.url) !== 'tavily.com').map(x => ({
+  return (j.results || []).filter(x => x && x.url && !FORA_DA_BUSCA.some(d => host(x.url) === d || host(x.url).endsWith('.' + d))).map(x => ({
     titulo: x.title || '', url: x.url, dominio: host(x.url), data: x.published_date || '',
     trecho: String(x.content || '').replace(/\s+/g, ' ').slice(0, 900)
   }));
 }
 
 // pesquisa com a consulta da IA; se vier menos de 2 veículos, tenta de novo com a própria manchete
+// só aproveita matérias que falam do mesmo assunto da manchete (pelo menos 2 palavras importantes em comum)
+const VAZIAS = new Set('para pela pelo pelos pelas com sem sobre entre apos ante como mais menos muito pode podem deve devem esta este essa esse isso aquele aquela governo brasil diz dizem apos ainda sera serao ser foi sao tem ter vai vao que qual quais quando onde porque uma umas uns dos das nos nas aos'.split(' '));
+const chaves = t => new Set(norm(t).split(' ').filter(w => w.length >= 4 && !VAZIAS.has(w)));
+function relevantes(lista, manchete) {
+  const k = chaves(manchete);
+  return lista.filter(m => { const t = chaves(m.titulo + ' ' + m.trecho); let n = 0; for (const w of k) if (t.has(w)) n++; return n >= Math.min(2, k.size); });
+}
 async function pesquisarPauta(p) {
-  let lista = await pesquisar(p.busca || p.noticia.titulo);
+  const manchete = p.noticia.titulo;
+  let lista = relevantes(await pesquisar(p.busca || manchete), manchete);
   if (new Set(lista.map(m => m.dominio)).size < 2) {
-    log('busca fraca (' + lista.length + ' resultados) — tentando com a manchete');
-    const extra = await pesquisar(p.noticia.titulo).catch(() => []);
+    log('busca fraca (' + lista.length + ' matérias relevantes) — tentando com a manchete');
+    const extra = relevantes(await pesquisar(manchete).catch(() => []), manchete);
     const urls = new Set(lista.map(m => m.url));
     lista = lista.concat(extra.filter(m => !urls.has(m.url)));
   }
@@ -261,7 +275,17 @@ function travas(p, k, c) {
   const leg = ' ' + norm(k.legenda) + ' ';
   const copiada = CITACOES.find(x => { const w = norm(x.frase).split(' '); for (let i = 0; i + 8 <= w.length; i++) if (leg.includes(' ' + w.slice(i, i + 8).join(' ') + ' ')) return true; return false; });
   if (copiada) alertas.push('a legenda copia trecho da citação de ' + copiada.autor.split(',')[0] + ' sem atribuir');
-  if (k.citacao_tipo === 'parafrase' && /["“”]/.test(k.citacao || '')) alertas.push('paráfrase com aspas (tire as aspas)');
+  k.legendaCopiada = !!copiada;
+  if (k.citacao_tipo === 'parafrase') {
+    // "paráfrase" que na verdade é a frase literal do Manual: mostra como citação, com aspas e autor
+    const cq = ' ' + norm(k.citacao) + ' ';
+    const literal = CITACOES.find(x => { const w = norm(x.frase).split(' '); for (let i = 0; i + 8 <= w.length; i++) if (cq.includes(' ' + w.slice(i, i + 8).join(' ') + ' ')) return true; return false; });
+    if (literal) { k.citacao_tipo = 'literal'; k.citacaoExibida = '"' + literal.frase + '" — ' + literal.autor; }
+    else {
+      if (/["“”]/.test(k.citacao || '')) alertas.push('paráfrase com aspas (tire as aspas)');
+      if (!/na linha de/i.test(k.citacao || '')) alertas.push('paráfrase sem "na linha de Autor"');
+    }
+  }
   let corpo;
   if (p.formato === 'reel_trecho' || p.formato === 'reel_narrado') {
     const rot = k.roteiro || [];
@@ -307,7 +331,15 @@ async function produzir(p, ordem, total, pautaId) {
   let k;
   try { k = await escrever(p, c); }
   catch (e) { return cab.concat(blocoChecagem(c), ['', '⚠️ ' + e.message, 'A checagem passou, mas o texto falhou. Rode de novo ou escreva à mão.'], blocoFontes(p, materias)).join('\n'); }
-  const { alertas, corpo } = travas(p, k, c);
+  let { alertas, corpo } = travas(p, k, c);
+  if (k.legendaCopiada) {  // conserto automático: reescreve só a legenda, sem a frase do autor
+    try {
+      log('legenda copiou a citação — reescrevendo');
+      const nova = await gemini('Você revisa legendas do Jararaca (perfil de Instagram pró-liberdade econômica, tom irônico, português do Brasil). Reescreva a legenda mantendo os fatos, a ironia e o CTA, com no máximo 600 caracteres. NÃO use nenhuma frase, trecho ou paráfrase próxima de citações de autores. Nunca use "mentiu", "roubou", "corrupto", "crime", "ilegal", "ladrão", "bandido".',
+        'LEGENDA ATUAL:\n' + k.legenda, { type: 'OBJECT', properties: { legenda: { type: 'STRING' } }, required: ['legenda'] }, 0.6, 'Legenda');
+      if (nova && nova.legenda) { k.legenda = nova.legenda; ({ alertas, corpo } = travas(p, k, c)); if (!k.legendaCopiada) alertas.push('legenda reescrita automaticamente (copiava a citação)'); }
+    } catch (e) { log('não consegui reescrever a legenda:', e.message); }
+  }
   return cab.concat(blocoChecagem(c), [
     '', '🧭 Linha: ' + k.linha + ' — ' + k.linha_motivo,
     '📚 Princípio: ' + k.principio + ' · Contra: ' + k.contra + ' → ' + k.rebatida + ' · Evitar: ' + k.evitar,
@@ -316,7 +348,7 @@ async function produzir(p, ordem, total, pautaId) {
     '', '💬 Citação (' + k.citacao_tipo + '): ' + k.citacaoExibida,
     '', '✍️ LEGENDA:', k.legenda,
     '', '📱 STORY: ' + k.story,
-    '', '📷 Foto sugerida: ' + p.foto,
+    '', '📷 Foto sugerida: ' + (String(p.foto || '').replace(/https?:\/\/\S+/g, '').trim() || '(descreva a foto)'),
     '', '🛡️ TRAVAS: ' + (alertas.length ? '⚠️ ' + alertas.join(' | ') : '✅ nenhum alerta'),
     '🧾 VEREDITO DA IA: ' + k.veredito + ' — ' + k.veredito_motivo + (alertas.length ? ' (revise os alertas)' : '')
   ], blocoFontes(p, materias)).join('\n');
@@ -328,12 +360,13 @@ async function principal() {
   const memoria = lerMemoria();
   const { candidatos } = await coletar(memoria);
   if (!candidatos.length) { await telegram('🐍 Jararaca ' + hoje() + ': nenhuma notícia nova nas fontes hoje.'); return; }
-  const pautas = await escolherPautas(candidatos);
+  const pautas = await escolherPautas(candidatos, memoria._temas);
   if (!pautas.length) { await telegram('🐍 Jararaca ' + hoje() + ': nenhuma pauta forte hoje (' + candidatos.length + ' notícias analisadas).'); return; }
   const prefixo = 'J' + new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: '2-digit', month: '2-digit', day: '2-digit' }).format(new Date()).replace(/-/g, '');
   for (let i = 0; i < pautas.length; i++) {
     const p = pautas[i];
     memoria[p.noticia.chave] = Date.now();
+    memoria._temas = (memoria._temas || []).concat([{ t: p.titulo_curto + ' (' + p.noticia.titulo + ')', ts: Date.now() }]);
     log('produzindo pauta', i + 1, '—', p.titulo_curto, '(' + p.formato + ')');
     let msg;
     try { msg = await produzir(p, i + 1, pautas.length, prefixo + '-' + (i + 1)); }
@@ -351,4 +384,4 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { principal, travas, checar, coletar };
+module.exports = { principal, travas, checar, coletar, relevantes };
