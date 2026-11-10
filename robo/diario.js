@@ -1,4 +1,4 @@
-// 🐍 Robô diário do Jararaca — v2.1
+// 🐍 Robô diário do Jararaca — v2.2
 // Fluxo: notícias → triagem (nota por manchete) → 8 candidatas de assuntos diferentes
 //        → para cada uma, até aprovar 2: pesquisa (Tavily) → checagem → busca dirigida dos fatos fracos
 //        → rechecagem → ato oficial conferido → texto → revisor → travas + correção → Telegram.
@@ -39,8 +39,13 @@ const CONTA = { gemini: 0, tavily: 0, inicio: Date.now() };
 // palavras importantes de um texto (para comparar assuntos)
 const VAZIAS = new Set(('para pela pelo pelos pelas com sem sobre entre apos ante como mais menos muito pode podem deve devem esta este essa esse isso aquele aquela ' +
   'governo brasil brasileiro brasileira diz dizem ainda sera serao ser foi sao tem ter vai vao que qual quais quando onde porque uma umas uns dos das nos nas aos ' +
-  'apos anos novo nova novos novas veja entenda saiba hoje segunda terca quarta quinta sexta sabado domingo federal nacional').split(' '));
-const chaves = t => new Set(norm(t).split(' ').filter(w => w.length >= 4 && !VAZIAS.has(w)));
+  'apos anos novo nova novos novas veja entenda saiba hoje segunda terca quarta quinta sexta sabado domingo federal nacional ' +
+  // palavras genéricas da política: sozinhas não identificam um assunto
+  'camara senado congresso aprova aprovou aprovam aprovado aprovada projeto projetos proposta ministro ministra ministerio presidente lula ' +
+  'decide decidiu decisao medida plenario deputado deputados senador senadores partido estado estados municipio prefeitura publica publico ' +
+  'reais milhoes milhao bilhoes bilhao sobe sobem subiu aumenta aumentou eleva elevou reduz reduziu contra agora pais cento valor').split(' '));
+// radical: as 5 primeiras letras (importação = importados = importar)
+const chaves = t => new Set(norm(t).split(' ').filter(w => w.length >= 4 && !VAZIAS.has(w)).map(w => w.slice(0, 5)));
 const emComum = (a, b) => { let n = 0; for (const w of a) if (b.has(w)) n++; return n; };
 // dois textos falam do mesmo assunto?
 function mesmoAssunto(a, b) {
@@ -64,7 +69,7 @@ function salvarMemoria(m) {
 }
 function lembrar(memoria, p) {
   memoria[p.noticia.chave] = Date.now();
-  memoria._temas = (memoria._temas || []).concat([{ t: p.titulo_curto + ' (' + p.noticia.titulo + ')', ts: Date.now() }]);
+  memoria._temas = (memoria._temas || []).concat([{ t: p.titulo_curto + ' (' + p.noticia.titulo + ') ' + (p.noticia.assunto || ''), ts: Date.now() }]);
 }
 
 // ------------------------------------------------------------------ Telegram
@@ -199,7 +204,8 @@ async function coletar(memoria) {
 }
 
 // ------------------------------------------------------------------ 2. triagem + escolha das candidatas
-async function triagem(candidatos) {
+async function triagem(candidatos, memoria) {
+  const usados = ((memoria && memoria._temas) || []).map(t => chaves(t.t));
   const schema = { type: 'OBJECT', properties: { itens: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
     id: { type: 'INTEGER' }, nota: { type: 'INTEGER' }, assunto: { type: 'STRING' } }, required: ['id', 'nota', 'assunto'] } } }, required: ['itens'] };
   const notas = new Map();
@@ -208,20 +214,22 @@ async function triagem(candidatos) {
     const parte = candidatos.slice(i, i + lote);
     const lista = parte.map(c => '[' + c.id + '] (' + c.veiculo + ') ' + c.titulo).join('\n');
     try {
-      const r = await gemini(P.SYS_TRIAGEM, 'MANCHETES:\n' + lista, schema, 0.2, 'Triagem ' + (i / lote + 1));
+      const jaUsados = ((memoria && memoria._temas) || []).map(t => '- ' + t.t).join('\n');
+      const r = await gemini(P.SYS_TRIAGEM, (jaUsados ? 'ASSUNTOS JÁ PUBLICADOS NOS ÚLTIMOS DIAS (dê nota 0 a qualquer manchete sobre o mesmo fato, mesmo com outras palavras):\n' + jaUsados + '\n\n' : '') + 'MANCHETES:\n' + lista, schema, 0.2, 'Triagem ' + (i / lote + 1));
       for (const x of (r.itens || [])) if (parte.some(c => c.id === Number(x.id))) notas.set(Number(x.id), { nota: Number(x.nota) || 0, assunto: x.assunto || '' });
     } catch (e) { log('triagem do lote', i / lote + 1, 'falhou:', e.message); }
   }
   // ordena por nota e fica com 1 manchete por assunto
   const ordenadas = candidatos.filter(c => notas.has(c.id)).map(c => Object.assign(c, notas.get(c.id)))
     .filter(c => c.nota >= 5).sort((a, b) => b.nota - a.nota || b.data - a.data);
-  const escolhidas = [];
+  const escolhidas = []; let repetidas = 0;
   for (const c of ordenadas) {
     const k = chaves(c.assunto + ' ' + c.titulo);
+    if (usados.some(u => mesmoAssunto(chaves(c.assunto), u))) { repetidas++; continue; }
     if (escolhidas.some(e => mesmoAssunto(k, chaves(e.assunto + ' ' + e.titulo)))) continue;
     escolhidas.push(c);
   }
-  log('triagem: ' + notas.size + ' manchetes com nota ≥5, ' + escolhidas.length + ' assuntos diferentes');
+  log('triagem: ' + notas.size + ' manchetes com nota ≥5, ' + escolhidas.length + ' assuntos diferentes, ' + repetidas + ' barradas por assunto já usado');
   return escolhidas;
 }
 
@@ -383,7 +391,7 @@ async function revisar(p, c, k) {
   const opcoes = [k.gancho].concat((k.ganchos_alternativos || []).slice(0, 2));
   const schema = { type: 'OBJECT', properties: {
     problemas: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
-      trecho: { type: 'STRING' }, tipo: { type: 'STRING', enum: ['fato sem apoio', 'imprecisão', 'intenção atribuída', 'acusação velada', 'vida privada'] },
+      trecho: { type: 'STRING' }, tipo: { type: 'STRING', enum: ['fato sem apoio', 'imprecisão', 'intenção atribuída', 'acusação velada', 'comparação enganosa', 'vida privada'] },
       motivo: { type: 'STRING' }, correcao: { type: 'STRING' } }, required: ['trecho', 'tipo', 'motivo', 'correcao'] } },
     melhor_gancho: { type: 'INTEGER' }, motivo_gancho: { type: 'STRING' }
   }, required: ['problemas', 'melhor_gancho', 'motivo_gancho'] };
@@ -455,11 +463,30 @@ function travas(p, k, c) {
     if (!k.manchete) alertas.push('imagem sem manchete');
     corpo = ['🖼️ IMAGEM', 'Manchete: ' + (k.manchete || '—')].concat(k.subtitulo ? ['Subtítulo: ' + k.subtitulo] : []);
   }
+  travasExtras(p, k, c, alertas);
   if (c.afirmacoes.some(a => a.status === 'FONTE ÚNICA')) alertas.push('há fato de FONTE ÚNICA: só pode aparecer atribuído ("segundo…")');
   if (c.afirmacoes.some(a => a.status === 'DIVERGENTE')) alertas.push('há número DIVERGENTE entre veículos: confira se o texto não usa a versão em disputa');
   return { alertas, corpo };
 }
 const naoCorrigivel = a => /FONTE ÚNICA|DIVERGENTE/.test(a);
+// números: todo número publicado precisa estar nos fatos checados
+const POR_EXTENSO = /\b(dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|duzentos|trezentos|quatrocentos|quinhentos|seiscentos|setecentos|oitocentos|novecentos|mil)\b/;
+const numerosDe = t => (String(t || '').match(/\d+(?:[.,]\d+)*/g) || []).map(n => n.replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')).map(n => String(parseFloat(n)));
+const JARGAO = ['aparato estatal', 'meios e fins', 'praxeolog', 'intervencionis', 'coercitiv', 'expropria', 'consumidores liquidos', 'pagadores liquidos', 'expansao fiduciaria', 'custo de oportunidade'];
+function travasExtras(p, k, c, alertas) {
+  const fatos = listaFatos(c) + ' ' + p.noticia.titulo;
+  const permitidos = new Set(numerosDe(fatos));
+  const textos = [k.gancho, k.legenda, k.story];
+  if (ehReel(p)) (k.roteiro || []).forEach(b => textos.push(b.fala, b.tela));
+  else if (p.formato === 'carrossel') (k.slides || []).forEach(s => textos.push(s.titulo, s.texto));
+  else textos.push(k.manchete, k.subtitulo);
+  const fora = [...new Set(textos.flatMap(numerosDe))].filter(n => parseFloat(n) > 10 && !permitidos.has(n));
+  if (fora.length) alertas.push('número que não está nos fatos checados: ' + fora.join(', ') + ' (use só números dos fatos, em algarismos)');
+  const extenso = textos.map(t => norm(t).match(POR_EXTENSO)).filter(Boolean).map(m => m[0]);
+  if (extenso.length) alertas.push('número por extenso ("' + [...new Set(extenso)].join('", "') + '"): escreva em algarismos, igual aos fatos');
+  const jg = JARGAO.filter(j => textos.some(t => norm(t).includes(j)));
+  if (jg.length) alertas.push('jargão no texto público: ' + jg.join(', ') + ' (fale como o povo na fila do pão)');
+}
 
 // ------------------------------------------------------------------ 7. pauta completa
 function blocoChecagem(c) {
@@ -504,7 +531,7 @@ async function produzir(p, ordem, pautaId) {
       const novo = await gemini(SISTEMA_TEXTO(),
         'FORMATO: ' + p.formato + '\nFATOS CHECADOS:\n' + listaFatos(c) + '\n\nCONTEÚDO ATUAL (JSON):\n' + JSON.stringify(k) +
         '\n\nCORRIJA SOMENTE estes problemas e mantenha todo o resto igual:\n- ' + corrigiveis.join('\n- ') +
-        '\n(Regras: gancho até 10 palavras; Reel de 20 a 45 s, ~2,5 palavras/s; texto na tela até 6 palavras; citação literal só copiada exatamente da lista do Manual, senão paráfrase sem aspas começando com "na linha de Autor"; a legenda não pode repetir a citação.)',
+        '\n(Regras: números só os que estão nos fatos, em algarismos, sem arredondar; sem jargão; gancho até 10 palavras; Reel de 20 a 45 s, ~2,5 palavras/s; texto na tela até 6 palavras; citação literal só copiada exatamente da lista do Manual, senão paráfrase sem aspas começando com "na linha de Autor"; a legenda não pode repetir a citação.)',
         schemaConteudo(p), 0.4, 'Correção');
       const k2 = Object.assign({}, k, novo, { ganchos_alternativos: k.ganchos_alternativos });
       const r2 = travas(p, k2, c);
@@ -535,7 +562,7 @@ async function principal() {
   const memoria = lerMemoria();
   const { candidatos } = await coletar(memoria);
   if (!candidatos.length) { await telegram('🐍 Jararaca ' + hoje() + ': nenhuma notícia nova nas fontes hoje.'); return; }
-  const triadas = await triagem(candidatos);
+  const triadas = await triagem(candidatos, memoria);
   if (!triadas.length) { await telegram('🐍 Jararaca ' + hoje() + ': nenhuma pauta forte hoje (' + candidatos.length + ' notícias analisadas).'); return; }
   const prefixo = 'J' + new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: '2-digit', month: '2-digit', day: '2-digit' }).format(new Date()).replace(/-/g, '');
   const meta = cfg.pautas_por_dia || 2;
