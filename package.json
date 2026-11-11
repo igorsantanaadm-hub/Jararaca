@@ -1,6 +1,6 @@
 {
   "name": "jararaca-robo",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "private": true,
   "description": "Robô diário do Jararaca: pautas, checagem e conteúdo no Telegram",
   "main": "robo/diario.js",

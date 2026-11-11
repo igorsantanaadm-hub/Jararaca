@@ -1,4 +1,4 @@
-// 🐍 Robô diário do Jararaca — v2.6
+// 🐍 Robô diário do Jararaca — v2.7
 // Fluxo: notícias → triagem (nota por manchete) → 8 candidatas de assuntos diferentes
 //        → para cada uma, até aprovar 2: pesquisa (Tavily) → checagem → busca dirigida dos fatos fracos
 //        → rechecagem → ato oficial conferido → texto → revisor → travas + correção → 2ª revisão → Telegram.
@@ -26,7 +26,7 @@ const FORA_DA_BUSCA = ['tavily.com', 'instagram.com', 'facebook.com', 'fb.com', 
 const NOMES_VEICULO = { 'g1.globo.com': 'g1', 'oglobo.globo.com': 'O Globo', 'valor.globo.com': 'Valor', 'globo.com': 'Globo', 'folha.uol.com.br': 'Folha', 'uol.com.br': 'UOL',
   'estadao.com.br': 'Estadão', 'r7.com': 'R7', 'ebc.com.br': 'Agência Brasil', 'gazetadopovo.com.br': 'Gazeta do Povo', 'poder360.com.br': 'Poder360', 'cnnbrasil.com.br': 'CNN Brasil',
   'metropoles.com': 'Metrópoles', 'infomoney.com.br': 'InfoMoney', 'jota.info': 'JOTA', 'conjur.com.br': 'ConJur', 'exame.com': 'Exame', 'abril.com.br': 'Veja', 'terra.com.br': 'Terra',
-  'correiobraziliense.com.br': 'Correio Braziliense', 'bbc.com': 'BBC', 'camara.leg.br': 'Câmara', 'senado.leg.br': 'Senado', 'stf.jus.br': 'STF', 'in.gov.br': 'Diário Oficial', 'planalto.gov.br': 'Planalto' };
+  'correiobraziliense.com.br': 'Correio Braziliense', 'bbc.com': 'BBC', 'camara.leg.br': 'Câmara', 'senado.leg.br': 'Senado', 'stf.jus.br': 'STF', 'in.gov.br': 'Diário Oficial', 'planalto.gov.br': 'Planalto', 'gov.br': 'site do governo federal' };
 // sites oficiais (fonte primária)
 const OFICIAIS = ['in.gov.br', 'gov.br', 'planalto.gov.br', 'camara.leg.br', 'senado.leg.br', 'congressonacional.leg.br', 'stf.jus.br', 'stj.jus.br', 'tse.jus.br', 'tcu.gov.br', 'bcb.gov.br', 'cnj.jus.br'];
 
@@ -213,6 +213,7 @@ async function coletar(memoria) {
         if (veiculo && titulo.endsWith(' - ' + veiculo)) titulo = titulo.slice(0, -(veiculo.length + 3)).trim();
         if (!veiculo) veiculo = f.nome;
         if (!titulo || !link || isNaN(data) || data < limite) continue;
+        if (/^(instagram|facebook|x|twitter|youtube|tiktok|threads|linkedin|kwai)(\.com)?$/i.test(veiculo.trim())) continue;   // rede social não é veículo
         todas.push({ titulo, link, data, veiculo, chave: chave(titulo) });
       }
     } catch (e) { falhas.push(f.nome); }
@@ -321,26 +322,32 @@ function grupoVeiculo(d) {
 }
 function nomeVeiculo(d) {
   d = String(d || '').replace(/^www\d*\./, '');
-  return NOMES_VEICULO[d] || NOMES_VEICULO[grupoVeiculo(d)] || grupoVeiculo(d).replace(/\.(com|org|net|gov|jus|leg|info)(\.br)?$|\.br$/, '');
+  return NOMES_VEICULO[d] || NOMES_VEICULO[grupoVeiculo(d)] || grupoVeiculo(d);
 }
+const CONHECIDOS = new Set(Object.values(NOMES_VEICULO));
 function aplicarRegras(c, materias) {
   const porN = new Map(materias.map(m => [m.n, m])); const ajustes = [];
   // texto de agência republicado em vários sites conta como 1 veículo só
   const assinatura = m => { const t = norm(m.trecho || '').slice(0, 120); return t.length >= 60 ? t : ''; };
+  const tituloIgual = m => { const t = norm(m.titulo || '').slice(0, 50); return t.length >= 30 ? 'T:' + t : ''; };
   c.afirmacoes = c.afirmacoes || [];
   for (const a of c.afirmacoes) {
     a.fontes = [...new Set((a.fontes || []).filter(n => porN.has(n)))];
     const grupos = new Set(); const textos = new Map();
     for (const n of a.fontes) {
-      const m = porN.get(n); let g = grupoVeiculo(m.dominio); const t = assinatura(m);
-      if (t && textos.has(t)) g = textos.get(t); else if (t) textos.set(t, g);
+      const m = porN.get(n); let g = grupoVeiculo(m.dominio);
+      const iguais = [assinatura(m), tituloIgual(m)].filter(Boolean);
+      const ja = iguais.find(t => textos.has(t));
+      if (ja) g = textos.get(ja);
+      for (const t of iguais) if (!textos.has(t)) textos.set(t, g);
       grupos.add(g);
     }
     const veiculos = grupos.size;
     const oficial = a.fontes.some(n => porN.get(n).oficial);   // fonte oficial confirma sozinha
     if (a.status === 'CONFIRMADO' && veiculos < 2 && !oficial) { a.status = veiculos === 1 ? 'FONTE ÚNICA' : 'NÃO ENCONTRADO'; ajustes.push('rebaixei "' + a.texto.slice(0, 50) + '…" (só ' + veiculos + ' veículo independente)'); }
     if (a.status === 'FONTE ÚNICA' && veiculos === 0) a.status = 'NÃO ENCONTRADO';
-    a.veiculos = [...new Set(a.fontes.map(n => nomeVeiculo(porN.get(n).dominio)))];
+    // veículos conhecidos primeiro (são os que a IA deve citar no texto)
+    a.veiculos = [...new Set(a.fontes.map(n => nomeVeiculo(porN.get(n).dominio)))].sort((x, y) => CONHECIDOS.has(y) - CONHECIDOS.has(x));
   }
   const confirmadas = c.afirmacoes.filter(a => a.status === 'CONFIRMADO').length;
   if (!confirmadas && c.veredito === 'PASSA') {
@@ -612,6 +619,12 @@ function travasExtras(p, k, c, alertas) {
   if (fora.length) alertas.push('número que não está nos fatos checados: ' + fora.join(', ') + ' (use só números dos fatos, sem arredondar)');
   const extenso = escritos.map(t => norm(t).match(POR_EXTENSO)).filter(Boolean).map(m => m[0]);
   if (extenso.length) alertas.push('número por extenso no texto escrito ("' + [...new Set(extenso)].join('", "') + '"): na tela, nos slides e na legenda use algarismos');
+  // "segundo o g1" só vale se o g1 estiver entre os veículos da checagem
+  const checados = new Set(c.afirmacoes.flatMap(a => a.veiculos || []).map(norm));
+  const errados = new Set();
+  for (const t of escritos.concat(falas)) for (const m of String(t).matchAll(/segundo (?:o|a|os|as)\s+([^.;:\n]{2,60})/gi))
+    for (const nome of m[1].split(/,| e /)) { const v = [...CONHECIDOS].find(k => norm(k) === norm(nome.replace(/^\s*(o|a|os|as)\s+/i, ''))); if (v && !checados.has(norm(v))) errados.add(v); }
+  if (errados.size) alertas.push('atribui fato a veículo que não está na checagem: ' + [...errados].join(', ') + ' (cite só veículos da lista dos fatos)');
   const jg = JARGAO.filter(j => escritos.concat(falas).some(t => norm(t).includes(j)));
   if (jg.length) alertas.push('jargão no texto público: ' + jg.join(', ') + ' (fale como o povo na fila do pão)');
 }

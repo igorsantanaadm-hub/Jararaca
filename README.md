@@ -1,4 +1,4 @@
-# 🐍 Robô Jararaca (v2.6)
+# 🐍 Robô Jararaca (v2.7)
 
 Todo dia às 7h (horário de Brasília) o robô faz isto:
 

@@ -80,7 +80,7 @@ t('citação: literal é conferida com o Manual e entra na legenda final', () =>
 });
 t('veículos pelo nome; rodapé com a data da notícia; citação vazia vira "nenhuma"', () => {
   assert.strictEqual(r.nomeVeiculo('g1.globo.com'), 'g1'); assert.strictEqual(r.nomeVeiculo('oglobo.globo.com'), 'O Globo');
-  assert.strictEqual(r.nomeVeiculo('agenciabrasil.ebc.com.br'), 'Agência Brasil'); assert.strictEqual(r.nomeVeiculo('noticias.r7.com'), 'R7'); assert.strictEqual(r.nomeVeiculo('sitenovo.com.br'), 'sitenovo');
+  assert.strictEqual(r.nomeVeiculo('agenciabrasil.ebc.com.br'), 'Agência Brasil'); assert.strictEqual(r.nomeVeiculo('noticias.r7.com'), 'R7'); assert.strictEqual(r.nomeVeiculo('sitenovo.com.br'), 'sitenovo.com.br');
   const p = { noticia: { titulo: 'x', veiculo: 'ES Brasil', data: Date.UTC(2026, 10, 10, 15) } };
   assert.strictEqual(r.rodape(p, { afirmacoes: [{ veiculos: ['g1', 'Estadão', 'R7', 'Folha'] }] }), 'Fonte: g1, Estadão e R7, 10/11/2026');
   const img = Object.assign({}, reel, { formato: 'imagem' });
@@ -93,5 +93,18 @@ t('busca: número sozinho não liga assuntos; matéria estrangeira é descartada
   assert.strictEqual(r.emPortugues('Democrats block Trump\'s 1.5 trillion defense budget as the deadline nears in December'), false);
   assert.strictEqual(r.emPortugues('El gobierno de Brasil negocia con el Congreso un ajuste fiscal para 2027 sobre el gasto'), false);
   assert.strictEqual(r.emPortugues('Governo acerta com Congresso pacote de ajuste fiscal que pode chegar a R$ 80 bilhões em 2027'), true);
+});
+t('matéria republicada com o mesmo título conta como 1; atribuição a veículo fora da checagem gera alerta', () => {
+  const tit = 'Ana Elisa critica auxílio iPhone no Senado e diz: não é culpa do Lula';
+  const mats = [{ n: 1, dominio: 'metropoles.com', titulo: tit }, { n: 2, dominio: 'diariodorn.com.br', titulo: tit }, { n: 3, dominio: 'bnews.com.br', titulo: 'Ana Elisa questiona gasto do Senado com iPhones e cobra fim de auxílio' }];
+  const c = r.aplicarRegras({ afirmacoes: [{ texto: 'a', status: 'CONFIRMADO', fontes: [1, 2] }, { texto: 'b', status: 'CONFIRMADO', fontes: [1, 2, 3] }], veredito: 'PASSA' }, mats);
+  assert.strictEqual(c.afirmacoes[0].status, 'FONTE ÚNICA'); assert.strictEqual(c.afirmacoes[1].status, 'CONFIRMADO');
+  assert.deepStrictEqual(c.afirmacoes[1].veiculos, ['Metrópoles', 'diariodorn.com.br', 'bnews.com.br']);
+  const img = Object.assign({}, reel, { formato: 'imagem' });
+  const c1 = { afirmacoes: [{ texto: 'Prefeito autorizou show por R$ 320 mil', status: 'CONFIRMADO', fontes: [1, 2], veiculos: ['Gazeta do Povo', 'UOL'] }], status_atual: 'EM VIGOR' };
+  const k = Object.assign(base(), { manchete: 'Corte pra você, show pra eles', legenda: 'Segundo o g1 e a Gazeta do Povo, o show custou R$ 320 mil.' });
+  assert.ok(/não está na checagem: g1/.test(r.travas(img, k, c1).alertas.join()));
+  k.legenda = 'Segundo a Gazeta do Povo e o UOL, o show custou R$ 320 mil. Segundo a AGU, tudo certo.';
+  assert.deepStrictEqual(r.travas(img, k, c1).alertas, []);
 });
 console.log('\n' + n + ' testes passaram.');
