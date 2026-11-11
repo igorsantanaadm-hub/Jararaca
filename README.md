@@ -1,14 +1,14 @@
-# 🐍 Robô Jararaca
+# 🐍 Robô Jararaca (v2.4)
 
 Todo dia às 7h (horário de Brasília) o robô faz isto:
 
 1. Lê as notícias.
-2. Escolhe as melhores pautas.
+2. Dá nota para as manchetes e escolhe as melhores pautas (sem repetir assunto já entregue).
 3. Pesquisa cada pauta (Tavily).
-4. Checa os fatos (Gemini + regras no código).
-5. Escreve o conteúdo.
-6. Aplica as travas.
-7. Manda tudo para o Telegram.
+4. Checa os fatos (Gemini + regras no código) e procura o ato no site oficial.
+5. Escreve o conteúdo no formato escolhido (Reel, carrossel ou imagem).
+6. Passa pelo revisor e pelas travas; corrige e revisa de novo, se precisar.
+7. Manda tudo para o Telegram, com o parecer.
 
 **Nada é publicado automaticamente.** Tudo passa por aprovação humana.
 
@@ -19,7 +19,9 @@ Todo dia às 7h (horário de Brasília) o robô faz isto:
 | `config.yml` | Configurações: modelo, nº de pautas, fontes, palavras proibidas | ✅ Sim |
 | `manual.txt` | Manual Jararaca resumido (31 citações literais + regras) | Só se o Manual mudar |
 | `memoria.json` | Pautas já usadas (o robô atualiza sozinho) | ❌ Não |
-| `robo/` | O código do robô | ❌ Não |
+| `robo/diario.js` | O código do robô | ❌ Não |
+| `robo/prompts.js` | As instruções que a IA recebe | Com cuidado |
+| `robo/teste.js` | Testes das regras (rodam antes do robô) | ❌ Não |
 | `.github/workflows/diario.yml` | O horário (`cron`) e os passos | Só o horário |
 
 ## Segredos (Settings → Secrets and variables → Actions)
@@ -32,5 +34,20 @@ Todo dia às 7h (horário de Brasília) o robô faz isto:
 ## Uso
 
 - **Rodar na hora:** aba **Actions** → **Jararaca Diário** → **Run workflow**.
-- **Deu erro:** chega um aviso no Telegram e um e-mail do GitHub. Abra a aba Actions, clique na execução com ❌ e veja o passo que falhou.
-- **Mudar o horário:** em `.github/workflows/diario.yml`, a linha `cron: '0 10 * * *'` está em UTC. Brasília = UTC − 3, então 7h = `0 10`, 8h = `0 11`, 6h = `0 9`.
+- **O robô não roda mais sozinho quando você publica uma alteração.** Só no horário ou pelo botão acima (assim não gasta créditos nem queima pautas à toa).
+- **Deu erro:** chega um aviso no Telegram e um e-mail do GitHub. Abra a aba Actions, clique na execução com ❌ e veja o passo que falhou. Se o passo for "Testar as regras", uma alteração no código quebrou uma regra.
+- **Mudar o horário:** em `.github/workflows/diario.yml`, a linha `cron: '7 10 * * *'` está em UTC (minuto e hora). Brasília = UTC − 3, então 7h07 = `7 10`, 8h07 = `7 11`, 6h07 = `7 9`.
+
+## Como a memória funciona
+
+- Pauta **entregue**: a manchete e o assunto ficam bloqueados por `memoria_dias` (5 dias).
+- Pauta **barrada na checagem**: só a manchete fica de fora, por `barradas_horas` (20 horas). No dia seguinte ela pode voltar, se já houver uma 2ª fonte.
+- **Erro técnico** (IA ou busca fora do ar): nada é guardado.
+
+## Regras principais das travas
+
+- CONFIRMADO = 2 veículos independentes (sites do mesmo grupo contam como 1) ou 1 fonte oficial.
+- Se a checagem diz NÃO PUBLICAR, o código respeita.
+- Número escrito (tela, slides, legenda) só em algarismos e só se estiver nos fatos. Na fala do Reel, por extenso.
+- Reel de 20 a 60 s; carrossel de 5 a 10 slides; imagem com título de até ~8 palavras.
+- Sem foto de político. Reel com trecho real de fala só se `permitir_reel_trecho: true` no `config.yml`.

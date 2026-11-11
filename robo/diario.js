@@ -1,7 +1,7 @@
-// 🐍 Robô diário do Jararaca — v2.3
+// 🐍 Robô diário do Jararaca — v2.4
 // Fluxo: notícias → triagem (nota por manchete) → 8 candidatas de assuntos diferentes
 //        → para cada uma, até aprovar 2: pesquisa (Tavily) → checagem → busca dirigida dos fatos fracos
-//        → rechecagem → ato oficial conferido → texto → revisor → travas + correção → Telegram.
+//        → rechecagem → ato oficial conferido → texto → revisor → travas + correção → 2ª revisão → Telegram.
 // Nada é publicado: tudo vai para aprovação humana.
 const fs = require('fs');
 const path = require('path');
@@ -18,6 +18,7 @@ const CITACOES = (MANUAL.split('CITAÇÕES LITERAIS PERMITIDAS')[1] || '').split
 const LINHAS = ['liberal clássico', 'minarquista', 'libertário', 'ancap'];
 const FORMATOS = { reel_trecho: '🎬 Reel com trecho real (você encaixa o trecho)', reel_narrado: '🎙️ Reel narrado', carrossel: '🗂️ Carrossel', imagem: '🖼️ Imagem única' };
 const STATUS = ['CONFIRMADO', 'FONTE ÚNICA', 'DIVERGENTE', 'NÃO ENCONTRADO', 'OPINIÃO'];
+const STATUS_ATUAL = ['EM VIGOR', 'AINDA NÃO VALE', 'REVERTIDO OU SUSPENSO', 'NÃO DÁ PARA SABER'];
 const ICONE = { 'CONFIRMADO': '✅', 'FONTE ÚNICA': '🟡', 'DIVERGENTE': '⚠️', 'NÃO ENCONTRADO': '❔', 'OPINIÃO': '💭' };
 // redes sociais e agregadores não contam como veículo de imprensa
 const FORA_DA_BUSCA = ['tavily.com', 'instagram.com', 'facebook.com', 'fb.com', 'reddit.com', 'x.com', 'twitter.com', 'tiktok.com', 'youtube.com', 'threads.net', 'threads.com', 'linkedin.com', 'kwai.com', 'pinterest.com', 'telegram.me', 't.me', 'whatsapp.com', 'news.google.com', 'msn.com'];
@@ -43,16 +44,24 @@ const VAZIAS = new Set(('para pela pelo pelos pelas com sem sobre entre apos ant
   // palavras genéricas da política: sozinhas não identificam um assunto
   'camara senado congresso aprova aprovou aprovam aprovado aprovada projeto projetos proposta ministro ministra ministerio presidente lula ' +
   'decide decidiu decisao medida plenario deputado deputados senador senadores partido estado estados municipio prefeitura publica publico ' +
-  'reais milhoes milhao bilhoes bilhao sobe sobem subiu aumenta aumentou eleva elevou reduz reduziu contra agora pais cento valor').split(' '));
+  'reais milhoes milhao bilhoes bilhao sobe sobem subiu aumenta aumentou eleva elevou reduz reduziu contra agora pais cento valor ' +
+  // palavras curtas (a partir de 3 letras entram na comparação, para não perder STF, SUS, IPI, aço, Pix)
+  'por ate nao sim seu sua seus suas ele ela eles elas ano dia mes lei leis via tambem depois antes durante desde mil').split(' '));
 // radical: as 5 primeiras letras (importação = importados = importar)
-const chaves = t => new Set(norm(t).split(' ').filter(w => w.length >= 4 && !VAZIAS.has(w)).map(w => w.slice(0, 5)));
+const chaves = t => new Set(norm(t).split(' ').filter(w => w.length >= 3 && !VAZIAS.has(w)).map(w => w.slice(0, 5)));
 const emComum = (a, b) => { let n = 0; for (const w of a) if (b.has(w)) n++; return n; };
 // dois textos falam do mesmo assunto?
+// Palavras do dia a dia do perfil (imposto, aumento, gasto…) não identificam um assunto sozinhas:
+// "aumento de imposto sobre pneus" e "aumento de imposto sobre bets" são pautas diferentes.
+const GENERICOS = new Set('impos aumen anunc tribu aliqu taxa taxac gasto corte verba mudan muda cria criar'.split(' '));
 function mesmoAssunto(a, b) {
-  const ka = a instanceof Set ? a : chaves(a), kb = b instanceof Set ? b : chaves(b);
+  const esp = k => new Set([...(k instanceof Set ? k : chaves(k))].filter(w => !GENERICOS.has(w)));
+  const ka = esp(a), kb = esp(b);
   const n = emComum(ka, kb), menor = Math.min(ka.size, kb.size) || 1;
-  return n >= 3 || (n >= 2 && n / menor >= 0.6);
+  return n >= 4 || (n >= 3 && n / menor >= 0.6) || (n >= 2 && n === menor);
 }
+// formatos que o robô pode escolher (reel com trecho real só se o config permitir)
+const formatosPermitidos = () => Object.keys(FORMATOS).filter(f => f !== 'reel_trecho' || cfg.permitir_reel_trecho === true);
 
 async function buscar(url, opcoes = {}, tempo = 60000) {
   const c = new AbortController(); const t = setTimeout(() => c.abort(), tempo);
@@ -65,8 +74,13 @@ function salvarMemoria(m) {
   const limite = Date.now() - (cfg.memoria_dias || 5) * 86400000;
   for (const k of Object.keys(m)) if (!k.startsWith('_') && m[k] < limite) delete m[k];
   m._temas = (m._temas || []).filter(t => t.ts >= limite);
+  const limiteBarradas = Date.now() - (cfg.barradas_horas || 20) * 3600000;
+  for (const k of Object.keys(m._barradas || {})) if (m._barradas[k] < limiteBarradas) delete m._barradas[k];
   fs.writeFileSync(ARQ_MEMORIA, JSON.stringify(m, null, 2) + '\n');
 }
+// pauta barrada na checagem: só a manchete fica de fora, e por poucas horas (amanhã pode já ter a 2ª fonte)
+function lembrarBarrada(memoria, p) { memoria._barradas = Object.assign({}, memoria._barradas, { [p.noticia.chave]: Date.now() }); }
+// pauta ENTREGUE: a manchete e o assunto ficam bloqueados por memoria_dias
 function lembrar(memoria, p) {
   memoria[p.noticia.chave] = Date.now();
   memoria._temas = (memoria._temas || []).concat([{ t: p.titulo_curto + ' (' + p.noticia.titulo + ') ' + (p.noticia.assunto || ''), ts: Date.now() }]);
@@ -96,7 +110,7 @@ async function telegram(texto) {
 }
 
 // ------------------------------------------------------------------ Gemini
-async function gemini(sistema, pedido, schema, temperatura, rotulo) {
+async function gemini(sistema, pedido, schema, temperatura, rotulo, modelo) {
   const body = {
     systemInstruction: { parts: [{ text: sistema }] },
     contents: [{ role: 'user', parts: [{ text: pedido }] }],
@@ -108,7 +122,7 @@ async function gemini(sistema, pedido, schema, temperatura, rotulo) {
     CONTA.gemini++;
     let r;
     try {
-      r = await buscar('https://generativelanguage.googleapis.com/v1beta/models/' + cfg.modelo + ':generateContent', {
+      r = await buscar('https://generativelanguage.googleapis.com/v1beta/models/' + (modelo || cfg.modelo) + ':generateContent', {
         method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': segredo('GEMINI_API_KEY') }, body: JSON.stringify(body)
       }, 300000);
     } catch (e) { ultimo = 'sem conexão/tempo esgotado (' + e.message + ')'; await dormir(20000 * t); continue; }
@@ -192,6 +206,7 @@ async function coletar(memoria) {
   const vistos = new Set(); const candidatos = []; let repetidas = 0;
   for (const n of todas) {
     if (vistos.has(n.chave) || memoria[n.chave]) continue;
+    if (((memoria._barradas || {})[n.chave] || 0) > Date.now() - (cfg.barradas_horas || 20) * 3600000) continue;
     vistos.add(n.chave);
     const k = chaves(n.titulo);
     if (usados.some(u => mesmoAssunto(k, u))) { repetidas++; continue; }
@@ -208,17 +223,18 @@ async function triagem(candidatos, memoria) {
   const usados = ((memoria && memoria._temas) || []).map(t => chaves(t.t));
   const schema = { type: 'OBJECT', properties: { itens: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
     id: { type: 'INTEGER' }, nota: { type: 'INTEGER' }, assunto: { type: 'STRING' } }, required: ['id', 'nota', 'assunto'] } } }, required: ['itens'] };
-  const notas = new Map();
+  const notas = new Map(); let lotes = 0, falhas = 0;
   const lote = 50;
   for (let i = 0; i < candidatos.length; i += lote) {
-    const parte = candidatos.slice(i, i + lote);
+    const parte = candidatos.slice(i, i + lote); lotes++;
     const lista = parte.map(c => '[' + c.id + '] (' + c.veiculo + ') ' + c.titulo).join('\n');
     try {
       const jaUsados = ((memoria && memoria._temas) || []).map(t => '- ' + t.t).join('\n');
       const r = await gemini(P.SYS_TRIAGEM, (jaUsados ? 'ASSUNTOS JÁ PUBLICADOS NOS ÚLTIMOS DIAS (dê nota 0 a qualquer manchete sobre o mesmo fato, mesmo com outras palavras):\n' + jaUsados + '\n\n' : '') + 'MANCHETES:\n' + lista, schema, 0.2, 'Triagem ' + (i / lote + 1));
       for (const x of (r.itens || [])) if (parte.some(c => c.id === Number(x.id))) notas.set(Number(x.id), { nota: Number(x.nota) || 0, assunto: x.assunto || '' });
-    } catch (e) { log('triagem do lote', i / lote + 1, 'falhou:', e.message); }
+    } catch (e) { falhas++; log('triagem do lote', i / lote + 1, 'falhou:', e.message); }
   }
+  if (lotes && falhas === lotes) throw new Error('a triagem falhou em todos os lotes (a IA não respondeu). Não é falta de pauta: rode de novo mais tarde.');
   // ordena por nota e fica com 1 manchete por assunto
   const ordenadas = candidatos.filter(c => notas.has(c.id)).map(c => Object.assign(c, notas.get(c.id)))
     .filter(c => c.nota >= 5).sort((a, b) => b.nota - a.nota || b.data - a.data);
@@ -237,12 +253,12 @@ async function prepararPautas(lista) {
   if (!lista.length) return [];
   const schema = { type: 'OBJECT', properties: { pautas: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
     id: { type: 'INTEGER' }, titulo_curto: { type: 'STRING' }, tema_manual: { type: 'STRING' },
-    formato: { type: 'STRING', enum: Object.keys(FORMATOS) }, busca: { type: 'STRING' }, foto: { type: 'STRING' }
-  }, required: ['id', 'titulo_curto', 'tema_manual', 'formato', 'busca', 'foto'] } } }, required: ['pautas'] };
-  const r = await gemini(P.SYS_PAUTA, 'PAUTAS ESCOLHIDAS:\n' + lista.map(c => '[' + c.id + '] (' + c.veiculo + ') ' + c.titulo).join('\n'), schema, 0.4, 'Preparar pautas');
+    formato: { type: 'STRING', enum: formatosPermitidos() }, formato_motivo: { type: 'STRING' }, segundo_formato: { type: 'STRING' }, busca: { type: 'STRING' }
+  }, required: ['id', 'titulo_curto', 'tema_manual', 'formato', 'formato_motivo', 'segundo_formato', 'busca'] } } }, required: ['pautas'] };
+  const r = await gemini(P.SYS_PAUTA, 'FORMATOS PERMITIDOS: ' + formatosPermitidos().join(', ') + '\n\nPAUTAS ESCOLHIDAS:\n' + lista.map(c => '[' + c.id + '] (' + c.veiculo + ') ' + c.titulo).join('\n'), schema, 0.4, 'Preparar pautas');
   const porId = new Map((r.pautas || []).map(p => [Number(p.id), p]));
   return lista.map(c => {
-    const p = porId.get(c.id) || { titulo_curto: c.assunto || c.titulo, tema_manual: '', formato: 'carrossel', busca: c.titulo, foto: '' };
+    const p = porId.get(c.id) || { titulo_curto: c.assunto || c.titulo, tema_manual: '', formato: 'carrossel', formato_motivo: '', segundo_formato: '', busca: c.titulo };
     return Object.assign({}, p, { id: c.id, nota: c.nota, noticia: c });
   });
 }
@@ -273,32 +289,45 @@ async function checar(p, materias) {
       fontes: { type: 'ARRAY', items: { type: 'INTEGER' } } }, required: ['texto', 'status', 'fontes'] } },
     envolve_politico: { type: 'BOOLEAN' }, lado_a: { type: 'STRING' }, lado_b: { type: 'STRING' },
     ato_oficial: { type: 'STRING' }, consulta_oficial: { type: 'STRING' },
+    status_atual: { type: 'STRING', enum: STATUS_ATUAL }, revisar_vespera: { type: 'STRING' }, nao_da_para_afirmar: { type: 'STRING' },
     falta: { type: 'STRING' }, veredito: { type: 'STRING', enum: ['PASSA', 'NÃO PUBLICAR'] }, motivo: { type: 'STRING' }
-  }, required: ['afirmacoes', 'envolve_politico', 'lado_a', 'lado_b', 'ato_oficial', 'consulta_oficial', 'falta', 'veredito', 'motivo'] };
+  }, required: ['afirmacoes', 'envolve_politico', 'lado_a', 'lado_b', 'ato_oficial', 'consulta_oficial', 'status_atual', 'revisar_vespera', 'nao_da_para_afirmar', 'falta', 'veredito', 'motivo'] };
   const c = await gemini(P.SYS_CHECA, 'PAUTA: ' + p.noticia.titulo + ' (' + p.noticia.veiculo + ')\nAssunto: ' + p.titulo_curto + '\n\nMATÉRIAS ENCONTRADAS:\n' + texto, schema, 0.1, 'Checagem');
   return aplicarRegras(c, materias);
 }
 // regras no código (não confia só na IA)
+// grupo do veículo: g1.globo.com e oglobo.globo.com = globo.com; noticias.uol.com.br e economia.uol.com.br = uol.com.br
+function grupoVeiculo(d) {
+  const p = String(d || '').split('.');
+  if (p.length >= 3 && p[p.length - 1].length === 2 && /^(com|org|net|gov|jus|leg|edu|mil|art|blog|tv)$/.test(p[p.length - 2])) return p.slice(-3).join('.');
+  return p.slice(-2).join('.');
+}
 function aplicarRegras(c, materias) {
-  const dom = new Map(materias.map(m => [m.n, m.dominio])); const ajustes = [];
+  const porN = new Map(materias.map(m => [m.n, m])); const ajustes = [];
   const nomeVeiculo = d => String(d || '').replace(/^(www\d*|m|noticias|economia|politica)\./, '').replace(/\.(com|org|net|gov|jus|leg)(\.br)?$|\.br$/, '');
+  // texto de agência republicado em vários sites conta como 1 veículo só
+  const assinatura = m => { const t = norm(m.trecho || '').slice(0, 120); return t.length >= 60 ? t : ''; };
   c.afirmacoes = c.afirmacoes || [];
   for (const a of c.afirmacoes) {
-    a.fontes = [...new Set((a.fontes || []).filter(n => dom.has(n)))];
-    const veiculos = new Set(a.fontes.map(n => dom.get(n))).size;
-    if (a.status === 'CONFIRMADO' && veiculos < 2) { a.status = veiculos === 1 ? 'FONTE ÚNICA' : 'NÃO ENCONTRADO'; ajustes.push('rebaixei "' + a.texto.slice(0, 50) + '…" (só ' + veiculos + ' veículo)'); }
+    a.fontes = [...new Set((a.fontes || []).filter(n => porN.has(n)))];
+    const grupos = new Set(); const textos = new Map();
+    for (const n of a.fontes) {
+      const m = porN.get(n); let g = grupoVeiculo(m.dominio); const t = assinatura(m);
+      if (t && textos.has(t)) g = textos.get(t); else if (t) textos.set(t, g);
+      grupos.add(g);
+    }
+    const veiculos = grupos.size;
+    const oficial = a.fontes.some(n => porN.get(n).oficial);   // fonte oficial confirma sozinha
+    if (a.status === 'CONFIRMADO' && veiculos < 2 && !oficial) { a.status = veiculos === 1 ? 'FONTE ÚNICA' : 'NÃO ENCONTRADO'; ajustes.push('rebaixei "' + a.texto.slice(0, 50) + '…" (só ' + veiculos + ' veículo independente)'); }
     if (a.status === 'FONTE ÚNICA' && veiculos === 0) a.status = 'NÃO ENCONTRADO';
-    a.veiculos = [...new Set(a.fontes.map(n => nomeVeiculo(dom.get(n))))];
+    a.veiculos = [...new Set(a.fontes.map(n => nomeVeiculo(porN.get(n).dominio)))];
   }
   const confirmadas = c.afirmacoes.filter(a => a.status === 'CONFIRMADO').length;
   if (!confirmadas && c.veredito === 'PASSA') {
     c.veredito = 'NÃO PUBLICAR'; c.motivo = 'Nenhuma afirmação confirmada por 2 veículos. ' + (c.motivo || ''); ajustes.push('veredito trocado para NÃO PUBLICAR');
   }
+  // o veto da IA (NÃO PUBLICAR) é sempre respeitado: o código só endurece, nunca afrouxa
   const central = c.afirmacoes[0];
-  if (c.veredito === 'NÃO PUBLICAR' && central && central.status === 'CONFIRMADO' && confirmadas >= 2) {
-    ajustes.push('a IA sugeriu NÃO PUBLICAR ("' + String(c.motivo || '').slice(0, 120) + '"), mas o fato central está confirmado: segue para o texto — avalie o motivo');
-    c.veredito = 'PASSA';
-  }
   if (c.veredito === 'PASSA' && central && central.status !== 'CONFIRMADO' && confirmadas < 2) {
     c.veredito = 'NÃO PUBLICAR'; c.motivo = 'O fato central não foi confirmado por 2 veículos. ' + (c.motivo || ''); ajustes.push('veredito trocado para NÃO PUBLICAR (fato central sem confirmação)');
   }
@@ -345,24 +374,33 @@ async function acharOficial(p, c) {
 }
 
 // ------------------------------------------------------------------ 5. texto
+const documentado = x => !!String(x || '').trim() && !/n[aã]o documentado/i.test(x);
+const temLadoAB = c => !!c.envolve_politico && documentado(c.lado_a) && documentado(c.lado_b);
 const listaFatos = c => c.afirmacoes.map(a => '- [' + a.status + '] ' + String(a.texto).replace(/\s*\[\d+\]/g, '') + ((a.veiculos || []).length ? ' (veículos: ' + a.veiculos.join(', ') + ')' : '')).join('\n')
   + (c.ato_oficial ? '\nAto oficial: ' + c.ato_oficial : '')
+  + (c.status_atual ? '\nStatus atual da medida: ' + c.status_atual : '')
   + (c.envolve_politico ? '\nLado A: ' + c.lado_a + '\nLado B: ' + c.lado_b : '');
 const ehReel = p => p.formato === 'reel_trecho' || p.formato === 'reel_narrado';
+const INCOERENCIA = ['não se aplica', 'discurso x prática', 'meios x fins', 'contradição doutrinária'];
 function schemaConteudo(p) {
   const schema = { type: 'OBJECT', properties: {
     linha: { type: 'STRING', enum: LINHAS }, linha_motivo: { type: 'STRING' },
-    principio: { type: 'STRING' }, contra: { type: 'STRING' }, rebatida: { type: 'STRING' }, evitar: { type: 'STRING' },
+    principio: { type: 'STRING' }, divergencia: { type: 'STRING' }, contra: { type: 'STRING' }, rebatida: { type: 'STRING' }, evitar: { type: 'STRING' },
+    aviso_angulo: { type: 'STRING' },
+    incoerencia_tipo: { type: 'STRING', enum: INCOERENCIA }, flagrante_factual: { type: 'STRING' }, flagrante_ironico: { type: 'STRING' },
     gancho: { type: 'STRING' }, ganchos_alternativos: { type: 'ARRAY', items: { type: 'STRING' } },
-    roteiro: { type: 'ARRAY', items: { type: 'OBJECT', properties: { tempo: { type: 'STRING' }, fala: { type: 'STRING' }, tela: { type: 'STRING' } }, required: ['tempo', 'fala', 'tela'] } },
-    slides: { type: 'ARRAY', items: { type: 'OBJECT', properties: { titulo: { type: 'STRING' }, texto: { type: 'STRING' } }, required: ['titulo', 'texto'] } },
-    manchete: { type: 'STRING' }, subtitulo: { type: 'STRING' }, legenda: { type: 'STRING' }, story: { type: 'STRING' },
+    roteiro: { type: 'ARRAY', items: { type: 'OBJECT', properties: { tempo: { type: 'STRING' }, fala: { type: 'STRING' }, tela: { type: 'STRING' }, visual: { type: 'STRING' } }, required: ['tempo', 'fala', 'tela', 'visual'] } },
+    slides: { type: 'ARRAY', items: { type: 'OBJECT', properties: { titulo: { type: 'STRING' }, texto: { type: 'STRING' }, visual: { type: 'STRING' } }, required: ['titulo', 'texto', 'visual'] } },
+    manchete: { type: 'STRING' }, subtitulo: { type: 'STRING' }, nota_visual: { type: 'STRING' },
+    legenda: { type: 'STRING' }, cta: { type: 'STRING' }, fonte_rodape: { type: 'STRING' },
+    story: { type: 'STRING' }, enquete: { type: 'ARRAY', items: { type: 'STRING' } },
     citacao_tipo: { type: 'STRING', enum: ['literal', 'parafrase', 'nenhuma'] }, citacao: { type: 'STRING' },
     veredito: { type: 'STRING', enum: ['APROVÁVEL', 'AJUSTAR', 'NÃO PUBLICAR'] }, veredito_motivo: { type: 'STRING' }
-  }, required: ['linha', 'linha_motivo', 'principio', 'contra', 'rebatida', 'evitar', 'gancho', 'ganchos_alternativos', 'legenda', 'story', 'citacao_tipo', 'citacao', 'veredito', 'veredito_motivo'] };
+  }, required: ['linha', 'linha_motivo', 'principio', 'divergencia', 'contra', 'rebatida', 'evitar', 'incoerencia_tipo', 'gancho', 'ganchos_alternativos',
+    'legenda', 'cta', 'fonte_rodape', 'story', 'enquete', 'citacao_tipo', 'citacao', 'veredito', 'veredito_motivo'] };
   if (ehReel(p)) { schema.required.push('roteiro'); schema.properties.roteiro.minItems = 4; }
-  else if (p.formato === 'carrossel') { schema.required.push('slides'); schema.properties.slides.minItems = 4; schema.properties.slides.maxItems = 6; }
-  else schema.required.push('manchete');
+  else if (p.formato === 'carrossel') { schema.required.push('slides'); schema.properties.slides.minItems = 5; schema.properties.slides.maxItems = 10; }
+  else schema.required.push('manchete', 'nota_visual');
   return schema;
 }
 const SISTEMA_TEXTO = () => P.SYS_CONTEUDO + '\n\n=== MANUAL JARARACA ===\n' + MANUAL;
@@ -381,50 +419,57 @@ function temaDaPauta(p) {
   const extra = melhor && (MANUAL.split('OBJEÇÕES EXTRAS')[1] || '').split('\n').find(l => l.startsWith(melhor + ' '));
   return linha ? linha + (extra ? '\nObjeções extras: ' + extra : '') : '';
 }
+const pedeFormato = p => ehReel(p) ? "o 'roteiro' (4 a 10 blocos)" : p.formato === 'carrossel' ? "os 'slides' (5 a 10 telas)" : "a 'manchete' e a 'nota_visual'";
 async function escrever(p, c) {
   const schema = schemaConteudo(p);
   const tema = temaDaPauta(p);
   const pedido = 'FORMATO: ' + p.formato + '\nPAUTA: ' + p.titulo_curto + ' — ' + p.noticia.titulo + '\nTema do manual sugerido: ' + p.tema_manual
     + (tema ? '\n\nTEMA DO MANUAL MAIS PRÓXIMO (use o princípio, a objeção e o erro DESTE tema, escolhendo a objeção que mais combina com o caso; só troque de tema se outro for claramente melhor):\n' + tema : '')
-    + '\n\nFATOS CHECADOS:\n' + listaFatos(c) + '\nFalta confirmar: ' + (c.falta || 'nada');
-  const completo = k => ehReel(p) ? (k.roteiro || []).length >= 3 : p.formato === 'carrossel' ? (k.slides || []).length >= 3 : !!String(k.manchete || '').trim();
-  let k = await gemini(SISTEMA_TEXTO(), pedido, schema, 0.7, 'Texto');
+    + '\n\nFATOS CHECADOS:\n' + listaFatos(c)
+    + '\nLado A e Lado B documentados: ' + (temLadoAB(c) ? 'SIM' : 'NÃO (incoerencia_tipo = "não se aplica")')
+    + '\nFalta confirmar: ' + (c.falta || 'nada') + '\nNão dá para afirmar: ' + (c.nao_da_para_afirmar || 'nada');
+  const completo = k => ehReel(p) ? (k.roteiro || []).length >= 3 : p.formato === 'carrossel' ? (k.slides || []).length >= 4 : !!String(k.manchete || '').trim();
+  let k = await gemini(SISTEMA_TEXTO(), pedido, schema, 0.7, 'Texto', cfg.modelo_texto);
   if (!completo(k)) {
     log('  texto incompleto para o formato ' + p.formato + ' — pedindo de novo');
-    k = await gemini(SISTEMA_TEXTO(), pedido + '\n\nATENÇÃO: a resposta anterior veio sem o conteúdo do formato. Preencha obrigatoriamente ' + (ehReel(p) ? "o 'roteiro' (4 a 8 blocos)" : p.formato === 'carrossel' ? "os 'slides' (4 a 6 telas)" : "a 'manchete'") + '.', schema, 0.7, 'Texto (2ª tentativa)');
+    k = await gemini(SISTEMA_TEXTO(), pedido + '\n\nATENÇÃO: a resposta anterior veio sem o conteúdo do formato. Preencha obrigatoriamente ' + pedeFormato(p) + '.', schema, 0.7, 'Texto (2ª tentativa)', cfg.modelo_texto);
   }
   return k;
 }
 
-// ------------------------------------------------------------------ 5b. revisor final (IA independente)
+// ------------------------------------------------------------------ 5b. revisor final
 function trocar(k, trecho, nova) {
   if (!trecho) return false;
   let achou = false;
   const re = new RegExp(String(trecho).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
-  const t = s => { if (typeof s === 'string' && re.test(s)) { achou = true; re.lastIndex = 0; return s.replace(re, nova); } return s; };
-  for (const c of ['gancho', 'legenda', 'story', 'manchete', 'subtitulo']) k[c] = t(k[c]);
+  const t = s => { if (typeof s === 'string' && re.test(s)) { achou = true; re.lastIndex = 0; return s.replace(re, () => nova); } return s; };
+  for (const c of ['gancho', 'legenda', 'cta', 'story', 'manchete', 'subtitulo', 'flagrante_ironico']) k[c] = t(k[c]);
   for (const b of (k.roteiro || [])) { b.fala = t(b.fala); b.tela = t(b.tela); }
   for (const x of (k.slides || [])) { x.titulo = t(x.titulo); x.texto = t(x.texto); }
   return achou;
 }
-async function revisar(p, c, k) {
-  const publicado = { gancho: k.gancho, legenda: k.legenda, story: k.story };
-  if (ehReel(p)) publicado.roteiro = k.roteiro; else if (p.formato === 'carrossel') publicado.slides = k.slides; else { publicado.manchete = k.manchete; publicado.subtitulo = k.subtitulo; }
+// escolherGancho = false na 2ª revisão (depois da correção automática): só confere o texto
+async function revisar(p, c, k, escolherGancho) {
+  const publicado = { gancho: k.gancho, legenda: k.legenda, cta: k.cta, story: k.story, enquete: k.enquete };
+  if (k.flagrante_ironico) publicado.flagrante_ironico = k.flagrante_ironico;
+  if (ehReel(p)) publicado.roteiro = (k.roteiro || []).map(b => ({ fala: b.fala, tela: b.tela }));
+  else if (p.formato === 'carrossel') publicado.slides = (k.slides || []).map(x => ({ titulo: x.titulo, texto: x.texto }));
+  else { publicado.manchete = k.manchete; publicado.subtitulo = k.subtitulo; }
   const opcoes = [k.gancho].concat((k.ganchos_alternativos || []).slice(0, 2));
   const schema = { type: 'OBJECT', properties: {
     problemas: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
-      trecho: { type: 'STRING' }, tipo: { type: 'STRING', enum: ['fato sem apoio', 'imprecisão', 'intenção atribuída', 'acusação velada', 'comparação enganosa', 'vida privada'] },
+      trecho: { type: 'STRING' }, tipo: { type: 'STRING', enum: ['fato sem apoio', 'imprecisão', 'intenção atribuída', 'acusação velada', 'comparação enganosa', 'vida privada', 'post no ar'] },
       motivo: { type: 'STRING' }, correcao: { type: 'STRING' } }, required: ['trecho', 'tipo', 'motivo', 'correcao'] } },
     melhor_gancho: { type: 'INTEGER' }, motivo_gancho: { type: 'STRING' }
   }, required: ['problemas', 'melhor_gancho', 'motivo_gancho'] };
   const r = await gemini(P.SYS_REVISOR, 'FATOS CHECADOS:\n' + listaFatos(c) + '\n\nTEXTO PARA PUBLICAR (JSON):\n' + JSON.stringify(publicado)
-    + '\n\nOPÇÕES DE GANCHO:\n' + opcoes.map((g, i) => i + ') ' + g).join('\n'), schema, 0.1, 'Revisor');
+    + '\n\nOPÇÕES DE GANCHO:\n' + opcoes.map((g, i) => i + ') ' + g).join('\n'), schema, 0.1, 'Revisor', cfg.modelo_revisor);
   const linhas = [];
   for (const x of (r.problemas || []).slice(0, 8)) {
     const ok = trocar(k, x.trecho, x.correcao);
     linhas.push((ok ? '✏️ corrigido' : '⚠️ revisar') + ' [' + x.tipo + '] "' + x.trecho + '" → "' + x.correcao + '" — ' + x.motivo);
   }
-  // escolha do gancho
+  if (escolherGancho === false) return linhas;
   const idx = Number(r.melhor_gancho);
   if (idx > 0 && idx < opcoes.length && opcoes[idx]) {
     const antigo = k.gancho; const novo = opcoes[idx];
@@ -441,10 +486,19 @@ function contemCitacao(texto) {
   const t = ' ' + norm(texto) + ' ';
   return CITACOES.find(x => { const w = norm(x.frase).split(' '); for (let i = 0; i + 8 <= w.length; i++) if (t.includes(' ' + w.slice(i, i + 8).join(' ') + ' ')) return true; return false; });
 }
+// textos que o público LÊ (tela, slides, legenda…) e textos que o público OUVE (fala do Reel)
+function textosDoPost(p, k) {
+  const escritos = [k.gancho, k.legenda, k.cta, k.story].concat(k.enquete || []); const falas = [];
+  if (ehReel(p)) (k.roteiro || []).forEach(b => { falas.push(b.fala); escritos.push(b.tela); });
+  else if (p.formato === 'carrossel') (k.slides || []).forEach(s => escritos.push(s.titulo, s.texto));
+  else escritos.push(k.manchete, k.subtitulo);
+  if (ehReel(p)) escritos.shift();   // no Reel, o gancho é falado (já está na fala do 1º bloco)
+  return { escritos: escritos.filter(Boolean), falas: falas.filter(Boolean) };
+}
 function travas(p, k, c) {
   const alertas = [];
   const proibidas = (cfg.palavras_proibidas || []).map(norm).filter(Boolean);
-  const campos = { gancho: k.gancho, legenda: k.legenda, story: k.story, citação: k.citacao };
+  const campos = { gancho: k.gancho, legenda: k.legenda, CTA: k.cta, story: k.story + ' ' + (k.enquete || []).join(' '), citação: k.citacao_tipo === 'literal' ? '' : k.citacao, flagrante: k.flagrante_ironico };
   if (ehReel(p)) (k.roteiro || []).forEach((b, i) => { campos['bloco ' + (i + 1)] = b.fala + ' ' + b.tela; });
   else if (p.formato === 'carrossel') (k.slides || []).forEach((s, i) => { campos['slide ' + (i + 1)] = s.titulo + ' ' + s.texto; });
   else { campos.manchete = k.manchete; campos.subtítulo = k.subtitulo; }
@@ -453,7 +507,10 @@ function travas(p, k, c) {
   if (achadas.length) alertas.push('palavra proibida: ' + [...new Set(achadas)].join(', '));
   if (palavras(k.gancho) > 10) alertas.push('gancho com ' + palavras(k.gancho) + ' palavras (máx. 10)');
   if (!LINHAS.includes(k.linha)) alertas.push('linha inválida: ' + k.linha);
-  k.citacaoExibida = k.citacao || '—';
+  if (!String(k.cta || '').trim()) alertas.push('sem CTA');
+  if ((k.enquete || []).filter(Boolean).length !== 2) alertas.push('a enquete do story precisa de exatamente 2 opções');
+  // citação
+  k.citacaoExibida = k.citacao_tipo === 'nenhuma' ? '' : String(k.citacao || '').trim();
   if (k.citacao_tipo === 'literal') {
     const q = norm(String(k.citacao).replace(/—.*$/, ''));
     const achou = (q.split(' ').length >= 6 && CITACOES.find(x => norm(x.frase).includes(q) || q.includes(norm(x.frase)))) || contemCitacao(k.citacao);
@@ -467,61 +524,90 @@ function travas(p, k, c) {
       if (!/na linha de/i.test(k.citacao || '')) alertas.push('paráfrase sem "na linha de Autor"');
     }
   }
-  const copiada = contemCitacao(k.legenda);
-  if (copiada) alertas.push('a legenda copia trecho da citação de ' + copiada.autor.split(',')[0] + ' sem atribuir');
+  const { escritos, falas } = textosDoPost(p, k);
+  const copiada = contemCitacao(escritos.concat(falas).join(' . '));
+  if (copiada) alertas.push('o texto copia trecho da citação de ' + copiada.autor.split(',')[0] + ' fora do campo de citação');
+  // formato
   let corpo;
   if (ehReel(p)) {
     const rot = k.roteiro || [];
     const seg = Math.round(rot.reduce((s, b) => s + palavras(b.fala), 0) / 2.5);
     if (!rot.length) alertas.push('roteiro vazio');
-    else if (seg < 20 || seg > 45) alertas.push('duração estimada ' + seg + 's (ideal 20–45s)');
+    else if (seg < 20 || seg > 60) alertas.push('duração estimada ' + seg + 's (referência: 20–60s)');
     rot.forEach(b => { if (palavras(b.tela) > 6) alertas.push('texto na tela longo: "' + b.tela + '"'); });
-    corpo = ['🎙️ ROTEIRO (~' + seg + 's)'].concat(rot.map(b => b.tempo + ' | 🗣 ' + b.fala + ' | 📺 ' + b.tela));
+    if (falas.some(f => /\d/.test(String(f).replace(/\[TRECHO REAL[^\]]*\]/gi, '')))) alertas.push('fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)');
+    corpo = ['🎙️ ROTEIRO (~' + seg + 's) — vídeo entregue SEM áudio; a voz é gerada a partir da fala'].concat(rot.map(b => b.tempo + ' | 🗣 ' + b.fala + ' | 📺 ' + b.tela + (b.visual ? ' | 🎨 ' + b.visual : '')));
   } else if (p.formato === 'carrossel') {
     const s = k.slides || [];
-    if (s.length < 3) alertas.push('carrossel com poucas telas');
-    corpo = ['🗂️ SLIDES'].concat(s.map((x, i) => (i + 1) + ') ' + String(x.titulo).toUpperCase() + ' — ' + x.texto));
+    if (s.length < 5 || s.length > 10) alertas.push('carrossel com ' + s.length + ' slides (o certo é de 5 a 10)');
+    s.forEach((x, i) => {
+      if (palavras(x.titulo) > 10) alertas.push('título do slide ' + (i + 1) + ' longo (' + palavras(x.titulo) + ' palavras; até ~8)');
+      if (palavras(x.texto) > 36) alertas.push('texto do slide ' + (i + 1) + ' longo (' + palavras(x.texto) + ' palavras; até ~30)');
+    });
+    corpo = ['🗂️ SLIDES (4:5 · 1080×1350)'].concat(s.map((x, i) => (i + 1) + ') ' + String(x.titulo).toUpperCase() + ' — ' + x.texto + (x.visual ? '\n   🎨 ' + x.visual : '')));
   } else {
-    if (!k.manchete) alertas.push('imagem sem manchete');
-    corpo = ['🖼️ IMAGEM', 'Manchete: ' + (k.manchete || '—')].concat(k.subtitulo ? ['Subtítulo: ' + k.subtitulo] : []);
+    if (!k.manchete) alertas.push('imagem sem título');
+    else if (palavras(k.manchete) > 10) alertas.push('título da imagem longo (' + palavras(k.manchete) + ' palavras; até ~8)');
+    if (palavras(k.subtitulo) > 24) alertas.push('texto de apoio da imagem longo (' + palavras(k.subtitulo) + ' palavras; até ~20)');
+    corpo = ['🖼️ IMAGEM (4:5 · 1080×1350)', 'Título: ' + (k.manchete || '—')].concat(k.subtitulo ? ['Apoio: ' + k.subtitulo] : [], k.nota_visual ? ['🎨 ' + k.nota_visual] : []);
   }
+  // incoerência só com Lado A e Lado B documentados
+  if (k.incoerencia_tipo && k.incoerencia_tipo !== 'não se aplica' && !temLadoAB(c)) alertas.push('cobra incoerência sem Lado A e Lado B documentados (use "não se aplica" e critique o ato)');
   travasExtras(p, k, c, alertas);
   if (c.afirmacoes.some(a => a.status === 'FONTE ÚNICA')) alertas.push('há fato de FONTE ÚNICA: só pode aparecer atribuído ("segundo…")');
   if (c.afirmacoes.some(a => a.status === 'DIVERGENTE')) alertas.push('há número DIVERGENTE entre veículos: confira se o texto não usa a versão em disputa');
+  if (c.status_atual === 'REVERTIDO OU SUSPENSO') alertas.push('a medida foi REVERTIDA OU SUSPENSA segundo as matérias: confira se o texto não a trata como se estivesse valendo');
   return { alertas, corpo };
 }
-const naoCorrigivel = a => /FONTE ÚNICA|DIVERGENTE/.test(a);
-// números: todo número publicado precisa estar nos fatos checados
-const POR_EXTENSO = /\b(dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|duzentos|trezentos|quatrocentos|quinhentos|seiscentos|setecentos|oitocentos|novecentos|mil)\b/;
+const naoCorrigivel = a => /FONTE ÚNICA|DIVERGENTE|REVERTIDA/.test(a);
+// números: todo número ESCRITO precisa estar nos fatos checados (a fala do Reel é por extenso e fica com o revisor)
+const POR_EXTENSO = /\b(onze|doze|treze|catorze|quatorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|duzentos|trezentos|quatrocentos|quinhentos|seiscentos|setecentos|oitocentos|novecentos)\b/;
 const numerosDe = t => (String(t || '').match(/\d+(?:[.,]\d+)*/g) || []).map(n => n.replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')).map(n => String(parseFloat(n)));
-const JARGAO = ['aparato estatal', 'meios e fins', 'praxeolog', 'intervencionis', 'coercitiv', 'expropria', 'consumidores liquidos', 'pagadores liquidos', 'expansao fiduciaria', 'custo de oportunidade'];
+const JARGAO = ['aparato estatal', 'meios e fins', 'praxeolog', 'intervencionis', 'coercitiv', 'expropria', 'consumidores liquidos', 'pagadores liquidos', 'expansao fiduciaria', 'custo de oportunidade', 'crowding out'];
 function travasExtras(p, k, c, alertas) {
-  const fatos = listaFatos(c) + ' ' + p.noticia.titulo;
-  const permitidos = new Set(numerosDe(fatos));
-  const textos = [k.gancho, k.legenda, k.story];
-  if (ehReel(p)) (k.roteiro || []).forEach(b => textos.push(b.fala, b.tela));
-  else if (p.formato === 'carrossel') (k.slides || []).forEach(s => textos.push(s.titulo, s.texto));
-  else textos.push(k.manchete, k.subtitulo);
-  const fora = [...new Set(textos.flatMap(numerosDe))].filter(n => parseFloat(n) > 10 && !permitidos.has(n));
-  if (fora.length) alertas.push('número que não está nos fatos checados: ' + fora.join(', ') + ' (use só números dos fatos, em algarismos)');
-  const extenso = textos.map(t => norm(t).match(POR_EXTENSO)).filter(Boolean).map(m => m[0]);
-  if (extenso.length) alertas.push('número por extenso ("' + [...new Set(extenso)].join('", "') + '"): escreva em algarismos, igual aos fatos');
-  const jg = JARGAO.filter(j => textos.some(t => norm(t).includes(j)));
+  const { escritos, falas } = textosDoPost(p, k);
+  const permitidos = new Set(numerosDe(listaFatos(c) + ' ' + p.noticia.titulo).concat([String(new Date().getFullYear())]));
+  const fora = [...new Set(escritos.flatMap(numerosDe))].filter(n => parseFloat(n) > 10 && !permitidos.has(n));
+  if (fora.length) alertas.push('número que não está nos fatos checados: ' + fora.join(', ') + ' (use só números dos fatos, sem arredondar)');
+  const extenso = escritos.map(t => norm(t).match(POR_EXTENSO)).filter(Boolean).map(m => m[0]);
+  if (extenso.length) alertas.push('número por extenso no texto escrito ("' + [...new Set(extenso)].join('", "') + '"): na tela, nos slides e na legenda use algarismos');
+  const jg = JARGAO.filter(j => escritos.concat(falas).some(t => norm(t).includes(j)));
   if (jg.length) alertas.push('jargão no texto público: ' + jg.join(', ') + ' (fale como o povo na fila do pão)');
 }
 
 // ------------------------------------------------------------------ 7. pauta completa
 function blocoChecagem(c) {
   const L = ['🔎 CHECAGEM (Tavily + Gemini, regras no código)'];
-  for (const a of c.afirmacoes) L.push((ICONE[a.status] || '•') + ' ' + a.texto + ' — ' + a.status + (a.fontes.length ? ' [' + a.fontes.join('][') + ']' : ''));
-  const doc = x => x && !/n[aã]o documentado/i.test(x);
-  if (c.envolve_politico && (doc(c.lado_a) || doc(c.lado_b))) { L.push('🅰️ Lado A: ' + c.lado_a); L.push('🅱️ Lado B: ' + c.lado_b); }
+  for (const a of c.afirmacoes) L.push((ICONE[a.status] || '•') + ' ' + a.texto + ' — ' + a.status + ((a.veiculos || []).length ? ' (' + a.veiculos.join(', ') + ')' : '') + (a.fontes.length ? ' [' + a.fontes.join('][') + ']' : ''));
+  if (c.envolve_politico && (documentado(c.lado_a) || documentado(c.lado_b))) { L.push('🅰️ Lado A: ' + c.lado_a); L.push('🅱️ Lado B: ' + c.lado_b); }
   if (c.ato_oficial) L.push('🏛️ Ato: ' + c.ato_oficial);
+  L.push('📍 Status atual: ' + (c.status_atual || 'NÃO DÁ PARA SABER') + (c.revisar_vespera ? ' — REVISAR NA VÉSPERA: ' + c.revisar_vespera : ''));
+  if (c.nao_da_para_afirmar) L.push('🚫 Não dá para afirmar: ' + c.nao_da_para_afirmar);
   L.push('⚠️ Falta: ' + (c.falta || 'nada'));
   if (c.ajustes && c.ajustes.length) L.push('🛡️ Ajustes do código: ' + c.ajustes.join('; '));
   return L;
 }
 const blocoFontes = (p, materias) => ['', '🔗 MATÉRIAS', '[0] Notícia original — ' + p.noticia.link].concat((materias || []).map(m => '[' + m.n + '] ' + (m.oficial ? '📜 OFICIAL ' : '') + m.dominio + ' — ' + m.url));
+// legenda final: fatos + ironia (da IA), depois a citação e o CTA (montados pelo código)
+const legendaFinal = k => [String(k.legenda || '').trim(), k.citacaoExibida, String(k.cta || '').trim()].filter(Boolean).join('\n\n');
+// parecer (Etapa 5): ✅ conferido pelo robô · ⚠️ tem alerta · 👤 só você consegue conferir
+function checklist(p, c, k, alertas, revisao) {
+  const tem = re => alertas.some(a => re.test(a));
+  const pend = re => revisao.some(l => l.startsWith('⚠️') && re.test(l));
+  const m = (ruim, txt, extra) => (ruim ? '⚠️ ' : '✅ ') + txt + (ruim && extra ? ' — ' + extra : '');
+  return ['🧾 PARECER',
+    m(false, 'formato: ' + (FORMATOS[p.formato] || p.formato)),
+    m(tem(/não está nos fatos|FONTE ÚNICA|DIVERGENTE/) || pend(/fato sem apoio|imprecisão/), 'fatos e números checados com fonte'),
+    m(pend(/comparação enganosa/), 'sem comparação enganosa'),
+    m(c.status_atual !== 'EM VIGOR' || !!c.revisar_vespera, 'status atual da medida', c.status_atual + (c.revisar_vespera ? '; revisar na véspera' : '')),
+    '👤 tema e princípio certos para o caso (' + (p.tema_manual || '?') + ')',
+    m(!LINHAS.includes(k.linha), 'linha do dia: ' + k.linha),
+    m(tem(/palavra proibida|jargão/) || pend(/acusação velada|intenção atribuída|vida privada/), 'sem termo de risco, imputação, intenção ou vida privada'),
+    m(tem(/citação|paráfrase/), 'citação ' + (k.citacao_tipo === 'nenhuma' ? '(nenhuma)' : 'conferida com o Manual')),
+    m(tem(/sem CTA/), 'CTA único'),
+    k.incoerencia_tipo && k.incoerencia_tipo !== 'não se aplica' ? m(tem(/Lado A e Lado B/), 'incoerência com Lado A e Lado B documentados') : '➖ módulo incoerência: não se aplica',
+    '👤 visual dentro da identidade (a arte ainda não foi gerada)'];
+}
 
 async function produzir(p, ordem, pautaId) {
   // pesquisa + checagem
@@ -538,11 +624,13 @@ async function produzir(p, ordem, pautaId) {
   }
   // texto, revisor, travas
   const cab = ['🐍 JARARACA · ' + hoje() + ' · PAUTA ' + ordem + ' · nota ' + p.nota + '/10', 'ID: ' + pautaId,
-    FORMATOS[p.formato] || p.formato, p.titulo_curto, '📰 ' + p.noticia.titulo + ' — ' + p.noticia.veiculo, ''];
+    (FORMATOS[p.formato] || p.formato) + (p.formato_motivo ? ' — ' + p.formato_motivo : '') + (p.segundo_formato ? ' (2ª opção: ' + p.segundo_formato + ')' : ''),
+    p.titulo_curto, '📰 ' + p.noticia.titulo + ' — ' + p.noticia.veiculo, ''];
+  if (c.status_atual === 'REVERTIDO OU SUSPENSO') cab.push('🚨 ATENÇÃO: segundo as matérias, a medida foi revertida ou suspensa.', '');
   if (oficial) cab.push('📜 Fonte oficial conferida: ' + oficial.dominio + ' — ' + oficial.titulo, '');
   let k;
   try { k = await escrever(p, c); }
-  catch (e) { return { ok: true, msg: cab.concat(blocoChecagem(c), ['', '⚠️ ' + e.message, 'A checagem passou, mas o texto falhou. Rode de novo ou escreva à mão.'], blocoFontes(p, materias)).join('\n') }; }
+  catch (e) { return { ok: false, erro: true, motivo: 'a checagem passou, mas a IA falhou ao escrever (' + e.message + ')' }; }
   let revisao = [];
   try { revisao = await revisar(p, c, k); } catch (e) { revisao = ['⚠️ revisor falhou: ' + e.message]; }
   let { alertas, corpo } = travas(p, k, c);
@@ -553,28 +641,40 @@ async function produzir(p, ordem, pautaId) {
       log('  travas acharam ' + corrigiveis.length + ' problema(s) — pedindo correção');
       const novo = await gemini(SISTEMA_TEXTO(),
         'FORMATO: ' + p.formato + '\nFATOS CHECADOS:\n' + listaFatos(c) + '\n\nCONTEÚDO ATUAL (JSON):\n' + JSON.stringify(k) +
-        '\n\nCORRIJA SOMENTE estes problemas e mantenha todo o resto igual:\n- ' + corrigiveis.join('\n- ') +
-        '\n(Regras: números só os que estão nos fatos, em algarismos, sem arredondar; sem jargão; gancho até 10 palavras; Reel de 20 a 45 s, ~2,5 palavras/s; texto na tela até 6 palavras; citação literal só copiada exatamente da lista do Manual, senão paráfrase sem aspas começando com "na linha de Autor"; a legenda não pode repetir a citação.)',
-        schemaConteudo(p), 0.4, 'Correção');
+        '\n\nCORRIJA SOMENTE estes problemas e mantenha todo o resto igual:\n- ' + corrigiveis.join('\n- '),
+        schemaConteudo(p), 0.4, 'Correção', cfg.modelo_texto);
       const k2 = Object.assign({}, k, novo, { ganchos_alternativos: k.ganchos_alternativos });
       const r2 = travas(p, k2, c);
       const depois = r2.alertas.filter(a => !naoCorrigivel(a)).length;
-      if (depois < corrigiveis.length) { k = k2; notaCorrecao = '🔧 Corrigido automaticamente: ' + corrigiveis.filter(a => !r2.alertas.includes(a)).join('; '); alertas = r2.alertas; corpo = r2.corpo; }
+      if (depois < corrigiveis.length) {
+        k = k2; notaCorrecao = '🔧 Corrigido automaticamente: ' + corrigiveis.filter(a => !r2.alertas.includes(a)).join('; ');
+        // o texto mudou: passa de novo pelo revisor (sem trocar o gancho) e pelas travas
+        try { revisao = revisao.concat((await revisar(p, c, k, false)).map(l => l + ' (2ª revisão)')); } catch (e) { revisao.push('⚠️ 2ª revisão falhou: ' + e.message); }
+        ({ alertas, corpo } = travas(p, k, c));
+      }
     } catch (e) { log('  correção automática falhou:', e.message); }
   }
+  const incoerencia = k.incoerencia_tipo && k.incoerencia_tipo !== 'não se aplica'
+    ? ['', '🎯 INCOERÊNCIA (' + k.incoerencia_tipo + ')', 'Factual: ' + (k.flagrante_factual || '—'), 'Irônica: ' + (k.flagrante_ironico || '—')] : [];
   const msg = cab.concat(blocoChecagem(c), [
     '', '🧭 Linha: ' + k.linha + ' — ' + k.linha_motivo,
-    '📚 Princípio: ' + k.principio + ' · Contra: ' + k.contra + ' → ' + k.rebatida + ' · Evitar: ' + k.evitar,
+    '📚 Princípio: ' + k.principio,
+    '   Onde liberais divergem: ' + (k.divergencia || '—'),
+    '   Contra: ' + k.contra + ' → ' + k.rebatida,
+    '   Evitar: ' + k.evitar
+  ], k.aviso_angulo ? ['📐 Ângulo: ' + k.aviso_angulo] : [], incoerencia, [
     '', '🪝 Gancho: ' + k.gancho,
-    '   Alternativas: ' + ((k.ganchos_alternativos || []).filter(Boolean).join(' / ') || '—')
+    '   Alternativas: ' + ((k.ganchos_alternativos || []).filter(Boolean).join(' / ') || '—'), ''
   ], corpo, [
-    '', '💬 Citação (' + k.citacao_tipo + '): ' + k.citacaoExibida,
-    '', '✍️ LEGENDA:', k.legenda,
-    '', '📱 STORY: ' + k.story,
-    '', '📷 Foto sugerida: ' + (String(p.foto || '').replace(/https?:\/\/\S+/g, '').trim() || '(descreva a foto)'),
+    '', '✍️ LEGENDA (com citação e CTA):', legendaFinal(k),
+    '', '📱 STORY: ' + k.story + ' — Enquete: ' + ((k.enquete || []).filter(Boolean).join(' / ') || '—'),
+    '🏷️ Rodapé da arte: ' + (k.fonte_rodape || '—'),
     '', '🧐 REVISOR:' + (revisao.length ? '\n' + revisao.join('\n') : ' ✅ nada a corrigir'),
     '🛡️ TRAVAS: ' + (alertas.length ? '⚠️ ' + alertas.join(' | ') : '✅ nenhum alerta') + (notaCorrecao ? '\n' + notaCorrecao : ''),
-    '🧾 VEREDITO DA IA: ' + k.veredito + ' — ' + k.veredito_motivo + (alertas.length ? ' (revise os alertas)' : '')
+    ''
+  ], checklist(p, c, k, alertas, revisao), [
+    '', '⚖️ VEREDITO DA IA: ' + k.veredito + ' — ' + k.veredito_motivo + (alertas.length ? ' (revise os alertas)' : ''),
+    'Nada foi publicado: material para a sua aprovação.'
   ], blocoFontes(p, materias));
   return { ok: true, msg: msg.join('\n') };
 }
@@ -597,20 +697,24 @@ async function principal() {
     for (const p of bloco) {
       if (entregues >= meta) break;
       checadas++;
-      lembrar(memoria, p);
       log('candidata ' + checadas + ' (nota ' + p.nota + '): ' + p.titulo_curto + ' [' + p.formato + ']');
       let r;
       try { r = await produzir(p, entregues + 1, prefixo + '-' + (entregues + 1)); }
-      catch (e) { r = { ok: false, motivo: 'erro inesperado: ' + e.message }; }
-      if (r.ok) { entregues++; await telegram(r.msg); }
-      else { log('  barrada: ' + r.motivo); barradas.push('• ' + p.titulo_curto + ' (nota ' + p.nota + ') — ' + String(r.motivo || '').slice(0, 200) + '\n  ' + p.noticia.link); }
+      catch (e) { r = { ok: false, erro: true, motivo: 'erro inesperado: ' + e.message }; }
+      if (r.ok) { entregues++; lembrar(memoria, p); await telegram(r.msg); }
+      else {
+        // barrada na checagem: fica de fora só por algumas horas. Erro de IA/busca: não guarda nada (pode voltar na próxima rodada).
+        if (!r.erro) lembrarBarrada(memoria, p);
+        log('  ' + (r.erro ? 'erro: ' : 'barrada: ') + r.motivo);
+        barradas.push((r.erro ? '⚠️ ' : '• ') + p.titulo_curto + ' (nota ' + p.nota + ') — ' + String(r.motivo || '').slice(0, 200) + '\n  ' + p.noticia.link);
+      }
       salvarMemoria(memoria);
     }
   }
   const min = Math.round((Date.now() - CONTA.inicio) / 60000);
   await telegram('🐍 Jararaca ' + hoje() + ' — resumo: ' + entregues + ' pauta(s) entregue(s) de ' + checadas + ' checada(s).'
     + '\n⏱ ' + min + ' min · Tavily: ~' + CONTA.tavily + ' créditos · Gemini: ' + CONTA.gemini + ' chamadas'
-    + (barradas.length ? '\n\n❌ Barradas na checagem:\n' + barradas.join('\n') : ''));
+    + (barradas.length ? '\n\n❌ Não entregues (• barrada na checagem · ⚠️ erro técnico):\n' + barradas.join('\n') : ''));
   log('pronto.', JSON.stringify(CONTA));
 }
 
@@ -621,4 +725,4 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { principal, travas, checar, aplicarRegras, coletar, relevantes, mesmoAssunto, triagem };
+module.exports = { principal, travas, checar, aplicarRegras, grupoVeiculo, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist };

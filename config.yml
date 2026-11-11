@@ -3,12 +3,17 @@
 # Cuidado: mantenha os espaços do começo das linhas e os ":" como estão.
 
 modelo: gemini-3.5-flash-lite   # modelo do Google AI Studio
+# Opcional: um modelo mais forte só para escrever e/ou revisar (tire o "#" e troque o nome). Sem isso, usa o 'modelo' acima.
+# modelo_texto: nome-do-modelo
+# modelo_revisor: nome-do-modelo
 pautas_por_dia: 2               # quantas pautas APROVADAS na checagem o robô entrega por dia
 pautas_candidatas: 8            # quantas pautas ele checa, no máximo, para chegar nas aprovadas
 janela_horas: 24                # só notícias das últimas X horas
 max_candidatos: 150             # quantas manchetes a IA analisa para escolher
 dias_busca: 4                   # a Tavily procura matérias dos últimos X dias
-memoria_dias: 5                 # não repete pauta/assunto usado nos últimos X dias
+memoria_dias: 5                 # não repete pauta/assunto ENTREGUE nos últimos X dias
+barradas_horas: 20              # pauta barrada na checagem só fica de fora por X horas (no dia seguinte pode voltar)
+permitir_reel_trecho: false     # true = o robô pode sugerir Reel com trecho real de fala de autoridade (TV Câmara/Senado)
 
 # Checagem
 busca_avancada: true            # busca mais completa (gasta 2 créditos da Tavily em vez de 1)
@@ -37,6 +42,15 @@ palavras_proibidas:
   - ilegais
   - bandido
   - bandidos
+  - mentira
+  - mentiras
+  - roubalheira
+  - corrupta
+  - corruptas
+  - corrupção
+  - quadrilha
+  - propina
+  - maracutaia
 
 # Fontes de notícia. Use "url" para um feed RSS ou "busca" para uma busca no Google News (últimas 24h).
 fontes:
