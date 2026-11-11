@@ -56,9 +56,12 @@ t('formatos: Reel até 60s; carrossel de 5 a 10 slides', () => {
   const longo = Array.from({ length: 4 }, (_, i) => ({ tempo: '', fala: fala, tela: 'TELA ' + (i + 1), visual: '' }));
   assert.ok(/duração estimada/.test(r.travas(reel, Object.assign(base(), { roteiro: longo }), c0).alertas.join()));
   const car = Object.assign({}, reel, { formato: 'carrossel' });
-  const s4 = Array.from({ length: 4 }, () => ({ titulo: 'Título curto', texto: 'Texto de apoio.', visual: '' }));
-  assert.ok(/carrossel com 4 slides/.test(r.travas(car, Object.assign(base(), { slides: s4 }), c0).alertas.join()));
-  assert.deepStrictEqual(r.travas(car, Object.assign(base(), { slides: s4.concat(s4) }), c0).alertas, []);
+  const s3 = Array.from({ length: 3 }, () => ({ titulo: 'Título curto', texto: 'Texto de apoio.', visual: '' }));
+  assert.ok(/carrossel com 4 slides/.test(r.travas(car, Object.assign(base(), { slides: s3 }), c0).alertas.join()));
+  const k = Object.assign(base(), { slides: s3.concat(s3) });
+  assert.deepStrictEqual(r.travas(car, k, c0).alertas, []);
+  r.travas(car, k, c0);   // rodar de novo não duplica o slide final
+  assert.strictEqual(k.slides.length, 7); assert.strictEqual(k.slides[6].titulo, k.cta);
 });
 t('linguagem, CTA, enquete e incoerência sem Lado A/B geram alerta', () => {
   const img = Object.assign({}, reel, { formato: 'imagem' });
@@ -74,5 +77,21 @@ t('citação: literal é conferida com o Manual e entra na legenda final', () =>
   assert.ok(leg.includes('— Murray N. Rothbard, Governo e Mercado')); assert.ok(leg.trim().endsWith('Manda pro amigo que paga imposto.'));
   const falsa = Object.assign(base(), { manchete: 'x', citacao_tipo: 'literal', citacao: 'O imposto é o preço que pagamos pela incompetência alheia, disse alguém.' });
   assert.ok(/NÃO bate com o Manual/.test(r.travas(img, falsa, c0).alertas.join()));
+});
+t('veículos pelo nome; rodapé com a data da notícia; citação vazia vira "nenhuma"', () => {
+  assert.strictEqual(r.nomeVeiculo('g1.globo.com'), 'g1'); assert.strictEqual(r.nomeVeiculo('oglobo.globo.com'), 'O Globo');
+  assert.strictEqual(r.nomeVeiculo('agenciabrasil.ebc.com.br'), 'Agência Brasil'); assert.strictEqual(r.nomeVeiculo('noticias.r7.com'), 'R7'); assert.strictEqual(r.nomeVeiculo('sitenovo.com.br'), 'sitenovo');
+  const p = { noticia: { titulo: 'x', veiculo: 'ES Brasil', data: Date.UTC(2026, 10, 10, 15) } };
+  assert.strictEqual(r.rodape(p, { afirmacoes: [{ veiculos: ['g1', 'Estadão', 'R7', 'Folha'] }] }), 'Fonte: g1, Estadão e R7, 10/11/2026');
+  const img = Object.assign({}, reel, { formato: 'imagem' });
+  const k = Object.assign(base(), { manchete: 'Corte pra você, show pra eles', citacao_tipo: 'parafrase', citacao: '' });
+  assert.deepStrictEqual(r.travas(img, k, c0).alertas, []); assert.strictEqual(k.citacao_tipo, 'nenhuma');
+});
+t('busca: número sozinho não liga assuntos; matéria estrangeira é descartada', () => {
+  assert.strictEqual(r.chaves('orçamento de 2027 terá R$ 60 bilhões').has('2027'), false);
+  assert.strictEqual(r.relevantes([{ titulo: 'Canadian government eyes CAD50 billion defence budget in 2026-27', trecho: 'budget 2027' }], 'ajuste fiscal de R$ 80 bilhões em 2027').length, 0);
+  assert.strictEqual(r.emPortugues('Democrats block Trump\'s 1.5 trillion defense budget as the deadline nears in December'), false);
+  assert.strictEqual(r.emPortugues('El gobierno de Brasil negocia con el Congreso un ajuste fiscal para 2027 sobre el gasto'), false);
+  assert.strictEqual(r.emPortugues('Governo acerta com Congresso pacote de ajuste fiscal que pode chegar a R$ 80 bilhões em 2027'), true);
 });
 console.log('\n' + n + ' testes passaram.');

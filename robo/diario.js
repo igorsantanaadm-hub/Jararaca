@@ -1,4 +1,4 @@
-// 🐍 Robô diário do Jararaca — v2.4
+// 🐍 Robô diário do Jararaca — v2.6
 // Fluxo: notícias → triagem (nota por manchete) → 8 candidatas de assuntos diferentes
 //        → para cada uma, até aprovar 2: pesquisa (Tavily) → checagem → busca dirigida dos fatos fracos
 //        → rechecagem → ato oficial conferido → texto → revisor → travas + correção → 2ª revisão → Telegram.
@@ -22,10 +22,17 @@ const STATUS_ATUAL = ['EM VIGOR', 'AINDA NÃO VALE', 'REVERTIDO OU SUSPENSO', 'N
 const ICONE = { 'CONFIRMADO': '✅', 'FONTE ÚNICA': '🟡', 'DIVERGENTE': '⚠️', 'NÃO ENCONTRADO': '❔', 'OPINIÃO': '💭' };
 // redes sociais e agregadores não contam como veículo de imprensa
 const FORA_DA_BUSCA = ['tavily.com', 'instagram.com', 'facebook.com', 'fb.com', 'reddit.com', 'x.com', 'twitter.com', 'tiktok.com', 'youtube.com', 'threads.net', 'threads.com', 'linkedin.com', 'kwai.com', 'pinterest.com', 'telegram.me', 't.me', 'whatsapp.com', 'news.google.com', 'msn.com'];
+// nome de exibição dos veículos mais comuns (os outros aparecem pelo endereço, sem o ".com.br")
+const NOMES_VEICULO = { 'g1.globo.com': 'g1', 'oglobo.globo.com': 'O Globo', 'valor.globo.com': 'Valor', 'globo.com': 'Globo', 'folha.uol.com.br': 'Folha', 'uol.com.br': 'UOL',
+  'estadao.com.br': 'Estadão', 'r7.com': 'R7', 'ebc.com.br': 'Agência Brasil', 'gazetadopovo.com.br': 'Gazeta do Povo', 'poder360.com.br': 'Poder360', 'cnnbrasil.com.br': 'CNN Brasil',
+  'metropoles.com': 'Metrópoles', 'infomoney.com.br': 'InfoMoney', 'jota.info': 'JOTA', 'conjur.com.br': 'ConJur', 'exame.com': 'Exame', 'abril.com.br': 'Veja', 'terra.com.br': 'Terra',
+  'correiobraziliense.com.br': 'Correio Braziliense', 'bbc.com': 'BBC', 'camara.leg.br': 'Câmara', 'senado.leg.br': 'Senado', 'stf.jus.br': 'STF', 'in.gov.br': 'Diário Oficial', 'planalto.gov.br': 'Planalto' };
 // sites oficiais (fonte primária)
 const OFICIAIS = ['in.gov.br', 'gov.br', 'planalto.gov.br', 'camara.leg.br', 'senado.leg.br', 'congressonacional.leg.br', 'stf.jus.br', 'stj.jus.br', 'tse.jus.br', 'tcu.gov.br', 'bcb.gov.br', 'cnj.jus.br'];
 
 // ------------------------------------------------------------------ utilidades
+// fóruns e agregadores que só repetem notícia dos outros (lista no config.yml)
+for (const d of (cfg.fontes_ignoradas || [])) if (d && !FORA_DA_BUSCA.includes(String(d).trim())) FORA_DA_BUSCA.push(String(d).trim());
 const segredo = k => { const v = (process.env[k] || '').trim(); if (!v) throw new Error('Segredo ' + k + ' não configurado (Settings → Secrets and variables → Actions).'); return v; };
 const dormir = ms => new Promise(r => setTimeout(r, ms));
 const log = (...a) => console.log('[' + new Date().toISOString().slice(11, 19) + ']', ...a);
@@ -48,7 +55,15 @@ const VAZIAS = new Set(('para pela pelo pelos pelas com sem sobre entre apos ant
   // palavras curtas (a partir de 3 letras entram na comparação, para não perder STF, SUS, IPI, aço, Pix)
   'por ate nao sim seu sua seus suas ele ela eles elas ano dia mes lei leis via tambem depois antes durante desde mil').split(' '));
 // radical: as 5 primeiras letras (importação = importados = importar)
-const chaves = t => new Set(norm(t).split(' ').filter(w => w.length >= 3 && !VAZIAS.has(w)).map(w => w.slice(0, 5)));
+// números sozinhos (2027, 60, 80) não identificam assunto: sem isso, notícia estrangeira sobre "orçamento 2027" passava como relevante
+const chaves = t => new Set(norm(t).split(' ').filter(w => w.length >= 3 && !/^\d+$/.test(w) && !VAZIAS.has(w)).map(w => w.slice(0, 5)));
+// o texto está em português? (a busca às vezes devolve matéria em inglês ou espanhol sobre outro país)
+const PT_GERAL = new Set('de que para nao com uma dos das pelo pela pelos sobre entre apos segundo governo ao aos sao ate'.split(' '));
+const PT_SO = new Set('nao uma com pelo pela das ao aos sao ate'.split(' '));
+function emPortugues(texto) {
+  const w = norm(texto).split(' ');
+  return w.filter(x => PT_GERAL.has(x)).length >= 3 && w.some(x => PT_SO.has(x));
+}
 const emComum = (a, b) => { let n = 0; for (const w of a) if (b.has(w)) n++; return n; };
 // dois textos falam do mesmo assunto?
 // Palavras do dia a dia do perfil (imposto, aumento, gasto…) não identificam um assunto sozinhas:
@@ -94,6 +109,7 @@ async function telegram(texto) {
   }
   if (atual) partes.push(atual);
   for (let i = 0; i < partes.length; i++) {
+    if (i) await dormir(1200);   // dá tempo de o Telegram entregar as partes na ordem
     const text = i ? '(continuação ' + (i + 1) + '/' + partes.length + ')\n' + partes[i] : partes[i];
     for (let t = 1; t <= 3; t++) {
       try {
@@ -157,7 +173,8 @@ async function pesquisar(consulta, modo) {
   }, 90000);
   if (!r.ok) throw new Error('Tavily: HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
   const j = await r.json();
-  return (j.results || []).filter(x => x && x.url && !FORA_DA_BUSCA.some(d => host(x.url) === d || host(x.url).endsWith('.' + d))).map(x => ({
+  return (j.results || []).filter(x => x && x.url && !FORA_DA_BUSCA.some(d => host(x.url) === d || host(x.url).endsWith('.' + d)))
+    .filter(x => modo === 'oficial' || emPortugues((x.title || '') + ' ' + (x.content || ''))).map(x => ({
     titulo: x.title || '', url: x.url, dominio: host(x.url), data: x.published_date || '', oficial: modo === 'oficial',
     trecho: limpa(x.content).slice(0, 900), completo: limpa(x.raw_content).slice(0, 5000)
   }));
@@ -302,9 +319,12 @@ function grupoVeiculo(d) {
   if (p.length >= 3 && p[p.length - 1].length === 2 && /^(com|org|net|gov|jus|leg|edu|mil|art|blog|tv)$/.test(p[p.length - 2])) return p.slice(-3).join('.');
   return p.slice(-2).join('.');
 }
+function nomeVeiculo(d) {
+  d = String(d || '').replace(/^www\d*\./, '');
+  return NOMES_VEICULO[d] || NOMES_VEICULO[grupoVeiculo(d)] || grupoVeiculo(d).replace(/\.(com|org|net|gov|jus|leg|info)(\.br)?$|\.br$/, '');
+}
 function aplicarRegras(c, materias) {
   const porN = new Map(materias.map(m => [m.n, m])); const ajustes = [];
-  const nomeVeiculo = d => String(d || '').replace(/^(www\d*|m|noticias|economia|politica)\./, '').replace(/\.(com|org|net|gov|jus|leg)(\.br)?$|\.br$/, '');
   // texto de agência republicado em vários sites conta como 1 veículo só
   const assinatura = m => { const t = norm(m.trecho || '').slice(0, 120); return t.length >= 60 ? t : ''; };
   c.afirmacoes = c.afirmacoes || [];
@@ -392,14 +412,14 @@ function schemaConteudo(p) {
     roteiro: { type: 'ARRAY', items: { type: 'OBJECT', properties: { tempo: { type: 'STRING' }, fala: { type: 'STRING' }, tela: { type: 'STRING' }, visual: { type: 'STRING' } }, required: ['tempo', 'fala', 'tela', 'visual'] } },
     slides: { type: 'ARRAY', items: { type: 'OBJECT', properties: { titulo: { type: 'STRING' }, texto: { type: 'STRING' }, visual: { type: 'STRING' } }, required: ['titulo', 'texto', 'visual'] } },
     manchete: { type: 'STRING' }, subtitulo: { type: 'STRING' }, nota_visual: { type: 'STRING' },
-    legenda: { type: 'STRING' }, cta: { type: 'STRING' }, fonte_rodape: { type: 'STRING' },
+    legenda: { type: 'STRING' }, cta: { type: 'STRING' },
     story: { type: 'STRING' }, enquete: { type: 'ARRAY', items: { type: 'STRING' } },
     citacao_tipo: { type: 'STRING', enum: ['literal', 'parafrase', 'nenhuma'] }, citacao: { type: 'STRING' },
     veredito: { type: 'STRING', enum: ['APROVÁVEL', 'AJUSTAR', 'NÃO PUBLICAR'] }, veredito_motivo: { type: 'STRING' }
   }, required: ['linha', 'linha_motivo', 'principio', 'divergencia', 'contra', 'rebatida', 'evitar', 'incoerencia_tipo', 'gancho', 'ganchos_alternativos',
-    'legenda', 'cta', 'fonte_rodape', 'story', 'enquete', 'citacao_tipo', 'citacao', 'veredito', 'veredito_motivo'] };
+    'legenda', 'cta', 'story', 'enquete', 'citacao_tipo', 'citacao', 'veredito', 'veredito_motivo'] };
   if (ehReel(p)) { schema.required.push('roteiro'); schema.properties.roteiro.minItems = 4; }
-  else if (p.formato === 'carrossel') { schema.required.push('slides'); schema.properties.slides.minItems = 5; schema.properties.slides.maxItems = 10; }
+  else if (p.formato === 'carrossel') { schema.required.push('slides'); schema.properties.slides.minItems = 4; schema.properties.slides.maxItems = 9; }
   else schema.required.push('manchete', 'nota_visual');
   return schema;
 }
@@ -419,16 +439,28 @@ function temaDaPauta(p) {
   const extra = melhor && (MANUAL.split('OBJEÇÕES EXTRAS')[1] || '').split('\n').find(l => l.startsWith(melhor + ' '));
   return linha ? linha + (extra ? '\nObjeções extras: ' + extra : '') : '';
 }
-const pedeFormato = p => ehReel(p) ? "o 'roteiro' (4 a 10 blocos)" : p.formato === 'carrossel' ? "os 'slides' (5 a 10 telas)" : "a 'manchete' e a 'nota_visual'";
+// rodapé da arte: veículos do fato central + data da notícia (montado pelo código; a IA errava a data)
+function rodape(p, c) {
+  const v = (((c.afirmacoes || [])[0] || {}).veiculos || []).slice(0, 3);
+  const data = fmtData(new Date(p.noticia.data || Date.now()), { day: '2-digit', month: '2-digit', year: 'numeric' });
+  return 'Fonte: ' + (v.length > 1 ? v.slice(0, -1).join(', ') + ' e ' + v[v.length - 1] : v[0] || p.noticia.veiculo) + ', ' + data;
+}
+// último slide do carrossel (CTA + logo): sempre montado pelo código, a partir do CTA
+const semFinal = k => Object.assign({}, k, { slides: (k.slides || []).filter(x => !x.final) });
+function fecharCarrossel(k) {
+  k.slides = (k.slides || []).filter(x => !x.final);
+  if (String(k.cta || '').trim()) k.slides.push({ titulo: String(k.cta).trim(), texto: '@jararacacorp', visual: 'Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.', final: true });
+}
+const pedeFormato = p => ehReel(p) ? "o 'roteiro' (4 a 10 blocos)" : p.formato === 'carrossel' ? "os 'slides' (4 a 9 telas, sem o slide de CTA)" : "a 'manchete' e a 'nota_visual'";
 async function escrever(p, c) {
   const schema = schemaConteudo(p);
   const tema = temaDaPauta(p);
-  const pedido = 'FORMATO: ' + p.formato + '\nPAUTA: ' + p.titulo_curto + ' — ' + p.noticia.titulo + '\nTema do manual sugerido: ' + p.tema_manual
+  const pedido = 'HOJE: ' + fmtData(new Date(), { day: '2-digit', month: '2-digit', year: 'numeric' }) + '\nFORMATO: ' + p.formato + '\nPAUTA: ' + p.titulo_curto + ' — ' + p.noticia.titulo + '\nTema do manual sugerido: ' + p.tema_manual
     + (tema ? '\n\nTEMA DO MANUAL MAIS PRÓXIMO (use o princípio, a objeção e o erro DESTE tema, escolhendo a objeção que mais combina com o caso; só troque de tema se outro for claramente melhor):\n' + tema : '')
     + '\n\nFATOS CHECADOS:\n' + listaFatos(c)
     + '\nLado A e Lado B documentados: ' + (temLadoAB(c) ? 'SIM' : 'NÃO (incoerencia_tipo = "não se aplica")')
     + '\nFalta confirmar: ' + (c.falta || 'nada') + '\nNão dá para afirmar: ' + (c.nao_da_para_afirmar || 'nada');
-  const completo = k => ehReel(p) ? (k.roteiro || []).length >= 3 : p.formato === 'carrossel' ? (k.slides || []).length >= 4 : !!String(k.manchete || '').trim();
+  const completo = k => ehReel(p) ? (k.roteiro || []).length >= 3 : p.formato === 'carrossel' ? (k.slides || []).length >= 3 : !!String(k.manchete || '').trim();
   let k = await gemini(SISTEMA_TEXTO(), pedido, schema, 0.7, 'Texto', cfg.modelo_texto);
   if (!completo(k)) {
     log('  texto incompleto para o formato ' + p.formato + ' — pedindo de novo');
@@ -464,10 +496,16 @@ async function revisar(p, c, k, escolherGancho) {
   }, required: ['problemas', 'melhor_gancho', 'motivo_gancho'] };
   const r = await gemini(P.SYS_REVISOR, 'FATOS CHECADOS:\n' + listaFatos(c) + '\n\nTEXTO PARA PUBLICAR (JSON):\n' + JSON.stringify(publicado)
     + '\n\nOPÇÕES DE GANCHO:\n' + opcoes.map((g, i) => i + ') ' + g).join('\n'), schema, 0.1, 'Revisor', cfg.modelo_revisor);
+  // O revisor só troca sozinho o que é objetivo (termo errado, acusação, vida privada) e sem número novo.
+  // "Fato sem apoio", "intenção atribuída" e "comparação enganosa" ficam como SUGESTÃO: quem decide é o humano
+  // (na rodada real, a troca automática apagou a ironia e colocou afirmações novas no lugar).
+  const AUTOMATICO = ['imprecisão', 'acusação velada', 'vida privada', 'post no ar'];
+  const numerosOk = new Set(numerosDe(listaFatos(c)));
   const linhas = [];
   for (const x of (r.problemas || []).slice(0, 8)) {
-    const ok = trocar(k, x.trecho, x.correcao);
-    linhas.push((ok ? '✏️ corrigido' : '⚠️ revisar') + ' [' + x.tipo + '] "' + x.trecho + '" → "' + x.correcao + '" — ' + x.motivo);
+    const semNumeroNovo = numerosDe(x.correcao).every(n => numerosOk.has(n) || numerosDe(x.trecho).includes(n));
+    const ok = AUTOMATICO.includes(x.tipo) && semNumeroNovo && trocar(k, x.trecho, x.correcao);
+    linhas.push((ok ? '✏️ corrigido' : '⚠️ revisar') + ' [' + x.tipo + '] "' + x.trecho + '"' + (ok ? ' → "' + x.correcao + '"' : ' — sugestão: "' + x.correcao + '"') + ' — ' + x.motivo);
   }
   if (escolherGancho === false) return linhas;
   const idx = Number(r.melhor_gancho);
@@ -497,6 +535,8 @@ function textosDoPost(p, k) {
 }
 function travas(p, k, c) {
   const alertas = [];
+  if (!String(k.citacao || '').trim()) k.citacao_tipo = 'nenhuma';   // citação vazia = sem citação
+  if (p.formato === 'carrossel') fecharCarrossel(k);
   const proibidas = (cfg.palavras_proibidas || []).map(norm).filter(Boolean);
   const campos = { gancho: k.gancho, legenda: k.legenda, CTA: k.cta, story: k.story + ' ' + (k.enquete || []).join(' '), citação: k.citacao_tipo === 'literal' ? '' : k.citacao, flagrante: k.flagrante_ironico };
   if (ehReel(p)) (k.roteiro || []).forEach((b, i) => { campos['bloco ' + (i + 1)] = b.fala + ' ' + b.tela; });
@@ -541,6 +581,7 @@ function travas(p, k, c) {
     const s = k.slides || [];
     if (s.length < 5 || s.length > 10) alertas.push('carrossel com ' + s.length + ' slides (o certo é de 5 a 10)');
     s.forEach((x, i) => {
+      if (x.final) return;
       if (palavras(x.titulo) > 10) alertas.push('título do slide ' + (i + 1) + ' longo (' + palavras(x.titulo) + ' palavras; até ~8)');
       if (palavras(x.texto) > 36) alertas.push('texto do slide ' + (i + 1) + ' longo (' + palavras(x.texto) + ' palavras; até ~30)');
     });
@@ -640,7 +681,7 @@ async function produzir(p, ordem, pautaId) {
     try {
       log('  travas acharam ' + corrigiveis.length + ' problema(s) — pedindo correção');
       const novo = await gemini(SISTEMA_TEXTO(),
-        'FORMATO: ' + p.formato + '\nFATOS CHECADOS:\n' + listaFatos(c) + '\n\nCONTEÚDO ATUAL (JSON):\n' + JSON.stringify(k) +
+        'FORMATO: ' + p.formato + '\nFATOS CHECADOS:\n' + listaFatos(c) + '\n\nCONTEÚDO ATUAL (JSON):\n' + JSON.stringify(semFinal(k)) +
         '\n\nCORRIJA SOMENTE estes problemas e mantenha todo o resto igual:\n- ' + corrigiveis.join('\n- '),
         schemaConteudo(p), 0.4, 'Correção', cfg.modelo_texto);
       const k2 = Object.assign({}, k, novo, { ganchos_alternativos: k.ganchos_alternativos });
@@ -668,7 +709,7 @@ async function produzir(p, ordem, pautaId) {
   ], corpo, [
     '', '✍️ LEGENDA (com citação e CTA):', legendaFinal(k),
     '', '📱 STORY: ' + k.story + ' — Enquete: ' + ((k.enquete || []).filter(Boolean).join(' / ') || '—'),
-    '🏷️ Rodapé da arte: ' + (k.fonte_rodape || '—'),
+    '🏷️ Rodapé da arte: ' + rodape(p, c),
     '', '🧐 REVISOR:' + (revisao.length ? '\n' + revisao.join('\n') : ' ✅ nada a corrigir'),
     '🛡️ TRAVAS: ' + (alertas.length ? '⚠️ ' + alertas.join(' | ') : '✅ nenhum alerta') + (notaCorrecao ? '\n' + notaCorrecao : ''),
     ''
@@ -696,6 +737,7 @@ async function principal() {
     const bloco = await prepararPautas(triadas.slice(i, Math.min(i + 4, maxChecar))).catch(e => { log('preparar pautas falhou:', e.message); return []; });
     for (const p of bloco) {
       if (entregues >= meta) break;
+      if ((memoria._temas || []).some(t => mesmoAssunto(p.titulo_curto + ' ' + p.noticia.titulo, t.t))) { log('pulei (mesmo assunto de pauta já entregue): ' + p.titulo_curto); continue; }
       checadas++;
       log('candidata ' + checadas + ' (nota ' + p.nota + '): ' + p.titulo_curto + ' [' + p.formato + ']');
       let r;
@@ -725,4 +767,4 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { principal, travas, checar, aplicarRegras, grupoVeiculo, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist };
+module.exports = { emPortugues, principal, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist };

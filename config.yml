@@ -22,6 +22,10 @@ materias_texto_completo: 3      # quantas matérias a IA lê inteiras (as outras
 fatos_verificados: 3            # quantos fatos fracos ganham uma busca própria (1 crédito Tavily cada)
 pausa_ia_seg: 4                 # pausa entre chamadas à IA (evita o limite por minuto da cota grátis)
 
+# Sites que NÃO contam como veículo (fóruns e agregadores que só repetem notícia dos outros)
+fontes_ignoradas:
+  - bcharts.com.br
+
 # Palavras que geram ALERTA nas travas (imputação de crime / risco de moderação)
 palavras_proibidas:
   - mentiu
