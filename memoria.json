@@ -72,6 +72,14 @@
     {
       "t": "Governo envia projeto de ajuste fiscal (Governo vai enviar nesta quarta projeto com medidas de ajuste fiscal de até R$ 60 bi em 2027) Governo envia projeto de ajuste fiscal",
       "ts": 1794426846284
+    },
+    {
+      "t": "Governo propõe elevar corte de benef&iacute;cios fiscais (Governo propõe elevar corte de benefícios fiscais para 20% em 2027) Governo eleva corte de beneficios fiscais",
+      "ts": 1794481747971
+    },
+    {
+      "t": "Deputado propõe mudan&ccedil;a na meta fiscal (Lindbergh, do PT, quer mudar meta fiscal para elevar gastos) Deputado do PT quer alterar meta fiscal",
+      "ts": 1794481816744
     }
   ],
   "camara aprova projeto que permite venda de 47 areas publicas em piraci": 1794315816331,
@@ -91,5 +99,7 @@
   "_barradas": {
     "senado pode votar ainda nesta quarta feira projeto de ajuste fiscal de": 1794426651854
   },
-  "governo vai enviar nesta quarta projeto com medidas de ajuste fiscal d": 1794426846284
+  "governo vai enviar nesta quarta projeto com medidas de ajuste fiscal d": 1794426846284,
+  "governo propoe elevar corte de beneficios fiscais para 20 em 2027": 1794481747971,
+  "lindbergh do pt quer mudar meta fiscal para elevar gastos": 1794481816744
 }
