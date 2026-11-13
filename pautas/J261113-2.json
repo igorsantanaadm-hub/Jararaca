@@ -2,49 +2,27 @@
   "id": "J261113-2",
   "status": "pendente",
   "versao": 1,
-  "criado": "2026-11-13T10:38:14.218Z",
-  "formato": "imagem",
+  "criado": "2026-11-13T11:08:16.027Z",
+  "formato": "carrossel",
   "pauta": {
-    "titulo_curto": "Senado aprova texto base do ajuste fiscal",
-    "nota": 9,
+    "titulo_curto": "Vorcaro pede análise a Gilmar Mendes",
+    "nota": 8,
     "noticia": {
-      "titulo": "Senado aprova texto-base do pacote de ajuste fiscal do governo federal",
-      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPOUNmZ3hPU2FNRnUxeXlfWXVTN0ZMOUU0MUF6Ynl5cUc2cTRXNEpLUDNPY0l2eXRBcGRIcUNFdHAwMDFJTjFCUWFRWXB1b1JQd1k2LTZfdzVSRmJETEh0aXc3SkhjWGVVdkQ2ZjY3cHY2WDRYZ09vZmR6aTMyYlVNY1d1dHFFS1M1SlhFb1hsSlpaN21CcmNhaDRPMXlSa25aVllSTFFORVBpWlVQdE5qMGRscTdEZXRKejB0VG0yb3hTSXZDRjZzMzloQzV3QWxmQ250b2w5YU5lMXdvV2JHLTlVWjVIakhjTzVwN2lCdw?oc=5",
-      "data": 1794540212000,
-      "veiculo": "GZH",
-      "chave": "senado aprova texto base do pacote de ajuste fiscal do governo federal",
-      "id": 67,
-      "nota": 9,
-      "assunto": "Senado aprova pacote fiscal do governo"
+      "titulo": "Vorcaro pede que Gilmar Mendes analise decisão de Fachin de manter caso Master na Presidência do STF",
+      "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOV0pLZmotLWd5WXUxaDVNZnhNTzItZTljU2lVWG1PQU9HaGVlWmRIbU1wUjJVa25ZSGdRVS1qcEZseEZWQXhnbWI3TnA4dmtkLXk1cEJkWWV0UnRNYjlpUU92QmkxX0NvZ3d0a2x3dEt5bTVIbGxsbVVYNnMwYkJGUEdyRUkzVWZ4WFJFcWpsT1FkRGJQX1I4amdMNTlpZXBkWm5UWDE1ZnZWTUNUZHlRNnZpaEwxMTNhNXdudl95Ui13WFpjb281YjF3NUtndGN1MllvQ05hUU10TmQ0MWp4X0M2bENnMVEtSTZ3?oc=5",
+      "data": 1794566040000,
+      "veiculo": "Goiás 246",
+      "chave": "vorcaro pede que gilmar mendes analise decisao de fachin de manter cas",
+      "id": 11,
+      "nota": 8,
+      "assunto": "Defesa de Vorcaro recorre a Gilmar Mendes"
     },
-    "tema_manual": "Gastos públicos"
+    "tema_manual": "Regulação"
   },
   "checagem": {
     "afirmacoes": [
       {
-        "texto": "O Senado aprovou nesta quinta-feira (12), por 45 votos a 31, o texto-base do projeto de ajuste fiscal do governo federal (PLP 299/2026).",
-        "status": "CONFIRMADO",
-        "fontes": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "veiculos": [
-          "CNN Brasil",
-          "Agência Brasil",
-          "g1",
-          "Senado",
-          "Poder360",
-          "clicrbs.com.br"
-        ]
-      },
-      {
-        "texto": "O pacote de medidas prevê uma economia estimada entre R$ 50 bilhões e R$ 60 bilhões em 2027, ou impacto de R$ 45,1 bilhões a R$ 56,1 bilhões segundo cálculos do relator.",
+        "texto": "A defesa de Daniel Vorcaro pediu que o ministro Gilmar Mendes analise pedidos urgentes, incluindo a revogação da prisão preventiva, após a decisão do presidente do STF, Edson Fachin, de manter o caso Master na Presidência da Corte.",
         "status": "CONFIRMADO",
         "fontes": [
           1,
@@ -53,180 +31,211 @@
           7
         ],
         "veiculos": [
-          "CNN Brasil",
-          "Agência Brasil",
+          "Valor",
+          "Folha",
           "Poder360",
-          "clicrbs.com.br"
+          "brasil247.com"
         ]
       },
       {
-        "texto": "A votação ocorreu em regime de urgência, após o qual restaram quatro destaques a serem analisados pelos senadores na sessão da próxima terça-feira (17).",
-        "status": "CONFIRMADO",
-        "fontes": [
-          1,
-          2,
-          7
-        ],
-        "veiculos": [
-          "CNN Brasil",
-          "Poder360",
-          "clicrbs.com.br"
-        ]
-      },
-      {
-        "texto": "O projeto reduz de 2,5% para 2% ao ano o limite de crescimento real das despesas nos exercícios em que forem adotadas medidas de contenção fiscal.",
+        "texto": "A defesa alegou violação ao princípio do juiz natural e argumentou que, segundo o Regimento Interno do STF, na impossibilidade do relator original André Mendonça seguir decidindo, cabe ao ministro mais antigo deliberar sobre questões urgentes.",
         "status": "CONFIRMADO",
         "fontes": [
           1,
           2,
           3,
-          7
+          4
         ],
         "veiculos": [
-          "CNN Brasil",
+          "Valor",
+          "Folha",
           "Agência Brasil",
-          "Poder360",
-          "clicrbs.com.br"
+          "brasil247.com"
         ]
       },
       {
-        "texto": "O texto estabelece um corte linear de 10% nos benefícios tributários e prazo de 120 dias para o Congresso analisar o projeto dos supersalários.",
+        "texto": "Em 29 de outubro, o presidente do STF, Edson Fachin, decidiu manter o caso Master com a presidência da Corte pelo período de 90 dias.",
         "status": "CONFIRMADO",
         "fontes": [
           1,
-          2,
           3
         ],
         "veiculos": [
-          "CNN Brasil",
+          "Valor",
+          "Folha"
+        ]
+      },
+      {
+        "texto": "A Procuradoria-Geral da República (PGR) manifestou-se contrariamente à solicitação de liberdade apresentada pela defesa de Vorcaro.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          2
+        ],
+        "veiculos": [
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "Os advogados também comunicaram o fato à Comissão Interamericana de Direitos Humanos (CIDH) e reiteraram pedido de medidas cautelares.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          4,
+          5
+        ],
+        "veiculos": [
+          "Valor",
           "Agência Brasil",
-          "clicrbs.com.br"
+          "Poder360"
         ]
       }
     ],
-    "envolve_politico": true,
+    "envolve_politico": false,
     "lado_a": "não documentado",
     "lado_b": "não documentado",
-    "ato_oficial": "Projeto de Lei Complementar (PLP) 299/2026 aprovado em texto-base pelo Senado em 12/11/2026",
-    "consulta_oficial": "PLP 299 2026 Senado Federal votação",
-    "status_atual": "AINDA NÃO VALE",
-    "revisar_vespera": "Conferir a votação dos destaques na sessão do Senado marcada para terça-feira (17) e o posterior envio para a Câmara dos Deputados.",
-    "nao_da_para_afirmar": "Que a matéria já foi totalmente promulgada ou convertida em lei definitiva, visto que ainda tramita no Congresso e aguarda votação de destaques e análise da Câmara.",
-    "falta": "Aprovação dos destaques remanescentes e votação na Câmara dos Deputados.",
+    "ato_oficial": "Decisão da Presidência do STF em 29 de outubro de 2026 mantendo o caso Master sob a competência da Presidência",
+    "consulta_oficial": "decisão Edson Fachin presidência STF caso Master outubro 2026",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "",
+    "falta": "",
     "veredito": "PASSA",
-    "motivo": "O fato central da pauta está amplamente confirmado por múltiplas fontes e órgãos oficiais.",
-    "ajustes": []
+    "motivo": "",
+    "ajustes": [
+      "rebaixei \"A Procuradoria-Geral da República (PGR) manifestou…\" (só 1 veículo independente)"
+    ]
   },
-  "alertas": [],
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
   "revisao": [
-    "⚠️ revisar [fato sem apoio] \"O texto ainda precisa passar por destaques e pela Câmara.\" — sugestão: \"O texto ainda tem destaques para analisar na próxima terça-feira.\" — A tramitação na Câmara não está presente nos fatos checados.",
-    "🪝 gancho trocado pela opção mais forte — O gancho 1 é curto, direto e usa ironia na medida certa para parar o scroll."
+    "🪝 gancho trocado pela opção mais forte — O gancho 1 usa deboche direto e forte sobre privilégios, ideal para parar o dedo no feed."
   ],
   "materias": [
     {
       "n": 1,
-      "dominio": "gauchazh.clicrbs.com.br",
-      "titulo": "Senado aprova texto-base do pacote de ajuste fiscal do governo federal | GZH",
-      "url": "https://gauchazh.clicrbs.com.br/economia/noticia/2026/11/senado-aprova-texto-base-do-pacote-de-ajuste-fiscal-do-governo-federal-cmwe7une301nj015eg6xrq6so.html",
-      "data": "Fri, 13 Nov 2026 00:06:13 GMT",
+      "dominio": "valor.globo.com",
+      "titulo": "Defesa de Vorcaro quer que Gilmar Mendes decida sobre pedido de soltura | Finanças | Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/11/10/defesa-de-vorcaro-vai-ao-stf-para-contestar-retirada-de-dias-toffoli-do-caso-master.ghtml",
+      "data": "Tue, 10 Nov 2026 13:00:00 GMT",
       "oficial": false
     },
     {
       "n": 2,
-      "dominio": "cnnbrasil.com.br",
-      "titulo": "Senado aprova texto-base do ajuste fiscal com limite a cortes do Executivo | CNN Brasil",
-      "url": "https://www.cnnbrasil.com.br/politica/senado-aprova-plp-do-ajuste-fiscal",
-      "data": "Fri, 13 Nov 2026 00:05:21 GMT",
+      "dominio": "brasil247.com",
+      "titulo": "Defesa de Vorcaro contesta Fachin e pede volta do caso Master a Mendonça – Brasil 247",
+      "url": "https://www.brasil247.com/brasil/defesa-de-vorcaro-contesta-fachin-e-pede-volta-do-caso-master-a-mendonca",
+      "data": "Thu, 12 Nov 2026 23:23:22 GMT",
       "oficial": false
     },
     {
       "n": 3,
-      "dominio": "agenciabrasil.ebc.com.br",
-      "titulo": "Senado aprova texto-base de projeto de ajuste fiscal do governo | Radioagência Nacional",
-      "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-11/senado-aprova-texto-base-do-projeto-de-ajuste-fiscal-do-governo",
-      "data": "Fri, 13 Nov 2026 05:31:00 GMT",
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "Defesa de Vorcaro quer que Gilmar decida em caso Master - 12/11/2026 - Política - Folha",
+      "url": "https://www1.folha.uol.com.br/poder/2026/11/defesa-de-vorcaro-contesta-fachin-e-quer-que-gilmar-decida-sobre-relatoria-do-caso-master.shtml",
+      "data": "Thu, 12 Nov 2026 21:59:00 GMT",
       "oficial": false
     },
     {
       "n": 4,
-      "dominio": "g1.globo.com",
-      "titulo": "Ajuste fiscal: Senado aprova projeto de R$ 60 bilhões do governo | G1",
-      "url": "https://g1.globo.com/politica/noticia/2026/11/12/senado-federal-aprova-ajuste-fiscal-de-ate-r-60-bilhoes.ghtml",
-      "data": "Thu, 12 Nov 2026 19:05:13 GMT",
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Defesa de Vorcaro reforça pedido de soltura no STF | Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-11/defesa-de-vorcaro-reforca-pedido-de-soltura-no-stf",
+      "data": "Tue, 10 Nov 2026 17:50:00 GMT",
       "oficial": false
     },
     {
       "n": 5,
-      "dominio": "www12.senado.leg.br",
-      "titulo": "Presidência — Portal Institucional do Senado Federal",
-      "url": "https://www12.senado.leg.br/institucional/presidencia/consultarnoticia?noticia_id=senado-aprova-texto-base-de-projeto-de-ajuste-fiscal-com-previsao-de-economia-de-ate-r-60-bilhoes",
-      "data": "Fri, 13 Nov 2026 00:00:00 GMT",
+      "dominio": "poder360.com.br",
+      "titulo": "Todos os 10 ministros do STF são citados em celular de Vorcaro",
+      "url": "https://www.poder360.com.br/poder-justica/todos-os-10-ministros-do-stf-sao-citados-em-celular-de-vorcaro",
+      "data": "Thu, 12 Nov 2026 18:12:22 GMT",
       "oficial": false
     },
     {
       "n": 6,
-      "dominio": "agenciabrasil.ebc.com.br",
-      "titulo": "Senado aprova texto-base de pacote que prevê economia de até R$ 60 bi | Agência Brasil",
-      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-11/senado-aprova-texto-base-de-pacote-que-preve-economia-de-ate-r-60-bi",
-      "data": "Fri, 13 Nov 2026 03:54:00 GMT",
+      "dominio": "brasildefato.com.br",
+      "titulo": "Gilmar Mendes defende diretor da PF em meio a mudanças no caso Master | Brasil de Fato",
+      "url": "https://www.brasildefato.com.br/2026/11/11/gilmar-mendes-defende-diretor-da-pf-em-meio-a-mudancas-no-caso-master",
+      "data": "Wed, 11 Nov 2026 20:19:24 GMT",
       "oficial": false
     },
     {
       "n": 7,
       "dominio": "poder360.com.br",
-      "titulo": "Senado aprova pacote de ajuste fiscal do governo Lula",
-      "url": "https://www.poder360.com.br/poder-congresso/senado-aprova-pacote-de-ajuste-fiscal-do-governo-lula",
-      "data": "Fri, 13 Nov 2026 00:06:58 GMT",
+      "titulo": "Defesa de Vorcaro pede a Fachin que Gilmar decida sobre prisão",
+      "url": "https://www.poder360.com.br/poder-justica/defesa-de-vorcaro-pede-a-fachin-que-gilmar-decida-sobre-prisao",
+      "data": "Tue, 10 Nov 2026 15:17:23 GMT",
       "oficial": false
-    },
-    {
-      "n": 8,
-      "dominio": "www12.senado.leg.br",
-      "titulo": "Presidência — Portal Institucional do Senado Federal",
-      "url": "https://www12.senado.leg.br/institucional/presidencia/consultarnoticia?noticia_id=senado-aprova-texto-base-de-projeto-de-ajuste-fiscal-com-previsao-de-economia-de-ate-r-60-bilhoes",
-      "data": "",
-      "oficial": true
     }
   ],
   "conteudo": {
     "linha": "minarquista",
-    "linha_motivo": "Foca na necessidade de conter o apetite estatal, embora o ajuste seja via mais controle.",
-    "principio": "O estado obtém renda pela coerção e divide a sociedade entre pagadores e consumidores de impostos.",
-    "divergencia": "Alguns veem ajuste por corte de gastos como avanço, outros como mera maquiagem da máquina.",
-    "contra": "O governo devolve em serviços essenciais para a população.",
-    "rebatida": "A ação fiscal divide a sociedade entre pagadores de impostos e consumidores de impostos.",
-    "evitar": "Defender ajuste fiscal como solução moral sem apontar o roubo inicial.",
+    "linha_motivo": "Foca na disputa institucional por competências enquanto o cidadão comum paga a conta da máquina.",
+    "principio": "Regulação: substitui a escolha do consumidor pelo decreto do burocrata, gera escassez e cartéis; intervenção gera nova intervenção",
+    "divergencia": "Liberais divergem sobre o grau de jurisdição aceitável em tribunais de cúpula.",
+    "contra": "A regulação e o controle de cúpula garantem a ordem jurídica.",
+    "rebatida": "Toda intervenção pede outra para corrigir a anterior.",
+    "evitar": "Propor agências ou tribunais mais eficientes.",
     "incoerencia_tipo": "não se aplica",
-    "gancho": "Economia para quem?",
+    "gancho": "Troca de cadeira, o mesmo privilégio.",
     "ganchos_alternativos": [
-      "Ajuste fiscal: eles gastam, você paga a conta.",
-      "A ilusão do corte de gastos."
+      "O processo mudou de sala. A sua conta, não.",
+      "A jurisdição que anda em círculos."
     ],
-    "legenda": "Segundo o g1 e a CNN Brasil, o Senado aprovou por 45 votos a 31 o texto-base do projeto de ajuste fiscal do governo federal (PLP 299/2026), prevendo uma economia estimada entre R$ 50 bilhões e R$ 60 bilhões em 2027. O texto ainda precisa passar por destaques e pela Câmara.\n\nChamar aumento de despesa de 'ajuste fiscal' é como o motorista que acelera o carro na beira do abismo e chama de freio.",
-    "cta": "Manda pro amigo que acha que governo economiza.",
-    "story": "Você acredita que o governo gasta menos com esse ajuste?",
+    "legenda": "Segundo o Valor Econômico e a Folha de S.Paulo, a defesa de Daniel Vorcaro pediu que o ministro Gilmar Mendes analise pedidos urgentes, incluindo a revogação da prisão preventiva, após o presidente do STF, Edson Fachin, manter o caso Master na Presidência da Corte por 90 dias.\n\nEnquanto a alta cúpula debate regimentos e quem fica com o processo, o circo jurídico continua rodando mais que roleta de cassino.",
+    "cta": "Manda pro amigo que acha que a justiça é igual pra todo mundo.",
+    "story": "Você acha que a justiça no Brasil é igual para todos?",
     "enquete": [
-      "Sim, confio",
-      "Só tiram mais de mim"
+      "Com certeza",
+      "Só que não"
     ],
-    "citacao_tipo": "literal",
-    "citacao": "Na linha de Murray N. Rothbard, o resultado inevitável da ação fiscal do governo é dividir a comunidade entre pagadores de impostos e consumidores de impostos.",
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
     "veredito": "APROVÁVEL",
-    "veredito_motivo": "Atende a todas as diretrizes do manual e restrições factuais.",
-    "manchete": "ECONOMIA DE BILHÕES? SÓ SE FOR DO SEU BOLSO.",
-    "nota_visual": "Fundo preto com textura, texto em amarelo #FEC901 e tarjas amarelas. No centro, destaque para os números R$ 50 bilhões e R$ 60 bilhões, mostrando que a conta sempre sobra para quem produz.",
-    "subtitulo": "Senado aprova o PLP 299/2026 prometendo cortar gastos, mas a fatura continua com o pagador de impostos.",
-    "citacaoExibida": "\"O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.\" — John C. Calhoun citado em Murray N. Rothbard, Governo e Mercado"
+    "veredito_motivo": "Post alinhado com os fatos confirmados e o tom combativo exigido.",
+    "slides": [
+      {
+        "titulo": "Mudou de sala",
+        "texto": "A defesa de Vorcaro quer que Gilmar Mendes analise pedidos urgentes após Fachin manter o caso Master na Presidência do STF.",
+        "visual": "Ícone de balança de tribunal dividida ao meio."
+      },
+      {
+        "titulo": "Regimento em campo",
+        "texto": "A alegação é de violação ao juiz natural. Segundo o Regimento Interno do STF, caberia ao ministro mais antigo decidir.",
+        "visual": "Texto em destaque com tarja amarela."
+      },
+      {
+        "titulo": "Prazo estendido",
+        "texto": "Em 29 de outubro, Edson Fachin decidiu segurar o caso na Presidência da Corte pelo prazo de 90 dias.",
+        "visual": "Calendário estilizado com contagem regressiva."
+      },
+      {
+        "titulo": "Giro internacional",
+        "texto": "Os advogados também correram para comunicar o caso à Comissão Interamericana de Direitos Humanos pedindo medidas cautelares.",
+        "visual": "Globo terrestre estilizado em fundo preto."
+      },
+      {
+        "titulo": "Manda pro amigo que acha que a justiça é igual pra todo mundo.",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": ""
   },
   "telegram": {
     "message_ids": [
-      92,
-      93
+      101,
+      102
     ]
   },
   "historico": [
     {
-      "ts": "2026-11-13T10:38:14.218Z",
+      "ts": "2026-11-13T11:08:16.027Z",
       "acao": "criado"
     }
   ]

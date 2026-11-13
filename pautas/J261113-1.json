@@ -2,235 +2,247 @@
   "id": "J261113-1",
   "status": "pendente",
   "versao": 1,
-  "criado": "2026-11-13T10:37:43.578Z",
+  "criado": "2026-11-13T11:05:50.772Z",
   "formato": "carrossel",
   "pauta": {
-    "titulo_curto": "Senado aprova corte de incentivos e gastos",
+    "titulo_curto": "Relatório rejeitado na PF cita Moraes",
     "nota": 9,
     "noticia": {
-      "titulo": "Senado aprova projeto que corta incentivos fiscais e limita crescimento dos gastos públicos",
-      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNeks4S1RpLVBwTmt2ZDdaZUFIMmdpZk9CaF93VF9wOFlsTEFiejJmTTdrLS1qbFA3VHBGVEthOUVlaHQ4VnlfbjFCOXdQWmEwMFZEalo0cE5IWVpVVnEzUHdSbWJXYzdfTzROT0QwQ1lIRTk4T0x4VzRuaUhjelFxUGp6cEphY0hFMWN1cjZoUmZ5Q0dXNWxIQ3lFWjZOaW90LXZyTnZpV2xDUjIxMnFKTG1TT3hnb3RrMk1IZjVzZGhJSXg2bXdpV2xUcmRuNnFSM05sYXFUVl8zM2szS2l5eUR2ZDFYT0xC?oc=5",
-      "data": 1794544807000,
-      "veiculo": "R7",
-      "chave": "senado aprova projeto que corta incentivos fiscais e limita cresciment",
-      "id": 64,
+      "titulo": "Natália Portinari: Relatório rejeitado na PF cita suspeita de Moraes antecipar voto a Vorcaro",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOUXB1OHhnRUNqNXJ5V1dTenltWDlJcTlaSEVPOFNxNDZ2N09OTFRaSlpxbzRmWWE2SHQ3cnhFalRUNkJ3dGpqenYyS0Y1WV83M3RzMXdYclZKYnlqdERTUkdpUEZZekxoYTR3SXZmaWxjNDVXeHpBQ1F1LWlObDQwejdUTkFqQU5VWExNSjJxVzFHREtPNkxONmc1UGlyd2FkVWdsVHpaemFSZWxvbjNQenhjXzhzeHRIX19USXltemxVN0k3czVaTUVpc3o1T3RKdHoxamlvVEJlZ245?oc=5",
+      "data": 1794558600000,
+      "veiculo": "UOL Notícias",
+      "chave": "natalia portinari relatorio rejeitado na pf cita suspeita de moraes an",
+      "id": 44,
       "nota": 9,
-      "assunto": "Senado aprova corte de gastos"
+      "assunto": "Relatorio cita suspeita sobre Moraes"
     },
-    "tema_manual": "Tributação"
+    "tema_manual": "Regulação"
   },
   "checagem": {
     "afirmacoes": [
       {
-        "texto": "O Plenário do Senado Federal aprovou nesta quinta-feira (12) o texto-base do Projeto de Lei Complementar (PLP) 299/2026, pacote fiscal do governo federal, por 45 votos a 31.",
+        "texto": "Um relatório rejeitado pela direção da Polícia Federal cita a suspeita de que Daniel Vorcaro antecipava um voto de Alexandre de Moraes em julgamento de interesse.",
         "status": "CONFIRMADO",
         "fontes": [
           1,
-          2,
-          3
+          9
         ],
         "veiculos": [
-          "g1",
-          "UOL"
-        ]
-      },
-      {
-        "texto": "O projeto prevê um corte linear de 10% em benefícios fiscais, além de limitar a utilização de créditos tributários para compensar impostos devidos à Receita Federal.",
-        "status": "CONFIRMADO",
-        "fontes": [
-          1,
-          2,
-          3
-        ],
-        "veiculos": [
-          "g1",
-          "UOL"
-        ]
-      },
-      {
-        "texto": "O texto reduz de 2,5% para 2% ao ano o limite de crescimento das despesas federais acima da inflação quando as travas de contenção forem acionadas.",
-        "status": "CONFIRMADO",
-        "fontes": [
-          1,
-          2,
-          3,
-          5
-        ],
-        "veiculos": [
-          "g1",
           "UOL",
-          "Senado"
+          "agendadopoder.com.br"
         ]
       },
       {
-        "texto": "O impacto das medidas foi estimado inicialmente em até R$ 60 bilhões em 2027 pelo ministro do Planejamento e Orçamento, Bruno Moretti, enquanto o parecer do relator Eduardo Braga estima esforço fiscal de R$ 43 bilhões a R$ 54 bilhões.",
+        "texto": "A direção-geral da Polícia Federal mandou refazer relatórios sobre a relação de ministros do STF com Daniel Vorcaro.",
         "status": "CONFIRMADO",
         "fontes": [
-          1,
-          2,
-          3
+          3,
+          4,
+          12
         ],
         "veiculos": [
-          "g1",
-          "UOL"
+          "Metrópoles",
+          "Folha"
         ]
       },
       {
-        "texto": "Os senadores ainda precisam analisar destaques à proposta na próxima terça-feira (17), após os quais a matéria seguirá para análise da Câmara dos Deputados.",
+        "texto": "Fontes da cúpula da PF explicaram que os relatórios terão de ser refeitos porque teriam extrapolado limites ao investigar ministros da Corte sem autorização.",
         "status": "CONFIRMADO",
         "fontes": [
-          1,
-          2,
-          3
+          3,
+          4,
+          12
         ],
         "veiculos": [
-          "g1",
-          "UOL"
+          "Metrópoles",
+          "Folha"
         ]
       }
     ],
     "envolve_politico": true,
-    "lado_a": "O senador Rogério Marinho (PL-RN) criticou a votação, classificando o texto como uma pedalada fiscal com aumento de impostos e pediu mais tempo para discussão [3].",
-    "lado_b": "O relator Eduardo Braga (MDB-AM) rebateu as críticas afirmando que cerca de 50 emendas foram incluídas e que a discussão sobre o ajuste fiscal vinha sendo feita [3].",
-    "ato_oficial": "Projeto de Lei Complementar (PLP) 299/2026, aprovado em texto-base pelo Senado Federal em 12/11/2026",
-    "consulta_oficial": "PLP 299/2026 Senado Federal votação 12 de novembro de 2026",
-    "status_atual": "AINDA NÃO VALE",
-    "revisar_vespera": "Conferir a votação dos destaques na próxima sessão do Senado marcada para terça-feira (17).",
-    "nao_da_para_afirmar": "Que a medida já esteja em vigor ou que o trâmite legislativo esteja concluído, visto que ainda restam destaques e votação na Câmara.",
-    "falta": "Votação nominal completa e publicação da lei aprovada.",
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "NÃO DÁ PARA SABER",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Que a decisão de rejeitar o relatório partiu diretamente de instâncias judiciais.",
+    "falta": "Acesso ao relatório completo da Polícia Federal e documentos oficiais da corporação.",
     "veredito": "PASSA",
-    "motivo": "O fato central da aprovação do texto-base pelo Senado está amplamente confirmado por múltiplas fontes primárias e jornalísticas.",
-    "ajustes": []
+    "motivo": "O fato central da pauta está confirmado por veículos de imprensa diferentes com base nas informações sobre o relatório da Polícia Federal.",
+    "ajustes": [
+      "rechecado com 5 matéria(s) a mais (busca por fato)"
+    ]
   },
   "alertas": [],
   "revisao": [
-    "🪝 gancho trocado pela opção mais forte — Entrega uma verdade inconveniente direta e forte, perfeita para parar o feed."
+    "⚠️ revisar [fato sem apoio] \"Segundo o g1 e a Folha\" — sugestão: \"Segundo a Folha e o Metrópoles\" — O g1 não consta nos fatos checados como fonte para esta informação.",
+    "⚠️ revisar [fato sem apoio] \"Segundo o g1 e a Folha,\" — sugestão: \"Segundo os jornais,\" — O g1 não consta nos fatos checados como veículo da notícia.",
+    "🪝 gancho trocado pela opção mais forte — Vai Direto ao ponto criticando o poder discricionário do Estado sem inventar dados."
   ],
   "materias": [
     {
       "n": 1,
-      "dominio": "g1.globo.com",
-      "titulo": "Trava extra para gastos, mudanças no piso da saúde e corte em benefícios tributários: entenda ajuste fiscal aprovado pelo Senado | G1",
-      "url": "https://g1.globo.com/politica/noticia/2026/11/13/trava-extra-para-gastos-mudancas-no-piso-da-saude-e-corte-em-beneficios-tributarios-entenda-ajuste-fiscal-aprovado-pelo-senado.ghtml",
-      "data": "Fri, 13 Nov 2026 03:00:00 GMT",
+      "dominio": "noticias.uol.com.br",
+      "titulo": "Relatório rejeitado na PF cita suspeita de Moraes ...",
+      "url": "https://noticias.uol.com.br/colunas/natalia-portinari/2026/11/13/relatorio-rejeitado-por-cupula-da-pf-cita-suspeita-de-moraes-antecipar-voto.htm",
+      "data": "Fri, 13 Nov 2026 08:00:00 GMT",
       "oficial": false
     },
     {
       "n": 2,
-      "dominio": "g1.globo.com",
-      "titulo": "Ajuste fiscal: Senado aprova projeto de R$ 60 bilhões do governo | G1",
-      "url": "https://g1.globo.com/politica/noticia/2026/11/12/senado-federal-aprova-ajuste-fiscal-de-ate-r-60-bilhoes.ghtml",
-      "data": "Thu, 12 Nov 2026 19:05:13 GMT",
+      "dominio": "bbc.com",
+      "titulo": "As críticas à troca de delegados da PF no caso Master: 'Levanta graves suspeitas' - BBC News Brasil",
+      "url": "https://www.bbc.com/portuguese/articles/c6wy47lmwz1no",
+      "data": "Tue, 10 Nov 2026 00:00:00 GMT",
       "oficial": false
     },
     {
       "n": 3,
-      "dominio": "economia.uol.com.br",
-      "titulo": "Senado aprova projeto do governo para poupar até R$ 60 bi em 2027",
-      "url": "https://economia.uol.com.br/noticias/redacao/2026/11/12/senado-votacao-projeto-gastos-publicos-r-60-bilhoes-ajuste-fiscal.ghtm",
-      "data": "Thu, 12 Nov 2026 23:00:00 GMT",
+      "dominio": "metropoles.com",
+      "titulo": "Direção da PF manda refazer relatórios sobre ministros do STF e Vorcaro",
+      "url": "http://www.metropoles.com/colunas/igor-gadelha/pf-manda-area-tecnica-refazer-relatorios-sobre-ministros-do-stf-e-vorcaro",
+      "data": "Mon, 09 Nov 2026 16:07:00 GMT",
       "oficial": false
     },
     {
       "n": 4,
-      "dominio": "campograndenews.com.br",
-      "titulo": "Senado aprova ajuste fiscal de até R$ 60 bilhões para 2027",
-      "url": "https://www.campograndenews.com.br/politica/corte-de-beneficios-fiscais-avanca-no-senado-com-dois-votos-de-ms",
-      "data": "Fri, 13 Nov 2026 00:00:00 GMT",
+      "dominio": "metropoles.com",
+      "titulo": "Direção da PF manda refazer relatórios sobre ministros do STF e Vorcaro",
+      "url": "https://www.metropoles.com/colunas/igor-gadelha/pf-manda-area-tecnica-refazer-relatorios-sobre-ministros-do-stf-e-vorcaro",
+      "data": "Mon, 09 Nov 2026 16:07:00 GMT",
       "oficial": false
     },
     {
       "n": 5,
-      "dominio": "www12.senado.leg.br",
-      "titulo": "Consultor de Orçamento do Senado explica o que muda com o projeto de ajuste fiscal do governo — Senado Notícias",
-      "url": "https://www12.senado.leg.br/noticias/videos/2026/11/consultor-de-orcamento-do-senado-explica-o-que-muda-com-o-projeto-de-ajuste-fiscal-do-governo",
-      "data": "Thu, 12 Nov 2026 11:58:16 GMT",
+      "dominio": "brasil247.com",
+      "titulo": "Relatórios da PF detalham ligações de Moraes, Nunes Marques e Toffoli com Vorcaro – Brasil 247",
+      "url": "https://www.brasil247.com/poder/relatorios-da-pf-detalham-ligacoes-de-moraes-nunes-marques-e-toffoli-com-vorcaro",
+      "data": "Mon, 09 Nov 2026 08:34:55 GMT",
       "oficial": false
     },
     {
       "n": 6,
-      "dominio": "poder360.com.br",
-      "titulo": "Senado aprova pacote de ajuste fiscal do governo Lula",
-      "url": "https://www.poder360.com.br/poder-congresso/senado-aprova-pacote-de-ajuste-fiscal-do-governo-lula",
-      "data": "Fri, 13 Nov 2026 00:06:58 GMT",
+      "dominio": "brasildefato.com.br",
+      "titulo": "PF vai afastar delegados que identificaram conversas entre Vorcaro e Moraes no caso Master | Brasil de Fato",
+      "url": "https://www.brasildefato.com.br/2026/11/09/pf-vai-afastar-delegados-que-identificaram-conversas-entre-vorcaro-e-moraes-no-caso-master",
+      "data": "Mon, 09 Nov 2026 12:52:12 GMT",
       "oficial": false
     },
     {
       "n": 7,
-      "dominio": "infomoney.com.br",
-      "titulo": "Corte de incentivos fiscais pode chegar a 20% com novo pacote do governo",
-      "url": "https://www.infomoney.com.br/politica/corte-de-incentivos-fiscais-pode-chegar-a-20-com-novo-pacote-do-governo",
-      "data": "Thu, 12 Nov 2026 12:26:07 GMT",
+      "dominio": "dw.com",
+      "titulo": "O que se sabe dos relatórios da PF sobre STF e Vorcaro",
+      "url": "https://www.dw.com/pt-br/o-que-se-sabe-dos-relat%C3%B3rios-da-pf-sobre-os-la%C3%A7os-entre-stf-e-vorcaro/a-79908320",
+      "data": "Tue, 10 Nov 2026 12:13:26 GMT",
+      "oficial": false
+    },
+    {
+      "n": 8,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "Café da Manhã: mensagens secretas entre Moraes e Vorcaro - 11/11/2026 - Podcasts - Folha",
+      "url": "https://www1.folha.uol.com.br/podcasts/2026/11/podcast-as-mensagens-entre-moraes-e-vorcaro-as-vesperas-da-prisao-do-banqueiro.shtml",
+      "data": "Wed, 11 Nov 2026 05:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 9,
+      "dominio": "agendadopoder.com.br",
+      "titulo": "Relatório rejeitado pela PF cita mensagens sobre voto de Moraes ...",
+      "url": "https://agendadopoder.com.br/relatorio-rejeitado-pela-pf-cita-mensagens-sobre-voto-de-moraes-em-acao-de-interesse-do-master",
+      "data": "Fri, 13 Nov 2026 10:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 10,
+      "dominio": "poder360.com.br",
+      "titulo": "Todos os 10 ministros do STF são citados em celular de Vorcaro",
+      "url": "https://www.poder360.com.br/poder-justica/todos-os-10-ministros-do-stf-sao-citados-em-celular-de-vorcaro",
+      "data": "Thu, 12 Nov 2026 18:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 11,
+      "dominio": "jota.info",
+      "titulo": "Mendonça diz que celular de Vorcaro com mensagens de Moraes não está ...",
+      "url": "https://www.jota.info/stf/do-supremo/mendonca-diz-que-celular-de-vorcaro-com-mensagens-de-moraes-nao-esta-com-ele-mas-com-a-pf",
+      "data": "Mon, 09 Nov 2026 11:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 12,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "Cúpula da PF determina que relatórios sobre relação de ministros do STF com Vorcaro sejam refeitos - 09/11/2026 - Política - Folha",
+      "url": "https://www1.folha.uol.com.br/poder/2026/11/cupula-da-pf-determina-que-relatorios-sobre-relacao-de-ministros-do-stf-com-vorcaro-sejam-refeitos.shtml",
+      "data": "Mon, 09 Nov 2026 23:04:00 GMT",
       "oficial": false
     }
   ],
   "conteudo": {
-    "linha": "liberal clássico",
-    "linha_motivo": "O foco está na expansão da arrecadação e no intervencionismo fiscal que penaliza a sociedade por meio de impostos e restrições.",
-    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
-    "divergencia": "Liberais divergem sobre o controle de gastos versus o corte direto de tributos como forma de limitar o aparelho estatal.",
-    "contra": "O governo devolve em serviços.",
-    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios pagos por quem trabalha.",
-    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
-    "incoerencia_tipo": "discurso x prática",
-    "gancho": "A conta do ajuste sempre sobra para quem produz.",
+    "linha": "minarquista",
+    "linha_motivo": "Exige Estado limitado estritamente à aplicação da lei e proteção de direitos contra a força e a fraude.",
+    "principio": "Regulação: substitui a escolha do consumidor pelo decreto do burocrata, gera escassez e cartéis; intervenção gera nova intervenção.",
+    "divergencia": "Liberais divergem sobre o nível de autonomia e o escopo de atuação das corporações estatais de investigação.",
+    "contra": "A regulação pode ser pontual para garantir a lisura das instituições.",
+    "rebatida": "Toda intervenção pede outra para corrigir a anterior, gerando um ciclo infinito de controle.",
+    "evitar": "Propor agências reguladoras mais eficientes ou investigações estatais controladas.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O burocrata decide quem pode ser investigado.",
     "ganchos_alternativos": [
-      "Corte de gastos ou mais dinheiro no cofre do Estado?",
-      "O governo aperta os cintos usando o seu dinheiro."
+      "O relatório caiu, mas a conta sobra pra você.",
+      "Investigar quem? Opa, esse limite não pode passar."
     ],
-    "legenda": "Segundo o g1 e o UOL, o Plenário do Senado Federal aprovou nesta quinta-feira o texto-base do Projeto de Lei Complementar 299/2026, com impacto estimado de até R$ 60 bilhões em 2027. A medida impõe um corte linear de 10% em benefícios fiscais e restringe créditos tributários.\n\nO Estado gasta mal, cria o problema e depois apresenta a fatura disfarçada de ajuste fiscal.",
-    "cta": "Manda pro amigo que acha que o governo vai economizar.",
-    "story": "Você confia que o governo gasta bem o seu imposto?",
+    "legenda": "Segundo o Metrópoles e a Folha, a direção-geral da Polícia Federal mandou refazer relatórios sobre a relação de ministros do Supremo Tribunal Federal com Daniel Vorcaro após extrapolarem limites sem autorização.\n\nQuando a regra do jogo muda dependendo de quem está no tabuleiro, o cidadão descobre que a única lei que funciona é a do mais forte.",
+    "cta": "Manda pro amigo que acha que a regra é igual pra todo mundo.",
+    "story": "Você confia que as regras de controle do Estado valem para todos os poderosos?",
     "enquete": [
       "Sim, confio",
-      "Claro que não"
+      "Não, é ilusão"
     ],
     "citacao_tipo": "literal",
-    "citacao": "O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.",
+    "citacao": "Na linha de Murray N. Rothbard, dado que o estado perpetuamente julga em sua própria defesa, conseguir chegar a decisões justas e legítimas seria algo milagroso.",
     "veredito": "APROVÁVEL",
-    "veredito_motivo": "Material alinhado com as diretrizes e fatos checados.",
+    "veredito_motivo": "Fatos checados e alinhados às restrições do manual.",
     "slides": [
       {
-        "titulo": "O ajuste que mexe no seu bolso",
-        "texto": "O Senado Federal aprovou o texto-base do Projeto de Lei Complementar 299/2026, impondo mais restrições fiscais e limitações aos contribuintes.",
-        "visual": "Ícone de um senado em estilo minimalista com tarja amarela e fundo preto."
+        "titulo": "O RELATÓRIO CAIU",
+        "texto": "Segundo o Metrópoles e a Folha, a direção da Polícia Federal mandou refazer relatórios sobre ministros do Supremo Tribunal Federal.",
+        "visual": "Ícone de documento com carimbo de rejeitado em fundo preto e tarja amarela."
       },
       {
-        "titulo": "Corte linear no seu benefício",
-        "texto": "O texto prevê um corte de 10% em benefícios fiscais e restringe o uso de créditos tributários perante a Receita Federal.",
-        "visual": "Gráfico de barras mostrando a redução de créditos e incentivos."
+        "titulo": "EXTRAPOLOU O LIMITE",
+        "texto": "Fontes da cúpula explicaram que os documentos investigavam autoridades sem a devida autorização prévia.",
+        "visual": "Gráfico de barras cortado ao meio simbolizando barreiras institucionais."
       },
       {
-        "titulo": "Até R$ 60 bilhões em jogo",
-        "texto": "O impacto estimado das medidas chega a R$ 60 bilhões em 2027, segundo o Ministério do Planejamento e Orçamento.",
-        "visual": "Número gigante R$ 60 bilhões em destaque na tela preta."
+        "titulo": "A REGRA É PARA QUEM?",
+        "texto": "Enquanto o cidadão comum responde por cada detalhe da lei, o governo decide quais relatórios merecem ser refeitos.",
+        "visual": "Balança desregulada em amarelo e preto."
       },
       {
-        "titulo": "A fatura sempre sobra para você",
-        "texto": "Enquanto o governo promete equilíbrio nas contas públicas, a cobrança recresce e penaliza quem produz na economia real.",
-        "visual": "Balança desregulada simbolizando o peso do Estado sobre o pagador de impostos."
+        "titulo": "O JOGO É FECHADO",
+        "texto": "O governo cria as regras, define os limites e decide quem pode ser investigado no topo.",
+        "visual": "Silhueta de celular com cadeado fechado."
       },
       {
-        "titulo": "Manda pro amigo que acha que o governo vai economizar.",
+        "titulo": "Manda pro amigo que acha que a regra é igual pra todo mundo.",
         "texto": "@jararacacorp",
         "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
         "final": true
       }
     ],
-    "flagrante_factual": "O senador Rogério Marinho criticou a votação do pacote fiscal, enquanto o relator Eduardo Braga defendeu o projeto e o avanço das negociações.",
-    "flagrante_ironico": "Enquanto um lado chama o texto de pedalada fiscal disfarçada, o outro garante que está tudo sob controle no paraíso dos gastos públicos.",
-    "citacaoExibida": "\"O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.\" — John C. Calhoun citado em Murray N. Rothbard, Governo e Mercado"
+    "citacaoExibida": "\"Dado que o estado perpetuamente julga em sua própria defesa, ele conseguir desta forma chegar a decisões justas e legítimas seria 'algo milagroso'.\" — Murray N. Rothbard, A Anatomia do Estado"
   },
   "telegram": {
     "message_ids": [
-      89,
-      90,
-      91
+      99,
+      100
     ]
   },
   "historico": [
     {
-      "ts": "2026-11-13T10:37:43.578Z",
+      "ts": "2026-11-13T11:05:50.772Z",
       "acao": "criado"
     }
   ]

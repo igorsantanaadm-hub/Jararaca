@@ -96,6 +96,14 @@
     {
       "t": "Senado aprova texto base do ajuste fiscal (Senado aprova texto-base do pacote de ajuste fiscal do governo federal) Senado aprova pacote fiscal do governo",
       "ts": 1794566292282
+    },
+    {
+      "t": "Relatório rejeitado na PF cita Moraes (Natália Portinari: Relatório rejeitado na PF cita suspeita de Moraes antecipar voto a Vorcaro) Relatorio cita suspeita sobre Moraes",
+      "ts": 1794567948749
+    },
+    {
+      "t": "Vorcaro pede análise a Gilmar Mendes (Vorcaro pede que Gilmar Mendes analise decisão de Fachin de manter caso Master na Presidência do STF) Defesa de Vorcaro recorre a Gilmar Mendes",
+      "ts": 1794568094019
     }
   ],
   "camara aprova projeto que permite venda de 47 areas publicas em piraci": 1794315816331,
@@ -112,12 +120,17 @@
   "alcolumbre amplia plano de saude para familiares de ex senadores gasto": 1794394511090,
   "governo articula medida de ajuste nas contas que muda calculo dos piso": 1794394557865,
   "escala 6 1 dino promete decisao do stf ate sexta 13": 1794426639145,
-  "_barradas": {},
+  "_barradas": {
+    "governo aumenta imposto da cachaca para 20": 1794567855741,
+    "servidores do mp ro vao receber auxilio de r 10 mil em dezembro veja q": 1794567982746
+  },
   "governo vai enviar nesta quarta projeto com medidas de ajuste fiscal d": 1794426846284,
   "governo propoe elevar corte de beneficios fiscais para 20 em 2027": 1794481747971,
   "lindbergh do pt quer mudar meta fiscal para elevar gastos": 1794481816744,
   "governo manda desapropriar predio do jornal estado de minas": 1794514895043,
   "tjmt regulamenta auxilio saude de ate r 6 2 mil para juizes e desembar": 1794515328378,
   "senado aprova projeto que corta incentivos fiscais e limita cresciment": 1794566260050,
-  "senado aprova texto base do pacote de ajuste fiscal do governo federal": 1794566292282
+  "senado aprova texto base do pacote de ajuste fiscal do governo federal": 1794566292282,
+  "natalia portinari relatorio rejeitado na pf cita suspeita de moraes an": 1794567948749,
+  "vorcaro pede que gilmar mendes analise decisao de fachin de manter cas": 1794568094019
 }
