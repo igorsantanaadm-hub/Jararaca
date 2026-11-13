@@ -102,3 +102,10 @@ t2('foto: liga/desliga e apaga a arte antiga para regenerar', () => {
   assert.ok(!p.sem_foto); assert.ok(/COM foto/.test(r2.resposta));
   assert.ok(/sem arte para mudar/.test(aa(nova({ status: 'descartado' }), 'ft', '13:32').resposta));
 });
+
+t2('ajustar abre o submenu até em pauta aprovada (acesso ao botão de foto)', () => {
+  const { aplicarAcao: aa } = require('./cliques');
+  const r = aa(nova({ status: 'aprovado' }), 'aj', '14:20');
+  assert.strictEqual(r.botoes, 'submenu');
+  assert.ok(/sem efeito/.test(aa(nova({ status: 'aprovado' }), 'gc', '14:21').resposta));
+});

@@ -40,7 +40,7 @@ const fechada = p => p.status === 'aprovado' || p.status === 'aprovado_com_alert
 // { salvar, botoes: 'principal'|'submenu'|'nenhum', resposta (aviso curto), mensagem (mensagem nova no chat) }
 function aplicarAcao(pauta, acao, hora) {
   if (!pauta) return { resposta: 'pauta não encontrada no repositório' };
-  if (fechada(pauta) && acao !== 'ca' && acao !== 'ft') return { resposta: 'já ' + pauta.status.replace(/_/g, ' ') + ' — clique sem efeito' };
+  if (fechada(pauta) && acao !== 'ca' && acao !== 'ft' && acao !== 'aj') return { resposta: 'já ' + pauta.status.replace(/_/g, ' ') + ' — clique sem efeito' };
   if (pauta.status === 'descartado' && acao === 'ft') return { resposta: 'pauta descartada — sem arte para mudar' };
   const marca = a => pauta.historico.push({ ts: new Date().toISOString(), acao: a });
 
@@ -152,8 +152,9 @@ async function tg(metodo, corpo) {
       });
       const j = await r.json();
       if (j.ok) return j;
-      // "message is not modified" acontece no clique repetido: não é erro de verdade
-      if (/not modified/.test(j.description || '')) return j;
+      // "message is not modified" (clique repetido) e "query is too old" (confirmação após a rodada
+      // de 30 min — o Telegram só aceita na hora) são esperados: segue sem insistir
+      if (/not modified|query is too old|query ID is invalid/i.test(j.description || '')) return j;
       throw new Error(j.description || ('HTTP ' + r.status));
     } catch (e) { if (t === 3) { log('Telegram ' + metodo + ' falhou: ' + e.message); return { ok: false }; } await new Promise(x => setTimeout(x, 2000 * t)); }
   }
