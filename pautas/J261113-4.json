@@ -1,6 +1,6 @@
 {
   "id": "J261113-4",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-11-13T16:37:47.325Z",
   "formato": "imagem",
@@ -201,6 +201,21 @@
     {
       "ts": "2026-11-13T16:37:47.325Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-13T18:14:26.210Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-11-13T18:14:48.678Z",
+      "acao": "arte gerada (numero, 1 imagem(ns))"
     }
-  ]
+  ],
+  "arte": {
+    "variante": "numero",
+    "arquivos": [
+      "pautas/J261113-4-arte/arte.png"
+    ],
+    "gerada": "2026-11-13T18:14:48.678Z"
+  }
 }
