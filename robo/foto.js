@@ -34,27 +34,47 @@ function escolherTermoFoto(pauta) {
   return melhorPts >= 1 ? melhor : null;
 }
 
-// busca no Pexels e devolve { dataUri, credito, url } ou null (nunca derruba a geração da arte)
+// busca a foto (Pexels ou Pixabay, conforme a chave disponível) e devolve
+// { dataUri, credito, url } ou null (nunca derruba a geração da arte)
 async function buscarFoto(termo) {
-  const chave = process.env.PEXELS_API_KEY;
-  if (!chave || !termo) return null;
+  if (!termo) return null;
   try {
-    const r = await fetch('https://api.pexels.com/v1/search?query=' + encodeURIComponent(termo) + '&orientation=portrait&size=large&per_page=5', {
-      headers: { Authorization: chave }, signal: AbortSignal.timeout(30000)
-    });
-    if (!r.ok) throw new Error('Pexels HTTP ' + r.status);
-    const j = await r.json();
-    const foto = (j.photos || [])[0];
-    if (!foto) return null;
-    const img = await fetch(foto.src.large2x || foto.src.large, { signal: AbortSignal.timeout(60000) });
-    if (!img.ok) throw new Error('download HTTP ' + img.status);
-    const buf = Buffer.from(await img.arrayBuffer());
-    return { dataUri: 'data:image/jpeg;base64,' + buf.toString('base64'),
-      credito: 'Foto: Pexels' + (foto.photographer ? '/' + foto.photographer : ''), url: foto.url || '' };
+    if (process.env.PEXELS_API_KEY) return await pexels(termo);
+    if (process.env.PIXABAY_API_KEY) return await pixabay(termo);
+    return null;
   } catch (e) {
     console.log(new Date().toISOString(), 'busca de foto falhou (segue sem foto):', e.message);
     return null;
   }
+}
+
+async function baixar(url) {
+  const img = await fetch(url, { signal: AbortSignal.timeout(60000) });
+  if (!img.ok) throw new Error('download HTTP ' + img.status);
+  return 'data:image/jpeg;base64,' + Buffer.from(await img.arrayBuffer()).toString('base64');
+}
+
+async function pexels(termo) {
+  const r = await fetch('https://api.pexels.com/v1/search?query=' + encodeURIComponent(termo) + '&orientation=portrait&size=large&per_page=5', {
+    headers: { Authorization: process.env.PEXELS_API_KEY }, signal: AbortSignal.timeout(30000)
+  });
+  if (!r.ok) throw new Error('Pexels HTTP ' + r.status);
+  const foto = ((await r.json()).photos || [])[0];
+  if (!foto) return null;
+  return { dataUri: await baixar(foto.src.large2x || foto.src.large),
+    credito: 'Foto: Pexels' + (foto.photographer ? '/' + foto.photographer : ''), url: foto.url || '' };
+}
+
+async function pixabay(termo) {
+  const r = await fetch('https://pixabay.com/api/?key=' + process.env.PIXABAY_API_KEY
+    + '&q=' + encodeURIComponent(termo) + '&image_type=photo&orientation=vertical&safesearch=true&per_page=5', {
+    signal: AbortSignal.timeout(30000)
+  });
+  if (!r.ok) throw new Error('Pixabay HTTP ' + r.status);
+  const foto = ((await r.json()).hits || [])[0];
+  if (!foto) return null;
+  return { dataUri: await baixar(foto.largeImageURL || foto.webformatURL),
+    credito: 'Foto: Pixabay' + (foto.user ? '/' + foto.user : ''), url: foto.pageURL || '' };
 }
 
 module.exports = { escolherTermoFoto, buscarFoto, TERMOS };
