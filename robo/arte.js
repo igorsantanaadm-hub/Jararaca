@@ -26,10 +26,15 @@ function logoUri(nome) {
 
 function preencher(nome, dados) {
   let html = fs.readFileSync(path.join(DIR_TPL, nome + '.html'), 'utf8').replace('{{base}}', BASE());
-  for (const [k, v] of Object.entries(dados)) html = html.split('{{' + k + '}}').join(esc(v));
+  // chaves html_* entram sem escapar (blocos prontos, como o fundo de foto); as demais são texto
+  for (const [k, v] of Object.entries(dados)) html = html.split('{{' + k + '}}').join(k.startsWith('html_') ? String(v == null ? '' : v) : esc(v));
   for (const k of Object.keys(LOGOS)) html = html.split('{{' + k + '}}').join(logoUri(k));
   return html.replace(/\{\{[a-z_]+\}\}/g, '');
 }
+
+// camadas do fundo com foto: a imagem embaixo, véu escuro + vinheta por cima (texto continua legível)
+const blocoFoto = foto => foto && foto.dataUri
+  ? '<div class="foto" style="background-image:url(\'' + foto.dataUri + '\')"></div><div class="veu"></div>' : '';
 
 // rodapé: veículos do fato central + data da notícia (mesma regra do diario.js)
 function rodapeDe(pauta) {
@@ -78,9 +83,10 @@ function escolherVariante(pauta) {
 }
 
 // monta a lista de páginas {nome, html} da pauta (sem internet, testável)
-function montarArtes(pauta, varianteForcada) {
+function montarArtes(pauta, varianteForcada, foto) {
   const k = pauta.conteudo || {}, c = pauta.checagem || {};
-  const rodape = rodapeDe(pauta);
+  const rodape = rodapeDe(pauta) + (foto && foto.credito ? ' · ' + foto.credito : '');
+  const html_foto = blocoFoto(foto);
   const tarja = (pauta.pauta && pauta.pauta.tema_manual) || 'Jararaca';
   const paginas = [];
 
@@ -89,7 +95,7 @@ function montarArtes(pauta, varianteForcada) {
     const f = partirFrase(gancho);
     // a IA às vezes escreve o CTA como último "fato": tira, porque a lâmina de CTA já existe
     const slides = (k.slides || []).filter(s => !/^manda pro amigo/i.test(String(s.titulo || '').trim()));
-    paginas.push({ nome: '01-capa', html: preencher('capa', { tarja, frase_inicio: f.inicio, frase_fim: f.fim, rodape,
+    paginas.push({ nome: '01-capa', html: preencher('capa', { html_foto, tarja, frase_inicio: f.inicio, frase_fim: f.fim, rodape,
       apoio: k.subtitulo || k.manchete || (pauta.pauta && pauta.pauta.noticia && pauta.pauta.noticia.titulo) || '',
       frase_px: tamanho(gancho, [[40, 132], [70, 112], [110, 94], [9e9, 78]]) }) });
     slides.forEach((s, i) => paginas.push({ nome: String(i + 2).padStart(2, '0') + '-fato', html: preencher('slide', {
@@ -108,7 +114,7 @@ function montarArtes(pauta, varianteForcada) {
   } else if (variante === 'numero') {
     const valor = extrairValor([k.manchete, k.subtitulo, k.gancho]);
     const titulo = k.manchete || (pauta.pauta || {}).titulo_curto || '';
-    paginas.push({ nome: 'arte', html: preencher('numero', { tarja, titulo, valor, apoio: k.subtitulo || '', rodape,
+    paginas.push({ nome: 'arte', html: preencher('numero', { html_foto, tarja, titulo, valor, apoio: k.subtitulo || '', rodape,
       titulo_px: tamanho(titulo, [[45, 80], [75, 66], [9e9, 54]]),
       valor_px: valor && valor.length <= 10 ? 236 : valor && valor.length <= 16 ? 180 : 130 }) });
   } else if (variante === 'citacao') {
@@ -118,7 +124,7 @@ function montarArtes(pauta, varianteForcada) {
   } else {
     const frase = k.gancho || k.manchete || (pauta.pauta || {}).titulo_curto || '';
     const f = partirFrase(frase);
-    paginas.push({ nome: 'arte', html: preencher('frase', { tarja, frase_inicio: f.inicio, frase_fim: f.fim,
+    paginas.push({ nome: 'arte', html: preencher('frase', { html_foto, tarja, frase_inicio: f.inicio, frase_fim: f.fim,
       apoio: k.subtitulo || k.manchete || '', rodape,
       frase_px: tamanho(frase, [[40, 132], [70, 112], [110, 94], [9e9, 78]]) }) });
   }
@@ -151,10 +157,15 @@ async function renderizar(paginas, dirSaida) {
 
 // gera tudo de uma pauta: PNGs em pautas/<id>-arte/ (commitados pelo workflow)
 async function gerarArte(pauta, raiz, varianteForcada) {
-  const { variante, paginas } = montarArtes(pauta, varianteForcada);
+  let foto = null;
+  if (!pauta.sem_foto) {
+    const { escolherTermoFoto, buscarFoto } = require('./foto');
+    foto = await buscarFoto(escolherTermoFoto(pauta));
+  }
+  const { variante, paginas } = montarArtes(pauta, varianteForcada, foto);
   const dir = path.join(raiz, 'pautas', pauta.id + '-arte');
   const arquivos = await renderizar(paginas, dir);
-  return { variante, arquivos };
+  return { variante, arquivos, foto: foto ? { credito: foto.credito, url: foto.url } : null };
 }
 
 module.exports = { escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar };

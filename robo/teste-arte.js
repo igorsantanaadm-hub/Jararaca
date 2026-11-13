@@ -82,4 +82,31 @@ t('carrossel: capa + fatos + princípio + CTA, numerados', () => {
   assert.ok(r.paginas.every(x => !/\{\{/.test(x.html)), 'sobrou lacuna sem preencher');
 });
 
+
+// ---- v3.2: foto de fundo
+const foto = require('./foto');
+t('foto: pauta de dinheiro acha o termo de dinheiro', () => {
+  const termo = foto.escolherTermoFoto(base());
+  assert.ok(/money/.test(termo), 'esperava termo de dinheiro, veio: ' + termo);
+});
+t('foto: pauta de tribunal sem valor acha tribunal', () => {
+  const p = base(); p.pauta.tema_manual = 'Justiça';
+  p.conteudo = { manchete: 'Desembargadores ganham regalia nova', gancho: 'A toga pesa menos que a conta', subtitulo: '', nota_visual: 'balança da justiça' };
+  assert.ok(/courthouse/.test(foto.escolherTermoFoto(p)));
+});
+t('foto: pauta sem tema conhecido fica sem foto', () => {
+  const p = base(); p.pauta.tema_manual = 'x'; p.pauta.titulo_curto = 'assunto estranho qualquer';
+  p.conteudo = { manchete: 'abc', gancho: 'def', subtitulo: 'ghi', nota_visual: '' };
+  assert.strictEqual(foto.escolherTermoFoto(p), null);
+});
+t('foto: com foto, a arte ganha as camadas e o crédito; sem, não', () => {
+  const comFoto = a.montarArtes(base(), null, { dataUri: 'data:image/jpeg;base64,AAAA', credito: 'Foto: Pexels/Alguém' });
+  assert.ok(comFoto.paginas[0].html.includes('class="foto"'));
+  assert.ok(comFoto.paginas[0].html.includes('class="veu"'));
+  assert.ok(comFoto.paginas[0].html.includes('Foto: Pexels/Alguém'));
+  const semFoto = a.montarArtes(base());
+  assert.ok(!semFoto.paginas[0].html.includes('class="veu"'));
+  assert.ok(!semFoto.paginas[0].html.includes('{{html_foto}}'));
+});
+
 console.log('\n' + n + ' testes da Fase 3 passaram.');

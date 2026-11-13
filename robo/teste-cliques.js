@@ -88,3 +88,17 @@ t('pauta fechada não aceita trocar gancho', () => {
 });
 
 console.log('\n' + n + ' testes da Fase 2 passaram.');
+
+// ---- v3.2: botão de foto
+const t2 = (nome, f) => { f(); console.log('✅ ' + nome); };
+t2('foto: liga/desliga e apaga a arte antiga para regenerar', () => {
+  const { lerCallback: lc, aplicarAcao: aa } = require('./cliques');
+  assert.deepStrictEqual(lc('ft|J261113-2'), { acao: 'ft', id: 'J261113-2' });
+  const p = nova({ status: 'aprovado', arte: { variante: 'numero' } });
+  const r = aa(p, 'ft', '13:30');
+  assert.ok(p.sem_foto); assert.ok(!p.arte); assert.ok(r.salvar);
+  assert.ok(/SEM foto/.test(r.resposta));
+  const r2 = aa(p, 'ft', '13:31');
+  assert.ok(!p.sem_foto); assert.ok(/COM foto/.test(r2.resposta));
+  assert.ok(/sem arte para mudar/.test(aa(nova({ status: 'descartado' }), 'ft', '13:32').resposta));
+});

@@ -33,3 +33,9 @@ html, body { margin: 0; padding: 0; }
 .assinatura { display: flex; align-items: center; gap: 14px; }
 .assin-logo { height: 48px; }
 .arroba { font-family: 'Anton', sans-serif; font-size: 30px; color: #FEC901; letter-spacing: 2px; }
+
+/* fundo com foto (v3.2): .foto embaixo, .veu escurece, conteúdo por cima */
+.arte { position: relative; }
+.arte > .foto { position: absolute; inset: 0; background-position: center; background-size: cover; }
+.arte > .veu { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, rgba(12,12,12,0.58) 0%, rgba(12,12,12,0.84) 62%, rgba(12,12,12,0.97) 100%); }
+.arte > *:not(.foto):not(.veu) { position: relative; }

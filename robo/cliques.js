@@ -26,11 +26,12 @@ const BOTOES = id => ({ inline_keyboard: [[
   { text: '🗑 Descartar', callback_data: 'de|' + id }]] });
 const SUBMENU = id => ({ inline_keyboard: [
   [{ text: '🪝 Trocar gancho', callback_data: 'gc|' + id }],
+  [{ text: '📷 Com/sem foto de fundo', callback_data: 'ft|' + id }],
   [{ text: '↩️ Voltar', callback_data: 'ca|' + id }]] });
 
 // ------------------------------------------------------------------ regras puras (testáveis sem internet)
 function lerCallback(data) {
-  const m = String(data || '').match(/^(ap|aj|de|gc|ca)\|(J\d{6}-\d+)$/);
+  const m = String(data || '').match(/^(ap|aj|de|gc|ca|ft)\|(J\d{6}-\d+)$/);
   return m ? { acao: m[1], id: m[2] } : null;
 }
 const fechada = p => p.status === 'aprovado' || p.status === 'aprovado_com_alertas' || p.status === 'descartado';
@@ -39,7 +40,8 @@ const fechada = p => p.status === 'aprovado' || p.status === 'aprovado_com_alert
 // { salvar, botoes: 'principal'|'submenu'|'nenhum', resposta (aviso curto), mensagem (mensagem nova no chat) }
 function aplicarAcao(pauta, acao, hora) {
   if (!pauta) return { resposta: 'pauta não encontrada no repositório' };
-  if (fechada(pauta) && acao !== 'ca') return { resposta: 'já ' + pauta.status.replace(/_/g, ' ') + ' — clique sem efeito' };
+  if (fechada(pauta) && acao !== 'ca' && acao !== 'ft') return { resposta: 'já ' + pauta.status.replace(/_/g, ' ') + ' — clique sem efeito' };
+  if (pauta.status === 'descartado' && acao === 'ft') return { resposta: 'pauta descartada — sem arte para mudar' };
   const marca = a => pauta.historico.push({ ts: new Date().toISOString(), acao: a });
 
   if (acao === 'ap') {
@@ -53,6 +55,14 @@ function aplicarAcao(pauta, acao, hora) {
     pauta.status = 'descartado';
     marca('descartado');
     return { salvar: true, botoes: 'nenhum', mensagem: '🗑 ' + pauta.id + ' descartada às ' + hora + '. O assunto continua bloqueado pela memória.' };
+  }
+  if (acao === 'ft') {
+    pauta.sem_foto = !pauta.sem_foto;
+    const tinhaArte = !!pauta.arte;
+    if (tinhaArte) delete pauta.arte;   // a varredura de arte pendente gera de novo, agora no outro modo
+    marca(pauta.sem_foto ? 'foto de fundo desligada' : 'foto de fundo ligada');
+    return { salvar: true, botoes: 'principal', resposta: (pauta.sem_foto ? 'próxima arte SEM foto de fundo' : 'próxima arte COM foto de fundo')
+      + (tinhaArte ? ' — regenerando' : '') };
   }
   if (acao === 'aj') return { botoes: 'submenu', resposta: 'Mais curto, mais ácido e instrução livre chegam na v2.9' };
   if (acao === 'ca') return { botoes: 'principal', resposta: 'ajuste cancelado' };
