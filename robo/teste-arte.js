@@ -1,0 +1,85 @@
+// Testes da Fase 3 (montagem das artes) — não usa internet nem Chrome. Rodar: npm test
+const assert = require('assert');
+const a = require('./arte');
+let n = 0; const t = (nome, f) => { f(); n++; console.log('✅ ' + nome); };
+
+const base = extra => Object.assign({
+  id: 'J261112-2', status: 'aprovado', formato: 'imagem', criado: '2026-11-12T10:31:00Z',
+  pauta: { titulo_curto: 'TJMT regulamenta auxilio-saude', nota: 9, tema_manual: 'Gastos publicos',
+    noticia: { titulo: 'TJMT regulamenta auxílio-saúde', veiculo: 'VG Notícias', data: '2026-11-12' } },
+  checagem: { afirmacoes: [{ texto: 'x', status: 'CONFIRMADO', fontes: [1, 2], veiculos: ['vgnoticias.com.br', 'fatosdematogrosso.com.br'] }], status_atual: 'EM VIGOR' },
+  conteudo: { gancho: 'A saúde deles é VIP. A sua, na fila.', manchete: 'Auxílio-saúde de até R$ 6,2 mil para juízes',
+    subtitulo: 'Benesse paga com o seu imposto.', citacao_tipo: 'nenhuma', citacao: '', incoerencia_tipo: 'não se aplica', cta: 'Manda pro amigo que paga imposto pra luxo de juiz.' },
+  historico: []
+}, extra || {});
+
+t('valor: acha dinheiro, percentual e quantidade', () => {
+  assert.strictEqual(a.extrairValor(['Auxílio de R$ 6,2 mil para juízes']), 'R$ 6,2 MIL');
+  assert.strictEqual(a.extrairValor(['alíquota sobe para 30% em janeiro']), '30%');
+  assert.strictEqual(a.extrairValor(['prédio de 9.908 mil metros']), '9.908 MIL');
+  assert.strictEqual(a.extrairValor(['sem número nenhum aqui']), null);
+});
+t('variante: número quando há valor checado', () => { assert.strictEqual(a.escolherVariante(base()), 'numero'); });
+t('variante: frase quando não há número nem citação', () => {
+  const p = base(); p.conteudo.manchete = 'O decreto vale mais que a escritura'; p.conteudo.subtitulo = 'Desapropriação em BH'; p.conteudo.gancho = 'A caneta virou escritura';
+  assert.strictEqual(a.escolherVariante(p), 'frase');
+});
+t('variante: contraste exige incoerência COM lado A e lado B', () => {
+  const p = base(); p.conteudo.incoerencia_tipo = 'defendeu X e votou Y';
+  assert.strictEqual(a.escolherVariante(p), 'numero');   // sem lado_a/lado_b não vira contraste
+  p.checagem.lado_a = 'Discursou contra penduricalhos (2024)'; p.checagem.lado_b = 'Votou a favor do auxílio (2026)';
+  assert.strictEqual(a.escolherVariante(p), 'contraste');
+});
+t('variante: citação NUNCA sai sozinha, só quando pedida', () => {
+  const p = base(); p.conteudo.manchete = 'Propriedade é liberdade'; p.conteudo.subtitulo = ''; p.conteudo.gancho = 'Sem Estado no quintal';
+  p.conteudo.citacao_tipo = 'literal'; p.conteudo.citacao = '"A propriedade privada gera um universo livre do Estado." — Ludwig von Mises, Liberalismo';
+  assert.strictEqual(a.escolherVariante(p), 'frase');
+  assert.strictEqual(a.montarArtes(p, 'citacao').variante, 'citacao');
+});
+t('citação: separa texto, autor e obra', () => {
+  const q = a.partirCitacao('"A propriedade privada gera um universo livre do Estado." — Ludwig von Mises, Liberalismo');
+  assert.strictEqual(q.autor, 'Ludwig von Mises'); assert.strictEqual(q.obra, 'Liberalismo');
+  assert.ok(q.texto.startsWith('A propriedade'));
+});
+t('frase: destaca o fim em amarelo', () => {
+  const f = a.partirFrase('O direito de propriedade durou até o Estado querer a chave.');
+  assert.strictEqual(f.fim, 'a chave'); assert.ok(f.inicio.endsWith('querer'));
+});
+t('rodapé: veículos do fato central + data', () => {
+  assert.strictEqual(a.rodapeDe(base()), 'Fonte: vgnoticias.com.br, fatosdematogrosso.com.br · 12/11/2026');
+});
+t('imagem única: monta 1 página com o valor e sem {{sobras}}', () => {
+  const r = a.montarArtes(base());
+  assert.strictEqual(r.variante, 'numero'); assert.strictEqual(r.paginas.length, 1);
+  assert.ok(r.paginas[0].html.includes('R$ 6,2 MIL'));
+  assert.ok(r.paginas[0].html.includes('Gastos publicos'));
+  assert.ok(!/\{\{/.test(r.paginas[0].html), 'sobrou lacuna sem preencher');
+});
+t('imagem única: variante forçada vence a automática', () => {
+  assert.strictEqual(a.montarArtes(base(), 'frase').variante, 'frase');
+});
+t('html: texto da pauta não vira tag (segurança)', () => {
+  const p = base(); p.conteudo.subtitulo = 'tenta <script>alert(1)</script> injetar';
+  const html = a.montarArtes(p).paginas[0].html;
+  assert.ok(!html.includes('<script>alert'), 'html injetado sem escapar');
+  assert.ok(html.includes('&lt;script&gt;'));
+});
+t('carrossel: capa + fatos + princípio + CTA, numerados', () => {
+  const p = base({ formato: 'carrossel' });
+  p.conteudo.slides = [
+    { titulo: 'O que aconteceu', texto: 'O TJMT regulamentou o auxílio.', visual: 'x' },
+    { titulo: 'Quanto custa', texto: 'Até R$ 6,2 mil por mês, por magistrado.', visual: 'x' },
+    { titulo: 'Quem paga', texto: 'Você, pelo imposto.', visual: 'x' },
+    { titulo: 'O detalhe', texto: 'Efeitos já na folha de novembro.', visual: 'x' }];
+  p.conteudo.principio = 'O Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.';
+  const r = a.montarArtes(p);
+  assert.strictEqual(r.variante, 'carrossel');
+  assert.strictEqual(r.paginas.length, 7);   // capa + 4 fatos + princípio + cta
+  assert.strictEqual(r.paginas[0].nome, '01-capa');
+  assert.ok(r.paginas[5].html.includes('coerção'));
+  assert.ok(!r.paginas[5].html.includes('divide a sociedade'), 'princípio devia ficar só na 1ª oração');
+  assert.ok(r.paginas[6].html.includes('Manda pro amigo'));
+  assert.ok(r.paginas.every(x => !/\{\{/.test(x.html)), 'sobrou lacuna sem preencher');
+});
+
+console.log('\n' + n + ' testes da Fase 3 passaram.');

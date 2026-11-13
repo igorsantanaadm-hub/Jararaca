@@ -71,6 +71,55 @@ function aplicarAcao(pauta, acao, hora) {
   return { resposta: 'botão desconhecido' };
 }
 
+// ------------------------------------------------------------------ arte (Fase 3)
+async function arteDaPauta(pauta) {
+  if (/^reel/.test(pauta.formato || '')) {
+    await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), text: '🎬 ' + pauta.id + ' é Reel: o vídeo chega na Fase 5. O roteiro aprovado já está salvo.' });
+    return;
+  }
+  try {
+    const { gerarArte } = require('./arte');
+    const { variante, arquivos } = await gerarArte(pauta, RAIZ);
+    pauta.arte = { variante, arquivos: arquivos.map(a => path.relative(RAIZ, a)), gerada: new Date().toISOString() };
+    pauta.historico.push({ ts: new Date().toISOString(), acao: 'arte gerada (' + variante + ', ' + arquivos.length + ' imagem(ns))' });
+    salvarPauta(pauta);
+    await tgFotos(pauta.id + ' · arte pronta (' + variante + ') — confira antes de publicar', arquivos);
+  } catch (e) {
+    log('arte falhou: ' + e.message);
+    await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), text: '⚠️ ' + pauta.id + ': aprovação registrada, mas a arte falhou (' + String(e.message).slice(0, 180) + '). Rode o workflow Jararaca Cliques de novo para tentar outra vez.' });
+  }
+}
+
+// manda 1 foto (sendPhoto) ou várias (sendMediaGroup, até 10 por grupo)
+async function tgFotos(legenda, arquivos) {
+  const dono = String(segredo('TELEGRAM_CHAT_ID'));
+  for (let i = 0; i < arquivos.length; i += 10) {
+    const lote = arquivos.slice(i, i + 10);
+    const form = new FormData();
+    if (lote.length === 1) {
+      form.append('chat_id', dono);
+      form.append('caption', i === 0 ? legenda : '');
+      form.append('photo', new Blob([fs.readFileSync(lote[0])], { type: 'image/png' }), path.basename(lote[0]));
+      await tgForm('sendPhoto', form);
+    } else {
+      form.append('chat_id', dono);
+      form.append('media', JSON.stringify(lote.map((a, j) => ({ type: 'photo', media: 'attach://f' + j, caption: i === 0 && j === 0 ? legenda : undefined }))));
+      lote.forEach((a, j) => form.append('f' + j, new Blob([fs.readFileSync(a)], { type: 'image/png' }), path.basename(a)));
+      await tgForm('sendMediaGroup', form);
+    }
+  }
+}
+async function tgForm(metodo, form) {
+  for (let t = 1; t <= 3; t++) {
+    try {
+      const r = await fetch('https://api.telegram.org/bot' + segredo('TELEGRAM_TOKEN') + '/' + metodo, { method: 'POST', body: form });
+      const j = await r.json();
+      if (j.ok) return j;
+      throw new Error(j.description || ('HTTP ' + r.status));
+    } catch (e) { if (t === 3) throw e; await new Promise(x => setTimeout(x, 3000 * t)); }
+  }
+}
+
 // ------------------------------------------------------------------ Telegram
 async function tg(metodo, corpo) {
   for (let t = 1; t <= 3; t++) {
@@ -115,6 +164,8 @@ async function principal() {
       await tg('editMessageReplyMarkup', { chat_id: dono, message_id: msgId, reply_markup: teclado });
     }
     if (r.mensagem) await tg('sendMessage', { chat_id: dono, text: r.mensagem, link_preview_options: { is_disabled: true } });
+    // aprovou → gera e manda a arte (Fase 3)
+    if (r.salvar && cb && cb.acao === 'ap') await arteDaPauta(pauta);
     log((cb ? cb.acao + ' ' + cb.id : 'clique inválido') + ' → ' + (r.mensagem ? 'ok' : (r.resposta || 'ok')));
   }
   // só confirma os cliques DEPOIS de processar tudo: se o job cair no meio, eles voltam na próxima rodada

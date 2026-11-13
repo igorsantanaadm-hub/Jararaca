@@ -1,0 +1,31 @@
+/* Identidade fixa do Jararaca — compartilhada por todas as artes */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&display=swap');
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+.arte {
+  width: 1080px; height: 1350px;
+  background-color: #0C0C0C;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0) 42%),
+    radial-gradient(circle at 85% 90%, rgba(254,201,1,0.06) 0%, rgba(254,201,1,0) 45%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.016) 0px, rgba(255,255,255,0.016) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 4px);
+  display: flex; flex-direction: column;
+  padding: 72px 80px 56px 80px;
+  font-family: 'Archivo', sans-serif; color: #fff;
+}
+.anton { font-family: 'Anton', sans-serif; font-weight: 400; }
+.tarja-linha { display: flex; justify-content: flex-start; }
+.tarja {
+  background: #FEC901; color: #0C0C0C;
+  font-family: 'Anton', sans-serif; font-size: 34px; letter-spacing: 2px;
+  padding: 12px 26px 10px 26px; text-transform: uppercase;
+}
+.amarelo { color: #FEC901; }
+.apoio { margin: 0 0 48px 0; font-size: 31px; line-height: 1.45; color: #D8D8D8; max-width: 880px; }
+.rodape {
+  border-top: 2px solid rgba(255,255,255,0.18); padding-top: 26px;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+}
+.fontes { font-size: 20px; color: #8F8F8F; line-height: 1.4; max-width: 740px; }
+.marca { font-family: 'Anton', sans-serif; font-size: 34px; color: #FEC901; letter-spacing: 3px; }
+.miolo { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }

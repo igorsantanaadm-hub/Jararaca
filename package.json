@@ -1,15 +1,16 @@
 {
   "name": "jararaca-robo",
-  "version": "2.8.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "Robô diário do Jararaca: pautas, checagem, conteúdo e aprovação no Telegram",
+  "description": "Robô diário do Jararaca: pautas, checagem, conteúdo, aprovação e arte no Telegram",
   "main": "robo/diario.js",
   "dependencies": {
-    "js-yaml": "4.1.0"
+    "js-yaml": "4.1.0",
+    "puppeteer-core": "23.11.1"
   },
   "scripts": {
     "start": "node robo/diario.js",
     "cliques": "node robo/cliques.js",
-    "test": "node robo/teste.js && node robo/teste-cliques.js"
+    "test": "node robo/teste.js && node robo/teste-cliques.js && node robo/teste-arte.js"
   }
 }
