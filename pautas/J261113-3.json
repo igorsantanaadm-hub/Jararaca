@@ -1,0 +1,208 @@
+{
+  "id": "J261113-3",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-13T16:36:59.812Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Bolsa Família exige nova emissão de dívida",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Bolsa Família: Governo precisa de R$ 26 bilhões e congresso aprova nova emissão de dívida pública",
+      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQbURXN0NJdHc3cHpWY0RVSXlTV3FOU0pfTUJodi1yYXNlUy1kWGFIMThWQm9lUk9qMTdka19uNUNKVF8yYW9qd1hfMjYtaUJpeDd6UVNMeVYzMDktS0dUMHJOZlNMQWVIU1F4em91eng5bklSQ3FaYlZDR0hZd1FHWHNQWWF0SUJZZEhiYnd1TEF6NWFseDVxM1VCZnZpdUFvc254ZGNSX1FKcUZseXBDcHlYM1BJd2JjaVgyMW1TWlJZU253b0IyR3U1eTZYSUVTODVUSXZ2bUVab1gxRlNtdTF5Uk5jemhE?oc=5",
+      "data": 1794586952000,
+      "veiculo": "Ache Concursos",
+      "chave": "bolsa familia governo precisa de r 26 bilhoes e congresso aprova nova ",
+      "id": 6,
+      "nota": 9,
+      "assunto": "Congresso aprova nova divida para Bolsa Familia"
+    },
+    "tema_manual": "Moeda e inflação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Congresso Nacional aprovou nesta quinta-feira (12) um projeto que autoriza o governo a abrir crédito de R$ 149,4 bilhões para pagar benefícios sociais e previdenciários, destinando R$ 26 bilhões para o Bolsa Família.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Folha",
+          "Senado",
+          "UOL"
+        ]
+      },
+      {
+        "texto": "O projeto aprovado autoriza exceção à regra de ouro, permitindo a emissão de títulos do Tesouro Nacional para custear os pagamentos.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Folha",
+          "Senado",
+          "UOL"
+        ]
+      },
+      {
+        "texto": "A proposta recebeu votos favoráveis de 55 senadores e 402 deputados, e agora segue para sanção presidencial.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Folha",
+          "Senado"
+        ]
+      },
+      {
+        "texto": "A liderança do governo no Congresso divulgou nota defendendo que a proposta não resultará em aumentos de despesas primárias.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "Folha",
+          "UOL"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "Projeto de Lei do Congresso Nacional (PLN) 23/2026, aprovado pelo Congresso Nacional em 12/11/2026",
+    "consulta_oficial": "PLN 23/2026 Congresso Nacional",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Conferir se houve sanção presidencial no Diário Oficial da União.",
+    "nao_da_para_afirmar": "Que a dívida pública foi criada exclusivamente por exigência do Bolsa Família, visto que o montante principal de R$ 119 bilhões é destinado a benefícios previdenciários.",
+    "falta": "Sanção presidencial publicada no Diário Oficial da União.",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": [
+      "rebaixei \"A liderança do governo no Congresso divulgou nota …\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "Congresso libera R$ 149,4 bi para benefícios sociais - 12/11/2026 - Economia - Folha",
+      "url": "https://www1.folha.uol.com.br/mercado/2026/11/congresso-libera-r-1494-bilhoes-para-governo-pagar-beneficios-sociais.shtml",
+      "data": "Thu, 12 Nov 2026 13:45:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Previdência e Bolsa Família terão crédito de R$ 149 bi após aval do Congresso — Senado Notícias",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/11/12/previdencia-e-bolsa-familia-terao-credito-de-r-149-bi-apos-aval-do-congresso",
+      "data": "Thu, 12 Nov 2026 17:41:35 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "economia.uol.com.br",
+      "titulo": "Congresso aprova projetos para liberar R$ 149 bilhões no Orçamento de 2026",
+      "url": "https://economia.uol.com.br/noticias/redacao/2026/11/12/sessao-conjunta-congressp.ghtm",
+      "data": "Thu, 12 Nov 2026 17:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "brasil247.com",
+      "titulo": "Congresso aprova R$ 149,4 bilhões para pagar ...",
+      "url": "https://www.brasil247.com/economia/congresso-aprova-r-1494-bilhoes-para-pagar-previdencia-bolsa-familia-e-bpc",
+      "data": "Thu, 12 Nov 2026 17:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "moneytimes.com.br",
+      "titulo": "Senado aprova texto-base de projeto fiscal com impacto de até R$ 60 bi em 2027 – Money Times",
+      "url": "https://www.moneytimes.com.br/senado-aprova-texto-base-de-projeto-fiscal-com-impacto-de-ate-r60-bi-em-2027-gaep",
+      "data": "Fri, 13 Nov 2026 01:23:07 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na desorganização fiscal causada pelo gasto estatal descontrolado e emissão de dívida.",
+    "principio": "Moeda e inflação: a inflação é expansão da moeda pelo Estado e bancos; preço subindo é consequência.",
+    "divergencia": "Liberais divergem sobre o ritmo aceitável de ajuste fiscal ante pressões sociais.",
+    "contra": "O governo pode gastar sem cobrar imposto.",
+    "rebatida": "A inflação é o jeito mais eficiente de o Estado financiar gastos sem imposto, e quem paga é quem tem o dinheiro corroído.",
+    "evitar": "Culpar ganância de empresário, juros ou choque de oferta.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Gastou o que não tem? Emite dívida.",
+    "ganchos_alternativos": [
+      "A conta da gastança nunca fecha.",
+      "Promessa social, conta inflacionária."
+    ],
+    "legenda": "Segundo a Folha e o Senado, o Congresso Nacional aprovou um projeto que autoriza o governo a abrir crédito de R$ 149,4 bilhões para benefícios sociais e previdenciários, incluindo R$ 26 bilhões para o Bolsa Família com emissão de títulos da dívida pública. A proposta recebeu votos favoráveis de 55 senadores e 402 deputados, seguindo para sanção presidencial.\n\nO dinheiro nunca falta para o apetite estatal de expandir dívidas, mas a conta sempre sobra inteirinha para o cidadão comum pagar via inflação.",
+    "cta": "Manda pro amigo que acha que dívida pública não tem preço.",
+    "story": "Você acha que emissão de dívida para gasto social gera inflação?",
+    "enquete": [
+      "Com certeza",
+      "Óbvio que sim"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "A inflação é o artifício mais eficiente para financiar os gastos do estado sem precisar recorrer ao imposto... E é, simultaneamente, uma forma de redistribuição de riqueza...",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as diretrizes do manual e restrições de fatos.",
+    "slides": [
+      {
+        "titulo": "Faltou dinheiro? Emite dívida!",
+        "texto": "Segundo a Folha e o Senado, o Congresso autorizou crédito de R$ 149,4 bilhões para pagar benefícios.",
+        "visual": "Texto grande sobre fundo preto com detalhes em amarelo."
+      },
+      {
+        "titulo": "R$ 26 bilhões",
+        "texto": "Foi o valor destinado especificamente para o Bolsa Família por meio de emissão de títulos do Tesouro Nacional.",
+        "visual": "Destaque para o número R$ 26 bilhões em tarja amarela."
+      },
+      {
+        "titulo": "União bipartidária",
+        "texto": "A proposta recebeu votos favoráveis de 55 senadores e 402 deputados, indo direto para sanção presidencial.",
+        "visual": "Gráfico de barras estilizado com os votos aprovados."
+      },
+      {
+        "titulo": "A fatura chega para todos",
+        "texto": "O Estado gasta o que não tem e quem paga a conta da expansão da dívida é o seu bolso na inflação.",
+        "visual": "Punchline final com identidade visual Jararaca."
+      },
+      {
+        "titulo": "Manda pro amigo que acha que dívida pública não tem preço.",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": "\"A inflação é o artifício mais eficiente para financiar os gastos do estado sem precisar recorrer ao imposto... E é, simultaneamente, uma forma de redistribuição de riqueza...\" — Fernando Ulrich, Bitcoin — A Moeda na Era Digital"
+  },
+  "telegram": {
+    "message_ids": [
+      113,
+      114
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-13T16:36:59.812Z",
+      "acao": "criado"
+    }
+  ]
+}

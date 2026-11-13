@@ -1,0 +1,206 @@
+{
+  "id": "J261113-4",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-13T16:37:47.325Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Tabata Amaral aciona TCU por auxílio iPhone",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Tabata Amaral aciona TCU para suspender auxílio iPhone e gera revolta entre senadores",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPdi1VbUF1Sk5Sc1ZyclJ1NmsyYmNnS1JPVUNHN19vVi1CY0xmdkxPM3hjYWxPTWZMRjFVQV83TTFGMXB4MXduaHBmU0VXOFA2SEhrbDE2ZDE0S3B1a2xyZHZHdThDWlB6aWpVSjlWSWZjQTIzRFRmd0xMNW1ROGRrRTdXQUVBYzFoZlNoV002dGlUM2tvR3FQZ2NzUmFlWHlyMjYyc1hjQjdOSHpSa052WQ?oc=5",
+      "data": 1794584520000,
+      "veiculo": "EG NEWS",
+      "chave": "tabata amaral aciona tcu para suspender auxilio iphone e gera revolta ",
+      "id": 23,
+      "nota": 9,
+      "assunto": "Tabata aciona TCU por auxilio iPhone"
+    },
+    "tema_manual": "Gastos Públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A deputada federal Tabata Amaral (PSB-SP) acionou o Tribunal de Contas da União (TCU) para pedir a suspensão da licitação do Senado que prevê o fornecimento de 95 iPhones 18 Pro e 330 celulares de outros modelos.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3,
+          5
+        ],
+        "veiculos": [
+          "Terra",
+          "Poder360",
+          "bahianoticias.com.br"
+        ]
+      },
+      {
+        "texto": "O contrato tem valor estimado em R$ 6 milhões para 48 meses e os aparelhos serão cedidos em regime de comodato, com troca prevista a cada dois anos sob a justificativa de evolução tecnológica.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "veiculos": [
+          "Terra",
+          "O Globo",
+          "Poder360",
+          "Folha",
+          "bahianoticias.com.br"
+        ]
+      },
+      {
+        "texto": "A licitação gerou críticas de parlamentares e repercussão nas redes sociais, unindo críticas de aliados do governo e da oposição, incluindo manifestações da deputada federal eleita Ana Elisa e do deputado federal Nikolas Ferreira.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3,
+          6
+        ],
+        "veiculos": [
+          "O Globo",
+          "Folha",
+          "bahianoticias.com.br"
+        ]
+      },
+      {
+        "texto": "O presidente do Senado Federal, Davi Alcolumbre, defendeu a licitação e afirmou que os aparelhos não são comprados, mas sim contratados por meio de serviço, acusando críticos de disseminarem informações falsas.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          2
+        ],
+        "veiculos": [
+          "O Globo"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "Tabata Amaral criticou a licitação nas redes sociais afirmando que é inaceitável usar R$ 6 milhões do dinheiro público para financiar aparelhos de última geração e acionou o TCU em 11 de novembro de 2026.",
+    "lado_b": "não documentado",
+    "ato_oficial": "Licitação / Pregão aberto pelo Senado Federal com valor estimado em R$ 6 milhões para serviços de telefonia e comodato de aparelhos celulares.",
+    "consulta_oficial": "licitação serviços de telefonia 95 iPhones 18 Pro Senado Federal",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar se o TCU emitiu alguma decisão cautelar suspendendo o andamento do pregão.",
+    "nao_da_para_afirmar": "Que a compra efetiva dos celulares já foi concretizada ou que gerou revolta generalizada de todos os senadores (as matérias citam críticas específicas de alguns parlamentares).",
+    "falta": "cópia da representação protocolada no TCU e dados oficiais do andamento do pregão no Senado.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da pauta está amplamente confirmado por múltiplas fontes jornalísticas com consistência nos dados principais.",
+    "ajustes": [
+      "rebaixei \"O presidente do Senado Federal, Davi Alcolumbre, d…\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "⚠️ revisar [intenção atribuída] \"para tentar barrar a farra\" — sugestão: \"para pedir a suspensão\" — Atribui uma intenção informal ou caricata a um ato oficial sem base nos fatos.",
+    "🪝 gancho trocado pela opção mais forte — Mostra de forma direta e irônica para onde vai o dinheiro do contribuinte, criando forte identificação.",
+    "✏️ corrigido [acusação velada] \"tentar barrar a farra\" → \"pedir a suspensão da licitação\" — Usa termo pejorativo que insinua bagunça generalizada ou irregularidade criminosa na licitação. (2ª revisão)",
+    "✏️ corrigido [imprecisão] \"governo continua\" → \"Senado continua\" — Atribui o ato ao governo, mas a licitação é do Senado Federal. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "terra.com.br",
+      "titulo": "Tabata Amaral aciona TCU para suspender licitação que prevê 95 iPhones para o Senado",
+      "url": "https://www.terra.com.br/noticias/brasil/politica/tabata-amaral-aciona-tcu-para-suspender-licitacao-que-preve-95-iphones-para-o-senado,bd479721ec247ac388c3be50ca7b20993hbk588i.html",
+      "data": "Wed, 11 Nov 2026 23:02:21 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "oglobo.globo.com",
+      "titulo": "'Luxo corporativo' e 'Você paga, o Senado ganha': críticas a 'auxílio iPhone' unem governistas e bolsonaristas nas redes",
+      "url": "https://oglobo.globo.com/politica/noticia/2026/11/11/luxo-corporativo-e-voce-paga-o-senado-ganha-criticas-a-auxilio-iphone-une-governistas-e-bolsonaristas-nas-redes.ghtml",
+      "data": "Wed, 11 Nov 2026 16:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "bahianoticias.com.br",
+      "titulo": "Tabata e Nikolas anunciam ações para impedir compra de aparelhos Iphone pelo Senado - Bahia Notícias",
+      "url": "https://www.bahianoticias.com.br/noticia/323560-tabata-amaral-e-nikolas-ferreira-anunciam-acoes-para-impedir-compra-de-novos-aparelhos-iphone-pelo-senado",
+      "data": "Wed, 11 Nov 2026 19:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "gauchazh.clicrbs.com.br",
+      "titulo": "Gasto com iPhones 18 Pro para senadores gera críticas de bolsonaristas e aliados de Lula; entenda a polêmica | GZH",
+      "url": "https://gauchazh.clicrbs.com.br/politica/noticia/2026/11/gasto-com-iphones-18-pro-para-senadores-gera-criticas-de-bolsonaristas-e-aliados-de-lula-entenda-a-polemica-cmwdnwevf00j401g5ookbl5ru.html",
+      "data": "Thu, 12 Nov 2026 14:47:29 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "poder360.com.br",
+      "titulo": "Tabata pede ao TCU que suspenda compra de iPhones pelo Senado",
+      "url": "https://www.poder360.com.br/poder-congresso/tabata-pede-ao-tcu-que-suspenda-compra-de-iphones-pelo-senado",
+      "data": "Wed, 11 Nov 2026 19:20:28 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "Senado: Esquerda e direita criticam gasto com iPhones - 12/11/2026 - Política - Folha",
+      "url": "https://www1.folha.uol.com.br/poder/2026/11/bolsonaristas-e-aliados-de-lula-criticam-gasto-com-iphones-pelo-senado-e-poem-alcolumbre-sob-pressao.shtml",
+      "data": "Thu, 12 Nov 2026 00:06:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "terra.com.br",
+      "titulo": "TCU cobra explicações do Planalto sobre gastos com iate ...",
+      "url": "https://www.terra.com.br/noticias/brasil/politica/tcu-cobra-explicacoes-do-planalto-sobre-gastos-com-iate-para-hospedagem-de-lula-na-cop-30,6d4425f6cfaacbf4358fcf2e9cf72a50lh4x734f.html",
+      "data": "Wed, 11 Nov 2026 16:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na redução drástica do gasto estatal e nos privilégios pagos com dinheiro alheio.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Alguns aceitam contratos públicos mínimos, enquanto minarquistas rejeitam qualquer mordomia bancada pelo pagador de impostos.",
+    "contra": "O governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos, pagando mordomia para quem não produz.",
+    "evitar": "Defender reforma administrativa para otimizar gastos como se a máquina pública pudesse ser justa.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Seu imposto vai virar celular novo de político.",
+    "ganchos_alternativos": [
+      "Iphone de última geração pago com o seu imposto.",
+      "Enquanto falta tudo na ponta, a mordomia continua."
+    ],
+    "legenda": "Segundo o Terra e o Poder360, o Senado abriu uma licitação estimada em R$ 6 milhões para fornecer 95 iPhones 18 Pro e 330 celulares em comodato por 48 meses. A deputada federal Tabata Amaral acionou o TCU para pedir a suspensão da licitação.\n\nEnquanto o pagador de impostos sofre para fechar as contas com a inflação e a carga tributária sufocante, o Senado continua garantindo a troca de celular de última geração a cada dois anos.",
+    "cta": "Manda pro amigo que trabalha para pagar o iPhone da classe política.",
+    "story": "Você acha justo o seu imposto pagar celular de luxo para político?",
+    "enquete": [
+      "Absurdo completo",
+      "Normalidade estatal"
+    ],
+    "citacao_tipo": "parafrase",
+    "citacao": "Na linha de Murray N. Rothbard, a ação fiscal divide a comunidade entre pagadores de impostos e consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados, tom correto e alinhado ao manual.",
+    "manchete": "R$ 6 MILHÕES EM IPHONES NO SENADO",
+    "nota_visual": "Fundo preto, tarja amarela com texto em preto. Destaque para o valor de R$ 6 milhões e o comodato de iPhones 18 Pro. No topo @jararacacorp.",
+    "aviso_angulo": "",
+    "subtitulo": "Licitação para aparelhos de última geração atinge valor milionário enquanto o contribuinte paga a conta.",
+    "citacaoExibida": "Na linha de Murray N. Rothbard, a ação fiscal divide a comunidade entre pagadores de impostos e consumidores de impostos."
+  },
+  "telegram": {
+    "message_ids": [
+      115,
+      116
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-13T16:37:47.325Z",
+      "acao": "criado"
+    }
+  ]
+}
