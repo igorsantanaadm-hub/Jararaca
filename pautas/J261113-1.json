@@ -1,0 +1,237 @@
+{
+  "id": "J261113-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-13T10:37:43.578Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Senado aprova corte de incentivos e gastos",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Senado aprova projeto que corta incentivos fiscais e limita crescimento dos gastos públicos",
+      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNeks4S1RpLVBwTmt2ZDdaZUFIMmdpZk9CaF93VF9wOFlsTEFiejJmTTdrLS1qbFA3VHBGVEthOUVlaHQ4VnlfbjFCOXdQWmEwMFZEalo0cE5IWVpVVnEzUHdSbWJXYzdfTzROT0QwQ1lIRTk4T0x4VzRuaUhjelFxUGp6cEphY0hFMWN1cjZoUmZ5Q0dXNWxIQ3lFWjZOaW90LXZyTnZpV2xDUjIxMnFKTG1TT3hnb3RrMk1IZjVzZGhJSXg2bXdpV2xUcmRuNnFSM05sYXFUVl8zM2szS2l5eUR2ZDFYT0xC?oc=5",
+      "data": 1794544807000,
+      "veiculo": "R7",
+      "chave": "senado aprova projeto que corta incentivos fiscais e limita cresciment",
+      "id": 64,
+      "nota": 9,
+      "assunto": "Senado aprova corte de gastos"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Plenário do Senado Federal aprovou nesta quinta-feira (12) o texto-base do Projeto de Lei Complementar (PLP) 299/2026, pacote fiscal do governo federal, por 45 votos a 31.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "UOL"
+        ]
+      },
+      {
+        "texto": "O projeto prevê um corte linear de 10% em benefícios fiscais, além de limitar a utilização de créditos tributários para compensar impostos devidos à Receita Federal.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "UOL"
+        ]
+      },
+      {
+        "texto": "O texto reduz de 2,5% para 2% ao ano o limite de crescimento das despesas federais acima da inflação quando as travas de contenção forem acionadas.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "veiculos": [
+          "g1",
+          "UOL",
+          "Senado"
+        ]
+      },
+      {
+        "texto": "O impacto das medidas foi estimado inicialmente em até R$ 60 bilhões em 2027 pelo ministro do Planejamento e Orçamento, Bruno Moretti, enquanto o parecer do relator Eduardo Braga estima esforço fiscal de R$ 43 bilhões a R$ 54 bilhões.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "UOL"
+        ]
+      },
+      {
+        "texto": "Os senadores ainda precisam analisar destaques à proposta na próxima terça-feira (17), após os quais a matéria seguirá para análise da Câmara dos Deputados.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "UOL"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "O senador Rogério Marinho (PL-RN) criticou a votação, classificando o texto como uma pedalada fiscal com aumento de impostos e pediu mais tempo para discussão [3].",
+    "lado_b": "O relator Eduardo Braga (MDB-AM) rebateu as críticas afirmando que cerca de 50 emendas foram incluídas e que a discussão sobre o ajuste fiscal vinha sendo feita [3].",
+    "ato_oficial": "Projeto de Lei Complementar (PLP) 299/2026, aprovado em texto-base pelo Senado Federal em 12/11/2026",
+    "consulta_oficial": "PLP 299/2026 Senado Federal votação 12 de novembro de 2026",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Conferir a votação dos destaques na próxima sessão do Senado marcada para terça-feira (17).",
+    "nao_da_para_afirmar": "Que a medida já esteja em vigor ou que o trâmite legislativo esteja concluído, visto que ainda restam destaques e votação na Câmara.",
+    "falta": "Votação nominal completa e publicação da lei aprovada.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da aprovação do texto-base pelo Senado está amplamente confirmado por múltiplas fontes primárias e jornalísticas.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — Entrega uma verdade inconveniente direta e forte, perfeita para parar o feed."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "g1.globo.com",
+      "titulo": "Trava extra para gastos, mudanças no piso da saúde e corte em benefícios tributários: entenda ajuste fiscal aprovado pelo Senado | G1",
+      "url": "https://g1.globo.com/politica/noticia/2026/11/13/trava-extra-para-gastos-mudancas-no-piso-da-saude-e-corte-em-beneficios-tributarios-entenda-ajuste-fiscal-aprovado-pelo-senado.ghtml",
+      "data": "Fri, 13 Nov 2026 03:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "g1.globo.com",
+      "titulo": "Ajuste fiscal: Senado aprova projeto de R$ 60 bilhões do governo | G1",
+      "url": "https://g1.globo.com/politica/noticia/2026/11/12/senado-federal-aprova-ajuste-fiscal-de-ate-r-60-bilhoes.ghtml",
+      "data": "Thu, 12 Nov 2026 19:05:13 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "economia.uol.com.br",
+      "titulo": "Senado aprova projeto do governo para poupar até R$ 60 bi em 2027",
+      "url": "https://economia.uol.com.br/noticias/redacao/2026/11/12/senado-votacao-projeto-gastos-publicos-r-60-bilhoes-ajuste-fiscal.ghtm",
+      "data": "Thu, 12 Nov 2026 23:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "campograndenews.com.br",
+      "titulo": "Senado aprova ajuste fiscal de até R$ 60 bilhões para 2027",
+      "url": "https://www.campograndenews.com.br/politica/corte-de-beneficios-fiscais-avanca-no-senado-com-dois-votos-de-ms",
+      "data": "Fri, 13 Nov 2026 00:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Consultor de Orçamento do Senado explica o que muda com o projeto de ajuste fiscal do governo — Senado Notícias",
+      "url": "https://www12.senado.leg.br/noticias/videos/2026/11/consultor-de-orcamento-do-senado-explica-o-que-muda-com-o-projeto-de-ajuste-fiscal-do-governo",
+      "data": "Thu, 12 Nov 2026 11:58:16 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "poder360.com.br",
+      "titulo": "Senado aprova pacote de ajuste fiscal do governo Lula",
+      "url": "https://www.poder360.com.br/poder-congresso/senado-aprova-pacote-de-ajuste-fiscal-do-governo-lula",
+      "data": "Fri, 13 Nov 2026 00:06:58 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "infomoney.com.br",
+      "titulo": "Corte de incentivos fiscais pode chegar a 20% com novo pacote do governo",
+      "url": "https://www.infomoney.com.br/politica/corte-de-incentivos-fiscais-pode-chegar-a-20-com-novo-pacote-do-governo",
+      "data": "Thu, 12 Nov 2026 12:26:07 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "O foco está na expansão da arrecadação e no intervencionismo fiscal que penaliza a sociedade por meio de impostos e restrições.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o controle de gastos versus o corte direto de tributos como forma de limitar o aparelho estatal.",
+    "contra": "O governo devolve em serviços.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios pagos por quem trabalha.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "discurso x prática",
+    "gancho": "A conta do ajuste sempre sobra para quem produz.",
+    "ganchos_alternativos": [
+      "Corte de gastos ou mais dinheiro no cofre do Estado?",
+      "O governo aperta os cintos usando o seu dinheiro."
+    ],
+    "legenda": "Segundo o g1 e o UOL, o Plenário do Senado Federal aprovou nesta quinta-feira o texto-base do Projeto de Lei Complementar 299/2026, com impacto estimado de até R$ 60 bilhões em 2027. A medida impõe um corte linear de 10% em benefícios fiscais e restringe créditos tributários.\n\nO Estado gasta mal, cria o problema e depois apresenta a fatura disfarçada de ajuste fiscal.",
+    "cta": "Manda pro amigo que acha que o governo vai economizar.",
+    "story": "Você confia que o governo gasta bem o seu imposto?",
+    "enquete": [
+      "Sim, confio",
+      "Claro que não"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Material alinhado com as diretrizes e fatos checados.",
+    "slides": [
+      {
+        "titulo": "O ajuste que mexe no seu bolso",
+        "texto": "O Senado Federal aprovou o texto-base do Projeto de Lei Complementar 299/2026, impondo mais restrições fiscais e limitações aos contribuintes.",
+        "visual": "Ícone de um senado em estilo minimalista com tarja amarela e fundo preto."
+      },
+      {
+        "titulo": "Corte linear no seu benefício",
+        "texto": "O texto prevê um corte de 10% em benefícios fiscais e restringe o uso de créditos tributários perante a Receita Federal.",
+        "visual": "Gráfico de barras mostrando a redução de créditos e incentivos."
+      },
+      {
+        "titulo": "Até R$ 60 bilhões em jogo",
+        "texto": "O impacto estimado das medidas chega a R$ 60 bilhões em 2027, segundo o Ministério do Planejamento e Orçamento.",
+        "visual": "Número gigante R$ 60 bilhões em destaque na tela preta."
+      },
+      {
+        "titulo": "A fatura sempre sobra para você",
+        "texto": "Enquanto o governo promete equilíbrio nas contas públicas, a cobrança recresce e penaliza quem produz na economia real.",
+        "visual": "Balança desregulada simbolizando o peso do Estado sobre o pagador de impostos."
+      },
+      {
+        "titulo": "Manda pro amigo que acha que o governo vai economizar.",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "flagrante_factual": "O senador Rogério Marinho criticou a votação do pacote fiscal, enquanto o relator Eduardo Braga defendeu o projeto e o avanço das negociações.",
+    "flagrante_ironico": "Enquanto um lado chama o texto de pedalada fiscal disfarçada, o outro garante que está tudo sob controle no paraíso dos gastos públicos.",
+    "citacaoExibida": "\"O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.\" — John C. Calhoun citado em Murray N. Rothbard, Governo e Mercado"
+  },
+  "telegram": {
+    "message_ids": [
+      89,
+      90,
+      91
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-13T10:37:43.578Z",
+      "acao": "criado"
+    }
+  ]
+}
