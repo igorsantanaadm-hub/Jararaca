@@ -765,6 +765,8 @@ async function principal() {
   const triadas = await triagem(candidatos, memoria);
   if (!triadas.length) { await telegram('🐍 Jararaca ' + hoje() + ': nenhuma pauta forte hoje (' + candidatos.length + ' notícias analisadas).'); return; }
   const prefixo = 'J' + new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: '2-digit', month: '2-digit', day: '2-digit' }).format(new Date()).replace(/-/g, '');
+  // IDs continuam do que o dia já tem (rodada manual + automática no mesmo dia não podem colidir)
+  const jaNoDia = fs.existsSync(DIR_PAUTAS) ? fs.readdirSync(DIR_PAUTAS).filter(n => n.startsWith(prefixo) && n.endsWith('.json')).length : 0;
   const meta = cfg.pautas_por_dia || 2;
   const maxChecar = cfg.pautas_candidatas || 8;
   let entregues = 0, checadas = 0; const barradas = [];
@@ -776,7 +778,7 @@ async function principal() {
       if ((memoria._temas || []).some(t => mesmoAssunto(p.titulo_curto + ' ' + p.noticia.titulo, t.t))) { log('pulei (mesmo assunto de pauta já entregue): ' + p.titulo_curto); continue; }
       checadas++;
       log('candidata ' + checadas + ' (nota ' + p.nota + '): ' + p.titulo_curto + ' [' + p.formato + ']');
-      const pautaId = prefixo + '-' + (entregues + 1);
+      const pautaId = prefixo + '-' + (jaNoDia + entregues + 1);
       let r;
       try { r = await produzir(p, entregues + 1, pautaId); }
       catch (e) { r = { ok: false, erro: true, motivo: 'erro inesperado: ' + e.message }; }

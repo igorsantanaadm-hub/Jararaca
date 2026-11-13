@@ -21,7 +21,7 @@ html, body { margin: 0; padding: 0; }
   padding: 12px 26px 10px 26px; text-transform: uppercase;
 }
 .amarelo { color: #FEC901; }
-.apoio { margin: 0 0 48px 0; font-size: 31px; line-height: 1.45; color: #D8D8D8; max-width: 880px; }
+.apoio { margin: 0 0 48px 0; font-size: 34px; line-height: 1.45; color: #D8D8D8; max-width: 880px; }
 .rodape {
   border-top: 2px solid rgba(255,255,255,0.18); padding-top: 26px;
   display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
@@ -29,3 +29,7 @@ html, body { margin: 0; padding: 0; }
 .fontes { font-size: 20px; color: #8F8F8F; line-height: 1.4; max-width: 740px; }
 .marca { font-family: 'Anton', sans-serif; font-size: 34px; color: #FEC901; letter-spacing: 3px; }
 .miolo { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+
+.assinatura { display: flex; align-items: center; gap: 14px; }
+.assin-logo { height: 48px; }
+.arroba { font-family: 'Anton', sans-serif; font-size: 30px; color: #FEC901; letter-spacing: 2px; }

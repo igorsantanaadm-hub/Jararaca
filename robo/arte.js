@@ -16,9 +16,18 @@ function tamanho(texto, faixas) {
   return faixas[faixas.length - 1][1];
 }
 
+// logos embutidos na página (data URI: o PNG vai dentro do HTML, sem depender de caminho)
+const LOGOS = { logo_icone: 'icone-amarelo.png', logo_icone_preto: 'icone-preto.png', logo_marca: 'marca-amarela.png', logo_marca_preta: 'marca-preta.png' };
+const logoCache = {};
+function logoUri(nome) {
+  if (!logoCache[nome]) logoCache[nome] = 'data:image/png;base64,' + fs.readFileSync(path.join(DIR_TPL, 'img', LOGOS[nome])).toString('base64');
+  return logoCache[nome];
+}
+
 function preencher(nome, dados) {
   let html = fs.readFileSync(path.join(DIR_TPL, nome + '.html'), 'utf8').replace('{{base}}', BASE());
   for (const [k, v] of Object.entries(dados)) html = html.split('{{' + k + '}}').join(esc(v));
+  for (const k of Object.keys(LOGOS)) html = html.split('{{' + k + '}}').join(logoUri(k));
   return html.replace(/\{\{[a-z_]+\}\}/g, '');
 }
 
@@ -76,14 +85,18 @@ function montarArtes(pauta, varianteForcada) {
   const paginas = [];
 
   if (pauta.formato === 'carrossel') {
-    const f = partirFrase(k.gancho || k.manchete || (pauta.pauta || {}).titulo_curto);
+    const gancho = k.gancho || k.manchete || (pauta.pauta || {}).titulo_curto;
+    const f = partirFrase(gancho);
+    // a IA às vezes escreve o CTA como último "fato": tira, porque a lâmina de CTA já existe
+    const slides = (k.slides || []).filter(s => !/^manda pro amigo/i.test(String(s.titulo || '').trim()));
     paginas.push({ nome: '01-capa', html: preencher('capa', { tarja, frase_inicio: f.inicio, frase_fim: f.fim, rodape,
-      frase_px: tamanho(k.gancho, [[40, 120], [70, 104], [110, 88], [9e9, 72]]) }) });
-    (k.slides || []).forEach((s, i) => paginas.push({ nome: String(i + 2).padStart(2, '0') + '-fato', html: preencher('slide', {
-      num: 'Fato ' + (i + 1), titulo: s.titulo, texto: s.texto, rodape, pagina: (i + 2) + '/' + ((k.slides || []).length + 3) }) }));
-    const principio = String(k.principio || '').split(/(?<=[.;])\s/)[0] || k.principio;
-    paginas.push({ nome: String((k.slides || []).length + 2).padStart(2, '0') + '-principio', html: preencher('principio', { texto: principio }) });
-    paginas.push({ nome: String((k.slides || []).length + 3).padStart(2, '0') + '-cta', html: preencher('cta', { cta: k.cta || 'Manda pro amigo.', rodape }) });
+      apoio: k.subtitulo || k.manchete || (pauta.pauta && pauta.pauta.noticia && pauta.pauta.noticia.titulo) || '',
+      frase_px: tamanho(gancho, [[40, 132], [70, 112], [110, 94], [9e9, 78]]) }) });
+    slides.forEach((s, i) => paginas.push({ nome: String(i + 2).padStart(2, '0') + '-fato', html: preencher('slide', {
+      num: 'Fato ' + (i + 1), titulo: s.titulo, texto: s.texto, rodape, pagina: (i + 2) + '/' + (slides.length + 3) }) }));
+    const principio = (String(k.principio || '').split(/(?<=[.;])\s/)[0] || k.principio || '').trim().replace(/[;,]$/, '.');
+    paginas.push({ nome: String(slides.length + 2).padStart(2, '0') + '-principio', html: preencher('principio', { texto: principio }) });
+    paginas.push({ nome: String(slides.length + 3).padStart(2, '0') + '-cta', html: preencher('cta', { cta: k.cta || 'Manda pro amigo.', rodape }) });
     return { variante: 'carrossel', paginas };
   }
 
@@ -91,23 +104,23 @@ function montarArtes(pauta, varianteForcada) {
   if (variante === 'contraste') {
     const maior = Math.max(String(c.lado_a || '').length, String(c.lado_b || '').length);
     paginas.push({ nome: 'arte', html: preencher('contraste', { lado_a: c.lado_a, lado_b: c.lado_b, rodape,
-      lado_px: maior <= 60 ? 76 : maior <= 100 ? 62 : 50 }) });
+      lado_px: maior <= 60 ? 84 : maior <= 100 ? 68 : 54 }) });
   } else if (variante === 'numero') {
     const valor = extrairValor([k.manchete, k.subtitulo, k.gancho]);
     const titulo = k.manchete || (pauta.pauta || {}).titulo_curto || '';
     paginas.push({ nome: 'arte', html: preencher('numero', { tarja, titulo, valor, apoio: k.subtitulo || '', rodape,
-      titulo_px: tamanho(titulo, [[45, 72], [75, 60], [9e9, 50]]),
+      titulo_px: tamanho(titulo, [[45, 80], [75, 66], [9e9, 54]]),
       valor_px: valor && valor.length <= 10 ? 236 : valor && valor.length <= 16 ? 180 : 130 }) });
   } else if (variante === 'citacao') {
     const q = partirCitacao(k.citacao) || { texto: k.citacao, autor: '', obra: '' };
     paginas.push({ nome: 'arte', html: preencher('citacao', { texto: q.texto, autor: q.autor, obra: q.obra,
-      frase_px: tamanho(q.texto, [[80, 80], [140, 66], [200, 56], [9e9, 46]]) }) });
+      frase_px: tamanho(q.texto, [[80, 88], [140, 72], [200, 60], [9e9, 50]]) }) });
   } else {
     const frase = k.gancho || k.manchete || (pauta.pauta || {}).titulo_curto || '';
     const f = partirFrase(frase);
     paginas.push({ nome: 'arte', html: preencher('frase', { tarja, frase_inicio: f.inicio, frase_fim: f.fim,
       apoio: k.subtitulo || k.manchete || '', rodape,
-      frase_px: tamanho(frase, [[40, 120], [70, 104], [110, 88], [9e9, 72]]) }) });
+      frase_px: tamanho(frase, [[40, 132], [70, 112], [110, 94], [9e9, 78]]) }) });
   }
   return { variante, paginas };
 }
