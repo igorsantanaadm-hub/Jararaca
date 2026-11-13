@@ -72,6 +72,19 @@ function aplicarAcao(pauta, acao, hora) {
 }
 
 // ------------------------------------------------------------------ arte (Fase 3)
+// varre as pautas aprovadas sem arte (ex.: a geração falhou na rodada do clique) e tenta de novo
+async function arteAtrasada() {
+  let nomes = [];
+  try { nomes = fs.readdirSync(DIR_PAUTAS).filter(n => /^J\d{6}-\d+\.json$/.test(n)); } catch (e) { return; }
+  for (const n of nomes) {
+    let p; try { p = JSON.parse(fs.readFileSync(path.join(DIR_PAUTAS, n), 'utf8')); } catch (e) { continue; }
+    if ((p.status === 'aprovado' || p.status === 'aprovado_com_alertas') && !p.arte && !/^reel/.test(p.formato || '')) {
+      log('pauta aprovada sem arte: ' + p.id + ' — gerando');
+      await arteDaPauta(p);
+    }
+  }
+}
+
 async function arteDaPauta(pauta) {
   if (/^reel/.test(pauta.formato || '')) {
     await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), text: '🎬 ' + pauta.id + ' é Reel: o vídeo chega na Fase 5. O roteiro aprovado já está salvo.' });
@@ -142,6 +155,7 @@ async function principal() {
   try { offset = JSON.parse(fs.readFileSync(ARQ_OFFSET, 'utf8')).offset || 0; } catch (e) {}
   const j = await tg('getUpdates', { offset: offset + 1, timeout: 0, allowed_updates: ['callback_query'] });
   const ups = (j && j.result) || [];
+  await arteAtrasada();   // pauta aprovada que ficou sem arte (falha em rodada anterior) ganha nova tentativa
   if (!ups.length) { log('nenhum clique pendente.'); return; }
   const dono = String(segredo('TELEGRAM_CHAT_ID'));
   log(ups.length + ' atualização(ões) pendente(s).');
