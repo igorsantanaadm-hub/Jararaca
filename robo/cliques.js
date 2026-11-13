@@ -1,0 +1,128 @@
+// 🐍 Leitor de cliques do Jararaca — v2.8 (Fase 2)
+// Acorda de meia em meia hora, lê os cliques pendentes no Telegram e atualiza as pautas.
+// Botões: ✅ Aprovar · ✏️ Ajustar (submenu) · 🗑 Descartar. Nada é publicado.
+// Não depende de nada do diario.js nem de pacotes: só Node puro.
+const fs = require('fs');
+const path = require('path');
+
+const RAIZ = path.join(__dirname, '..');
+const DIR_PAUTAS = path.join(RAIZ, 'pautas');
+const ARQ_OFFSET = path.join(RAIZ, 'telegram_offset.json');
+const log = (...a) => console.log(new Date().toISOString(), ...a);
+const segredo = n => { const v = process.env[n]; if (!v) throw new Error('falta o segredo ' + n); return v; };
+const horaBR = () => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }).format(new Date());
+
+// ------------------------------------------------------------------ pautas no disco
+function lerPauta(id) {
+  if (!/^J\d{6}-\d+$/.test(id)) return null;   // id fora do padrão: nem tenta abrir arquivo
+  try { return JSON.parse(fs.readFileSync(path.join(DIR_PAUTAS, id + '.json'), 'utf8')); } catch (e) { return null; }
+}
+const salvarPauta = p => fs.writeFileSync(path.join(DIR_PAUTAS, p.id + '.json'), JSON.stringify(p, null, 2) + '\n');
+
+// ------------------------------------------------------------------ botões
+const BOTOES = id => ({ inline_keyboard: [[
+  { text: '✅ Aprovar', callback_data: 'ap|' + id },
+  { text: '✏️ Ajustar', callback_data: 'aj|' + id },
+  { text: '🗑 Descartar', callback_data: 'de|' + id }]] });
+const SUBMENU = id => ({ inline_keyboard: [
+  [{ text: '🪝 Trocar gancho', callback_data: 'gc|' + id }],
+  [{ text: '↩️ Voltar', callback_data: 'ca|' + id }]] });
+
+// ------------------------------------------------------------------ regras puras (testáveis sem internet)
+function lerCallback(data) {
+  const m = String(data || '').match(/^(ap|aj|de|gc|ca)\|(J\d{6}-\d+)$/);
+  return m ? { acao: m[1], id: m[2] } : null;
+}
+const fechada = p => p.status === 'aprovado' || p.status === 'aprovado_com_alertas' || p.status === 'descartado';
+
+// Aplica um clique à pauta e diz o que fazer no Telegram (sem internet aqui dentro):
+// { salvar, botoes: 'principal'|'submenu'|'nenhum', resposta (aviso curto), mensagem (mensagem nova no chat) }
+function aplicarAcao(pauta, acao, hora) {
+  if (!pauta) return { resposta: 'pauta não encontrada no repositório' };
+  if (fechada(pauta) && acao !== 'ca') return { resposta: 'já ' + pauta.status.replace(/_/g, ' ') + ' — clique sem efeito' };
+  const marca = a => pauta.historico.push({ ts: new Date().toISOString(), acao: a });
+
+  if (acao === 'ap') {
+    const comAlertas = (pauta.alertas || []).length > 0;
+    pauta.status = comAlertas ? 'aprovado_com_alertas' : 'aprovado';
+    marca(pauta.status);
+    return { salvar: true, botoes: 'nenhum', mensagem: '✅ ' + pauta.id + ' aprovada às ' + hora
+      + (comAlertas ? ' — COM ALERTAS: releia os ⚠️ antes de publicar.' : '.') + ' A arte entra na Fase 3.' };
+  }
+  if (acao === 'de') {
+    pauta.status = 'descartado';
+    marca('descartado');
+    return { salvar: true, botoes: 'nenhum', mensagem: '🗑 ' + pauta.id + ' descartada às ' + hora + '. O assunto continua bloqueado pela memória.' };
+  }
+  if (acao === 'aj') return { botoes: 'submenu', resposta: 'Mais curto, mais ácido e instrução livre chegam na v2.9' };
+  if (acao === 'ca') return { botoes: 'principal', resposta: 'ajuste cancelado' };
+  if (acao === 'gc') {
+    const cont = pauta.conteudo || {};
+    const fila = (cont.ganchos_alternativos || []).filter(Boolean);
+    if (!fila.length) return { botoes: 'principal', resposta: 'não há gancho alternativo salvo para esta pauta' };
+    const novo = fila.shift();
+    if (cont.gancho) fila.push(cont.gancho);   // o gancho antigo vai para o fim da fila (dá para voltar clicando de novo)
+    cont.gancho = novo; cont.ganchos_alternativos = fila; pauta.conteudo = cont;
+    pauta.versao = (pauta.versao || 1) + 1;
+    marca('gancho trocado (v' + pauta.versao + ')');
+    return { salvar: true, botoes: 'principal', mensagem: '🪝 ' + pauta.id + ' (v' + pauta.versao + ') — novo gancho:\n' + novo
+      + (fila.length ? '\n\nPróximos na fila: ' + fila.join(' / ') : '') };
+  }
+  return { resposta: 'botão desconhecido' };
+}
+
+// ------------------------------------------------------------------ Telegram
+async function tg(metodo, corpo) {
+  for (let t = 1; t <= 3; t++) {
+    try {
+      const r = await fetch('https://api.telegram.org/bot' + segredo('TELEGRAM_TOKEN') + '/' + metodo, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo)
+      });
+      const j = await r.json();
+      if (j.ok) return j;
+      // "message is not modified" acontece no clique repetido: não é erro de verdade
+      if (/not modified/.test(j.description || '')) return j;
+      throw new Error(j.description || ('HTTP ' + r.status));
+    } catch (e) { if (t === 3) { log('Telegram ' + metodo + ' falhou: ' + e.message); return { ok: false }; } await new Promise(x => setTimeout(x, 2000 * t)); }
+  }
+}
+
+// ------------------------------------------------------------------ principal
+async function principal() {
+  let offset = 0;
+  try { offset = JSON.parse(fs.readFileSync(ARQ_OFFSET, 'utf8')).offset || 0; } catch (e) {}
+  const j = await tg('getUpdates', { offset: offset + 1, timeout: 0, allowed_updates: ['callback_query'] });
+  const ups = (j && j.result) || [];
+  if (!ups.length) { log('nenhum clique pendente.'); return; }
+  const dono = String(segredo('TELEGRAM_CHAT_ID'));
+  log(ups.length + ' atualização(ões) pendente(s).');
+
+  for (const u of ups) {
+    offset = Math.max(offset, u.update_id);
+    const q = u.callback_query;
+    if (!q) continue;
+    // segurança: só vale clique do dono do bot
+    if (String(q.from && q.from.id) !== dono) { log('clique de desconhecido ignorado'); await tg('answerCallbackQuery', { callback_query_id: q.id }); continue; }
+    const cb = lerCallback(q.data);
+    const pauta = cb && lerPauta(cb.id);
+    const r = aplicarAcao(pauta, cb ? cb.acao : '?', horaBR());
+    if (r.salvar) salvarPauta(pauta);
+    await tg('answerCallbackQuery', { callback_query_id: q.id, text: String(r.resposta || 'feito ✅').slice(0, 190) });
+    const msgId = q.message ? q.message.message_id
+      : pauta && pauta.telegram && (pauta.telegram.message_ids || []).slice(-1)[0];
+    if (msgId && r.botoes) {
+      const teclado = r.botoes === 'nenhum' ? { inline_keyboard: [] } : r.botoes === 'submenu' ? SUBMENU(cb.id) : BOTOES(cb.id);
+      await tg('editMessageReplyMarkup', { chat_id: dono, message_id: msgId, reply_markup: teclado });
+    }
+    if (r.mensagem) await tg('sendMessage', { chat_id: dono, text: r.mensagem, link_preview_options: { is_disabled: true } });
+    log((cb ? cb.acao + ' ' + cb.id : 'clique inválido') + ' → ' + (r.mensagem ? 'ok' : (r.resposta || 'ok')));
+  }
+  // só confirma os cliques DEPOIS de processar tudo: se o job cair no meio, eles voltam na próxima rodada
+  fs.writeFileSync(ARQ_OFFSET, JSON.stringify({ offset }) + '\n');
+  log('pronto.');
+}
+
+if (require.main === module) {
+  principal().catch(e => { console.error(e); process.exit(1); });
+}
+module.exports = { lerCallback, aplicarAcao, principal };

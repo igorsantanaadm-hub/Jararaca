@@ -1,14 +1,15 @@
 {
   "name": "jararaca-robo",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "private": true,
-  "description": "Robô diário do Jararaca: pautas, checagem e conteúdo no Telegram",
+  "description": "Robô diário do Jararaca: pautas, checagem, conteúdo e aprovação no Telegram",
   "main": "robo/diario.js",
   "dependencies": {
     "js-yaml": "4.1.0"
   },
   "scripts": {
     "start": "node robo/diario.js",
-    "test": "node robo/teste.js"
+    "cliques": "node robo/cliques.js",
+    "test": "node robo/teste.js && node robo/teste-cliques.js"
   }
 }

@@ -102,27 +102,31 @@ function lembrar(memoria, p) {
 }
 
 // ------------------------------------------------------------------ Telegram
-async function telegram(texto) {
+// "botoes" (opcional) entra só na última parte da mensagem. Devolve os IDs das mensagens enviadas.
+async function telegram(texto, botoes) {
   const partes = []; let atual = '';
   for (const l of String(texto).split('\n')) {
     if (atual && (atual + '\n' + l).length > 3900) { partes.push(atual); atual = l; } else atual = atual ? atual + '\n' + l : l;
   }
   if (atual) partes.push(atual);
+  const ids = [];
   for (let i = 0; i < partes.length; i++) {
     if (i) await dormir(1200);   // dá tempo de o Telegram entregar as partes na ordem
     const text = i ? '(continuação ' + (i + 1) + '/' + partes.length + ')\n' + partes[i] : partes[i];
+    const corpo = { chat_id: segredo('TELEGRAM_CHAT_ID'), text, link_preview_options: { is_disabled: true } };
+    if (botoes && i === partes.length - 1) corpo.reply_markup = botoes;
     for (let t = 1; t <= 3; t++) {
       try {
         const r = await buscar('https://api.telegram.org/bot' + segredo('TELEGRAM_TOKEN') + '/sendMessage', {
-          method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ chat_id: segredo('TELEGRAM_CHAT_ID'), text, link_preview_options: { is_disabled: true } })
+          method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo)
         }, 30000);
         const j = await r.json();
-        if (j.ok) break;
+        if (j.ok) { ids.push(j.result && j.result.message_id); break; }
         throw new Error('Telegram: ' + (j.description || r.status));
       } catch (e) { if (t === 3) throw e; await dormir(3000 * t); }
     }
   }
+  return ids;
 }
 
 // ------------------------------------------------------------------ Gemini
@@ -730,7 +734,26 @@ async function produzir(p, ordem, pautaId) {
     '', '⚖️ VEREDITO DA IA: ' + k.veredito + ' — ' + k.veredito_motivo + (alertas.length ? ' (revise os alertas)' : ''),
     'Nada foi publicado: material para a sua aprovação.'
   ], blocoFontes(p, materias));
-  return { ok: true, msg: msg.join('\n') };
+  return { ok: true, msg: msg.join('\n'), k, c, materias, alertas, revisao };
+}
+
+// ------------------------------------------------------------------ pautas em arquivo + botões (Fase 2)
+const DIR_PAUTAS = path.join(RAIZ, 'pautas');
+const botoesPauta = id => ({ inline_keyboard: [[
+  { text: '✅ Aprovar', callback_data: 'ap|' + id },
+  { text: '✏️ Ajustar', callback_data: 'aj|' + id },
+  { text: '🗑 Descartar', callback_data: 'de|' + id }]] });
+function salvarPauta(id, p, r, ids) {
+  fs.mkdirSync(DIR_PAUTAS, { recursive: true });
+  const dados = {
+    id, status: 'pendente', versao: 1, criado: new Date().toISOString(), formato: p.formato,
+    pauta: { titulo_curto: p.titulo_curto, nota: p.nota, noticia: p.noticia, tema_manual: p.tema_manual || '' },
+    checagem: r.c, alertas: r.alertas || [], revisao: r.revisao || [],
+    materias: (r.materias || []).map(m => ({ n: m.n, dominio: m.dominio, titulo: m.titulo, url: m.url, data: m.data || '', oficial: !!m.oficial })),
+    conteudo: r.k, telegram: { message_ids: ids },
+    historico: [{ ts: new Date().toISOString(), acao: 'criado' }]
+  };
+  fs.writeFileSync(path.join(DIR_PAUTAS, id + '.json'), JSON.stringify(dados, null, 2) + '\n');
 }
 
 // ------------------------------------------------------------------ principal
@@ -753,10 +776,11 @@ async function principal() {
       if ((memoria._temas || []).some(t => mesmoAssunto(p.titulo_curto + ' ' + p.noticia.titulo, t.t))) { log('pulei (mesmo assunto de pauta já entregue): ' + p.titulo_curto); continue; }
       checadas++;
       log('candidata ' + checadas + ' (nota ' + p.nota + '): ' + p.titulo_curto + ' [' + p.formato + ']');
+      const pautaId = prefixo + '-' + (entregues + 1);
       let r;
-      try { r = await produzir(p, entregues + 1, prefixo + '-' + (entregues + 1)); }
+      try { r = await produzir(p, entregues + 1, pautaId); }
       catch (e) { r = { ok: false, erro: true, motivo: 'erro inesperado: ' + e.message }; }
-      if (r.ok) { entregues++; lembrar(memoria, p); await telegram(r.msg); }
+      if (r.ok) { entregues++; lembrar(memoria, p); const ids = await telegram(r.msg, botoesPauta(pautaId)); salvarPauta(pautaId, p, r, ids); }
       else {
         // barrada na checagem: fica de fora só por algumas horas. Erro de IA/busca: não guarda nada (pode voltar na próxima rodada).
         if (!r.erro) lembrarBarrada(memoria, p);

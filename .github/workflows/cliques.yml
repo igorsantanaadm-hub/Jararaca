@@ -1,0 +1,44 @@
+name: Jararaca Cliques
+
+on:
+  schedule:
+    # Horários em UTC = 7h03–23h03 de Brasília, de meia em meia hora
+    - cron: '3,33 10-23 * * *'   # 7h03 às 20h33
+    - cron: '3,33 0-1 * * *'     # 21h03 às 22h33
+    - cron: '3 2 * * *'          # 23h03
+  workflow_dispatch:              # botão "Run workflow" para testar na hora
+
+permissions:
+  contents: write                 # para salvar as pautas atualizadas e o offset
+
+concurrency:
+  group: jararaca-cliques
+  cancel-in-progress: false
+
+jobs:
+  cliques:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Preparar o Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # O cliques.js não usa pacote nenhum, então não precisa de npm install (rodada mais curta)
+      - name: Ler e processar os cliques
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node robo/cliques.js
+
+      - name: Salvar pautas e offset
+        if: always()
+        run: |
+          git config user.name "jararaca-robo"
+          git config user.email "jararaca-robo@users.noreply.github.com"
+          git add pautas telegram_offset.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "cliques: pautas atualizadas" && git pull --rebase --autostash && git push)

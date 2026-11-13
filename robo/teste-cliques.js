@@ -1,0 +1,90 @@
+// Testes da Fase 2 (cliques do Telegram) — não usa internet nem gasta créditos. Rodar: npm test
+const assert = require('assert');
+const { lerCallback, aplicarAcao } = require('./cliques');
+let n = 0; const t = (nome, f) => { f(); n++; console.log('✅ ' + nome); };
+
+// pauta de mentira para os testes
+const nova = extra => Object.assign({
+  id: 'J261112-1', status: 'pendente', versao: 1, alertas: [],
+  conteudo: { gancho: 'Gancho A', ganchos_alternativos: ['Gancho B', 'Gancho C'] },
+  telegram: { message_ids: [10, 11] }, historico: [{ ts: 'x', acao: 'criado' }]
+}, extra || {});
+
+t('callback: lê ação e id no formato certo', () => {
+  assert.deepStrictEqual(lerCallback('ap|J261112-1'), { acao: 'ap', id: 'J261112-1' });
+  assert.deepStrictEqual(lerCallback('gc|J261231-12'), { acao: 'gc', id: 'J261231-12' });
+});
+t('callback: recusa dado estranho (segurança)', () => {
+  assert.strictEqual(lerCallback('ap|../../etc/passwd'), null);
+  assert.strictEqual(lerCallback('xx|J261112-1'), null);
+  assert.strictEqual(lerCallback('ap|J261112-1|extra'), null);
+  assert.strictEqual(lerCallback(''), null);
+  assert.strictEqual(lerCallback(null), null);
+});
+t('aprovar: pendente vira aprovado e tira os botões', () => {
+  const p = nova();
+  const r = aplicarAcao(p, 'ap', '14:32');
+  assert.strictEqual(p.status, 'aprovado');
+  assert.ok(r.salvar); assert.strictEqual(r.botoes, 'nenhum');
+  assert.ok(/aprovada às 14:32/.test(r.mensagem));
+  assert.strictEqual(p.historico.length, 2);
+});
+t('aprovar com alertas: vira aprovado_com_alertas e avisa', () => {
+  const p = nova({ alertas: ['há fato de FONTE ÚNICA'] });
+  const r = aplicarAcao(p, 'ap', '14:32');
+  assert.strictEqual(p.status, 'aprovado_com_alertas');
+  assert.ok(/COM ALERTAS/.test(r.mensagem));
+});
+t('clique repetido: não faz nada na segunda vez', () => {
+  const p = nova({ status: 'aprovado' });
+  const r = aplicarAcao(p, 'ap', '14:33');
+  assert.ok(!r.salvar); assert.ok(!r.mensagem);
+  assert.ok(/já aprovado/.test(r.resposta));
+  assert.strictEqual(aplicarAcao(nova({ status: 'descartado' }), 'de', '14:33').salvar, undefined);
+});
+t('descartar: pendente vira descartado', () => {
+  const p = nova();
+  const r = aplicarAcao(p, 'de', '15:00');
+  assert.strictEqual(p.status, 'descartado');
+  assert.ok(r.salvar); assert.strictEqual(r.botoes, 'nenhum');
+  assert.ok(/bloqueado/.test(r.mensagem));
+});
+t('ajustar: abre o submenu sem mudar o status', () => {
+  const p = nova();
+  const r = aplicarAcao(p, 'aj', '15:00');
+  assert.strictEqual(p.status, 'pendente');
+  assert.strictEqual(r.botoes, 'submenu'); assert.ok(!r.salvar);
+});
+t('voltar: fecha o submenu e devolve os botões principais', () => {
+  const r = aplicarAcao(nova(), 'ca', '15:00');
+  assert.strictEqual(r.botoes, 'principal'); assert.ok(!r.salvar);
+});
+t('trocar gancho: usa o alternativo, guarda o antigo no fim da fila e soma a versão', () => {
+  const p = nova();
+  const r = aplicarAcao(p, 'gc', '15:01');
+  assert.strictEqual(p.conteudo.gancho, 'Gancho B');
+  assert.deepStrictEqual(p.conteudo.ganchos_alternativos, ['Gancho C', 'Gancho A']);
+  assert.strictEqual(p.versao, 2);
+  assert.ok(r.salvar); assert.ok(/novo gancho/.test(r.mensagem));
+  // trocando de novo, roda a fila
+  aplicarAcao(p, 'gc', '15:02');
+  assert.strictEqual(p.conteudo.gancho, 'Gancho C');
+  assert.strictEqual(p.versao, 3);
+});
+t('trocar gancho sem alternativo: só avisa, não mexe em nada', () => {
+  const p = nova({ conteudo: { gancho: 'Único', ganchos_alternativos: [] } });
+  const r = aplicarAcao(p, 'gc', '15:03');
+  assert.ok(!r.salvar); assert.strictEqual(p.versao, 1);
+  assert.ok(/não há gancho alternativo/.test(r.resposta));
+});
+t('pauta que não existe: responde sem quebrar', () => {
+  const r = aplicarAcao(null, 'ap', '15:04');
+  assert.ok(/não encontrada/.test(r.resposta)); assert.ok(!r.salvar);
+});
+t('pauta fechada não aceita trocar gancho', () => {
+  const p = nova({ status: 'aprovado' });
+  const r = aplicarAcao(p, 'gc', '15:05');
+  assert.ok(!r.salvar); assert.strictEqual(p.conteudo.gancho, 'Gancho A');
+});
+
+console.log('\n' + n + ' testes da Fase 2 passaram.');
