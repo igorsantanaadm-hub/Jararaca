@@ -37,6 +37,9 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # reescrita dos ajustes (v2.9)
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}               # publicação (v4.0)
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          JARARACA_PAT: ${{ secrets.JARARACA_PAT }}       # sobe o JPEG para o repo público de mídia
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: node robo/cliques.js

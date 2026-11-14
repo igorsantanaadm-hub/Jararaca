@@ -34,7 +34,7 @@ const SUBMENU = id => ({ inline_keyboard: [
 
 // ------------------------------------------------------------------ regras puras (testáveis sem internet)
 function lerCallback(data) {
-  const m = String(data || '').match(/^(ap|aj|de|gc|ca|ft|mc|ma|of|ei)\|(J\d{6}-\d+)$/);
+  const m = String(data || '').match(/^(ap|aj|de|gc|ca|ft|mc|ma|of|ei|pb|ag|a0|a1|a2|a3)\|(J\d{6}-\d+)$/);
   return m ? { acao: m[1], id: m[2] } : null;
 }
 // resposta escrita no Telegram: só vale se for resposta à mensagem em que o robô pediu a instrução
@@ -47,13 +47,47 @@ function lerInstrucaoEscrita(msg) {
   return id && texto ? { id, texto: texto.slice(0, 400) } : null;
 }
 const ATALHOS = { mc: 'curto', ma: 'acido', of: 'formato' };
-const DEPOIS_DE_FECHADA = ['ca', 'ft', 'aj', 'mc', 'ma', 'of', 'ei'];
-const fechada = p => p.status === 'aprovado' || p.status === 'aprovado_com_alertas' || p.status === 'descartado';
+const DEPOIS_DE_FECHADA = ['ca', 'ft', 'aj', 'mc', 'ma', 'of', 'ei', 'pb', 'ag', 'a0', 'a1', 'a2', 'a3'];
+
+// ------------------------------------------------------------------ agenda (v4.0)
+// Horários fixos, em Brasília. "já passou hoje" vira amanhã sozinho.
+const SLOTS = { a1: { hora: 12, rotulo: '12h' }, a2: { hora: 19, rotulo: '19h' }, a3: { hora: 8, amanha: true, rotulo: 'amanhã 8h' } };
+const AGENDA = id => ({ inline_keyboard: [
+  [{ text: '🕛 ' + rotuloSlot('a1'), callback_data: 'a1|' + id }, { text: '🕖 ' + rotuloSlot('a2'), callback_data: 'a2|' + id }],
+  [{ text: '🌅 amanhã 8h', callback_data: 'a3|' + id }],
+  [{ text: '✖️ Cancelar agendamento', callback_data: 'a0|' + id }],
+  [{ text: '↩️ Voltar', callback_data: 'ca|' + id }]] });
+
+// partes da hora de Brasília (puro, testável com uma data fixa)
+function partesBR(agora) {
+  const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+  const p = {};
+  for (const x of f.formatToParts(agora)) if (x.type !== 'literal') p[x.type] = Number(x.value);
+  return p;
+}
+// quando o slot cai, em ISO (o Brasil não tem mais horário de verão: -03:00 o ano todo)
+function quandoSlot(codigo, agora = new Date()) {
+  const s = SLOTS[codigo];
+  if (!s) return null;
+  const p = partesBR(agora);
+  let d = new Date(Date.UTC(p.year, p.month - 1, p.day, s.hora + 3, 0, 0));
+  if (s.amanha || s.hora * 60 <= p.hour * 60 + p.minute) d = new Date(d.getTime() + 86400000);
+  return d.toISOString();
+}
+const rotuloSlot = codigo => (SLOTS[codigo] || {}).rotulo || codigo;
+const horaBRde = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+const PRONTA = id => ({ inline_keyboard: [
+  [{ text: '📤 Publicar agora', callback_data: 'pb|' + id }, { text: '🕗 Agendar', callback_data: 'ag|' + id }],
+  [{ text: '✏️ Ajustar', callback_data: 'aj|' + id }]] });
+const aprovada = p => p.status === 'aprovado' || p.status === 'aprovado_com_alertas';
+const fechada = p => aprovada(p) || p.status === 'descartado' || p.status === 'publicado';
 
 // Aplica um clique à pauta e diz o que fazer no Telegram (sem internet aqui dentro):
 // { salvar, botoes: 'principal'|'submenu'|'nenhum', resposta (aviso curto), mensagem (mensagem nova no chat) }
-function aplicarAcao(pauta, acao, hora) {
+function aplicarAcao(pauta, acao, hora, agora = new Date()) {
   if (!pauta) return { resposta: 'pauta não encontrada no repositório' };
+  // post no ar: o texto já está publicado, então só o botão Voltar faz sentido
+  if (pauta.status === 'publicado' && acao !== 'ca') return { resposta: 'já publicado no Instagram — nada a mudar por aqui' };
   // depois de aprovada ou descartada, Aprovar/Descartar/Trocar gancho não valem mais;
   // ajustar, trocar a foto e reescrever continuam (a arte é gerada de novo com o texto novo)
   if (fechada(pauta) && !DEPOIS_DE_FECHADA.includes(acao)) return { resposta: 'já ' + pauta.status.replace(/_/g, ' ') + ' — clique sem efeito' };
@@ -79,6 +113,23 @@ function aplicarAcao(pauta, acao, hora) {
     marca(pauta.sem_foto ? 'foto de fundo desligada' : 'foto de fundo ligada');
     return { salvar: true, botoes: 'principal', resposta: (pauta.sem_foto ? 'próxima arte SEM foto de fundo' : 'próxima arte COM foto de fundo')
       + (tinhaArte ? ' — regenerando' : '') };
+  }
+  // ---- publicação (v4.0): nada vai ao ar sem este clique
+  if (acao === 'pb' || acao === 'ag' || acao === 'a0' || SLOTS[acao]) {
+    if (!aprovada(pauta)) return { resposta: 'aprove a pauta primeiro' };
+    if (!pauta.arte) return { resposta: 'a arte ainda não ficou pronta — espere a próxima rodada' };
+    if (acao === 'pb') return { publicar: true, resposta: 'publicando no Instagram… o resultado chega aqui' };
+    if (acao === 'ag') return { botoes: 'agenda', resposta: 'escolha o horário' };
+    if (acao === 'a0') {
+      if (!pauta.agendado) return { botoes: 'pronta', resposta: 'não havia agendamento' };
+      delete pauta.agendado;
+      marca('agendamento cancelado');
+      return { salvar: true, botoes: 'pronta', resposta: 'agendamento cancelado' };
+    }
+    pauta.agendado = quandoSlot(acao, agora);
+    marca('agendado para ' + pauta.agendado);
+    return { salvar: true, botoes: 'pronta',
+      mensagem: '🕗 ' + pauta.id + ' agendada para ' + horaBRde(pauta.agendado) + '. Publica sozinha nesse horário (até 30 min de folga). Para desistir, Agendar → Cancelar.' };
   }
   if (ATALHOS[acao]) {
     if (pauta.status === 'descartado') return { resposta: 'pauta descartada — nada a reescrever' };
@@ -115,6 +166,56 @@ async function arteAtrasada() {
     if ((p.status === 'aprovado' || p.status === 'aprovado_com_alertas') && !p.arte && !/^reel/.test(p.formato || '')) {
       log('pauta aprovada sem arte: ' + p.id + ' — gerando');
       await arteDaPauta(p);
+    }
+  }
+}
+
+// ------------------------------------------------------------------ publicação (v4.0)
+// Sobe o JPEG da arte para o repositório público de mídia, manda para a API da Meta
+// e grava o resultado na pauta. Só é chamada por um clique do dono ou por um
+// agendamento que ele mesmo marcou.
+async function publicarPauta(pauta, agendada) {
+  const dono = String(segredo('TELEGRAM_CHAT_ID'));
+  try {
+    const { hospedarArtes } = require('./hospedar');
+    const { publicar } = require('./instagram');
+    const { legendaFinal } = require('./diario');
+    const legenda = legendaFinal(pauta.conteudo || {});
+    if (!legenda.trim()) throw new Error('a legenda está vazia');
+    const urls = await hospedarArtes(pauta.id, (pauta.arte || {}).arquivos || [], RAIZ);
+    const r = await publicar(urls, legenda);
+    pauta.status = 'publicado';
+    pauta.publicacao = { id: r.id, permalink: r.permalink, quando: r.quando, imagens: urls, agendada: !!agendada };
+    delete pauta.agendado; delete pauta.falhas_publicacao;
+    pauta.historico.push({ ts: new Date().toISOString(), acao: 'publicado no Instagram (' + r.id + ')' });
+    salvarPauta(pauta);
+    await tg('sendMessage', { chat_id: dono, link_preview_options: { is_disabled: true },
+      text: '🚀 ' + pauta.id + ' no ar' + (agendada ? ' (agendada)' : '') + '!\n' + (r.permalink || 'sem link devolvido pela Meta') });
+    log('publicado ' + pauta.id + ' → ' + r.id);
+  } catch (e) {
+    const falhas = (pauta.falhas_publicacao || 0) + 1;
+    pauta.falhas_publicacao = falhas;
+    pauta.historico.push({ ts: new Date().toISOString(), acao: 'falha ao publicar: ' + e.message });
+    const desiste = agendada && falhas >= 3;
+    if (desiste) delete pauta.agendado;
+    salvarPauta(pauta);
+    log('publicação falhou (' + falhas + '): ' + e.message);
+    await tg('sendMessage', { chat_id: dono, text: '⚠️ ' + pauta.id + ': não consegui publicar (' + String(e.message).slice(0, 220) + ').'
+      + (desiste ? '\n\nDesisti depois de 3 tentativas e tirei do agendamento. A pauta continua aprovada: use 📤 Publicar agora quando resolver.' : '\nA pauta continua aprovada — dá para tentar de novo.'),
+      reply_markup: PRONTA(pauta.id) });
+  }
+}
+
+// agendadas cujo horário chegou (roda em toda rodada de cliques)
+async function agendadasVencidas() {
+  let nomes = [];
+  try { nomes = fs.readdirSync(DIR_PAUTAS).filter(n => /^J\d{6}-\d+\.json$/.test(n)); } catch (e) { return; }
+  const agora = Date.now();
+  for (const n of nomes) {
+    let p; try { p = JSON.parse(fs.readFileSync(path.join(DIR_PAUTAS, n), 'utf8')); } catch (e) { continue; }
+    if (p.agendado && aprovada(p) && p.arte && new Date(p.agendado).getTime() <= agora) {
+      log('agendamento vencido: ' + p.id + ' (' + p.agendado + ') — publicando');
+      await publicarPauta(p, true);
     }
   }
 }
@@ -163,6 +264,8 @@ async function arteDaPauta(pauta) {
     pauta.historico.push({ ts: new Date().toISOString(), acao: 'arte gerada (' + variante + ', ' + arquivos.length + ' imagem(ns))' });
     salvarPauta(pauta);
     await tgFotos(pauta.id + ' · arte pronta (' + variante + ') — confira antes de publicar', arquivos);
+    await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), reply_markup: PRONTA(pauta.id),
+      text: '📤 ' + pauta.id + ' — publicar no Instagram?\nA legenda já vai junto, do jeito que está na pauta.' });
   } catch (e) {
     log('arte falhou: ' + e.message);
     await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), text: '⚠️ ' + pauta.id + ': aprovação registrada, mas a arte falhou (' + String(e.message).slice(0, 180) + '). Rode o workflow Jararaca Cliques de novo para tentar outra vez.' });
@@ -222,7 +325,8 @@ async function principal() {
   try { offset = JSON.parse(fs.readFileSync(ARQ_OFFSET, 'utf8')).offset || 0; } catch (e) {}
   const j = await tg('getUpdates', { offset: offset + 1, timeout: 0, allowed_updates: ['callback_query', 'message'] });
   const ups = (j && j.result) || [];
-  await arteAtrasada();   // pauta aprovada que ficou sem arte (falha em rodada anterior) ganha nova tentativa
+  await arteAtrasada();       // pauta aprovada que ficou sem arte (falha em rodada anterior) ganha nova tentativa
+  await agendadasVencidas();  // post agendado cujo horário chegou
   if (!ups.length) { log('nenhum clique pendente.'); return; }
   const dono = String(segredo('TELEGRAM_CHAT_ID'));
   log(ups.length + ' atualização(ões) pendente(s).');
@@ -253,7 +357,10 @@ async function principal() {
     const msgId = q.message ? q.message.message_id
       : pauta && pauta.telegram && (pauta.telegram.message_ids || []).slice(-1)[0];
     if (msgId && r.botoes) {
-      const teclado = r.botoes === 'nenhum' ? { inline_keyboard: [] } : r.botoes === 'submenu' ? SUBMENU(cb.id) : BOTOES(cb.id);
+      const teclado = r.botoes === 'nenhum' ? { inline_keyboard: [] }
+        : r.botoes === 'submenu' ? SUBMENU(cb.id)
+        : r.botoes === 'agenda' ? AGENDA(cb.id)
+        : r.botoes === 'pronta' ? PRONTA(cb.id) : BOTOES(cb.id);
       await tg('editMessageReplyMarkup', { chat_id: dono, message_id: msgId, reply_markup: teclado });
     }
     if (r.mensagem) await tg('sendMessage', { chat_id: dono, text: r.mensagem, link_preview_options: { is_disabled: true } });
@@ -265,6 +372,8 @@ async function principal() {
     }
     // reescrita com IA (v2.9)
     if (r.reescrita) await reescreverPauta(pauta, r.reescrita.atalho);
+    // publicar agora (v4.0)
+    if (r.publicar) await publicarPauta(pauta, false);
     // aprovou → gera e manda a arte (Fase 3)
     if (r.salvar && cb && cb.acao === 'ap') await arteDaPauta(pauta);
     log((cb ? cb.acao + ' ' + cb.id : 'clique inválido') + ' → ' + (r.mensagem ? 'ok' : (r.resposta || 'ok')));

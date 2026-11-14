@@ -136,3 +136,37 @@ t2('instrução escrita: só vale respondendo ao pedido do robô', () => {
   assert.strictEqual(li({ text: '   ', reply_to_message: pedido }), null, 'instrução vazia não vale');
   assert.strictEqual(li({ text: 'x'.repeat(900), reply_to_message: pedido }).texto.length, 400, 'instrução é cortada em 400');
 });
+
+// ---- v4.0: publicar e agendar
+t2('publicar: exige pauta aprovada e arte pronta', () => {
+  const { lerCallback: lc, aplicarAcao: aa } = require('./cliques');
+  assert.deepStrictEqual(lc('pb|J261114-2'), { acao: 'pb', id: 'J261114-2' });
+  assert.ok(/aprove a pauta/.test(aa(nova(), 'pb', '12:00').resposta), 'pauta pendente não publica');
+  assert.ok(/arte ainda não/.test(aa(nova({ status: 'aprovado' }), 'pb', '12:00').resposta));
+  const pronta = nova({ status: 'aprovado', arte: { arquivos: ['pautas/x-arte/arte.png'] } });
+  assert.ok(aa(pronta, 'pb', '12:00').publicar);
+  assert.strictEqual(aa(pronta, 'ag', '12:00').botoes, 'agenda');
+});
+
+t2('agenda: horário que já passou vira amanhã; cancelar limpa', () => {
+  const { aplicarAcao: aa } = require('./cliques');
+  const p = nova({ status: 'aprovado', arte: { arquivos: ['a.png'] } });
+  // 14/11/2026 15:00 em Brasília = 18:00 UTC
+  const tarde = new Date('2026-11-14T18:00:00Z');
+  aa(p, 'a1', '15:00', tarde);                       // 12h já passou → amanhã
+  assert.strictEqual(p.agendado, '2026-11-15T15:00:00.000Z');
+  aa(p, 'a2', '15:00', tarde);                       // 19h ainda vem hoje
+  assert.strictEqual(p.agendado, '2026-11-14T22:00:00.000Z');
+  aa(p, 'a3', '15:00', tarde);                       // amanhã 8h é sempre amanhã
+  assert.strictEqual(p.agendado, '2026-11-15T11:00:00.000Z');
+  const r = aa(p, 'a0', '15:00', tarde);
+  assert.ok(!p.agendado && r.salvar && /cancelado/.test(r.resposta));
+});
+
+t2('publicado: a pauta congela, só o Voltar responde', () => {
+  const { aplicarAcao: aa } = require('./cliques');
+  const p = nova({ status: 'publicado', arte: { arquivos: ['a.png'] } });
+  for (const acao of ['pb', 'mc', 'ft', 'aj', 'ap', 'de']) {
+    assert.ok(/já publicado/.test(aa(p, acao, '12:00').resposta), acao + ' devia ser barrado');
+  }
+});

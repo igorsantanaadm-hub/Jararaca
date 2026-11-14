@@ -131,14 +131,35 @@ function montarArtes(pauta, varianteForcada, foto) {
   return { variante, paginas };
 }
 
-// fotografa as páginas em PNG (só aqui entra o Chrome)
-async function renderizar(paginas, dirSaida) {
+const CORTE = { x: 0, y: 0, width: 1080, height: 1350 };
+function abrirChrome() {
   const puppeteer = require('puppeteer-core');
   const chrome = process.env.CHROME_PATH
     || ['/usr/bin/google-chrome', '/usr/bin/chromium-browser', '/usr/bin/chromium'].find(p => fs.existsSync(p));
   if (!chrome) throw new Error('Chrome não encontrado (defina CHROME_PATH)');
+  return puppeteer.launch({ executablePath: chrome, args: ['--no-sandbox', '--force-color-profile=srgb'] });
+}
+
+// converte um PNG já gerado em JPEG (o Instagram só aceita JPEG). Serve para a arte
+// feita antes da v4.0, que saiu só em PNG.
+async function pngParaJpeg(png) {
+  const jpg = String(png).replace(/\.png$/i, '.jpg');
+  const uri = 'data:image/png;base64,' + fs.readFileSync(png).toString('base64');
+  const browser = await abrirChrome();
+  try {
+    const page = await browser.newPage();
+    await page.setViewport({ width: CORTE.width, height: CORTE.height });
+    await page.setContent('<style>html,body{margin:0;background:#0C0C0C}img{display:block;width:' + CORTE.width + 'px;height:' + CORTE.height + 'px}</style><img src="' + uri + '">',
+      { waitUntil: 'load', timeout: 60000 });
+    await page.screenshot({ path: jpg, type: 'jpeg', quality: 92, clip: CORTE });
+  } finally { await browser.close(); }
+  return jpg;
+}
+
+// fotografa as páginas em PNG (para o Telegram) e em JPEG (para o Instagram)
+async function renderizar(paginas, dirSaida) {
   fs.mkdirSync(dirSaida, { recursive: true });
-  const browser = await puppeteer.launch({ executablePath: chrome, args: ['--no-sandbox', '--force-color-profile=srgb'] });
+  const browser = await abrirChrome();
   const arquivos = [];
   try {
     const page = await browser.newPage();
@@ -148,7 +169,10 @@ async function renderizar(paginas, dirSaida) {
       // espera as fontes até 15s; sem internet, segue com a fonte reserva em vez de travar
       await Promise.race([page.evaluate(() => document.fonts.ready), new Promise(x => setTimeout(x, 15000))]);
       const arq = path.join(dirSaida, p.nome + '.png');
-      await page.screenshot({ path: arq, clip: { x: 0, y: 0, width: 1080, height: 1350 } });
+      await page.screenshot({ path: arq, clip: CORTE });
+      // o PNG é o original (Telegram); o JPEG é o que o Instagram aceita publicar (v4.0).
+      // Sai do mesmo carregamento da página: não custa render nenhum a mais.
+      await page.screenshot({ path: path.join(dirSaida, p.nome + '.jpg'), type: 'jpeg', quality: 92, clip: CORTE });
       arquivos.push(arq);
     }
   } finally { await browser.close(); }
@@ -168,4 +192,4 @@ async function gerarArte(pauta, raiz, varianteForcada) {
   return { variante, arquivos, foto: foto ? { credito: foto.credito, url: foto.url } : null };
 }
 
-module.exports = { escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar };
+module.exports = { escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg };

@@ -1,0 +1,132 @@
+// 🐍 Publicação no Instagram (API da Meta) — v4.0
+// Nada aqui publica sozinho: quem chama é o clique do dono no Telegram.
+//
+// Os dois caminhos de login da Meta servem, e o código descobre qual é o seu:
+//   · login do Instagram  → graph.instagram.com   (token IGAA...)
+//   · login do Facebook   → graph.facebook.com    (token EAA...)
+// Segredos: IG_TOKEN (obrigatório) e IG_USER_ID (opcional — é descoberto pelo token).
+
+const VERSAO = 'v23.0';
+const HOSTS = ['https://graph.instagram.com', 'https://graph.facebook.com/' + VERSAO];
+const log = (...a) => console.log(new Date().toISOString(), ...a);
+
+function token() {
+  const t = process.env.IG_TOKEN;
+  if (!t) throw new Error('falta o segredo IG_TOKEN');
+  return t;
+}
+// o token diz de qual host ele é: IGAA = login do Instagram, EAA = login do Facebook
+const hostsNaOrdem = () => /^IGAA/.test(token()) ? HOSTS : [HOSTS[1], HOSTS[0]];
+
+async function chamar(host, caminho, params, metodo) {
+  const url = new URL(host + caminho);
+  const corpo = new URLSearchParams(Object.assign({ access_token: token() }, params || {}));
+  const r = await fetch(metodo === 'POST' ? url : url + '?' + corpo,
+    metodo === 'POST' ? { method: 'POST', body: corpo, signal: AbortSignal.timeout(60000) } : { signal: AbortSignal.timeout(60000) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) {
+    const e = j.error || {};
+    const err = new Error((e.message || 'HTTP ' + r.status) + (e.code ? ' (código ' + e.code + ')' : ''));
+    err.codigo = e.code; err.subcodigo = e.error_subcode; err.http = r.status;
+    throw err;
+  }
+  return j;
+}
+// tenta o host mais provável e, se o token não servir ali, tenta o outro
+async function api(caminho, params, metodo) {
+  let ultimo;
+  for (const h of hostsNaOrdem()) {
+    try { return await chamar(h, caminho, params, metodo); }
+    catch (e) { ultimo = e; if (e.codigo !== 190 && e.http !== 400 && e.http !== 404) throw e; }
+  }
+  throw ultimo;
+}
+
+// id da conta: o segredo IG_USER_ID, ou descoberto pelo token
+let idMemoria = null;
+async function idDaConta() {
+  if (process.env.IG_USER_ID) return String(process.env.IG_USER_ID).trim();
+  if (idMemoria) return idMemoria;
+  try {   // login do Instagram
+    const r = await chamar(HOSTS[0], '/me', { fields: 'user_id,username' });
+    if (r.user_id || r.id) return (idMemoria = String(r.user_id || r.id));
+  } catch (e) { /* tenta o outro caminho */ }
+  // login do Facebook: a conta do Instagram pendurada na Página
+  const paginas = await chamar(HOSTS[1], '/me/accounts', { fields: 'instagram_business_account,name' });
+  const comIg = (paginas.data || []).find(p => p.instagram_business_account);
+  if (!comIg) throw new Error('nenhuma Página com conta do Instagram vinculada — confira o IG_USER_ID');
+  return (idMemoria = String(comIg.instagram_business_account.id));
+}
+
+// quem é a conta e quantos posts ainda cabem nas 24h (usado pelo teste; não publica nada)
+async function diagnostico() {
+  const id = await idDaConta();
+  const conta = await api('/' + id, { fields: 'username,name,followers_count,media_count' }).catch(() => ({}));
+  const limite = await api('/' + id + '/content_publishing_limit', { fields: 'config,quota_usage' }).catch(() => null);
+  const q = limite && (limite.data || [])[0];
+  return { id, usuario: conta.username || '(não informado)', seguidores: conta.followers_count,
+    publicados: conta.media_count, usoCota: q ? q.quota_usage : null, cota: q && q.config ? q.config.quota_total : null };
+}
+
+const dormir = ms => new Promise(x => setTimeout(x, ms));
+
+// espera o container ficar FINISHED (a Meta baixa e processa a imagem)
+async function esperarPronto(id, tentativas = 20) {
+  for (let i = 1; i <= tentativas; i++) {
+    const r = await api('/' + id, { fields: 'status_code,status' });
+    if (r.status_code === 'FINISHED') return true;
+    if (r.status_code === 'ERROR' || r.status_code === 'EXPIRED') throw new Error('a Meta recusou a imagem: ' + (r.status || r.status_code));
+    await dormir(3000);
+  }
+  throw new Error('a Meta não terminou de processar a imagem a tempo');
+}
+
+// publica: 1 URL = imagem única; 2 ou mais = carrossel (até 10)
+// urls: imagens JPEG em endereço público. legenda: o texto do post.
+async function publicar(urls, legenda) {
+  const id = await idDaConta();
+  const lista = (urls || []).slice(0, 10);
+  if (!lista.length) throw new Error('nenhuma imagem para publicar');
+  let container;
+  if (lista.length === 1) {
+    container = (await api('/' + id + '/media', { image_url: lista[0], caption: legenda }, 'POST')).id;
+    await esperarPronto(container);
+  } else {
+    const filhos = [];
+    for (const u of lista) {
+      const f = (await api('/' + id + '/media', { image_url: u, is_carousel_item: 'true' }, 'POST')).id;
+      await esperarPronto(f);
+      filhos.push(f);
+    }
+    container = (await api('/' + id + '/media', { media_type: 'CAROUSEL', children: filhos.join(','), caption: legenda }, 'POST')).id;
+    await esperarPronto(container);
+  }
+  const pub = await api('/' + id + '/media_publish', { creation_id: container }, 'POST');
+  const dados = await api('/' + pub.id, { fields: 'permalink,timestamp' }).catch(() => ({}));
+  log('publicado: ' + pub.id + ' ' + (dados.permalink || ''));
+  return { id: pub.id, permalink: dados.permalink || '', quando: dados.timestamp || new Date().toISOString() };
+}
+
+// ---- token: dura ~60 dias e precisa ser renovado antes de vencer
+async function diasQueFaltam() {
+  // o /debug_token só existe no caminho do Facebook; no do Instagram, a validade
+  // vem da renovação. Sem informação, devolve null em vez de chutar.
+  try {
+    const r = await chamar(HOSTS[1], '/debug_token', { input_token: token() });
+    const exp = r.data && r.data.expires_at;
+    if (!exp) return null;   // 0 = não expira
+    return Math.round((exp * 1000 - Date.now()) / 86400000);
+  } catch (e) { return null; }
+}
+async function renovarToken() {
+  if (/^IGAA/.test(token())) {
+    const r = await chamar(HOSTS[0], '/refresh_access_token', { grant_type: 'ig_refresh_token' });
+    return { token: r.access_token, dias: Math.round((r.expires_in || 0) / 86400) };
+  }
+  const r = await chamar(HOSTS[1], '/oauth/access_token', {
+    grant_type: 'fb_exchange_token', fb_exchange_token: token(),
+    client_id: process.env.META_APP_ID || '', client_secret: process.env.META_APP_SECRET || '' });
+  return { token: r.access_token, dias: Math.round((r.expires_in || 0) / 86400) };
+}
+
+module.exports = { publicar, diagnostico, idDaConta, esperarPronto, diasQueFaltam, renovarToken, api };

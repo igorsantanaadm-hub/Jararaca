@@ -1,0 +1,38 @@
+name: Jararaca Instagram
+
+# Dois usos:
+#   · botão "Run workflow" → teste de conexão (não publica nada)
+#   · toda segunda de manhã → renova o token de 60 dias antes de ele vencer
+on:
+  workflow_dispatch:
+    inputs:
+      comando:
+        description: 'teste (só confere) ou renovar (atualiza o token)'
+        type: choice
+        options: [teste, renovar]
+        default: teste
+  schedule:
+    - cron: '14 9 * * 1'   # segunda, 6h14 de Brasília
+
+permissions:
+  contents: read
+
+jobs:
+  ig:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rodar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          JARARACA_PAT: ${{ secrets.JARARACA_PAT }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node robo/ig.js ${{ github.event.inputs.comando || 'renovar' }}
