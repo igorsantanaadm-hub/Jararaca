@@ -2,7 +2,7 @@ name: Jararaca Diário
 
 on:
   schedule:
-    - cron: '7 10 * * *'   # todo dia às 7h07 de Brasília (10h07 UTC; fora da hora cheia o GitHub atrasa menos)
+    - cron: '8 9 * * *'    # todo dia às 6h08 de Brasília (9h08 UTC; fora da hora cheia e antes do pico, o GitHub atrasa menos)
   workflow_dispatch:        # botão "Run workflow" para rodar na hora
 
 permissions:

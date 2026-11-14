@@ -2,7 +2,8 @@ name: Jararaca Cliques
 
 on:
   schedule:
-    # Horários em UTC = 7h03–23h03 de Brasília, de meia em meia hora
+    # Horários em UTC = 6h33–23h03 de Brasília, de meia em meia hora
+    - cron: '33 9 * * *'         # 6h33 — logo depois da pauta das 6h08, para o 1º clique não esperar
     - cron: '3,33 10-23 * * *'   # 7h03 às 20h33
     - cron: '3,33 0-1 * * *'     # 21h03 às 22h33
     - cron: '3 2 * * *'          # 23h03
