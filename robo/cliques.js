@@ -18,6 +18,7 @@ function lerPauta(id) {
   try { return JSON.parse(fs.readFileSync(path.join(DIR_PAUTAS, id + '.json'), 'utf8')); } catch (e) { return null; }
 }
 const salvarPauta = p => fs.writeFileSync(path.join(DIR_PAUTAS, p.id + '.json'), JSON.stringify(p, null, 2) + '\n');
+const config = () => { try { return require('js-yaml').load(fs.readFileSync(path.join(RAIZ, 'config.yml'), 'utf8')) || {}; } catch (e) { return {}; } };
 
 // ------------------------------------------------------------------ botões
 const BOTOES = id => ({ inline_keyboard: [[
@@ -184,13 +185,24 @@ async function publicarPauta(pauta, agendada) {
     if (!legenda.trim()) throw new Error('a legenda está vazia');
     const urls = await hospedarArtes(pauta.id, (pauta.arte || {}).arquivos || [], RAIZ);
     const r = await publicar(urls, legenda);
+    // Facebook é opcional e nunca derruba o Instagram: se falhar, o post do Instagram já está no ar
+    let fb = null, erroFb = '';
+    const fbModulo = require('./facebook');
+    if (config().publicar_no_facebook === true && fbModulo.temCaminhoFacebook()) {
+      try { fb = await fbModulo.publicarNaPagina(urls, legenda); }
+      catch (e) { erroFb = e.message; log('Facebook falhou (Instagram já publicado): ' + e.message); }
+    }
     pauta.status = 'publicado';
-    pauta.publicacao = { id: r.id, permalink: r.permalink, quando: r.quando, imagens: urls, agendada: !!agendada };
+    pauta.publicacao = { id: r.id, permalink: r.permalink, quando: r.quando, imagens: urls, agendada: !!agendada,
+      facebook: fb ? { id: fb.id, permalink: fb.permalink, pagina: fb.pagina } : (erroFb ? { erro: erroFb } : null) };
     delete pauta.agendado; delete pauta.falhas_publicacao;
     pauta.historico.push({ ts: new Date().toISOString(), acao: 'publicado no Instagram (' + r.id + ')' });
     salvarPauta(pauta);
     await tg('sendMessage', { chat_id: dono, link_preview_options: { is_disabled: true },
-      text: '🚀 ' + pauta.id + ' no ar' + (agendada ? ' (agendada)' : '') + '!\n' + (r.permalink || 'sem link devolvido pela Meta') });
+      text: ['🚀 ' + pauta.id + ' no ar' + (agendada ? ' (agendada)' : '') + '!',
+        '📷 Instagram: ' + (r.permalink || '(sem link devolvido pela Meta)'),
+        fb ? '👍 Facebook: ' + (fb.permalink || '(sem link) — Página ' + fb.pagina) : '',
+        erroFb ? '⚠️ O Facebook recusou (' + erroFb.slice(0, 150) + '). O post do Instagram está no ar.' : ''].filter(Boolean).join('\n') });
     log('publicado ' + pauta.id + ' → ' + r.id);
   } catch (e) {
     const falhas = (pauta.falhas_publicacao || 0) + 1;

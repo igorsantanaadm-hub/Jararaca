@@ -14,6 +14,7 @@ dias_busca: 4                   # a Tavily procura matérias dos últimos X dias
 memoria_dias: 5                 # não repete pauta/assunto ENTREGUE nos últimos X dias
 barradas_horas: 20              # pauta barrada na checagem só fica de fora por X horas (no dia seguinte pode voltar)
 permitir_reel_trecho: false     # true = o robô pode sugerir Reel com trecho real de fala de autoridade (TV Câmara/Senado)
+publicar_no_facebook: true      # true = o mesmo post vai também para a Página do Facebook (precisa do token do caminho do Facebook)
 
 # Checagem
 busca_avancada: true            # busca mais completa (gasta 2 créditos da Tavily em vez de 1)
