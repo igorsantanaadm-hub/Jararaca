@@ -1,0 +1,202 @@
+{
+  "id": "J261114-4",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-14T13:13:08.503Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Bancada do PT apresenta projeto para taxar super-ricos",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Bancada do PT apresenta projeto para taxar \"super-ricos\" e títulos isentos",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOdlB1V3EzV0ZWQnd2UVVMM3pFR1dWemRwN2d5UUtZM1dmLV9oanpLNHRTSl9BVVNhdGEyTDBDTjczWFhkeEVzLUpHQW44TnlaREljc1V6cnZ4STlUUm01TEtwVDNLS0NxZXhYR09wdzhLODlURWhNMkd1ckZkcHd2azVfU2k4cE91Ql9yVWROaEVqRTFra3VEbXpmSWxxaVF3bGdmVklveC0zWVkwYUFwV2tWUDF6WW1EbEtPSUxqX19aZm54Wnl1TThBZDY?oc=5",
+      "data": 1794612690000,
+      "veiculo": "CNN Brasil",
+      "chave": "bancada do pt apresenta projeto para taxar super ricos e titulos isent",
+      "id": 123,
+      "nota": 9,
+      "assunto": "PT apresenta projeto para taxar super-ricos"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A bancada do PT na Câmara dos Deputados apresentou na sexta-feira (13) quatro projetos de lei para taxar super-ricos, lucros e dividendos, títulos financeiros isentos e JCP.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "CNN Brasil",
+          "bahia.ba",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "O PL do Imposto sobre Grandes Fortunas propõe alíquota progressiva de 0,7% para patrimônio líquido superior a R$ 15 milhões até 3% para valores superiores a R$ 200 milhões.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "CNN Brasil",
+          "bahia.ba",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "O projeto prevê incidência de Imposto de Renda de 7,5% sobre rendimentos de títulos financeiros hoje isentos, como LCA e LCI.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "veiculos": [
+          "CNN Brasil",
+          "bahia.ba",
+          "brasil247.com",
+          "sbt.com.br"
+        ]
+      },
+      {
+        "texto": "A proposta da tributação de lucros e dividendos estabelece alíquota de 15% na fonte sobre valores distribuídos de empresas para pessoas físicas.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "CNN Brasil",
+          "bahia.ba",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "O projeto do Aumento de Tributação sobre JCP eleva a alíquota do IR de 17,5% para 20%.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "CNN Brasil",
+          "bahia.ba",
+          "brasil247.com"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Que os projetos já tenham sido aprovados pelo Congresso.",
+    "falta": "Proposta protocolada na íntegra.",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "⚠️ revisar [intenção atribuída] \"Querem taxar até o vento\" — sugestão: \"Mais um imposto saindo do forno\" — Atribui desejo oculto ou intenção subjetiva ao grupo nominado.",
+    "🪝 gancho trocado pela opção mais forte — Gera impacto imediato e conecta a retórica política com a realidade do bolso do contribuinte."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "cnnbrasil.com.br",
+      "titulo": "Bancada do PT apresenta projeto para taxar \"super-ricos\" e títulos isentos | Blogs | CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/blogs/caio-junqueira/politica/bancada-do-pt-apresenta-projeto-para-taxar-super-ricos-e-titulos-isentos",
+      "data": "Fri, 13 Nov 2026 23:31:30 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "bahia.ba",
+      "titulo": "Bancada do PT apresenta PL para taxar ‘super-ricos’ - bahia.ba",
+      "url": "https://bahia.ba/politica/bancada-do-pt-apresenta-pl-para-taxar-super-ricos",
+      "data": "Sat, 14 Nov 2026 00:40:57 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "brasil247.com",
+      "titulo": "PT apresenta quatro projetos para taxar super-ricos, dividendos e investimentos financeiros – Brasil 247",
+      "url": "https://www.brasil247.com/economia/pt-apresenta-quatro-projetos-para-taxar-super-ricos-dividendos-e-investimentos-financeiros",
+      "data": "Fri, 13 Nov 2026 22:54:33 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "vanguardadonorte.com.br",
+      "titulo": "Sob coordenação de Omar Aziz, Comissão de Transição ...",
+      "url": "https://vanguardadonorte.com.br/politica/sob-coordenacao-de-omar-aziz-comissao-de-transicao-acompanha-de-perto-trabalho-da-central-de-medicamentos-do-amazonas",
+      "data": "Fri, 13 Nov 2026 16:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "sbtnews.sbt.com.br",
+      "titulo": "PT na Câmara propõe novos projetos para taxar super-ricos | SBT News",
+      "url": "https://sbtnews.sbt.com.br/noticia/economia/pt-na-camara-vai-propor-novo-projeto-para-taxar-super-ricos",
+      "data": "Fri, 13 Nov 2026 18:16:21 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "Aborda a coerção estatal na tributação e a destruição da poupança privada.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Alguns liberais debatem a eficiência da arrecadação, mas o princípio central rejeita o imposto como roubo institucionalizado.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos.",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Promessa de taxar os outros, conta para todo mundo.",
+    "ganchos_alternativos": [
+      "Mais imposto para quem produz, mais verba para quem gasta.",
+      "A sanha arrecadadora nunca dorme."
+    ],
+    "legenda": "Segundo a CNN Brasil e o bahia.ba, a bancada do PT na Câmara dos Deputados apresentou quatro projetos de lei para taxar fortunas, lucros, dividendos e títulos isentos como LCA e LCI, com alíquotas que chegam a 3% sobre patrimônios e 7,5% sobre rendimentos.\n\nEnquanto o governo cria novas formas de extrair recursos de quem produz, o dinheiro continua sumindo em um poço sem fundo de gastos públicos. A conta sempre sobra para a economia real.",
+    "cta": "Manda pro amigo que acha que imposto nunca atinge o bolso dele.",
+    "story": "Você acha que taxar títulos isentos vai sobrar só para os bilionários?",
+    "enquete": [
+      "Sim, só ricos",
+      "Vai atingir todo mundo"
+    ],
+    "citacao_tipo": "parafrase",
+    "citacao": "Na linha de Murray N. Rothbard, o Estado obtém seu rendimento através do uso da coerção.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Dentro das regras e com dados confirmados.",
+    "manchete": "Querem taxar até o vento",
+    "nota_visual": "Fundo preto com textura, título grande em amarelo brilhante, gráfico de barras com os números dos projetos e tarjas amarelas.",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "subtitulo": "Bancada do PT apresenta projetos para morder títulos isentos e fortunas.",
+    "citacaoExibida": "Na linha de Murray N. Rothbard, o Estado obtém seu rendimento através do uso da coerção."
+  },
+  "telegram": {
+    "message_ids": [
+      137,
+      138
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-14T13:13:08.503Z",
+      "acao": "criado"
+    }
+  ]
+}

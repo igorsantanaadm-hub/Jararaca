@@ -1,0 +1,274 @@
+{
+  "id": "J261114-3",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-14T13:12:42.701Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "PT protocola projeto para taxar dividendos e LCIs",
+    "nota": 9,
+    "noticia": {
+      "titulo": "PT protocola projetos para taxar lucros e dividendos com alíquota de 15% e tributar LCI e LCA",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNaUtsZ1hOVWwyQmlKdjZBM3NXbGVhX003b3JjeXRsNC1WSXpvM056X2I0dVpxZDl3R0xWYmNadnFMOG5uNzNpcjc4TTZ1X3dza294aTNja25nLWc0OThuTG9reHA4d1pZcExSdmEzWkg1amx3WU1tZnJlTTdTdnlOTkhvY1ZOblhaVDJwb2tFbE5aRmpkT3M5d2xlSm0yN2hpOHVCU0owVHc1SVhUUUgxMGdFZ2ZyaDg0RUtaMGJpb0JQTDlpM0VBONIBzgFBVV95cUxNaFBkNlRwN1ZPbHN4Y2FsWVk5RVNOOTdDSE5GeTdhbUdIUzFXYmdwazBOWEs2SUFocWRoSEpJcEloNzl0bENUSDUzalNSVGFTVE1tNkJBVzhOTzl4MGJqX3FsczN4VjB1VzRkanNDakhiTXpfbjZ3ZDhSNEJnRWFWNVhRdjhBTG5rZ0RpTUFLNGJDQXA4MVNHS3c1dGRKTWlJelRuY2k3cDZDNzZyd3RKcmZmWDRmUlFIdzRnaEljSUtWNTNtRjJpYXZBY3dEUQ?oc=5",
+      "data": 1794617944000,
+      "veiculo": "Estadão",
+      "chave": "pt protocola projetos para taxar lucros e dividendos com aliquota de 1",
+      "id": 107,
+      "nota": 9,
+      "assunto": "PT protocola projetos para taxar investimentos"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A bancada do PT na Câmara dos Deputados protocolou quatro projetos de lei para aumentar a tributação sobre lucros, dividendos e grandes fortunas.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Estadão",
+          "gazetaestrelavermelha.com.br",
+          "capitalagora.com.br"
+        ]
+      },
+      {
+        "texto": "Um dos projetos retoma a cobrança de 15% sobre lucros e dividendos recebidos por pessoas físicas.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Estadão",
+          "gazetaestrelavermelha.com.br",
+          "capitalagora.com.br"
+        ]
+      },
+      {
+        "texto": "Outro projeto do pacote determina a incidência de Imposto de Renda, com alíquota de 7,5%, sobre os rendimentos de títulos financeiros hoje isentos, como Letras de Crédito do Agronegócio (LCA) e Imobiliário (LCI).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          12
+        ],
+        "veiculos": [
+          "Estadão",
+          "gazetaestrelavermelha.com.br",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "As propostas buscam criar espaço fiscal para o financiamento das políticas sociais e de investimentos públicos, segundo nota da bancada do PT.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Estadão",
+          "gazetaestrelavermelha.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Projetos de lei protocolados na Câmara dos Deputados pela bancada do PT",
+    "consulta_oficial": "bancada PT projetos de lei lucros dividendos LCI LCA Câmara dos Deputados",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar o andamento dos projetos de lei na Câmara dos Deputados.",
+    "nao_da_para_afirmar": "Que as propostas já tenham sido aprovadas e transformadas em lei.",
+    "falta": "Consulta aos textos integrais dos projetos protocolados no site da Câmara dos Deputados.",
+    "veredito": "PASSA",
+    "motivo": "O fato central e os detalhes das propostas estão confirmados por múltiplos veículos de imprensa com base no protocolo oficial da bancada.",
+    "ajustes": [
+      "rechecado com 5 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [],
+  "revisao": [
+    "⚠️ revisar [intenção atribuída] \"Você sabia que querem colocar imposto na sua LCI?\" — sugestão: \"Você sabia que propuseram imposto na sua LCI?\" — Usa o verbo querer para indicar intenção do órgão ao propor a medida."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "gazetaestrelavermelha.com.br",
+      "titulo": "Bancada do PT protocola quatro projetos para taxar lucros, dividendos e grandes fortunas",
+      "url": "https://gazetaestrelavermelha.com.br/imposto-grandes-fortunas-pt",
+      "data": "Sat, 14 Nov 2026 05:18:59 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "estadao.com.br",
+      "titulo": "PT protocola projetos para taxar lucros e dividendos com alíquota de 15% e tributar LCI e LCA - Estadão",
+      "url": "https://www.estadao.com.br/economia/pt-protocola-projetos-para-taxar-lucros-e-dividendos-com-aliquota-de-15-e-tributar-lci-e-lca",
+      "data": "Sat, 14 Nov 2026 01:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "capitalagora.com.br",
+      "titulo": "PT protocola projeto para taxar lucros e dividendos em 15%, além de…",
+      "url": "https://capitalagora.com.br/noticia/pt-protocola-projeto-para-taxar-lucros-dividendos-em-15",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "capitalagora.com.br",
+      "titulo": "PT protocola projetos para taxar lucros e dividendos com alíquota de…",
+      "url": "https://capitalagora.com.br/noticia/pt-protocola-projetos-para-taxar-lucros-dividendos-com-aliquota",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "estadao.com.br",
+      "titulo": "PT protocola projetos para taxar lucros e dividendos com alíquota de 15% e tributar LCI e LCA",
+      "url": "https://www.estadao.com.br/em-alta/economia/pt-protocola-projetos-para-taxar-lucros-e-dividendos-com-aliquota-de-15-e-tributar-lci-e-lca",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "sempauta.com.br",
+      "titulo": "Desancoragem e risco de reinfla&ccedil;&atilde;o",
+      "url": "https://sempauta.com.br/amp/noticia/52919/desancoragem-e-risco-de-reinflacao",
+      "data": "Sat, 14 Nov 2026 01:12:03 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "terra.com.br",
+      "titulo": "Taxas dos DIs fecham em queda de olho em fiscal e dados",
+      "url": "https://www.terra.com.br/economia/taxas-dos-dis-fecham-em-queda-de-olho-em-fiscal-e-dados,785592a0da7e63733f2d574d87696f2b6gvhqixi.html",
+      "data": "Fri, 13 Nov 2026 20:28:42 GMT",
+      "oficial": false
+    },
+    {
+      "n": 8,
+      "dominio": "estadao.com.br",
+      "titulo": "R$ 100 mil em CDB, LCI, LCA ou Tesouro: como investir diante do risco de tributação? - Estadão",
+      "url": "https://www.estadao.com.br/amp/einvestidor/onde-investir/r-100-mil-em-cdb-lci-lca-ou-tesouro-como-investir-diante-do-risco-de-tributacao",
+      "data": "Wed, 11 Nov 2026 13:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 9,
+      "dominio": "agenciaoglobo.com.br",
+      "titulo": "Portal da Agencia o Globo GLAB",
+      "url": "https://www.agenciaoglobo.com.br/glab",
+      "data": "Sun, 08 Nov 2026 11:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 10,
+      "dominio": "static.poder360.com.br",
+      "titulo": "Desempenho",
+      "url": "https://static.poder360.com.br/uploads/2026/11/relatorio-bb-2026-3t.pdf",
+      "data": "Wed, 11 Nov 2026 13:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 11,
+      "dominio": "blog.genialinvestimentos.com.br",
+      "titulo": "Calculadora CDI: simule a rentabilidade desse investimento",
+      "url": "https://blog.genialinvestimentos.com.br/calculadora-cdi",
+      "data": "Wed, 11 Nov 2026 13:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 12,
+      "dominio": "brasil247.com",
+      "titulo": "‘Queremos taxar os super-ricos e os bilionários’, afirma Uczai – Brasil 247",
+      "url": "https://www.brasil247.com/brasilia/queremos-taxar-os-super-ricos-no-brasil-diz-uczai",
+      "data": "Fri, 13 Nov 2026 21:09:32 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "Aborda a taxação excessiva sob a ótica da violação da propriedade e da coerção estatal.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
+    "divergencia": "Liberais divergem se a tributação mínima para justiça é aceitável ou se qualquer imposto é roubo.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O dinheiro some. O apetite do Estado, não.",
+    "ganchos_alternativos": [
+      "Sua poupança tem novos sócios.",
+      "Prometeram justiça. Entregaram mais imposto."
+    ],
+    "legenda": "Segundo o Estadão, a bancada do PT na Câmara dos Deputados protocolou quatro projetos de lei para aumentar a tributação sobre lucros, dividendos e grandes fortunas. Entre as medidas, está a cobrança de 15% sobre lucros e dividendos e a taxação de 7,5% sobre rendimentos de LCIs e LCAs.\n\nSurpresa zero: quando o dinheiro do contribuinte acaba na mão de quem gasta, a solução genial é sempre enfiar a mão mais fundo no seu bolso.",
+    "cta": "Manda pro amigo que acha que imposto nunca chega na poupança dele.",
+    "story": "Você sabia que querem colocar imposto na sua LCI?",
+    "enquete": [
+      "Absurdo total",
+      "Já esperava"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "Nenhum imposto pode ser verdadeiramente neutro, todos causarão distorção. A neutralidade só pode ser obtida em um genuíno livre mercado, em que as receitas do governo sejam oriundas apenas de compras voluntárias.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos confirmados, tom correto e sem infração às regras.",
+    "slides": [
+      {
+        "titulo": "Sua poupança agora tem novos sócios",
+        "texto": "O PT protocolou projetos na Câmara para taxar o que hoje é isento e morder ainda mais o seu rendimento.",
+        "visual": "Ícone de cofrinho com mãos grandes pegando as moedas."
+      },
+      {
+        "titulo": "15% de imposto sobre dividendos",
+        "texto": "Um dos projetos retoma a cobrança de 15% sobre lucros e dividendos recebidos por pessoas físicas.",
+        "visual": "Gráfico em barras mostrando a mordida de 15% sobre o lucro."
+      },
+      {
+        "titulo": "7,5% sobre LCI e LCA",
+        "texto": "Outro projeto determina a incidência de Imposto de Renda, com alíquota de 7,5%, sobre rendimentos de títulos hoje isentos.",
+        "visual": "Moedas caindo em um funil com a marca de imposto."
+      },
+      {
+        "titulo": "A desculpa de sempre",
+        "texto": "Segundo o Estadão, a medida busca criar espaço fiscal para financiar políticas sociais e investimentos públicos.",
+        "visual": "Burocrata com a mão estendida exigindo fatia do bolo."
+      },
+      {
+        "titulo": "A conta nunca fecha sozinha",
+        "texto": "O Estado gasta além da conta, cria o buraco e a solução mágica é sempre cobrar mais de quem produz.",
+        "visual": "Balança desgovernada pesando do lado do governo."
+      },
+      {
+        "titulo": "Manda pro amigo que acha que imposto nunca chega na poupança dele.",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "manchete": "",
+    "nota_visual": "",
+    "subtitulo": "",
+    "citacaoExibida": "\"Nenhum imposto pode ser verdadeiramente neutro, todos causarão distorção. A neutralidade só pode ser obtida em um genuíno livre mercado, em que as receitas do governo sejam oriundas apenas de compras voluntárias.\" — Murray N. Rothbard, Governo e Mercado"
+  },
+  "telegram": {
+    "message_ids": [
+      135,
+      136
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-14T13:12:42.701Z",
+      "acao": "criado"
+    }
+  ]
+}
