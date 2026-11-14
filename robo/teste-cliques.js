@@ -109,3 +109,30 @@ t2('ajustar abre o submenu até em pauta aprovada (acesso ao botão de foto)', (
   assert.strictEqual(r.botoes, 'submenu');
   assert.ok(/sem efeito/.test(aa(nova({ status: 'aprovado' }), 'gc', '14:21').resposta));
 });
+
+// ---- v2.9: ajustes com IA pelo Telegram
+t2('ajuste com IA: botões pedem reescrita, descartada não', () => {
+  const { lerCallback: lc, aplicarAcao: aa } = require('./cliques');
+  assert.deepStrictEqual(lc('mc|J261113-2'), { acao: 'mc', id: 'J261113-2' });
+  assert.deepStrictEqual(lc('of|J261113-2'), { acao: 'of', id: 'J261113-2' });
+  assert.strictEqual(lc('xx|J261113-2'), null);
+  assert.strictEqual(aa(nova(), 'mc', '09:00').reescrita.atalho, 'curto');
+  assert.strictEqual(aa(nova(), 'ma', '09:00').reescrita.atalho, 'acido');
+  assert.strictEqual(aa(nova(), 'of', '09:00').reescrita.atalho, 'formato');
+  // reescrever pauta já aprovada continua valendo (a arte é gerada de novo)
+  assert.ok(aa(nova({ status: 'aprovado' }), 'mc', '09:00').reescrita);
+  assert.ok(/descartada/.test(aa(nova({ status: 'descartado' }), 'mc', '09:00').resposta));
+  assert.ok(!aa(nova({ status: 'descartado' }), 'mc', '09:00').reescrita);
+});
+
+t2('instrução escrita: só vale respondendo ao pedido do robô', () => {
+  const { aplicarAcao: aa, lerInstrucaoEscrita: li } = require('./cliques');
+  assert.ok(aa(nova(), 'ei', '09:00').pedirInstrucao);
+  const pedido = { text: '⌨️ instrução para J261114-2\n\nResponda ESTA mensagem dizendo o que mudar.' };
+  assert.deepStrictEqual(li({ text: 'começa pelo número', reply_to_message: pedido }),
+    { id: 'J261114-2', texto: 'começa pelo número' });
+  assert.strictEqual(li({ text: 'oi' }), null, 'mensagem solta não vira instrução');
+  assert.strictEqual(li({ text: 'oi', reply_to_message: { text: 'outra mensagem qualquer' } }), null);
+  assert.strictEqual(li({ text: '   ', reply_to_message: pedido }), null, 'instrução vazia não vale');
+  assert.strictEqual(li({ text: 'x'.repeat(900), reply_to_message: pedido }).texto.length, 400, 'instrução é cortada em 400');
+});

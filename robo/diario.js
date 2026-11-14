@@ -737,6 +737,42 @@ async function produzir(p, ordem, pautaId) {
   return { ok: true, msg: msg.join('\n'), k, c, materias, alertas, revisao };
 }
 
+// ------------------------------------------------------------------ 5c. reescrita sob instrução (v2.9)
+// Recebe a pauta já salva em pautas/<id>.json e uma instrução do editor (um dos atalhos abaixo
+// ou uma frase escrita no Telegram) e devolve o texto reescrito, já passado pelas travas.
+// A checagem NÃO é refeita: os fatos, as fontes e o rodapé continuam os mesmos — só o texto muda.
+const INSTRUCOES = {
+  curto: 'Deixe tudo mais curto e seco: corte adjetivo, repetição e rodeio. A manchete e os títulos dos slides têm de caber em uma linha, e a legenda deve perder pelo menos um terço do tamanho. Mantenha o mesmo fato, o mesmo número e o mesmo princípio.',
+  acido: 'Suba o tom: mais sarcasmo e ironia contra o privilégio e a hipocrisia do poder, no estilo do manual. Continua proibido imputar crime ou dizer que alguém mentiu, roubou ou é corrupto — ataque o ato, a fala e o privilégio ("incoerente", "defendeu X e votou Y"). Nada de vida privada nem de família.',
+  formato: 'Reescreva o conteúdo para o novo formato, aproveitando os mesmos fatos checados e o mesmo princípio.'
+};
+// atalho do botão → instrução; 'livre' é a frase que o editor escreveu
+const instrucaoDe = (atalho, livre) => atalho === 'livre' ? String(livre || '').trim().slice(0, 400) : INSTRUCOES[atalho];
+const outroFormato = f => (f === 'carrossel' ? 'imagem' : 'carrossel');   // alterna só entre os dois que viram arte
+
+async function reescrever(salva, instrucao, novoFormato) {
+  if (!String(instrucao || '').trim()) throw new Error('instrução vazia');
+  const base = salva.pauta || {};
+  const p = { formato: novoFormato || salva.formato, titulo_curto: base.titulo_curto, noticia: base.noticia || {},
+    tema_manual: base.tema_manual || '', nota: base.nota };
+  const c = salva.checagem || {};
+  const k0 = salva.conteudo || {};
+  const pedido = 'FORMATO: ' + p.formato + (novoFormato ? ' (o texto atual foi escrito para ' + salva.formato + ': refaça para o novo formato)' : '')
+    + '\nPAUTA: ' + p.titulo_curto + ' — ' + (p.noticia.titulo || '')
+    + '\n\nFATOS CHECADOS (não mude nenhum, não acrescente outro):\n' + listaFatos(c)
+    + '\nNão dá para afirmar: ' + (c.nao_da_para_afirmar || 'nada')
+    + '\n\nTEXTO ATUAL (JSON):\n' + JSON.stringify(semFinal(k0))
+    + '\n\nINSTRUÇÃO DO EDITOR — reescreva o texto obedecendo a ela e mantendo tudo o mais igual:\n' + instrucao
+    + '\n\nRegras que a instrução não revoga: nenhum número, data, nome, autor ou citação fora dos fatos acima e do manual; '
+    + 'nenhuma imputação de crime; preencha obrigatoriamente ' + pedeFormato(p) + '.';
+  let k = await gemini(SISTEMA_TEXTO(), pedido, schemaConteudo(p), 0.6, 'Reescrita', cfg.modelo_texto);
+  // o que a IA não devolver fica como estava (ex.: ganchos alternativos, citação)
+  k = Object.assign({}, k0, k);
+  delete k.citacaoExibida;   // travas remonta a partir do manual
+  const { alertas, corpo } = travas(p, k, c);
+  return { k, alertas, corpo, formato: p.formato };
+}
+
 // ------------------------------------------------------------------ pautas em arquivo + botões (Fase 2)
 const DIR_PAUTAS = path.join(RAIZ, 'pautas');
 const botoesPauta = id => ({ inline_keyboard: [[
@@ -806,4 +842,5 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { emPortugues, principal, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist };
+module.exports = { emPortugues, principal, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist,
+  reescrever, instrucaoDe, outroFormato, INSTRUCOES };

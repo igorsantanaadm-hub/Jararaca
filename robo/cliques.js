@@ -25,22 +25,38 @@ const BOTOES = id => ({ inline_keyboard: [[
   { text: '✏️ Ajustar', callback_data: 'aj|' + id },
   { text: '🗑 Descartar', callback_data: 'de|' + id }]] });
 const SUBMENU = id => ({ inline_keyboard: [
+  [{ text: '✂️ Mais curto', callback_data: 'mc|' + id }, { text: '🌶️ Mais ácido', callback_data: 'ma|' + id }],
+  [{ text: '🔁 Outro formato', callback_data: 'of|' + id }],
+  [{ text: '⌨️ Escrever instrução', callback_data: 'ei|' + id }],
   [{ text: '🪝 Trocar gancho', callback_data: 'gc|' + id }],
   [{ text: '📷 Com/sem foto de fundo', callback_data: 'ft|' + id }],
   [{ text: '↩️ Voltar', callback_data: 'ca|' + id }]] });
 
 // ------------------------------------------------------------------ regras puras (testáveis sem internet)
 function lerCallback(data) {
-  const m = String(data || '').match(/^(ap|aj|de|gc|ca|ft)\|(J\d{6}-\d+)$/);
+  const m = String(data || '').match(/^(ap|aj|de|gc|ca|ft|mc|ma|of|ei)\|(J\d{6}-\d+)$/);
   return m ? { acao: m[1], id: m[2] } : null;
 }
+// resposta escrita no Telegram: só vale se for resposta à mensagem em que o robô pediu a instrução
+// (o id da pauta vai no texto do pedido, então não é preciso guardar estado nenhum)
+function lerInstrucaoEscrita(msg) {
+  const alvo = msg && msg.reply_to_message;
+  if (!alvo || !/⌨️ instrução para/.test(String(alvo.text || ''))) return null;
+  const id = (String(alvo.text).match(/J\d{6}-\d+/) || [])[0];
+  const texto = String(msg.text || '').trim();
+  return id && texto ? { id, texto: texto.slice(0, 400) } : null;
+}
+const ATALHOS = { mc: 'curto', ma: 'acido', of: 'formato' };
+const DEPOIS_DE_FECHADA = ['ca', 'ft', 'aj', 'mc', 'ma', 'of', 'ei'];
 const fechada = p => p.status === 'aprovado' || p.status === 'aprovado_com_alertas' || p.status === 'descartado';
 
 // Aplica um clique à pauta e diz o que fazer no Telegram (sem internet aqui dentro):
 // { salvar, botoes: 'principal'|'submenu'|'nenhum', resposta (aviso curto), mensagem (mensagem nova no chat) }
 function aplicarAcao(pauta, acao, hora) {
   if (!pauta) return { resposta: 'pauta não encontrada no repositório' };
-  if (fechada(pauta) && acao !== 'ca' && acao !== 'ft' && acao !== 'aj') return { resposta: 'já ' + pauta.status.replace(/_/g, ' ') + ' — clique sem efeito' };
+  // depois de aprovada ou descartada, Aprovar/Descartar/Trocar gancho não valem mais;
+  // ajustar, trocar a foto e reescrever continuam (a arte é gerada de novo com o texto novo)
+  if (fechada(pauta) && !DEPOIS_DE_FECHADA.includes(acao)) return { resposta: 'já ' + pauta.status.replace(/_/g, ' ') + ' — clique sem efeito' };
   if (pauta.status === 'descartado' && acao === 'ft') return { resposta: 'pauta descartada — sem arte para mudar' };
   const marca = a => pauta.historico.push({ ts: new Date().toISOString(), acao: a });
 
@@ -64,7 +80,15 @@ function aplicarAcao(pauta, acao, hora) {
     return { salvar: true, botoes: 'principal', resposta: (pauta.sem_foto ? 'próxima arte SEM foto de fundo' : 'próxima arte COM foto de fundo')
       + (tinhaArte ? ' — regenerando' : '') };
   }
-  if (acao === 'aj') return { botoes: 'submenu', resposta: 'Mais curto, mais ácido e instrução livre chegam na v2.9' };
+  if (ATALHOS[acao]) {
+    if (pauta.status === 'descartado') return { resposta: 'pauta descartada — nada a reescrever' };
+    return { reescrita: { atalho: ATALHOS[acao] }, resposta: 'reescrevendo (' + ATALHOS[acao] + ')… a nova versão chega em seguida' };
+  }
+  if (acao === 'ei') {
+    if (pauta.status === 'descartado') return { resposta: 'pauta descartada — nada a reescrever' };
+    return { pedirInstrucao: true, resposta: 'responda a próxima mensagem com a sua instrução' };
+  }
+  if (acao === 'aj') return { botoes: 'submenu', resposta: 'escolha o ajuste' };
   if (acao === 'ca') return { botoes: 'principal', resposta: 'ajuste cancelado' };
   if (acao === 'gc') {
     const cont = pauta.conteudo || {};
@@ -92,6 +116,38 @@ async function arteAtrasada() {
       log('pauta aprovada sem arte: ' + p.id + ' — gerando');
       await arteDaPauta(p);
     }
+  }
+}
+
+// ------------------------------------------------------------------ reescrita com IA (v2.9)
+const TITULO_AJUSTE = { curto: '✂️ mais curto', acido: '🌶️ mais ácido', formato: '🔁 outro formato', livre: '⌨️ instrução sua' };
+async function reescreverPauta(pauta, atalho, livre) {
+  const dono = String(segredo('TELEGRAM_CHAT_ID'));
+  try {
+    const d = require('./diario');   // só aqui: a reescrita é o único momento em que os cliques usam a IA
+    const instrucao = d.instrucaoDe(atalho, livre);
+    const novoFormato = atalho === 'formato' ? d.outroFormato(pauta.formato) : null;
+    const r = await d.reescrever(pauta, instrucao, novoFormato);
+    const tinhaArte = !!pauta.arte;
+    pauta.conteudo = r.k;
+    pauta.formato = r.formato;
+    pauta.alertas = r.alertas || [];
+    pauta.versao = (pauta.versao || 1) + 1;
+    if (tinhaArte) delete pauta.arte;   // o texto mudou: a arte antiga não vale mais
+    pauta.historico.push({ ts: new Date().toISOString(),
+      acao: 'reescrito (' + atalho + ', v' + pauta.versao + ')' + (novoFormato ? ' → ' + novoFormato : '') + (atalho === 'livre' ? ': ' + livre : '') });
+    salvarPauta(pauta);
+    const texto = ['✏️ ' + pauta.id + ' · v' + pauta.versao + ' — ' + (TITULO_AJUSTE[atalho] || atalho) + (novoFormato ? ' → ' + novoFormato : ''),
+      atalho === 'livre' ? '“' + livre + '”' : '', '', '🪝 Gancho: ' + r.k.gancho, '']
+      .concat(r.corpo || [], ['', '✍️ LEGENDA:', d.legendaFinal(r.k), '',
+        '🛡️ TRAVAS: ' + ((r.alertas || []).length ? '⚠️ ' + r.alertas.join(' | ') : '✅ nenhum alerta'),
+        tinhaArte ? '🖼️ A arte vai ser gerada de novo com o texto novo.' : 'Os fatos e as fontes não mudaram.']).join('\n');
+    await tg('sendMessage', { chat_id: dono, text: texto.slice(0, 3900), link_preview_options: { is_disabled: true }, reply_markup: BOTOES(pauta.id) });
+    if (tinhaArte) await arteDaPauta(pauta);
+    log('reescrita ' + atalho + ' em ' + pauta.id + ' → v' + pauta.versao);
+  } catch (e) {
+    log('reescrita falhou: ' + e.message);
+    await tg('sendMessage', { chat_id: dono, text: '⚠️ ' + pauta.id + ': a reescrita falhou (' + String(e.message).slice(0, 180) + '). O texto anterior continua valendo — tente de novo.' });
   }
 }
 
@@ -164,7 +220,7 @@ async function tg(metodo, corpo) {
 async function principal() {
   let offset = 0;
   try { offset = JSON.parse(fs.readFileSync(ARQ_OFFSET, 'utf8')).offset || 0; } catch (e) {}
-  const j = await tg('getUpdates', { offset: offset + 1, timeout: 0, allowed_updates: ['callback_query'] });
+  const j = await tg('getUpdates', { offset: offset + 1, timeout: 0, allowed_updates: ['callback_query', 'message'] });
   const ups = (j && j.result) || [];
   await arteAtrasada();   // pauta aprovada que ficou sem arte (falha em rodada anterior) ganha nova tentativa
   if (!ups.length) { log('nenhum clique pendente.'); return; }
@@ -173,6 +229,18 @@ async function principal() {
 
   for (const u of ups) {
     offset = Math.max(offset, u.update_id);
+    // instrução escrita (resposta à mensagem em que o robô pediu)
+    if (u.message) {
+      if (String(u.message.from && u.message.from.id) !== dono) continue;
+      const esc = lerInstrucaoEscrita(u.message);
+      if (!esc) continue;   // qualquer outra mensagem no chat é ignorada de propósito
+      const pauta = lerPauta(esc.id);
+      if (!pauta) { await tg('sendMessage', { chat_id: dono, text: '⚠️ não achei a pauta ' + esc.id + ' no repositório.' }); continue; }
+      if (pauta.status === 'descartado') { await tg('sendMessage', { chat_id: dono, text: '🗑 ' + esc.id + ' está descartada — nada a reescrever.' }); continue; }
+      log('instrução escrita em ' + esc.id + ': ' + esc.texto);
+      await reescreverPauta(pauta, 'livre', esc.texto);
+      continue;
+    }
     const q = u.callback_query;
     if (!q) continue;
     // segurança: só vale clique do dono do bot
@@ -189,6 +257,14 @@ async function principal() {
       await tg('editMessageReplyMarkup', { chat_id: dono, message_id: msgId, reply_markup: teclado });
     }
     if (r.mensagem) await tg('sendMessage', { chat_id: dono, text: r.mensagem, link_preview_options: { is_disabled: true } });
+    // pediu para escrever a instrução: o robô manda o pedido e o Telegram já abre a caixa de resposta
+    if (r.pedirInstrucao) {
+      await tg('sendMessage', { chat_id: dono,
+        text: '⌨️ instrução para ' + cb.id + '\n\nResponda ESTA mensagem dizendo o que mudar. Ex.: "tira o deboche do 2º slide", "começa pelo número", "fala do agricultor que paga a conta".\n\nOs fatos e as fontes não mudam — só o texto.',
+        reply_markup: { force_reply: true, input_field_placeholder: 'o que mudar em ' + cb.id } });
+    }
+    // reescrita com IA (v2.9)
+    if (r.reescrita) await reescreverPauta(pauta, r.reescrita.atalho);
     // aprovou → gera e manda a arte (Fase 3)
     if (r.salvar && cb && cb.acao === 'ap') await arteDaPauta(pauta);
     log((cb ? cb.acao + ' ' + cb.id : 'clique inválido') + ' → ' + (r.mensagem ? 'ok' : (r.resposta || 'ok')));
@@ -201,4 +277,4 @@ async function principal() {
 if (require.main === module) {
   principal().catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { lerCallback, aplicarAcao, principal };
+module.exports = { lerCallback, lerInstrucaoEscrita, aplicarAcao, principal };
