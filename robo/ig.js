@@ -39,6 +39,11 @@ async function teste() {
 async function renovar() {
   const dias = await ig.diasQueFaltam();
   if (dias != null && dias > 20) { log('token ainda tem ' + dias + ' dia(s): não precisa renovar'); return; }
+  // sem saber a validade e sem app id/secret, não há o que renovar: melhor calar do que
+  // mandar aviso de erro toda semana
+  if (dias == null && !/^IGAA/.test(process.env.IG_TOKEN || '') && !process.env.META_APP_SECRET) {
+    log('validade desconhecida e sem META_APP_SECRET: nada a renovar'); return;
+  }
   const r = await ig.renovarToken();
   if (!r.token) throw new Error('a Meta não devolveu token novo');
   const repo = process.env.GITHUB_REPOSITORY;

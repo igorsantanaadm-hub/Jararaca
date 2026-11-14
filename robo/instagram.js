@@ -114,7 +114,8 @@ async function diasQueFaltam() {
   try {
     const r = await chamar(HOSTS[1], '/debug_token', { input_token: token() });
     const exp = r.data && r.data.expires_at;
-    if (!exp) return null;   // 0 = não expira
+    if (exp === 0) return 99999;   // token de Página: não expira, não precisa renovar
+    if (!exp) return null;         // a Meta não informou
     return Math.round((exp * 1000 - Date.now()) / 86400000);
   } catch (e) { return null; }
 }
