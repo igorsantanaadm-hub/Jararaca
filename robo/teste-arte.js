@@ -85,14 +85,32 @@ t('carrossel: capa + fatos + princípio + CTA, numerados', () => {
 
 // ---- v3.2: foto de fundo
 const foto = require('./foto');
-t('foto: pauta de dinheiro acha o termo de dinheiro', () => {
-  const termo = foto.escolherTermoFoto(base());
-  assert.ok(/money/.test(termo), 'esperava termo de dinheiro, veio: ' + termo);
+t('foto: pauta de dinheiro acha os termos de dinheiro, moeda na frente', () => {
+  const termos = foto.escolherTermoFoto(base());
+  assert.ok(Array.isArray(termos) && termos.length > 1, 'esperava lista de termos, veio: ' + termos);
+  assert.ok(/coins/.test(termos[0]), 'o primeiro termo devia ser de moeda, veio: ' + termos[0]);
+  assert.ok(!/dollar/.test(String(termos)), 'nenhum termo pode pedir dólar');
 });
 t('foto: pauta de tribunal sem valor acha tribunal', () => {
   const p = base(); p.pauta.tema_manual = 'Justiça';
   p.conteudo = { manchete: 'Desembargadores ganham regalia nova', gancho: 'A toga pesa menos que a conta', subtitulo: '', nota_visual: 'balança da justiça' };
-  assert.ok(/courthouse/.test(foto.escolherTermoFoto(p)));
+  assert.ok(/courthouse/.test(foto.escolherTermoFoto(p)[0]));
+});
+t('foto: filtro reprova dólar e rosto posado, aprova o resto', () => {
+  assert.ok(!foto.fotoServe('money dollar bill cash'), 'dólar tinha de ser reprovado');
+  assert.ok(!foto.fotoServe('flag united states patriotic'));
+  assert.ok(!foto.fotoServe('business woman portrait office'));
+  assert.ok(foto.fotoServe('coins stack table finance brazil'));
+  assert.ok(foto.fotoServe('courthouse columns architecture'));
+  assert.ok(foto.fotoServe('city center building'), '"center" não pode cair no veto de "cent"');
+});
+t('foto: crédito curto e inteiriço — número de usuário não entra no rodapé', () => {
+  const nb = s => s.replace(/ /g, ' ');   // o crédito usa espaço fixo para não partir de linha
+  assert.strictEqual(foto.creditoDe('Pixabay', '330228'), nb('Foto: Pixabay'));
+  assert.strictEqual(foto.creditoDe('Pixabay', ''), nb('Foto: Pixabay'));
+  assert.strictEqual(foto.creditoDe('Pexels', 'Maria Souza'), nb('Foto: Pexels/Maria Souza'));
+  assert.strictEqual(foto.creditoDe('Pexels', 'Um Nome Absurdamente Longo De Fotógrafo'), nb('Foto: Pexels'));
+  assert.ok(!/ /.test(foto.creditoDe('Pexels', 'Maria Souza')), 'não pode sobrar espaço comum');
 });
 t('foto: pauta sem tema conhecido fica sem foto', () => {
   const p = base(); p.pauta.tema_manual = 'x'; p.pauta.titulo_curto = 'assunto estranho qualquer';

@@ -45,4 +45,18 @@ jobs:
           git config user.name "jararaca-robo"
           git config user.email "jararaca-robo@users.noreply.github.com"
           git add pautas telegram_offset.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "cliques: pautas atualizadas" && git pull --rebase --autostash && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "cliques: pautas atualizadas"
+          # O diário e os cliques podem commitar quase juntos. Nesse caso o rebase bate de frente
+          # (o offset e a memória mudam nos dois) e travava o salvamento. Aqui o conflito é resolvido
+          # a favor do commit mais novo — este — e a tentativa é repetida até 4 vezes.
+          for i in 1 2 3 4; do
+            git fetch origin main
+            if git rebase -X theirs origin/main && git push origin HEAD:main; then
+              echo "salvo na tentativa $i"; exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "::error::não consegui salvar as pautas depois de 4 tentativas"
+          exit 1

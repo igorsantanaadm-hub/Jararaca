@@ -45,4 +45,17 @@ jobs:
           git config user.name "jararaca-robo"
           git config user.email "jararaca-robo@users.noreply.github.com"
           git add memoria.json pautas 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "diário: memória e pautas" && git pull --rebase --autostash && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "diário: memória e pautas"
+          # mesmo cuidado dos cliques: se os dois workflows commitarem juntos, o conflito
+          # é resolvido a favor deste commit e a tentativa é repetida
+          for i in 1 2 3 4; do
+            git fetch origin main
+            if git rebase -X theirs origin/main && git push origin HEAD:main; then
+              echo "salvo na tentativa $i"; exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "::error::não consegui salvar a memória e as pautas depois de 4 tentativas"
+          exit 1

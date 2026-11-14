@@ -102,8 +102,8 @@ async function arteDaPauta(pauta) {
   }
   try {
     const { gerarArte } = require('./arte');
-    const { variante, arquivos } = await gerarArte(pauta, RAIZ);
-    pauta.arte = { variante, arquivos: arquivos.map(a => path.relative(RAIZ, a)), gerada: new Date().toISOString() };
+    const { variante, arquivos, foto } = await gerarArte(pauta, RAIZ);
+    pauta.arte = { variante, arquivos: arquivos.map(a => path.relative(RAIZ, a)), gerada: new Date().toISOString(), foto: foto || null };
     pauta.historico.push({ ts: new Date().toISOString(), acao: 'arte gerada (' + variante + ', ' + arquivos.length + ' imagem(ns))' });
     salvarPauta(pauta);
     await tgFotos(pauta.id + ' · arte pronta (' + variante + ') — confira antes de publicar', arquivos);
