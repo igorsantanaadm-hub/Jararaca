@@ -1,0 +1,203 @@
+{
+  "id": "J261114-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-14T10:48:55.793Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "PGR mantém pedido milionário para pagamento de penduricalhos",
+    "nota": 9,
+    "noticia": {
+      "titulo": "PGR indica que manterá pedido de R$ 324 milhões extras para bancar penduricalhos",
+      "link": "https://g1.globo.com/politica/noticia/2026/11/13/pgr-indica-que-mantera-pedido-de-r-324-milhoes-extras-para-bancar-penduricalhos.ghtml",
+      "data": 1794609509000,
+      "veiculo": "g1 Política",
+      "chave": "pgr indica que mantera pedido de r 324 milhoes extras para bancar pend",
+      "id": 108,
+      "nota": 9,
+      "assunto": "PGR mantem pedido de penduricalhos"
+    },
+    "tema_manual": "Orçamento e Gastos Públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A Procuradoria-Geral da República (PGR) indicou que manterá o pedido de R$ 324 milhões extras para despesas do Ministério Público da União.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3,
+          5
+        ],
+        "veiculos": [
+          "g1",
+          "brasil247.com",
+          "pleno.news"
+        ]
+      },
+      {
+        "texto": "A manifestação da PGR ocorreu após o Conselho da Justiça Federal (CJF) desistir de um pedido de crédito adicional de R$ 208,9 milhões.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3,
+          5
+        ],
+        "veiculos": [
+          "g1",
+          "brasil247.com",
+          "pleno.news"
+        ]
+      },
+      {
+        "texto": "O procurador-geral da República, Paulo Gonet, concordou com o pedido da Advocacia-Geral da União (AGU) para que o STF esclareça as regras e o modo de cumprimento para a abertura de crédito extraordinário.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "veiculos": [
+          "Metrópoles",
+          "g1",
+          "brasil247.com",
+          "pleno.news"
+        ]
+      },
+      {
+        "texto": "A manifestação da PGR foi enviada ao Supremo Tribunal Federal (STF) nesta sexta-feira (13).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3,
+          5
+        ],
+        "veiculos": [
+          "g1",
+          "brasil247.com",
+          "pleno.news"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "que o STF já aprovou a liberação do crédito extraordinário para o MPU.",
+    "falta": "Petição protocolada por Paulo Gonet no STF em 13 de novembro de 2026.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da pauta está amplamente confirmado por múltiplos veículos jornalísticos.",
+    "ajustes": []
+  },
+  "alertas": [
+    "sem CTA"
+  ],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"pedido bilionário\" → \"pedido milionário\" — O valor é de 324 milhões, o que não chega a ser um bilhão segundo os fatos checados.",
+    "✏️ corrigido [post no ar] \"Segundo o g1 e o brasil247.com, a Procuradoria-Geral da República indicou que manterá o pedido de R$ 324 milhões extras para despesas do Ministério Público da União.\" → \"A Procuradoria-Geral da República indicou que manterá o pedido de R$ 324 milhões extras para despesas.\" — Cita fontes de imprensa diretamente no texto, quebrando o tom de perfil de opinião e notícia do Jararaca. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "metropoles.com",
+      "titulo": "PGR e Justiça Federal pedem R$ 533 milhões extras para pagar penduricalhos",
+      "url": "https://www.metropoles.com/brasil/pgr-e-justica-federal-pedem-r-533-milhoes-extras-para-pagar-penduricalhos",
+      "data": "Mon, 09 Nov 2026 23:50:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "g1.globo.com",
+      "titulo": "PGR indica que manterá pedido de R$ 324 milhões extras para bancar penduricalhos | G1",
+      "url": "https://g1.globo.com/politica/noticia/2026/11/13/pgr-indica-que-mantera-pedido-de-r-324-milhoes-extras-para-bancar-penduricalhos.ghtml",
+      "data": "Fri, 13 Nov 2026 22:38:29 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "brasil247.com",
+      "titulo": "PGR mantém pedido de R$ 324 milhões para pagar penduricalhos – Brasil 247",
+      "url": "https://www.brasil247.com/brasilia/pgr-mantem-pedido-de-r-324-milhoes-para-pagar-penduricalhos",
+      "data": "Fri, 13 Nov 2026 23:51:38 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "g1.globo.com",
+      "titulo": "PGR e Judiciário pedem R$ 533 milhões para pagar penduricalhos | G1",
+      "url": "https://g1.globo.com/politica/noticia/2026/11/09/pgr-e-judiciario-querem-r-533-milhoes-extras-para-pagar-penduricalhos-agu-pediu-analise-stf.ghtml",
+      "data": "Mon, 09 Nov 2026 22:06:51 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "pleno.news",
+      "titulo": "PGR indica que pedido de R$ 324 milhões a penduricalhos seguirá | Brasil | Pleno.News",
+      "url": "https://pleno.news/brasil/politica-nacional/pgr-indica-que-pedido-de-r-324-milhoes-a-penduricalhos-seguira.html",
+      "data": "Fri, 13 Nov 2026 20:56:17 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "estadao.com.br",
+      "titulo": "PGR e Judiciário pedem crédito extraordinário de R$ 533 milhões para pagar penduricalhos - Estadão",
+      "url": "https://www.estadao.com.br/politica/pgr-e-judiciario-pedem-credito-extraordinario-de-r-533-milhoes-para-pagar-penduricalhos",
+      "data": "Mon, 09 Nov 2026 19:59:39 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "poder360.com.br",
+      "titulo": "AGU leva ao STF pedido de R$ 533 milhões extras para Judiciário e MP",
+      "url": "https://www.poder360.com.br/poder-justica/agu-leva-ao-stf-pedido-de-r-533-milhoes-extras-para-judiciario-e-mp",
+      "data": "Sat, 07 Nov 2026 20:45:05 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "O foco é o uso do aparato estatal para privilégios orçamentários.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o teto ideal de gastos, mas concordam que privilégios corporativos violam o pagador de impostos.",
+    "contra": "O governo devolve em serviços essenciais para a sociedade.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios pagos por quem trabalha.",
+    "evitar": "Defender ajuste fiscal técnico sem questionar a legitimidade do gasto.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "R$ 324 milhões em penduricalhos.",
+    "ganchos_alternativos": [
+      "A conta do privilégio chegou.",
+      "Para quem sobra o imposto?"
+    ],
+    "legenda": "A Procuradoria-Geral da República indicou que manterá o pedido de R$ 324 milhões extras para despesas. A manifestação ocorreu após o Conselho da Justiça Federal desistir de um pedido de crédito adicional de R$ 208,9 milhões e foi enviada ao Supremo Tribunal Federal nesta sexta-feira.\n\nEnquanto o pagador de impostos tenta fechar o mês no vermelho, o governo garante mais uma rodada de penduricalhos com o dinheiro alheio.",
+    "cta": "",
+    "story": "Quem paga a conta desses pedidos extras?",
+    "enquete": [
+      "O trabalhador",
+      "O governo"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados com o formato de imagem.",
+    "manchete": "R$ 324 milhões em penduricalhos",
+    "nota_visual": "Fundo preto com textura, tarja amarela com texto em preto. Em destaque o número R$ 324 milhões e a frase sobre o pedido da PGR.",
+    "subtitulo": "PGR mantém pedido milionário no STF",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      128,
+      129
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-14T10:48:55.793Z",
+      "acao": "criado"
+    }
+  ]
+}

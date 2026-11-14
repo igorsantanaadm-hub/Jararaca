@@ -1,0 +1,194 @@
+{
+  "id": "J261114-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-14T10:50:39.353Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Alckmin sanciona subsídio à cana citado em ação",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Alckmin sanciona subsídio à cana que o Novo cita em ação no TSE",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQd01ZazBXWk9XaFpDT09PTl9wMmJlQ0lOMnp6ZXVpQlQzSVBpUThiRGZWTWdaQk5IdHBoUGJTakppOUxlZE83alhfRXZWVzUxckk2M0lNcW81QkpmZWoxbGpDdkpST2Z1aTJUUk42di1RMDFleWZsQVl0RVNqalNwb2NobVhmRUJ3SjZfdWZWTUp1cnZKSDAwb1VBSmVMUkZ1dFBIZ24xSzFVZ2ctRHBaNUswRQ?oc=5",
+      "data": 1794641001000,
+      "veiculo": "TV Sim Brasil",
+      "chave": "alckmin sanciona subsidio a cana que o novo cita em acao no tse",
+      "id": 35,
+      "nota": 8,
+      "assunto": "Alckmin sanciona subsidio a cana"
+    },
+    "tema_manual": "Gastos Públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O vice-presidente Geraldo Alckmin sancionou lei que autoriza subsídio de R$ 12 por tonelada de cana-de-açúcar para produtores do Nordeste.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "tvsimbrasil.com.br"
+        ]
+      },
+      {
+        "texto": "A medida é uma das 35 apontadas pelo Partido Novo em uma ação no Tribunal Superior Eleitoral (TSE) que pede a cassação e a inelegibilidade de Lula e Alckmin.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "tvsimbrasil.com.br"
+        ]
+      },
+      {
+        "texto": "O corregedor-geral da Justiça Eleitoral, ministro Ricardo Villas Bôas Cueva, admitiu a ação na quarta-feira (5 de novembro).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          7
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "tvsimbrasil.com.br",
+          "ligadonosul.com.br"
+        ]
+      },
+      {
+        "texto": "A lei teve origem em projeto apresentado em outubro pelo deputado Augusto Coutinho.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "tvsimbrasil.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Lei de subvenção à cana-de-açúcar sancionada por Geraldo Alckmin e publicada no Diário Oficial da União de 12 de novembro de 2026",
+    "consulta_oficial": "lei subsídio cana nordeste Alckmin Diário Oficial novembro 2026",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "Verificar andamento da ação no TSE e eventuais decisões sobre a diplomação.",
+    "nao_da_para_afirmar": "Que a sanção da lei configure comprovadamente abuso de poder político, visto que a aceitação da ação apenas autoriza o trâmite processual.",
+    "falta": "Cópia da decisão do TSE ou certidão do processo.",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": []
+  },
+  "alertas": [
+    "sem CTA"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — Cria contraste direto entre o benefício estatal e o ônus para o pagador de impostos, ideal para o perfil."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "tvsimbrasil.com.br",
+      "titulo": "Alckmin sanciona subsídio à cana que o Novo cita em ação no TSE | TV Sim Brasil",
+      "url": "https://tvsimbrasil.com.br/brasil/eleicoes-2026/noticia/2026/11/14/alckmin-sanciona-subsidio-cana-citado-acao-tse",
+      "data": "Sat, 14 Nov 2026 07:23:21 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "gazetadopovo.com.br",
+      "titulo": "Alckmin sanciona benefícios questionados pelo Novo em ação por abuso eleitoral no TSE",
+      "url": "https://www.gazetadopovo.com.br/economia/alckmin-sanciona-beneficios-questionados-pelo-novo-em-acao-por-abuso-eleitoral-no-tse",
+      "data": "Thu, 12 Nov 2026 13:24:05 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "tvsimbrasil.com.br",
+      "titulo": "Brasil pode ter 44% mais adultos com diabetes até 2050",
+      "url": "https://tvsimbrasil.com.br/brasil/saude/noticia/2026/11/14/brasil-pode-ter-44-por-cento-mais-adultos-diabetes",
+      "data": "Sat, 14 Nov 2026 07:23:21 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "redeutv.com.br",
+      "titulo": "Alckmin sanciona benefícios questionados pelo Novo em ...",
+      "url": "https://redeutv.com.br/alckmin-sanciona-beneficios-questionados-pelo-novo-em-acao-por-abuso-eleitoral-no-tse",
+      "data": "Thu, 12 Nov 2026 10:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "spagora.com.br",
+      "titulo": "TSE aceita ação do Novo contra Lula e Alckmin",
+      "url": "https://www.spagora.com.br/politica/tse-aceita-acao-novo-lula-alckmin-abuso-poder-politico",
+      "data": "Sun, 08 Nov 2026 18:21:40 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "metropoles.com",
+      "titulo": "Governo deve prorrogar subsídio ao diesel para conter inflação e greve",
+      "url": "https://www.metropoles.com/colunas/andreza-matais/governo-deve-prorrogar-subsidio-ao-diesel-para-conter-inflacao-e-greve",
+      "data": "Sun, 08 Nov 2026 17:19:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "ligadonosul.com.br",
+      "titulo": "“Máquina pública foi usada para distorcer o resultado eleitoral”, afirma presidente do Novo - Ligado no Sul",
+      "url": "https://www.ligadonosul.com.br/politica/maquina-publica-foi-usada-para-distorcer-o-resultado-eleitoral-afirma-presidente-do-novo",
+      "data": "Mon, 09 Nov 2026 14:00:45 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "O foco é demonstrar como o Estado usa impostos para financiar privilégios setoriais com dinheiro alheio.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o impacto imediato desses subsídios nos preços regionais.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Subsídio para alguns, carnê de imposto para todos.",
+    "ganchos_alternativos": [
+      "O seu imposto vai para a cana dos outros.",
+      "O governo escolhe quem ganha o seu dinheiro."
+    ],
+    "legenda": "Segundo a Gazeta do Povo, o vice-presidente Geraldo Alckmin sancionou lei que autoriza subsídio de R$ 12 por tonelada de cana-de-açúcar para produtores do Nordeste. A medida consta em ação protocolada no Tribunal Superior Eleitoral.\n\nEnquanto o trabalhador sua para pagar as contas, o governo usa o dinheiro do imposto recolhido de todo mundo para bancar o setor favorito da vez.",
+    "cta": "",
+    "story": "Você concorda que o seu imposto financie subsídio para setores específicos?",
+    "enquete": [
+      "Claro que não",
+      "Absurdo total"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados perfeitamente ao manual e tom da marca.",
+    "manchete": "R$ 12 de subsídio por tonelada de cana",
+    "nota_visual": "Fundo preto com tarja amarela no topo e números grandes em destaque no centro.",
+    "subtitulo": "Alckmin sanciona repasse enquanto o contribuinte paga a conta.",
+    "citacaoExibida": "\"O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.\" — John C. Calhoun citado em Murray N. Rothbard, Governo e Mercado"
+  },
+  "telegram": {
+    "message_ids": [
+      130,
+      131
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-14T10:50:39.353Z",
+      "acao": "criado"
+    }
+  ]
+}
