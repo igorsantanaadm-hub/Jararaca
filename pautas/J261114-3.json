@@ -1,6 +1,6 @@
 {
   "id": "J261114-3",
-  "status": "pendente",
+  "status": "aprovado",
   "versao": 1,
   "criado": "2026-11-14T13:12:42.701Z",
   "formato": "carrossel",
@@ -269,6 +269,32 @@
     {
       "ts": "2026-11-14T13:12:42.701Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-14T13:18:15.628Z",
+      "acao": "aprovado"
+    },
+    {
+      "ts": "2026-11-14T13:18:27.932Z",
+      "acao": "arte gerada (carrossel, 8 imagem(ns))"
     }
-  ]
+  ],
+  "arte": {
+    "variante": "carrossel",
+    "arquivos": [
+      "pautas/J261114-3-arte/01-capa.png",
+      "pautas/J261114-3-arte/02-fato.png",
+      "pautas/J261114-3-arte/03-fato.png",
+      "pautas/J261114-3-arte/04-fato.png",
+      "pautas/J261114-3-arte/05-fato.png",
+      "pautas/J261114-3-arte/06-fato.png",
+      "pautas/J261114-3-arte/07-principio.png",
+      "pautas/J261114-3-arte/08-cta.png"
+    ],
+    "gerada": "2026-11-14T13:18:27.931Z",
+    "foto": {
+      "credito": "Foto: Pixabay/Daria-Yakovleva",
+      "url": "https://pixabay.com/photos/pancakes-honey-stack-2139844/"
+    }
+  }
 }
