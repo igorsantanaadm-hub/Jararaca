@@ -1,6 +1,6 @@
 {
   "id": "J261115-2",
-  "status": "aprovado",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-11-15T10:13:01.991Z",
   "formato": "imagem",
@@ -249,6 +249,10 @@
     {
       "ts": "2026-11-15T15:17:16.160Z",
       "acao": "falha ao publicar: GitHub 403: Resource not accessible by personal access token"
+    },
+    {
+      "ts": "2026-11-15T15:51:51.243Z",
+      "acao": "publicado no Instagram (18153904153537248)"
     }
   ],
   "arte": {
@@ -262,5 +266,18 @@
       "url": "https://pixabay.com/photos/pancakes-honey-stack-2139844/"
     }
   },
-  "falhas_publicacao": 1
+  "publicacao": {
+    "id": "18153904153537248",
+    "permalink": "https://www.instagram.com/p/DfxJQM8k30w/",
+    "quando": "2026-11-15T15:51:41+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261115-2/arte.jpg"
+    ],
+    "agendada": false,
+    "facebook": {
+      "id": "113428610355794_1838872847816721",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1838872847816721",
+      "pagina": "Jararaca Corporation"
+    }
+  }
 }
