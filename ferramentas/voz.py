@@ -5,6 +5,7 @@
 #                      "trechos": [ { "texto": "...", "destino": "/tmp/a1.wav" }, ... ] }
 # Devolve no terminal um JSON com a duração de cada trecho.
 import json
+import re
 import sys
 import time
 
@@ -12,7 +13,33 @@ import numpy as np
 import soundfile as sf
 from kokoro_onnx import Kokoro
 
-PAUSA_FIM = 0.18   # respiro curto no fim de cada trecho, para a fala não ficar "colada"
+PAUSA_FIM = 0.26    # respiro no fim de cada trecho
+PAUSA_FRASE = 0.22  # respiro ENTRE as frases de um mesmo trecho
+PAUSA_VIRGULA = 0.10
+
+
+def em_frases(texto):
+    """Quebra o trecho em frases. O Kokoro lê tudo de uma vez e fica sem fôlego:
+    narrando frase a frase, com um respiro no meio, a fala ganha ritmo de locução."""
+    partes = [f.strip() for f in re.split(r'(?<=[.!?])\s+', texto) if f.strip()]
+    saida = []
+    for f in partes:
+        # frase muito longa também cansa: quebra nas vírgulas, mas só se passar de 110 caracteres
+        if len(f) > 110:
+            pedacos, atual = [], ''
+            for p in re.split(r'(?<=,)\s+', f):
+                if atual and len(atual) + len(p) > 110:
+                    pedacos.append((atual.strip(), PAUSA_VIRGULA)); atual = p
+                else:
+                    atual = (atual + ' ' + p).strip()
+            if atual:
+                pedacos.append((atual.strip(), PAUSA_FRASE))
+            saida.extend(pedacos)
+        else:
+            saida.append((f, PAUSA_FRASE))
+    if saida:
+        saida[-1] = (saida[-1][0], PAUSA_FIM)
+    return saida or [(texto, PAUSA_FIM)]
 
 
 def main(caminho_pedido):
@@ -22,9 +49,14 @@ def main(caminho_pedido):
     saida = []
     for i, t in enumerate(p['trechos']):
         inicio = time.time()
-        audio, sr = k.create(t['texto'], voice=p.get('voz', 'pm_alex'),
+        pedacos = []
+        sr = 24000
+        for frase, pausa in em_frases(t['texto']):
+            a, sr = k.create(frase, voice=p.get('voz', 'pm_alex'),
                              speed=float(p.get('velocidade', 1.0)), lang='pt-br')
-        audio = np.concatenate([audio, np.zeros(int(sr * PAUSA_FIM), dtype=audio.dtype)])
+            pedacos.append(a)
+            pedacos.append(np.zeros(int(sr * pausa), dtype=a.dtype))
+        audio = np.concatenate(pedacos)
         sf.write(t['destino'], audio, sr)
         dur = len(audio) / sr
         saida.append({'destino': t['destino'], 'duracao': round(dur, 3)})

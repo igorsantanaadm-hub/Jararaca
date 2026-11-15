@@ -109,7 +109,7 @@ function montarReel(pauta, foto) {
       html_tela: destacarValor(t.tela || ''),
       // no último trecho a chamada entra no lugar do texto de apoio
       legenda_fala: i === trechos.length - 1 ? (k.cta || '') : '',
-      tela_px: tamanho(String(t.tela || ''), [[22, 112], [34, 96], [50, 80], [9e9, 68]]) })
+      tela_px: tamanho(String(t.tela || ''), [[16, 184], [24, 156], [34, 128], [48, 104], [9e9, 86]]) })
   }));
   return { paginas, trechos };
 }

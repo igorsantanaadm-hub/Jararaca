@@ -104,7 +104,7 @@ async function narrarKokoro(textos, pasta, o) {
   const trechos = textos.map((texto, i) => ({ texto, destino: path.join(pasta, 'voz-' + String(i + 1).padStart(2, '0') + '.wav') }));
   const pedido = path.join(pasta, 'pedido-voz.json');
   fs.writeFileSync(pedido, JSON.stringify({ modelo: m.modelo, vozes: m.vozes,
-    voz: VOZES_KOKORO[o.voz] || o.voz || 'pm_alex', velocidade: o.velocidade || 1.0, trechos }));
+    voz: VOZES_KOKORO[o.voz] || o.voz || 'pm_alex', velocidade: o.velocidade || 1.05, trechos }));
   const saida = execFileSync('python3', [path.join(__dirname, '..', 'ferramentas', 'voz.py'), pedido],
     { encoding: 'utf8', timeout: 900000, maxBuffer: 1 << 24 });
   const linhas = JSON.parse(String(saida).trim().split('\n').pop());
