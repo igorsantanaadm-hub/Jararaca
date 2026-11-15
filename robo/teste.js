@@ -1,6 +1,7 @@
 // Testes das regras do robô (não usa internet nem gasta créditos). Rodar: npm test
 const assert = require('assert');
 const r = require('./diario');
+const rr = r;
 let n = 0; const t = (nome, f) => { f(); n++; console.log('✅ ' + nome); };
 
 t('assunto: pautas diferentes de imposto NÃO são barradas', () => {
@@ -107,4 +108,23 @@ t('matéria republicada com o mesmo título conta como 1; atribuição a veícul
   k.legenda = 'Segundo a Gazeta do Povo e o UOL, o show custou R$ 320 mil. Segundo a AGU, tudo certo.';
   assert.deepStrictEqual(r.travas(img, k, c1).alertas, []);
 });
+
+// ---- v4.2: segunda passada contra repetição (a IA agrupa, o código aplica)
+t('repetidas: do grupo fica a de nota maior, as outras caem', () => {
+  const lista = [{ id: 7, titulo: 'PT protocola projetos para taxar lucros e dividendos' },
+                 { id: 3, titulo: 'Bancada do PT apresenta projeto para taxar super-ricos' },
+                 { id: 9, titulo: 'Câmara aprova imposto sobre bets' }];
+  const r = rr.aplicarGrupos(lista, [[7, 3]]);
+  assert.deepStrictEqual(r.lista.map(c => c.id), [7, 9], 'a primeira da lista (melhor nota) é a que fica');
+  assert.deepStrictEqual(r.descartadas, [3]);
+});
+t('repetidas: grupo solto, id inexistente e lista vazia não quebram', () => {
+  const lista = [{ id: 1, titulo: 'a' }, { id: 2, titulo: 'b' }];
+  assert.deepStrictEqual(rr.aplicarGrupos(lista, [[1]]).lista.map(c => c.id), [1, 2], 'grupo de um não descarta');
+  assert.deepStrictEqual(rr.aplicarGrupos(lista, [[1, 99]]).lista.map(c => c.id), [1, 2], 'id fora da lista é ignorado');
+  assert.deepStrictEqual(rr.aplicarGrupos(lista, []).lista.map(c => c.id), [1, 2]);
+  assert.deepStrictEqual(rr.aplicarGrupos(lista, null).lista.map(c => c.id), [1, 2]);
+  assert.deepStrictEqual(rr.aplicarGrupos(lista, [[2, 2]]).lista.map(c => c.id), [1, 2], 'id repetido no grupo não se descarta sozinho');
+});
+
 console.log('\n' + n + ' testes passaram.');

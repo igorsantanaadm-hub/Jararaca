@@ -268,7 +268,37 @@ async function triagem(candidatos, memoria) {
     escolhidas.push(c);
   }
   log('triagem: ' + notas.size + ' manchetes com nota ≥5, ' + escolhidas.length + ' assuntos diferentes, ' + repetidas + ' barradas por assunto já usado');
-  return escolhidas;
+  return await semRepetidas(escolhidas);
+}
+
+// ---- segunda passada contra repetição, agora com a IA (v4.2)
+// A comparação por palavras não pega o mesmo fato escrito com outro vocabulário
+// ("taxar lucros e dividendos" × "taxar super-ricos"). Uma chamada por rodada resolve.
+function aplicarGrupos(lista, grupos) {
+  const posicao = new Map(lista.map((c, i) => [Number(c.id), i]));
+  const descartar = new Set();
+  for (const g of (grupos || [])) {
+    const ids = [...new Set((g || []).map(Number).filter(id => posicao.has(id)))];
+    if (ids.length < 2) continue;
+    // a lista já vem ordenada por nota: fica a melhor do grupo, caem as outras
+    ids.sort((a, b) => posicao.get(a) - posicao.get(b)).slice(1).forEach(id => descartar.add(id));
+  }
+  return { lista: lista.filter(c => !descartar.has(Number(c.id))), descartadas: [...descartar] };
+}
+
+async function semRepetidas(escolhidas) {
+  if (escolhidas.length < 2) return escolhidas;
+  try {
+    const schema = { type: 'OBJECT', properties: { grupos: { type: 'ARRAY', items: { type: 'ARRAY', items: { type: 'INTEGER' } } } }, required: ['grupos'] };
+    const texto = escolhidas.map(c => '[' + c.id + '] ' + c.titulo).join('\n');
+    const r = await gemini(P.SYS_REPETIDAS, 'MANCHETES:\n' + texto, schema, 0.1, 'Repetidas');
+    const { lista, descartadas } = aplicarGrupos(escolhidas, r.grupos);
+    if (descartadas.length) log('repetidas no mesmo dia (IA): ' + descartadas.length + ' manchete(s) do mesmo fato barradas');
+    return lista;
+  } catch (e) {
+    log('checagem de repetidas falhou (segue com a lista da triagem):', e.message);
+    return escolhidas;   // nunca derruba a rodada
+  }
 }
 
 async function prepararPautas(lista) {
@@ -842,5 +872,5 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { emPortugues, principal, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist,
+module.exports = { emPortugues, principal, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
   reescrever, instrucaoDe, outroFormato, INSTRUCOES };

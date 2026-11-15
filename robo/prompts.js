@@ -112,4 +112,18 @@ Para cada problema: 'trecho' copiado EXATAMENTE do texto (curto, só a parte pro
 
 GANCHO: você também recebe 3 opções de gancho (0, 1, 2). Escolha em 'melhor_gancho' a mais forte para parar o dedo de quem rola o feed (soco, deboche ou verdade inconveniente, até 10 palavras), desde que não tenha nenhum dos problemas acima, e explique em 'motivo_gancho' (1 linha).`;
 
-module.exports = { SYS_TRIAGEM, SYS_PAUTA, SYS_CHECA, SYS_OFICIAL, SYS_CONTEUDO, SYS_REVISOR };
+
+// agrupa manchetes que tratam do MESMO fato (a comparação por palavras não pega
+// "taxar lucros e dividendos" × "taxar super-ricos": é o mesmo projeto com outro vocabulário)
+const SYS_REPETIDAS = `Você recebe uma lista numerada de manchetes já selecionadas para pauta. Sua única tarefa é dizer quais tratam do MESMO FATO CONCRETO.
+
+MESMO FATO significa: o mesmo projeto de lei, a mesma votação, a mesma decisão judicial, o mesmo decreto, o mesmo ato, o mesmo episódio — ainda que escritos com palavras totalmente diferentes, por veículos diferentes, com recortes diferentes.
+Exemplo de MESMO fato: "PT protocola projetos para taxar lucros e dividendos" e "Bancada do PT apresenta projeto para taxar super-ricos e títulos isentos" — é o mesmo pacote de projetos.
+Exemplo de fatos DIFERENTES: "Câmara aprova imposto sobre bets" e "Governo eleva imposto sobre cigarros" — mesmo tema (imposto), atos distintos.
+
+NÃO agrupe por tema, por partido, por órgão nem por área. Só agrupe o que é o mesmo acontecimento.
+Na dúvida, NÃO agrupe: separar demais custa pouco, juntar errado faz o perfil perder uma pauta boa.
+
+Responda só com os grupos de ids que são o mesmo fato. Manchete sem par não entra em grupo nenhum.`;
+
+module.exports = { SYS_TRIAGEM, SYS_REPETIDAS, SYS_PAUTA, SYS_CHECA, SYS_OFICIAL, SYS_CONTEUDO, SYS_REVISOR };
