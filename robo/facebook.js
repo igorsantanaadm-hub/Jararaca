@@ -29,6 +29,20 @@ async function api(caminho, params, metodo) {
 let paginaMemoria = null;
 async function pagina() {
   if (paginaMemoria) return paginaMemoria;
+  // Token de Página: /me já é a Página e o próprio token publica nela. O campo
+  // instagram_business_account só existe em Página — é assim que dá para saber
+  // que o token é de Página e não de usuário.
+  try {
+    const eu = await api('/me', { fields: 'id,name,instagram_business_account' });
+    if (eu.id) {
+      if (process.env.FB_PAGE_ID && String(eu.id) !== String(process.env.FB_PAGE_ID).trim())
+        throw new Error('o token é da Página ' + eu.id + ', diferente do FB_PAGE_ID cadastrado');
+      return (paginaMemoria = { id: String(eu.id), name: eu.name || '(sem nome)', access_token: token() });
+    }
+  } catch (e) {
+    if (/FB_PAGE_ID cadastrado/.test(e.message)) throw e;   // erro de configuração: não esconde
+  }
+  // token de usuário: a Página (e o token dela) vêm da lista
   const lista = await api('/me/accounts', { fields: 'id,name,access_token' });
   const todas = lista.data || [];
   if (!todas.length) throw new Error('nenhuma Página encontrada neste token');

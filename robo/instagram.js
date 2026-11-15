@@ -51,7 +51,12 @@ async function idDaConta() {
     const r = await chamar(HOSTS[0], '/me', { fields: 'user_id,username' });
     if (r.user_id || r.id) return (idMemoria = String(r.user_id || r.id));
   } catch (e) { /* tenta o outro caminho */ }
-  // login do Facebook: a conta do Instagram pendurada na Página
+  // token de Página: /me JÁ é a Página, e a conta do Instagram vem pendurada nela
+  try {
+    const eu = await chamar(HOSTS[1], '/me', { fields: 'id,name,instagram_business_account' });
+    if (eu.instagram_business_account && eu.instagram_business_account.id) return (idMemoria = String(eu.instagram_business_account.id));
+  } catch (e) { /* não é token de Página: segue para o de usuário */ }
+  // token de usuário: procura entre as Páginas dele
   const paginas = await chamar(HOSTS[1], '/me/accounts', { fields: 'instagram_business_account,name' });
   const comIg = (paginas.data || []).find(p => p.instagram_business_account);
   if (!comIg) throw new Error('nenhuma Página com conta do Instagram vinculada — confira o IG_USER_ID');
