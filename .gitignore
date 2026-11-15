@@ -1,2 +1,7 @@
 node_modules/
 Claude outputs/
+
+# modelo de voz (88 MB): baixado e guardado em cache pelo workflow
+.kokoro/
+# arquivos intermediários do Reel (só o mp4 interessa, e ele não fica no repo)
+pautas/*-reel/

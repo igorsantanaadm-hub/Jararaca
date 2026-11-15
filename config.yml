@@ -81,5 +81,5 @@ fontes:
     url: https://g1.globo.com/rss/g1/politica/
   - nome: g1 Economia
     url: https://g1.globo.com/rss/g1/economia/
-voz_motor: edge                  # edge (voz do Edge, grátis e sem chave) ou gemini (API oficial do Google)
-voz_nome: antonio               # antonio, francisca ou thalita
+voz_motor: kokoro               # kokoro (modelo aberto no servidor, sem chave) · edge · gemini
+voz_nome: alex                  # kokoro: alex, santa, dora

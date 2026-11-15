@@ -39,7 +39,7 @@ function juntar(partes, dir, saida) {
 // gera o MP4 de uma pauta de Reel. Devolve { arquivo, segundos, trechos }
 async function gerarReel(pauta, raiz, opcoesVoz) {
   const arte = require('./arte');
-  const { narrar } = require('./voz');
+  const { narrarVarios } = require('./voz');
   const dir = path.join(raiz, 'pautas', pauta.id + '-reel');
   fs.mkdirSync(dir, { recursive: true });
 
@@ -55,15 +55,17 @@ async function gerarReel(pauta, raiz, opcoesVoz) {
   log('reel: ' + paginas.length + ' trecho(s) — desenhando as telas');
   const imagens = await arte.renderizar(paginas, dir);
 
+  // narra tudo de uma vez: no Kokoro, o modelo é carregado uma vez só
+  const vozes = await narrarVarios(paginas.map(p => p.fala), dir, opcoesVoz);
+
   const partes = [];
   let total = 0;
   for (let i = 0; i < paginas.length; i++) {
-    const voz = await narrar(paginas[i].fala, path.join(dir, 'voz-' + String(i + 1).padStart(2, '0')), opcoesVoz);
     const parte = path.join(dir, 'parte-' + String(i + 1).padStart(2, '0') + '.mp4');
-    trechoEmVideo(imagens[i], voz.arquivo, voz.segundos, parte, i);
+    trechoEmVideo(imagens[i], vozes[i].arquivo, vozes[i].segundos, parte, i);
     partes.push(parte);
-    total += voz.segundos + RESPIRO;
-    log('  trecho ' + (i + 1) + ': ' + voz.segundos.toFixed(1) + 's');
+    total += vozes[i].segundos + RESPIRO;
+    log('  trecho ' + (i + 1) + ': ' + vozes[i].segundos.toFixed(1) + 's');
   }
 
   const saida = path.join(dir, 'reel.mp4');
