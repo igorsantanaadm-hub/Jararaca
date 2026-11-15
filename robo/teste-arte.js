@@ -127,4 +127,32 @@ t('foto: com foto, a arte ganha as camadas e o crédito; sem, não', () => {
   assert.ok(!semFoto.paginas[0].html.includes('{{html_foto}}'));
 });
 
+
+// ---- v5.0: Reel
+t('reel: uma tela por trecho, 9:16, sem lacuna sobrando', () => {
+  const p = base();
+  p.formato = 'reel_narrado';
+  p.conteudo.roteiro = [
+    { tempo: '00:00', fala: 'Primeira fala.', tela: 'Ajuste de fachada' },
+    { tempo: '00:05', fala: 'Segunda fala com número.', tela: 'R$ 32,3 bi em impostos' },
+    { tempo: '00:10', fala: '', tela: 'trecho sem fala é descartado' }];
+  const r = a.montarReel(p, null);
+  assert.strictEqual(r.paginas.length, 2, 'trecho sem fala não vira tela');
+  assert.deepStrictEqual(r.paginas.map(x => x.nome), ['reel-01', 'reel-02']);
+  assert.deepStrictEqual(r.paginas[0].corte, { x: 0, y: 0, width: 1080, height: 1920 });
+  assert.ok(r.paginas.every(x => !/\{\{/.test(x.html)), 'sobrou lacuna sem preencher');
+  assert.ok(r.paginas[0].html.includes('1 / 2'), 'falta o contador de trecho');
+  assert.strictEqual(r.paginas[0].fala, 'Primeira fala.');
+});
+t('reel: o valor da tela sai em amarelo, o resto não', () => {
+  assert.ok(a.destacarValor('R$ 32,3 bi a mais').startsWith('<span class="amarelo">R$ 32,3 bi</span>'));
+  assert.ok(a.destacarValor('Alíquota de 30%').includes('<span class="amarelo">30%</span>'));
+  assert.strictEqual(a.destacarValor('Ajuste fiscal de fachada'), 'Ajuste fiscal de fachada');
+  assert.ok(!a.destacarValor('<script>x</script> R$ 5').includes('<script>'), 'o destaque não pode abrir brecha de html');
+});
+t('reel: pauta sem roteiro recusa com mensagem clara', () => {
+  const p = base(); p.formato = 'reel_narrado'; p.conteudo.roteiro = [];
+  assert.throws(() => a.montarReel(p, null), /não tem roteiro/);
+});
+
 console.log('\n' + n + ' testes da Fase 3 passaram.');

@@ -42,3 +42,15 @@ html, body { margin: 0; padding: 0; }
   filter: grayscale(1) contrast(1.06) brightness(0.86); }
 .arte > .veu { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, rgba(12,12,12,0.60) 0%, rgba(12,12,12,0.88) 58%, rgba(12,12,12,0.99) 100%); }
 .arte > *:not(.foto):not(.veu) { position: relative; }
+
+/* ---- Reel 9:16 (v5.0): mesma identidade, tela de celular em pé.
+   O quadro é 1080×1920 e o texto é maior: o Reel é visto de longe e no mudo. */
+.arte.reel { width: 1080px; height: 1920px; padding: 110px 90px 90px 90px; }
+.arte.reel .tarja { font-size: 40px; padding: 14px 30px 12px 30px; }
+.arte.reel .tela { font-size: 104px; line-height: 1.04; margin: 0; text-transform: uppercase; }
+.arte.reel .tela .amarelo { display: block; }
+.arte.reel .legenda-fala { font-size: 40px; line-height: 1.35; color: #D8D8D8; margin: 48px 0 0 0; max-width: 860px; }
+.arte.reel .passo { font-family: 'Anton', sans-serif; font-size: 30px; color: #6E6A62; letter-spacing: 4px; }
+.arte.reel .rodape { padding-top: 30px; }
+.arte.reel .arroba { font-size: 36px; }
+.arte.reel .assin-logo { height: 58px; }

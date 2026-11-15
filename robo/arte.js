@@ -83,6 +83,37 @@ function escolherVariante(pauta) {
 }
 
 // monta a lista de páginas {nome, html} da pauta (sem internet, testável)
+// no Reel, o valor da tela sai em amarelo — é a marca do perfil
+const VALOR_NA_TELA = /(R\$\s?[\d.,]+(?:\s?(?:mil|milh(?:ão|ões)|bi|bilh(?:ão|ões)|tri))?|\d[\d.,]*\s?%)/i;
+function destacarValor(texto) {
+  const t = esc(texto);
+  const m = t.match(VALOR_NA_TELA);
+  return m ? t.replace(m[0], '<span class="amarelo">' + m[0] + '</span>') : t;
+}
+
+// ---- Reel 9:16 (v5.0): uma tela por trecho do roteiro, na mesma identidade.
+// A IA já escreve, por trecho, a FALA (para a voz) e a TELA (o texto grande).
+function montarReel(pauta, foto) {
+  const k = pauta.conteudo || {};
+  const rodape = rodapeDe(pauta) + (foto && foto.credito ? ' · ' + foto.credito : '');
+  const html_foto = blocoFoto(foto);
+  const tarja = (pauta.pauta && pauta.pauta.tema_manual) || 'Jararaca';
+  const trechos = (k.roteiro || []).filter(t => String(t.fala || '').trim());
+  if (!trechos.length) throw new Error('a pauta não tem roteiro para virar Reel');
+  const paginas = trechos.map((t, i) => ({
+    nome: 'reel-' + String(i + 1).padStart(2, '0'),
+    fala: String(t.fala).trim(),
+    corte: { x: 0, y: 0, width: 1080, height: 1920 }, semJpeg: true,
+    html: preencher('reel', { html_foto, tarja, rodape,
+      passo: (i + 1) + ' / ' + trechos.length,
+      html_tela: destacarValor(t.tela || ''),
+      // no último trecho a chamada entra no lugar do texto de apoio
+      legenda_fala: i === trechos.length - 1 ? (k.cta || '') : '',
+      tela_px: tamanho(String(t.tela || ''), [[22, 112], [34, 96], [50, 80], [9e9, 68]]) })
+  }));
+  return { paginas, trechos };
+}
+
 function montarArtes(pauta, varianteForcada, foto) {
   const k = pauta.conteudo || {}, c = pauta.checagem || {};
   const rodape = rodapeDe(pauta) + (foto && foto.credito ? ' · ' + foto.credito : '');
@@ -163,16 +194,18 @@ async function renderizar(paginas, dirSaida) {
   const arquivos = [];
   try {
     const page = await browser.newPage();
-    await page.setViewport({ width: 1080, height: 1350 });
     for (const p of paginas) {
+      // o Reel é 1080×1920; o resto do perfil é 1080×1350
+      const corte = p.corte || CORTE;
+      await page.setViewport({ width: corte.width, height: corte.height });
       await page.setContent(p.html, { waitUntil: 'domcontentloaded', timeout: 60000 });
       // espera as fontes até 15s; sem internet, segue com a fonte reserva em vez de travar
       await Promise.race([page.evaluate(() => document.fonts.ready), new Promise(x => setTimeout(x, 15000))]);
       const arq = path.join(dirSaida, p.nome + '.png');
-      await page.screenshot({ path: arq, clip: CORTE });
+      await page.screenshot({ path: arq, clip: corte });
       // o PNG é o original (Telegram); o JPEG é o que o Instagram aceita publicar (v4.0).
       // Sai do mesmo carregamento da página: não custa render nenhum a mais.
-      await page.screenshot({ path: path.join(dirSaida, p.nome + '.jpg'), type: 'jpeg', quality: 92, clip: CORTE });
+      if (!p.semJpeg) await page.screenshot({ path: path.join(dirSaida, p.nome + '.jpg'), type: 'jpeg', quality: 92, clip: corte });
       arquivos.push(arq);
     }
   } finally { await browser.close(); }
@@ -192,4 +225,4 @@ async function gerarArte(pauta, raiz, varianteForcada) {
   return { variante, arquivos, foto: foto ? { credito: foto.credito, url: foto.url } : null };
 }
 
-module.exports = { escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg };
+module.exports = { escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor };

@@ -1,0 +1,75 @@
+// 🐍 Voz sintética para o Reel — v5.0
+// Dois motores, escolhidos em config.yml (voz_motor):
+//   · edge   → edge-tts, a voz do navegador Edge. Grátis, sem chave, vozes pt-BR muito boas.
+//              É um endpoint não documentado da Microsoft: funciona bem, mas não é contrato.
+//   · gemini → API oficial do Google, usa a GEMINI_API_KEY que o robô já tem.
+// Os dois devolvem um arquivo de áudio e a duração em segundos.
+
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+
+const log = (...a) => console.log(new Date().toISOString(), ...a);
+const VOZES_EDGE = { antonio: 'pt-BR-AntonioNeural', francisca: 'pt-BR-FranciscaNeural', thalita: 'pt-BR-ThalitaMultilingualNeural' };
+const VOZES_GEMINI = { antonio: 'Charon', francisca: 'Aoede', thalita: 'Kore' };
+
+// duração do áudio, pelo ffprobe (puro: só lê o arquivo)
+function duracao(arquivo) {
+  const s = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', arquivo], { encoding: 'utf8' });
+  const d = parseFloat(String(s).trim());
+  if (!isFinite(d) || d <= 0) throw new Error('não consegui medir a duração de ' + path.basename(arquivo));
+  return d;
+}
+
+// ---- motor edge-tts (linha de comando, instalada pelo workflow)
+function falarEdge(texto, saida, voz, velocidade) {
+  execFileSync('edge-tts', ['--voice', voz, '--rate', velocidade, '--text', texto, '--write-media', saida],
+    { stdio: ['ignore', 'ignore', 'pipe'], timeout: 120000 });
+}
+
+// ---- motor Gemini (oficial). Devolve PCM 16 bits 24kHz, que vira WAV aqui.
+async function falarGemini(texto, saida, voz) {
+  const chave = process.env.GEMINI_API_KEY;
+  if (!chave) throw new Error('falta a GEMINI_API_KEY para a voz');
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=' + chave, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(120000),
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: 'Narre em português do Brasil, tom firme e irônico, ritmo de locução de notícia curta: ' + texto }] }],
+      generationConfig: { responseModalities: ['AUDIO'],
+        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voz } } } }
+    })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error('Gemini TTS: ' + ((j.error && j.error.message) || 'HTTP ' + r.status));
+  const dados = (((j.candidates || [])[0] || {}).content || {}).parts || [];
+  const audio = dados.map(p => p.inlineData).filter(Boolean)[0];
+  if (!audio || !audio.data) throw new Error('Gemini TTS não devolveu áudio');
+  fs.writeFileSync(saida, comCabecalhoWav(Buffer.from(audio.data, 'base64'), 24000));
+}
+
+// PCM cru não toca em lugar nenhum: ganha cabeçalho WAV (mono, 16 bits)
+function comCabecalhoWav(pcm, taxa) {
+  const cab = Buffer.alloc(44);
+  cab.write('RIFF', 0); cab.writeUInt32LE(36 + pcm.length, 4); cab.write('WAVE', 8);
+  cab.write('fmt ', 12); cab.writeUInt32LE(16, 16); cab.writeUInt16LE(1, 20); cab.writeUInt16LE(1, 22);
+  cab.writeUInt32LE(taxa, 24); cab.writeUInt32LE(taxa * 2, 28); cab.writeUInt16LE(2, 32); cab.writeUInt16LE(16, 34);
+  cab.write('data', 36); cab.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([cab, pcm]);
+}
+
+// narra um trecho e devolve { arquivo, segundos }
+async function narrar(texto, saidaSemExtensao, opcoes) {
+  const o = opcoes || {};
+  const motor = o.motor || 'edge';
+  const apelido = o.voz || 'antonio';
+  if (motor === 'gemini') {
+    const saida = saidaSemExtensao + '.wav';
+    await falarGemini(texto, saida, VOZES_GEMINI[apelido] || apelido);
+    return { arquivo: saida, segundos: duracao(saida) };
+  }
+  const saida = saidaSemExtensao + '.mp3';
+  falarEdge(texto, saida, VOZES_EDGE[apelido] || apelido, o.velocidade || '+8%');
+  return { arquivo: saida, segundos: duracao(saida) };
+}
+
+module.exports = { narrar, duracao, comCabecalhoWav, VOZES_EDGE, VOZES_GEMINI };

@@ -1,0 +1,111 @@
+// 🐍 Montagem do Reel — v5.0
+// Roteiro da pauta → telas 9:16 (arte.js) + voz (voz.js) → um MP4 1080×1920 pelo ffmpeg.
+// Cada tela fica no ar exatamente o tempo da fala dela, com um zoom lento para o vídeo
+// não parecer uma apresentação de slides parada.
+
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+
+const log = (...a) => console.log(new Date().toISOString(), ...a);
+const L = 1080, A = 1920, FPS = 30;
+const RESPIRO = 0.45;   // silêncio no fim de cada trecho, para a fala não emendar na seguinte
+
+const ff = (args, segundos) => execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y'].concat(args),
+  { stdio: ['ignore', 'ignore', 'pipe'], timeout: (segundos || 300) * 1000 });
+
+// um trecho = imagem parada + áudio, com zoom lento (puro ffmpeg, sem dependência)
+function trechoEmVideo(imagem, audio, segundos, saida, sentido) {
+  const quadros = Math.max(2, Math.round((segundos + RESPIRO) * FPS));
+  // zoompan trabalha quadro a quadro; de 1.0 a 1.06 ao longo do trecho, alternando a direção
+  const zoom = sentido % 2 === 0
+    ? "zoompan=z='1.0+0.06*on/" + quadros + "'"
+    : "zoompan=z='1.06-0.06*on/" + quadros + "'";
+  ff(['-loop', '1', '-framerate', String(FPS), '-i', imagem, '-i', audio,
+    '-filter_complex', '[0:v]' + zoom + ":d=" + quadros + ":s=" + L + "x" + A + ":fps=" + FPS + "[v];"
+      + '[1:a]apad=pad_dur=' + RESPIRO + '[a]',
+    '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
+    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2',
+    '-t', String(segundos + RESPIRO), '-movflags', '+faststart', saida], 240);
+}
+
+// junta os trechos na ordem (concat demuxer: não recodifica, é rápido)
+function juntar(partes, dir, saida) {
+  const lista = path.join(dir, 'partes.txt');
+  fs.writeFileSync(lista, partes.map(p => "file '" + path.resolve(p).replace(/'/g, "'\\''") + "'").join('\n') + '\n');
+  ff(['-f', 'concat', '-safe', '0', '-i', lista, '-c', 'copy', '-movflags', '+faststart', saida], 240);
+}
+
+// gera o MP4 de uma pauta de Reel. Devolve { arquivo, segundos, trechos }
+async function gerarReel(pauta, raiz, opcoesVoz) {
+  const arte = require('./arte');
+  const { narrar } = require('./voz');
+  const dir = path.join(raiz, 'pautas', pauta.id + '-reel');
+  fs.mkdirSync(dir, { recursive: true });
+
+  let foto = null;
+  if (!pauta.sem_foto) {
+    try {
+      const { escolherTermoFoto, buscarFoto } = require('./foto');
+      foto = await buscarFoto(escolherTermoFoto(pauta));
+    } catch (e) { log('reel sem foto de fundo:', e.message); }
+  }
+
+  const { paginas } = arte.montarReel(pauta, foto);
+  log('reel: ' + paginas.length + ' trecho(s) — desenhando as telas');
+  const imagens = await arte.renderizar(paginas, dir);
+
+  const partes = [];
+  let total = 0;
+  for (let i = 0; i < paginas.length; i++) {
+    const voz = await narrar(paginas[i].fala, path.join(dir, 'voz-' + String(i + 1).padStart(2, '0')), opcoesVoz);
+    const parte = path.join(dir, 'parte-' + String(i + 1).padStart(2, '0') + '.mp4');
+    trechoEmVideo(imagens[i], voz.arquivo, voz.segundos, parte, i);
+    partes.push(parte);
+    total += voz.segundos + RESPIRO;
+    log('  trecho ' + (i + 1) + ': ' + voz.segundos.toFixed(1) + 's');
+  }
+
+  const saida = path.join(dir, 'reel.mp4');
+  juntar(partes, dir, saida);
+  const tamanho = fs.statSync(saida).size;
+  log('reel pronto: ' + (total).toFixed(1) + 's, ' + Math.round(tamanho / 1024) + ' KB');
+  if (total < 3) throw new Error('o Reel saiu curto demais (' + total.toFixed(1) + 's)');
+  // o Instagram recusa Reel acima de 15 min; o nosso vive em 20-60s, mas o aviso ajuda a achar erro
+  if (total > 90) log('⚠️ reel longo (' + Math.round(total) + 's): o ideal é ficar abaixo de 60s');
+  return { arquivo: saida, segundos: total, trechos: paginas.length, foto: foto ? { credito: foto.credito, url: foto.url } : null,
+    imagens: imagens.map(x => path.relative(raiz, x)) };
+}
+
+module.exports = { gerarReel, trechoEmVideo, juntar };
+
+// ---- linha de comando: node robo/reel.js <idDaPauta> [motor] — gera e manda no Telegram
+if (require.main === module) {
+  const RAIZ = path.join(__dirname, '..');
+  const id = process.argv[2];
+  const motor = process.argv[3] || (require('js-yaml').load(fs.readFileSync(path.join(RAIZ, 'config.yml'), 'utf8')) || {}).voz_motor || 'edge';
+  const voz = process.argv[4] || 'antonio';
+  const tg = async (metodo, campos, arquivo) => {
+    const t = process.env.TELEGRAM_TOKEN, chat = String(process.env.TELEGRAM_CHAT_ID || '');
+    if (!t) return log('(sem Telegram configurado)');
+    const form = new FormData();
+    form.append('chat_id', chat);
+    for (const [k, v] of Object.entries(campos)) form.append(k, String(v));
+    if (arquivo) form.append('video', new Blob([fs.readFileSync(arquivo)], { type: 'video/mp4' }), path.basename(arquivo));
+    const r = await fetch('https://api.telegram.org/bot' + t + '/' + metodo, { method: 'POST', body: form, signal: AbortSignal.timeout(180000) });
+    const j = await r.json().catch(() => ({}));
+    if (!j.ok) log('Telegram ' + metodo + ' falhou:', j.description || r.status);
+  };
+  (async () => {
+    if (!id) throw new Error('uso: node robo/reel.js <idDaPauta> [edge|gemini] [antonio|francisca|thalita]');
+    const pauta = JSON.parse(fs.readFileSync(path.join(RAIZ, 'pautas', id + '.json'), 'utf8'));
+    const r = await gerarReel(pauta, RAIZ, { motor, voz });
+    await tg('sendVideo', { caption: id + ' · Reel de teste (' + motor + '/' + voz + ') — ' + r.segundos.toFixed(0) + 's, '
+      + r.trechos + ' trechos.\nNada foi publicado: é só a prévia.', supports_streaming: 'true' }, r.arquivo);
+    log('prévia enviada');
+  })().catch(async e => {
+    console.error(e.message);
+    await tg('sendMessage', { text: '⚠️ Reel de teste falhou: ' + String(e.message).slice(0, 300) });
+    process.exit(1);
+  });
+}
