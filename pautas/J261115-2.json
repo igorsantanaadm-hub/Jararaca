@@ -245,6 +245,10 @@
     {
       "ts": "2026-11-15T13:52:41.798Z",
       "acao": "arte gerada (contraste, 1 imagem(ns))"
+    },
+    {
+      "ts": "2026-11-15T15:17:16.160Z",
+      "acao": "falha ao publicar: GitHub 403: Resource not accessible by personal access token"
     }
   ],
   "arte": {
@@ -257,5 +261,6 @@
       "credito": "Foto: Pixabay/Daria-Yakovleva",
       "url": "https://pixabay.com/photos/pancakes-honey-stack-2139844/"
     }
-  }
+  },
+  "falhas_publicacao": 1
 }
