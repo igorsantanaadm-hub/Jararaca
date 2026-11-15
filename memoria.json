@@ -128,6 +128,14 @@
     {
       "t": "Bancada do PT apresenta projeto para taxar super-ricos (Bancada do PT apresenta projeto para taxar \"super-ricos\" e títulos isentos) PT apresenta projeto para taxar super-ricos",
       "ts": 1794661986502
+    },
+    {
+      "t": "Ajuste fiscal foca em tributos (Ajuste fiscal de fachada: mais impostos e pouco corte de gastos) Critica ao ajuste fiscal com mais impostos",
+      "ts": 1794737209190
+    },
+    {
+      "t": "Senado aprova compra de celulares (Senado aprova contratação de R$ 4,95 milhões para fornecimento de celulares) Senado aprova contrata&ccedil;&atilde;o para fornecimento de celulares",
+      "ts": 1794737579656
     }
   ],
   "camara aprova projeto que permite venda de 47 areas publicas em piraci": 1794315816331,
@@ -144,12 +152,7 @@
   "alcolumbre amplia plano de saude para familiares de ex senadores gasto": 1794394511090,
   "governo articula medida de ajuste nas contas que muda calculo dos piso": 1794394557865,
   "escala 6 1 dino promete decisao do stf ate sexta 13": 1794426639145,
-  "_barradas": {
-    "governo vai cobrar 26 de quem deixar o pais com mais de 800 mil": 1794653270086,
-    "comissao do congresso americano acusa moraes de censura e diz que mini": 1794653298223,
-    "em reacao ao governo e a sua revelia pt lanca seu pacote fiscal que ta": 1794653374529,
-    "duque reage duramente contra taxa do sol e preciso abrir a caixa preta": 1794653397752
-  },
+  "_barradas": {},
   "governo vai enviar nesta quarta projeto com medidas de ajuste fiscal d": 1794426846284,
   "governo propoe elevar corte de beneficios fiscais para 20 em 2027": 1794481747971,
   "lindbergh do pt quer mudar meta fiscal para elevar gastos": 1794481816744,
@@ -164,5 +167,7 @@
   "pgr indica que mantera pedido de r 324 milhoes extras para bancar pend": 1794653333649,
   "alckmin sanciona subsidio a cana que o novo cita em acao no tse": 1794653437419,
   "pt protocola projetos para taxar lucros e dividendos com aliquota de 1": 1794661960615,
-  "bancada do pt apresenta projeto para taxar super ricos e titulos isent": 1794661986502
+  "bancada do pt apresenta projeto para taxar super ricos e titulos isent": 1794661986502,
+  "ajuste fiscal de fachada mais impostos e pouco corte de gastos": 1794737209190,
+  "senado aprova contratacao de r 4 95 milhoes para fornecimento de celul": 1794737579656
 }

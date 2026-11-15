@@ -1,0 +1,242 @@
+{
+  "id": "J261115-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-15T10:13:01.991Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Senado aprova compra de celulares",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Senado aprova contratação de R$ 4,95 milhões para fornecimento de celulares",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQb3REbGtWVVdORU5kMFBPemJpci1vbWo5WUt1UjZqdW5YRHBrZnota0FWWGpKdTNmMmJBTVhLQjN2RjZVTk41Mml5cGsxekkxZ3dTZURqcE1FVW8xOThpQlJ5STM5UWFDU29qX2huLXBFYkdPdDhnanY0bTFKSkZDRWh3NUV6bzZaN2pDNUd3eUZhYXQ3ckFHd2FNZnZZVzBURTNFNlk0LUtnc2lN?oc=5",
+      "data": 1794691200000,
+      "veiculo": "Vero Notícias",
+      "chave": "senado aprova contratacao de r 4 95 milhoes para fornecimento de celul",
+      "id": 141,
+      "nota": 9,
+      "assunto": "Senado aprova contrata&ccedil;&atilde;o para fornecimento de celulares"
+    },
+    "tema_manual": "Orçamento e Gasto Público"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A operadora Claro venceu a licitação do Senado Federal para o fornecimento de 425 celulares (incluindo 95 iPhones) e serviços de telefonia móvel com uma proposta de R$ 4,957 milhões para quatro anos.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          8,
+          9,
+          10,
+          11
+        ],
+        "veiculos": [
+          "Poder360",
+          "pleno.news",
+          "horabrasilia.com.br",
+          "aliadosbrasiloficial.com.br",
+          "prensamercosur.org",
+          "folhadoestado.com.br"
+        ]
+      },
+      {
+        "texto": "O valor da proposta da Claro ficou cerca de 18% abaixo do orçamento estimado inicialmente pela Casa, que era de R$ 6,04 milhões.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          8
+        ],
+        "veiculos": [
+          "pleno.news",
+          "horabrasilia.com.br"
+        ]
+      },
+      {
+        "texto": "Os aparelhos serão cedidos em regime de comodato (emprestados pela empresa) e prevêem a substituição dos equipamentos após dois anos de uso.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          11
+        ],
+        "veiculos": [
+          "Poder360",
+          "Metrópoles",
+          "pleno.news",
+          "diariodepernambuco.com.br",
+          "cartacapital.com.br",
+          "folhadoestado.com.br"
+        ]
+      },
+      {
+        "texto": "O deputado federal Nikolas Ferreira anunciou que recorreria à Justiça e acionaria o TCU para tentar barrar a licitação.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3,
+          6
+        ],
+        "veiculos": [
+          "Metrópoles",
+          "pleno.news",
+          "diariodepernambuco.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "O senador Cleitinho pediu o cancelamento do pregão durante sessão em 11 de novembro de 2026 segundo [1].",
+    "lado_b": "O presidente do Senado, Davi Alcolumbre, defendeu o modelo da licitação afirmando que os aparelhos são fornecidos em comodato sem transferência de propriedade e que os parlamentares podem optar por não recebê-los segundo [1].",
+    "ato_oficial": "Pregão 290/2026 do Senado Federal",
+    "consulta_oficial": "Pregão 290/2026 Senado Federal telefonia celulares Claro",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar a homologação oficial do resultado da licitação e a eventual assinatura do contrato.",
+    "nao_da_para_afirmar": "Que a contratação já esteja totalmente homologada e concluída.",
+    "falta": "Cópia do termo de homologação publicado.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a vitória da Claro na licitação e o valor da proposta estão amplamente confirmados por múltiplos veículos.",
+    "ajustes": [
+      "rechecado com 4 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — Gera forte indignação direta sobre o pagamento de luxo alheio pelo cidadão."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "pleno.news",
+      "titulo": "Por R$ 4,96 milhões, Claro vence licitação de iPhones do Senado | Brasil | Pleno.News",
+      "url": "https://pleno.news/brasil/politica-nacional/por-r-496-milhoes-claro-vence-licitacao-de-iphones-do-senado.html",
+      "data": "Sat, 14 Nov 2026 00:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "poder360.com.br",
+      "titulo": "Claro vence pregão de R$ 4,96 mi com iPhones para o ...",
+      "url": "https://www.poder360.com.br/poder-congresso/claro-vence-pregao-de-r-496-milhoes-com-iphones-para-o-senado",
+      "data": "Sun, 15 Nov 2026 00:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "diariodepernambuco.com.br",
+      "titulo": "Senado prevê gasto de R$ 6 milhões com celulares, incluindo 95 iPhones 18 Pro | Diario de Pernambuco - Conectando gerações desde 1825",
+      "url": "https://www.diariodepernambuco.com.br/politica/2026/11/11728797-senado-preve-gasto-de-rs-6-milhoes-com-celulares-incluindo-95-iphones-18-pro.html",
+      "data": "Tue, 10 Nov 2026 00:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "oglobo.globo.com",
+      "titulo": "'Luxo corporativo' e 'Você paga, o Senado ganha': críticas a 'auxílio iPhone' unem governistas e bolsonaristas nas redes",
+      "url": "https://oglobo.globo.com/politica/noticia/2026/11/11/luxo-corporativo-e-voce-paga-o-senado-ganha-criticas-a-auxilio-iphone-une-governistas-e-bolsonaristas-nas-redes.ghtml",
+      "data": "Thu, 12 Nov 2026 10:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "cartacapital.com.br",
+      "titulo": "iPhones no Senado: o que está por trás da licitação de R$ 6 milhões",
+      "url": "https://www.cartacapital.com.br/politica/iphones-no-senado-o-que-esta-por-tras-da-licitacao-de-r-6-milhoes",
+      "data": "Thu, 12 Nov 2026 16:48:23 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "metropoles.com",
+      "titulo": "Nikolas vai à Justiça contra licitação milionária de iPhones para o Senado",
+      "url": "https://www.metropoles.com/colunas/neila-guimaraes/nikolas-vai-a-justica-contra-licitacao-milionaria-de-iphones-para-o-senado",
+      "data": "Tue, 10 Nov 2026 16:18:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "estadao.com.br",
+      "titulo": "Senado vai dar 95 iPhones 18 Pro e 330 de outras marcas para parlamentares e servidores",
+      "url": "https://www.estadao.com.br/politica/senado-vai-dar-95-iphones-18-pro-e-330-de-outras-marcas-para-parlamentares-e-servidores",
+      "data": "Tue, 10 Nov 2026 08:30:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 8,
+      "dominio": "horabrasilia.com.br",
+      "titulo": "Claro vence licitação de 425 celulares do Senado por R$ 4,96 ...",
+      "url": "https://horabrasilia.com.br/2026/11/claro-vence-licitacao-senado-425-celulares-95-iphones",
+      "data": "Sat, 14 Nov 2026 21:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 9,
+      "dominio": "aliadosbrasiloficial.com.br",
+      "titulo": "Claro vence licitação de R$ 4,9 milhões para fornecer 95 ...",
+      "url": "https://www.aliadosbrasiloficial.com.br/noticia/claro-vence-licitacao-de-r-4-9-milhoes-para-fornecer-95-iphones-e-outros-celulares-ao-senado",
+      "data": "Sun, 15 Nov 2026 05:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 10,
+      "dominio": "prensamercosur.org",
+      "titulo": "Claro vence licitação de R$ 4,9 milhões para fornecer 425 ...",
+      "url": "https://prensamercosur.org/2026/11/14/claro-vence-licitacao-de-r-49-milhoes-para-fornecer-425-celulares-ao-senado",
+      "data": "Sat, 14 Nov 2026 23:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 11,
+      "dominio": "folhadoestado.com.br",
+      "titulo": "Claro vence licitação de R$ 4,9 milhões para fornecer 95 ...",
+      "url": "https://www.folhadoestado.com.br/politica-nacional/claro-vence-licitacao-de-r-49-milhoes-para-fornecer-95-iphones-e-outros-330-celulares-ao-senado/645472",
+      "data": "Sat, 14 Nov 2026 20:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "O foco é o uso de recursos tomados coercitivamente do contribuinte para mordomias estatais.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem se o Estado deve fornecer qualquer aparelho ou se a comunicação institucional deve ser estritamente custeada privadamente.",
+    "contra": "O governo devolve em serviços",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios pagos por quem trabalha.",
+    "evitar": "Discutir se o desconto de dezoito por cento na licitação torna a compra aceitável.",
+    "incoerencia_tipo": "discurso x prática",
+    "gancho": "A conta do celular de luxo vai para você.",
+    "ganchos_alternativos": [
+      "Celular novo de luxo com o seu imposto.",
+      "Enquanto falta tudo, o Senado garante o iPhone."
+    ],
+    "legenda": "Segundo o Poder360 e o pleno.news, a operadora Claro venceu a licitação do Senado Federal para o fornecimento de 425 celulares, incluindo 95 iPhones, por R$ 4,957 milhões.\n\nEnquanto o contribuinte se vira para pagar os boletos do mês, os políticos garantem a troca de aparelhos de última geração a cada dois anos com o dinheiro de quem trabalha.",
+    "cta": "Manda pro amigo que paga imposto pra senador ter iPhone.",
+    "story": "Você acha justo pagar o celular de político?",
+    "enquete": [
+      "Absurdo total",
+      "Normalidade no Estado"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados com a doutrina jararaca.",
+    "manchete": "R$ 4,957 milhões em celulares para o Senado",
+    "nota_visual": "Fundo preto com tarjas amarelas destacando o valor milionário da licitação e a quantidade de iPhones.",
+    "subtitulo": "Enquanto o contribuinte paga a conta, a farra dos aparelhos novos continua no topo da República.",
+    "citacaoExibida": "\"O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.\" — John C. Calhoun citado em Murray N. Rothbard, Governo e Mercado"
+  },
+  "telegram": {
+    "message_ids": [
+      152,
+      153
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-15T10:13:01.991Z",
+      "acao": "criado"
+    }
+  ]
+}

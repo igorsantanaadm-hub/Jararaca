@@ -1,0 +1,278 @@
+{
+  "id": "J261115-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-15T10:06:52.853Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Ajuste fiscal foca em tributos",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Ajuste fiscal de fachada: mais impostos e pouco corte de gastos",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPSG9FcjR2U2thVlNJSkdsbkE4X0tiUDk3b2hXTlRDUkg2YmhEVkM5U1d3bU1OUFZhS29EUWNYRlEwUmVGQ1NUX0ZzLS1wUVN5REZoWUIwaU9TNWE4cGtFTFR5dXVXaVhHbXZCUEVrOTMzT3ppdWI1ZEYxVUhzNFJNUHBiZmpFLUJXbElfMUZoYWVoRVRQOHBzTHR1QkU0YkFqb3pFZXE0TWtpeWM4WlNiM1pNbU1RQ0ppamRkLWpYajlfS2ozS2dB?oc=5",
+      "data": 1794718800000,
+      "veiculo": "JC",
+      "chave": "ajuste fiscal de fachada mais impostos e pouco corte de gastos",
+      "id": 37,
+      "nota": 9,
+      "assunto": "Critica ao ajuste fiscal com mais impostos"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Senado aprovou o texto-base do projeto de lei complementar (PLP 299/2026) com o pacote de ajuste fiscal do governo na quinta-feira (12), com 45 votos favoráveis e 31 contrários.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          8,
+          12
+        ],
+        "veiculos": [
+          "UOL",
+          "Estadão",
+          "acritica.net"
+        ]
+      },
+      {
+        "texto": "Mais da metade do impacto fiscal previsto para 2027, entre R$ 32,3 bilhões e R$ 37,8 bilhões, concentra-se em medidas de aumento de arrecadação e revisão de benefícios tributários.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          10
+        ],
+        "veiculos": [
+          "UOL",
+          "O Globo"
+        ]
+      },
+      {
+        "texto": "O projeto prevê a limitação do crescimento real das despesas federais a 2% ao ano a partir de 2027 nos anos em que forem acionadas medidas adicionais de contenção de gastos.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3,
+          5,
+          6,
+          11
+        ],
+        "veiculos": [
+          "UOL",
+          "g1",
+          "Poder360",
+          "Terra",
+          "dw.com"
+        ]
+      },
+      {
+        "texto": "A proposta foi apresentada pelo senador Jaques Wagner (PT-BA) e teve o relatório do senador Eduardo Braga (MDB-AM) aprovado por meio de um texto substitutivo.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "CNN Brasil",
+          "UOL",
+          "g1"
+        ]
+      },
+      {
+        "texto": "Ajuste fiscal de fachada: mais impostos e pouco corte de gastos",
+        "status": "OPINIÃO",
+        "fontes": [],
+        "veiculos": []
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Projeto de Lei Complementar (PLP) 299/2026, aprovado no texto-base pelo Senado Federal em 12 de novembro de 2026",
+    "consulta_oficial": "PLP 299/2026 Senado Federal",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Conferir se a Câmara dos Deputados concluiu a votação e se o projeto foi sancionado pelo Presidente da República.",
+    "nao_da_para_afirmar": "Que a totalidade das medidas seja exclusivamente de aumento de impostos, visto que o pacote também engloba contenção de despesas, contingenciamento e limites para o crescimento de gastos públicos.",
+    "falta": "Texto integral aprovado e autógrafos do Senado Federal.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a aprovação do texto-base do pacote de ajuste fiscal pelo Senado e as medidas previstas está plenamente confirmado pelas fontes jornalísticas, sendo a qualificação da manchete um juízo de valor abrangido pelo status de opinião.",
+    "ajustes": [
+      "rechecado com 5 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [
+    "texto na tela longo: \"R$ 32,3 bi a R$ 37,8 bi em impostos\""
+  ],
+  "revisao": [
+    "⚠️ revisar [fato sem apoio] \"trezentos milhões\" — sugestão: \"trinta e dois bilhões e trezentos milhões de reais para trinta e sete bilhões e oitocentos milhões de reais\" — O valor correto é 32,3 bilhões, o texto errou a conversão por extenso da casa decimal.",
+    "🪝 gancho trocado pela opção mais forte — Usa deboche direto sobre a falta de cortes reais e prende a atenção."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "cnnbrasil.com.br",
+      "titulo": "Proposta de ajuste fiscal amplia corte de gastos tributários para 20% | CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/proposta-de-ajuste-fiscal-amplia-corte-de-gastos-tributarios-para-20",
+      "data": "Thu, 12 Nov 2026 04:59:01 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "economia.uol.com.br",
+      "titulo": "Ajuste fiscal: Entenda a proposta do governo Lula",
+      "url": "https://economia.uol.com.br/noticias/redacao/2026/11/13/entenda-as-propostas-de-ajuste-fiscal-do-governo-lula.ghtm",
+      "data": "Fri, 13 Nov 2026 09:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "g1.globo.com",
+      "titulo": "Ajuste fiscal de R$ 60 bi: Governo propõe corte em supersalários | G1",
+      "url": "https://g1.globo.com/economia/noticia/2026/11/11/limite-de-supersalarios-mudancas-no-piso-da-saude-veja-as-medidas-do-governo-para-ajuste-fiscal-de-ate-r-60-bilhoes.ghtml",
+      "data": "Wed, 11 Nov 2026 21:16:28 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Governo anuncia medidas de ajuste para economia de até R$ 60 bilhões | Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-11/governo-anuncia-medidas-de-ajuste-para-economia-de-ate-r-60-bilhoes",
+      "data": "Wed, 11 Nov 2026 23:48:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "amp.dw.com",
+      "titulo": "As principais medidas do ajuste fiscal sob análise do Senado",
+      "url": "https://amp.dw.com/pt-br/as-principais-medidas-do-ajuste-fiscal-a-ser-votado-pelo-senado/a-79928149",
+      "data": "Thu, 12 Nov 2026 12:01:52 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "poder360.com.br",
+      "titulo": "Ajuste fiscal de Lula terá cortes em saúde e educação, diz Flávio",
+      "url": "https://www.poder360.com.br/poder-eleicoes-2026/ajuste-fiscal-de-lula-tera-cortes-em-saude-e-educacao-diz-flavio",
+      "data": "Fri, 13 Nov 2026 07:10:13 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Governo apresenta projeto de ajuste fiscal com economia de R$ 60 bi | Radioagência Nacional",
+      "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-11/governo-apresenta-projeto-de-ajuste-fiscal-com-economia-de-r-60-bi",
+      "data": "Thu, 12 Nov 2026 02:34:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 8,
+      "dominio": "estadao.com.br",
+      "titulo": "Ajuste fiscal: entenda, ponto a ponto, o projeto do governo aprovado no Senado - Estadão",
+      "url": "https://www.estadao.com.br/economia/ajuste-fiscal-entenda-ponto-a-ponto-o-projeto-do-governo-aprovado-no-senado",
+      "data": "Fri, 13 Nov 2026 01:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 9,
+      "dominio": "seudinheiro.com",
+      "titulo": "Novo pacote fiscal: o que muda nas contas do governo e como o mercado reagiu? - Seu Dinheiro",
+      "url": "https://www.seudinheiro.com/2026/economia/governo-corre-para-aprovar-pacote-fiscal-e-ganhar-folego-nas-contas-de-2027-o-que-esta-em-jogo-jcav",
+      "data": "Fri, 13 Nov 2026 21:25:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 10,
+      "dominio": "oglobo.globo.com",
+      "titulo": "Mais da metade do ajuste de Lula virá do aumento de receitas sobre empresas: R$ 37,8 bi",
+      "url": "https://oglobo.globo.com/economia/noticia/2026/11/12/ajuste-de-lula-preve-cerca-de-r-60-bi-de-economia-em-2027-com-mais-da-metade-do-impacto-vindo-de-aumento-de-receitas.ghtml",
+      "data": "Thu, 12 Nov 2026 09:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 11,
+      "dominio": "terra.com.br",
+      "titulo": "Senado aprova texto-base do projeto de lei com ajuste fiscal que pode chegar a R$ 56 bi em 2027",
+      "url": "https://www.terra.com.br/economia/senado-aprova-texto-base-do-projeto-de-lei-com-ajuste-fiscal-que-pode-chegar-a-r-56-bi-em-2027,6dc48971017b1eb390e444a6cbd975f2hmpf0zbu.html",
+      "data": "Fri, 13 Nov 2026 01:35:51 GMT",
+      "oficial": false
+    },
+    {
+      "n": 12,
+      "dominio": "acritica.net",
+      "titulo": "Senado aprova pacote fiscal de Lula: Nelsinho e Soraya votam",
+      "url": "https://acritica.net/noticias/senado-aprova-pacote-de-lula-economizar-ate-r-56-bilhoes-conter-gastos-publicos",
+      "data": "Fri, 13 Nov 2026 11:00:37 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na máquina estatal inchada e no uso da coerção fiscal para manter privilégios.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o teto de gastos como freio legítimo ou mera ilusão contábil.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Corte de gastos? Só se for da sua paciência.",
+    "ganchos_alternativos": [
+      "Ajuste fiscal no papel, mais imposto na sua conta.",
+      "O buraco é embaixo, mas o imposto vem de cima."
+    ],
+    "legenda": "Segundo o UOL e o Estadão, o Senado aprovou o projeto de lei complementar PLP 299/2026 com o pacote de ajuste fiscal, obtendo 45 votos favoráveis e 31 contrários na quinta-feira. Segundo o UOL e o O Globo, mais da metade do impacto fiscal previsto para 2027, entre R$ 32,3 bilhões e R$ 37,8 bilhões, concentra-se em medidas de aumento de arrecadação e revisão de benefícios tributários.\n\nChamar aumento de tributo de ajuste fiscal é o mesmo que chamar assalto de taxa de entrega.",
+    "cta": "Manda pro amigo que acha que o governo vai fechar a torneira.",
+    "story": "Você acredita que o governo veio para cortar gastos ou para arrecadar mais?",
+    "enquete": [
+      "Cortar gastos",
+      "Arrecadar mais"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as diretrizes do manual e restrições de fatos e números.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "Ajuste fiscal do governo chegou. E adivinha quem vai pagar a conta?",
+        "tela": "Ajuste fiscal de fachada",
+        "visual": "Gráfico em barras amarelas subindo rapidamente em fundo preto."
+      },
+      {
+        "tempo": "00:04",
+        "fala": "Segundo o UOL e o O Globo, mais da metade do impacto fiscal previsto para dois mil e vinte e sete, entre trinta e dois bilhões e trezentos milhões e trinta e sete bilhões e oitocentos milhões de reais, vem de aumento de arrecadação.",
+        "tela": "R$ 32,3 bi a R$ 37,8 bi em impostos",
+        "visual": "Dinheiro voando da carteira para um prédio do governo desenhado."
+      },
+      {
+        "tempo": "00:12",
+        "fala": "O Senado aprovou o projeto de lei complementar número duzentos e noventa e nove de dois mil e vinte e seis. Cortar a própria carne? Imagina.",
+        "tela": "PLP 299/2026 aprovado",
+        "visual": "Texto da lei surgindo na tela com carimbo de aprovado em amarelo."
+      },
+      {
+        "tempo": "00:18",
+        "fala": "O governo chama de ajuste. O contribuinte chama pelo nome real.",
+        "tela": "Mais imposto, menos corte",
+        "visual": "Tela final amarela com o logotipo e o CTA."
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      149,
+      150,
+      151
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-15T10:06:52.853Z",
+      "acao": "criado"
+    }
+  ]
+}
