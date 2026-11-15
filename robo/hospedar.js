@@ -22,7 +22,15 @@ async function github(metodo, caminho, corpo) {
     signal: AbortSignal.timeout(60000)
   });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error('GitHub ' + r.status + ': ' + (j.message || '') + (j.message === 'Not Found' ? ' (confira o nome do repositório público e as permissões do token)' : ''));
+  if (!r.ok) {
+    const alvo = DONO() + '/' + REPO_MIDIA();
+    const dica = r.status === 403 ? ' → o JARARACA_PAT não tem permissão de ESCRITA em ' + alvo
+        + '. Em github.com/settings/personal-access-tokens, abra o token e confira: Repository access = Only select repositories COM ' + REPO_MIDIA()
+        + ', e Permissions → Contents = Read and write.'
+      : r.status === 404 ? ' → não achei o repositório ' + alvo + ' (ele existe? está com esse nome exato?)'
+      : r.status === 401 ? ' → o JARARACA_PAT está inválido ou venceu.' : '';
+    throw new Error('GitHub ' + r.status + ': ' + (j.message || '') + dica);
+  }
   return j;
 }
 
