@@ -36,3 +36,10 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ## 2026-11-14 — Horários
 - Diário às **6h08** (era 7h07): 10h UTC é pico no GitHub e os agendamentos atrasavam. Primeira rodada de cliques às 6h33, para o primeiro clique não esperar meia hora.
+
+## 2026-11-15 — Motor compartilhado, piloto com a publicação na Meta (v5.3)
+- **[motor]** Nasceu o repositório `motor`, privado, com o código que os dois robôs usam igual. Piloto: `meta.js` (Instagram + Página: imagem, carrossel e Reel) e `hospedar.js` (URL pública da mídia). Os três arquivos antigos do Jararaca saíram.
+- O robô declara `"motor": "github:igorsantanaadm-hub/motor#v1"` e os workflows ganham uma linha de `git config insteadOf` com o `JARARACA_PAT`, porque repositório privado precisa de senha para ser baixado.
+- O motor ganhou **publicação de Reel** (`media_type=REELS`, espera de até 5 min) — o Jararaca ainda não tinha e o Sabia Não? também não.
+- Conversão PNG→JPEG ficou **fora** do motor: ela usa Chrome, que é de cada robô. O motor recebe um `converter` opcional.
+- Se o motor quebrar, os dois robôs quebram juntos: é o preço, e foi por isso que começamos por um módulo só.

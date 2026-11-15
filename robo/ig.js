@@ -2,7 +2,7 @@
 //   node robo/ig.js teste    → diz se o token vale, que conta ele enxerga e quanta cota sobra (NÃO publica)
 //   node robo/ig.js renovar  → renova o token de 60 dias e regrava o segredo IG_TOKEN
 const log = (...a) => console.log(new Date().toISOString(), ...a);
-const ig = require('./instagram');
+const ig = require('motor').meta;
 
 async function telegram(texto) {
   const t = process.env.TELEGRAM_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
@@ -22,13 +22,9 @@ async function teste() {
   linhas.push(dias == null ? 'Validade do token: a Meta não informou (renovo mesmo assim toda semana)'
     : dias > 3000 ? 'Token sem prazo de validade (token de Página) — nada a renovar'
     : 'Token vence em ~' + dias + ' dia(s)');
-  // Facebook: só existe no caminho do Facebook
-  const fb = require('./facebook');
-  if (!fb.temCaminhoFacebook()) linhas.push('Facebook: fora (este token é só do Instagram)');
-  else {
-    try { const p = await fb.diagnostico(); linhas.push('Facebook: Página "' + p.nome + '" (id ' + p.id + ')'); }
-    catch (e) { linhas.push('⚠️ Facebook: ' + e.message); }
-  }
+  if (!d.pagina) linhas.push('Facebook: fora (este token é só do Instagram)');
+  else if (d.pagina.erro) linhas.push('⚠️ Facebook: ' + d.pagina.erro);
+  else linhas.push('Facebook: Página "' + d.pagina.nome + '" (id ' + d.pagina.id + ')');
   linhas.push('', 'Nada foi publicado: isto é só um teste de conexão.');
   const msg = linhas.join('\n');
   console.log(msg);

@@ -178,22 +178,22 @@ async function arteAtrasada() {
 async function publicarPauta(pauta, agendada) {
   const dono = String(segredo('TELEGRAM_CHAT_ID'));
   try {
-    const { hospedarArtes } = require('./hospedar');
-    const { publicar } = require('./instagram');
+    // a publicação na Meta mora no motor, compartilhado com o robô Sabia Não?
+    const motor = require('motor');
     const { legendaFinal } = require('./diario');
     const legenda = legendaFinal(pauta.conteudo || {});
-    if (!legenda.trim()) throw new Error('a legenda está vazia');
-    const urls = await hospedarArtes(pauta.id, (pauta.arte || {}).arquivos || [], RAIZ);
-    const r = await publicar(urls, legenda);
-    // Facebook é opcional e nunca derruba o Instagram: se falhar, o post do Instagram já está no ar
-    let fb = null, erroFb = '';
-    const fbModulo = require('./facebook');
-    if (config().publicar_no_facebook === true && fbModulo.temCaminhoFacebook()) {
-      try { fb = await fbModulo.publicarNaPagina(urls, legenda); }
-      catch (e) { erroFb = e.message; log('Facebook falhou (Instagram já publicado): ' + e.message); }
-    }
+    const saida = await motor.meta.publicar({
+      id: pauta.id,
+      arquivos: (pauta.arte || {}).arquivos || [],
+      legenda,
+      raiz: RAIZ,
+      facebook: config().publicar_no_facebook === true,
+      // quem desenha é o robô: o motor não carrega Chrome
+      converter: png => require('./arte').pngParaJpeg(png)
+    });
+    const r = saida.instagram, fb = saida.facebook, erroFb = saida.erroFacebook || '';
     pauta.status = 'publicado';
-    pauta.publicacao = { id: r.id, permalink: r.permalink, quando: r.quando, imagens: urls, agendada: !!agendada,
+    pauta.publicacao = { id: r.id, permalink: r.permalink, quando: r.quando, imagens: saida.imagens, tipo: saida.tipo, agendada: !!agendada,
       facebook: fb ? { id: fb.id, permalink: fb.permalink, pagina: fb.pagina } : (erroFb ? { erro: erroFb } : null) };
     delete pauta.agendado; delete pauta.falhas_publicacao;
     pauta.historico.push({ ts: new Date().toISOString(), acao: 'publicado no Instagram (' + r.id + ')' });
