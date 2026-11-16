@@ -1,0 +1,218 @@
+{
+  "id": "J261116-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-16T10:43:08.392Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Correios registram prejuízo bilionário",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Correios registram prejuízo de R$ 7,5 bilhões até o terceiro trimestre",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPRTkyemtCVEZfU2xtUlh1WmZhRlBfTy1yTHFBaXprd2pITzJvUHJibTA4WGNmR2dHRVljOWtXUGFDZ08xUnlZZVY0bGtDTzRHTTdJcDVjNFdFek82bTBHd0pOWkZjTHlPU0xYSzl3c2FVcDhpNFVJT1dBWTR5UXJxSUlvM1BTc0ExWGZlNWpuSHRHU2hBY0N3bHJWdFZ2Vk5FZEE?oc=5",
+      "data": 1794821422000,
+      "veiculo": "PE Notícias",
+      "chave": "correios registram prejuizo de r 7 5 bilhoes ate o terceiro trimestre",
+      "id": 24,
+      "nota": 9,
+      "assunto": "Correios registram bilionario prejuizo financeiro"
+    },
+    "tema_manual": "Estatais e privatização"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Os Correios registraram um prejuízo acumulado de R$ 7,5 bilhões até o terceiro trimestre de 2026 segundo balanço contábil.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "veiculos": [
+          "g1",
+          "Poder360",
+          "Veja",
+          "InfoMoney",
+          "UOL",
+          "correios.com.br"
+        ]
+      },
+      {
+        "texto": "O prejuízo acumulado de janeiro a setembro representa um aumento em relação ao mesmo período de 2025, quando o rombo foi de R$ 5,9 bilhões.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "veiculos": [
+          "g1",
+          "Poder360",
+          "InfoMoney",
+          "correios.com.br"
+        ]
+      },
+      {
+        "texto": "A estatal afirma que o prejuízo ficou R$ 272 milhões abaixo do previsto para o período.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "veiculos": [
+          "g1",
+          "Poder360",
+          "InfoMoney",
+          "correios.com.br"
+        ]
+      },
+      {
+        "texto": "A receita total da empresa no período chegou a R$ 13,2 bilhões, enquanto as despesas somaram R$ 20,7 bilhões.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3,
+          7
+        ],
+        "veiculos": [
+          "g1",
+          "Poder360",
+          "correios.com.br"
+        ]
+      },
+      {
+        "texto": "Os Correios completaram o 16º trimestre seguido com déficit nas contas.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "Poder360"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "O fato central da pauta está amplamente confirmado por balanço contábil e matérias de múltiplos veículos.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "correios.com.br",
+      "titulo": "Comunicado — Correios",
+      "url": "https://www.correios.com.br/central-de-informacoes/boletim-aos-clientes",
+      "data": "Fri, 13 Nov 2026 10:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "g1.globo.com",
+      "titulo": "Prejuízo dos Correios atinge R$ 7,5 bilhões no terceiro trimestre | G1",
+      "url": "https://g1.globo.com/economia/noticia/2026/11/15/correios-registram-prejuizo-de-r-75-bilhoes-no-terceiro-trimestre.ghtml",
+      "data": "Sun, 15 Nov 2026 19:44:51 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "poder360.com.br",
+      "titulo": "Prejuízo dos Correios soma R$ 7,5 bilhões até o 3º trimestre",
+      "url": "https://www.poder360.com.br/poder-economia/prejuizo-dos-correios-soma-r-75-bilhoes-ate-o-3o-trimestre",
+      "data": "Sun, 15 Nov 2026 22:05:45 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "veja.abril.com.br",
+      "titulo": "Prejuízo dos Correios cresce quase 30% em 2026 e acumula R$ 7,5 bilhões até setembro | VEJA",
+      "url": "https://veja.abril.com.br/economia/prejuizo-dos-correios-cresce-quase-30-em-2026-e-acumula-r-75-bilhoes-ate-setembro",
+      "data": "Sun, 15 Nov 2026 20:32:48 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "infomoney.com.br",
+      "titulo": "Correios têm prejuízo de R$ 1,9 bilhão no terceiro trimestre, alta de 19% em um ano",
+      "url": "https://www.infomoney.com.br/mercados/correios-tem-prejuizo-de-r-19-bilhao-no-terceiro-trimestre-alta-de-19-em-um-ano",
+      "data": "Sun, 15 Nov 2026 20:38:01 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "c-level.folha.uol.com.br",
+      "titulo": "Correios: prejuízo soma R$ 7,5 bilhões no 3º trimestre - C-Level",
+      "url": "https://c-level.folha.uol.com.br/negocios/2026/11/prejuizo-dos-correios-soma-r-75-bilhoes-de-janeiro-a-setembro-alta-de-27.shtml",
+      "data": "Sun, 15 Nov 2026 22:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "saladeimprensa.correios.com.br",
+      "titulo": "Correios apresenta resultado do terceiro trimestre de 2026 alinhado ao planejamento econômico-financeiro - Correios - Sala de Imprensa",
+      "url": "https://saladeimprensa.correios.com.br/arquivos/14773",
+      "data": "Sat, 14 Nov 2026 20:59:41 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "ancap",
+    "linha_motivo": "O monopólio estatal da entrega de cartas mostra que a ineficiência é garantida por lei.",
+    "principio": "Monopólio é privilégio concedido pelo governo e a gestão pública gera desperdício inevitável de recursos.",
+    "divergencia": "Liberais divergem se estatais devem ser vendidas rapidamente ou extintas sem ressarcimento.",
+    "contra": "Dizem que o serviço postal universal precisa ser garantido pelo Estado.",
+    "rebatida": "A universalidade estatal apenas garante que todos paguem pelo prejuízo bilionário.",
+    "evitar": "Pedir troca de diretoria ou ajuste fiscal na empresa pública.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Sete bilhões e meio de prejuízo.",
+    "ganchos_alternativos": [
+      "O monopólio que dá prejuízo.",
+      "A conta do Correio chegou."
+    ],
+    "legenda": "Segundo o g1 e o Poder360, os Correios registraram um prejuízo acumulado de R$ 7,5 bilhões até o terceiro trimestre de 2026, com despesas que somaram R$ 20,7 bilhões e receita de R$ 13,2 bilhões. É o 16º trimestre seguido com déficit nas contas da estatal.\n\nSurpresa nenhuma: quando o serviço é garantido pela força da lei e o prejuízo é coberto pelo bolso alheio, a única entrega garantida é a conta no fim do mês.",
+    "cta": "Manda pro amigo que acha que estatal dá lucro.",
+    "story": "Você confia nas estatais para cuidar do seu dinheiro?",
+    "enquete": [
+      "Claro que não",
+      "Com certeza não"
+    ],
+    "citacao_tipo": "parafrase",
+    "citacao": "Na linha de Rothbard, o Estado obtém sua renda através da coerção.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados com o tom e regras do manual.",
+    "manchete": "R$ 7,5 bilhões de prejuízo",
+    "nota_visual": "Fundo preto com tarja amarela. No topo, @jararacacorp. Número grande em destaque: R$ 7,5 bilhões de prejuízo nos Correios. Texto: O 16º trimestre seguido no vermelho.",
+    "subtitulo": "A conta do monopólio estatal sempre sobra para o cidadão.",
+    "citacaoExibida": "Na linha de Rothbard, o Estado obtém sua renda através da coerção."
+  },
+  "telegram": {
+    "message_ids": [
+      163,
+      164
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-16T10:43:08.392Z",
+      "acao": "criado"
+    }
+  ]
+}

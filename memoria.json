@@ -1,62 +1,5 @@
 {
-  "governo aumenta imposto sobre pneus importados para 30 medida pode pes": 1794313326436,
-  "senado dara 95 iphones 18 pro e 330 celulares a parlamentares e servid": 1794313355657,
-  "governo lula aumenta imposto de importacao sobre pneus para 30 por 12 ": 1794313925060,
-  "custo da mmgd supera beneficio e subsidio alcanca r 20 bi por ano diz ": 1794313935130,
-  "lei condiciona exercicio da medicina a aprovacao em exame nacional": 1794314786371,
-  "projeto cria credencial digital no gov br para comprovar maioridade em": 1794314818189,
-  "fachin determina arquivamento definitivo do inquerito das fake news no": 1794314945020,
-  "decisao do stf sobre aposentadoria de mulheres pode gerar impacto de r": 1794314957685,
-  "apos 7 anos de pouco resultado stf arquiva inquerito das fake news": 1794315804806,
   "_temas": [
-    {
-      "t": "Arquivamento do Inquérito das Fake News no STF (Após 7 anos de pouco resultado, STF arquiva inquérito das fake news)",
-      "ts": 1794315804806
-    },
-    {
-      "t": "Venda de 47 áreas públicas em Piracicaba (Câmara aprova projeto que permite venda de 47 áreas públicas em Piracicaba)",
-      "ts": 1794315816331
-    },
-    {
-      "t": "Governo aumenta imposto sobre pneus importados para 30% (Governo aumenta imposto para pneus importados de 16% para 30%)",
-      "ts": 1794316719879
-    },
-    {
-      "t": "Governo eleva imposto de importação de pneus (Alíquota de importação de pneus sobe para trinta por cento por decisão do governo)",
-      "ts": 1794318774880
-    },
-    {
-      "t": "Partido lança vaquinha apos fundo eleitoral bilionario (PT faz vaquinha de R$ 7 milhões mesmo após receber R$ 615 milhões do fundo eleitoral)",
-      "ts": 1794318871660
-    },
-    {
-      "t": "Ata do Copom e os gastos do governo (Ata do Copom aponta 4 riscos à inflação e joga pressão sobre gastos do governo) Copom aponta riscos e gastos",
-      "ts": 1794330687569
-    },
-    {
-      "t": "Justiça Federal desiste de penduricalho a magistrados (Justiça Federal desiste de pedir crédito extra para pagar penduricalho a magistrados) Justica desiste de penduricalho a magistrados",
-      "ts": 1794331182445
-    },
-    {
-      "t": "Prorrogação de tributo sobre combustíveis até dezembro (Governo \"tira\" imposto da gasolina e do etanol até dezembro - PORQUE - O Jornalismo que faltava) Governo desonera gasolina e etanol até dezembro",
-      "ts": 1794333344773
-    },
-    {
-      "t": "Presidente do TST defende fim da escala 6x1 (Chefe do TST, “vermelho”, quer fim da 6 X 1 agora) Chefe do TST defende fim da escala 6x1",
-      "ts": 1794333766305
-    },
-    {
-      "t": "Governo federal anuncia aumento de imposto (Absurdamente, Governo Lula aumenta mais um imposto) Governo aumenta mais um imposto",
-      "ts": 1794333776309
-    },
-    {
-      "t": "Prefeitos apontam reflexo financeiro do congelamento do ICMS (Prefeitos pedem socorro e apontam erro do governo ao congelar alíquota do ICMS) Prefeitos criticam congelamento de alíquota do ICMS",
-      "ts": 1794333785871
-    },
-    {
-      "t": "Prefeito corta gastos e contrata show caro (Prefeito decreta contenção de gastos, mas autoriza show de Juliana Bonde por R$ 320 mil) Prefeito corta gastos mas contrata show",
-      "ts": 1794334041832
-    },
     {
       "t": "Senado amplia plano de saúde para ex-familiares (Alcolumbre amplia plano de saúde para familiares de ex-senadores; gastos do Senado superaram R$ 40 milhões) Alcolumbre amplia plano de saude para familiares de ex-senadores",
       "ts": 1794394511090
@@ -136,19 +79,16 @@
     {
       "t": "Senado aprova compra de celulares (Senado aprova contratação de R$ 4,95 milhões para fornecimento de celulares) Senado aprova contrata&ccedil;&atilde;o para fornecimento de celulares",
       "ts": 1794737579656
+    },
+    {
+      "t": "Correios registram prejuízo bilionário (Correios registram prejuízo de R$ 7,5 bilhões até o terceiro trimestre) Correios registram bilionario prejuizo financeiro",
+      "ts": 1794825786371
+    },
+    {
+      "t": "Concentração de ações penais no STF (97% das ações penais que tramitam no STF estão com Alexandre de Moraes) Alexandre de Moraes concentra acoes no STF",
+      "ts": 1794825830162
     }
   ],
-  "camara aprova projeto que permite venda de 47 areas publicas em piraci": 1794315816331,
-  "governo aumenta imposto para pneus importados de 16 para 30": 1794316719879,
-  "aliquota de importacao de pneus sobe para trinta por cento por decisao": 1794318774880,
-  "pt faz vaquinha de r 7 milhoes mesmo apos receber r 615 milhoes do fun": 1794318871660,
-  "ata do copom aponta 4 riscos a inflacao e joga pressao sobre gastos do": 1794330687569,
-  "justica federal desiste de pedir credito extra para pagar penduricalho": 1794331182445,
-  "governo tira imposto da gasolina e do etanol ate dezembro porque o jor": 1794333344773,
-  "chefe do tst vermelho quer fim da 6 x 1 agora": 1794333766305,
-  "absurdamente governo lula aumenta mais um imposto": 1794333776309,
-  "prefeitos pedem socorro e apontam erro do governo ao congelar aliquota": 1794333785871,
-  "prefeito decreta contencao de gastos mas autoriza show de juliana bond": 1794334041832,
   "alcolumbre amplia plano de saude para familiares de ex senadores gasto": 1794394511090,
   "governo articula medida de ajuste nas contas que muda calculo dos piso": 1794394557865,
   "escala 6 1 dino promete decisao do stf ate sexta 13": 1794426639145,
@@ -169,5 +109,7 @@
   "pt protocola projetos para taxar lucros e dividendos com aliquota de 1": 1794661960615,
   "bancada do pt apresenta projeto para taxar super ricos e titulos isent": 1794661986502,
   "ajuste fiscal de fachada mais impostos e pouco corte de gastos": 1794737209190,
-  "senado aprova contratacao de r 4 95 milhoes para fornecimento de celul": 1794737579656
+  "senado aprova contratacao de r 4 95 milhoes para fornecimento de celul": 1794737579656,
+  "correios registram prejuizo de r 7 5 bilhoes ate o terceiro trimestre": 1794825786371,
+  "97 das acoes penais que tramitam no stf estao com alexandre de moraes": 1794825830162
 }

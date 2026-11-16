@@ -1,0 +1,216 @@
+{
+  "id": "J261116-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-16T10:43:52.136Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Concentração de ações penais no STF",
+    "nota": 8,
+    "noticia": {
+      "titulo": "97% das ações penais que tramitam no STF estão com Alexandre de Moraes",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTEhQR0FSN1NpWm9MYVJjcnpfY09FcllJNFVyNndBQmZfZTZsQlRVNTVFTjVrUUo1NFo3OGVRNTBvSGpXczlGSEF2ajMyS0k0NzdESEgwYTVuZ3Y2VUZtcW1XYVI5Q1c1MmJIWjZHZDNqNVRNdjh6ZDFCalZ5VkZzaFVybWYwbXE0RS10cDB2V0IzVVJ5WGF4ME04Y2Y0Q3paRWR5eWhrcnljd0FKcDhEcFpJTzJRUE1HUG8wVA?oc=5",
+      "data": 1794825178000,
+      "veiculo": "Espaço Vital",
+      "chave": "97 das acoes penais que tramitam no stf estao com alexandre de moraes",
+      "id": 4,
+      "nota": 8,
+      "assunto": "Alexandre de Moraes concentra acoes no STF"
+    },
+    "tema_manual": "Instituições e justiça"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O ministro Alexandre de Moraes concentra 96,9% das ações penais sem decisão final no STF, respondendo por 222 dos 229 processos.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Estadão",
+          "Gazeta do Povo",
+          "bntonline.com.br"
+        ]
+      },
+      {
+        "texto": "Moraes concentra 98,6% das execuções penais em tramitação no STF, o equivalente a 212 dos 215 processos em andamento.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Estadão",
+          "Gazeta do Povo",
+          "bntonline.com.br"
+        ]
+      },
+      {
+        "texto": "Moraes é responsável por 17 dos 57 inquéritos em tramitação no STF, cerca de 30% do total, segundo o Estadão e a BnT Online, ou 15 dos 55 inquéritos (27,2%), segundo a Gazeta do Povo.",
+        "status": "DIVERGENTE",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Estadão",
+          "Gazeta do Povo",
+          "bntonline.com.br"
+        ]
+      },
+      {
+        "texto": "O presidente do STF, Edson Fachin, determinou o encerramento do inquérito das fake news.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Estadão",
+          "Gazeta do Povo",
+          "bntonline.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Que os dados absolutos da distribuição de processos sejam imutáveis após atualizações do acervo da Corte.",
+    "falta": "Dados detalhados diretamente do sistema de estatísticas oficiais atualizado do STF (Corte Aberta).",
+    "veredito": "PASSA",
+    "motivo": "Os dados centrais sobre a concentração das ações penais e execuções penais sob a relatoria do ministro Alexandre de Moraes estão confirmados por múltiplos veículos de imprensa com base em dados do STF.",
+    "ajustes": []
+  },
+  "alertas": [
+    "número por extenso no texto escrito (\"noventa\", \"cem\", \"duzentos\"): na tela, nos slides e na legenda use algarismos",
+    "há número DIVERGENTE entre veículos: confira se o texto não usa a versão em disputa"
+  ],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "estadao.com.br",
+      "titulo": "Mesmo com fim do inquérito das fake news, Moraes concentra 97% das ações penais e 30% dos inquéritos - Estadão",
+      "url": "https://www.estadao.com.br/politica/mesmo-com-fim-do-inquerito-das-fake-news-moraes-concentra-97-das-acoes-penais-e-30-dos-inqueritos",
+      "data": "Sun, 15 Nov 2026 08:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "bntonline.com.br",
+      "titulo": "Moraes concentrates 96.9% of criminal actions in STF — BnT Online",
+      "url": "https://bntonline.com.br/en/moraes-concentrates-96-9-of-criminal-actions-in-stf-690307",
+      "data": "Sun, 15 Nov 2026 23:25:51 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "gazetadopovo.com.br",
+      "titulo": "Moraes concentra maioria dos inquéritos no STF",
+      "url": "https://www.gazetadopovo.com.br/republica/moraes-concentra-inqueritos-stf-apos-fim-inquerito-fake-news",
+      "data": "Sun, 15 Nov 2026 21:54:03 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "noticias.stf.jus.br",
+      "titulo": "Supremo Tribunal Federal",
+      "url": "https://noticias.stf.jus.br/postsnoticias/stf-forma-unanimidade-para-afastar-isencao-de-pena-em-crimes-patrimoniais-entre-familiares",
+      "data": "Fri, 13 Nov 2026 10:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "piaui.uol.com.br",
+      "titulo": "Moraes e o fim de uma era - revista piauí",
+      "url": "https://piaui.uol.com.br/web/moraes-stf-inquerito-fake-news",
+      "data": "Thu, 12 Nov 2026 12:41:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "mpf.mp.br",
+      "titulo": "STF derruba isenção de pena em casos de violência patrimonial na família — Ministério Público Federal",
+      "url": "https://www.mpf.mp.br/o-mpf/unidades/procuradoria-geral-da-republica-pgr/noticias/stf-derruba-isencao-de-pena-em-casos-de-violencia-patrimonial-na-familia",
+      "data": "Thu, 12 Nov 2026 23:27:42 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "ancap",
+    "linha_motivo": "O monopólio estatal da justiça concentra todo o poder decisório em uma única mão.",
+    "principio": "Monopólio é privilégio concedido pelo governo e centralização da força.",
+    "divergencia": "Liberais divergem sobre a reforma da justiça estatal versus a eliminação de monopólios jurisdicionais.",
+    "contra": "O Estado precisa centralizar a jurisdição para garantir decisões uniformes e rápidas.",
+    "rebatida": "A concentração extrema mostra que o monopólio elimina qualquer critério de eficiência e justiça.",
+    "evitar": "Propor redistribuição interna de processos como solução para o monopólio.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Um homem só com quase tudo na mão.",
+    "ganchos_alternativos": [
+      "Justiça concentrada é privilégio garantido.",
+      "Todo o poder ao monopólio."
+    ],
+    "legenda": "Segundo o Estadão e a Gazeta do Povo, o ministro Alexandre de Moraes concentra noventa e seis vírgula nove por cento das ações penais sem decisão final no Supremo Tribunal Federal, respondendo por duzentos e vinte e dois dos duzentos e vinte e nove processos, além de noventa e oito vírgula seis por cento das execuções penais. O monopólio estatal da força e da jurisdição dá nisso: um balcão único onde a concorrência não existe e o cidadão vira mero espectador.",
+    "cta": "Manda pro amigo que acha que monopólio estatal funciona.",
+    "story": "Você confia em um sistema onde quase cem por cento dos processos estão com uma única pessoa?",
+    "enquete": [
+      "Sim, confio",
+      "Monopólio falhou"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "Dado que o estado perpetuamente julga em sua própria defesa, ele conseguir desta forma chegar a decisões justas e legítimas seria 'algo milagroso'. — Murray N. Rothbard, A Anatomia do Estado",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados, tom combativo adequado e sem jargões.",
+    "slides": [
+      {
+        "titulo": "O MONOPÓLIO DA JUSTIÇA",
+        "texto": "Quando o poder é concentrado em um só lugar, a justiça deixa de ser cega e vira exclusividade.",
+        "visual": "Balança da justiça quebrada com número grande em destaque."
+      },
+      {
+        "titulo": "96,9% DAS AÇÕES",
+        "texto": "Segundo o Estadão e a Gazeta do Povo, duzentos e vinte e dois dos duzentos e vinte e nove processos penais sem decisão final estão com o ministro Alexandre de Moraes.",
+        "visual": "Gráfico de pizza mostrando a fatia gigantesca concentrada."
+      },
+      {
+        "titulo": "98,6% DAS EXECUÇÕES",
+        "texto": "Na ponta das execuções penais, duzentos e doze dos duzentos e quinze processos em andamento seguem sob a mesma relatoria.",
+        "visual": "Pilha enorme de processos sem fim à vista."
+      },
+      {
+        "titulo": "CENTRALIZAÇÃO TOTAL",
+        "texto": "O sistema que deveria julgar com imparcialidade entrega quase tudo nas mãos de uma única pessoa.",
+        "visual": "Silhueta de uma única autoridade sobre um trono burocrático."
+      },
+      {
+        "titulo": "Manda pro amigo que acha que monopólio estatal funciona.",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "citacaoExibida": "\"Dado que o estado perpetuamente julga em sua própria defesa, ele conseguir desta forma chegar a decisões justas e legítimas seria 'algo milagroso'.\" — Murray N. Rothbard, A Anatomia do Estado"
+  },
+  "telegram": {
+    "message_ids": [
+      165,
+      166
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-16T10:43:52.136Z",
+      "acao": "criado"
+    }
+  ]
+}
