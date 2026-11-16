@@ -1,6 +1,6 @@
 {
   "id": "J261116-2",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-11-16T10:43:52.136Z",
   "formato": "carrossel",
@@ -211,6 +211,31 @@
     {
       "ts": "2026-11-16T10:43:52.136Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-16T17:56:37.804Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-11-16T17:56:49.996Z",
+      "acao": "arte gerada (carrossel, 7 imagem(ns))"
     }
-  ]
+  ],
+  "arte": {
+    "variante": "carrossel",
+    "arquivos": [
+      "pautas/J261116-2-arte/01-capa.png",
+      "pautas/J261116-2-arte/02-fato.png",
+      "pautas/J261116-2-arte/03-fato.png",
+      "pautas/J261116-2-arte/04-fato.png",
+      "pautas/J261116-2-arte/05-fato.png",
+      "pautas/J261116-2-arte/06-principio.png",
+      "pautas/J261116-2-arte/07-cta.png"
+    ],
+    "gerada": "2026-11-16T17:56:49.996Z",
+    "foto": {
+      "credito": "Foto: Pixabay",
+      "url": "https://pixabay.com/photos/figure-of-justice-new-york-city-237109/"
+    }
+  }
 }
