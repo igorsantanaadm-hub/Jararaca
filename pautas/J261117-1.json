@@ -1,0 +1,262 @@
+{
+  "id": "J261117-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-17T10:05:55.740Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Senado aprova limite para créditos tributários",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Senado aprova ajuste fiscal que limita uso de créditos tributários por empresas",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPaVEzaklGQWFBb2p2NlZwdXdNVkhBWkRYZzNjQzdVRndqa3NZME5IM19SV1I3OXo3aTI2dGpCQ2U1bnFXdUEzX1YyckRfSGlURG5PZlAtdWh5Wnc0Z2lza25hTXp1Q3NuVUVyZW9VWlM3aVR6OWNOQlZmUjZsd0dIREcyMG9nQmd6NnNNcV9LM3dNdlQzaDlRYVltSUwwbkFPbGhuWQ?oc=5",
+      "data": 1794876600000,
+      "veiculo": "redeutv.com.br",
+      "chave": "senado aprova ajuste fiscal que limita uso de creditos tributarios por",
+      "id": 82,
+      "nota": 9,
+      "assunto": "Senado aprova ajuste fiscal limitando créditos tributários"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Senado Federal aprovou nesta quinta-feira (12), por 45 votos a 31, o texto-base do projeto de ajuste fiscal que prevê contenção de gastos e mudanças nas regras tributárias.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ],
+        "veiculos": [
+          "g1",
+          "Senado",
+          "Poder360",
+          "congressoemfoco.com.br",
+          "brasildefato.com.br"
+        ]
+      },
+      {
+        "texto": "O projeto autoriza o Executivo a limitar a utilização de créditos tributários para compensar impostos devidos à Receita Federal.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "veiculos": [
+          "g1",
+          "Senado",
+          "CNN Brasil",
+          "congressoemfoco.com.br",
+          "brasildefato.com.br"
+        ]
+      },
+      {
+        "texto": "O Ministério do Planejamento e Orçamento estima que o conjunto de medidas poderá reduzir entre R$ 50 bilhões e R$ 60 bilhões em gastos no orçamento de 2027, enquanto cálculos técnicos apontam impacto entre R$ 45,1 bilhões e R$ 56,1 bilhões.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "Senado",
+          "congressoemfoco.com.br"
+        ]
+      },
+      {
+        "texto": "Os senadores ainda precisam analisar destaques à proposta, com votação prevista para a próxima terça-feira (17).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "veiculos": [
+          "g1",
+          "Senado",
+          "Poder360",
+          "congressoemfoco.com.br",
+          "brasildefato.com.br"
+        ]
+      },
+      {
+        "texto": "Após passar pelo Senado, o projeto será submetido à Câmara dos Deputados.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3,
+          6
+        ],
+        "veiculos": [
+          "Senado",
+          "Poder360",
+          "congressoemfoco.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Projeto de Lei Complementar (PLP) 299/2026 aprovado em texto-base no Senado em 12/11/2026",
+    "consulta_oficial": "PLP 299 2026 Senado Federal votação",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Conferir a votação dos destaques na terça-feira (17) e o posterior envio para a Câmara dos Deputados.",
+    "nao_da_para_afirmar": "Que a medida já esteja em vigor ou que a tramitação legislativa tenha sido totalmente concluída.",
+    "falta": "Texto final consolidado após a votação de todos os destaques e sanção presidencial.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da pauta (aprovação no Senado do ajuste fiscal que limita o uso de créditos tributários) está amplamente confirmado pelas fontes primárias e veículos jornalísticos.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "g1.globo.com",
+      "titulo": "Ajuste fiscal: Senado aprova projeto de R$ 60 bilhões do governo | G1",
+      "url": "https://g1.globo.com/politica/noticia/2026/11/12/senado-federal-aprova-ajuste-fiscal-de-ate-r-60-bilhoes.ghtml",
+      "data": "Thu, 12 Nov 2026 19:05:13 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "congressoemfoco.com.br",
+      "titulo": "Ajuste fiscal: Entenda o que o Senado aprovou e os próximos passos",
+      "url": "https://www.congressoemfoco.com.br/noticia/131572/ajuste-fiscal-entenda-o-que-o-senado-aprovou-e-os-proximos-passos",
+      "data": "Fri, 13 Nov 2026 11:27:27 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Senado aprova texto-base de projeto de ajuste fiscal com previsão de economia de até R$ 60 bilhões — Portal Institucional do Senado Federal",
+      "url": "https://www12.senado.leg.br/institucional/presidencia/destaque-noticia/senado-aprova-texto-base-de-projeto-de-ajuste-fiscal-com-previsao-de-economia-de-ate-r-60-bilhoes",
+      "data": "Fri, 13 Nov 2026 03:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "brasildefato.com.br",
+      "titulo": "Senado aprova texto-base de projeto de ajuste fiscal para diminuir gastos em até R$ 60 bilhões | Brasil de Fato",
+      "url": "https://www.brasildefato.com.br/2026/11/12/senado-aprova-texto-base-de-projeto-de-ajuste-fiscal-para-diminuir-gastos-em-ate-r-60-bilhoes",
+      "data": "Fri, 13 Nov 2026 00:44:39 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "cnnbrasil.com.br",
+      "titulo": "Senado aprova texto-base do ajuste fiscal com limite a cortes do Executivo | CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/politica/senado-aprova-plp-do-ajuste-fiscal",
+      "data": "Fri, 13 Nov 2026 00:05:21 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "poder360.com.br",
+      "titulo": "Senado aprova pacote de ajuste fiscal do governo Lula",
+      "url": "https://www.poder360.com.br/poder-congresso/senado-aprova-pacote-de-ajuste-fiscal-do-governo-lula",
+      "data": "Fri, 13 Nov 2026 00:06:58 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "estadao.com.br",
+      "titulo": "Senado termina de votar ajuste nesta terça sob pressão de empresas para barrar medida; veja qual - Estadão",
+      "url": "https://www.estadao.com.br/economia/senado-termina-de-votar-ajuste-nesta-terca-sob-pressao-de-empresas-para-barrar-medida-veja-qual",
+      "data": "Tue, 17 Nov 2026 08:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 8,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Ajuste fiscal: adiamento de votação dá mais tempo para reflexão, diz Davi — Senado Notícias",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/11/13/ajuste-fiscal-adiamento-de-votacao-da-mais-tempo-para-reflexao-diz-davi",
+      "data": "",
+      "oficial": true
+    }
+  ],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "O foco é demonstrar como o ajuste fiscal via restrição de crédito tributário asfixia a produção e protege a máquina estatal.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o ritmo do corte de gastos estatais frente à sanha arrecadatória.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O Estado aperta o cinto. Com o seu dinheiro.",
+    "ganchos_alternativos": [
+      "A conta do ajuste fiscal chegou. Para você.",
+      "Crédito tributário limitado. Quem paga o pato é o mercado."
+    ],
+    "legenda": "Segundo o g1 e o Senado, o Senado Federal aprovou nesta quinta-feira, por 45 votos a 31, o texto-base do projeto de ajuste fiscal que limita a utilização de créditos tributários para compensar impostos devidos à Receita Federal. O Ministério do Planejamento e Orçamento estima redução entre R$ 50 bilhões e R$ 60 bilhões em gastos no orçamento de 2027.\n\nO governo gasta mal, cria o rombo e decide que a culpa é do crédito que o pagador de impostos tem direito de usar. É a matemática criativa de quem nunca precisa gerar lucro.",
+    "cta": "Manda pro amigo que acha que o Estado sabe economizar.",
+    "story": "Você acha que o governo corta gastos ou corta os seus créditos?",
+    "enquete": [
+      "Corta gastos",
+      "Corta o contribuinte"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados com o manual e o tom exigido.",
+    "slides": [
+      {
+        "titulo": "Ajuste fiscal no papel",
+        "texto": "O Senado aprovou o texto-base que limita o uso de créditos tributários pelas empresas. Arrasta pra ver quem paga a conta.",
+        "visual": "Gráfico com o selo do Senado e o número 45 a 31."
+      },
+      {
+        "titulo": "O buraco é mais embaixo",
+        "texto": "O Ministério do Planejamento e Orçamento estima cortar entre R$ 50 bilhões e R$ 60 bilhões no orçamento de 2027.",
+        "visual": "Cofre público esvaziando com cifrões voando."
+      },
+      {
+        "titulo": "A corda arrebenta no mercado",
+        "texto": "O projeto restringe a compensação de impostos devidos à Receita Federal. O crédito legítimo vira alvo do governo.",
+        "visual": "Tesoura cortando um documento com carimbo fiscal."
+      },
+      {
+        "titulo": "Privilégio garantido",
+        "texto": "O Estado gasta como quer, erra as contas e decide dificultar a vida de quem produz e mantém a economia funcionando.",
+        "visual": "Balança desgovernada pesando para o lado do Estado."
+      },
+      {
+        "titulo": "Manda pro amigo que acha que o Estado sabe economizar.",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "manchete": "",
+    "nota_visual": "",
+    "subtitulo": "",
+    "citacaoExibida": "\"Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...\" — Murray N. Rothbard, A Anatomia do Estado"
+  },
+  "telegram": {
+    "message_ids": [
+      180,
+      181
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-17T10:05:55.740Z",
+      "acao": "criado"
+    }
+  ]
+}

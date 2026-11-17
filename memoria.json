@@ -1,22 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Senado amplia plano de saúde para ex-familiares (Alcolumbre amplia plano de saúde para familiares de ex-senadores; gastos do Senado superaram R$ 40 milhões) Alcolumbre amplia plano de saude para familiares de ex-senadores",
-      "ts": 1794394511090
-    },
-    {
-      "t": "Governo articula mudança nos pisos da saúde (Governo articula medida de ajuste nas contas que muda cálculo dos pisos da saúde e da educação; entenda) Governo muda calculo dos pisos de saude e educacao",
-      "ts": 1794394557865
-    },
-    {
-      "t": "Dino promete decisão sobre escala 6x1 (Escala 6×1: Dino promete decisão do STF até sexta (13)) Dino promete decisão do STF sobre escala 6x1",
-      "ts": 1794426639145
-    },
-    {
-      "t": "Governo envia projeto de ajuste fiscal (Governo vai enviar nesta quarta projeto com medidas de ajuste fiscal de até R$ 60 bi em 2027) Governo envia projeto de ajuste fiscal",
-      "ts": 1794426846284
-    },
-    {
       "t": "Governo propõe elevar corte de benef&iacute;cios fiscais (Governo propõe elevar corte de benefícios fiscais para 20% em 2027) Governo eleva corte de beneficios fiscais",
       "ts": 1794481747971
     },
@@ -87,13 +71,17 @@
     {
       "t": "Concentração de ações penais no STF (97% das ações penais que tramitam no STF estão com Alexandre de Moraes) Alexandre de Moraes concentra acoes no STF",
       "ts": 1794825830162
+    },
+    {
+      "t": "Senado aprova limite para créditos tributários (Senado aprova ajuste fiscal que limita uso de créditos tributários por empresas) Senado aprova ajuste fiscal limitando créditos tributários",
+      "ts": 1794909953664
+    },
+    {
+      "t": "Petrobras recebe novos repasses e subsídios (Petrobras recebe repasse de R$ 1,9 bi e atinge R$ 18 bilhões em subsídios) Petrobras recebe bilhões em subsídios estatais",
+      "ts": 1794910245237
     }
   ],
-  "alcolumbre amplia plano de saude para familiares de ex senadores gasto": 1794394511090,
-  "governo articula medida de ajuste nas contas que muda calculo dos piso": 1794394557865,
-  "escala 6 1 dino promete decisao do stf ate sexta 13": 1794426639145,
   "_barradas": {},
-  "governo vai enviar nesta quarta projeto com medidas de ajuste fiscal d": 1794426846284,
   "governo propoe elevar corte de beneficios fiscais para 20 em 2027": 1794481747971,
   "lindbergh do pt quer mudar meta fiscal para elevar gastos": 1794481816744,
   "governo manda desapropriar predio do jornal estado de minas": 1794514895043,
@@ -111,5 +99,7 @@
   "ajuste fiscal de fachada mais impostos e pouco corte de gastos": 1794737209190,
   "senado aprova contratacao de r 4 95 milhoes para fornecimento de celul": 1794737579656,
   "correios registram prejuizo de r 7 5 bilhoes ate o terceiro trimestre": 1794825786371,
-  "97 das acoes penais que tramitam no stf estao com alexandre de moraes": 1794825830162
+  "97 das acoes penais que tramitam no stf estao com alexandre de moraes": 1794825830162,
+  "senado aprova ajuste fiscal que limita uso de creditos tributarios por": 1794909953664,
+  "petrobras recebe repasse de r 1 9 bi e atinge r 18 bilhoes em subsidio": 1794910245237
 }
