@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-18 — Instalação do Worker (incompleta)
+- Worker no ar em `jararaca.igorsantana-adm.workers.dev` e segredos no GitHub. Mas o TELEGRAM_TOKEN colado no Worker era de **outro bot**: o webhook foi ligado nele, e o bot do Jararaca ficou sem webhook. Estado e próximos passos em `docs/continuar-webhook.md`.
+- **[motor]** `/instalar` e `/desinstalar` agora mostram qual bot (getMe) antes de mexer. O Worker ignora espaço/Enter no fim dos segredos e recusa ROBO_SECRET vazia (ela entrou vazia na 1ª tentativa).
+- Lição: segredo colado em prompt oculto falha calado. Senha aleatória vai por pipe direto para o `wrangler secret put`, sem passar pela tela.
+
 ## 2026-11-18 — Webhook na Cloudflare e agendamento em horário livre (v6.0)
 - **[motor]** Worker em `cloudflare/`: o Telegram entrega o clique, o Worker responde "recebido" na hora, guarda numa fila (Durable Object) e chama o GitHub (`repository_dispatch`). O robô lê a fila do Worker e só confirma no fim, mesma regra da correção do offset.
 - **[motor]** A fila não vai no payload do disparo de propósito: o GitHub guarda só UMA rodada pendente por grupo de concorrência e cancela as outras, então clique dentro do payload se perderia.

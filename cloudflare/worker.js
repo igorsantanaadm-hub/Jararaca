@@ -81,14 +81,17 @@ export default {
     // ---- ligar / desligar o webhook (abre no navegador uma vez)
     if (url.pathname === '/instalar' || url.pathname === '/desinstalar') {
       if (!igual(url.searchParams.get('chave'), env.ROBO_SECRET)) return texto('chave errada', 401);
+      // diz SEMPRE em qual bot está mexendo: um token trocado ligaria o webhook no bot errado (aconteceu na instalação)
+      const eu = await tg(env, 'getMe', {});
+      const bot = eu.ok ? '@' + eu.result.username + ' (' + eu.result.first_name + ')' : '⚠️ token não aceito pelo Telegram: ' + eu.description;
       if (url.pathname === '/desinstalar') {
         const r = await tg(env, 'deleteWebhook', { drop_pending_updates: false });
-        return texto(r.ok ? '✅ webhook desligado. O robô volta a buscar os cliques sozinho — apague o segredo JARARACA_WORKER_URL no GitHub.' : '⚠️ ' + r.description);
+        return texto('Bot: ' + bot + '\n' + (r.ok ? '✅ webhook desligado. O robô volta a buscar os cliques sozinho — apague o segredo JARARACA_WORKER_URL no GitHub.' : '⚠️ ' + r.description));
       }
       const r = await tg(env, 'setWebhook', { url: url.origin + '/telegram', secret_token: String(env.WEBHOOK_SECRET || '').trim(),
         allowed_updates: ['callback_query', 'message'], drop_pending_updates: false, max_connections: 5 });
       const info = await tg(env, 'getWebhookInfo', {});
-      return texto(r.ok ? '✅ webhook ligado: ' + url.origin + '/telegram\nCliques esperando no Telegram: ' + ((info.result || {}).pending_update_count || 0) + ' (chegam aqui em seguida).' : '⚠️ ' + r.description);
+      return texto('Bot: ' + bot + '\n' + (r.ok ? '✅ webhook ligado: ' + url.origin + '/telegram\nCliques esperando no Telegram: ' + ((info.result || {}).pending_update_count || 0) + ' (chegam aqui em seguida).' : '⚠️ ' + r.description));
     }
 
     return texto('🐍 Jararaca: recepção no ar.');
