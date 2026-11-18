@@ -1,5 +1,6 @@
-// 🐍 Leitor de cliques do Jararaca — v2.8 (Fase 2)
-// Acorda de meia em meia hora, lê os cliques pendentes no Telegram e atualiza as pautas.
+// 🐍 Leitor de cliques do Jararaca — v6.0
+// Com o Worker da Cloudflare (cloudflare/LEIAME.md), roda na hora do clique e lê a fila guardada lá.
+// Sem ele, acorda pelo cron do GitHub e lê os cliques pendentes direto no Telegram. Depois, atualiza as pautas.
 // Botões: ✅ Aprovar · ✏️ Ajustar (submenu) · 🗑 Descartar. Nada é publicado.
 // Não depende de nada do diario.js nem de pacotes: só Node puro.
 const fs = require('fs');
@@ -35,7 +36,7 @@ const SUBMENU = id => ({ inline_keyboard: [
 
 // ------------------------------------------------------------------ regras puras (testáveis sem internet)
 function lerCallback(data) {
-  const m = String(data || '').match(/^(ap|aj|de|gc|ca|ft|mc|ma|of|ei|pb|ag|a0|a1|a2|a3)\|(J\d{6}-\d+)$/);
+  const m = String(data || '').match(/^(ap|aj|de|gc|ca|ft|mc|ma|of|ei|pb|ag|ah|a0|a1|a2|a3)\|(J\d{6}-\d+)$/);
   return m ? { acao: m[1], id: m[2] } : null;
 }
 // resposta escrita no Telegram: só vale se for resposta à mensagem em que o robô pediu a instrução
@@ -47,21 +48,36 @@ function lerInstrucaoEscrita(msg) {
   const texto = String(msg.text || '').trim();
   return id && texto ? { id, texto: texto.slice(0, 400) } : null;
 }
-// fila vazia: diz se o motivo é um webhook roubando os cliques ou cliques parados que a leitura não pegou
-function diagnosticoFilaVazia(info) {
-  if (info && info.url) return 'há um webhook ativo neste bot (' + info.url + '): os cliques vão para lá, não para o robô. Apague com deleteWebhook.';
+// horário escrito (v6.0): mesma ideia, mas para a mensagem "🕗 horário para J…"
+function lerHorarioEscrito(msg) {
+  const alvo = msg && msg.reply_to_message;
+  if (!alvo || !/🕗 horário para/.test(String(alvo.text || ''))) return null;
+  const id = (String(alvo.text).match(/J\d{6}-\d+/) || [])[0];
+  const texto = String(msg.text || '').trim();
+  return id && texto ? { id, texto: texto.slice(0, 80) } : null;
+}
+// fila vazia: diz se o motivo é webhook no lugar errado ou cliques parados que a leitura não pegou.
+// Sem Worker, qualquer webhook rouba os cliques; com Worker, o webhook TEM de apontar para ele.
+function diagnosticoFilaVazia(info, worker) {
+  const url = (info && info.url) || '';
+  if (worker) {
+    if (!url) return 'o webhook do Telegram está desligado: os cliques ficam presos no Telegram. Abra ' + worker + '/instalar?chave=… para ligar.';
+    if (url.indexOf(worker) !== 0) return 'o webhook do Telegram aponta para ' + url + ', não para o Worker (' + worker + ').';
+    return null;
+  }
+  if (url) return 'há um webhook ativo neste bot (' + url + '): os cliques vão para lá, não para o robô. Apague com deleteWebhook.';
   if (info && info.pending_update_count > 0) return 'o Telegram diz ter ' + info.pending_update_count + ' clique(s) parado(s), mas a leitura voltou vazia: confira o telegram_offset.json.';
   return null;
 }
 const ATALHOS = { mc: 'curto', ma: 'acido', of: 'formato' };
-const DEPOIS_DE_FECHADA = ['ca', 'ft', 'aj', 'mc', 'ma', 'of', 'ei', 'pb', 'ag', 'a0', 'a1', 'a2', 'a3'];
+const DEPOIS_DE_FECHADA = ['ca', 'ft', 'aj', 'mc', 'ma', 'of', 'ei', 'pb', 'ag', 'ah', 'a0', 'a1', 'a2', 'a3'];
 
 // ------------------------------------------------------------------ agenda (v4.0)
 // Horários fixos, em Brasília. "já passou hoje" vira amanhã sozinho.
 const SLOTS = { a1: { hora: 12, rotulo: '12h' }, a2: { hora: 19, rotulo: '19h' }, a3: { hora: 8, amanha: true, rotulo: 'amanhã 8h' } };
 const AGENDA = id => ({ inline_keyboard: [
   [{ text: '🕛 ' + rotuloSlot('a1'), callback_data: 'a1|' + id }, { text: '🕖 ' + rotuloSlot('a2'), callback_data: 'a2|' + id }],
-  [{ text: '🌅 amanhã 8h', callback_data: 'a3|' + id }],
+  [{ text: '🌅 amanhã 8h', callback_data: 'a3|' + id }, { text: '⌨️ Outro dia/horário', callback_data: 'ah|' + id }],
   [{ text: '✖️ Cancelar agendamento', callback_data: 'a0|' + id }],
   [{ text: '↩️ Voltar', callback_data: 'ca|' + id }]] });
 
@@ -82,6 +98,60 @@ function quandoSlot(codigo, agora = new Date()) {
   return d.toISOString();
 }
 const rotuloSlot = codigo => (SLOTS[codigo] || {}).rotulo || codigo;
+
+// Horário livre (v6.0): entende "19h", "19:30", "hoje 21h", "amanhã 8h", "sex 18h30", "22/11 9h", "22/11/2026 09:00".
+// Sem dia: hoje, ou amanhã se a hora já passou. Dia da semana: a próxima vez que ele cair.
+// Devolve { iso } ou { erro } (o erro vai direto para o Telegram, então é escrito para gente).
+const DIAS = { dom: 0, seg: 1, ter: 2, qua: 3, qui: 4, sex: 5, sab: 6 };
+const MAX_DIAS = 60;
+function interpretarHorario(texto, agora = new Date()) {
+  let t = String(texto || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
+  const p = partesBR(agora);
+  let ano = p.year, mes = p.month, dia = p.day, regra = 'livre';
+  const dm = t.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2}|\d{4}))?\b/);
+  if (dm) {
+    dia = Number(dm[1]); mes = Number(dm[2]);
+    if (dm[3]) ano = Number(dm[3].length === 2 ? '20' + dm[3] : dm[3]);
+    regra = 'data'; t = t.replace(dm[0], ' ');
+  } else if (/\bhoje\b/.test(t)) regra = 'hoje';
+  else if (/\bamanha\b/.test(t)) regra = 'amanha';
+  else {
+    const ds = t.match(/\b(dom|seg|ter|qua|qui|sex|sab)[a-z-]*/);
+    if (ds) { regra = 'semana:' + DIAS[ds[1]]; t = t.replace(ds[0], ' '); }
+  }
+  const hm = t.match(/\b(\d{1,2})\s*(?:h|:)\s*(\d{2})?\b/);
+  if (!hm) return { erro: 'não achei a hora. Escreva com "h" ou ":", por exemplo "19h", "18h30" ou "sex 9:15".' };
+  const hora = Number(hm[1]), min = Number(hm[2] || 0);
+  if (hora > 23 || min > 59) return { erro: 'hora inválida: ' + hm[0].trim() };
+  const em = (a, m, d) => new Date(Date.UTC(a, m - 1, d, hora + 3, min, 0));   // Brasília = UTC-3 o ano todo
+  let d = em(ano, mes, dia);
+  if (regra === 'data') {
+    const chk = new Date(Date.UTC(ano, mes - 1, dia));
+    if (chk.getUTCMonth() !== mes - 1 || chk.getUTCDate() !== dia) return { erro: 'data inválida: ' + dm[0] };
+  }
+  if (regra === 'amanha') d = new Date(d.getTime() + 86400000);
+  if (regra === 'livre' && d <= agora) d = new Date(d.getTime() + 86400000);
+  if (regra.startsWith('semana:')) {
+    const alvo = Number(regra.split(':')[1]);
+    const hojeSemana = new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay();
+    let mais = (alvo - hojeSemana + 7) % 7;
+    if (mais === 0 && d <= agora) mais = 7;
+    d = new Date(d.getTime() + mais * 86400000);
+  }
+  if (d.getTime() <= agora.getTime() + 60000) return { erro: 'esse horário já passou (' + horaBRde(d.toISOString()) + ').' };
+  if (d.getTime() > agora.getTime() + MAX_DIAS * 86400000) return { erro: 'só dá para agendar até ' + MAX_DIAS + ' dias à frente.' };
+  return { iso: d.toISOString() };
+}
+// grava o agendamento na pauta (usado pelos botões fixos e pelo horário escrito)
+function agendar(pauta, iso) {
+  pauta.agendado = iso;
+  pauta.historico.push({ ts: new Date().toISOString(), acao: 'agendado para ' + iso });
+  return { salvar: true, botoes: 'pronta',
+    mensagem: '🕗 ' + pauta.id + ' agendada para ' + diaHoraBR(iso) + '. Publica sozinha nesse horário. Para desistir: Agendar → Cancelar.' };
+}
+const diaHoraBR = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+// pauta pronta para ir ao ar? (aprovada e com arte) — devolve o motivo se não estiver
+const naoPronta = p => !aprovada(p) ? 'aprove a pauta primeiro' : (!p.arte ? 'a arte ainda não ficou pronta — espere a próxima rodada' : null);
 const horaBRde = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 const PRONTA = id => ({ inline_keyboard: [
   [{ text: '📤 Publicar agora', callback_data: 'pb|' + id }, { text: '🕗 Agendar', callback_data: 'ag|' + id }],
@@ -89,7 +159,7 @@ const PRONTA = id => ({ inline_keyboard: [
 // mensagem que acompanha os botões Publicar/Agendar: mostra a legenda exata que vai para o Instagram
 const textoPronta = (id, legenda) => ('📤 ' + id + ' — publicar no Instagram?\n\n✍️ LEGENDA (vai do jeito que está aqui):\n\n'
   + (String(legenda || '').trim() || '⚠️ legenda vazia — a publicação vai ser recusada')).slice(0, 4000);
-const aprovada = p =>p.status === 'aprovado' || p.status === 'aprovado_com_alertas';
+const aprovada = p => p.status === 'aprovado' || p.status === 'aprovado_com_alertas';
 const fechada = p => aprovada(p) || p.status === 'descartado' || p.status === 'publicado';
 
 // Aplica um clique à pauta e diz o que fazer no Telegram (sem internet aqui dentro):
@@ -125,21 +195,19 @@ function aplicarAcao(pauta, acao, hora, agora = new Date()) {
       + (tinhaArte ? ' — regenerando' : '') };
   }
   // ---- publicação (v4.0): nada vai ao ar sem este clique
-  if (acao === 'pb' || acao === 'ag' || acao === 'a0' || SLOTS[acao]) {
-    if (!aprovada(pauta)) return { resposta: 'aprove a pauta primeiro' };
-    if (!pauta.arte) return { resposta: 'a arte ainda não ficou pronta — espere a próxima rodada' };
+  if (acao === 'pb' || acao === 'ag' || acao === 'ah' || acao === 'a0' || SLOTS[acao]) {
+    const motivo = naoPronta(pauta);
+    if (motivo) return { resposta: motivo };
     if (acao === 'pb') return { publicar: true, resposta: 'publicando no Instagram… o resultado chega aqui' };
     if (acao === 'ag') return { botoes: 'agenda', resposta: 'escolha o horário' };
+    if (acao === 'ah') return { pedirHorario: true, resposta: 'responda a próxima mensagem com o dia e a hora' };
     if (acao === 'a0') {
       if (!pauta.agendado) return { botoes: 'pronta', resposta: 'não havia agendamento' };
       delete pauta.agendado;
       marca('agendamento cancelado');
       return { salvar: true, botoes: 'pronta', resposta: 'agendamento cancelado' };
     }
-    pauta.agendado = quandoSlot(acao, agora);
-    marca('agendado para ' + pauta.agendado);
-    return { salvar: true, botoes: 'pronta',
-      mensagem: '🕗 ' + pauta.id + ' agendada para ' + horaBRde(pauta.agendado) + '. Publica sozinha nesse horário (até 30 min de folga). Para desistir, Agendar → Cancelar.' };
+    return agendar(pauta, quandoSlot(acao, agora));
   }
   if (ATALHOS[acao]) {
     if (pauta.status === 'descartado') return { resposta: 'pauta descartada — nada a reescrever' };
@@ -207,6 +275,7 @@ async function publicarPauta(pauta, agendada) {
     delete pauta.agendado; delete pauta.falhas_publicacao;
     pauta.historico.push({ ts: new Date().toISOString(), acao: 'publicado no Instagram (' + r.id + ')' });
     salvarPauta(pauta);
+    await avisarAgenda(pauta.id, null);
     await tg('sendMessage', { chat_id: dono, link_preview_options: { is_disabled: true },
       text: ['🚀 ' + pauta.id + ' no ar' + (agendada ? ' (agendada)' : '') + '!',
         '📷 Instagram: ' + (r.permalink || '(sem link devolvido pela Meta)'),
@@ -220,6 +289,8 @@ async function publicarPauta(pauta, agendada) {
     const desiste = agendada && falhas >= 3;
     if (desiste) delete pauta.agendado;
     salvarPauta(pauta);
+    // com o Worker, a nova tentativa da agendada vem 20 min depois (sem ele, na próxima rodada do cron)
+    if (agendada) await avisarAgenda(pauta.id, desiste ? null : new Date(Date.now() + 20 * 60000).toISOString());
     log('publicação falhou (' + falhas + '): ' + e.message);
     await tg('sendMessage', { chat_id: dono, text: '⚠️ ' + pauta.id + ': não consegui publicar (' + String(e.message).slice(0, 220) + ').'
       + (desiste ? '\n\nDesisti depois de 3 tentativas e tirei do agendamento. A pauta continua aprovada: use 📤 Publicar agora quando resolver.' : '\nA pauta continua aprovada — dá para tentar de novo.'),
@@ -324,6 +395,30 @@ async function tgForm(metodo, form) {
   }
 }
 
+// ------------------------------------------------------------------ Worker na Cloudflare (v6.0)
+// Com JARARACA_WORKER_URL definido, o Telegram entrega os cliques ao Worker (webhook), que guarda
+// numa fila e chama este robô na hora. Sem ele, o robô volta ao jeito antigo (getUpdates de hora em hora).
+const WORKER = String(process.env.JARARACA_WORKER_URL || '').replace(/\/+$/, '');
+async function worker(caminho, corpo) {
+  for (let t = 1; t <= 3; t++) {
+    try {
+      const r = await fetch(WORKER + '/robo' + caminho, {
+        method: corpo ? 'POST' : 'GET',
+        headers: { authorization: 'Bearer ' + segredo('JARARACA_WORKER_SECRET'), 'content-type': 'application/json' },
+        body: corpo ? JSON.stringify(corpo) : undefined });
+      const j = await r.json();
+      if (j.ok) return j;
+      throw new Error(j.erro || ('HTTP ' + r.status));
+    } catch (e) { if (t === 3) { log('Worker ' + caminho + ' falhou: ' + e.message); return { ok: false, description: e.message }; } await new Promise(x => setTimeout(x, 2000 * t)); }
+  }
+}
+// o despertador do Worker publica no minuto marcado; sem Worker, quem cuida é o cron
+async function avisarAgenda(id, quando) {
+  if (!WORKER) return;
+  const r = await worker('/agenda', { id, quando });
+  if (!r.ok) log('⚠️ o Worker não guardou o horário de ' + id + ' — fica para a rodada de segurança do GitHub');
+}
+
 // ------------------------------------------------------------------ Telegram
 async function tg(metodo, corpo) {
   for (let t = 1; t <= 3; t++) {
@@ -347,18 +442,20 @@ async function principal() {
   // Pedir "a partir do offset X" apaga todo clique com número menor que X — e em 16/11/2026 o Telegram
   // recomeçou a numeração abaixo do offset salvo, então cada rodada apagava os cliques sem ler.
   // A confirmação (que apaga) só acontece no fim, com o maior número realmente processado.
+  // Com o Worker (v6.0), a fila fica nele e vale a mesma regra: lê tudo, confirma só no fim.
   const PEDIDO = { timeout: 0, allowed_updates: ['callback_query', 'message'] };
-  const j = await tg('getUpdates', PEDIDO);
+  const j = WORKER ? await worker('/fila') : await tg('getUpdates', PEDIDO);
+  const fonte = WORKER ? 'o Worker' : 'o Telegram';
   // leitura recusada não pode passar por "nenhum clique": o job fica vermelho e o GitHub manda e-mail
-  if (!j || !j.ok) throw new Error('o Telegram recusou a leitura dos cliques: ' + ((j && j.description) || 'sem resposta depois de 3 tentativas'));
+  if (!j || !j.ok) throw new Error(fonte + ' recusou a leitura dos cliques: ' + ((j && j.description) || 'sem resposta depois de 3 tentativas'));
   const ups = j.result || [];
   if (!ups.length) {
-    // fila vazia: confere com o Telegram se há webhook ou cliques parados que a leitura não pegou
+    // fila vazia: confere com o Telegram se o webhook está onde devia e se há cliques parados
     const w = await tg('getWebhookInfo', {});
     const info = (w && w.result) || {};
-    log('fila vazia · webhook: ' + (info.url || 'nenhum') + ' · pendentes no Telegram: ' + (info.pending_update_count || 0)
+    log('fila vazia (' + fonte + ') · webhook: ' + (info.url || 'nenhum') + ' · pendentes no Telegram: ' + (info.pending_update_count || 0)
       + (info.last_error_message ? ' · último erro: ' + info.last_error_message : ''));
-    const problema = diagnosticoFilaVazia(info);
+    const problema = diagnosticoFilaVazia(info, WORKER);
     if (problema) throw new Error(problema);
   }
   let offset = 0;
@@ -373,6 +470,9 @@ async function principal() {
     // instrução escrita (resposta à mensagem em que o robô pediu)
     if (u.message) {
       if (String(u.message.from && u.message.from.id) !== dono) continue;
+      // horário escrito (v6.0): resposta ao "🕗 horário para J…"
+      const hor = lerHorarioEscrito(u.message);
+      if (hor) { await aplicarHorarioEscrito(hor, dono); continue; }
       const esc = lerInstrucaoEscrita(u.message);
       if (!esc) continue;   // qualquer outra mensagem no chat é ignorada de propósito
       const pauta = lerPauta(esc.id);
@@ -388,9 +488,15 @@ async function principal() {
     if (String(q.from && q.from.id) !== dono) { log('clique de desconhecido ignorado'); await tg('answerCallbackQuery', { callback_query_id: q.id }); continue; }
     const cb = lerCallback(q.data);
     const pauta = cb && lerPauta(cb.id);
+    const antes = pauta ? pauta.agendado || null : null;
     const r = aplicarAcao(pauta, cb ? cb.acao : '?', horaBR());
     if (r.salvar) salvarPauta(pauta);
+    if (pauta && (pauta.agendado || null) !== antes) await avisarAgenda(pauta.id, pauta.agendado || null);
     await tg('answerCallbackQuery', { callback_query_id: q.id, text: String(r.resposta || 'feito ✅').slice(0, 190) });
+    // com o Worker, o "recebido" já foi mostrado na hora e este aviso chega tarde demais para aparecer:
+    // quando ele é a única resposta do clique (sem botão novo nem mensagem), vira mensagem no chat
+    if (WORKER && r.resposta && !r.botoes && !r.mensagem)
+      await tg('sendMessage', { chat_id: dono, text: 'ℹ️ ' + (cb ? cb.id + ': ' : '') + r.resposta });
     const msgId = q.message ? q.message.message_id
       : pauta && pauta.telegram && (pauta.telegram.message_ids || []).slice(-1)[0];
     if (msgId && r.botoes) {
@@ -407,6 +513,12 @@ async function principal() {
         text: '⌨️ instrução para ' + cb.id + '\n\nResponda ESTA mensagem dizendo o que mudar. Ex.: "tira o deboche do 2º slide", "começa pelo número", "fala do agricultor que paga a conta".\n\nOs fatos e as fontes não mudam — só o texto.',
         reply_markup: { force_reply: true, input_field_placeholder: 'o que mudar em ' + cb.id } });
     }
+    // pediu horário livre (v6.0): mesmo esquema da instrução escrita
+    if (r.pedirHorario) {
+      await tg('sendMessage', { chat_id: dono,
+        text: '🕗 horário para ' + cb.id + '\n\nResponda ESTA mensagem com o dia e a hora. Ex.: "19h30", "amanhã 8h", "sex 18h", "22/11 9h15".\n\nSem dia, vale hoje (ou amanhã, se a hora já passou). Horário de Brasília, até ' + MAX_DIAS + ' dias à frente.',
+        reply_markup: { force_reply: true, input_field_placeholder: 'quando publicar ' + cb.id } });
+    }
     // reescrita com IA (v2.9)
     if (r.reescrita) await reescreverPauta(pauta, r.reescrita.atalho);
     // publicar agora (v4.0)
@@ -418,12 +530,33 @@ async function principal() {
   // só confirma os cliques DEPOIS de processar tudo: se o job cair no meio, eles voltam na próxima rodada.
   // O arquivo de offset fica só como registro do último clique lido; a leitura não depende mais dele.
   fs.writeFileSync(ARQ_OFFSET, JSON.stringify({ offset }) + '\n');
-  const conf = await tg('getUpdates', { offset: offset + 1, limit: 1, timeout: 0, allowed_updates: PEDIDO.allowed_updates });
-  if (!conf || !conf.ok) throw new Error('cliques processados, mas o Telegram não aceitou a confirmação: eles voltam na próxima rodada');
+  const conf = WORKER ? await worker('/fila/confirmar', { ate: offset })
+    : await tg('getUpdates', { offset: offset + 1, limit: 1, timeout: 0, allowed_updates: PEDIDO.allowed_updates });
+  if (!conf || !conf.ok) throw new Error('cliques processados, mas ' + fonte + ' não aceitou a confirmação: eles voltam na próxima rodada');
   log('pronto.');
+}
+
+// resposta ao "🕗 horário para J…": entende o texto, confere a pauta e agenda
+async function aplicarHorarioEscrito(hor, dono) {
+  const pauta = lerPauta(hor.id);
+  const motivo = !pauta ? 'não achei a pauta no repositório' : (pauta.status === 'publicado' ? 'já está publicada' : naoPronta(pauta));
+  if (motivo) { await tg('sendMessage', { chat_id: dono, text: '⚠️ ' + hor.id + ': ' + motivo + '.' }); return; }
+  const h = interpretarHorario(hor.texto);
+  if (h.erro) {
+    // devolve o pedido para a pessoa tentar de novo sem precisar voltar aos botões
+    await tg('sendMessage', { chat_id: dono, text: '🕗 horário para ' + hor.id + '\n\n⚠️ "' + hor.texto + '": ' + h.erro + '\n\nResponda ESTA mensagem de novo.',
+      reply_markup: { force_reply: true, input_field_placeholder: 'quando publicar ' + hor.id } });
+    log('horário escrito recusado em ' + hor.id + ': ' + hor.texto);
+    return;
+  }
+  const r = agendar(pauta, h.iso);
+  salvarPauta(pauta);
+  await avisarAgenda(pauta.id, pauta.agendado);
+  await tg('sendMessage', { chat_id: dono, text: r.mensagem, reply_markup: PRONTA(pauta.id) });
+  log('horário escrito em ' + hor.id + ': "' + hor.texto + '" → ' + h.iso);
 }
 
 if (require.main === module) {
   principal().catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { lerCallback, lerInstrucaoEscrita, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };
+module.exports = { lerCallback, lerInstrucaoEscrita, lerHorarioEscrito, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };

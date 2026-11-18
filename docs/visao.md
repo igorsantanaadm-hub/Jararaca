@@ -52,7 +52,7 @@ Entre o clique e a ação passam no máximo 30 minutos: o robô acorda de meia e
 | Reel narrado (telas 9:16 + voz Kokoro) | gerado; publicar depende do motor |
 | Motor compartilhado com o robô Sabia Não? | na branch `motor-piloto` |
 | Desempenho por variante | depois de uns 15 posts |
-| Webhook do Telegram na Cloudflare | quando os minutos apertarem |
+| Webhook do Telegram na Cloudflare + agendamento em horário livre | código pronto (v6.0); instalar seguindo `cloudflare/LEIAME.md` |
 | YouTube Shorts, Threads, TikTok | depois do Reel no ar |
 
 ## O limite que aperta

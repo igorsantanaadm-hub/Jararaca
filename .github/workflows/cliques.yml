@@ -8,6 +8,10 @@ on:
     - cron: '3,33 0-1 * * *'     # 21h03 às 22h33
     - cron: '3 2 * * *'          # 23h03
   workflow_dispatch:              # botão "Run workflow" para testar na hora
+  repository_dispatch:            # v6.0: o Worker da Cloudflare chama na hora do clique ou do agendamento
+    types: [telegram, agendada]
+  # Com o Worker ligado, o cron acima vira só rede de segurança (arte que falhou, clique que o
+  # disparo não entregou). Dá para espaçar depois que o Worker estiver estável.
 
 permissions:
   contents: write                 # para salvar as pautas atualizadas e o offset
@@ -44,6 +48,8 @@ jobs:
           JARARACA_PAT: ${{ secrets.JARARACA_PAT }}       # sobe o JPEG para o repo público de mídia
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          JARARACA_WORKER_URL: ${{ secrets.JARARACA_WORKER_URL }}       # v6.0: vazio = jeito antigo (getUpdates)
+          JARARACA_WORKER_SECRET: ${{ secrets.JARARACA_WORKER_SECRET }}
         run: node robo/cliques.js
 
       - name: Salvar pautas e offset

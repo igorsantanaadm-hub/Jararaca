@@ -1,0 +1,86 @@
+# Recepção do Jararaca na Cloudflare (v6.0)
+
+O Telegram entrega cada clique a este Worker na hora. Ele responde "⏳ recebido", guarda o clique e manda o
+GitHub rodar o robô **na hora**. Também é o despertador dos agendamentos: no minuto marcado, chama o GitHub
+para publicar. O trabalho pesado (arte, IA, publicação) continua no GitHub.
+
+Tudo no plano grátis da Cloudflare (Workers + Durable Objects com SQLite). Uso esperado: algumas dezenas de
+chamadas por dia, contra um limite de 100 mil.
+
+## Instalar (uma vez, ~15 min)
+
+Precisa do Node instalado (o mesmo que roda o robô). Comandos no PowerShell, dentro da pasta do repositório.
+
+**1. Conta na Cloudflare.** Crie em <https://dash.cloudflare.com/sign-up> (grátis, sem cartão). Abra
+*Workers & Pages* uma vez para a Cloudflare criar o seu endereço `….workers.dev`.
+
+**2. Token do GitHub para o Worker chamar o robô.** Em GitHub → Settings → Developer settings →
+Fine-grained tokens → *Generate new token*:
+- Repository access: **Only select repositories → Jararaca**
+- Permissions → Repository → **Contents: Read and write** (é o que o GitHub exige para `repository_dispatch`)
+- Expiração: a maior que aceitar. Anote a data: quando vencer, os cliques param de chamar o robô na hora
+  (a rodada de segurança do cron continua).
+
+**3. Duas senhas aleatórias.** Rode duas vezes e anote cada resultado:
+```powershell
+[guid]::NewGuid().ToString('N')
+```
+A primeira é a `ROBO_SECRET` (o robô usa para falar com o Worker). A segunda é a `WEBHOOK_SECRET` (o Telegram
+usa para provar que é ele).
+
+**4. Publicar o Worker e guardar os segredos.**
+```powershell
+cd cloudflare
+npx wrangler login
+npx wrangler deploy
+```
+O `deploy` mostra o endereço, algo como `https://jararaca.SEU-NOME.workers.dev`. Anote. Depois, um por vez
+(cada comando pede o valor; cole e dê Enter):
+```powershell
+npx wrangler secret put TELEGRAM_TOKEN
+npx wrangler secret put TELEGRAM_CHAT_ID
+npx wrangler secret put GITHUB_TOKEN
+npx wrangler secret put ROBO_SECRET
+npx wrangler secret put WEBHOOK_SECRET
+```
+`TELEGRAM_TOKEN` e `TELEGRAM_CHAT_ID` são os mesmos que já estão nos segredos do GitHub.
+
+**5. Avisar o robô (segredos do GitHub).** Em Jararaca → Settings → Secrets and variables → Actions →
+*New repository secret*:
+- `JARARACA_WORKER_URL` = o endereço do passo 4 (sem barra no fim)
+- `JARARACA_WORKER_SECRET` = a `ROBO_SECRET`
+
+**6. Ligar o webhook — logo em seguida ao passo 5.** Abra no navegador:
+```
+https://jararaca.SEU-NOME.workers.dev/instalar?chave=ROBO_SECRET
+```
+Tem de aparecer **✅ webhook ligado**. Cliques que estavam esperando no Telegram chegam em seguida.
+Entre o passo 5 e o 6, uma rodada do robô pode ficar vermelha avisando que o webhook está desligado — é
+esperado, e some quando o 6 for feito.
+
+**7. Testar.** Aperte qualquer botão de uma pauta. O "⏳ recebido" aparece na hora, e na aba Actions surge
+uma rodada *Jararaca Cliques* com o evento `repository_dispatch`. A resposta do robô chega em 1 a 2 min.
+
+## Desligar (voltar ao jeito antigo)
+
+1. Abra `https://jararaca.SEU-NOME.workers.dev/desinstalar?chave=ROBO_SECRET`
+2. Apague o segredo `JARARACA_WORKER_URL` no GitHub.
+
+O robô volta a buscar os cliques sozinho a cada rodada do cron. Nada se perde.
+
+## Como funciona
+
+| Rota | Quem chama | Para quê |
+|---|---|---|
+| `POST /telegram` | Telegram | entrega o clique (confere a `WEBHOOK_SECRET`) |
+| `GET /robo/fila` | robô | lê os cliques guardados |
+| `POST /robo/fila/confirmar` | robô | apaga da fila o que já processou (só no fim da rodada) |
+| `POST /robo/agenda` | robô | marca ou desmarca o horário de uma pauta |
+| `GET /robo/agenda` | você/robô | mostra a agenda e o despertador (precisa do cabeçalho com a `ROBO_SECRET`) |
+| `/instalar`, `/desinstalar` | você | liga/desliga o webhook |
+
+- A fila e a agenda ficam num Durable Object (`Central`): o que foi gravado aparece na leitura seguinte,
+  sem atraso. O despertador (`alarm`) toca no horário mais cedo da agenda e chama o GitHub com `agendada`.
+- Se o GitHub não atender, o clique fica na fila e o despertador tenta de novo em 2 min.
+- O cron do GitHub continua como rede de segurança e não busca mais cliques no Telegram: lê a fila do Worker.
+- Logs: painel da Cloudflare → Workers → jararaca → Logs, ou `npx wrangler tail` dentro de `cloudflare/`.

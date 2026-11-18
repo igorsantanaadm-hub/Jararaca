@@ -174,6 +174,56 @@ t2('agenda: horário que já passou vira amanhã; cancelar limpa', () => {
   assert.ok(!p.agendado && r.salvar && /cancelado/.test(r.resposta));
 });
 
+// ---- v6.0: horário livre e Worker
+t2('horário livre: entende os jeitos comuns de escrever', () => {
+  const { interpretarHorario: ih } = require('./cliques');
+  const qua15h = new Date('2026-11-18T18:00:00Z');            // quarta 18/11/2026 15:00 em Brasília
+  const iso = (s) => ih(s, qua15h).iso;
+  assert.strictEqual(iso('19h'), '2026-11-18T22:00:00.000Z', 'sem dia e ainda vem: hoje');
+  assert.strictEqual(iso('19:30'), '2026-11-18T22:30:00.000Z');
+  assert.strictEqual(iso('9h'), '2026-11-19T12:00:00.000Z', 'sem dia e já passou: amanhã');
+  assert.strictEqual(iso('amanhã 8h'), '2026-11-19T11:00:00.000Z');
+  assert.strictEqual(iso('Amanha às 8h15'), '2026-11-19T11:15:00.000Z');
+  assert.strictEqual(iso('hoje 21h'), '2026-11-19T00:00:00.000Z', '21h de Brasília = 0h UTC do dia seguinte');
+  assert.strictEqual(iso('sex 18h30'), '2026-11-20T21:30:00.000Z');
+  assert.strictEqual(iso('sexta-feira às 9h'), '2026-11-20T12:00:00.000Z');
+  assert.strictEqual(iso('qua 10h'), '2026-11-25T13:00:00.000Z', 'hoje é quarta e 10h já passou: a próxima');
+  assert.strictEqual(iso('qua 16h'), '2026-11-18T19:00:00.000Z', 'hoje é quarta e 16h ainda vem: hoje');
+  assert.strictEqual(iso('22/11 9h'), '2026-11-22T12:00:00.000Z');
+  assert.strictEqual(iso('01/12/2026 09:05'), '2026-12-01T12:05:00.000Z');
+  assert.strictEqual(iso('1/1/27 8h'), '2027-01-01T11:00:00.000Z');
+});
+t2('horário livre: recusa o que não dá, com explicação', () => {
+  const { interpretarHorario: ih } = require('./cliques');
+  const qua15h = new Date('2026-11-18T18:00:00Z');
+  const erro = (s) => ih(s, qua15h).erro || '';
+  assert.ok(/não achei a hora/.test(erro('amanhã')));
+  assert.ok(/não achei a hora/.test(erro('sexta de manhã')));
+  assert.ok(/já passou/.test(erro('hoje 10h')));
+  assert.ok(/já passou/.test(erro('10/11 9h')));
+  assert.ok(/inválida/.test(erro('31/11 9h')));
+  assert.ok(/inválida/.test(erro('25h')));
+  assert.ok(/60 dias/.test(erro('20/03/2027 9h')));
+});
+t2('horário livre: botão pede o texto e só vale respondendo ao pedido', () => {
+  const { aplicarAcao: aa, lerCallback: lc, lerHorarioEscrito: lh } = require('./cliques');
+  assert.deepStrictEqual(lc('ah|J261118-1'), { acao: 'ah', id: 'J261118-1' });
+  assert.ok(/aprove/.test(aa(nova(), 'ah', '12:00').resposta));
+  assert.ok(aa(nova({ status: 'aprovado', arte: { arquivos: ['a.png'] } }), 'ah', '12:00').pedirHorario);
+  const pedido = { text: '🕗 horário para J261118-1\n\nResponda ESTA mensagem com o dia e a hora.' };
+  assert.deepStrictEqual(lh({ text: 'sex 18h', reply_to_message: pedido }), { id: 'J261118-1', texto: 'sex 18h' });
+  assert.strictEqual(lh({ text: 'sex 18h' }), null);
+  assert.strictEqual(lh({ text: 'sex 18h', reply_to_message: { text: '⌨️ instrução para J261118-1' } }), null);
+});
+t2('Worker: webhook tem de apontar para ele; sem Worker, webhook é intruso', () => {
+  const { diagnosticoFilaVazia: d } = require('./cliques');
+  const w = 'https://jararaca.conta.workers.dev';
+  assert.strictEqual(d({ url: w + '/telegram' }, w), null);
+  assert.ok(/desligado/.test(d({ url: '' }, w)));
+  assert.ok(/não para o Worker/.test(d({ url: 'https://outro.dev/x' }, w)));
+  assert.ok(/webhook ativo/.test(d({ url: w + '/telegram' }, '')));
+});
+
 t2('publicado: a pauta congela, só o Voltar responde', () => {
   const { aplicarAcao: aa } = require('./cliques');
   const p = nova({ status: 'publicado', arte: { arquivos: ['a.png'] } });

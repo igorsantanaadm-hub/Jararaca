@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-18 — Webhook na Cloudflare e agendamento em horário livre (v6.0)
+- **[motor]** Worker em `cloudflare/`: o Telegram entrega o clique, o Worker responde "recebido" na hora, guarda numa fila (Durable Object) e chama o GitHub (`repository_dispatch`). O robô lê a fila do Worker e só confirma no fim, mesma regra da correção do offset.
+- **[motor]** A fila não vai no payload do disparo de propósito: o GitHub guarda só UMA rodada pendente por grupo de concorrência e cancela as outras, então clique dentro do payload se perderia.
+- Agenda: o Worker guarda os horários e tem um despertador (alarm) que chama o GitHub no minuto marcado. Botão ⌨️ Outro dia/horário aceita "19h30", "amanhã 8h", "sex 18h", "22/11 9h" (até 60 dias).
+- Sem os segredos `JARARACA_WORKER_*`, o robô segue no jeito antigo: o código pode subir antes da instalação. Avisos que antes só piscavam no botão viram mensagem (o "recebido" já ocupou o lugar).
+
 ## 2026-11-18 — Legenda na mensagem de publicar
 - A mensagem com 📤 Publicar agora / 🕗 Agendar agora traz a legenda inteira (`legendaFinal`), exatamente como vai para o Instagram. Antes só dizia que ela "ia junto".
 - Agendamento continua com 3 horários fixos (12h, 19h, amanhã 8h) e cai na rodada de cliques seguinte, que hoje roda de hora em hora.
