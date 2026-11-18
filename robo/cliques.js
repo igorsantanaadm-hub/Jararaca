@@ -47,6 +47,12 @@ function lerInstrucaoEscrita(msg) {
   const texto = String(msg.text || '').trim();
   return id && texto ? { id, texto: texto.slice(0, 400) } : null;
 }
+// fila vazia: diz se o motivo é um webhook roubando os cliques ou cliques parados que a leitura não pegou
+function diagnosticoFilaVazia(info) {
+  if (info && info.url) return 'há um webhook ativo neste bot (' + info.url + '): os cliques vão para lá, não para o robô. Apague com deleteWebhook.';
+  if (info && info.pending_update_count > 0) return 'o Telegram diz ter ' + info.pending_update_count + ' clique(s) parado(s), mas a leitura voltou vazia: confira o telegram_offset.json.';
+  return null;
+}
 const ATALHOS = { mc: 'curto', ma: 'acido', of: 'formato' };
 const DEPOIS_DE_FECHADA = ['ca', 'ft', 'aj', 'mc', 'ma', 'of', 'ei', 'pb', 'ag', 'a0', 'a1', 'a2', 'a3'];
 
@@ -327,7 +333,7 @@ async function tg(metodo, corpo) {
       // de 30 min — o Telegram só aceita na hora) são esperados: segue sem insistir
       if (/not modified|query is too old|query ID is invalid/i.test(j.description || '')) return j;
       throw new Error(j.description || ('HTTP ' + r.status));
-    } catch (e) { if (t === 3) { log('Telegram ' + metodo + ' falhou: ' + e.message); return { ok: false }; } await new Promise(x => setTimeout(x, 2000 * t)); }
+    } catch (e) { if (t === 3) { log('Telegram ' + metodo + ' falhou: ' + e.message); return { ok: false, description: e.message }; } await new Promise(x => setTimeout(x, 2000 * t)); }
   }
 }
 
@@ -335,8 +341,28 @@ async function tg(metodo, corpo) {
 async function principal() {
   let offset = 0;
   try { offset = JSON.parse(fs.readFileSync(ARQ_OFFSET, 'utf8')).offset || 0; } catch (e) {}
-  const j = await tg('getUpdates', { offset: offset + 1, timeout: 0, allowed_updates: ['callback_query', 'message'] });
-  const ups = (j && j.result) || [];
+  const PEDIDO = { timeout: 0, allowed_updates: ['callback_query', 'message'] };
+  let j = await tg('getUpdates', Object.assign({ offset: offset + 1 }, PEDIDO));
+  // leitura recusada não pode passar por "nenhum clique": o job fica vermelho e o GitHub manda e-mail
+  if (!j || !j.ok) throw new Error('o Telegram recusou a leitura dos cliques: ' + ((j && j.description) || 'sem resposta depois de 3 tentativas'));
+  let ups = j.result || [];
+  if (!ups.length) {
+    // fila vazia: confere com o Telegram se há cliques parados que a leitura não pegou
+    const w = await tg('getWebhookInfo', {});
+    const info = (w && w.result) || {};
+    log('nenhum clique depois do offset ' + offset + ' · webhook: ' + (info.url || 'nenhum') + ' · pendentes no Telegram: ' + (info.pending_update_count || 0)
+      + (info.last_error_message ? ' · último erro: ' + info.last_error_message : ''));
+    const problema = diagnosticoFilaVazia(info);
+    if (problema && !info.url) {
+      // o Telegram recomeçou a numeração abaixo do offset salvo (aconteceu em 16/11/2026):
+      // lê sem offset, que devolve os cliques parados desde o mais antigo, e o offset passa a seguir os números novos
+      const j2 = await tg('getUpdates', PEDIDO);
+      ups = (j2 && j2.ok && j2.result) || [];
+      if (!ups.length) throw new Error(problema);
+      log('offset ' + offset + ' estava à frente da numeração do Telegram — recomeçando em ' + ups[0].update_id);
+      offset = 0;
+    } else if (problema) throw new Error(problema);
+  }
   await arteAtrasada();       // pauta aprovada que ficou sem arte (falha em rodada anterior) ganha nova tentativa
   await agendadasVencidas();  // post agendado cujo horário chegou
   if (!ups.length) { log('nenhum clique pendente.'); return; }
@@ -398,4 +424,4 @@ async function principal() {
 if (require.main === module) {
   principal().catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { lerCallback, lerInstrucaoEscrita, aplicarAcao, principal };
+module.exports = { lerCallback, lerInstrucaoEscrita, aplicarAcao, diagnosticoFilaVazia, principal };

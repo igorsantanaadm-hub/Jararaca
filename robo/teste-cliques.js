@@ -1,6 +1,6 @@
 // Testes da Fase 2 (cliques do Telegram) — não usa internet nem gasta créditos. Rodar: npm test
 const assert = require('assert');
-const { lerCallback, aplicarAcao } = require('./cliques');
+const { lerCallback, aplicarAcao, diagnosticoFilaVazia } = require('./cliques');
 let n = 0; const t = (nome, f) => { f(); n++; console.log('✅ ' + nome); };
 
 // pauta de mentira para os testes
@@ -10,6 +10,12 @@ const nova = extra => Object.assign({
   telegram: { message_ids: [10, 11] }, historico: [{ ts: 'x', acao: 'criado' }]
 }, extra || {});
 
+t('fila vazia: webhook ativo e cliques parados viram erro; fila limpa não', () => {
+  assert.ok(/webhook ativo/.test(diagnosticoFilaVazia({ url: 'https://x.workers.dev' })));
+  assert.ok(/2 clique/.test(diagnosticoFilaVazia({ url: '', pending_update_count: 2 })));
+  assert.strictEqual(diagnosticoFilaVazia({ url: '', pending_update_count: 0 }), null);
+  assert.strictEqual(diagnosticoFilaVazia({}), null);
+});
 t('callback: lê ação e id no formato certo', () => {
   assert.deepStrictEqual(lerCallback('ap|J261112-1'), { acao: 'ap', id: 'J261112-1' });
   assert.deepStrictEqual(lerCallback('gc|J261231-12'), { acao: 'gc', id: 'J261231-12' });

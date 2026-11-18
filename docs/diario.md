@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-18 — Aprovar sem efeito: offset à frente da numeração do Telegram
+- Desde 16/11 às 14h57 nenhum clique era lido: o `getWebhookInfo` mostrava 4 cliques parados e nenhum webhook, mas `getUpdates` com o offset salvo (246883922) voltava vazio. O Telegram recomeçou a numeração abaixo do offset.
+- **[motor]** Agora: fila vazia → `getWebhookInfo`. Se houver cliques parados, lê sem offset e recomeça a contagem pelos números novos. Se continuar vazio, ou houver webhook, o job falha.
+- **[motor]** Leitura recusada pelo Telegram derruba o job. Antes virava "nenhum clique pendente" e saía verde.
+- O GitHub está rodando os cliques de hora em hora, não de 30 em 30 min. O Telegram só guarda clique por 24h.
+
 ## 2026-11-15 — Fase 5: Reel narrado (v5.0 → v5.2)
 - Roteiro da pauta vira telas 9:16, voz sintética e MP4 1080×1920 montado pelo FFmpeg. Cada tela fica no ar o tempo exato da fala, com zoom lento.
 - **[motor]** Voz pelo **Kokoro** (`ferramentas/voz.py`, vindo do Sabia Não?), voz `pm_alex` — masculina, para os dois canais não soarem iguais. Motores `edge` e `gemini` ficam de reserva no workflow.
