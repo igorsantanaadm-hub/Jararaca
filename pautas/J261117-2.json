@@ -1,0 +1,220 @@
+{
+  "id": "J261117-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-17T10:10:47.160Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Petrobras recebe novos repasses e subsídios",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Petrobras recebe repasse de R$ 1,9 bi e atinge R$ 18 bilhões em subsídios",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQMTB5MTloQW9TVVpEVXg1ZFZoSVRlUmhFVmcwbHhmY3ZJNzRSM2JyN3RaU0syeWdGYTBCSTd6MWdfMlJwZXozcWZ4VUhpTkNacUphZFdZajMxbzRsS3lqRnhxeGs5N250Ry1xQm1ERGR6Tmo4NXZIMU12dWZZbUFkM1VwRjU3ZHM5c0VZNnNCQ1B4RmZYYW1yR1hVUUVDdEpJYzFXQmtuZVZFczg?oc=5",
+      "data": 1794872974000,
+      "veiculo": "Brasil 247",
+      "chave": "petrobras recebe repasse de r 1 9 bi e atinge r 18 bilhoes em subsidio",
+      "id": 95,
+      "nota": 9,
+      "assunto": "Petrobras recebe bilhões em subsídios estatais"
+    },
+    "tema_manual": "Estatais"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A Petrobras anunciou nesta segunda-feira (16) o recebimento de R$ 1,905 bilhão referentes a novas parcelas do programa federal de subvenção ao diesel, elevando para aproximadamente R$ 18 bilhões o total obtido pela companhia ao longo de 2026 no âmbito dos subsídios destinados ao diesel, à gasolina e ao gás de cozinha.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          7,
+          8
+        ],
+        "veiculos": [
+          "brasil247.com",
+          "brazilstockguide.com"
+        ]
+      },
+      {
+        "texto": "Do montante ingressado agora, R$ 1,9 bilhão diz respeito à comercialização de diesel realizada entre 1º e 15 de junho, enquanto os R$ 5,4 milhões restantes constituem outra parcela.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          7
+        ],
+        "veiculos": [
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "A totalidade dos pagamentos efetuados fundamenta-se na Medida Provisória nº 1.363/2026.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          7
+        ],
+        "veiculos": [
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "No balanço divulgado referente ao terceiro trimestre, a Petrobras contabilizou R$ 29,7 bilhões em subvenções acumuladas de janeiro a setembro.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          7
+        ],
+        "veiculos": [
+          "brasil247.com"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Medida Provisória nº 1.363/2026",
+    "consulta_oficial": "Medida Provisória 1363 2026 subvenção diesel Petrobras",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "O impacto total dos subsídios acumulados sobre o lucro líquido e a destinação exata de todas as parcelas do programa.",
+    "falta": "Consulta ao texto da Medida Provisória nº 1.363/2026 no Diário Oficial da União.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre o recebimento do repasse e o montante acumulado está confirmado por mais de uma matéria.",
+    "ajustes": [
+      "rechecado com 5 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 1 é o mais forte pois expõe diretamente a relação entre o imposto pago pelo cidadão e o repasse para a estatal."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "minaspetro.com.br",
+      "titulo": "Petrobras avalia possível reajuste nos preços da gasolina e do diesel - Minaspetro",
+      "url": "https://minaspetro.com.br/petrobras-avalia-possivel-reajuste-nos-precos-da-gasolina-e-do-diesel",
+      "data": "Thu, 12 Nov 2026 13:17:07 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "economia.uol.com.br",
+      "titulo": "Petrobras recua mais de 2% após frustrar mercado com dividendos",
+      "url": "https://economia.uol.com.br/cotacoes/noticias/redacao/2026/11/11/petrobras-recua-mais-de-2-apos-frustrar-mercado-com-dividendos.ghtm",
+      "data": "Wed, 11 Nov 2026 19:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "oglobo.globo.com",
+      "titulo": "Fim de subvenção ao diesel importado deve pressionar preços nos postos, diz Abicom",
+      "url": "https://oglobo.globo.com/economia/negocios/noticia/2026/11/17/fim-de-subvencao-ao-diesel-importado-deve-pressionar-precos-nos-postos-diz-abicom.ghtml",
+      "data": "Tue, 17 Nov 2026 03:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "infomoney.com.br",
+      "titulo": "Fim de subsídio extra do diesel ajuda Petrobras e muda dinâmica entre distribuidoras",
+      "url": "https://www.infomoney.com.br/mercados/fim-de-subsidio-extra-do-diesel-ajuda-petrobras-e-muda-dinamica-entre-distribuidoras",
+      "data": "Mon, 16 Nov 2026 14:08:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "Diesel importado perde subsídio e custo sobe R$ 0,42 - 16/11/2026 - Economia - Folha",
+      "url": "https://www1.folha.uol.com.br/mercado/2026/11/fim-de-subsidio-ao-diesel-importado-eleva-custo-e-preco-deve-subir-nas-bombas.shtml",
+      "data": "Mon, 16 Nov 2026 12:54:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "bloomberglinea.com.br",
+      "titulo": "Senado aprova pacote fiscal do governo que prevê economia de até R$ 60 bilhões",
+      "url": "https://www.bloomberglinea.com.br/brasil/senado-aprova-pacote-fiscal-do-governo-que-preve-economia-de-ate-r-60-bilhoes",
+      "data": "Fri, 13 Nov 2026 10:18:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "brasil247.com",
+      "titulo": "Petrobras recebe repasse de R$ 1,9 bi e atinge R$ 18 bilhões em subsídios – Brasil 247",
+      "url": "https://www.brasil247.com/petrobras/petrobras-recebe-repasse-de-r-19-bi-e-atinge-r-18-bilhoes-em-subsidios",
+      "data": "Mon, 16 Nov 2026 23:49:34 GMT",
+      "oficial": false
+    },
+    {
+      "n": 8,
+      "dominio": "brazilstockguide.com",
+      "titulo": "Petrobras recebe R$ 1,9 bilhão em subsídios ao diesel",
+      "url": "https://brazilstockguide.com/commodities/petrobras-recebe-r-19-bilhao-em-subsidios-ao-diesel",
+      "data": "Mon, 16 Nov 2026 23:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 9,
+      "dominio": "eixos.com.br",
+      "titulo": "Fazenda não vai renovar subsídio de R$ 1,40 ao diesel importado | eixos",
+      "url": "https://eixos.com.br/combustiveis-e-bioenergia/fazenda-nao-vai-renovar-subsidio-de-r-140-ao-diesel-importado",
+      "data": "Fri, 13 Nov 2026 21:59:04 GMT",
+      "oficial": false
+    },
+    {
+      "n": 10,
+      "dominio": "estadao.com.br",
+      "titulo": "Petrobras (PETR4) anuncia R$ 15,3 bilhões em proventos; veja datas - Estadão",
+      "url": "https://www.estadao.com.br/einvestidor/cenarios-e-mercado/petrobras-anuncia-pagamento-de-r-153-bilhoes-em-proventos-veja-valor-por-acao",
+      "data": "Tue, 10 Nov 2026 18:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 11,
+      "dominio": "jornalgrandebahia.com.br",
+      "titulo": "Governo Lula apresenta ajuste fiscal de até R$ 60 bilhões para 2027; Jaques Wagner protocola projeto no Senado - Jornal Grande Bahia (JGB)",
+      "url": "https://jornalgrandebahia.com.br/2026/11/governo-lula-apresenta-ajuste-fiscal-de-ate-r-60-bilhoes-para-2027-jaques-wagner-protocola-projeto-no-senado",
+      "data": "Thu, 12 Nov 2026 07:00:18 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na restrição do Estado sobre o uso do dinheiro alheio em privilégios.",
+    "principio": "Monopólio é privilégio concedido pelo governo.",
+    "divergencia": "Liberais divergem sobre o grau de tolerância a estatais enquanto o fim do monopólio não ocorre.",
+    "contra": "existem monopólios naturais",
+    "rebatida": "é privilégio exclusivo dado a empresas amigas do poder.",
+    "evitar": "propor melhorar a gestão da estatal.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O subsídio que você paga, a estatal que recebe.",
+    "ganchos_alternativos": [
+      "Dezoito bilhões para quem?",
+      "A conta do diesel chega para todo mundo."
+    ],
+    "legenda": "Segundo o brasil247.com, a Petrobras recebeu R$ 1,905 bilhão em novas parcelas do programa federal de subvenção ao diesel, totalizando R$ 18 bilhões em subsídios ao longo de 2026 com base na Medida Provisória nº 1.363/2026.\n\nA conta cai no bolso de quem trabalha para bancar o privilégio de gigante estatal.",
+    "cta": "Manda pro amigo que paga essa conta.",
+    "story": "Você sabia que a Petrobras recebe bilhões em subsídios federais?",
+    "enquete": [
+      "Justo",
+      "Absurdo"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados com o tom e diretrizes do Jararaca.",
+    "manchete": "R$ 18 BILHÕES EM SUBSÍDIOS PARA A PETROBRAS",
+    "nota_visual": "Fundo preto com tarja amarela destacando o valor de R$ 18 bilhões pago via Medida Provisória nº 1.363/2026.",
+    "subtitulo": "Enquanto o imposto aperta no seu bolso, a estatal recebe mais de R$ 18 bilhões em repasses.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      182,
+      183
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-17T10:10:47.160Z",
+      "acao": "criado"
+    }
+  ]
+}
