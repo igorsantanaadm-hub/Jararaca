@@ -1,6 +1,6 @@
 // Testes da Fase 2 (cliques do Telegram) — não usa internet nem gasta créditos. Rodar: npm test
 const assert = require('assert');
-const { lerCallback, aplicarAcao, diagnosticoFilaVazia } = require('./cliques');
+const { lerCallback, aplicarAcao, diagnosticoFilaVazia, textoPronta } = require('./cliques');
 let n = 0; const t = (nome, f) => { f(); n++; console.log('✅ ' + nome); };
 
 // pauta de mentira para os testes
@@ -15,6 +15,11 @@ t('fila vazia: webhook ativo e cliques parados viram erro; fila limpa não', () 
   assert.ok(/2 clique/.test(diagnosticoFilaVazia({ url: '', pending_update_count: 2 })));
   assert.strictEqual(diagnosticoFilaVazia({ url: '', pending_update_count: 0 }), null);
   assert.strictEqual(diagnosticoFilaVazia({}), null);
+});
+t('pronta: a mensagem de publicar mostra a legenda inteira', () => {
+  assert.ok(/LEGENDA[\s\S]*Texto da legenda\n\n#jararaca/.test(textoPronta('J261112-1', 'Texto da legenda\n\n#jararaca')));
+  assert.ok(/legenda vazia/.test(textoPronta('J261112-1', '  ')));
+  assert.ok(textoPronta('J261112-1', 'x'.repeat(5000)).length <= 4000);
 });
 t('callback: lê ação e id no formato certo', () => {
   assert.deepStrictEqual(lerCallback('ap|J261112-1'), { acao: 'ap', id: 'J261112-1' });

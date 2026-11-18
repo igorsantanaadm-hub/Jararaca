@@ -86,7 +86,10 @@ const horaBRde = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sa
 const PRONTA = id => ({ inline_keyboard: [
   [{ text: '📤 Publicar agora', callback_data: 'pb|' + id }, { text: '🕗 Agendar', callback_data: 'ag|' + id }],
   [{ text: '✏️ Ajustar', callback_data: 'aj|' + id }]] });
-const aprovada = p => p.status === 'aprovado' || p.status === 'aprovado_com_alertas';
+// mensagem que acompanha os botões Publicar/Agendar: mostra a legenda exata que vai para o Instagram
+const textoPronta = (id, legenda) => ('📤 ' + id + ' — publicar no Instagram?\n\n✍️ LEGENDA (vai do jeito que está aqui):\n\n'
+  + (String(legenda || '').trim() || '⚠️ legenda vazia — a publicação vai ser recusada')).slice(0, 4000);
+const aprovada = p =>p.status === 'aprovado' || p.status === 'aprovado_com_alertas';
 const fechada = p => aprovada(p) || p.status === 'descartado' || p.status === 'publicado';
 
 // Aplica um clique à pauta e diz o que fazer no Telegram (sem internet aqui dentro):
@@ -282,8 +285,9 @@ async function arteDaPauta(pauta) {
     pauta.historico.push({ ts: new Date().toISOString(), acao: 'arte gerada (' + variante + ', ' + arquivos.length + ' imagem(ns))' });
     salvarPauta(pauta);
     await tgFotos(pauta.id + ' · arte pronta (' + variante + ') — confira antes de publicar', arquivos);
+    const { legendaFinal } = require('./diario');
     await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), reply_markup: PRONTA(pauta.id),
-      text: '📤 ' + pauta.id + ' — publicar no Instagram?\nA legenda já vai junto, do jeito que está na pauta.' });
+      link_preview_options: { is_disabled: true }, text: textoPronta(pauta.id, legendaFinal(pauta.conteudo || {})) });
   } catch (e) {
     log('arte falhou: ' + e.message);
     await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), text: '⚠️ ' + pauta.id + ': aprovação registrada, mas a arte falhou (' + String(e.message).slice(0, 180) + '). Rode o workflow Jararaca Cliques de novo para tentar outra vez.' });
@@ -422,4 +426,4 @@ async function principal() {
 if (require.main === module) {
   principal().catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { lerCallback, lerInstrucaoEscrita, aplicarAcao, diagnosticoFilaVazia, principal };
+module.exports = { lerCallback, lerInstrucaoEscrita, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };
