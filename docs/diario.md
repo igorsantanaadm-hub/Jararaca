@@ -11,6 +11,7 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - **[motor]** Agora a leitura é sempre **sem offset**, o que não apaga nada, e a confirmação (offset = último processado + 1) só vem no fim da rodada. O `telegram_offset.json` virou só registro.
 - **[motor]** Leitura ou confirmação recusada derruba o job. Fila vazia registra o `getWebhookInfo` e falha se houver webhook ou cliques parados.
 - A 1ª correção (ler com offset e, se vier vazio, tentar sem) não servia: a 1ª leitura já apagava a fila. Simular com a regra real do Telegram pegou o erro.
+- Conferido no ar em 18/11 às 15h55: J261118-1 e J261118-2 aprovadas, com arte gerada, na rodada #103.
 
 ## 2026-11-15 — Fase 5: Reel narrado (v5.0 → v5.2)
 - Roteiro da pauta vira telas 9:16, voz sintética e MP4 1080×1920 montado pelo FFmpeg. Cada tela fica no ar o tempo exato da fala, com zoom lento.
