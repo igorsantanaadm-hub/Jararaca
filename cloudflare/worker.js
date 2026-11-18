@@ -21,7 +21,7 @@ const texto = (t, status = 200) => new Response(t, { status, headers: { 'content
 
 // comparação sem vazar tempo (evita adivinhar o segredo letra por letra)
 function igual(a, b) {
-  a = String(a || ''); b = String(b || '');
+  a = String(a || '').trim(); b = String(b || '').trim();   // segredo colado com Enter/espaço no fim não pode quebrar tudo
   if (!a || !b || a.length !== b.length) return false;
   let d = 0;
   for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
@@ -29,7 +29,7 @@ function igual(a, b) {
 }
 
 async function tg(env, metodo, corpo) {
-  const r = await fetch('https://api.telegram.org/bot' + env.TELEGRAM_TOKEN + '/' + metodo, {
+  const r = await fetch('https://api.telegram.org/bot' + String(env.TELEGRAM_TOKEN || '').trim() + '/' + metodo, {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) });
   return r.json().catch(() => ({ ok: false, description: 'HTTP ' + r.status }));
 }
@@ -38,7 +38,7 @@ async function tg(env, metodo, corpo) {
 async function disparar(env, tipo) {
   const r = await fetch('https://api.github.com/repos/' + env.GITHUB_REPO + '/dispatches', {
     method: 'POST',
-    headers: { authorization: 'Bearer ' + env.GITHUB_TOKEN, accept: 'application/vnd.github+json',
+    headers: { authorization: 'Bearer ' + String(env.GITHUB_TOKEN || '').trim(), accept: 'application/vnd.github+json',
       'x-github-api-version': '2022-11-28', 'user-agent': 'jararaca-worker', 'content-type': 'application/json' },
     body: JSON.stringify({ event_type: tipo }) });
   if (r.status !== 204) throw new Error('GitHub respondeu ' + r.status + ': ' + (await r.text()).slice(0, 200));
@@ -58,7 +58,7 @@ export default {
       const u = await req.json().catch(() => null);
       if (!u || typeof u.update_id !== 'number') return texto('ok');
       // só o dono manda no robô; clique de outra pessoa só tem o reloginho apagado
-      if (autor(u) !== String(env.TELEGRAM_CHAT_ID)) {
+      if (autor(u) !== String(env.TELEGRAM_CHAT_ID || '').trim()) {
         if (u.callback_query) ctx.waitUntil(tg(env, 'answerCallbackQuery', { callback_query_id: u.callback_query.id }));
         return texto('ok');
       }
@@ -74,7 +74,7 @@ export default {
 
     // ---- o robô (GitHub Actions) conversando com a fila e a agenda
     if (url.pathname.startsWith('/robo/')) {
-      if (!igual(req.headers.get('authorization'), 'Bearer ' + env.ROBO_SECRET)) return json({ ok: false, erro: 'sem autorização' }, 401);
+      if (!String(env.ROBO_SECRET || '').trim() || !igual(req.headers.get('authorization'), 'Bearer ' + String(env.ROBO_SECRET).trim())) return json({ ok: false, erro: 'sem autorização' }, 401);
       return central.fetch('https://central' + url.pathname.slice(5), { method: req.method, body: req.method === 'POST' ? await req.text() : undefined });
     }
 
@@ -85,7 +85,7 @@ export default {
         const r = await tg(env, 'deleteWebhook', { drop_pending_updates: false });
         return texto(r.ok ? '✅ webhook desligado. O robô volta a buscar os cliques sozinho — apague o segredo JARARACA_WORKER_URL no GitHub.' : '⚠️ ' + r.description);
       }
-      const r = await tg(env, 'setWebhook', { url: url.origin + '/telegram', secret_token: env.WEBHOOK_SECRET,
+      const r = await tg(env, 'setWebhook', { url: url.origin + '/telegram', secret_token: String(env.WEBHOOK_SECRET || '').trim(),
         allowed_updates: ['callback_query', 'message'], drop_pending_updates: false, max_connections: 5 });
       const info = await tg(env, 'getWebhookInfo', {});
       return texto(r.ok ? '✅ webhook ligado: ' + url.origin + '/telegram\nCliques esperando no Telegram: ' + ((info.result || {}).pending_update_count || 0) + ' (chegam aqui em seguida).' : '⚠️ ' + r.description);
