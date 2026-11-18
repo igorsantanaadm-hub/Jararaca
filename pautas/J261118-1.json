@@ -1,0 +1,237 @@
+{
+  "id": "J261118-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-18T10:05:36.127Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Aneel recomenda caducidade da concessão da Enel SP",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Aneel forma maioria para recomendar caducidade da Enel SP, mas decisão final é adiada",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPUXAxWmNfZjZjZ3FfVkExb1MyZy1PaU1qRXdKZU1kN0pIajU2T2NDdFRMRmlORE8wZ21tS0staXlieTBRbm9EaXlWNTYzcjVVT2NlWFFCdzA3VE1lZHJnWnY3aGpMaVhlYlZVVnhXME10eFhRbk9RQXlWby0tNkpkQ0FVNlB2Zm0ydXp0Q3RnalB3cllSUHd6YkFWclZfZDdOOWZiWlp4T1VESnhsV3o5S2EtTlA2UQ?oc=5",
+      "data": 1794992040000,
+      "veiculo": "Money Times",
+      "chave": "aneel forma maioria para recomendar caducidade da enel sp mas decisao ",
+      "id": 15,
+      "nota": 9,
+      "assunto": "Aneel recomenda caducidade da Enel SP"
+    },
+    "tema_manual": "Regulação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A diretoria da Agência Nacional de Energia Elétrica (Aneel) formou maioria nesta terça-feira (17) para recomendar a caducidade do contrato de concessão da Enel São Paulo, mas a decisão final foi adiada após pedido de vista do diretor-geral Sandoval Feitosa.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "veiculos": [
+          "UOL",
+          "Valor",
+          "InfoMoney",
+          "R7",
+          "Metrópoles"
+        ]
+      },
+      {
+        "texto": "Quatro diretores votaram favoravelmente à caducidade: Agnes da Costa (relatora), Ludimila Lima, Gentil Nogueira e Willamy Frota.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "UOL",
+          "Valor",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "Caso a recomendação de caducidade seja aprovada pela Aneel, o processo será encaminhado ao Ministério de Minas e Energia (MME), a quem cabe a decisão final sobre a extinção da concessão.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "veiculos": [
+          "UOL",
+          "Valor",
+          "InfoMoney",
+          "R7"
+        ]
+      },
+      {
+        "texto": "O diretor Gentil Nogueira propôs a criação de um grupo de trabalho coordenado pelo MME, com participação da Aneel, para avaliar os impactos da medida e alternativas ao encerramento da concessão.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "UOL",
+          "Valor"
+        ]
+      },
+      {
+        "texto": "A Enel São Paulo afirmou em nota que o adiamento é uma oportunidade para que os dados e argumentos da companhia sejam avaliados tecnicamente e reiterou que cumpre integralmente suas obrigações.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          6
+        ],
+        "veiculos": [
+          "Valor",
+          "Metrópoles"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Que a concessão foi cancelada ou encerrada de imediato.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "megawhat.uol.com.br",
+      "titulo": "Caducidade da Enel SP tem decisão novamente adiada pela Aneel - MegaWhat",
+      "url": "https://megawhat.uol.com.br/regulacao/caducidade-da-enel-sp-tem-nova-decisao-adiada-na-aneel",
+      "data": "Tue, 17 Nov 2026 21:39:55 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "valor.globo.com",
+      "titulo": "Aneel forma maioria para caducidade da Enel em SP | Brasil | Valor Econômico",
+      "url": "https://valor.globo.com/brasil/noticia/2026/11/18/aneel-forma-maioria-para-caducidade-da-enel-em-sp.ghtml",
+      "data": "Wed, 18 Nov 2026 08:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "infomoney.com.br",
+      "titulo": "Aneel forma maioria para recomendar caducidade da Enel SP, mas decisão final é adiada",
+      "url": "https://www.infomoney.com.br/economia/aneel-forma-maioria-para-recomendar-caducidade-da-concessao-da-enel-sao-paulo",
+      "data": "Tue, 17 Nov 2026 22:14:26 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "noticias.r7.com",
+      "titulo": "Aneel forma maioria para recomendar fim antecipado do contrato da Enel em SP – R7 Notícias",
+      "url": "https://noticias.r7.com/brasilia/aneel-forma-maioria-para-recomendar-fim-antecipado-do-contrato-da-enel-em-sp-17112026",
+      "data": "Tue, 17 Nov 2026 22:38:46 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "megawhat.uol.com.br",
+      "titulo": "Enel SP: o que acontece após novo adiamento na Aneel - MegaWhat",
+      "url": "https://megawhat.uol.com.br/distribuicao/enel-sp-o-que-acontece-apos-novo-adiamento-na-aneel",
+      "data": "Tue, 17 Nov 2026 23:05:51 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "metropoles.com",
+      "titulo": "Aneel tem maioria para caducar contrato da Enel SP, mas diretor pede vista",
+      "url": "https://www.metropoles.com/sao-paulo/aneel-tem-maioria-para-caducar-contrato-da-enel-sp-mas-diretor-pede-vista",
+      "data": "Tue, 17 Nov 2026 22:35:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "barcelosnanet.com.br",
+      "titulo": "Aneel forma maioria para recomendar caducidade do contrato da Enel SP",
+      "url": "https://barcelosnanet.com.br/aneel-forma-maioria-para-recomendar-caducidade-do-contrato-da-enel-sp-decisao-e-adiada",
+      "data": "Wed, 18 Nov 2026 05:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Mostra que o monopólio estatal e a regulação falham em garantir o serviço e criam uma ciranda de burocracia.",
+    "principio": "Regulação substitui a escolha do consumidor pelo decreto do burocrata, gera escassez e cartéis; intervenção gera nova intervenção.",
+    "divergencia": "Liberais divergem entre a caducidade imediata do contrato estatal ou a abertura total para a concorrência privada.",
+    "contra": "A regulação pode ser pontual para corrigir falhas do mercado.",
+    "rebatida": "Toda intervenção pede outra para corrigir a anterior.",
+    "evitar": "Propor agências reguladoras mais eficientes ou reformular o contrato de concessão.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A culpa é da regulação que blinda o monopólio.",
+    "ganchos_alternativos": [
+      "Monopólio estatal gera luz cara e burocracia.",
+      "A agência que protegeu o cartel agora quer cancelar."
+    ],
+    "legenda": "Segundo o UOL e o Valor, a diretoria da Agência Nacional de Energia Elétrica formou maioria para recomendar a caducidade do contrato de concessão da Enel São Paulo, mas o processo foi adiado por pedido de vista e ainda irá para o Ministério de Minas e Energia. \n\nO burocrata cria a regra, protege o operador, o serviço falha e a solução proposta é mais um grupo de trabalho estatal para discutir o problema criado pelo próprio Estado.",
+    "cta": "Salva pra mostrar depois",
+    "story": "Você confia na regulação estatal para garantir luz na tomada?",
+    "enquete": [
+      "Confio na Aneel",
+      "Quero concorrência"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "Todas as formas de regulamentação governamental de empresas, na verdade, penalizam a concorrência eficiente e concedem privilégios monopolistas para as ineficientes.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados, tom adequado e alinhado ao manual.",
+    "slides": [
+      {
+        "titulo": "A CULPA É DA REGULAÇÃO",
+        "texto": "A Aneel formou maioria para recomendar a caducidade da Enel São Paulo, mas tudo foi adiado após pedido de vista, segundo o UOL e o Valor.",
+        "visual": "Ícone de tomada cortada com tarja amarela."
+      },
+      {
+        "titulo": "O CICLO DA INTERVENÇÃO",
+        "texto": "O Estado escolhe quem fornece, protege o operador por meio de agências e, quando o serviço falha, culpa o livre mercado que nunca existiu.",
+        "visual": "Gráfico de engrenagens travadas."
+      },
+      {
+        "titulo": "MAIS BUROCRACIA",
+        "texto": "A proposta agora é criar um grupo de trabalho coordenado pelo Ministério de Minas e Energia para avaliar os impactos, segundo o UOL e o Valor.",
+        "visual": "Pilha de papéis com carimbo de adiado."
+      },
+      {
+        "titulo": "A ILUSÃO DO CONTROLE",
+        "texto": "O monopólio garantido por licença estatal não tem concorrente para temer. O consumidor paga a conta da ineficiência burocrática.",
+        "visual": "Lâmpada piscando com fundo preto e detalhes em amarelo."
+      },
+      {
+        "titulo": "Salva pra mostrar depois",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "citacaoExibida": "\"Todas as formas de regulamentação governamental de empresas, na verdade, penalizam a concorrência eficiente e concedem privilégios monopolistas para as ineficientes.\" — Murray N. Rothbard, Governo e Mercado"
+  },
+  "telegram": {
+    "message_ids": [
+      185,
+      186
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-18T10:05:36.127Z",
+      "acao": "criado"
+    }
+  ]
+}

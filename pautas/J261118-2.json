@@ -1,0 +1,217 @@
+{
+  "id": "J261118-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-18T10:06:45.404Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Custo Brasil chega a R$ 3,5 trilhões",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Custo Brasil atinge R$ 3,5 trilhões com inclusão de gastos com segurança e juros reais",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPTm1mc0lMVFVSWEY3RWdWaUp4LW1IZ2c1cGVRMzItb2R1UG93eXVmeXJ0alRiZEVDaHBGZkZWckpEcEVzSFJhdllUWVZfQmUta0txckVIVDBMS1BqQ2pydEwyZFdjNlBPZ1k1R0dJMF9ZSlhBYTB6cFFxeFp4SFVreXZzWmQzbkFxTmdzbzhGeF9DOXZxdXBKOGZySTRISEhDdXV4MVFwZk9CYzZ4ZVlrMm95d2pTWmV4ZWRzbg?oc=5",
+      "data": 1794995090000,
+      "veiculo": "FIESC",
+      "chave": "custo brasil atinge r 3 5 trilhoes com inclusao de gastos com seguranc",
+      "id": 2,
+      "nota": 8,
+      "assunto": "Custo Brasil atinge trilhões"
+    },
+    "tema_manual": "Gasto público"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Custo Brasil atinge R$ 3,5 trilhões, equivalente a 27,5% do PIB projetado para 2025, segundo o Movimento Brasil Competitivo (MBC).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3,
+          4
+        ],
+        "veiculos": [
+          "Exame",
+          "Estadão",
+          "headtopics.com"
+        ]
+      },
+      {
+        "texto": "O cálculo foi atualizado com uma nova metodologia que inclui custos de insegurança, ilegalidade e juros reais.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3
+        ],
+        "veiculos": [
+          "Exame",
+          "Estadão"
+        ]
+      },
+      {
+        "texto": "Os maiores gargalos apontados são infraestrutura (R$ 805 bilhões), capital humano (R$ 681 bilhões) e financiamento (R$ 648 bilhões).",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          2
+        ],
+        "veiculos": [
+          "Exame"
+        ]
+      },
+      {
+        "texto": "A inclusão dos juros reais adicionou um custo extra de financiamento de R$ 363 bilhões ao setor produtivo.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          2
+        ],
+        "veiculos": [
+          "Exame"
+        ]
+      },
+      {
+        "texto": "As perdas associadas à insegurança e a atividades ilegais somaram R$ 192 bilhões.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          2
+        ],
+        "veiculos": [
+          "Exame"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Que a medida possua força de lei governamental, pois trata-se de um estudo de entidade privada.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre o valor do Custo Brasil estimado pelo Movimento Brasil Competitivo está confirmado por múltiplas matérias.",
+    "ajustes": [
+      "rechecado com 3 matéria(s) a mais (busca por fato)",
+      "rebaixei \"Os maiores gargalos apontados são infraestrutura (…\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "jtinoticias.com.br",
+      "titulo": "DO COMBATE À AIDS ÀS DESIGUALDADES SOCIAIS: COMO POLÍTICAS PÚBLICAS, QUEBRA DE PATENTES E PROTEÇÃO SOCIAL SALVAM VIDAS NO BRASIL - Jornal Tribuna do Interior",
+      "url": "https://jtinoticias.com.br/noticia/da-combate-a-aids-as-desigualdades-sociais-como-politicas-publicas-quebra-de-patentes-e-protecao-social-salvam-vidas-no-brasil/17367",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "exame.com",
+      "titulo": "Novo 'Custo Brasil' atinge R$ 3,5 trilhões, diz Movimento Brasil Competitivo | Exame",
+      "url": "https://exame.com/brasil/novo-custo-brasil-atinge-r-35-trilhoes-diz-movimento-brasil-competitivo",
+      "data": "Wed, 18 Nov 2026 02:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "estadao.com.br",
+      "titulo": "Custo Brasil é de R$ 3,5 trilhões por ano, 27,5% do PIB, estima novo estudo; veja o que pesa mais - Estadão",
+      "url": "https://www.estadao.com.br/economia/custo-brasil-e-de-r-35-trilhoes-por-ano-275-do-pib-estima-novo-estudo-veja-o-que-pesa-mais",
+      "data": "Wed, 18 Nov 2026 03:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "br.headtopics.com",
+      "titulo": "Custo Brasil atinge 27,5% do PIB com gastos de R$ 3,5 trilhões anuais",
+      "url": "https://br.headtopics.com/news/custo-brasil-atinge-27-5-do-pib-com-gastos-de-r-3-5-89952880",
+      "data": "Wed, 18 Nov 2026 06:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "static.poder360.com.br",
+      "titulo": "Desempenho",
+      "url": "https://static.poder360.com.br/uploads/2026/11/relatorio-bb-2026-3t.pdf",
+      "data": "Thu, 12 Nov 2026 10:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "anfip.org.br",
+      "titulo": "Sumário",
+      "url": "https://www.anfip.org.br/wp-content/uploads/2026/11/Clipping-13-11-2026.pdf",
+      "data": "Fri, 13 Nov 2026 19:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "conteudos.xpi.com.br",
+      "titulo": "Oncoclínicas tem adesão de 61,6% dos credores para plano de reestruturação | Novembro 2026 - XP Investimentos",
+      "url": "https://conteudos.xpi.com.br/renda-fixa/relatorios/fique-de-olho-na-renda-fixa-novembro-2026",
+      "data": "Wed, 18 Nov 2026 04:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 8,
+      "dominio": "ba.gov.br",
+      "titulo": "1ª Edição-Atualizada até janeiro de 2025",
+      "url": "https://www.ba.gov.br/justica/sites/site-sjdh/files/2026-11/CODIGO_DE_DEFESA_DO_CONSUMIDOR_SJDH_BAHIA_0.pdf",
+      "data": "Tue, 17 Nov 2026 22:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 9,
+      "dominio": "auniao.pb.gov.br",
+      "titulo": "PF investiga compra de votos e apreende celular de ex-prefeito",
+      "url": "https://auniao.pb.gov.br/servicos/copy_of_jornal-a-uniao/2026/novembro/jornalem-pdf-12-11-26-cdepc.pdf",
+      "data": "Thu, 12 Nov 2026 16:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "O foco está no impacto dos tributos e do intervencionismo estatal sobre a produção.",
+    "principio": "Tributación: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o nível tolerável de impostos para financiar o estado mínimo versus o imposto zero.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos (privilégio pago por quem trabalha).",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Três trilhões e meio de conta para você pagar.",
+    "ganchos_alternativos": [
+      "O tamanho do estado cabe no seu bolso?",
+      "Mais de três trilhões de peso morto."
+    ],
+    "legenda": "Segundo a Exame, o Custo Brasil atingiu R$ 3,5 trilhões, o que equivale a 27,5% do produto interno bruto, impulsionado por despesas com infraestrutura, capital humano e novos encargos como juros reais e insegurança, mapeados pelo Movimento Brasil Competitivo.\n\nA conta do governo nunca fecha no azul para quem produz, mas sempre sobra no vermelho para quem trabalha.",
+    "cta": "Manda pro amigo que acha que imposto barato existe.",
+    "story": "Você sente o peso desse custo no seu dia a dia?",
+    "enquete": [
+      "Sinto demais",
+      "Pior que sim"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post estruturado conforme todas as regras de fato, tom e formatação exigidas.",
+    "manchete": "R$ 3,5 TRILHÕES",
+    "nota_visual": "Texto em destaque mostrando R$ 3,5 trilhões e 27,5% do PIB, com fundo preto e detalhes em amarelo.",
+    "subtitulo": "O tamanho da fatura que o setor produtivo carrega nas costas enquanto o governo consome.",
+    "citacaoExibida": "\"Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...\" — Murray N. Rothbard, A Anatomia do Estado"
+  },
+  "telegram": {
+    "message_ids": [
+      187,
+      188
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-18T10:06:45.404Z",
+      "acao": "criado"
+    }
+  ]
+}

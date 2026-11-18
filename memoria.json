@@ -1,22 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Governo propõe elevar corte de benef&iacute;cios fiscais (Governo propõe elevar corte de benefícios fiscais para 20% em 2027) Governo eleva corte de beneficios fiscais",
-      "ts": 1794481747971
-    },
-    {
-      "t": "Deputado propõe mudan&ccedil;a na meta fiscal (Lindbergh, do PT, quer mudar meta fiscal para elevar gastos) Deputado do PT quer alterar meta fiscal",
-      "ts": 1794481816744
-    },
-    {
-      "t": "Governo desapropria prédio do Estado de Minas (Governo manda desapropriar prédio do jornal “Estado de Minas”) Governo desapropria predio de jornal",
-      "ts": 1794514895043
-    },
-    {
-      "t": "TJMT regulamenta auxilio-saude de R$ 6 mil (TJMT regulamenta auxílio-saúde de até R$ 6,2 mil para juízes e desembargadores) TJMT regulamenta auxílio-saúde elevado para juízes",
-      "ts": 1794515328378
-    },
-    {
       "t": "Senado aprova corte de incentivos e gastos (Senado aprova projeto que corta incentivos fiscais e limita crescimento dos gastos públicos) Senado aprova corte de gastos",
       "ts": 1794566260050
     },
@@ -79,13 +63,17 @@
     {
       "t": "Petrobras recebe novos repasses e subsídios (Petrobras recebe repasse de R$ 1,9 bi e atinge R$ 18 bilhões em subsídios) Petrobras recebe bilhões em subsídios estatais",
       "ts": 1794910245237
+    },
+    {
+      "t": "Aneel recomenda caducidade da concessão da Enel SP (Aneel forma maioria para recomendar caducidade da Enel SP, mas decisão final é adiada) Aneel recomenda caducidade da Enel SP",
+      "ts": 1794996334127
+    },
+    {
+      "t": "Custo Brasil chega a R$ 3,5 trilhões (Custo Brasil atinge R$ 3,5 trilhões com inclusão de gastos com segurança e juros reais) Custo Brasil atinge trilhões",
+      "ts": 1794996403432
     }
   ],
   "_barradas": {},
-  "governo propoe elevar corte de beneficios fiscais para 20 em 2027": 1794481747971,
-  "lindbergh do pt quer mudar meta fiscal para elevar gastos": 1794481816744,
-  "governo manda desapropriar predio do jornal estado de minas": 1794514895043,
-  "tjmt regulamenta auxilio saude de ate r 6 2 mil para juizes e desembar": 1794515328378,
   "senado aprova projeto que corta incentivos fiscais e limita cresciment": 1794566260050,
   "senado aprova texto base do pacote de ajuste fiscal do governo federal": 1794566292282,
   "natalia portinari relatorio rejeitado na pf cita suspeita de moraes an": 1794567948749,
@@ -101,5 +89,7 @@
   "correios registram prejuizo de r 7 5 bilhoes ate o terceiro trimestre": 1794825786371,
   "97 das acoes penais que tramitam no stf estao com alexandre de moraes": 1794825830162,
   "senado aprova ajuste fiscal que limita uso de creditos tributarios por": 1794909953664,
-  "petrobras recebe repasse de r 1 9 bi e atinge r 18 bilhoes em subsidio": 1794910245237
+  "petrobras recebe repasse de r 1 9 bi e atinge r 18 bilhoes em subsidio": 1794910245237,
+  "aneel forma maioria para recomendar caducidade da enel sp mas decisao ": 1794996334127,
+  "custo brasil atinge r 3 5 trilhoes com inclusao de gastos com seguranc": 1794996403432
 }
