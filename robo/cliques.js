@@ -339,33 +339,28 @@ async function tg(metodo, corpo) {
 
 // ------------------------------------------------------------------ principal
 async function principal() {
-  let offset = 0;
-  try { offset = JSON.parse(fs.readFileSync(ARQ_OFFSET, 'utf8')).offset || 0; } catch (e) {}
+  // Lê SEM offset: o Telegram devolve tudo o que ainda não foi confirmado e não apaga nada.
+  // Pedir "a partir do offset X" apaga todo clique com número menor que X — e em 16/11/2026 o Telegram
+  // recomeçou a numeração abaixo do offset salvo, então cada rodada apagava os cliques sem ler.
+  // A confirmação (que apaga) só acontece no fim, com o maior número realmente processado.
   const PEDIDO = { timeout: 0, allowed_updates: ['callback_query', 'message'] };
-  let j = await tg('getUpdates', Object.assign({ offset: offset + 1 }, PEDIDO));
+  const j = await tg('getUpdates', PEDIDO);
   // leitura recusada não pode passar por "nenhum clique": o job fica vermelho e o GitHub manda e-mail
   if (!j || !j.ok) throw new Error('o Telegram recusou a leitura dos cliques: ' + ((j && j.description) || 'sem resposta depois de 3 tentativas'));
-  let ups = j.result || [];
+  const ups = j.result || [];
   if (!ups.length) {
-    // fila vazia: confere com o Telegram se há cliques parados que a leitura não pegou
+    // fila vazia: confere com o Telegram se há webhook ou cliques parados que a leitura não pegou
     const w = await tg('getWebhookInfo', {});
     const info = (w && w.result) || {};
-    log('nenhum clique depois do offset ' + offset + ' · webhook: ' + (info.url || 'nenhum') + ' · pendentes no Telegram: ' + (info.pending_update_count || 0)
+    log('fila vazia · webhook: ' + (info.url || 'nenhum') + ' · pendentes no Telegram: ' + (info.pending_update_count || 0)
       + (info.last_error_message ? ' · último erro: ' + info.last_error_message : ''));
     const problema = diagnosticoFilaVazia(info);
-    if (problema && !info.url) {
-      // o Telegram recomeçou a numeração abaixo do offset salvo (aconteceu em 16/11/2026):
-      // lê sem offset, que devolve os cliques parados desde o mais antigo, e o offset passa a seguir os números novos
-      const j2 = await tg('getUpdates', PEDIDO);
-      ups = (j2 && j2.ok && j2.result) || [];
-      if (!ups.length) throw new Error(problema);
-      log('offset ' + offset + ' estava à frente da numeração do Telegram — recomeçando em ' + ups[0].update_id);
-      offset = 0;
-    } else if (problema) throw new Error(problema);
+    if (problema) throw new Error(problema);
   }
+  let offset = 0;
   await arteAtrasada();       // pauta aprovada que ficou sem arte (falha em rodada anterior) ganha nova tentativa
   await agendadasVencidas();  // post agendado cujo horário chegou
-  if (!ups.length) { log('nenhum clique pendente.'); return; }
+  if (!ups.length) { log('nenhum clique pendente.'); return; }   // não confirma nada: não há o que apagar
   const dono = String(segredo('TELEGRAM_CHAT_ID'));
   log(ups.length + ' atualização(ões) pendente(s).');
 
@@ -416,8 +411,11 @@ async function principal() {
     if (r.salvar && cb && cb.acao === 'ap') await arteDaPauta(pauta);
     log((cb ? cb.acao + ' ' + cb.id : 'clique inválido') + ' → ' + (r.mensagem ? 'ok' : (r.resposta || 'ok')));
   }
-  // só confirma os cliques DEPOIS de processar tudo: se o job cair no meio, eles voltam na próxima rodada
+  // só confirma os cliques DEPOIS de processar tudo: se o job cair no meio, eles voltam na próxima rodada.
+  // O arquivo de offset fica só como registro do último clique lido; a leitura não depende mais dele.
   fs.writeFileSync(ARQ_OFFSET, JSON.stringify({ offset }) + '\n');
+  const conf = await tg('getUpdates', { offset: offset + 1, limit: 1, timeout: 0, allowed_updates: PEDIDO.allowed_updates });
+  if (!conf || !conf.ok) throw new Error('cliques processados, mas o Telegram não aceitou a confirmação: eles voltam na próxima rodada');
   log('pronto.');
 }
 

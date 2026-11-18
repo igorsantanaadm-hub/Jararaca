@@ -6,11 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
-## 2026-11-18 — Aprovar sem efeito: offset à frente da numeração do Telegram
-- Desde 16/11 às 14h57 nenhum clique era lido: o `getWebhookInfo` mostrava 4 cliques parados e nenhum webhook, mas `getUpdates` com o offset salvo (246883922) voltava vazio. O Telegram recomeçou a numeração abaixo do offset.
-- **[motor]** Agora: fila vazia → `getWebhookInfo`. Se houver cliques parados, lê sem offset e recomeça a contagem pelos números novos. Se continuar vazio, ou houver webhook, o job falha.
-- **[motor]** Leitura recusada pelo Telegram derruba o job. Antes virava "nenhum clique pendente" e saía verde.
-- O GitHub está rodando os cliques de hora em hora, não de 30 em 30 min. O Telegram só guarda clique por 24h.
+## 2026-11-18 — Aprovar sem efeito: o offset salvo apagava os cliques
+- Desde 16/11 às 14h57 o Telegram numerava os cliques abaixo do offset salvo (246883922). Como `getUpdates` com offset **apaga** tudo abaixo dele, cada rodada apagava os cliques sem ler e saía verde. Os cliques de 16 a 18/11 se perderam.
+- **[motor]** Agora a leitura é sempre **sem offset**, o que não apaga nada, e a confirmação (offset = último processado + 1) só vem no fim da rodada. O `telegram_offset.json` virou só registro.
+- **[motor]** Leitura ou confirmação recusada derruba o job. Fila vazia registra o `getWebhookInfo` e falha se houver webhook ou cliques parados.
+- A 1ª correção (ler com offset e, se vier vazio, tentar sem) não servia: a 1ª leitura já apagava a fila. Simular com a regra real do Telegram pegou o erro.
 
 ## 2026-11-15 — Fase 5: Reel narrado (v5.0 → v5.2)
 - Roteiro da pauta vira telas 9:16, voz sintética e MP4 1080×1920 montado pelo FFmpeg. Cada tela fica no ar o tempo exato da fala, com zoom lento.
