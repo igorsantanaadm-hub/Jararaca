@@ -6,6 +6,10 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-18 — Legenda na mensagem de publicar
+- A mensagem com 📤 Publicar agora / 🕗 Agendar agora traz a legenda inteira (`legendaFinal`), exatamente como vai para o Instagram. Antes só dizia que ela "ia junto".
+- Agendamento continua com 3 horários fixos (12h, 19h, amanhã 8h) e cai na rodada de cliques seguinte, que hoje roda de hora em hora.
+
 ## 2026-11-18 — Aprovar sem efeito: o offset salvo apagava os cliques
 - Desde 16/11 às 14h57 o Telegram numerava os cliques abaixo do offset salvo (246883922). Como `getUpdates` com offset **apaga** tudo abaixo dele, cada rodada apagava os cliques sem ler e saía verde. Os cliques de 16 a 18/11 se perderam.
 - **[motor]** Agora a leitura é sempre **sem offset**, o que não apaga nada, e a confirmação (offset = último processado + 1) só vem no fim da rodada. O `telegram_offset.json` virou só registro.
