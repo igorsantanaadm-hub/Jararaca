@@ -9,7 +9,7 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 ## 2026-11-19 — Correção dos 3 graves da revisão (v6.1)
 - **[motor]** Checkout com `ref: main` (cliques, diário, reel): a rodada pega o main de quando começa, não do disparo. Número da pauta = maior existente + 1.
 - **[motor]** Publicação à prova de repetição: antes de publicar, confere pela legenda os 25 posts recentes; achou, marca publicada sem publicar de novo. `publicando` é gravado antes da Meta — sem conseguir conferir, recusa. A fila de cliques só é confirmada num passo depois do push.
-- Carrossel: slide `final` (CTA) nunca vira "Fato"; máximo de 7 fatos (10 páginas), cortando os do meio; acima de 10 o Instagram recusa em vez de cortar. Artes de J261118-1 e J261113-2 apagadas para refazer.
+- Carrossel: slide `final` (CTA) nunca vira "Fato"; máximo de 7 fatos (10 páginas), cortando os do meio; acima de 10 o Instagram recusa em vez de cortar. Arte da J261113-2 refeita (7 páginas, rodada #130). A J261118-1 já estava publicada (11h, com o "Fato 5" repetido) e teve a arte apagada por engano — restaurada do histórico. Lição: conferir o status no main antes de mexer em pauta.
 - Ficam para depois os médios da revisão abaixo (clique durante o diário, agendado que some, erro da Meta mascarado, token no erro do `gh` etc.).
 
 ## 2026-11-19 — Revisão geral do código (só leitura)
