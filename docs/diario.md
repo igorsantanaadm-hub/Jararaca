@@ -6,11 +6,17 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
-## 2026-11-19 — Revisão geral do código (só leitura, nada corrigido ainda)
+## 2026-11-19 — Correção dos 3 graves da revisão (v6.1)
+- **[motor]** Checkout com `ref: main` (cliques, diário, reel): a rodada pega o main de quando começa, não do disparo. Número da pauta = maior existente + 1.
+- **[motor]** Publicação à prova de repetição: antes de publicar, confere pela legenda os 25 posts recentes; achou, marca publicada sem publicar de novo. `publicando` é gravado antes da Meta — sem conseguir conferir, recusa. A fila de cliques só é confirmada num passo depois do push.
+- Carrossel: slide `final` (CTA) nunca vira "Fato"; máximo de 7 fatos (10 páginas), cortando os do meio; acima de 10 o Instagram recusa em vez de cortar. Artes de J261118-1 e J261113-2 apagadas para refazer.
+- Ficam para depois os médios da revisão abaixo (clique durante o diário, agendado que some, erro da Meta mascarado, token no erro do `gh` etc.).
+
+## 2026-11-19 — Revisão geral do código (só leitura)
 - **[motor]** Mais grave: `actions/checkout` sem `ref` usa o commit do momento do disparo. Rodada que esperou na fila do `concurrency` trabalha numa cópia velha e pode publicar de novo um post já publicado ou sobrescrever pauta (com `rebase -X theirs`). Vale para cliques e diário.
 - **[motor]** Publicação não é à prova de repetição: resposta perdida da Meta, push que falha ou fila confirmada antes do push levam a post duplicado.
 - Carrossel: CTA que não começa com "Manda pro amigo" vira "Fato" extra (visto na J261118-1, lâmina 6/8 "Salva pra mostrar depois"); acima de 10 páginas o Instagram corta em silêncio.
-- Lista completa e ordem de correção na conversa de 19/11; correções ainda por fazer.
+- Os 3 graves foram corrigidos na entrada acima; os médios e baixos ficaram por fazer.
 
 ## 2026-11-19 — Webhook no ar (v6.0 instalada)
 - Conferido com cliques reais: "⏳ recebido" na hora, robô respondendo **13–17 s** depois do clique (não 1–2 min), horário livre agendando e cancelando na pauta e na agenda do Worker. O despertador ainda não tocou de verdade (só na simulação).

@@ -9,6 +9,7 @@ const path = require('path');
 const RAIZ = path.join(__dirname, '..');
 const DIR_PAUTAS = path.join(RAIZ, 'pautas');
 const ARQ_OFFSET = path.join(RAIZ, 'telegram_offset.json');
+const ARQ_CONFIRMAR = path.join(RAIZ, '.cliques-confirmar.json');   // até onde confirmar, depois do push (não vai para o git)
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 const segredo = n => { const v = process.env[n]; if (!v) throw new Error('falta o segredo ' + n); return v; };
 const horaBR = () => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }).format(new Date());
@@ -256,28 +257,47 @@ async function publicarPauta(pauta, agendada) {
   const dono = String(segredo('TELEGRAM_CHAT_ID'));
   try {
     const { hospedarArtes } = require('./hospedar');
-    const { publicar } = require('./instagram');
+    const { publicar, jaNoAr } = require('./instagram');
     const { legendaFinal } = require('./diario');
     const legenda = legendaFinal(pauta.conteudo || {});
     if (!legenda.trim()) throw new Error('a legenda está vazia');
-    const urls = await hospedarArtes(pauta.id, (pauta.arte || {}).arquivos || [], RAIZ);
-    const r = await publicar(urls, legenda);
-    // Facebook é opcional e nunca derruba o Instagram: se falhar, o post do Instagram já está no ar
+    // à prova de repetição: se uma tentativa anterior chegou ao Instagram (resposta perdida, rodada que
+    // caiu, pauta que não foi salva como publicada), o post já está lá — confere antes de publicar de novo
+    let anterior = null;
+    try { anterior = await jaNoAr(legenda); }
+    catch (e) {
+      // sem conseguir conferir, só segue se nenhuma tentativa anterior pode ter chegado ao ar
+      if (pauta.publicando) throw new Error('uma tentativa anterior pode ter ido ao ar e não consegui conferir no Instagram ('
+        + e.message + '). Confira o perfil antes de tentar de novo');
+      log('não consegui conferir os posts recentes (' + e.message + ') — sem tentativa anterior, sigo');
+    }
+    const urls = anterior ? [] : await hospedarArtes(pauta.id, (pauta.arte || {}).arquivos || [], RAIZ);
+    let r = anterior;
+    if (!r) {
+      // marca ANTES de chamar a Meta: se a resposta se perder, a próxima tentativa sabe que precisa conferir
+      pauta.publicando = new Date().toISOString();
+      salvarPauta(pauta);
+      r = await publicar(urls, legenda);
+    } else log(pauta.id + ' já estava no Instagram (' + r.id + ') — não publico de novo');
+    // Facebook é opcional e nunca derruba o Instagram: se falhar, o post do Instagram já está no ar.
+    // Se o Instagram já estava no ar, a tentativa anterior já tinha passado pelo Facebook.
     let fb = null, erroFb = '';
     const fbModulo = require('./facebook');
-    if (config().publicar_no_facebook === true && fbModulo.temCaminhoFacebook()) {
+    if (!anterior && config().publicar_no_facebook === true && fbModulo.temCaminhoFacebook()) {
       try { fb = await fbModulo.publicarNaPagina(urls, legenda); }
       catch (e) { erroFb = e.message; log('Facebook falhou (Instagram já publicado): ' + e.message); }
     }
     pauta.status = 'publicado';
     pauta.publicacao = { id: r.id, permalink: r.permalink, quando: r.quando, imagens: urls, agendada: !!agendada,
       facebook: fb ? { id: fb.id, permalink: fb.permalink, pagina: fb.pagina } : (erroFb ? { erro: erroFb } : null) };
-    delete pauta.agendado; delete pauta.falhas_publicacao;
-    pauta.historico.push({ ts: new Date().toISOString(), acao: 'publicado no Instagram (' + r.id + ')' });
+    if (anterior) pauta.publicacao.recuperada = true;   // achada no perfil, não publicada nesta rodada
+    delete pauta.agendado; delete pauta.falhas_publicacao; delete pauta.publicando;
+    pauta.historico.push({ ts: new Date().toISOString(), acao: anterior ? 'já estava no Instagram (' + r.id + ') — marcada como publicada' : 'publicado no Instagram (' + r.id + ')' });
     salvarPauta(pauta);
     await avisarAgenda(pauta.id, null);
     await tg('sendMessage', { chat_id: dono, link_preview_options: { is_disabled: true },
-      text: ['🚀 ' + pauta.id + ' no ar' + (agendada ? ' (agendada)' : '') + '!',
+      text: [anterior ? '✅ ' + pauta.id + ' já estava no ar (uma tentativa anterior chegou ao Instagram) — não publiquei de novo.'
+        : '🚀 ' + pauta.id + ' no ar' + (agendada ? ' (agendada)' : '') + '!',
         '📷 Instagram: ' + (r.permalink || '(sem link devolvido pela Meta)'),
         fb ? '👍 Facebook: ' + (fb.permalink || '(sem link) — Página ' + fb.pagina) : '',
         erroFb ? '⚠️ O Facebook recusou (' + erroFb.slice(0, 150) + '). O post do Instagram está no ar.' : ''].filter(Boolean).join('\n') });
@@ -285,6 +305,8 @@ async function publicarPauta(pauta, agendada) {
   } catch (e) {
     const falhas = (pauta.falhas_publicacao || 0) + 1;
     pauta.falhas_publicacao = falhas;
+    // falhou antes do media_publish: com certeza não foi ao ar, então a próxima tentativa não precisa de conferência
+    if (e.antesDePublicar) delete pauta.publicando;
     pauta.historico.push({ ts: new Date().toISOString(), acao: 'falha ao publicar: ' + e.message });
     const desiste = agendada && falhas >= 3;
     if (desiste) delete pauta.agendado;
@@ -527,13 +549,26 @@ async function principal() {
     if (r.salvar && cb && cb.acao === 'ap') await arteDaPauta(pauta);
     log((cb ? cb.acao + ' ' + cb.id : 'clique inválido') + ' → ' + (r.mensagem ? 'ok' : (r.resposta || 'ok')));
   }
-  // só confirma os cliques DEPOIS de processar tudo: se o job cair no meio, eles voltam na próxima rodada.
+  // NÃO confirma aqui: a confirmação apaga os cliques, e só pode acontecer depois que as pautas
+  // estiverem salvas no GitHub (passo "Confirmar os cliques" do workflow, que roda após o push).
+  // Se o salvamento falhar, os cliques voltam na próxima rodada em vez de sumirem com o que fizeram.
   // O arquivo de offset fica só como registro do último clique lido; a leitura não depende mais dele.
   fs.writeFileSync(ARQ_OFFSET, JSON.stringify({ offset }) + '\n');
-  const conf = WORKER ? await worker('/fila/confirmar', { ate: offset })
-    : await tg('getUpdates', { offset: offset + 1, limit: 1, timeout: 0, allowed_updates: PEDIDO.allowed_updates });
-  if (!conf || !conf.ok) throw new Error('cliques processados, mas ' + fonte + ' não aceitou a confirmação: eles voltam na próxima rodada');
-  log('pronto.');
+  fs.writeFileSync(ARQ_CONFIRMAR, JSON.stringify({ ate: offset }) + '\n');
+  log('pronto — os cliques até ' + offset + ' são confirmados depois do salvamento.');
+}
+
+// passo final do workflow (node robo/cliques.js --confirmar), só depois do push das pautas
+async function confirmar() {
+  let ate;
+  try { ate = JSON.parse(fs.readFileSync(ARQ_CONFIRMAR, 'utf8')).ate; } catch (e) { log('nada a confirmar.'); return; }
+  if (!Number.isFinite(ate) || ate <= 0) { log('nada a confirmar.'); return; }
+  const fonte = WORKER ? 'o Worker' : 'o Telegram';
+  const conf = WORKER ? await worker('/fila/confirmar', { ate })
+    : await tg('getUpdates', { offset: ate + 1, limit: 1, timeout: 0, allowed_updates: ['callback_query', 'message'] });
+  if (!conf || !conf.ok) throw new Error('pautas salvas, mas ' + fonte + ' não aceitou a confirmação: os cliques voltam na próxima rodada');
+  try { fs.unlinkSync(ARQ_CONFIRMAR); } catch (e) { /* já confirmado */ }
+  log('cliques confirmados até ' + ate + '.');
 }
 
 // resposta ao "🕗 horário para J…": entende o texto, confere a pauta e agenda
@@ -557,6 +592,6 @@ async function aplicarHorarioEscrito(hor, dono) {
 }
 
 if (require.main === module) {
-  principal().catch(e => { console.error(e); process.exit(1); });
+  (process.argv.includes('--confirmar') ? confirmar() : principal()).catch(e => { console.error(e); process.exit(1); });
 }
 module.exports = { lerCallback, lerInstrucaoEscrita, lerHorarioEscrito, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };

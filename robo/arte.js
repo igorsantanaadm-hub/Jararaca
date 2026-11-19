@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const DIR_TPL = path.join(__dirname, 'templates');
+const MAX_FATOS = 7;   // 7 fatos + capa + princípio + CTA = 10 páginas, o máximo do carrossel do Instagram
 const BASE = () => fs.readFileSync(path.join(DIR_TPL, 'base.css'), 'utf8');
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -124,8 +125,14 @@ function montarArtes(pauta, varianteForcada, foto) {
   if (pauta.formato === 'carrossel') {
     const gancho = k.gancho || k.manchete || (pauta.pauta || {}).titulo_curto;
     const f = partirFrase(gancho);
-    // a IA às vezes escreve o CTA como último "fato": tira, porque a lâmina de CTA já existe
-    const slides = (k.slides || []).filter(s => !/^manda pro amigo/i.test(String(s.titulo || '').trim()));
+    // o slide final (final: true) é o CTA que o robô acrescenta; a lâmina de CTA já existe, então sai dos fatos.
+    // A regra do texto fica para pauta antiga ou IA que escreveu o CTA como último "fato".
+    const cta = String(k.cta || '').trim().toLowerCase();
+    let slides = (k.slides || []).filter(s => !s.final && !/^manda pro amigo/i.test(String(s.titulo || '').trim())
+      && !(cta && String(s.titulo || '').trim().toLowerCase() === cta));
+    // o Instagram aceita 10 páginas: capa + fatos + princípio + CTA. Sobrando fato, cortam-se os do meio
+    // e o último fica (é a punchline) — cortar o fim perderia justamente o princípio e o CTA.
+    if (slides.length > MAX_FATOS) slides = slides.slice(0, MAX_FATOS - 1).concat(slides.slice(-1));
     paginas.push({ nome: '01-capa', html: preencher('capa', { html_foto, tarja, frase_inicio: f.inicio, frase_fim: f.fim, rodape,
       apoio: k.subtitulo || k.manchete || (pauta.pauta && pauta.pauta.noticia && pauta.pauta.noticia.titulo) || '',
       frase_px: tamanho(gancho, [[40, 132], [70, 112], [110, 94], [9e9, 78]]) }) });

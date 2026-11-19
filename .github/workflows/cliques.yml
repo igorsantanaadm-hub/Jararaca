@@ -25,6 +25,10 @@ jobs:
     steps:
       - name: Baixar o código
         uses: actions/checkout@v4
+        with:
+          # o main de AGORA, não o do momento do disparo: rodada que esperou na fila do concurrency
+          # trabalharia sobre pautas velhas e podia publicar de novo um post já no ar (revisão de 19/11)
+          ref: main
 
       - name: Preparar o Node
         uses: actions/setup-node@v4
@@ -71,3 +75,13 @@ jobs:
           done
           echo "::error::não consegui salvar as pautas depois de 4 tentativas"
           exit 1
+
+      # Só depois do push: confirmar apaga os cliques da fila. Se algo acima falhou, eles voltam na
+      # próxima rodada (e um post que já saiu é reconhecido pela legenda, sem publicar de novo).
+      - name: Confirmar os cliques
+        if: success()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          JARARACA_WORKER_URL: ${{ secrets.JARARACA_WORKER_URL }}
+          JARARACA_WORKER_SECRET: ${{ secrets.JARARACA_WORKER_SECRET }}
+        run: node robo/cliques.js --confirmar

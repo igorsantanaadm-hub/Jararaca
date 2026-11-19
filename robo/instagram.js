@@ -90,8 +90,33 @@ async function esperarPronto(id, tentativas = 20) {
 // urls: imagens JPEG em endereço público. legenda: o texto do post.
 async function publicar(urls, legenda) {
   const id = await idDaConta();
-  const lista = (urls || []).slice(0, 10);
+  const lista = urls || [];
   if (!lista.length) throw new Error('nenhuma imagem para publicar');
+  // cortar em silêncio perderia o princípio e o CTA (os últimos): melhor recusar
+  if (lista.length > 10) throw Object.assign(new Error('o carrossel tem ' + lista.length + ' páginas e o Instagram aceita 10'), { antesDePublicar: true });
+  let container;
+  try { container = await prepararContainer(id, lista, legenda); }
+  catch (e) { e.antesDePublicar = true; throw e; }   // falhou antes do media_publish: com certeza não foi ao ar
+  const pub = await api('/' + id + '/media_publish', { creation_id: container }, 'POST');
+  const dados = await api('/' + pub.id, { fields: 'permalink,timestamp' }).catch(() => ({}));
+  log('publicado: ' + pub.id + ' ' + (dados.permalink || ''));
+  return { id: pub.id, permalink: dados.permalink || '', quando: dados.timestamp || new Date().toISOString() };
+}
+
+// mesma legenda, sem diferença de espaços/quebras (a Meta pode normalizar as quebras de linha)
+const normalizar = t => String(t || '').replace(/\s+/g, ' ').trim();
+const mesmaLegenda = (a, b) => !!normalizar(a) && normalizar(a) === normalizar(b);
+
+// o post já está no ar? Confere os posts recentes da conta pela legenda. Serve para não publicar
+// duas vezes quando a resposta da Meta se perdeu ou a pauta não chegou a ser salva como publicada.
+async function jaNoAr(legenda) {
+  const id = await idDaConta();
+  const r = await api('/' + id + '/media', { fields: 'id,caption,permalink,timestamp', limit: '25' });
+  const achado = (r.data || []).find(m => mesmaLegenda(m.caption, legenda));
+  return achado ? { id: achado.id, permalink: achado.permalink || '', quando: achado.timestamp || '' } : null;
+}
+
+async function prepararContainer(id, lista, legenda) {
   let container;
   if (lista.length === 1) {
     container = (await api('/' + id + '/media', { image_url: lista[0], caption: legenda }, 'POST')).id;
@@ -106,10 +131,7 @@ async function publicar(urls, legenda) {
     container = (await api('/' + id + '/media', { media_type: 'CAROUSEL', children: filhos.join(','), caption: legenda }, 'POST')).id;
     await esperarPronto(container);
   }
-  const pub = await api('/' + id + '/media_publish', { creation_id: container }, 'POST');
-  const dados = await api('/' + pub.id, { fields: 'permalink,timestamp' }).catch(() => ({}));
-  log('publicado: ' + pub.id + ' ' + (dados.permalink || ''));
-  return { id: pub.id, permalink: dados.permalink || '', quando: dados.timestamp || new Date().toISOString() };
+  return container;
 }
 
 // ---- token: dura ~60 dias e precisa ser renovado antes de vencer
@@ -135,4 +157,4 @@ async function renovarToken() {
   return { token: r.access_token, dias: Math.round((r.expires_in || 0) / 86400) };
 }
 
-module.exports = { publicar, diagnostico, idDaConta, esperarPronto, diasQueFaltam, renovarToken, api };
+module.exports = { publicar, jaNoAr, mesmaLegenda, diagnostico, idDaConta, esperarPronto, diasQueFaltam, renovarToken, api };

@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Baixar o código
         uses: actions/checkout@v4
+        with:
+          ref: main   # o main de agora: rodada que esperou na fila não pode reusar os números das pautas
 
       - name: Preparar o Node
         uses: actions/setup-node@v4

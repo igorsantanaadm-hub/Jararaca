@@ -81,6 +81,27 @@ t('carrossel: capa + fatos + princípio + CTA, numerados', () => {
   assert.ok(r.paginas[6].html.includes('Manda pro amigo'));
   assert.ok(r.paginas.every(x => !/\{\{/.test(x.html)), 'sobrou lacuna sem preencher');
 });
+t('carrossel: o slide final (CTA) não vira "Fato", mesmo sem começar com "Manda pro amigo"', () => {
+  // caso real da J261118-1: CTA "Salva pra mostrar depois" saiu como "FATO 5" e repetiu na lâmina de CTA
+  const p = base({ formato: 'carrossel' });
+  p.conteudo.cta = 'Salva pra mostrar depois';
+  p.conteudo.slides = [1, 2, 3, 4].map(i => ({ titulo: 'Fato ' + i, texto: 't' + i, visual: 'x' }))
+    .concat([{ titulo: 'Salva pra mostrar depois', texto: '@jararacacorp', visual: 'x', final: true }]);
+  p.conteudo.principio = 'Liberdade é propriedade.';
+  const r = a.montarArtes(p);
+  assert.strictEqual(r.paginas.length, 7);   // capa + 4 fatos + princípio + CTA
+  assert.strictEqual(r.paginas.filter(x => x.html.includes('Salva pra mostrar depois')).length, 1);
+  assert.ok(r.paginas[4].html.includes('5/7'));   // o 4º fato é a página 5 de 7
+});
+t('carrossel: nunca passa de 10 páginas, e o último fato (a punchline) fica', () => {
+  const p = base({ formato: 'carrossel' });
+  p.conteudo.slides = Array.from({ length: 9 }, (_, i) => ({ titulo: 'Fato ' + (i + 1), texto: 't', visual: 'x' }));
+  p.conteudo.principio = 'Liberdade é propriedade.';
+  const r = a.montarArtes(p);
+  assert.strictEqual(r.paginas.length, 10);
+  assert.ok(r.paginas[7].html.includes('Fato 9'), 'a punchline (último fato) devia ficar');
+  assert.ok(r.paginas[8].nome.endsWith('-principio') && r.paginas[9].nome.endsWith('-cta'));
+});
 
 
 // ---- v3.2: foto de fundo

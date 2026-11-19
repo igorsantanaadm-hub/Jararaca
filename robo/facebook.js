@@ -62,8 +62,9 @@ async function publicarNaPagina(urls, legenda) {
     if (!r.ok || j.error) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
     return j;
   };
-  const lista = (urls || []).slice(0, 10);
+  const lista = urls || [];
   if (!lista.length) throw new Error('nenhuma imagem para publicar');
+  if (lista.length > 10) throw new Error('o carrossel tem ' + lista.length + ' páginas e o limite é 10');
   let postId;
   if (lista.length === 1) {
     const r = await post('/' + p.id + '/photos', { url: lista[0], caption: legenda });

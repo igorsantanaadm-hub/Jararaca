@@ -27,6 +27,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # a pauta como está agora, não no momento do disparo
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

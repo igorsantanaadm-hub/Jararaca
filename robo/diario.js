@@ -460,7 +460,7 @@ function schemaConteudo(p) {
   }, required: ['linha', 'linha_motivo', 'principio', 'divergencia', 'contra', 'rebatida', 'evitar', 'incoerencia_tipo', 'gancho', 'ganchos_alternativos',
     'legenda', 'cta', 'story', 'enquete', 'citacao_tipo', 'citacao', 'veredito', 'veredito_motivo'] };
   if (ehReel(p)) { schema.required.push('roteiro'); schema.properties.roteiro.minItems = 4; }
-  else if (p.formato === 'carrossel') { schema.required.push('slides'); schema.properties.slides.minItems = 4; schema.properties.slides.maxItems = 9; }
+  else if (p.formato === 'carrossel') { schema.required.push('slides'); schema.properties.slides.minItems = 4; schema.properties.slides.maxItems = 7; }   // 7 + capa + princípio + CTA = 10, o máximo do Instagram
   else schema.required.push('manchete', 'nota_visual');
   return schema;
 }
@@ -492,7 +492,7 @@ function fecharCarrossel(k) {
   k.slides = (k.slides || []).filter(x => !x.final);
   if (String(k.cta || '').trim()) k.slides.push({ titulo: String(k.cta).trim(), texto: '@jararacacorp', visual: 'Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.', final: true });
 }
-const pedeFormato = p => ehReel(p) ? "o 'roteiro' (4 a 10 blocos)" : p.formato === 'carrossel' ? "os 'slides' (4 a 9 telas, sem o slide de CTA)" : "a 'manchete' e a 'nota_visual'";
+const pedeFormato = p => ehReel(p) ? "o 'roteiro' (4 a 10 blocos)" : p.formato === 'carrossel' ? "os 'slides' (4 a 7 telas, sem o slide de CTA)" : "a 'manchete' e a 'nota_visual'";
 async function escrever(p, c) {
   const schema = schemaConteudo(p);
   const tema = temaDaPauta(p);
@@ -809,6 +809,12 @@ const botoesPauta = id => ({ inline_keyboard: [[
   { text: '✅ Aprovar', callback_data: 'ap|' + id },
   { text: '✏️ Ajustar', callback_data: 'aj|' + id },
   { text: '🗑 Descartar', callback_data: 'de|' + id }]] });
+// próximo número livre do dia: maior "-N" existente + 1 (nomes = arquivos da pasta de pautas)
+function proximoNumero(nomes, prefixo) {
+  const re = new RegExp('^' + prefixo + '-(\\d+)\\.json$');
+  return nomes.reduce((max, n) => { const m = re.exec(n); return m ? Math.max(max, Number(m[1])) : max; }, 0) + 1;
+}
+
 function salvarPauta(id, p, r, ids) {
   fs.mkdirSync(DIR_PAUTAS, { recursive: true });
   const dados = {
@@ -832,7 +838,8 @@ async function principal() {
   if (!triadas.length) { await telegram('🐍 Jararaca ' + hoje() + ': nenhuma pauta forte hoje (' + candidatos.length + ' notícias analisadas).'); return; }
   const prefixo = 'J' + new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: '2-digit', month: '2-digit', day: '2-digit' }).format(new Date()).replace(/-/g, '');
   // IDs continuam do que o dia já tem (rodada manual + automática no mesmo dia não podem colidir)
-  const jaNoDia = fs.existsSync(DIR_PAUTAS) ? fs.readdirSync(DIR_PAUTAS).filter(n => n.startsWith(prefixo) && n.endsWith('.json')).length : 0;
+  // o MAIOR número já usado, não a contagem: com um buraco (ex.: -1 e -3) a contagem repetiria o -3
+  const jaNoDia = proximoNumero(fs.existsSync(DIR_PAUTAS) ? fs.readdirSync(DIR_PAUTAS) : [], prefixo) - 1;
   const meta = cfg.pautas_por_dia || 2;
   const maxChecar = cfg.pautas_candidatas || 8;
   let entregues = 0, checadas = 0; const barradas = [];
@@ -873,4 +880,4 @@ if (require.main === module) {
   });
 }
 module.exports = { emPortugues, principal, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
-  reescrever, instrucaoDe, outroFormato, INSTRUCOES };
+  reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero };

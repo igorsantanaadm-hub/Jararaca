@@ -98,6 +98,20 @@ t('pauta fechada não aceita trocar gancho', () => {
   assert.ok(!r.salvar); assert.strictEqual(p.conteudo.gancho, 'Gancho A');
 });
 
+// ---- revisão de 19/11: publicação à prova de repetição e número de pauta sem colisão
+t('post já no ar: a legenda bate mesmo com quebras de linha diferentes', () => {
+  const { mesmaLegenda } = require('./instagram');
+  assert.ok(mesmaLegenda('Texto do post.\n\nManda pro amigo.', 'Texto do post.\r\n\r\nManda pro amigo. '));
+  assert.ok(!mesmaLegenda('Texto do post.', 'Outro texto.'));
+  assert.ok(!mesmaLegenda('', ''), 'legenda vazia nunca conta como "já publicado"');
+  assert.ok(!mesmaLegenda(undefined, 'x'));
+});
+t('número da pauta: maior existente + 1, não a contagem', () => {
+  const { proximoNumero } = require('./diario');
+  assert.strictEqual(proximoNumero([], 'J261119'), 1);
+  assert.strictEqual(proximoNumero(['J261119-1.json', 'J261119-3.json', 'J261118-7.json', 'J261119-2-arte'], 'J261119'), 4);
+});
+
 console.log('\n' + n + ' testes da Fase 2 passaram.');
 
 // ---- v3.2: botão de foto

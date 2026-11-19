@@ -9,3 +9,6 @@ pautas/*-reel/
 # cache local do wrangler (Cloudflare)
 cloudflare/.wrangler/
 .wrangler/
+
+# até onde confirmar os cliques (vive só dentro de uma rodada do workflow)
+.cliques-confirmar.json
