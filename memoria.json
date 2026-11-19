@@ -1,30 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Senado aprova corte de incentivos e gastos (Senado aprova projeto que corta incentivos fiscais e limita crescimento dos gastos públicos) Senado aprova corte de gastos",
-      "ts": 1794566260050
-    },
-    {
-      "t": "Senado aprova texto base do ajuste fiscal (Senado aprova texto-base do pacote de ajuste fiscal do governo federal) Senado aprova pacote fiscal do governo",
-      "ts": 1794566292282
-    },
-    {
-      "t": "Relatório rejeitado na PF cita Moraes (Natália Portinari: Relatório rejeitado na PF cita suspeita de Moraes antecipar voto a Vorcaro) Relatorio cita suspeita sobre Moraes",
-      "ts": 1794567948749
-    },
-    {
-      "t": "Vorcaro pede análise a Gilmar Mendes (Vorcaro pede que Gilmar Mendes analise decisão de Fachin de manter caso Master na Presidência do STF) Defesa de Vorcaro recorre a Gilmar Mendes",
-      "ts": 1794568094019
-    },
-    {
-      "t": "Bolsa Família exige nova emissão de dívida (Bolsa Família: Governo precisa de R$ 26 bilhões e congresso aprova nova emissão de dívida pública) Congresso aprova nova divida para Bolsa Familia",
-      "ts": 1794587817640
-    },
-    {
-      "t": "Tabata Amaral aciona TCU por auxílio iPhone (Tabata Amaral aciona TCU para suspender auxílio iPhone e gera revolta entre senadores) Tabata aciona TCU por auxilio iPhone",
-      "ts": 1794587865210
-    },
-    {
       "t": "PGR mantém pedido milionário para pagamento de penduricalhos (PGR indica que manterá pedido de R$ 324 milhões extras para bancar penduricalhos) PGR mantem pedido de penduricalhos",
       "ts": 1794653333649
     },
@@ -71,15 +47,19 @@
     {
       "t": "Custo Brasil chega a R$ 3,5 trilhões (Custo Brasil atinge R$ 3,5 trilhões com inclusão de gastos com segurança e juros reais) Custo Brasil atinge trilhões",
       "ts": 1794996403432
+    },
+    {
+      "t": "TCU mantém Correios na lista de riscos fiscais (TCU mantém Correios em lista de estatais da administração federal com riscos fiscais) TCU mantém Correios em lista de riscos",
+      "ts": 1795082855382
+    },
+    {
+      "t": "Senado aprova PL dos postes para sanção (Senado aprova PL dos postes, que vai à sanção presidencial) Senado aprova lei dos postes",
+      "ts": 1795082922555
     }
   ],
-  "_barradas": {},
-  "senado aprova projeto que corta incentivos fiscais e limita cresciment": 1794566260050,
-  "senado aprova texto base do pacote de ajuste fiscal do governo federal": 1794566292282,
-  "natalia portinari relatorio rejeitado na pf cita suspeita de moraes an": 1794567948749,
-  "vorcaro pede que gilmar mendes analise decisao de fachin de manter cas": 1794568094019,
-  "bolsa familia governo precisa de r 26 bilhoes e congresso aprova nova ": 1794587817640,
-  "tabata amaral aciona tcu para suspender auxilio iphone e gera revolta ": 1794587865210,
+  "_barradas": {
+    "quando o governo paga 15 quem perde e o emprego": 1795082887224
+  },
   "pgr indica que mantera pedido de r 324 milhoes extras para bancar pend": 1794653333649,
   "alckmin sanciona subsidio a cana que o novo cita em acao no tse": 1794653437419,
   "pt protocola projetos para taxar lucros e dividendos com aliquota de 1": 1794661960615,
@@ -91,5 +71,7 @@
   "senado aprova ajuste fiscal que limita uso de creditos tributarios por": 1794909953664,
   "petrobras recebe repasse de r 1 9 bi e atinge r 18 bilhoes em subsidio": 1794910245237,
   "aneel forma maioria para recomendar caducidade da enel sp mas decisao ": 1794996334127,
-  "custo brasil atinge r 3 5 trilhoes com inclusao de gastos com seguranc": 1794996403432
+  "custo brasil atinge r 3 5 trilhoes com inclusao de gastos com seguranc": 1794996403432,
+  "tcu mantem correios em lista de estatais da administracao federal com ": 1795082855382,
+  "senado aprova pl dos postes que vai a sancao presidencial": 1795082922555
 }

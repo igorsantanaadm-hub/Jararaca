@@ -1,0 +1,247 @@
+{
+  "id": "J261119-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-19T10:07:37.454Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "TCU mantém Correios na lista de riscos fiscais",
+    "nota": 9,
+    "noticia": {
+      "titulo": "TCU mantém Correios em lista de estatais da administração federal com riscos fiscais",
+      "link": "https://g1.globo.com/economia/noticia/2026/11/18/tcu-mantem-correios-em-lista-de-estatais-da-administracao-federal-com-riscos-fiscais.ghtml",
+      "data": 1795042818000,
+      "veiculo": "g1 Economia",
+      "chave": "tcu mantem correios em lista de estatais da administracao federal com ",
+      "id": 136,
+      "nota": 9,
+      "assunto": "TCU mantém Correios em lista de riscos"
+    },
+    "tema_manual": "Gastos Públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Tribunal de Contas da União (TCU) manteve os Correios na Lista de Alto Risco da Administração Pública Federal e apontou retrocesso na situação financeira da estatal.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "veiculos": [
+          "O Globo",
+          "g1",
+          "correiodopovo-al.com.br",
+          "telesintese.com.br",
+          "dopovo.com.br"
+        ]
+      },
+      {
+        "texto": "O resultado líquido da estatal passou de um prejuízo de R$ 2,45 bilhões em 2024 para R$ 8,46 bilhões em 2025, e atingiu R$ 3,16 bilhões no primeiro trimestre de 2026.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "veiculos": [
+          "O Globo",
+          "g1",
+          "telesintese.com.br",
+          "dopovo.com.br"
+        ]
+      },
+      {
+        "texto": "O balanço contábil da empresa aponta prejuízo de R$ 7,5 bilhões até o terceiro trimestre de 2026.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          3,
+          8,
+          9,
+          10,
+          11
+        ],
+        "veiculos": [
+          "g1",
+          "claudiodantas.com.br",
+          "sbt.com.br",
+          "portalguaira.com",
+          "varginhaonline.com.br"
+        ]
+      },
+      {
+        "texto": "O TCU avalia que a operação de empréstimo de R$ 12 bilhões contratada pela estatal com cinco bancos e com garantia do Tesouro Nacional amplia a exposição fiscal do governo federal.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "veiculos": [
+          "O Globo",
+          "g1",
+          "spacemoney.com.br",
+          "telesintese.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Lista de Alto Risco da Administração Pública Federal, terceira edição, apresentada pelo TCU em novembro de 2026",
+    "consulta_oficial": "Lista de Alto Risco TCU Correios 2026",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "que a manutenção na lista trará impactos imediatos nas tarifas postais.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "O fato central está amplamente confirmado por múltiplas fontes jornalísticas e documentos oficiais do TCU.",
+    "ajustes": [
+      "rechecado com 4 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [
+    "atribui fato a veículo que não está na checagem: Globo (cite só veículos da lista dos fatos)"
+  ],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "gamepad.com.br",
+      "titulo": "Gamepad — TCU alerta para risco fiscal nos Correios e expõe o sufocamento do serviço postal público brasileiro",
+      "url": "https://gamepad.com.br/p/ouopzm",
+      "data": "Thu, 19 Nov 2026 00:10:26 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "oglobo.globo.com",
+      "titulo": "TCU mantém Correios em lista de alto risco e aponta retrocesso",
+      "url": "https://oglobo.globo.com/economia/noticia/2026/11/18/tcu-mantem-correios-em-lista-de-alto-risco-e-aponta-retrocesso.ghtml",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "g1.globo.com",
+      "titulo": "Correios: TCU mantém estatal em lista de risco por déficit bilionário | G1",
+      "url": "https://g1.globo.com/economia/noticia/2026/11/18/tcu-mantem-correios-em-lista-de-estatais-da-administracao-federal-com-riscos-fiscais.ghtml",
+      "data": "Wed, 18 Nov 2026 22:49:50 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "spacemoney.com.br",
+      "titulo": "Risco fiscal dos Correios segue no radar do TCU",
+      "url": "https://www.spacemoney.com.br/economia/macroeconomia/correios-risco-fiscal-tcu",
+      "data": "Wed, 18 Nov 2026 23:38:58 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "correiodopovo-al.com.br",
+      "titulo": "TCU mantém Correios em alto risco após piora financeira",
+      "url": "http://correiodopovo-al.com.br/noticia/2026/11/19/tcu-mantem-correios-em-alto-risco-apos-piora-financeira",
+      "data": "Thu, 19 Nov 2026 00:33:31 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "telesintese.com.br",
+      "titulo": "2026",
+      "url": "https://telesintese.com.br/wp-content/uploads/2026/11/LAR_2026_Final_dad25c1ed3.pdf",
+      "data": "Wed, 18 Nov 2026 21:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "diario.dopovo.com.br",
+      "titulo": "TCU aponta agravamento das contas dos Correios e maior risco para a União",
+      "url": "https://diario.dopovo.com.br/2026/11/19/tcu-aponta-agravamento-das-contas-dos-correios-e-maior-risco-para-a-uniao",
+      "data": "Thu, 19 Nov 2026 01:02:29 GMT",
+      "oficial": false
+    },
+    {
+      "n": 8,
+      "dominio": "claudiodantas.com.br",
+      "titulo": "Prejuízo dos Correios chega a R$ 7,5 bi em 2026",
+      "url": "https://claudiodantas.com.br/prejuizo-dos-correios-chega-a-r-7-bi-2026",
+      "data": "Mon, 16 Nov 2026 10:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 9,
+      "dominio": "sbtnews.sbt.com.br",
+      "titulo": "Correios têm prejuízo de quase R$ 7,5 bilhões até setembro | SBT News",
+      "url": "https://sbtnews.sbt.com.br/noticia/economia/correios-tem-prejuizo-de-quase-r-7-5-bilhoes-ate-setembro",
+      "data": "Mon, 16 Nov 2026 11:06:23 GMT",
+      "oficial": false
+    },
+    {
+      "n": 10,
+      "dominio": "portalguaira.com",
+      "titulo": "Economia - Correios têm prejuízo de quase R$ 7,5 bilhões até setembro",
+      "url": "https://portalguaira.com/economia-correios-tem-prejuizo-de-quase-r-75-bilhoes-ate-setembro",
+      "data": "Tue, 17 Nov 2026 10:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 11,
+      "dominio": "varginhaonline.com.br",
+      "titulo": "Correios acumulam prejuízo de R$ 7,48 bilhões em 2026",
+      "url": "https://www.varginhaonline.com.br/geral/correios-prejuizo-7-bilhoes-nove-meses-2026",
+      "data": "Tue, 17 Nov 2026 10:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "ancap",
+    "linha_motivo": "O monopólio estatal da entrega de correspondências sobrevive apenas à custa de prejuízos bilionários e socorro com dinheiro roubado do contribuinte.",
+    "principio": "Monopólio é privilégio concedido pelo governo e mantido à força.",
+    "divergencia": "Alguns liberais aceitariam regulação mínima enquanto outros exigem a privatização total imediata.",
+    "contra": "Existem monopólios naturais onde a concorrência é impossível.",
+    "rebatida": "É privilégio exclusivo dado a empresas amigas do poder.",
+    "evitar": "Propor gestão mais eficiente ou enxugamento da estatal.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Prejuízo bilionário: a conta dos Correios chega pra você.",
+    "ganchos_alternativos": [
+      "Estatal dá prejuízo e o governo cobre com imposto.",
+      "O buraco negro financeiro dos Correios."
+    ],
+    "legenda": "Segundo o g1 e O Globo, o Tribunal de Contas da União manteve os Correios na Lista de Alto Risco da Administração Pública Federal após a empresa registrar prejuízo de R$ 7,5 bilhões até o terceiro trimestre de 2026. A fatura do desastre é garantida pelo Tesouro Nacional.\n\nA mágica estatizante é simples: o monopólio entrega prejuízo recorde e o contribuinte paga a conta. Impressionante como o serviço público consegue dar prejuízo mesmo sem concorrente.",
+    "cta": "Manda pro amigo que acha que estatal se paga sozinha.",
+    "story": "Você acha justo cobrir prejuízo de estatal com imposto?",
+    "enquete": [
+      "Absurdo total",
+      "Privatiza tudo"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "A única definição viável de monopólio é uma concessão de privilégios pelo governo. — Murray N. Rothbard, Governo e Mercado",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados corretamente, tom e diretrizes respeitados.",
+    "manchete": "R$ 7,5 BILHÕES DE PREJUÍZO",
+    "nota_visual": "Correios na lista de risco do TCU enquanto acumulam rombo bilionário pago com o seu imposto.",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "subtitulo": "O monopólio estatal que consegue dar prejuízo bilionário e ainda precisa de aval do Tesouro.",
+    "citacaoExibida": "\"A única definição viável de monopólio é uma concessão de privilégios pelo governo.\" — Murray N. Rothbard, Governo e Mercado"
+  },
+  "telegram": {
+    "message_ids": [
+      203,
+      204
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-19T10:07:37.454Z",
+      "acao": "criado"
+    }
+  ]
+}

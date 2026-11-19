@@ -1,0 +1,212 @@
+{
+  "id": "J261119-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-19T10:08:44.590Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Senado aprova PL dos postes para sanção",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Senado aprova PL dos postes, que vai à sanção presidencial",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNeVBTZE54OWQySUlXSFMycUEzRXE0RTdUOVc1M1NmRG1iZVpLc3NPUFdLa2tVbXlJSFd6NFN6N09QS2w3d1NJUGN6LXYtcmY0X0s4Skd5ZFR0dWtycUtrZTNNWWlFMUlYMzVGcmo1dUpZbVV6NEp4bms4dnk4R2dVbEI1X1o?oc=5",
+      "data": 1795054273000,
+      "veiculo": "Mobile Time",
+      "chave": "senado aprova pl dos postes que vai a sancao presidencial",
+      "id": 67,
+      "nota": 8,
+      "assunto": "Senado aprova lei dos postes"
+    },
+    "tema_manual": "Regulação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Plenário do Senado Federal aprovou nesta quarta-feira (18) o projeto de lei que estabelece novas regras para o compartilhamento de postes de energia elétrica por empresas de internet e telecomunicações.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3,
+          6
+        ],
+        "veiculos": [
+          "O Globo",
+          "Senado"
+        ]
+      },
+      {
+        "texto": "A proposta é de autoria do senador Weverton Rocha (PDT-MA) e foi relatada pelo senador Esperidião Amin (PP-SC).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "O Globo",
+          "Senado"
+        ]
+      },
+      {
+        "texto": "O texto já havia sido aprovado pelo Senado em abril, mas retornou à Casa após sofrer alterações na Câmara dos Deputados no início de novembro, e agora segue para sanção presidencial.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "O Globo",
+          "Senado"
+        ]
+      },
+      {
+        "texto": "O projeto fixa prazo de cinco anos para regularização de instalações clandestinas, estabelece limites de cobrança e amplia a fiscalização.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "O Globo",
+          "Senado"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Projeto de Lei (PL) 3.220/2019, aprovado pelo Senado Federal em 18 de novembro de 2026",
+    "consulta_oficial": "PL 3.220/2019 Senado Federal regras postes",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar no Diário Oficial da União se houve sanção presidencial.",
+    "nao_da_para_afirmar": "A data exata em que a sanção presidencial ocorrerá.",
+    "falta": "Sanção presidencial publicada no Diário Oficial da União.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da pauta está amplamente confirmado por fontes oficiais e agências legislativas.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"por decreto\" → \"por lei\" — O texto aprovado é um projeto de lei, não um decreto.",
+    "🪝 gancho trocado pela opção mais forte — Gera impacto imediato com deboche sobre a intromissão estatal nos mínimos detalhes."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "oglobo.globo.com",
+      "titulo": "Senado aprova projeto que estabelece novas regras para uso de postes por empresas de internet",
+      "url": "https://oglobo.globo.com/economia/noticia/2026/11/18/senado-aprova-projeto-que-estabelece-novas-regras-para-uso-de-postes-por-empresas-de-internet.ghtml",
+      "data": "Wed, 18 Nov 2026 23:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Presidência — Portal Institucional do Senado Federal",
+      "url": "https://www12.senado.leg.br/institucional/presidencia/consultarnoticia?noticia_id=senado-amplia-protecao-a-vitimas-de-violencia-sexual-e-conclui-votacao-do-ajuste-fiscal",
+      "data": "Wed, 18 Nov 2026 23:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Aprovadas regras de uso compartilhado de postes; texto vai à sanção — Senado Notícias",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/11/18/aprovadas-regras-de-uso-compartilhado-de-postes-texto-vai-a-sancao",
+      "data": "Wed, 18 Nov 2026 23:55:29 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "tribunapopular.net",
+      "titulo": "Senado completa votação, e ajuste fiscal segue para a Câmara",
+      "url": "https://tribunapopular.net/noticia/97090/senado-completa-votacao-e-ajuste-fiscal-segue-para-a-camara",
+      "data": "Wed, 18 Nov 2026 22:23:20 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "offnews.com.br",
+      "titulo": "Vai à sanção campanha anual pelo fim da violência e do racismo contra mulheres",
+      "url": "https://offnews.com.br/vai-a-sancao-campanha-anual-pelo-fim-da-violencia-e-do-racismo-contra-mulheres",
+      "data": "Wed, 18 Nov 2026 23:38:41 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Aprovadas regras de uso compartilhado de postes; texto vai à sanção — Senado Notícias",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/11/18/aprovadas-regras-de-uso-compartilhado-de-postes-texto-vai-a-sancao",
+      "data": "",
+      "oficial": true
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na limitação do poder estatal sobre acordos privados e contratos de infraestrutura.",
+    "principio": "Regulação substitui a escolha do consumidor pelo decreto do burocrata e gera nova intervenção para consertar a anterior.",
+    "divergencia": "Liberais divergem sobre o grau de arbitragem estatal em infraestruturas compartilhadas.",
+    "contra": "A regulação pode ser pontual para organizar o espaço urbano.",
+    "rebatida": "Toda intervenção pede outra para corrigir a anterior, gerando mais burocracia.",
+    "evitar": "Propor agências reguladoras mais eficientes.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A burocracia agora decide o seu fio.",
+    "ganchos_alternativos": [
+      "O poste é privado, a regra é pública.",
+      "Mais um projeto para engessar o mercado."
+    ],
+    "legenda": "Segundo o Senado e o O Globo, o Plenário do Senado Federal aprovou nesta quarta-feira (18) o projeto de lei que estabelece novas regras para o compartilhamento de postes de energia elétrica por empresas de internet e telecomunicações, de autoria do senador Weverton Rocha e relatado pelo senador Esperidião Amin.\n\nO Estado cria o problema com monopólios e depois vende a solução mágica por lei, fingindo que a conta não vai sobrar para o seu bolso.",
+    "cta": "Manda pro amigo que acha que burocracia resolve tudo.",
+    "story": "Você confia na gestão estatal para organizar a fiação da sua rua?",
+    "enquete": [
+      "Claro que não",
+      "Pior que sim"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados com o tom e regras do manual.",
+    "slides": [
+      {
+        "titulo": "A fiação presa na lei",
+        "texto": "O Senado aprovou novas regras para o compartilhamento de postes entre empresas de telecomunicações e energia.",
+        "visual": "Ilustração de postes emaranhados com cabos e marcas de interrogação."
+      },
+      {
+        "titulo": "A caneta do burocrata",
+        "texto": "De autoria do senador Weverton Rocha, o texto fixa prazos e amplia a fiscalização estatal sobre contratos privados.",
+        "visual": "Gráfico em barras mostrando o caminho do projeto entre Câmara e Senado."
+      },
+      {
+        "titulo": "O ciclo sem fim",
+        "texto": "A intervenção inicial gerou distorções, e agora o governo aparece com mais uma regra para consertar a própria bagunça.",
+        "visual": "Engrenagens travadas com o selo do Estado."
+      },
+      {
+        "titulo": "A conta é sua",
+        "texto": "Mais burocracia, mais custos operacionais e o consumidor na ponta pagando a fatura da regulação.",
+        "visual": "Balança inclinada pesando documentos e moedas."
+      },
+      {
+        "titulo": "Manda pro amigo que acha que burocracia resolve tudo.",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      205,
+      206
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-19T10:08:44.590Z",
+      "acao": "criado"
+    }
+  ]
+}
