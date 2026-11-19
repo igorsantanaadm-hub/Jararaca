@@ -1,6 +1,6 @@
 {
   "id": "J261119-1",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-11-19T10:07:37.454Z",
   "formato": "imagem",
@@ -242,6 +242,25 @@
     {
       "ts": "2026-11-19T10:07:37.454Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-19T13:57:50.102Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-11-19T13:58:05.092Z",
+      "acao": "arte gerada (numero, 1 imagem(ns))"
     }
-  ]
+  ],
+  "arte": {
+    "variante": "numero",
+    "arquivos": [
+      "pautas/J261119-1-arte/arte.png"
+    ],
+    "gerada": "2026-11-19T13:58:05.092Z",
+    "foto": {
+      "credito": "Foto: Pixabay/Daria-Yakovleva",
+      "url": "https://pixabay.com/photos/pancakes-honey-stack-2139844/"
+    }
+  }
 }
