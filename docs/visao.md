@@ -1,4 +1,4 @@
-# A ideia do Robô Jararaca
+﻿# A ideia do Robô Jararaca
 
 Documento de orientação. Se você (pessoa ou IA) chegou aqui sem contexto, leia isto primeiro,
 depois `docs/diario.md` para o histórico e o `CLAUDE.md` para as regras.
@@ -52,7 +52,7 @@ Entre o clique e a ação passam no máximo 30 minutos: o robô acorda de meia e
 | Reel narrado (telas 9:16 + voz Kokoro) | gerado; publicar depende do motor |
 | Motor compartilhado com o robô Sabia Não? | na branch `motor-piloto` |
 | Desempenho por variante | depois de uns 15 posts |
-| Webhook do Telegram na Cloudflare + agendamento em horário livre | código pronto (v6.0); instalar seguindo `cloudflare/LEIAME.md` |
+| Webhook do Telegram na Cloudflare + agendamento em horário livre | no ar desde 19/11 (v6.0) |
 | YouTube Shorts, Threads, TikTok | depois do Reel no ar |
 
 ## O limite que aperta

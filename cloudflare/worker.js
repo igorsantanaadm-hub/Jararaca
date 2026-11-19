@@ -66,9 +66,10 @@ export default {
       if (u.message && !u.message.reply_to_message) return texto('ok');
       // guarda ANTES de responder: se falhar, devolve erro e o Telegram entrega de novo
       await central.fetch('https://central/guardar', { method: 'POST', body: JSON.stringify(u) });
-      if (u.callback_query) ctx.waitUntil(tg(env, 'answerCallbackQuery', { callback_query_id: u.callback_query.id, text: '⏳ recebido — o robô responde em 1 a 2 min' }));
+      if (u.callback_query) ctx.waitUntil(tg(env, 'answerCallbackQuery', { callback_query_id: u.callback_query.id, text: '⏳ recebido — o robô responde em 1 a 2 min' })
+        .then(r => console.log('recebido ' + u.update_id + ': ' + (r.ok ? 'ok' : 'RECUSADO — ' + r.description))));
       // se o GitHub não atender agora, o clique continua na fila e a rodada de segurança pega
-      ctx.waitUntil(disparar(env, 'telegram').catch(e => console.log('disparo falhou: ' + e.message)));
+      ctx.waitUntil(disparar(env, 'telegram').then(() => console.log('GitHub chamado (' + u.update_id + ')'), e => console.log('disparo falhou: ' + e.message)));
       return texto('ok');
     }
 

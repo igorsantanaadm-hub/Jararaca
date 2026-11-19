@@ -61,6 +61,17 @@ esperado, e some quando o 6 for feito.
 **7. Testar.** Aperte qualquer botão de uma pauta. O "⏳ recebido" aparece na hora, e na aba Actions surge
 uma rodada *Jararaca Cliques* com o evento `repository_dispatch`. A resposta do robô chega em 1 a 2 min.
 
+## Trocar o token do Telegram depois
+
+Copie o token novo e dê dois cliques em `cloudflare/gravar-token.cmd`: ele grava no Worker sem mostrar na tela
+e religa o webhook. A página que abre mostra **Bot: @…** — confira que é o bot do Jararaca (@jararacanewsbot).
+Lembre de trocar também o segredo `TELEGRAM_TOKEN` no GitHub.
+
+Armadilhas da instalação de 18–19/11/2026: colar em `wrangler secret put` no terminal do app não funciona (o
+valor entra vazio e mesmo assim aparece "Success" — confira os asteriscos); colar o valor na mesma linha do
+comando manda o segredo para a Cloudflare como nome do Worker; e um token de outro bot liga o webhook no bot
+errado (por isso a linha "Bot:").
+
 ## Desligar (voltar ao jeito antigo)
 
 1. Abra `https://jararaca.SEU-NOME.workers.dev/desinstalar?chave=ROBO_SECRET`

@@ -5,3 +5,6 @@ Claude outputs/
 .kokoro/
 # arquivos intermediários do Reel (só o mp4 interessa, e ele não fica no repo)
 pautas/*-reel/
+
+# cache local do wrangler (Cloudflare)
+cloudflare/.wrangler/
