@@ -8,3 +8,4 @@ pautas/*-reel/
 
 # cache local do wrangler (Cloudflare)
 cloudflare/.wrangler/
+.wrangler/
