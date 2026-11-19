@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-19 — Revisão geral do código (só leitura, nada corrigido ainda)
+- **[motor]** Mais grave: `actions/checkout` sem `ref` usa o commit do momento do disparo. Rodada que esperou na fila do `concurrency` trabalha numa cópia velha e pode publicar de novo um post já publicado ou sobrescrever pauta (com `rebase -X theirs`). Vale para cliques e diário.
+- **[motor]** Publicação não é à prova de repetição: resposta perdida da Meta, push que falha ou fila confirmada antes do push levam a post duplicado.
+- Carrossel: CTA que não começa com "Manda pro amigo" vira "Fato" extra (visto na J261118-1, lâmina 6/8 "Salva pra mostrar depois"); acima de 10 páginas o Instagram corta em silêncio.
+- Lista completa e ordem de correção na conversa de 19/11; correções ainda por fazer.
+
 ## 2026-11-19 — Webhook no ar (v6.0 instalada)
 - Conferido com cliques reais: "⏳ recebido" na hora, robô respondendo **13–17 s** depois do clique (não 1–2 min), horário livre agendando e cancelando na pauta e na agenda do Worker. O despertador ainda não tocou de verdade (só na simulação).
 - Faltava o segredo `JARARACA_WORKER_URL` no GitHub: sem ele o robô tentava `getUpdates` e levava 409 do webhook. Os 4 cliques ficaram guardados na fila do Worker e foram processados depois — a fila funcionou como planejado, inclusive com o GitHub cancelando 2 disparos.
