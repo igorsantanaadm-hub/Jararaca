@@ -253,6 +253,10 @@
     {
       "ts": "2026-11-19T18:48:17.026Z",
       "acao": "arte gerada (carrossel, 7 imagem(ns))"
+    },
+    {
+      "ts": "2026-11-19T18:52:37.270Z",
+      "acao": "agendado para 2026-11-20T21:00:00.000Z"
     }
   ],
   "arte": {
@@ -271,5 +275,6 @@
       "credito": "Foto: Pixabay/StockSnap",
       "url": "https://pixabay.com/photos/accessories-purse-bag-watch-gadget-2571416/"
     }
-  }
+  },
+  "agendado": "2026-11-20T21:00:00.000Z"
 }
