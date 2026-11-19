@@ -1,6 +1,6 @@
 {
   "id": "J261118-1",
-  "status": "aprovado",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-11-18T10:05:36.127Z",
   "formato": "carrossel",
@@ -248,6 +248,10 @@
     {
       "ts": "2026-11-19T10:54:39.835Z",
       "acao": "agendamento cancelado"
+    },
+    {
+      "ts": "2026-11-19T14:00:04.936Z",
+      "acao": "publicado no Instagram (18349844794269967)"
     }
   ],
   "arte": {
@@ -264,5 +268,26 @@
     ],
     "gerada": "2026-11-18T18:55:57.456Z",
     "foto": null
+  },
+  "publicacao": {
+    "id": "18349844794269967",
+    "permalink": "https://www.instagram.com/p/Df7PoO7F8eT/",
+    "quando": "2026-11-19T13:59:47+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261118-1/01-capa.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261118-1/02-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261118-1/03-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261118-1/04-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261118-1/05-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261118-1/06-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261118-1/07-principio.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261118-1/08-cta.jpg"
+    ],
+    "agendada": false,
+    "facebook": {
+      "id": "113428610355794_1843967190640620",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1843967190640620",
+      "pagina": "Jararaca Corporation"
+    }
   }
 }
