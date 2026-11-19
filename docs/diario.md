@@ -6,6 +6,10 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-19 — Guia do fluxo Telegram → Instagram
+- **[motor]** `docs/fluxo-telegram-instagram.md`: as peças, o caminho de um clique, publicar, agendar, rede de segurança, segredos (só nomes) e as lições caras. Feito para colar em outro chat ou replicar no Sabia Não?.
+- Conferido em produção (#135): a confirmação dos cliques roda depois do push. A J261113-2 está agendada para 20/11 às 18h, primeiro teste real do despertador.
+
 ## 2026-11-19 — Correção dos 3 graves da revisão (v6.1)
 - **[motor]** Checkout com `ref: main` (cliques, diário, reel): a rodada pega o main de quando começa, não do disparo. Número da pauta = maior existente + 1.
 - **[motor]** Publicação à prova de repetição: antes de publicar, confere pela legenda os 25 posts recentes; achou, marca publicada sem publicar de novo. `publicando` é gravado antes da Meta — sem conseguir conferir, recusa. A fila de cliques só é confirmada num passo depois do push.
