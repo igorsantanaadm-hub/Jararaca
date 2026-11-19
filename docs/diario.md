@@ -9,6 +9,7 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 ## 2026-11-19 — Webhook no ar (v6.0 instalada)
 - Conferido com cliques reais: "⏳ recebido" na hora, robô respondendo **13–17 s** depois do clique (não 1–2 min), horário livre agendando e cancelando na pauta e na agenda do Worker. O despertador ainda não tocou de verdade (só na simulação).
 - Faltava o segredo `JARARACA_WORKER_URL` no GitHub: sem ele o robô tentava `getUpdates` e levava 409 do webhook. Os 4 cliques ficaram guardados na fila do Worker e foram processados depois — a fila funcionou como planejado, inclusive com o GitHub cancelando 2 disparos.
+- Cron dos cliques espaçado para a cada 3 h (34 → 8 rodadas/dia, ~1.000 → ~240 min/mês): virou rede de segurança. Desligando o Worker, tem de voltar a 30 min.
 - Webhook ficou um dia ligado no @fafitoofertasbot (token trocado na instalação). Corrigido; `cloudflare/gravar-token.cmd` grava o token a partir da área de transferência.
 
 ## 2026-11-18 — Instalação do Worker (incompleta)

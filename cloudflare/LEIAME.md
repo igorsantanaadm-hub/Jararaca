@@ -76,6 +76,8 @@ errado (por isso a linha "Bot:").
 
 1. Abra `https://jararaca.SEU-NOME.workers.dev/desinstalar?chave=ROBO_SECRET`
 2. Apague o segredo `JARARACA_WORKER_URL` no GitHub.
+3. Em `.github/workflows/cliques.yml`, volte o cron para de meia em meia hora (o comentário lá diz como).
+   Com o Worker, ele roda só a cada 3 h; sem o Worker, isso faria cada clique esperar até 3 h.
 
 O robô volta a buscar os cliques sozinho a cada rodada do cron. Nada se perde.
 

@@ -1,17 +1,15 @@
 name: Jararaca Cliques
 
 on:
-  schedule:
-    # Horários em UTC = 6h33–23h03 de Brasília, de meia em meia hora
-    - cron: '33 9 * * *'         # 6h33 — logo depois da pauta das 6h08, para o 1º clique não esperar
-    - cron: '3,33 10-23 * * *'   # 7h03 às 20h33
-    - cron: '3,33 0-1 * * *'     # 21h03 às 22h33
-    - cron: '3 2 * * *'          # 23h03
-  workflow_dispatch:              # botão "Run workflow" para testar na hora
   repository_dispatch:            # v6.0: o Worker da Cloudflare chama na hora do clique ou do agendamento
     types: [telegram, agendada]
-  # Com o Worker ligado, o cron acima vira só rede de segurança (arte que falhou, clique que o
-  # disparo não entregou). Dá para espaçar depois que o Worker estiver estável.
+  workflow_dispatch:              # botão "Run workflow" para testar na hora
+  schedule:
+    # Rede de segurança a cada 3 h (desde 19/11/2026): quem chama o robô é o Worker. Esta rodada só
+    # pega o que escapou — arte que falhou, disparo que o GitHub não atendeu, agendada que o despertador
+    # perdeu. Eram 34 rodadas/dia (~1.000 min/mês); agora são 8 (~240 min/mês).
+    # SE DESLIGAR O WORKER, volte ao de meia em meia hora: '3,33 9-23 * * *' e '3,33 0-2 * * *'.
+    - cron: '23 */3 * * *'        # UTC: 0h23, 3h23… = Brasília 21h23, 0h23, 3h23, 6h23, 9h23, 12h23, 15h23, 18h23
 
 permissions:
   contents: write                 # para salvar as pautas atualizadas e o offset
