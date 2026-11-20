@@ -1,7 +1,7 @@
 {
   "id": "J261120-2",
   "status": "aprovado",
-  "versao": 1,
+  "versao": 2,
   "criado": "2026-11-20T10:07:00.502Z",
   "formato": "imagem",
   "pauta": {
@@ -100,7 +100,9 @@
       "rechecado com 4 matéria(s) a mais (busca por fato)"
     ]
   },
-  "alertas": [],
+  "alertas": [
+    "sem CTA"
+  ],
   "revisao": [
     "🪝 gancho trocado pela opção mais forte — O gancho 1 usa uma verdade inconveniente clássica e forte para o perfil, sem inventar fatos."
   ],
@@ -169,7 +171,7 @@
       "Criaram a taxa da criatividade."
     ],
     "legenda": "Segundo o Poder360 e o investnews.com.br, deputados da base do governo enviaram projetos de lei para tributar dividendos, eliminar isenção de renda fixa e instituir o Imposto sobre Grandes Fortunas, com alíquotas de até 3% sobre patrimônio que ultrapasse R$ 15 milhões.\n\nSempre tem um burocrata achando que o seu bolso é o cofrinho particular do Estado.",
-    "cta": "Manda pro amigo que acha que imposto é pouco.",
+    "cta": "",
     "story": "Você acha que o governo gasta bem o que já arrecada?",
     "enquete": [
       "Sim, preciso pagar mais",
@@ -178,7 +180,7 @@
     "citacao_tipo": "literal",
     "citacao": "Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...",
     "veredito": "APROVÁVEL",
-    "veredito_motivo": "Fatos checados e alinhados às regras do manual.",
+    "veredito_motivo": "Fatos checados e alinhados às regras do manual, sem CTA conforme solicitado.",
     "manchete": "NOVO PROJETO QUER MAIS IMPOSTO",
     "nota_visual": "Fundo preto com tarja amarela destacando que a base do governo propôs novas taxas sobre patrimônio e investimentos.",
     "subtitulo": "Deputados da base enviam projetos para taxar patrimônio acima de R$ 15 milhões e investimentos.",
@@ -202,6 +204,14 @@
     {
       "ts": "2026-11-20T12:40:32.475Z",
       "acao": "arte gerada (numero, 1 imagem(ns))"
+    },
+    {
+      "ts": "2026-11-20T12:42:35.726Z",
+      "acao": "reescrito (livre, v2): Retire o CTA desse"
+    },
+    {
+      "ts": "2026-11-20T12:43:16.799Z",
+      "acao": "arte gerada (numero, 1 imagem(ns))"
     }
   ],
   "arte": {
@@ -209,7 +219,7 @@
     "arquivos": [
       "pautas/J261120-2-arte/arte.png"
     ],
-    "gerada": "2026-11-20T12:40:32.475Z",
+    "gerada": "2026-11-20T12:43:16.799Z",
     "foto": {
       "credito": "Foto: Pixabay/Daria-Yakovleva",
       "url": "https://pixabay.com/photos/pancakes-honey-stack-2139844/"
