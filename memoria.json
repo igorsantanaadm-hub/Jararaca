@@ -1,26 +1,6 @@
 {
   "_temas": [
     {
-      "t": "PGR mantém pedido milionário para pagamento de penduricalhos (PGR indica que manterá pedido de R$ 324 milhões extras para bancar penduricalhos) PGR mantem pedido de penduricalhos",
-      "ts": 1794653333649
-    },
-    {
-      "t": "Alckmin sanciona subsídio à cana citado em ação (Alckmin sanciona subsídio à cana que o Novo cita em ação no TSE) Alckmin sanciona subsidio a cana",
-      "ts": 1794653437419
-    },
-    {
-      "t": "PT protocola projeto para taxar dividendos e LCIs (PT protocola projetos para taxar lucros e dividendos com alíquota de 15% e tributar LCI e LCA) PT protocola projetos para taxar investimentos",
-      "ts": 1794661960615
-    },
-    {
-      "t": "Bancada do PT apresenta projeto para taxar super-ricos (Bancada do PT apresenta projeto para taxar \"super-ricos\" e títulos isentos) PT apresenta projeto para taxar super-ricos",
-      "ts": 1794661986502
-    },
-    {
-      "t": "Ajuste fiscal foca em tributos (Ajuste fiscal de fachada: mais impostos e pouco corte de gastos) Critica ao ajuste fiscal com mais impostos",
-      "ts": 1794737209190
-    },
-    {
       "t": "Senado aprova compra de celulares (Senado aprova contratação de R$ 4,95 milhões para fornecimento de celulares) Senado aprova contrata&ccedil;&atilde;o para fornecimento de celulares",
       "ts": 1794737579656
     },
@@ -55,16 +35,17 @@
     {
       "t": "Senado aprova PL dos postes para sanção (Senado aprova PL dos postes, que vai à sanção presidencial) Senado aprova lei dos postes",
       "ts": 1795082922555
+    },
+    {
+      "t": "Deputado Van Hattem na mira do STF (Na mira de Moraes: Van Hattem sob risco de censura) Deputado Van Hattem sob risco de censura",
+      "ts": 1795169100792
+    },
+    {
+      "t": "Novo projeto propõe aumento de impostos (Novo Projeto de Lei elaborado por deputados da bancada de apoio ao governo propõe aumento na cobrança de imposto para população) Deputados propõem aumento de imposto",
+      "ts": 1795169218457
     }
   ],
-  "_barradas": {
-    "quando o governo paga 15 quem perde e o emprego": 1795082887224
-  },
-  "pgr indica que mantera pedido de r 324 milhoes extras para bancar pend": 1794653333649,
-  "alckmin sanciona subsidio a cana que o novo cita em acao no tse": 1794653437419,
-  "pt protocola projetos para taxar lucros e dividendos com aliquota de 1": 1794661960615,
-  "bancada do pt apresenta projeto para taxar super ricos e titulos isent": 1794661986502,
-  "ajuste fiscal de fachada mais impostos e pouco corte de gastos": 1794737209190,
+  "_barradas": {},
   "senado aprova contratacao de r 4 95 milhoes para fornecimento de celul": 1794737579656,
   "correios registram prejuizo de r 7 5 bilhoes ate o terceiro trimestre": 1794825786371,
   "97 das acoes penais que tramitam no stf estao com alexandre de moraes": 1794825830162,
@@ -73,5 +54,7 @@
   "aneel forma maioria para recomendar caducidade da enel sp mas decisao ": 1794996334127,
   "custo brasil atinge r 3 5 trilhoes com inclusao de gastos com seguranc": 1794996403432,
   "tcu mantem correios em lista de estatais da administracao federal com ": 1795082855382,
-  "senado aprova pl dos postes que vai a sancao presidencial": 1795082922555
+  "senado aprova pl dos postes que vai a sancao presidencial": 1795082922555,
+  "na mira de moraes van hattem sob risco de censura": 1795169100792,
+  "novo projeto de lei elaborado por deputados da bancada de apoio ao gov": 1795169218457
 }

@@ -1,0 +1,215 @@
+{
+  "id": "J261120-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-20T10:05:02.860Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Deputado Van Hattem na mira do STF",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Na mira de Moraes: Van Hattem sob risco de censura",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOVVNDaHFQaWFqdGYyQzJ6eVRqV3I2T2VOTWd2bHhsWEQzN1l2UGJhbGF2V3JMWEFFd2F0QkRfZVhnXzNrNE5KSGs0cU9RcEtvRU1DOW5ydnpmTUtiRWVOQ3I0Y2lYV1BrS0sxbzJyRTZXYktuZDBobE9fYlNUaXMwVzVGM25XVW9sN2thejlsdC1fUVhfM0dwcHU0TUxEZw?oc=5",
+      "data": 1795125120000,
+      "veiculo": "Gazeta do Povo",
+      "chave": "na mira de moraes van hattem sob risco de censura",
+      "id": 135,
+      "nota": 9,
+      "assunto": "Deputado Van Hattem sob risco de censura"
+    },
+    "tema_manual": "Regulação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O STF julga, entre os dias 20 e 30 de novembro, em plenário virtual, se aceita a denúncia da Procuradoria-Geral da República (PGR) para tornar réu o deputado federal Marcel van Hattem por calúnia e injúria.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "Metrópoles"
+        ]
+      },
+      {
+        "texto": "A denúncia decorre de um discurso proferido por Van Hattem em agosto de 2024 na tribuna da Câmara dos Deputados, no qual criticou o delegado da Polícia Federal Fábio Alvarez Shor.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "Metrópoles",
+          "pleno.news"
+        ]
+      },
+      {
+        "texto": "O ministro Flávio Dino negou um pedido da defesa para levar o processo do plenário virtual para julgamento presencial.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "Metrópoles"
+        ]
+      },
+      {
+        "texto": "O Conselho Federal da Ordem dos Advogados do Brasil (OAB) acionou Flávio Dino pedindo que o deputado seja julgado presencialmente e solicitou autorização para ingressar como assistente no inquérito.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          2
+        ],
+        "veiculos": [
+          "Metrópoles"
+        ]
+      },
+      {
+        "texto": "Van Hattem sob risco de censura.",
+        "status": "OPINIÃO",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "Gazeta do Povo"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Inquérito 4978, sob relatoria do ministro Flávio Dino, pautado para julgamento no plenário virtual do STF de 20 a 30 de novembro de 2026.",
+    "consulta_oficial": "inquérito 4978 STF Flávio Dino Marcel van Hattem",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar o resultado do julgamento no plenário virtual do STF entre os dias 20 e 30 de novembro de 2026 para saber se a denúncia foi aceita.",
+    "nao_da_para_afirmar": "Que o parlamentar já tenha sofrido censura efetiva ou sido condenado.",
+    "falta": "extrato da decisão do plenário virtual do STF ao término do julgamento.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre o julgamento da denúncia no STF e a negativa do pedido de julgamento presencial estão confirmados por múltiplas matérias.",
+    "ajustes": [
+      "rechecado com 2 matéria(s) a mais (busca por fato)",
+      "rebaixei \"O Conselho Federal da Ordem dos Advogados do Brasi…\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "✏️ corrigido [acusação velada] \"Imunidade de mentirinha?\" → \"Imunidade de fachada?\" — Usa a palavra mentirinha para insinuar farsa ou fraude na imunidade.",
+    "🪝 gancho trocado pela opção mais forte — O gancho 2 faz um questionamento direto e irônico sobre a consequência do ato sem usar termos proibidos.",
+    "✏️ corrigido [post no ar] \"Falar na tribuna agora dá cadeia?\" → \"Falar na tribuna agora vai virar réu?\" — O julgamento ainda vai acontecer entre 20 e 30 de novembro e a denúncia ainda está sendo avaliada para virar réu. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "gazetadopovo.com.br",
+      "titulo": "STF decide se Van Hattem vira réu por criticar delegado de Moraes",
+      "url": "https://www.gazetadopovo.com.br/vida-e-cidadania/stf-decide-se-van-hattem-vira-reu-por-criticas-a-delegado-de-moraes",
+      "data": "Thu, 19 Nov 2026 15:45:19 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "metropoles.com",
+      "titulo": "Após decisão de Dino, OAB pede que STF julgue Van Hattem no plenário físico",
+      "url": "https://www.metropoles.com/colunas/igor-gadelha/apos-decisao-de-dino-oab-pede-que-stf-julgue-van-hattem-no-plenario-fisico",
+      "data": "Fri, 20 Nov 2026 00:04:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "pleno.news",
+      "titulo": "Marcel van Hattem pode virar réu no STF por denunciar ...",
+      "url": "https://pleno.news/brasil/politica-nacional/marcel-van-hattem-pode-virar-reu-no-stf-por-denunciar-delegado.html",
+      "data": "Thu, 19 Nov 2026 18:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "gazetadopovo.com.br",
+      "titulo": "Caso Van Hattem testa terreno para radicalização ...",
+      "url": "https://www.gazetadopovo.com.br/vida-e-cidadania/caso-van-hattem-testa-terreno-para-radicalizacao-autoritaria-do-stf-contra-parlamentares",
+      "data": "Fri, 20 Nov 2026 00:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "Aborda a liberdade de expressão e a imunidade parlamentar como pilares do governo limitado.",
+    "principio": "Liberdade de expressão decorre da propriedade privada e da autonomia individual; dar ao burocrata o poder de julgar o discurso cria um monopólio sobre a verdade.",
+    "divergencia": "Alguns liberais divergem sobre o limite da imunidade frente a ataques pessoais, mas concordam que o Estado não deve atuar como censor.",
+    "contra": "O Estado deve punir discurso considerado ofensivo para manter a ordem institucional.",
+    "rebatida": "Entregar à burocracia o poder de julgar o discurso fornece um instrumento de censura contra opositores.",
+    "evitar": "Propor agências de combate à desinformação ou aceitar censura estatal sob qualquer pretexto.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Falar na tribuna agora vai virar réu?",
+    "ganchos_alternativos": [
+      "Imunidade de mentirinha?",
+      "Tribuna virou réu."
+    ],
+    "legenda": "Segundo a Gazeta do Povo e o Metrópoles, o STF julga entre os dias 20 e 30 de novembro, em plenário virtual, se aceita denúncia contra o deputado federal Marcel van Hattem por calúnia e injúria, decorrente de discurso na tribuna da Câmara. O ministro Flávio Dino negou pedido para levar o caso a julgamento presencial.\n\nQuando o microfone do representante escolhido pelo povo passa pelo filtro da censura, o voto na urna vira mera ilusão.",
+    "cta": "Manda pro amigo que ainda acredita em imunidade parlamentar.",
+    "story": "Você acha que discurso na tribuna deve passar pelo crivo de ministro?",
+    "enquete": [
+      "Sim, deve ser julgado",
+      "Não, imunidade é regra"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados estritamente às diretrizes doutrinárias e restrições do manual.",
+    "slides": [
+      {
+        "titulo": "Tribuna livre?",
+        "texto": "O STF julga no plenário virtual se aceita denúncia da PGR contra o deputado Marcel van Hattem por discurso na tribuna.",
+        "visual": "Ícone de microfone cortado sobre fundo preto."
+      },
+      {
+        "titulo": "Discurso na mira",
+        "texto": "A acusação decorre de críticas feitas pelo parlamentar em agosto de 2024 contra um delegado da Polícia Federal.",
+        "visual": "Gráfico em barras mostrando o ano de 2024 e o plenário virtual."
+      },
+      {
+        "titulo": "Julgamento virtual",
+        "texto": "O ministro Flávio Dino negou o pedido da defesa para levar o processo do plenário virtual para o formato presencial.",
+        "visual": "Desenho de um computador com o selo virtual em destaque."
+      },
+      {
+        "titulo": "A voz silenciada",
+        "texto": "Quando a palavra do representante é tratada como infração pelo próprio Estado, a imunidade parlamentar vira peça de museu.",
+        "visual": "Silhueta de uma tribuna vazia com tarja amarela."
+      },
+      {
+        "titulo": "Manda pro amigo que ainda acredita em imunidade parlamentar.",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "manchete": "Van Hattem na mira do STF",
+    "nota_visual": "Fundo preto com tarjas amarelas em destaque e fonte Anton para o título.",
+    "subtitulo": "Discurso na tribuna avaliado no plenário virtual.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      231,
+      232
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-20T10:05:02.860Z",
+      "acao": "criado"
+    }
+  ]
+}
