@@ -245,3 +245,21 @@ t2('publicado: a pauta congela, só o Voltar responde', () => {
     assert.ok(/já publicado/.test(aa(p, acao, '12:00').resposta), acao + ' devia ser barrado');
   }
 });
+
+// ---- revisão de 20/11/2026
+t2('horário livre: "quando" e "terminar" não viram dia da semana', () => {
+  const { interpretarHorario: ih } = require('./cliques');
+  const qua15h = new Date('2026-11-18T18:00:00Z');
+  assert.strictEqual(ih('quando der, 19h', qua15h).iso, '2026-11-18T22:00:00.000Z', 'sem dia: hoje, não a próxima quarta');
+  assert.strictEqual(ih('terça 9h', qua15h).iso, '2026-11-24T12:00:00.000Z');
+  assert.strictEqual(ih('sábado 10h', qua15h).iso, '2026-11-21T13:00:00.000Z');
+  assert.strictEqual(ih('dom 10h', qua15h).iso, '2026-11-22T13:00:00.000Z');
+});
+t2('legenda: o robô recusa antes de subir a arte o que o Instagram não aceita', () => {
+  const { problemaLegenda: pl } = require('./instagram');
+  assert.strictEqual(pl('Texto normal\n\n#jararaca #liberdade'), null);
+  assert.ok(/vazia/.test(pl('   ')));
+  assert.ok(/2\.200/.test(pl('a'.repeat(2201))));
+  assert.strictEqual(pl('🐍'.repeat(2200)), null, 'emoji conta como 1 caractere');
+  assert.ok(/31 hashtags/.test(pl(Array.from({ length: 31 }, (_, i) => '#tag' + i).join(' '))));
+});

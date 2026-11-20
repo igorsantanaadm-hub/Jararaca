@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-20 — Revisão do código: erros e melhorias gratuitas
+- Cliques: webhook fora do lugar não segura mais post agendado nem arte atrasada (o erro sai depois delas); `TELEGRAM_CHAT_ID` com espaço/Enter no fim ignorava todo clique (agora `trim`); "quando 19h" virava quarta-feira.
+- **[motor]** Instagram: quando os dois hosts falhavam, o "token inválido" do host errado escondia o motivo real da Meta. Legenda acima de 2.200 caracteres ou 30 hashtags é recusada antes de subir a arte.
+- Reel: ID da pauta ia colado no shell do workflow (agora por variável e validado); voz padrão "antonio" quebrava o Kokoro. Voz Gemini com a chave no cabeçalho, não na URL.
+- RSS: entidades hexa (`&#x201C;`) e emoji decodificados. Workflows com `cache: npm` (menos minutos). Ficou de fora, só anotado: arte antiga não é apagada quando o carrossel encolhe.
+
 ## 2026-11-19 — Guia do fluxo Telegram → Instagram
 - **[motor]** `docs/fluxo-telegram-instagram.md`: as peças, o caminho de um clique, publicar, agendar, rede de segurança, segredos (só nomes) e as lições caras. Feito para colar em outro chat ou replicar no Sabia Não?.
 - Conferido em produção (#135): a confirmação dos cliques roda depois do push. A J261113-2 está agendada para 20/11 às 18h, primeiro teste real do despertador.

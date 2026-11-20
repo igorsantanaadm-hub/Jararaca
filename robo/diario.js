@@ -197,7 +197,10 @@ const dec = s => String(s || '')
   .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ')
   .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
-  .replace(/&#(\d+);/g, (m, n) => String.fromCharCode(n)).replace(/\s+/g, ' ').trim();
+  // &#8220; e &#x201C; (decimal e hexa); fromCodePoint aceita emoji, fromCharCode cortava
+  .replace(/&#(\d+);/g, (m, n) => { try { return String.fromCodePoint(Number(n)); } catch (e) { return ' '; } })
+  .replace(/&#x([0-9a-f]+);/gi, (m, n) => { try { return String.fromCodePoint(parseInt(n, 16)); } catch (e) { return ' '; } })
+  .replace(/\s+/g, ' ').trim();
 const chave = t => norm(t).slice(0, 70);
 
 async function coletar(memoria) {
@@ -267,7 +270,7 @@ async function triagem(candidatos, memoria) {
     if (escolhidas.some(e => mesmoAssunto(k, chaves(e.assunto + ' ' + e.titulo)))) continue;
     escolhidas.push(c);
   }
-  log('triagem: ' + notas.size + ' manchetes com nota ≥5, ' + escolhidas.length + ' assuntos diferentes, ' + repetidas + ' barradas por assunto já usado');
+  log('triagem: ' + notas.size + ' manchetes com nota, ' + ordenadas.length + ' com nota ≥5, ' + escolhidas.length + ' assuntos diferentes, ' + repetidas + ' barradas por assunto já usado');
   return await semRepetidas(escolhidas);
 }
 

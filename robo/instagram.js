@@ -33,13 +33,15 @@ async function chamar(host, caminho, params, metodo) {
   return j;
 }
 // tenta o host mais provável e, se o token não servir ali, tenta o outro
+// Se os dois falharem, vale o erro do host em que o token FUNCIONA (código ≠ 190): antes, um 400 de verdade
+// (ex.: imagem recusada) virava "token inválido" do outro host e escondia o motivo real.
 async function api(caminho, params, metodo) {
-  let ultimo;
+  const erros = [];
   for (const h of hostsNaOrdem()) {
     try { return await chamar(h, caminho, params, metodo); }
-    catch (e) { ultimo = e; if (e.codigo !== 190 && e.http !== 400 && e.http !== 404) throw e; }
+    catch (e) { erros.push(e); if (e.codigo !== 190 && e.http !== 400 && e.http !== 404) throw e; }
   }
-  throw ultimo;
+  throw erros.find(e => e.codigo !== 190) || erros[0];
 }
 
 // id da conta: o segredo IG_USER_ID, ou descoberto pelo token
@@ -86,12 +88,24 @@ async function esperarPronto(id, tentativas = 20) {
   throw new Error('a Meta não terminou de processar a imagem a tempo');
 }
 
+// limites da legenda no Instagram: 2.200 caracteres e 30 hashtags (acima disso a Meta recusa o post)
+function problemaLegenda(legenda) {
+  const t = String(legenda || '');
+  if (!t.trim()) return 'a legenda está vazia';
+  if ([...t].length > 2200) return 'a legenda tem ' + [...t].length + ' caracteres e o Instagram aceita 2.200 — encurte (✂️ Mais curto)';
+  const tags = (t.match(/#[\p{L}\p{N}_]+/gu) || []).length;
+  if (tags > 30) return 'a legenda tem ' + tags + ' hashtags e o Instagram aceita 30';
+  return null;
+}
+
 // publica: 1 URL = imagem única; 2 ou mais = carrossel (até 10)
 // urls: imagens JPEG em endereço público. legenda: o texto do post.
 async function publicar(urls, legenda) {
   const id = await idDaConta();
   const lista = urls || [];
   if (!lista.length) throw new Error('nenhuma imagem para publicar');
+  const ruim = problemaLegenda(legenda);
+  if (ruim) throw Object.assign(new Error(ruim), { antesDePublicar: true });
   // cortar em silêncio perderia o princípio e o CTA (os últimos): melhor recusar
   if (lista.length > 10) throw Object.assign(new Error('o carrossel tem ' + lista.length + ' páginas e o Instagram aceita 10'), { antesDePublicar: true });
   let container;
@@ -157,4 +171,4 @@ async function renovarToken() {
   return { token: r.access_token, dias: Math.round((r.expires_in || 0) / 86400) };
 }
 
-module.exports = { publicar, jaNoAr, mesmaLegenda, diagnostico, idDaConta, esperarPronto, diasQueFaltam, renovarToken, api };
+module.exports = { publicar, jaNoAr, mesmaLegenda, problemaLegenda, diagnostico, idDaConta, esperarPronto, diasQueFaltam, renovarToken, api };

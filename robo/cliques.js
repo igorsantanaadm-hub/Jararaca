@@ -11,7 +11,8 @@ const DIR_PAUTAS = path.join(RAIZ, 'pautas');
 const ARQ_OFFSET = path.join(RAIZ, 'telegram_offset.json');
 const ARQ_CONFIRMAR = path.join(RAIZ, '.cliques-confirmar.json');   // até onde confirmar, depois do push (não vai para o git)
 const log = (...a) => console.log(new Date().toISOString(), ...a);
-const segredo = n => { const v = process.env[n]; if (!v) throw new Error('falta o segredo ' + n); return v; };
+// trim: segredo colado com Enter/espaço no fim fazia o TELEGRAM_CHAT_ID não bater com o id do dono (todo clique ignorado)
+const segredo = n => { const v = String(process.env[n] || '').trim(); if (!v) throw new Error('falta o segredo ' + n); return v; };
 const horaBR = () => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }).format(new Date());
 
 // ------------------------------------------------------------------ pautas no disco
@@ -117,7 +118,7 @@ function interpretarHorario(texto, agora = new Date()) {
   } else if (/\bhoje\b/.test(t)) regra = 'hoje';
   else if (/\bamanha\b/.test(t)) regra = 'amanha';
   else {
-    const ds = t.match(/\b(dom|seg|ter|qua|qui|sex|sab)[a-z-]*/);
+    const ds = t.match(/\b(dom|seg|ter|qua|qui|sex|sab)(?:ingo|unda|ca|rta|nta|ta|ado)?(?:-feira)?\b/);   // "quando" e "terminar" não são dia
     if (ds) { regra = 'semana:' + DIAS[ds[1]]; t = t.replace(ds[0], ' '); }
   }
   const hm = t.match(/\b(\d{1,2})\s*(?:h|:)\s*(\d{2})?\b/);
@@ -180,7 +181,7 @@ function aplicarAcao(pauta, acao, hora, agora = new Date()) {
     pauta.status = comAlertas ? 'aprovado_com_alertas' : 'aprovado';
     marca(pauta.status);
     return { salvar: true, botoes: 'nenhum', mensagem: '✅ ' + pauta.id + ' aprovada às ' + hora
-      + (comAlertas ? ' — COM ALERTAS: releia os ⚠️ antes de publicar.' : '.') + ' A arte entra na Fase 3.' };
+      + (comAlertas ? ' — COM ALERTAS: releia os ⚠️ antes de publicar.' : '.') + ' A arte chega em seguida.' };
   }
   if (acao === 'de') {
     pauta.status = 'descartado';
@@ -257,10 +258,13 @@ async function publicarPauta(pauta, agendada) {
   const dono = String(segredo('TELEGRAM_CHAT_ID'));
   try {
     const { hospedarArtes } = require('./hospedar');
-    const { publicar, jaNoAr } = require('./instagram');
+    const { publicar, jaNoAr, problemaLegenda } = require('./instagram');
     const { legendaFinal } = require('./diario');
     const legenda = legendaFinal(pauta.conteudo || {});
-    if (!legenda.trim()) throw new Error('a legenda está vazia');
+    // confere antes de subir as imagens: legenda longa demais só falhava depois do upload
+    const ruim = problemaLegenda(legenda);
+    // (sem marcar antesDePublicar: se uma tentativa anterior ficou pela metade, a conferência no perfil continua valendo)
+    if (ruim) throw new Error(ruim);
     // à prova de repetição: se uma tentativa anterior chegou ao Instagram (resposta perdida, rodada que
     // caiu, pauta que não foi salva como publicada), o post já está lá — confere antes de publicar de novo
     let anterior = null;
@@ -471,18 +475,20 @@ async function principal() {
   // leitura recusada não pode passar por "nenhum clique": o job fica vermelho e o GitHub manda e-mail
   if (!j || !j.ok) throw new Error(fonte + ' recusou a leitura dos cliques: ' + ((j && j.description) || 'sem resposta depois de 3 tentativas'));
   const ups = j.result || [];
+  let problema = null;
   if (!ups.length) {
     // fila vazia: confere com o Telegram se o webhook está onde devia e se há cliques parados
     const w = await tg('getWebhookInfo', {});
     const info = (w && w.result) || {};
     log('fila vazia (' + fonte + ') · webhook: ' + (info.url || 'nenhum') + ' · pendentes no Telegram: ' + (info.pending_update_count || 0)
       + (info.last_error_message ? ' · último erro: ' + info.last_error_message : ''));
-    const problema = diagnosticoFilaVazia(info, WORKER);
-    if (problema) throw new Error(problema);
+    problema = diagnosticoFilaVazia(info, WORKER);
   }
   let offset = 0;
+  // roda ANTES de acusar o problema do webhook: webhook fora do lugar não pode segurar post agendado nem arte
   await arteAtrasada();       // pauta aprovada que ficou sem arte (falha em rodada anterior) ganha nova tentativa
   await agendadasVencidas();  // post agendado cujo horário chegou
+  if (problema) throw new Error(problema);
   if (!ups.length) { log('nenhum clique pendente.'); return; }   // não confirma nada: não há o que apagar
   const dono = String(segredo('TELEGRAM_CHAT_ID'));
   log(ups.length + ' atualização(ões) pendente(s).');

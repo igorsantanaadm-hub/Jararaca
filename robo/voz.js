@@ -31,8 +31,8 @@ function falarEdge(texto, saida, voz, velocidade) {
 async function falarGemini(texto, saida, voz) {
   const chave = process.env.GEMINI_API_KEY;
   if (!chave) throw new Error('falta a GEMINI_API_KEY para a voz');
-  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=' + chave, {
-    method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(120000),
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent', {
+    method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': chave }, signal: AbortSignal.timeout(120000),
     body: JSON.stringify({
       contents: [{ parts: [{ text: 'Narre em português do Brasil, tom firme e irônico, ritmo de locução de notícia curta: ' + texto }] }],
       generationConfig: { responseModalities: ['AUDIO'],

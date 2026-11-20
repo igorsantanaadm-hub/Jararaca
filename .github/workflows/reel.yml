@@ -32,6 +32,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm   # guarda os pacotes entre as rodadas (menos minutos do GitHub)
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -56,4 +57,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-        run: node robo/reel.js "${{ github.event.inputs.pauta }}" "${{ github.event.inputs.motor }}" "${{ github.event.inputs.voz }}"
+          # o texto digitado vai por variável, nunca colado no comando (evita injeção no shell)
+          PAUTA: ${{ github.event.inputs.pauta }}
+          MOTOR: ${{ github.event.inputs.motor }}
+          VOZ: ${{ github.event.inputs.voz }}
+        run: node robo/reel.js "$PAUTA" "$MOTOR" "$VOZ"

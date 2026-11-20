@@ -85,8 +85,10 @@ module.exports = { gerarReel, trechoEmVideo, juntar };
 if (require.main === module) {
   const RAIZ = path.join(__dirname, '..');
   const id = process.argv[2];
-  const motor = process.argv[3] || (require('js-yaml').load(fs.readFileSync(path.join(RAIZ, 'config.yml'), 'utf8')) || {}).voz_motor || 'edge';
-  const voz = process.argv[4] || 'antonio';
+  const cfg = require('js-yaml').load(fs.readFileSync(path.join(RAIZ, 'config.yml'), 'utf8')) || {};
+  const motor = process.argv[3] || cfg.voz_motor || 'kokoro';
+  // voz padrão de cada motor: "antonio" não existe no Kokoro (e "alex" não existe no edge/gemini)
+  const voz = process.argv[4] || (motor === 'kokoro' ? cfg.voz_nome || 'alex' : 'antonio');
   const tg = async (metodo, campos, arquivo) => {
     const t = process.env.TELEGRAM_TOKEN, chat = String(process.env.TELEGRAM_CHAT_ID || '');
     if (!t) return log('(sem Telegram configurado)');
@@ -99,7 +101,8 @@ if (require.main === module) {
     if (!j.ok) log('Telegram ' + metodo + ' falhou:', j.description || r.status);
   };
   (async () => {
-    if (!id) throw new Error('uso: node robo/reel.js <idDaPauta> [edge|gemini] [antonio|francisca|thalita]');
+    if (!id) throw new Error('uso: node robo/reel.js <idDaPauta> [kokoro|edge|gemini] [alex|santa|dora|antonio|francisca|thalita]');
+    if (!/^J\d{6}-\d+$/.test(id)) throw new Error('id de pauta inválido: ' + id.slice(0, 40) + ' (o formato é J261115-1)');
     const pauta = JSON.parse(fs.readFileSync(path.join(RAIZ, 'pautas', id + '.json'), 'utf8'));
     const r = await gerarReel(pauta, RAIZ, { motor, voz });
     await tg('sendVideo', { caption: id + ' · Reel de teste (' + motor + '/' + voz + ') — ' + r.segundos.toFixed(0) + 's, '
