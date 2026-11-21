@@ -1,6 +1,6 @@
 {
   "id": "J261121-1",
-  "status": "aprovado",
+  "status": "publicado",
   "versao": 4,
   "criado": "2026-11-21T09:52:42.289Z",
   "formato": "carrossel",
@@ -222,6 +222,10 @@
     {
       "ts": "2026-11-21T12:48:33.985Z",
       "acao": "arte gerada (carrossel, 7 imagem(ns))"
+    },
+    {
+      "ts": "2026-11-21T12:55:30.839Z",
+      "acao": "publicado no Instagram (18654732133024277)"
     }
   ],
   "arte": {
@@ -239,6 +243,26 @@
     "foto": {
       "credito": "Foto: Pixabay/sweetlouise",
       "url": "https://pixabay.com/photos/calculator-calculation-mathematics-7574111/"
+    }
+  },
+  "publicacao": {
+    "id": "18654732133024277",
+    "permalink": "https://www.instagram.com/p/DgAR02qEmTs/",
+    "quando": "2026-11-21T12:55:12+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261121-1/01-capa.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261121-1/02-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261121-1/03-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261121-1/04-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261121-1/05-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261121-1/06-principio.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261121-1/07-cta.jpg"
+    ],
+    "agendada": false,
+    "facebook": {
+      "id": "113428610355794_1846396427064363",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1846396427064363",
+      "pagina": "Jararaca Corporation"
     }
   }
 }
