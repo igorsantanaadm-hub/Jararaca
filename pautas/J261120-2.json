@@ -1,0 +1,246 @@
+{
+  "id": "J261120-2",
+  "status": "publicado",
+  "versao": 2,
+  "criado": "2026-11-20T10:07:00.502Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Novo projeto propõe aumento de impostos",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Novo Projeto de Lei elaborado por deputados da bancada de apoio ao governo propõe aumento na cobrança de imposto para população",
+      "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOdmRmZW1rVngyc004b0VZR19OVlY0SkFDVExPcG91WE1iUllmSHROVVA5X2ZmWWpJaUI4SHVmTTJoQVpOZl9ZNmZuTmh3SEdMem5IdUtRRlRZakhFLTJGa0Q1b0ZfS25ZRUkyNk9iZU9YRXA4X0dDRzhUQ1NNYUkzRGUxa0pzTzV3elRJbkZUM25FM0dOMGVyeE9BUThKUXVSdWxYckJ2RVhoMWVFVU9VM0x1cUJDU0hkZ1NpbDh0Y21BOEVoWFhma3Noa2VaQjM3NjZ0NlpmdlBJUmxYYXMtZERtYWtBU0lET1NreE8xclR4Smx2TUNnbFo4WWpMRXpDUGN2eA?oc=5",
+      "data": 1795166600000,
+      "veiculo": "Jornal Além Parahyba",
+      "chave": "novo projeto de lei elaborado por deputados da bancada de apoio ao gov",
+      "id": 2,
+      "nota": 8,
+      "assunto": "Deputados propõem aumento de imposto"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Deputados da base do governo enviaram ao Congresso projetos de lei para tributar dividendos e eliminar isenção de produtos de renda fixa [1][3].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "investnews.com.br"
+        ]
+      },
+      {
+        "texto": "O deputado Merlong Solano (PT-PI) apresentou um projeto em 11 de novembro de 2026 que institui o Imposto sobre Grandes Fortunas (IGF) [1][3][4].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3,
+          4
+        ],
+        "veiculos": [
+          "Poder360",
+          "Câmara",
+          "investnews.com.br"
+        ]
+      },
+      {
+        "texto": "Em 13 de novembro de 2026, a bancada do PT enviou projetos encabeçados por Pedro Uczai (PT-SC) com assinaturas de parlamentares do PT, PSOL, PCdoB e PV [1][3].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "investnews.com.br"
+        ]
+      },
+      {
+        "texto": "O Imposto sobre Grandes Fortunas proposto possui alíquotas de 0,7%, 1%, 2% e 3% aplicadas sobre o patrimônio que ultrapasse R$ 15 milhões [1][3][4].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3,
+          4
+        ],
+        "veiculos": [
+          "Poder360",
+          "Câmara",
+          "investnews.com.br"
+        ]
+      },
+      {
+        "texto": "As propostas assustaram investidores e o mercado financeiro [1][2].",
+        "status": "OPINIÃO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "investnews.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "Deputados da base governista apresentaram projetos de lei para criar impostos e taxar grandes fortunas, dividendos e investimentos isentos para reforçar a arrecadação [1][3].",
+    "lado_b": "não documentado",
+    "ato_oficial": "Projetos de lei apresentados no Congresso Nacional (como o PL 5.852/2026 e PL 5.853/2026) [1][3].",
+    "consulta_oficial": "PL 5852 2026 Congresso Nacional",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar se houve tramitação ou avanço dos projetos na Câmara dos Deputados.",
+    "nao_da_para_afirmar": "Que os projetos tenham sido aprovados ou transformados em lei.",
+    "falta": "Andamento legislativo atualizado no site da Câmara dos Deputados.",
+    "veredito": "PASSA",
+    "motivo": "O fato central de que deputados aliados ao governo apresentaram projetos de lei propondo o aumento de impostos está confirmado por múltiplas fontes.",
+    "ajustes": [
+      "rechecado com 4 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [
+    "sem CTA"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 1 usa uma verdade inconveniente clássica e forte para o perfil, sem inventar fatos."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "investnews.com.br",
+      "titulo": "Base governista assusta investidores com pacote que taxa dividendos, produtos isentos e fortunas",
+      "url": "https://investnews.com.br/investimentos/base-governista-assusta-investidores-com-pacote-que-taxa-dividendos-produtos-isentos-e-fortunas",
+      "data": "Wed, 18 Nov 2026 16:59:05 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "investnews.com.br",
+      "titulo": "Dólar passa de R$ 5,70 em meio a decepção com medidas fiscais e perspectiva de alta de juros nos EUA",
+      "url": "https://investnews.com.br/investimentos/dolar-passa-de-r-570-em-meio-a-decepcao-com-medidas-fiscais-e-perspectiva-de-alta-de-juros-nos-eua",
+      "data": "Mon, 16 Nov 2026 14:57:51 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "poder360.com.br",
+      "titulo": "Ala do PT defende ajuste fiscal com mais impostos",
+      "url": "https://www.poder360.com.br/poder-congresso/ala-do-pt-defende-ajuste-fiscal-com-mais-impostos",
+      "data": "Sat, 14 Nov 2026 18:38:52 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "camara.leg.br",
+      "titulo": "Deputados aprovam gratuidade de 15 minutos em estacionamento público - Rádio Câmara - Portal da Câmara dos Deputados",
+      "url": "https://www.camara.leg.br/radio/programas/1319804-deputados-aprovam-gratuidade-de-15-minutos-em-estacionamento-publico",
+      "data": "Mon, 16 Nov 2026 10:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "tjdft.jus.br",
+      "titulo": "Relações Institucionais — Tribunal de Justiça do Distrito Federal e dos Territórios",
+      "url": "https://www.tjdft.jus.br/institucional/relacoes-institucionais",
+      "data": "Fri, 13 Nov 2026 16:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "veranews.com.br",
+      "titulo": "Base governista assusta investidores com pacote que taxa ...",
+      "url": "https://veranews.com.br/base-governista-assusta-investidores-com-pacote-que-taxa-dividendos-produtos-isentos-e-fortunas",
+      "data": "Wed, 18 Nov 2026 10:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "libertário",
+    "linha_motivo": "Aborda a taxação diretamente como expropriação coercitiva, sem aceitar a premissa de que o Estado tem direito à renda alheia.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Alguns liberais aceitam tributos mínimos para funções essenciais, enquanto libertários rejeitam qualquer imposto por violar a autopropriedade.",
+    "contra": "O governo devolve em serviços.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O dinheiro é seu, mas o gasto é deles.",
+    "ganchos_alternativos": [
+      "Mais um imposto para a sua conta.",
+      "Criaram a taxa da criatividade."
+    ],
+    "legenda": "Segundo o Poder360 e o investnews.com.br, deputados da base do governo enviaram projetos de lei para tributar dividendos, eliminar isenção de renda fixa e instituir o Imposto sobre Grandes Fortunas, com alíquotas de até 3% sobre patrimônio que ultrapasse R$ 15 milhões.\n\nSempre tem um burocrata achando que o seu bolso é o cofrinho particular do Estado.",
+    "cta": "",
+    "story": "Você acha que o governo gasta bem o que já arrecada?",
+    "enquete": [
+      "Sim, preciso pagar mais",
+      "Não, já pago demais"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados às regras do manual, sem CTA conforme solicitado.",
+    "manchete": "NOVO PROJETO QUER MAIS IMPOSTO",
+    "nota_visual": "Fundo preto com tarja amarela destacando que a base do governo propôs novas taxas sobre patrimônio e investimentos.",
+    "subtitulo": "Deputados da base enviam projetos para taxar patrimônio acima de R$ 15 milhões e investimentos.",
+    "citacaoExibida": "\"Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...\" — Murray N. Rothbard, A Anatomia do Estado"
+  },
+  "telegram": {
+    "message_ids": [
+      233,
+      234
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-20T10:07:00.502Z",
+      "acao": "criado"
+    },
+    {
+      "ts": "2026-11-20T12:40:29.691Z",
+      "acao": "aprovado"
+    },
+    {
+      "ts": "2026-11-20T12:40:32.475Z",
+      "acao": "arte gerada (numero, 1 imagem(ns))"
+    },
+    {
+      "ts": "2026-11-20T12:42:35.726Z",
+      "acao": "reescrito (livre, v2): Retire o CTA desse"
+    },
+    {
+      "ts": "2026-11-20T12:43:16.799Z",
+      "acao": "arte gerada (numero, 1 imagem(ns))"
+    },
+    {
+      "ts": "2026-11-20T12:44:03.377Z",
+      "acao": "publicado no Instagram (18098922125678578)"
+    }
+  ],
+  "arte": {
+    "variante": "numero",
+    "arquivos": [
+      "pautas/J261120-2-arte/arte.png"
+    ],
+    "gerada": "2026-11-20T12:43:16.799Z",
+    "foto": {
+      "credito": "Foto: Pixabay/Daria-Yakovleva",
+      "url": "https://pixabay.com/photos/pancakes-honey-stack-2139844/"
+    }
+  },
+  "publicacao": {
+    "id": "18098922125678578",
+    "permalink": "https://www.instagram.com/p/Df9rvttFsqX/",
+    "quando": "2026-11-20T12:43:55+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261120-2/arte.jpg"
+    ],
+    "agendada": false,
+    "facebook": {
+      "id": "113428610355794_1845136753856997",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1845136753856997",
+      "pagina": "Jararaca Corporation"
+    }
+  }
+}

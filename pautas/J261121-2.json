@@ -1,0 +1,197 @@
+{
+  "id": "J261121-2",
+  "status": "aprovado",
+  "versao": 1,
+  "criado": "2026-11-21T09:56:43.498Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Alcolumbre e a dependência fiscal de Lula",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Papel de Alcolumbre na votação do ajuste fiscal amplia dependência de Lula",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUDRsamZnU3Z5c2pYdGNOaHktOXFCLTFpQ2dRd0FCSDlJdnNLMXNtcFBZcTAyM01xeFF2c2VjZ29FVGplQ1hORURNQ3hlcjMyOTVHc212M3pJei0xd3YyVl9vOWdaT21LSldzQWRta2htcnN5NVF3Mm9HX3NITWtZRE5XOXJDUXRHa29SdVFDcU8tVEZ4QVloc3VPdS1wTE9yeDB5XzhKNklPVUtY?oc=5",
+      "data": 1795246200000,
+      "veiculo": "Metrópoles",
+      "chave": "papel de alcolumbre na votacao do ajuste fiscal amplia dependencia de ",
+      "id": 21,
+      "nota": 8,
+      "assunto": "Papel de Alcolumbre amplia dependência de Lula"
+    },
+    "tema_manual": "Orçamento e Gasto Público"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Senado concluiu a votação de projetos e propostas relacionadas ao ajuste fiscal do governo Lula, com articulação do presidente da Casa, Davi Alcolumbre.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "veiculos": [
+          "Metrópoles",
+          "O Globo",
+          "Senado",
+          "iclnoticias.com.br"
+        ]
+      },
+      {
+        "texto": "O texto-base do pacote fiscal foi aprovado no Senado com 45 votos a favor, conforme apontado nas matérias.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          4
+        ],
+        "veiculos": [
+          "Metrópoles",
+          "iclnoticias.com.br"
+        ]
+      },
+      {
+        "texto": "A atuação de Alcolumbre na votação do ajuste fiscal amplia a dependência de Lula em relação ao parlamentar.",
+        "status": "OPINIÃO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Metrópoles",
+          "O Globo"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Votação de projeto de ajuste fiscal no Senado Federal em novembro de 2026",
+    "consulta_oficial": "projeto de lei complementar ajuste fiscal Senado Federal novembro 2026",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Conferir a tramitação na Câmara dos Deputados e votações pendentes.",
+    "nao_da_para_afirmar": "Que a dependência tenha sido formalmente quantificada ou institucionalizada além das análises políticas.",
+    "falta": "Registro de votação nominal detalhado com todos os parlamentares na Secretaria-Geral da Mesa do Senado.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a atuação de Davi Alcolumbre na votação do ajuste fiscal e a aprovação do texto principal no Senado está confirmado por múltiplas fontes, sendo o restante da manchete de natureza opinativa.",
+    "ajustes": [
+      "rechecado com 2 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"O Congresso acabou de aprovar\" → \"O Senado acabou de aprovar\" — Os fatos dizem que foi votado no Senado, não no Congresso inteiro.",
+    "🪝 gancho trocado pela opção mais forte — Usa deboche direto e aponta a verdade inconveniente sobre a barganha estatal usando o dinheiro do contribuinte."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "metropoles.com",
+      "titulo": "Papel de Alcolumbre na votação do ajuste fiscal amplia dependência de Lula",
+      "url": "https://www.metropoles.com/brasil/papel-de-alcolumbre-na-votacao-do-ajuste-fiscal-amplia-dependencia-de-lula",
+      "data": "Sat, 21 Nov 2026 07:30:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "oglobo.globo.com",
+      "titulo": "Governo conta votos e aposta em articulação de Alcolumbre para concluir votação de ajuste fiscal no Senado",
+      "url": "https://oglobo.globo.com/economia/noticia/2026/11/18/governo-conta-votos-e-aposta-em-articulacao-de-alcolumbre-para-concluir-votacao-de-ajuste-fiscal-no-senado.ghtml",
+      "data": "Wed, 18 Nov 2026 09:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "www25.senado.leg.br",
+      "titulo": "Notas Taquigráficas - Senado Federal",
+      "url": "https://www25.senado.leg.br/web/atividade/notas-taquigraficas/-/notas/s/594179",
+      "data": "Thu, 19 Nov 2026 09:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "iclnoticias.com.br",
+      "titulo": "Semana começa com Senado votando destaques do projeto de ajuste fiscal de Lula - ICL Notícias",
+      "url": "https://iclnoticias.com.br/semana-comeca-com-senado",
+      "data": "Mon, 16 Nov 2026 08:00:29 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Ajuste fiscal pode ser votado nesta quinta-feira — Senado Notícias",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/11/11/ajuste-fiscal-pode-ser-votado-nesta-quinta-feira",
+      "data": "",
+      "oficial": true
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na limitação estrita do poder estatal e na crítica ao uso político do orçamento.",
+    "principio": "O estado obtém renda pela coerção, dividindo a sociedade entre pagadores e consumidores de impostos.",
+    "divergencia": "Enquanto alguns apostam na negociação parlamentar para conter gastos, minarquistas apontam que a máquina pública só expande privilégios.",
+    "contra": "O governo devolve o dinheiro arrecadado em serviços essenciais para a população.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando o arranjo de Brasília.",
+    "evitar": "Defender ajuste fiscal como solução moral sem questionar a própria existência da cobrança compulsória.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Barganha política com o seu dinheiro.",
+    "ganchos_alternativos": [
+      "O acordo de cúpula que você paga.",
+      "A fatura do ajuste fiscal chega para você."
+    ],
+    "legenda": "Segundo o Metrópoles e o O Globo, o Senado concluiu a votação de projetos e propostas do ajuste fiscal do governo Lula com a articulação de Davi Alcolumbre, aprovando o texto-base com 45 votos a favor.\n\nEnquanto o topo da cadeia política negocia o controle do orçamento, quem trabalha paga a conta da expansão estatal.",
+    "cta": "Manda no grupo da família que odeia imposto.",
+    "story": "Você acha que o ajuste fiscal reduz o tamanho do governo?",
+    "enquete": [
+      "Sim, corta privilégios",
+      "Não, só aumenta impostos"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados corretamente, tom e estrutura alinhados ao manual.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "O Senado acabou de aprovar mais um pacote fiscal. Com quarenta e cinco votos a favor no Senado. Articulado por Davi Alcolumbre.",
+        "tela": "45 VOTOS A FAVOR",
+        "visual": "Texto em amarelo vibrante surge em tela preta com animação rápida de impacto."
+      },
+      {
+        "tempo": "00:05",
+        "fala": "A conta do acordo político sempre sobra para quem produz. O governo gasta e o topo negocia.",
+        "tela": "QUEM PAGA A CONTA?",
+        "visual": "Gráfico em barras simples mostrando o fluxo de recursos do pagador para Brasília."
+      },
+      {
+        "tempo": "00:10",
+        "fala": "A máquina não encolhe. Ela só muda de dono na hora de repartir o bolo dos tributos.",
+        "tela": "MÁQUINA NÃO ENCOLHE",
+        "visual": "Ícone minimalista de engrenagem estatal girando em fundo preto e amarelo."
+      },
+      {
+        "tempo": "00:15",
+        "fala": "Manda no grupo da família que odeia imposto.",
+        "tela": "COMPARTILHE",
+        "visual": "Tela totalmente amarela com letras pretas em destaque e o logo da marca."
+      }
+    ],
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      260,
+      261
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-21T09:56:43.498Z",
+      "acao": "criado"
+    },
+    {
+      "ts": "2026-11-21T12:28:09.569Z",
+      "acao": "aprovado"
+    }
+  ]
+}

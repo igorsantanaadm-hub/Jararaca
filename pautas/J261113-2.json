@@ -1,6 +1,6 @@
 {
   "id": "J261113-2",
-  "status": "aprovado_com_alertas",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-11-13T11:08:16.027Z",
   "formato": "carrossel",
@@ -257,6 +257,10 @@
     {
       "ts": "2026-11-19T18:52:37.270Z",
       "acao": "agendado para 2026-11-20T21:00:00.000Z"
+    },
+    {
+      "ts": "2026-11-20T21:01:46.723Z",
+      "acao": "publicado no Instagram (18078226028471546)"
     }
   ],
   "arte": {
@@ -276,5 +280,24 @@
       "url": "https://pixabay.com/photos/accessories-purse-bag-watch-gadget-2571416/"
     }
   },
-  "agendado": "2026-11-20T21:00:00.000Z"
+  "publicacao": {
+    "id": "18078226028471546",
+    "permalink": "https://www.instagram.com/p/Df-krYxjLNp/",
+    "quando": "2026-11-20T21:01:29+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261113-2/01-capa.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261113-2/02-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261113-2/03-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261113-2/04-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261113-2/05-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261113-2/06-principio.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261113-2/07-cta.jpg"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "113428610355794_1845628510474488",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1845628510474488",
+      "pagina": "Jararaca Corporation"
+    }
+  }
 }
