@@ -1,6 +1,6 @@
 {
   "id": "J261121-1",
-  "status": "pendente",
+  "status": "aprovado",
   "versao": 1,
   "criado": "2026-11-21T09:52:42.289Z",
   "formato": "carrossel",
@@ -187,6 +187,31 @@
     {
       "ts": "2026-11-21T09:52:42.289Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-21T12:28:00.713Z",
+      "acao": "aprovado"
+    },
+    {
+      "ts": "2026-11-21T12:28:06.329Z",
+      "acao": "arte gerada (carrossel, 7 imagem(ns))"
     }
-  ]
+  ],
+  "arte": {
+    "variante": "carrossel",
+    "arquivos": [
+      "pautas/J261121-1-arte/01-capa.png",
+      "pautas/J261121-1-arte/02-fato.png",
+      "pautas/J261121-1-arte/03-fato.png",
+      "pautas/J261121-1-arte/04-fato.png",
+      "pautas/J261121-1-arte/05-fato.png",
+      "pautas/J261121-1-arte/06-principio.png",
+      "pautas/J261121-1-arte/07-cta.png"
+    ],
+    "gerada": "2026-11-21T12:28:06.329Z",
+    "foto": {
+      "credito": "Foto: Pixabay/sweetlouise",
+      "url": "https://pixabay.com/photos/calculator-calculation-mathematics-7574111/"
+    }
+  }
 }

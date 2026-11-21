@@ -1,6 +1,6 @@
 {
   "id": "J261121-2",
-  "status": "pendente",
+  "status": "aprovado",
   "versao": 1,
   "criado": "2026-11-21T09:56:43.498Z",
   "formato": "reel_narrado",
@@ -188,6 +188,10 @@
     {
       "ts": "2026-11-21T09:56:43.498Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-21T12:28:09.569Z",
+      "acao": "aprovado"
     }
   ]
 }
