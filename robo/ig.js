@@ -29,6 +29,19 @@ async function teste() {
     try { const p = await fb.diagnostico(); linhas.push('Facebook: Página "' + p.nome + '" (id ' + p.id + ')'); }
     catch (e) { linhas.push('⚠️ Facebook: ' + e.message); }
   }
+  // Buffer (v7.0): lista os canais e diz quais o config.yml manda usar
+  const bf = require('./buffer');
+  if (!bf.temBuffer()) linhas.push('Buffer: fora (sem o segredo BUFFER_API_KEY)');
+  else {
+    try {
+      const fs = require('fs'), path = require('path');
+      const cfg = require('js-yaml').load(fs.readFileSync(path.join(__dirname, '..', 'config.yml'), 'utf8')) || {};
+      const usar = bf.redesEscolhidas(cfg);
+      const cs = await bf.canais();
+      linhas.push('Buffer: ' + cs.length + ' canal(is)' + (usar.length ? ' · o robô usa: ' + usar.join(', ') : ' · buffer_redes vazio no config.yml (desligado)'));
+      for (const c of cs) linhas.push('  ' + (usar.includes(c.service) ? '✅' : '➖') + ' ' + c.service + ': ' + (c.displayName || c.name) + (c.isDisconnected ? ' (DESCONECTADO)' : ''));
+    } catch (e) { linhas.push('⚠️ Buffer: ' + e.message); }
+  }
   linhas.push('', 'Nada foi publicado: isto é só um teste de conexão.');
   const msg = linhas.join('\n');
   console.log(msg);

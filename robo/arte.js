@@ -132,15 +132,18 @@ function montarArtes(pauta, varianteForcada, foto) {
       && !(cta && String(s.titulo || '').trim().toLowerCase() === cta));
     // o Instagram aceita 10 páginas: capa + fatos + princípio + CTA. Sobrando fato, cortam-se os do meio
     // e o último fica (é a punchline) — cortar o fim perderia justamente o princípio e o CTA.
-    if (slides.length > MAX_FATOS) slides = slides.slice(0, MAX_FATOS - 1).concat(slides.slice(-1));
+    // sem o slide de CTA (botão 🧹 ou slide_cta: false no config), sobra uma página para mais um fato
+    const comCta = !semCtaArte(pauta);
+    const maxFatos = comCta ? MAX_FATOS : MAX_FATOS + 1;
+    if (slides.length > maxFatos) slides = slides.slice(0, maxFatos - 1).concat(slides.slice(-1));
     paginas.push({ nome: '01-capa', html: preencher('capa', { html_foto, tarja, frase_inicio: f.inicio, frase_fim: f.fim, rodape,
       apoio: k.subtitulo || k.manchete || (pauta.pauta && pauta.pauta.noticia && pauta.pauta.noticia.titulo) || '',
       frase_px: tamanho(gancho, [[40, 132], [70, 112], [110, 94], [9e9, 78]]) }) });
     slides.forEach((s, i) => paginas.push({ nome: String(i + 2).padStart(2, '0') + '-fato', html: preencher('slide', {
-      num: 'Fato ' + (i + 1), titulo: s.titulo, texto: s.texto, rodape, pagina: (i + 2) + '/' + (slides.length + 3) }) }));
+      num: 'Fato ' + (i + 1), titulo: s.titulo, texto: s.texto, rodape, pagina: (i + 2) + '/' + (slides.length + (comCta ? 3 : 2)) }) }));
     const principio = (String(k.principio || '').split(/(?<=[.;])\s/)[0] || k.principio || '').trim().replace(/[;,]$/, '.');
     paginas.push({ nome: String(slides.length + 2).padStart(2, '0') + '-principio', html: preencher('principio', { texto: principio }) });
-    paginas.push({ nome: String(slides.length + 3).padStart(2, '0') + '-cta', html: preencher('cta', { cta: k.cta || 'Manda pro amigo.', rodape }) });
+    if (comCta) paginas.push({ nome: String(slides.length + 3).padStart(2, '0') + '-cta', html: preencher('cta', { cta: k.cta || 'Manda pro amigo.', rodape }) });
     return { variante: 'carrossel', paginas };
   }
 
@@ -167,6 +170,13 @@ function montarArtes(pauta, varianteForcada, foto) {
       frase_px: tamanho(frase, [[40, 132], [70, 112], [110, 94], [9e9, 78]]) }) });
   }
   return { variante, paginas };
+}
+
+// mesma regra do cliques.js: a escolha da pauta vale; sem escolha, vale o config.yml (slide_cta: false)
+function semCtaArte(pauta) {
+  if (pauta.sem_cta != null) return !!pauta.sem_cta;
+  try { return (require('js-yaml').load(fs.readFileSync(path.join(__dirname, '..', 'config.yml'), 'utf8')) || {}).slide_cta === false; }
+  catch (e) { return false; }
 }
 
 const CORTE = { x: 0, y: 0, width: 1080, height: 1350 };

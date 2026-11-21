@@ -81,6 +81,18 @@ t('carrossel: capa + fatos + princípio + CTA, numerados', () => {
   assert.ok(r.paginas[6].html.includes('Manda pro amigo'));
   assert.ok(r.paginas.every(x => !/\{\{/.test(x.html)), 'sobrou lacuna sem preencher');
 });
+t('carrossel: sem o slide de CTA (botão 🧹), termina no princípio e a numeração acompanha', () => {
+  const p = base({ formato: 'carrossel', sem_cta: true });
+  p.conteudo.slides = [1, 2, 3, 4].map(i => ({ titulo: 'Fato ' + i, texto: 'Texto ' + i, visual: 'x' }));
+  p.conteudo.principio = 'O Estado obtém renda pela coerção.';
+  const r = a.montarArtes(p);
+  assert.strictEqual(r.paginas.length, 6);   // capa + 4 fatos + princípio
+  assert.ok(/-principio$/.test(r.paginas[5].nome));
+  assert.ok(!r.paginas.some(x => /-cta$/.test(x.nome)));
+  assert.ok(r.paginas[1].html.includes('2/6'));
+  p.conteudo.slides = Array.from({ length: 9 }, (_, i) => ({ titulo: 'Fato ' + i, texto: 'T', visual: 'x' }));
+  assert.strictEqual(a.montarArtes(p).paginas.length, 10, 'sem CTA, cabe um fato a mais e continua em 10 páginas');
+});
 t('carrossel: o slide final (CTA) não vira "Fato", mesmo sem começar com "Manda pro amigo"', () => {
   // caso real da J261118-1: CTA "Salva pra mostrar depois" saiu como "FATO 5" e repetiu na lâmina de CTA
   const p = base({ formato: 'carrossel' });

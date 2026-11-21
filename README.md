@@ -30,6 +30,7 @@ Todo dia às 7h (horário de Brasília) o robô faz isto:
 - `TAVILY_API_KEY`: chave da Tavily (começa com `tvly-`)
 - `TELEGRAM_TOKEN`: token do @BotFather
 - `TELEGRAM_CHAT_ID`: seu ID no Telegram
+- `BUFFER_API_KEY` (opcional): chave do Buffer (Settings → API) para postar nas outras redes; escolha as redes em `buffer_redes` no `config.yml`
 
 ## Uso
 

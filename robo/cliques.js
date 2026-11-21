@@ -34,11 +34,12 @@ const SUBMENU = id => ({ inline_keyboard: [
   [{ text: '⌨️ Escrever instrução', callback_data: 'ei|' + id }],
   [{ text: '🪝 Trocar gancho', callback_data: 'gc|' + id }],
   [{ text: '📷 Com/sem foto de fundo', callback_data: 'ft|' + id }],
+  [{ text: '🧹 Com/sem slide final (CTA)', callback_data: 'ct|' + id }],
   [{ text: '↩️ Voltar', callback_data: 'ca|' + id }]] });
 
 // ------------------------------------------------------------------ regras puras (testáveis sem internet)
 function lerCallback(data) {
-  const m = String(data || '').match(/^(ap|aj|de|gc|ca|ft|mc|ma|of|ei|pb|ag|ah|a0|a1|a2|a3)\|(J\d{6}-\d+)$/);
+  const m = String(data || '').match(/^(ap|aj|de|gc|ca|ft|ct|mc|ma|of|ei|pb|ag|ah|a0|a1|a2|a3)\|(J\d{6}-\d+)$/);
   return m ? { acao: m[1], id: m[2] } : null;
 }
 // resposta escrita no Telegram: só vale se for resposta à mensagem em que o robô pediu a instrução
@@ -72,7 +73,7 @@ function diagnosticoFilaVazia(info, worker) {
   return null;
 }
 const ATALHOS = { mc: 'curto', ma: 'acido', of: 'formato' };
-const DEPOIS_DE_FECHADA = ['ca', 'ft', 'aj', 'mc', 'ma', 'of', 'ei', 'pb', 'ag', 'ah', 'a0', 'a1', 'a2', 'a3'];
+const DEPOIS_DE_FECHADA = ['ca', 'ft', 'ct', 'aj', 'mc', 'ma', 'of', 'ei', 'pb', 'ag', 'ah', 'a0', 'a1', 'a2', 'a3'];
 
 // ------------------------------------------------------------------ agenda (v4.0)
 // Horários fixos, em Brasília. "já passou hoje" vira amanhã sozinho.
@@ -161,6 +162,8 @@ const PRONTA = id => ({ inline_keyboard: [
 // mensagem que acompanha os botões Publicar/Agendar: mostra a legenda exata que vai para o Instagram
 const textoPronta = (id, legenda) => ('📤 ' + id + ' — publicar no Instagram?\n\n✍️ LEGENDA (vai do jeito que está aqui):\n\n'
   + (String(legenda || '').trim() || '⚠️ legenda vazia — a publicação vai ser recusada')).slice(0, 4000);
+// a pauta sai sem o slide de CTA? A escolha da pauta vale; sem escolha, vale o config.yml (slide_cta: false)
+const semCta = p => p.sem_cta != null ? !!p.sem_cta : config().slide_cta === false;
 const aprovada = p => p.status === 'aprovado' || p.status === 'aprovado_com_alertas';
 const fechada = p => aprovada(p) || p.status === 'descartado' || p.status === 'publicado';
 
@@ -173,7 +176,7 @@ function aplicarAcao(pauta, acao, hora, agora = new Date()) {
   // depois de aprovada ou descartada, Aprovar/Descartar/Trocar gancho não valem mais;
   // ajustar, trocar a foto e reescrever continuam (a arte é gerada de novo com o texto novo)
   if (fechada(pauta) && !DEPOIS_DE_FECHADA.includes(acao)) return { resposta: 'já ' + pauta.status.replace(/_/g, ' ') + ' — clique sem efeito' };
-  if (pauta.status === 'descartado' && acao === 'ft') return { resposta: 'pauta descartada — sem arte para mudar' };
+  if (pauta.status === 'descartado' && (acao === 'ft' || acao === 'ct')) return { resposta: 'pauta descartada — sem arte para mudar' };
   const marca = a => pauta.historico.push({ ts: new Date().toISOString(), acao: a });
 
   if (acao === 'ap') {
@@ -194,6 +197,16 @@ function aplicarAcao(pauta, acao, hora, agora = new Date()) {
     if (tinhaArte) delete pauta.arte;   // a varredura de arte pendente gera de novo, agora no outro modo
     marca(pauta.sem_foto ? 'foto de fundo desligada' : 'foto de fundo ligada');
     return { salvar: true, botoes: 'principal', resposta: (pauta.sem_foto ? 'próxima arte SEM foto de fundo' : 'próxima arte COM foto de fundo')
+      + (tinhaArte ? ' — regenerando' : '') };
+  }
+  // slide final do carrossel (CTA + logo): liga/desliga só nesta pauta. O CTA continua na legenda.
+  if (acao === 'ct') {
+    if (pauta.formato !== 'carrossel') return { resposta: 'só o carrossel tem slide final de CTA' };
+    pauta.sem_cta = !semCta(pauta);
+    const tinhaArte = !!pauta.arte;
+    if (tinhaArte) delete pauta.arte;   // a varredura de arte pendente gera de novo
+    marca(pauta.sem_cta ? 'slide de CTA desligado' : 'slide de CTA ligado');
+    return { salvar: true, botoes: 'principal', resposta: (pauta.sem_cta ? 'próxima arte SEM o slide de CTA' : 'próxima arte COM o slide de CTA')
       + (tinhaArte ? ' — regenerando' : '') };
   }
   // ---- publicação (v4.0): nada vai ao ar sem este clique
@@ -291,9 +304,16 @@ async function publicarPauta(pauta, agendada) {
       try { fb = await fbModulo.publicarNaPagina(urls, legenda); }
       catch (e) { erroFb = e.message; log('Facebook falhou (Instagram já publicado): ' + e.message); }
     }
+    // outras redes pelo Buffer (Threads, X, LinkedIn…): mesma regra do Facebook — opcional, nunca derruba o Instagram
+    let redes = [];
+    if (!anterior) {
+      try { redes = await require('./buffer').publicarNasRedes(pauta.conteudo || {}, urls, r.permalink, config()); }
+      catch (e) { redes = [{ servico: 'buffer', nome: 'Buffer', erro: e.message }]; }
+    }
     pauta.status = 'publicado';
     pauta.publicacao = { id: r.id, permalink: r.permalink, quando: r.quando, imagens: urls, agendada: !!agendada,
       facebook: fb ? { id: fb.id, permalink: fb.permalink, pagina: fb.pagina } : (erroFb ? { erro: erroFb } : null) };
+    if (redes.length) pauta.publicacao.buffer = redes;
     if (anterior) pauta.publicacao.recuperada = true;   // achada no perfil, não publicada nesta rodada
     delete pauta.agendado; delete pauta.falhas_publicacao; delete pauta.publicando;
     pauta.historico.push({ ts: new Date().toISOString(), acao: anterior ? 'já estava no Instagram (' + r.id + ') — marcada como publicada' : 'publicado no Instagram (' + r.id + ')' });
@@ -304,7 +324,9 @@ async function publicarPauta(pauta, agendada) {
         : '🚀 ' + pauta.id + ' no ar' + (agendada ? ' (agendada)' : '') + '!',
         '📷 Instagram: ' + (r.permalink || '(sem link devolvido pela Meta)'),
         fb ? '👍 Facebook: ' + (fb.permalink || '(sem link) — Página ' + fb.pagina) : '',
-        erroFb ? '⚠️ O Facebook recusou (' + erroFb.slice(0, 150) + '). O post do Instagram está no ar.' : ''].filter(Boolean).join('\n') });
+        erroFb ? '⚠️ O Facebook recusou (' + erroFb.slice(0, 150) + '). O post do Instagram está no ar.' : '']
+        .concat(redes.map(x => x.id ? '🔁 ' + x.nome + ' (' + x.servico + '): enviado pelo Buffer' : '⚠️ ' + x.nome + ' (' + x.servico + '): ' + String(x.erro).slice(0, 150)))
+        .filter(Boolean).join('\n') });
     log('publicado ' + pauta.id + ' → ' + r.id);
   } catch (e) {
     const falhas = (pauta.falhas_publicacao || 0) + 1;

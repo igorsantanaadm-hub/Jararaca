@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-21 — Slide de CTA opcional e outras redes pelo Buffer (v7.0)
+- Botão 🧹 no ✏️ Ajustar liga/desliga o slide final de CTA do carrossel, por pauta (o CTA segue na legenda; sem ele cabe 1 fato a mais). Padrão geral em `slide_cta` no config.
+- **[motor]** Buffer (API GraphQL nova, grátis, chave pessoal em `BUFFER_API_KEY`): no mesmo clique de publicar, depois do Instagram, o post vai para as redes de `buffer_redes`. Instagram e Facebook nunca vão por ele (seguem pela Meta). Nunca derruba o Instagram.
+- Texto por rede: legenda inteira se couber; se não (Threads 500, X 280, Bluesky 300), gancho + 1ª frase + link do post no Instagram. X/Bluesky/Mastodon levam só 4 imagens; YouTube fica fora (só vídeo); Pinterest pede o quadro.
+- Esquema conferido por introspecção da API (sem chave); a chamada de verdade ainda não foi testada — o 1º teste é o workflow Jararaca Instagram → teste.
+
 ## 2026-11-20 — Revisão do código: erros e melhorias gratuitas
 - Cliques: webhook fora do lugar não segura mais post agendado nem arte atrasada (o erro sai depois delas); `TELEGRAM_CHAT_ID` com espaço/Enter no fim ignorava todo clique (agora `trim`); "quando 19h" virava quarta-feira.
 - **[motor]** Instagram: quando os dois hosts falhavam, o "token inválido" do host errado escondia o motivo real da Meta. Legenda acima de 2.200 caracteres ou 30 hashtags é recusada antes de subir a arte.

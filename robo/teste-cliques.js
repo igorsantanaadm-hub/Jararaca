@@ -263,3 +263,32 @@ t2('legenda: o robô recusa antes de subir a arte o que o Instagram não aceita'
   assert.strictEqual(pl('🐍'.repeat(2200)), null, 'emoji conta como 1 caractere');
   assert.ok(/31 hashtags/.test(pl(Array.from({ length: 31 }, (_, i) => '#tag' + i).join(' '))));
 });
+t2('slide de CTA: botão liga/desliga só no carrossel e manda refazer a arte', () => {
+  const { aplicarAcao: aa, lerCallback: lc } = require('./cliques');
+  assert.deepStrictEqual(lc('ct|J261118-1'), { acao: 'ct', id: 'J261118-1' });
+  const p = nova({ formato: 'carrossel', status: 'aprovado', arte: { arquivos: ['a.png'] } });
+  let r = aa(p, 'ct', '12:00');
+  assert.ok(p.sem_cta && !p.arte && r.salvar && /SEM o slide/.test(r.resposta) && /regenerando/.test(r.resposta));
+  r = aa(p, 'ct', '12:00');
+  assert.ok(p.sem_cta === false && /COM o slide/.test(r.resposta));
+  assert.ok(/só o carrossel/.test(aa(nova({ formato: 'imagem' }), 'ct', '12:00').resposta));
+  assert.ok(/descartada/.test(aa(nova({ formato: 'carrossel', status: 'descartado' }), 'ct', '12:00').resposta));
+});
+t2('Buffer: texto cabe na rede, Instagram/Facebook nunca vão por ele, X leva só 4 imagens', () => {
+  const b = require('./buffer');
+  const k = { gancho: 'O auxílio que você paga', legenda: 'O TJMT criou auxílio de R$ 6,2 mil.\n\nE quem paga é você, no imposto de cada dia, sem ter sido consultado. ' + 'blá '.repeat(150),
+    cta: 'Manda pro amigo.', citacaoExibida: '' };
+  assert.deepStrictEqual(b.redesEscolhidas({ buffer_redes: ['Threads', 'instagram', 'facebook', 'twitter', 'threads', ''] }), ['threads', 'twitter']);
+  assert.deepStrictEqual(b.redesEscolhidas({}), []);
+  const x = b.textoParaRede('twitter', k, 'https://instagram.com/p/abc');
+  assert.ok(x.length <= 280 && /Post completo: https:\/\/instagram\.com\/p\/abc$/.test(x) && x.startsWith('O auxílio'));
+  assert.ok(b.textoParaRede('bluesky', k, '').length <= 300);
+  assert.ok(b.textoParaRede('linkedin', k, 'x').includes('Manda pro amigo.'), 'no LinkedIn cabe a legenda inteira');
+  const urls = Array.from({ length: 8 }, (_, i) => 'https://m/' + i + '.jpg');
+  const m = b.montarPost({ id: 'c1', service: 'twitter' }, k, urls, '');
+  assert.strictEqual(m.input.assets.length, 4);
+  assert.strictEqual(m.input.mode, 'shareNow');
+  assert.strictEqual(b.montarPost({ id: 'c2', service: 'threads' }, k, urls, '').input.assets.length, 8);
+  assert.ok(b.montarPost({ id: 'c3', service: 'youtube' }, k, urls, '').pular);
+  assert.ok(/BUFFER_PINTEREST_BOARD/.test(b.montarPost({ id: 'c4', service: 'pinterest' }, k, urls, '').pular));
+});
