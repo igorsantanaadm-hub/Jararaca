@@ -1,7 +1,7 @@
 {
   "id": "J261121-1",
   "status": "aprovado",
-  "versao": 2,
+  "versao": 3,
   "criado": "2026-11-21T09:52:42.289Z",
   "formato": "carrossel",
   "pauta": {
@@ -146,7 +146,7 @@
     "citacao_tipo": "literal",
     "citacao": "Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...",
     "veredito": "APROVÁVEL",
-    "veredito_motivo": "Fatos checados e alinhados perfeitamente com a doutrina e as regras do Jararaca, com a remoção da cta conforme instrução.",
+    "veredito_motivo": "Fatos checados e alinhados perfeitamente com a doutrina e as regras do Jararaca, com a remoção do último quadro conforme instrução.",
     "slides": [
       {
         "titulo": "Nova taxa na praça",
@@ -203,6 +203,14 @@
     {
       "ts": "2026-11-21T12:43:58.796Z",
       "acao": "arte gerada (carrossel, 7 imagem(ns))"
+    },
+    {
+      "ts": "2026-11-21T12:45:41.093Z",
+      "acao": "reescrito (livre, v3): Remova o último quadro."
+    },
+    {
+      "ts": "2026-11-21T12:45:46.348Z",
+      "acao": "arte gerada (carrossel, 7 imagem(ns))"
     }
   ],
   "arte": {
@@ -216,7 +224,7 @@
       "pautas/J261121-1-arte/06-principio.png",
       "pautas/J261121-1-arte/07-cta.png"
     ],
-    "gerada": "2026-11-21T12:43:58.796Z",
+    "gerada": "2026-11-21T12:45:46.348Z",
     "foto": {
       "credito": "Foto: Pixabay/sweetlouise",
       "url": "https://pixabay.com/photos/calculator-calculation-mathematics-7574111/"
