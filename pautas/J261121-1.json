@@ -1,7 +1,7 @@
 {
   "id": "J261121-1",
   "status": "aprovado",
-  "versao": 1,
+  "versao": 2,
   "criado": "2026-11-21T09:52:42.289Z",
   "formato": "carrossel",
   "pauta": {
@@ -89,7 +89,10 @@
     "motivo": "",
     "ajustes": []
   },
-  "alertas": [],
+  "alertas": [
+    "sem CTA",
+    "carrossel com 4 slides (o certo é de 5 a 10)"
+  ],
   "revisao": [
     "⚠️ revisar [imprecisão] \"sanção\" — sugestão: \"Criação\" — O projeto foi apenas apresentado, ainda não foi sancionado."
   ],
@@ -134,7 +137,7 @@
       "A sanção de novas taxas nunca tem fim."
     ],
     "legenda": "Segundo o Estadão e o Poder360, o senador Randolfe Rodrigues apresentou o projeto de lei complementar PLP 308 de 2026 criando a Contribuição Social sobre Serviços Digitais, taxando em 3% a receita bruta de empresas de tecnologia com faturamento acima de R$ 30 milhões no Brasil. Os recursos arrecadados vão direto para o financiamento de programas federais de renda básica.\n\nA criatividade estatal para inventar novas formas de extrair renda da sociedade não conhece limites. A fatura sempre sobra para o final da cadeia.",
-    "cta": "Manda no grupo de quem acha que imposto é pouco.",
+    "cta": "",
     "story": "Você acha que essa nova taxa vai ficar só nas grandes empresas?",
     "enquete": [
       "Vai sobrar pra mim",
@@ -143,7 +146,7 @@
     "citacao_tipo": "literal",
     "citacao": "Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...",
     "veredito": "APROVÁVEL",
-    "veredito_motivo": "Fatos checados e alinhados perfeitamente com a doutrina e as regras do Jararaca.",
+    "veredito_motivo": "Fatos checados e alinhados perfeitamente com a doutrina e as regras do Jararaca, com a remoção da cta conforme instrução.",
     "slides": [
       {
         "titulo": "Nova taxa na praça",
@@ -164,17 +167,14 @@
         "titulo": "A fatura chega para todos",
         "texto": "Nenhum imposto é neutro. A coerção fiscal sobre a cadeia produtiva sempre resulta em menos eficiência e preços mais altos para o cidadão.",
         "visual": "Balança desregulada simbolizando a interferência estatal."
-      },
-      {
-        "titulo": "Manda no grupo de quem acha que imposto é pouco.",
-        "texto": "@jararacacorp",
-        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
-        "final": true
       }
     ],
     "aviso_angulo": "",
     "flagrante_factual": "",
     "flagrante_ironico": "",
+    "manchete": "",
+    "nota_visual": "",
+    "subtitulo": "",
     "citacaoExibida": "\"Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...\" — Murray N. Rothbard, A Anatomia do Estado"
   },
   "telegram": {
@@ -195,6 +195,14 @@
     {
       "ts": "2026-11-21T12:28:06.329Z",
       "acao": "arte gerada (carrossel, 7 imagem(ns))"
+    },
+    {
+      "ts": "2026-11-21T12:43:53.081Z",
+      "acao": "reescrito (livre, v2): Retire a CTA"
+    },
+    {
+      "ts": "2026-11-21T12:43:58.796Z",
+      "acao": "arte gerada (carrossel, 7 imagem(ns))"
     }
   ],
   "arte": {
@@ -208,7 +216,7 @@
       "pautas/J261121-1-arte/06-principio.png",
       "pautas/J261121-1-arte/07-cta.png"
     ],
-    "gerada": "2026-11-21T12:28:06.329Z",
+    "gerada": "2026-11-21T12:43:58.796Z",
     "foto": {
       "credito": "Foto: Pixabay/sweetlouise",
       "url": "https://pixabay.com/photos/calculator-calculation-mathematics-7574111/"
