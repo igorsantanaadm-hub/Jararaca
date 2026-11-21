@@ -1,0 +1,192 @@
+{
+  "id": "J261121-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-21T09:52:42.289Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Projeto de Randolfe quer taxar big techs em 3 por cento",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Líder do governo no congresso, Randolfe Rodrigues apresenta projeto para taxar big techs em 3%",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOc2U0TDBCN3pvbHlWaWsweEl3Y1E5Wkh3aUZhYkxTS2c2NFRSSDNTN0N1eS1oT2FpazZ3YjRvVEszZWlNVERuT01lcTMyUklmb3I5OEx5Vnp1VEw5Q3lOTXdGQ3dBdzl6cHoyZXRabXJtMFI2cEZBcnFtelNfSWsxeVBfdE1fbS0xb3RqdmktYkRQX0lVYS1EcHU2NS1yZTJBaDhjSklqckcxbGV3R3IzdVRwYTFhemtuM051T1A1RGRlM2c5UWhXbThjbkdEVk1uX21N?oc=5",
+      "data": 1795209043000,
+      "veiculo": "Estadão",
+      "chave": "lider do governo no congresso randolfe rodrigues apresenta projeto par",
+      "id": 130,
+      "nota": 9,
+      "assunto": "Randolfe apresenta projeto para taxar big techs"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O senador Randolfe Rodrigues (PT-AP), líder do governo no Congresso Nacional, apresentou o projeto de lei complementar PLP 308 de 2026 que cria a Contribuição Social sobre Serviços Digitais (CSSD) com alíquota de 3% sobre a receita bruta de grandes empresas de tecnologia.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Estadão",
+          "Poder360",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "A cobrança proposta abrangerá empresas com receita bruta global superior a R$ 3 bilhões e faturamento acima de R$ 30 milhões no Brasil.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Estadão",
+          "Poder360",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "Os recursos arrecadados serão destinados ao financiamento de programas federais de renda básica pelo período de cinco anos.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Estadão",
+          "Poder360",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "O projeto inclui atividades como publicidade digital, redes sociais, streaming, mecanismos de busca, venda de dados de usuários e serviços de inteligência artificial generativa, isentando plataformas de comércio e serviços financeiros próprios.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Estadão",
+          "Poder360"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "O senador Randolfe Rodrigues apresentou o PLP 308 de 2026 para taxar big techs em 3%, conforme divulgado em 17 de novembro de 2026 [1][2][3].",
+    "ato_oficial": "PLP 308/2026 apresentado no Senado Federal em 17 de novembro de 2026",
+    "consulta_oficial": "PLP 308 de 2026 Senado Federal Randolfe Rodrigues Contribuição Social sobre Serviços Digitais",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar tramitação do projeto nas comissões do Senado e da Câmara dos Deputados.",
+    "nao_da_para_afirmar": "Que a proposta já foi aprovada ou convertida em lei.",
+    "falta": "Íntegra do documento oficial do projeto no site do Senado Federal.",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "⚠️ revisar [imprecisão] \"sanção\" — sugestão: \"Criação\" — O projeto foi apenas apresentado, ainda não foi sancionado."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "estadao.com.br",
+      "titulo": "Líder do governo no congresso, Randolfe Rodrigues apresenta projeto para taxar big techs em 3% - Estadão",
+      "url": "https://www.estadao.com.br/economia/lider-do-governo-no-congresso-randolfe-rodrigues-apresenta-projeto-para-taxar-big-techs-em-3",
+      "data": "Wed, 18 Nov 2026 09:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "poder360.com.br",
+      "titulo": "Líder de Lula no Congresso apresenta projeto para taxar big techs",
+      "url": "https://www.poder360.com.br/poder-congresso/lider-de-lula-no-congresso-apresenta-projeto-para-taxar-big-techs",
+      "data": "Tue, 17 Nov 2026 21:06:17 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "infomoney.com.br",
+      "titulo": "Líder do governo no Congresso apresenta projeto para taxar big techs",
+      "url": "https://www.infomoney.com.br/politica/lider-do-governo-no-congresso-apresenta-projeto-para-taxar-big-techs",
+      "data": "Wed, 18 Nov 2026 14:05:20 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "O foco é demonstrar como a tributação coercitiva sobre a atividade econômica penaliza toda a cadeia produtiva e os consumidores.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre a neutralidade de impostos específicos, mas concordam que novas taxas expandem o aparato estatal.",
+    "contra": "O imposto pode ser repassado ao consumidor.",
+    "rebatida": "Nenhum imposto é repassado de graça; ele reduz a renda de quem produz e encarece o serviço para todos.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Mais um imposto para a conta de quem produz.",
+    "ganchos_alternativos": [
+      "O governo achou uma nova mina de ouro.",
+      "A sanção de novas taxas nunca tem fim."
+    ],
+    "legenda": "Segundo o Estadão e o Poder360, o senador Randolfe Rodrigues apresentou o projeto de lei complementar PLP 308 de 2026 criando a Contribuição Social sobre Serviços Digitais, taxando em 3% a receita bruta de empresas de tecnologia com faturamento acima de R$ 30 milhões no Brasil. Os recursos arrecadados vão direto para o financiamento de programas federais de renda básica.\n\nA criatividade estatal para inventar novas formas de extrair renda da sociedade não conhece limites. A fatura sempre sobra para o final da cadeia.",
+    "cta": "Manda no grupo de quem acha que imposto é pouco.",
+    "story": "Você acha que essa nova taxa vai ficar só nas grandes empresas?",
+    "enquete": [
+      "Vai sobrar pra mim",
+      "Claro que sim"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados perfeitamente com a doutrina e as regras do Jararaca.",
+    "slides": [
+      {
+        "titulo": "Nova taxa na praça",
+        "texto": "Segundo o Estadão e o Poder360, o projeto de lei complementar PLP 308 de 2026 foi apresentado para criar a Contribuição Social sobre Serviços Digitais.",
+        "visual": "Ícone de documento com o texto PLP 308 de 2026 em destaque sobre fundo preto."
+      },
+      {
+        "titulo": "Alíquota de 3%",
+        "texto": "A proposta do senador Randolfe Rodrigues estabelece 3% de mordida sobre a receita bruta de empresas de tecnologia com faturamento acima de R$ 30 milhões no Brasil.",
+        "visual": "Gráfico de barras estilizado com o número 3% em amarelo."
+      },
+      {
+        "titulo": "Para onde vai o dinheiro",
+        "texto": "Segundo os veículos, os recursos arrecadados serão destinados ao financiamento de programas federais de renda básica pelo período de cinco anos.",
+        "visual": "Ícone de cofrinho sendo esvaziado por setas."
+      },
+      {
+        "titulo": "A fatura chega para todos",
+        "texto": "Nenhum imposto é neutro. A coerção fiscal sobre a cadeia produtiva sempre resulta em menos eficiência e preços mais altos para o cidadão.",
+        "visual": "Balança desregulada simbolizando a interferência estatal."
+      },
+      {
+        "titulo": "Manda no grupo de quem acha que imposto é pouco.",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": "\"Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...\" — Murray N. Rothbard, A Anatomia do Estado"
+  },
+  "telegram": {
+    "message_ids": [
+      258,
+      259
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-21T09:52:42.289Z",
+      "acao": "criado"
+    }
+  ]
+}
