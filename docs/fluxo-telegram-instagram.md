@@ -2,6 +2,7 @@
 
 Guia para replicar ou explicar o fluxo em outro projeto ou conversa. Estado em 19/11/2026 (v6.1).
 Custo: zero. Usa GitHub Actions, Cloudflare Workers (plano grátis), bot do Telegram e a API oficial da Meta.
+Para as outras redes (Buffer), o Reel e o checklist de canal novo, veja `docs/industria-digital.md` (22/11/2026).
 
 ## A ideia em uma frase
 

@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-22 — Ramo da revisão, CTA, Buffer e Reel juntado ao main; receita da indústria digital
+- **[motor]** `docs/industria-digital.md`: receita para publicar em todas as redes num clique (Meta direto + Buffer como ponte), formatos, onde está o dinheiro (vídeo), checklist de canal novo, regras por rede e lições. Feito para o Sabia Não?, o Fafito e os próximos canais.
+- Decisão: o dono nunca sobe arquivo no Buffer; o robô manda texto + URL do repo de mídia e o Buffer baixa sozinho.
+- Pendente para valer: segredo `BUFFER_API_KEY` no GitHub e `buffer_redes` no `config.yml`; 1º Reel de verdade na Meta.
+
 ## 2026-11-22 — Reel publicado pelo robô (v7.1)
 - Aprovou um Reel narrado → o robô de cliques gera o vídeo (Kokoro + FFmpeg, instalados só quando há Reel), manda a prévia no Telegram e oferece 📤 Publicar / 🕗 Agendar. O MP4 fica em `pautas/<id>-arte/reel.mp4` (~5 MB por 25 s).
 - **[motor]** Publicação: Instagram como REELS (vídeo por URL, espera até 5 min o processamento), Página do Facebook por `/videos`, e Buffer com o vídeo (YouTube Shorts com título e sem `<>`, TikTok, Threads…).
