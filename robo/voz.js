@@ -108,7 +108,15 @@ async function narrarKokoro(textos, pasta, o) {
   const saida = execFileSync('python3', [path.join(__dirname, '..', 'ferramentas', 'voz.py'), pedido],
     { encoding: 'utf8', timeout: 900000, maxBuffer: 1 << 24 });
   const linhas = JSON.parse(String(saida).trim().split('\n').pop());
-  return linhas.map(l => ({ arquivo: l.destino, segundos: l.duracao }));
+  return linhas.map(l => ({ arquivo: l.destino, segundos: l.duracao, frases: l.frases || null }));
+}
+
+// motores sem marcação de frase (edge, gemini): estima pelo tamanho de cada frase
+function estimarFrases(texto, segundos) {
+  const partes = String(texto || '').split(/(?<=[.!?])\s+/).map(x => x.trim()).filter(Boolean);
+  const total = partes.reduce((s, x) => s + x.length, 0) || 1;
+  let ini = 0;
+  return partes.map(x => { const d = segundos * x.length / total; const f = { texto: x, ini: +ini.toFixed(3), fim: +(ini + d).toFixed(3) }; ini += d; return f; });
 }
 
 // narra uma lista de falas, no motor escolhido
@@ -119,9 +127,10 @@ async function narrarVarios(textos, pasta, opcoes) {
   if (motor === 'kokoro') return narrarKokoro(textos, pasta, o);
   const saidas = [];
   for (let i = 0; i < textos.length; i++) {
-    saidas.push(await narrar(textos[i], path.join(pasta, 'voz-' + String(i + 1).padStart(2, '0')), o));
+    const v = await narrar(textos[i], path.join(pasta, 'voz-' + String(i + 1).padStart(2, '0')), o);
+    saidas.push(Object.assign(v, { frases: estimarFrases(textos[i], v.segundos) }));
   }
   return saidas;
 }
 
-module.exports = { narrar, narrarVarios, duracao, comCabecalhoWav, baixarModelo, VOZES_EDGE, VOZES_GEMINI, VOZES_KOKORO };
+module.exports = { narrar, narrarVarios, estimarFrases, duracao, comCabecalhoWav, baixarModelo, VOZES_EDGE, VOZES_GEMINI, VOZES_KOKORO };

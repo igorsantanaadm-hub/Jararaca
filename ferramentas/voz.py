@@ -51,15 +51,19 @@ def main(caminho_pedido):
         inicio = time.time()
         pedacos = []
         sr = 24000
+        frases = []   # onde cada frase começa e termina (o Reel dinâmico corta a tela no ritmo da fala)
+        pos = 0
         for frase, pausa in em_frases(t['texto']):
             a, sr = k.create(frase, voice=p.get('voz', 'pm_alex'),
                              speed=float(p.get('velocidade', 1.0)), lang='pt-br')
+            frases.append({'texto': frase, 'ini': round(pos / sr, 3), 'fim': round((pos + len(a)) / sr, 3)})
+            pos += len(a) + int(sr * pausa)
             pedacos.append(a)
             pedacos.append(np.zeros(int(sr * pausa), dtype=a.dtype))
         audio = np.concatenate(pedacos)
         sf.write(t['destino'], audio, sr)
         dur = len(audio) / sr
-        saida.append({'destino': t['destino'], 'duracao': round(dur, 3)})
+        saida.append({'destino': t['destino'], 'duracao': round(dur, 3), 'frases': frases})
         print('  trecho %d/%d: %.2f s de áudio (gerado em %.1f s)' % (i + 1, len(p['trechos']), dur, time.time() - inicio),
               file=sys.stderr)
     print(json.dumps(saida))

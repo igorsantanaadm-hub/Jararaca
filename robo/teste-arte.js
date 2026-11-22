@@ -194,4 +194,30 @@ t('reel: pauta sem roteiro recusa com mensagem clara', () => {
   assert.throws(() => a.montarReel(p, null), /não tem roteiro/);
 });
 
+t('reel dinâmico: um corte por frase, corte curto emenda, número conta no formato certo', () => {
+  const r2 = require('./reel2');
+  const roteiro = [{ fala: 'A. B. C.', tela: 'R$ 6,2 MIL POR MÊS' }, { fala: 'Compartilhe.', tela: 'COMPARTILHE' }];
+  const vozes = [{ segundos: 6, frases: [{ texto: 'A.', ini: 0, fim: 2 }, { texto: 'B.', ini: 2.2, fim: 2.6 }, { texto: 'C.', ini: 2.8, fim: 6 }] },
+    { segundos: 2, frases: [{ texto: 'Compartilhe.', ini: 0, fim: 2 }] }];
+  const c = r2.linhaDoTempo(roteiro, vozes);
+  assert.strictEqual(c.length, 3, 'B (0,6 s) emenda em A');
+  assert.strictEqual(c[0].legenda, 'A. B.');
+  assert.ok(c[0].primeiro && !c[1].primeiro && c[2].final);
+  assert.strictEqual(+(c[2].ini + c[2].dur).toFixed(2), 6.45 + 2.45, 'a duração soma voz + respiro de cada bloco');
+  const n = r2.numeroDaTela('R$ 6,2 MIL POR MÊS');
+  assert.deepStrictEqual([n.prefixo, n.valor, n.casas], ['R$ ', 6.2, 1]);
+  assert.strictEqual(r2.formatarContagem(n, { valor: n.valor, fracao: 0.5 }), 'R$ 3,1');
+  const m = r2.numeroDaTela('1.250 CARGOS');
+  assert.strictEqual(r2.formatarContagem(m, { valor: m.valor, fracao: 1 }), '1.250');
+  assert.strictEqual(r2.numeroDaTela('QUEM PAGA?'), null);
+  const h = r2.legendaHtml('Você paga R$ 6,2 mil pelo auxílio <b>', 'AUXÍLIO DE R$ 6,2 MIL');
+  assert.ok(/amarelo">Você/.test(h) && /amarelo">auxílio/.test(h) && /amarelo">6,2/.test(h) && !/<b>/.test(h));
+});
+t('fundo em vídeo: termos da pauta mais a reserva, arquivo nítido e leve', () => {
+  const f = require('./fundo');
+  const termos = f.termosVideo({ pauta: { titulo_curto: 'Gasto com auxílio de juízes' }, conteudo: {} });
+  assert.ok(termos.length > f.RESERVA.length && f.RESERVA.every(r => termos.includes(r)));
+  assert.strictEqual(f.escolherArquivo([{ url: 'a', altura: 360 }, { url: 'b', altura: 2160 }, { url: 'c', altura: 1080 }]).url, 'c');
+  assert.strictEqual(f.escolherArquivo([{ url: 'a', altura: 1080, bytes: 90 * 1048576 }]), null, 'arquivo de 90 MB fica de fora');
+});
 console.log('\n' + n + ' testes da Fase 3 passaram.');

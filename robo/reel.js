@@ -67,6 +67,8 @@ async function gerarReel(pauta, raiz, opcoesVoz) {
   const arte = require('./arte');
   const { narrarVarios } = require('./voz');
   prepararFerramentas((opcoesVoz && opcoesVoz.motor) || 'kokoro');
+  // estilo "dinamico" (v8.0): cortes por frase, fundo em vídeo, legenda, contagem e trilha — robo/reel2.js
+  if (opcoesVoz && opcoesVoz.estilo === 'dinamico') return require('./reel2').gerarReelDinamico(pauta, raiz, opcoesVoz);
   const dir = path.join(raiz, 'pautas', pauta.id + '-reel');
   fs.mkdirSync(dir, { recursive: true });
 
@@ -116,6 +118,7 @@ if (require.main === module) {
   const motor = process.argv[3] || cfg.voz_motor || 'kokoro';
   // voz padrão de cada motor: "antonio" não existe no Kokoro (e "alex" não existe no edge/gemini)
   const voz = process.argv[4] || vozPadrao(motor, cfg);
+  const estilo = process.argv[5] || cfg.reel_estilo || 'simples';
   const tg = async (metodo, campos, arquivo) => {
     const t = process.env.TELEGRAM_TOKEN, chat = String(process.env.TELEGRAM_CHAT_ID || '');
     if (!t) return log('(sem Telegram configurado)');
@@ -131,8 +134,8 @@ if (require.main === module) {
     if (!id) throw new Error('uso: node robo/reel.js <idDaPauta> [kokoro|edge|gemini] [alex|santa|dora|antonio|francisca|thalita]');
     if (!/^J\d{6}-\d+$/.test(id)) throw new Error('id de pauta inválido: ' + id.slice(0, 40) + ' (o formato é J261115-1)');
     const pauta = JSON.parse(fs.readFileSync(path.join(RAIZ, 'pautas', id + '.json'), 'utf8'));
-    const r = await gerarReel(pauta, RAIZ, { motor, voz });
-    await tg('sendVideo', { caption: id + ' · Reel de teste (' + motor + '/' + voz + ') — ' + r.segundos.toFixed(0) + 's, '
+    const r = await gerarReel(pauta, RAIZ, { motor, voz, estilo });
+    await tg('sendVideo', { caption: id + ' · Reel de teste (' + estilo + ', ' + motor + '/' + voz + ') — ' + r.segundos.toFixed(0) + 's, '
       + r.trechos + ' trechos.\nNada foi publicado: é só a prévia.', supports_streaming: 'true' }, r.arquivo);
     log('prévia enviada');
   })().catch(async e => {

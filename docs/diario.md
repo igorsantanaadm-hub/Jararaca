@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-22 — Reel dinâmico em teste (v8.0, estilo "segura mais")
+- **[motor]** `robo/reel2.js`: corte a cada frase da fala (a voz agora devolve onde cada frase começa), fundo em vídeo do Pixabay/Pexels (`robo/fundo.js`, mesmo filtro da foto), legenda com destaque amarelo, número contando, cartão final amarelo e barra de progresso no lugar do "1 / 4".
+- **[motor]** Trilha composta na hora (`ferramentas/trilha.py`: batida, baixo e fundo de tensão; whoosh nos cortes, "tum" no número) — sem direito autoral. Abaixa sozinha quando a voz fala. Trilhas próprias em `robo/trilhas/` têm preferência.
+- Opcional: `reel_estilo: dinamico` no config (padrão segue `simples` até aprovar). Teto de 5 Mbps (fundo granulado estourava 80 MB). Local: 25 s, 8 cortes, ~1,5 min para montar.
+
 ## 2026-11-22 — Análise do 1º Reel (J261121-2) e limpeza do GitHub
 - Três defeitos: 1ª tela na fonte reserva (o `document.fonts.ready` resolvia antes de o @import baixar; agora pede Anton/Archivo pelo nome), foto de **panqueca** em pauta de orçamento ("stack of coins" casou com "stack"; já tinha saído no post J261120-2) e voz baixa (-22,7 LUFS).
 - **[motor]** Foto: veto a comida e a foto precisa ter nas tags uma palavra do assunto da busca (não vale "stack", "dark", "table"). Áudio do Reel nivelado em -14 LUFS (`loudnorm`), o padrão de Reels/Shorts/TikTok.

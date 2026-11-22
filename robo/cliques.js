@@ -439,7 +439,7 @@ async function videoDaPauta(pauta) {
   const { gerarReel, vozPadrao } = require('./reel');
   const cfg = config();
   const motor = cfg.voz_motor || 'kokoro';
-  const r = await gerarReel(pauta, RAIZ, { motor, voz: vozPadrao(motor, cfg) });
+  const r = await gerarReel(pauta, RAIZ, { motor, voz: vozPadrao(motor, cfg), estilo: cfg.reel_estilo || 'simples' });
   const dir = path.join(DIR_PAUTAS, pauta.id + '-arte');
   fs.mkdirSync(dir, { recursive: true });
   const destino = path.join(dir, 'reel.mp4');

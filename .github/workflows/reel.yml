@@ -17,6 +17,11 @@ on:
         type: choice
         options: [alex, santa, antonio, francisca, thalita]
         default: alex
+      estilo:
+        description: 'Estilo (simples: uma tela por bloco · dinamico: cortes, fundo em vídeo, legenda, trilha)'
+        type: choice
+        options: [dinamico, simples]
+        default: dinamico
 
 permissions:
   contents: read
@@ -61,4 +66,5 @@ jobs:
           PAUTA: ${{ github.event.inputs.pauta }}
           MOTOR: ${{ github.event.inputs.motor }}
           VOZ: ${{ github.event.inputs.voz }}
-        run: node robo/reel.js "$PAUTA" "$MOTOR" "$VOZ"
+          ESTILO: ${{ github.event.inputs.estilo }}
+        run: node robo/reel.js "$PAUTA" "$MOTOR" "$VOZ" "$ESTILO"
