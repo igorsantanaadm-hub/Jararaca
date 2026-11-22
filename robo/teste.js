@@ -1,5 +1,6 @@
 // Testes das regras do robô (não usa internet nem gasta créditos). Rodar: npm test
 const assert = require('assert');
+require('./cta').definir('');   // os testes antigos usam o CTA da IA; o CTA fixo tem teste próprio
 const r = require('./diario');
 const rr = r;
 let n = 0; const t = (nome, f) => { f(); n++; console.log('✅ ' + nome); };

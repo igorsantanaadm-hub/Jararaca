@@ -436,22 +436,24 @@ async function arteDaPauta(pauta) {
 // Reel narrado (v7.1): voz + telas → MP4 9:16. O vídeo fica em pautas/<id>-arte/reel.mp4 (vai para o git, como as artes),
 // porque a publicação pode acontecer horas depois, em outra rodada, e precisa achar o arquivo.
 async function videoDaPauta(pauta) {
-  const { gerarReel, vozPadrao } = require('./reel');
+  const { gerarReel, opcoesDoConfig } = require('./reel');
   const cfg = config();
-  const motor = cfg.voz_motor || 'kokoro';
-  const r = await gerarReel(pauta, RAIZ, { motor, voz: vozPadrao(motor, cfg) });
+  const r = await gerarReel(pauta, RAIZ, opcoesDoConfig(cfg));
   const dir = path.join(DIR_PAUTAS, pauta.id + '-arte');
   fs.mkdirSync(dir, { recursive: true });
   const destino = path.join(dir, 'reel.mp4');
   fs.copyFileSync(r.arquivo, destino);
   const mb = fs.statSync(destino).size / 1048576;
   pauta.arte = { variante: 'reel', arquivos: [path.relative(RAIZ, destino)], segundos: Math.round(r.segundos), mb: Math.round(mb * 10) / 10,
-    voz: motor, gerada: new Date().toISOString(), foto: r.foto || null };
+    voz: r.voz || '', estilo: r.estilo || 'simples', trilha: r.trilha && r.trilha.arquivo ? r.trilha : null,
+    gerada: new Date().toISOString(), foto: r.foto || null };
   delete pauta.falhas_arte;
   pauta.historico.push({ ts: new Date().toISOString(), acao: 'vídeo gerado (' + Math.round(r.segundos) + ' s, ' + r.trechos + ' telas, ' + mb.toFixed(1) + ' MB)' });
   salvarPauta(pauta);
   const dono = String(segredo('TELEGRAM_CHAT_ID'));
-  const legenda = pauta.id + ' · Reel pronto (' + Math.round(r.segundos) + ' s) — assista antes de publicar';
+  // a mensagem diz qual voz entrou (🎙️) — se o Gemini falhou e o Kokoro gravou, o motivo vem junto — e qual trilha (🎵)
+  const legenda = pauta.id + ' · Reel pronto (' + Math.round(r.segundos) + ' s) — assista antes de publicar'
+    + '\n🎙️ ' + (r.voz || '?') + (r.trilha ? ' · 🎵 ' + r.trilha.titulo : '');
   if (mb < 49) {   // o bot do Telegram só envia até 50 MB
     const form = new FormData();
     form.append('chat_id', dono); form.append('caption', legenda); form.append('supports_streaming', 'true');

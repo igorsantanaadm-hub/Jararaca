@@ -6,6 +6,32 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-22 — Reel dinâmico ligado em produção
+- Ramo juntado ao `main` (correções de fonte/foto/volume, Reel dinâmico, voz do Gemini com Kokoro de reserva, trilhas próprias, CTA "Compartilhe") e `reel_estilo: dinamico`.
+- Achado antes de ligar: o robô de cliques não tinha `numpy`/`soundfile` (a prévia tinha, pelo workflow de teste) e os efeitos quebrariam; agora o robô instala na hora, só em rodada com Reel.
+- A J261121-2 (aprovada, sem vídeo) é refeita na próxima rodada de cliques, já no estilo novo.
+
+## 2026-11-22 — Trilhas próprias compostas por código (v8.2)
+- **[motor]** `ferramentas/compor.py`: 5 trilhas de ~64 s em tom menor (tensão, trap, documentário, pulso, suspense) com piano de feltro, 808, cordas sintéticas, chimbal com balanço e eco — só numpy, sem direito autoral. Ficam em `assets/trilhas/` (MP3 a -18 LUFS) com o catálogo; o Reel sorteia uma.
+- Openverse/Freesound deixados de lado por decisão do Igor: busca semanal pausada (workflow só pelo botão). Recomendação anotada: Freesound direto (chave grátis) se um dia quiser música de acervo.
+
+## 2026-11-22 — Narração do Sabia Não?, trilhas do Openverse e CTA fixo (v8.1)
+- **[motor]** Narração portada do Sabia Não?: Gemini TTS (`gemini-3.1-flash-tts-preview`, voz Kore, instrução de tom) grava o vídeo inteiro num pedido só e o robô corta nos silêncios; Kokoro (modelo completo, `pf_dora`, 1,05) grava por **bloco** e entra sozinho se o Gemini falhar. O Telegram mostra 🎙️ voz e 🎵 trilha.
+- **[motor]** Trilhas do Openverse (`robo/trilhas.js`, workflow semanal "Jararaca Trilhas"), só CC0/domínio público. **Bug achado (vale para o Sabia Não?)**: CC0 + `category=music` sempre volta vazio — a categoria só tem Jamendo (licenças NC). Corrigido aqui buscando sem categoria e exigindo cara de música no título/tags. O catálogo do Sabia Não? está vazio por isso.
+- CTA fixo `cta_fixo: Compartilhe` (os da IA saíam estranhos): legenda, último slide do carrossel e fim do Reel (tela e fala).
+- Teste local: reserva Kokoro funcionou (21,6 s, 8 cortes, ~40 s para montar).
+
+## 2026-11-22 — Reel dinâmico em teste (v8.0, estilo "segura mais")
+- **[motor]** `robo/reel2.js`: corte a cada frase da fala (a voz agora devolve onde cada frase começa), fundo em vídeo do Pixabay/Pexels (`robo/fundo.js`, mesmo filtro da foto), legenda com destaque amarelo, número contando, cartão final amarelo e barra de progresso no lugar do "1 / 4".
+- **[motor]** Trilha composta na hora (`ferramentas/trilha.py`: batida, baixo e fundo de tensão; whoosh nos cortes, "tum" no número) — sem direito autoral. Abaixa sozinha quando a voz fala. Trilhas próprias em `robo/trilhas/` têm preferência.
+- Opcional: `reel_estilo: dinamico` no config (padrão segue `simples` até aprovar). Teto de 5 Mbps (fundo granulado estourava 80 MB). Local: 25 s, 8 cortes, ~1,5 min para montar.
+
+## 2026-11-22 — Análise do 1º Reel (J261121-2) e limpeza do GitHub
+- Três defeitos: 1ª tela na fonte reserva (o `document.fonts.ready` resolvia antes de o @import baixar; agora pede Anton/Archivo pelo nome), foto de **panqueca** em pauta de orçamento ("stack of coins" casou com "stack"; já tinha saído no post J261120-2) e voz baixa (-22,7 LUFS).
+- **[motor]** Foto: veto a comida e a foto precisa ter nas tags uma palavra do assunto da busca (não vale "stack", "dark", "table"). Áudio do Reel nivelado em -14 LUFS (`loudnorm`), o padrão de Reels/Shorts/TikTok.
+- A J261121-2 voltou para "aprovada sem vídeo": a próxima rodada de cliques refaz com as correções.
+- Repositório pequeno (28 MB, 24 MB de histórico): nada urgente a apagar. Sugestões: apagar o ramo `ccr-…` já juntado, decidir o `motor-piloto` (63 commits atrás), retenção de logs do Actions em 7–14 dias.
+
 ## 2026-11-22 — Ramo da revisão, CTA, Buffer e Reel juntado ao main; receita da indústria digital
 - **[motor]** `docs/industria-digital.md`: receita para publicar em todas as redes num clique (Meta direto + Buffer como ponte), formatos, onde está o dinheiro (vídeo), checklist de canal novo, regras por rede e lições. Feito para o Sabia Não?, o Fafito e os próximos canais.
 - Decisão: o dono nunca sobe arquivo no Buffer; o robô manda texto + URL do repo de mídia e o Buffer baixa sozinho.

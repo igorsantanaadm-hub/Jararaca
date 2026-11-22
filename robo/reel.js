@@ -14,8 +14,14 @@ const RESPIRO = 0.45;   // silêncio no fim de cada trecho, para a fala não eme
 const ff = (args, segundos) => execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y'].concat(args),
   { stdio: ['ignore', 'ignore', 'pipe'], timeout: (segundos || 300) * 1000 });
 
-// voz padrão de cada motor: "antonio" não existe no Kokoro (e "alex" não existe no edge/gemini)
-const vozPadrao = (motor, cfg) => (motor === 'kokoro' ? (cfg && cfg.voz_nome) || 'alex' : 'antonio');
+// opções do Reel a partir do config.yml, com o motor/voz/estilo escolhidos no botão de teste por cima (puro, testável)
+// voz_motor: gemini (com Kokoro de reserva) ou kokoro · a voz escolhida vale para o motor escolhido
+function opcoesDoConfig(cfg, motor, voz, estilo) {
+  const c = Object.assign({}, cfg || {});
+  if (motor) c.voz_motor = motor;
+  if (voz) { if ((c.voz_motor || 'gemini') === 'gemini') c.voz_gemini = voz; else c.voz = voz; }
+  return { cfg: c, estilo: estilo || c.reel_estilo || 'simples' };
+}
 
 // FFmpeg e o Kokoro só são instalados quando há Reel para montar: rodada de clique sem vídeo não paga esse tempo.
 // No GitHub Actions o sudo não pede senha; fora dele, avisa o que falta em vez de tentar instalar.
@@ -29,8 +35,9 @@ function prepararFerramentas(motor) {
     log('instalando o FFmpeg (só nas rodadas com Reel)');
     execFileSync('bash', ['-c', 'sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg'], { stdio: 'inherit', timeout: 300000 });
   }
-  const pacotes = motor === 'kokoro' ? ['kokoro-onnx', 'soundfile'] : motor === 'edge' ? ['edge-tts'] : [];
-  const teste = motor === 'kokoro' ? 'import kokoro_onnx, soundfile' : motor === 'edge' ? 'import edge_tts' : '';
+  // 'efeitos' = numpy + soundfile para a trilha/efeitos do Reel dinâmico (ferramentas/trilha.py)
+  const pacotes = motor === 'kokoro' ? ['kokoro-onnx', 'soundfile'] : motor === 'edge' ? ['edge-tts'] : motor === 'efeitos' ? ['numpy', 'soundfile'] : [];
+  const teste = motor === 'kokoro' ? 'import kokoro_onnx, soundfile' : motor === 'edge' ? 'import edge_tts' : motor === 'efeitos' ? 'import numpy, soundfile' : '';
   if (teste && !temComando('python3', ['-c', teste])) {
     if (!noActions) throw new Error('falta o Python com ' + pacotes.join(' e ') + ' (pip install ' + pacotes.join(' ') + ')');
     log('instalando ' + pacotes.join(', '));
@@ -57,14 +64,21 @@ function trechoEmVideo(imagem, audio, segundos, saida, sentido) {
 function juntar(partes, dir, saida) {
   const lista = path.join(dir, 'partes.txt');
   fs.writeFileSync(lista, partes.map(p => "file '" + path.resolve(p).replace(/'/g, "'\\''") + "'").join('\n') + '\n');
-  ff(['-f', 'concat', '-safe', '0', '-i', lista, '-c', 'copy', '-movflags', '+faststart', saida], 240);
+  // vídeo copiado; áudio nivelado em -14 LUFS, o volume dos Reels/Shorts/TikTok (a voz saía em -23, baixa demais)
+  ff(['-f', 'concat', '-safe', '0', '-i', lista, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
+    '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2', '-movflags', '+faststart', saida], 240);
 }
 
 // gera o MP4 de uma pauta de Reel. Devolve { arquivo, segundos, trechos }
-async function gerarReel(pauta, raiz, opcoesVoz) {
+// opcoes = opcoesDoConfig(...) → { cfg, estilo }
+async function gerarReel(pauta, raiz, opcoes) {
   const arte = require('./arte');
-  const { narrarVarios } = require('./voz');
-  prepararFerramentas((opcoesVoz && opcoesVoz.motor) || 'kokoro');
+  const { narrarRoteiro } = require('./voz');
+  const o = opcoes || {};
+  const cfg = o.cfg || {};
+  prepararFerramentas('gemini');   // FFmpeg; o Kokoro só é instalado se precisar entrar de reserva
+  // estilo "dinamico" (v8.0): cortes por frase, fundo em vídeo, legenda, contagem e trilha — robo/reel2.js
+  if (o.estilo === 'dinamico') return require('./reel2').gerarReelDinamico(pauta, raiz, o);
   const dir = path.join(raiz, 'pautas', pauta.id + '-reel');
   fs.mkdirSync(dir, { recursive: true });
 
@@ -81,7 +95,8 @@ async function gerarReel(pauta, raiz, opcoesVoz) {
   const imagens = await arte.renderizar(paginas, dir);
 
   // narra tudo de uma vez: no Kokoro, o modelo é carregado uma vez só
-  const vozes = await narrarVarios(paginas.map(p => p.fala), dir, opcoesVoz);
+  const narr = await narrarRoteiro(paginas.map(p => p.fala), dir, cfg);
+  const vozes = narr.audios;
 
   const partes = [];
   let total = 0;
@@ -100,20 +115,19 @@ async function gerarReel(pauta, raiz, opcoesVoz) {
   if (total < 3) throw new Error('o Reel saiu curto demais (' + total.toFixed(1) + 's)');
   // o Instagram recusa Reel acima de 15 min; o nosso vive em 20-60s, mas o aviso ajuda a achar erro
   if (total > 90) log('⚠️ reel longo (' + Math.round(total) + 's): o ideal é ficar abaixo de 60s');
-  return { arquivo: saida, segundos: total, trechos: paginas.length, foto: foto ? { credito: foto.credito, url: foto.url } : null,
+  return { arquivo: saida, segundos: total, trechos: paginas.length, voz: narr.motor, foto: foto ? { credito: foto.credito, url: foto.url } : null,
     imagens: imagens.map(x => path.relative(raiz, x)) };
 }
 
-module.exports = { gerarReel, trechoEmVideo, juntar, vozPadrao, prepararFerramentas };
+module.exports = { gerarReel, trechoEmVideo, juntar, opcoesDoConfig, prepararFerramentas };
 
 // ---- linha de comando: node robo/reel.js <idDaPauta> [motor] — gera e manda no Telegram
 if (require.main === module) {
   const RAIZ = path.join(__dirname, '..');
   const id = process.argv[2];
   const cfg = require('js-yaml').load(fs.readFileSync(path.join(RAIZ, 'config.yml'), 'utf8')) || {};
-  const motor = process.argv[3] || cfg.voz_motor || 'kokoro';
-  // voz padrão de cada motor: "antonio" não existe no Kokoro (e "alex" não existe no edge/gemini)
-  const voz = process.argv[4] || vozPadrao(motor, cfg);
+  // vazio = o que está no config.yml
+  const opcoes = opcoesDoConfig(cfg, process.argv[3] || '', process.argv[4] || '', process.argv[5] || '');
   const tg = async (metodo, campos, arquivo) => {
     const t = process.env.TELEGRAM_TOKEN, chat = String(process.env.TELEGRAM_CHAT_ID || '');
     if (!t) return log('(sem Telegram configurado)');
@@ -126,12 +140,13 @@ if (require.main === module) {
     if (!j.ok) log('Telegram ' + metodo + ' falhou:', j.description || r.status);
   };
   (async () => {
-    if (!id) throw new Error('uso: node robo/reel.js <idDaPauta> [kokoro|edge|gemini] [alex|santa|dora|antonio|francisca|thalita]');
+    if (!id) throw new Error('uso: node robo/reel.js <idDaPauta> [gemini|kokoro] [voz] [dinamico|simples]');
     if (!/^J\d{6}-\d+$/.test(id)) throw new Error('id de pauta inválido: ' + id.slice(0, 40) + ' (o formato é J261115-1)');
     const pauta = JSON.parse(fs.readFileSync(path.join(RAIZ, 'pautas', id + '.json'), 'utf8'));
-    const r = await gerarReel(pauta, RAIZ, { motor, voz });
-    await tg('sendVideo', { caption: id + ' · Reel de teste (' + motor + '/' + voz + ') — ' + r.segundos.toFixed(0) + 's, '
-      + r.trechos + ' trechos.\nNada foi publicado: é só a prévia.', supports_streaming: 'true' }, r.arquivo);
+    const r = await gerarReel(pauta, RAIZ, opcoes);
+    await tg('sendVideo', { caption: id + ' · Reel de teste (' + opcoes.estilo + ') — ' + r.segundos.toFixed(0) + 's, ' + r.trechos + ' cortes'
+      + '\n🎙️ ' + (r.voz || '?') + (r.trilha ? ' · 🎵 ' + r.trilha.titulo : '')
+      + '\nNada foi publicado: é só a prévia.', supports_streaming: 'true' }, r.arquivo);
     log('prévia enviada');
   })().catch(async e => {
     console.error(e.message);

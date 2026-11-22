@@ -1,5 +1,6 @@
 // Testes da Fase 3 (montagem das artes) — não usa internet nem Chrome. Rodar: npm test
 const assert = require('assert');
+require('./cta').definir('');   // os testes antigos usam o CTA da IA; o CTA fixo tem teste próprio
 const a = require('./arte');
 let n = 0; const t = (nome, f) => { f(); n++; console.log('✅ ' + nome); };
 
@@ -136,6 +137,12 @@ t('foto: filtro reprova dólar e rosto posado, aprova o resto', () => {
   assert.ok(foto.fotoServe('coins stack table finance brazil'));
   assert.ok(foto.fotoServe('courthouse columns architecture'));
   assert.ok(foto.fotoServe('city center building'), '"center" não pode cair no veto de "cent"');
+  // panqueca (J261120-2 publicado, J261121-2): comida cai no veto, e a foto precisa ser do assunto da busca
+  assert.ok(!foto.fotoServe('pancakes, honey, stack', 'stack of coins dark table'));
+  assert.ok(!foto.fotoServe('books, stack, library', 'stack of coins dark table'), 'pilha de livros não é moeda');
+  assert.ok(foto.fotoServe('coin, money, finance', 'stack of coins dark table'));
+  assert.ok(foto.fotoServe('real, banknotes, brazil', 'brazilian real banknotes money'));
+  assert.ok(foto.fotoServe('court, justice, pillars', 'courthouse columns justice dark'));
 });
 t('foto: crédito curto e inteiriço — número de usuário não entra no rodapé', () => {
   const nb = s => s.replace(/ /g, ' ');   // o crédito usa espaço fixo para não partir de linha
@@ -188,4 +195,64 @@ t('reel: pauta sem roteiro recusa com mensagem clara', () => {
   assert.throws(() => a.montarReel(p, null), /não tem roteiro/);
 });
 
+t('reel dinâmico: um corte por frase, corte curto emenda, número conta no formato certo', () => {
+  const r2 = require('./reel2');
+  const roteiro = [{ fala: 'A. B. C.', tela: 'R$ 6,2 MIL POR MÊS' }, { fala: 'Compartilhe.', tela: 'COMPARTILHE' }];
+  const vozes = [{ segundos: 6, frases: [{ texto: 'A.', ini: 0, fim: 2 }, { texto: 'B.', ini: 2.2, fim: 2.6 }, { texto: 'C.', ini: 2.8, fim: 6 }] },
+    { segundos: 2, frases: [{ texto: 'Compartilhe.', ini: 0, fim: 2 }] }];
+  const c = r2.linhaDoTempo(roteiro, vozes);
+  assert.strictEqual(c.length, 3, 'B (0,6 s) emenda em A');
+  assert.strictEqual(c[0].legenda, 'A. B.');
+  assert.ok(c[0].primeiro && !c[1].primeiro && c[2].final);
+  assert.strictEqual(+(c[2].ini + c[2].dur).toFixed(2), 6.45 + 2.45, 'a duração soma voz + respiro de cada bloco');
+  const n = r2.numeroDaTela('R$ 6,2 MIL POR MÊS');
+  assert.deepStrictEqual([n.prefixo, n.valor, n.casas], ['R$ ', 6.2, 1]);
+  assert.strictEqual(r2.formatarContagem(n, { valor: n.valor, fracao: 0.5 }), 'R$ 3,1');
+  const m = r2.numeroDaTela('1.250 CARGOS');
+  assert.strictEqual(r2.formatarContagem(m, { valor: m.valor, fracao: 1 }), '1.250');
+  assert.strictEqual(r2.numeroDaTela('QUEM PAGA?'), null);
+  const h = r2.legendaHtml('Você paga R$ 6,2 mil pelo auxílio <b>', 'AUXÍLIO DE R$ 6,2 MIL');
+  assert.ok(/amarelo">Você/.test(h) && /amarelo">auxílio/.test(h) && /amarelo">6,2/.test(h) && !/<b>/.test(h));
+});
+t('fundo em vídeo: termos da pauta mais a reserva, arquivo nítido e leve', () => {
+  const f = require('./fundo');
+  const termos = f.termosVideo({ pauta: { titulo_curto: 'Gasto com auxílio de juízes' }, conteudo: {} });
+  assert.ok(termos.length > f.RESERVA.length && f.RESERVA.every(r => termos.includes(r)));
+  assert.strictEqual(f.escolherArquivo([{ url: 'a', altura: 360 }, { url: 'b', altura: 2160 }, { url: 'c', altura: 1080 }]).url, 'c');
+  assert.strictEqual(f.escolherArquivo([{ url: 'a', altura: 1080, bytes: 90 * 1048576 }]), null, 'arquivo de 90 MB fica de fora');
+});
+t('CTA fixo: legenda, slide final e fim do Reel viram "Compartilhe"', () => {
+  const cta = require('./cta'); cta.definir('Compartilhe');
+  try {
+    const { legendaFinal } = require('./diario');
+    assert.strictEqual(legendaFinal({ legenda: 'Texto.', cta: 'Manda no grupo da família que odeia imposto.' }), 'Texto.\n\nCompartilhe');
+    const r = a.comCtaFixo([{ fala: 'A.', tela: 'X' }, { fala: 'Manda no grupo da família.', tela: 'COMPARTILHE AGORA' }]);
+    assert.deepStrictEqual(r[1], { fala: 'Compartilhe.', tela: 'Compartilhe' });
+    const p = base({ formato: 'carrossel' });
+    p.conteudo.slides = [1, 2, 3, 4].map(i => ({ titulo: 'Fato ' + i, texto: 'T', visual: 'x' }));
+    p.conteudo.cta = 'Manda pro amigo que paga imposto.';
+    const pg = a.montarArtes(p).paginas;
+    assert.ok(pg[pg.length - 1].html.includes('Compartilhe') && !pg[pg.length - 1].html.includes('paga imposto'));
+  } finally { cta.definir(''); }
+});
+t('voz (Gemini): corta o áudio inteiro no silêncio mais perto da divisa de cada bloco', () => {
+  const v = require('./voz');
+  const sil = v.lerSilencios('[x] silence_start: 3.9\n[x] silence_end: 4.3 | silence_duration: 0.4\n[x] silence_start: 9.0\n[x] silence_end: 9.4');
+  assert.deepStrictEqual(sil, [{ inicio: 3.9, fim: 4.3 }, { inicio: 9.0, fim: 9.4 }]);
+  assert.deepStrictEqual(v.escolherCortes(sil, 12, [40, 40, 20]), [4.1, 9.2]);
+  assert.deepStrictEqual(v.escolherCortes([], 10, [50, 50]), [5], 'sem silêncio perto, corta na divisa esperada');
+});
+t('trilhas (Openverse): só domínio público, com cara de música, sem voz nem terror; sorteio não repete', () => {
+  const tr = require('./trilhas');
+  const item = (x) => Object.assign({ id: Math.random().toString(36), url: 'u', license: 'cc0', duration: 60000, title: 'Tension music loop', tags: [] }, x);
+  const lista = [item(), item({ license: 'by-nc' }), item({ title: 'Busy street recording' }), item({ title: 'Horror suspense music' }),
+    item({ title: 'Hip hop beat', tags: [{ name: 'vocals' }] }), item({ duration: 10000 }), item({ title: 'Dramatic piano theme', license: 'pdm' })];
+  assert.deepStrictEqual(tr.filtrarResultados(lista).map(x => x.title), ['Tension music loop', 'Dramatic piano theme']);
+  const os = require('os'), fs2 = require('fs'), path2 = require('path');
+  const pasta = fs2.mkdtempSync(path2.join(os.tmpdir(), 'trilhas-'));
+  ['a.mp3', 'b.mp3', 'c.mp3'].forEach(f => fs2.writeFileSync(path2.join(pasta, f), 'x'));
+  const cat = ['a.mp3', 'b.mp3', 'c.mp3', 'sumiu.mp3'].map(arquivo => ({ arquivo }));
+  for (let k = 0; k < 20; k++) assert.strictEqual(tr.sortearTrilha(cat, ['a.mp3', 'b.mp3'], Math.random, pasta).arquivo, 'c.mp3');
+  assert.strictEqual(tr.sortearTrilha([], [], Math.random, pasta), null);
+});
 console.log('\n' + n + ' testes da Fase 3 passaram.');

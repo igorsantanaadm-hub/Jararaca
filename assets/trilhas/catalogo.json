@@ -1,0 +1,57 @@
+[
+  {
+    "arquivo": "propria-tensao.mp3",
+    "id": "propria-tensao",
+    "titulo": "Tensão — batida média, baixo grave, arpejo (92 bpm)",
+    "autor": "Robô Jararaca (ferramentas/compor.py)",
+    "licenca": "própria",
+    "licenca_url": "",
+    "fonte": "composta por código, sem amostras de terceiros",
+    "acervo": "própria",
+    "adicionada_em": "2026-11-22T00:00:00.000Z"
+  },
+  {
+    "arquivo": "propria-trap.mp3",
+    "id": "propria-trap",
+    "titulo": "Trap — 808 deslizando, chimbal rápido, sino em tom menor (70/140 bpm)",
+    "autor": "Robô Jararaca (ferramentas/compor.py)",
+    "licenca": "própria",
+    "licenca_url": "",
+    "fonte": "composta por código, sem amostras de terceiros",
+    "acervo": "própria",
+    "adicionada_em": "2026-11-22T00:00:00.000Z"
+  },
+  {
+    "arquivo": "propria-documentario.mp3",
+    "id": "propria-documentario",
+    "titulo": "Documentário — piano de feltro e cordas, sem bateria forte (80 bpm)",
+    "autor": "Robô Jararaca (ferramentas/compor.py)",
+    "licenca": "própria",
+    "licenca_url": "",
+    "fonte": "composta por código, sem amostras de terceiros",
+    "acervo": "própria",
+    "adicionada_em": "2026-11-22T00:00:00.000Z"
+  },
+  {
+    "arquivo": "propria-pulso.mp3",
+    "id": "propria-pulso",
+    "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
+    "autor": "Robô Jararaca (ferramentas/compor.py)",
+    "licenca": "própria",
+    "licenca_url": "",
+    "fonte": "composta por código, sem amostras de terceiros",
+    "acervo": "própria",
+    "adicionada_em": "2026-11-22T00:00:00.000Z"
+  },
+  {
+    "arquivo": "propria-suspense.mp3",
+    "id": "propria-suspense",
+    "titulo": "Suspense — tímpano, relógio e piano em meio-tom (70 bpm)",
+    "autor": "Robô Jararaca (ferramentas/compor.py)",
+    "licenca": "própria",
+    "licenca_url": "",
+    "fonte": "composta por código, sem amostras de terceiros",
+    "acervo": "própria",
+    "adicionada_em": "2026-11-22T00:00:00.000Z"
+  }
+]
