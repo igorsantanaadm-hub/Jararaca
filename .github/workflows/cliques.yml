@@ -21,7 +21,7 @@ concurrency:
 jobs:
   cliques:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25           # rodada com Reel: instala FFmpeg/Kokoro, narra e monta o vídeo (~5-10 min)
     steps:
       - name: Baixar o código
         uses: actions/checkout@v4
@@ -35,6 +35,12 @@ jobs:
         with:
           node-version: '22'
           cache: npm   # guarda os pacotes entre as rodadas (menos minutos do GitHub)
+
+      # Python pronto (é rápido): o Kokoro, a voz do Reel, só é instalado pelo robô quando há vídeo para montar
+      - name: Preparar o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Instalar dependências (puppeteer para a arte)
         run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund

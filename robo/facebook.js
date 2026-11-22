@@ -84,9 +84,27 @@ async function publicarNaPagina(urls, legenda) {
   return { id: postId, permalink: link, pagina: p.name };
 }
 
+// vídeo (o Reel) na Página: a Meta baixa o MP4 da URL
+async function publicarVideoNaPagina(url, legenda) {
+  const p = await pagina();
+  if (!url) throw new Error('nenhum vídeo para publicar');
+  const r = await fetch(HOST + '/' + p.id + '/videos', { method: 'POST', signal: AbortSignal.timeout(120000),
+    body: new URLSearchParams({ access_token: p.access_token, file_url: url, description: legenda }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
+  let link = '';
+  try {
+    const d = await fetch(HOST + '/' + j.id + '?fields=permalink_url&access_token=' + encodeURIComponent(p.access_token), { signal: AbortSignal.timeout(30000) });
+    link = ((await d.json()) || {}).permalink_url || '';
+    if (link && !/^https?:/.test(link)) link = 'https://www.facebook.com' + link;
+  } catch (e) { /* o link é só conforto */ }
+  log('Facebook (vídeo) publicado: ' + j.id + ' ' + link);
+  return { id: j.id, permalink: link, pagina: p.name };
+}
+
 async function diagnostico() {
   const p = await pagina();
   return { id: p.id, nome: p.name };
 }
 
-module.exports = { publicarNaPagina, pagina, diagnostico, temCaminhoFacebook };
+module.exports = { publicarNaPagina, publicarVideoNaPagina, pagina, diagnostico, temCaminhoFacebook };

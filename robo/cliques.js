@@ -154,7 +154,8 @@ function agendar(pauta, iso) {
 }
 const diaHoraBR = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 // pauta pronta para ir ao ar? (aprovada e com arte) — devolve o motivo se não estiver
-const naoPronta = p => !aprovada(p) ? 'aprove a pauta primeiro' : (!p.arte ? 'a arte ainda não ficou pronta — espere a próxima rodada' : null);
+const naoPronta = p => !aprovada(p) ? 'aprove a pauta primeiro'
+  : (!p.arte ? (ehVideo(p) ? 'o vídeo ainda não ficou pronto' : 'a arte ainda não ficou pronta') + ' — espere a próxima rodada' : null);
 const horaBRde = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 const PRONTA = id => ({ inline_keyboard: [
   [{ text: '📤 Publicar agora', callback_data: 'pb|' + id }, { text: '🕗 Agendar', callback_data: 'ag|' + id }],
@@ -164,6 +165,8 @@ const textoPronta = (id, legenda) => ('📤 ' + id + ' — publicar no Instagram
   + (String(legenda || '').trim() || '⚠️ legenda vazia — a publicação vai ser recusada')).slice(0, 4000);
 // a pauta sai sem o slide de CTA? A escolha da pauta vale; sem escolha, vale o config.yml (slide_cta: false)
 const semCta = p => p.sem_cta != null ? !!p.sem_cta : config().slide_cta === false;
+// Reel narrado vira vídeo; o Reel com trecho real depende de você encaixar o trecho, então não é montado aqui
+const ehVideo = p => p.formato === 'reel_narrado';
 const aprovada = p => p.status === 'aprovado' || p.status === 'aprovado_com_alertas';
 const fechada = p => aprovada(p) || p.status === 'descartado' || p.status === 'publicado';
 
@@ -175,16 +178,24 @@ function aplicarAcao(pauta, acao, hora, agora = new Date()) {
   if (pauta.status === 'publicado' && acao !== 'ca') return { resposta: 'já publicado no Instagram — nada a mudar por aqui' };
   // depois de aprovada ou descartada, Aprovar/Descartar/Trocar gancho não valem mais;
   // ajustar, trocar a foto e reescrever continuam (a arte é gerada de novo com o texto novo)
+  const marca = a => pauta.historico.push({ ts: new Date().toISOString(), acao: a });
+  // aprovada cuja arte FALHOU (ou desistiu depois de 3 tentativas): ✅ Aprovar de novo tenta outra vez.
+  // Sem falha registrada, o clique repetido continua sem efeito (a arte pode estar sendo gerada).
+  if (acao === 'ap' && aprovada(pauta) && !pauta.arte && pauta.falhas_arte && pauta.formato !== 'reel_trecho') {
+    delete pauta.falhas_arte;
+    marca('nova tentativa de arte');
+    return { salvar: true, botoes: 'nenhum', resposta: (ehVideo(pauta) ? 'gerando o vídeo' : 'gerando a arte') + ' de novo…' };
+  }
   if (fechada(pauta) && !DEPOIS_DE_FECHADA.includes(acao)) return { resposta: 'já ' + pauta.status.replace(/_/g, ' ') + ' — clique sem efeito' };
   if (pauta.status === 'descartado' && (acao === 'ft' || acao === 'ct')) return { resposta: 'pauta descartada — sem arte para mudar' };
-  const marca = a => pauta.historico.push({ ts: new Date().toISOString(), acao: a });
 
   if (acao === 'ap') {
     const comAlertas = (pauta.alertas || []).length > 0;
     pauta.status = comAlertas ? 'aprovado_com_alertas' : 'aprovado';
     marca(pauta.status);
     return { salvar: true, botoes: 'nenhum', mensagem: '✅ ' + pauta.id + ' aprovada às ' + hora
-      + (comAlertas ? ' — COM ALERTAS: releia os ⚠️ antes de publicar.' : '.') + ' A arte chega em seguida.' };
+      + (comAlertas ? ' — COM ALERTAS: releia os ⚠️ antes de publicar.' : '.')
+      + (ehVideo(pauta) ? ' O vídeo chega em alguns minutos (voz + montagem).' : ' A arte chega em seguida.') };
   }
   if (acao === 'de') {
     pauta.status = 'descartado';
@@ -256,7 +267,8 @@ async function arteAtrasada() {
   try { nomes = fs.readdirSync(DIR_PAUTAS).filter(n => /^J\d{6}-\d+\.json$/.test(n)); } catch (e) { return; }
   for (const n of nomes) {
     let p; try { p = JSON.parse(fs.readFileSync(path.join(DIR_PAUTAS, n), 'utf8')); } catch (e) { continue; }
-    if ((p.status === 'aprovado' || p.status === 'aprovado_com_alertas') && !p.arte && !/^reel/.test(p.formato || '')) {
+    // até 3 tentativas: o vídeo custa minutos do GitHub, e erro que se repete não pode gastar a cota a cada rodada
+    if (aprovada(p) && !p.arte && p.formato !== 'reel_trecho' && (p.falhas_arte || 0) < 3) {
       log('pauta aprovada sem arte: ' + p.id + ' — gerando');
       await arteDaPauta(p);
     }
@@ -271,7 +283,7 @@ async function publicarPauta(pauta, agendada) {
   const dono = String(segredo('TELEGRAM_CHAT_ID'));
   try {
     const { hospedarArtes } = require('./hospedar');
-    const { publicar, jaNoAr, problemaLegenda } = require('./instagram');
+    const { publicar, publicarReel, jaNoAr, problemaLegenda } = require('./instagram');
     const { legendaFinal } = require('./diario');
     const legenda = legendaFinal(pauta.conteudo || {});
     // confere antes de subir as imagens: legenda longa demais só falhava depois do upload
@@ -288,26 +300,27 @@ async function publicarPauta(pauta, agendada) {
         + e.message + '). Confira o perfil antes de tentar de novo');
       log('não consegui conferir os posts recentes (' + e.message + ') — sem tentativa anterior, sigo');
     }
+    const video = ehVideo(pauta);
     const urls = anterior ? [] : await hospedarArtes(pauta.id, (pauta.arte || {}).arquivos || [], RAIZ);
     let r = anterior;
     if (!r) {
       // marca ANTES de chamar a Meta: se a resposta se perder, a próxima tentativa sabe que precisa conferir
       pauta.publicando = new Date().toISOString();
       salvarPauta(pauta);
-      r = await publicar(urls, legenda);
+      r = video ? await publicarReel(urls[0], legenda) : await publicar(urls, legenda);
     } else log(pauta.id + ' já estava no Instagram (' + r.id + ') — não publico de novo');
     // Facebook é opcional e nunca derruba o Instagram: se falhar, o post do Instagram já está no ar.
     // Se o Instagram já estava no ar, a tentativa anterior já tinha passado pelo Facebook.
     let fb = null, erroFb = '';
     const fbModulo = require('./facebook');
     if (!anterior && config().publicar_no_facebook === true && fbModulo.temCaminhoFacebook()) {
-      try { fb = await fbModulo.publicarNaPagina(urls, legenda); }
+      try { fb = video ? await fbModulo.publicarVideoNaPagina(urls[0], legenda) : await fbModulo.publicarNaPagina(urls, legenda); }
       catch (e) { erroFb = e.message; log('Facebook falhou (Instagram já publicado): ' + e.message); }
     }
     // outras redes pelo Buffer (Threads, X, LinkedIn…): mesma regra do Facebook — opcional, nunca derruba o Instagram
     let redes = [];
     if (!anterior) {
-      try { redes = await require('./buffer').publicarNasRedes(pauta.conteudo || {}, urls, r.permalink, config()); }
+      try { redes = await require('./buffer').publicarNasRedes(pauta.conteudo || {}, urls, r.permalink, config(), video); }
       catch (e) { redes = [{ servico: 'buffer', nome: 'Buffer', erro: e.message }]; }
     }
     pauta.status = 'publicado';
@@ -393,14 +406,16 @@ async function reescreverPauta(pauta, atalho, livre) {
 }
 
 async function arteDaPauta(pauta) {
-  if (/^reel/.test(pauta.formato || '')) {
-    await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), text: '🎬 ' + pauta.id + ' é Reel: o vídeo chega na Fase 5. O roteiro aprovado já está salvo.' });
+  if (pauta.formato === 'reel_trecho') {
+    await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), text: '🎬 ' + pauta.id + ' é Reel com trecho real: esse você monta com o trecho da TV pública. O roteiro aprovado já está salvo.' });
     return;
   }
   try {
+    if (ehVideo(pauta)) return await videoDaPauta(pauta);
     const { gerarArte } = require('./arte');
     const { variante, arquivos, foto } = await gerarArte(pauta, RAIZ);
     pauta.arte = { variante, arquivos: arquivos.map(a => path.relative(RAIZ, a)), gerada: new Date().toISOString(), foto: foto || null };
+    delete pauta.falhas_arte;
     pauta.historico.push({ ts: new Date().toISOString(), acao: 'arte gerada (' + variante + ', ' + arquivos.length + ' imagem(ns))' });
     salvarPauta(pauta);
     await tgFotos(pauta.id + ' · arte pronta (' + variante + ') — confira antes de publicar', arquivos);
@@ -409,8 +424,43 @@ async function arteDaPauta(pauta) {
       link_preview_options: { is_disabled: true }, text: textoPronta(pauta.id, legendaFinal(pauta.conteudo || {})) });
   } catch (e) {
     log('arte falhou: ' + e.message);
-    await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), text: '⚠️ ' + pauta.id + ': aprovação registrada, mas a arte falhou (' + String(e.message).slice(0, 180) + '). Rode o workflow Jararaca Cliques de novo para tentar outra vez.' });
+    pauta.falhas_arte = (pauta.falhas_arte || 0) + 1;
+    pauta.historico.push({ ts: new Date().toISOString(), acao: 'arte falhou (' + pauta.falhas_arte + '): ' + e.message });
+    salvarPauta(pauta);
+    const oque = ehVideo(pauta) ? 'o vídeo' : 'a arte';
+    await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), text: '⚠️ ' + pauta.id + ': aprovação registrada, mas ' + oque + ' falhou (' + String(e.message).slice(0, 180) + '). '
+      + (pauta.falhas_arte >= 3 ? 'Desisti depois de 3 tentativas: clique ✅ Aprovar de novo quando quiser tentar outra vez.' : 'Tento de novo na próxima rodada.') });
   }
+}
+
+// Reel narrado (v7.1): voz + telas → MP4 9:16. O vídeo fica em pautas/<id>-arte/reel.mp4 (vai para o git, como as artes),
+// porque a publicação pode acontecer horas depois, em outra rodada, e precisa achar o arquivo.
+async function videoDaPauta(pauta) {
+  const { gerarReel, vozPadrao } = require('./reel');
+  const cfg = config();
+  const motor = cfg.voz_motor || 'kokoro';
+  const r = await gerarReel(pauta, RAIZ, { motor, voz: vozPadrao(motor, cfg) });
+  const dir = path.join(DIR_PAUTAS, pauta.id + '-arte');
+  fs.mkdirSync(dir, { recursive: true });
+  const destino = path.join(dir, 'reel.mp4');
+  fs.copyFileSync(r.arquivo, destino);
+  const mb = fs.statSync(destino).size / 1048576;
+  pauta.arte = { variante: 'reel', arquivos: [path.relative(RAIZ, destino)], segundos: Math.round(r.segundos), mb: Math.round(mb * 10) / 10,
+    voz: motor, gerada: new Date().toISOString(), foto: r.foto || null };
+  delete pauta.falhas_arte;
+  pauta.historico.push({ ts: new Date().toISOString(), acao: 'vídeo gerado (' + Math.round(r.segundos) + ' s, ' + r.trechos + ' telas, ' + mb.toFixed(1) + ' MB)' });
+  salvarPauta(pauta);
+  const dono = String(segredo('TELEGRAM_CHAT_ID'));
+  const legenda = pauta.id + ' · Reel pronto (' + Math.round(r.segundos) + ' s) — assista antes de publicar';
+  if (mb < 49) {   // o bot do Telegram só envia até 50 MB
+    const form = new FormData();
+    form.append('chat_id', dono); form.append('caption', legenda); form.append('supports_streaming', 'true');
+    form.append('video', new Blob([fs.readFileSync(destino)], { type: 'video/mp4' }), 'reel.mp4');
+    await tgForm('sendVideo', form);
+  } else await tg('sendMessage', { chat_id: dono, text: legenda + '\n⚠️ o vídeo tem ' + mb.toFixed(0) + ' MB, grande demais para o Telegram mostrar.' });
+  const { legendaFinal } = require('./diario');
+  await tg('sendMessage', { chat_id: dono, reply_markup: PRONTA(pauta.id), link_preview_options: { is_disabled: true },
+    text: textoPronta(pauta.id, legendaFinal(pauta.conteudo || {})) });
 }
 
 // manda 1 foto (sendPhoto) ou várias (sendMediaGroup, até 10 por grupo)

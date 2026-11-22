@@ -292,3 +292,23 @@ t2('Buffer: texto cabe na rede, Instagram/Facebook nunca vão por ele, X leva s�
   assert.ok(b.montarPost({ id: 'c3', service: 'youtube' }, k, urls, '').pular);
   assert.ok(/BUFFER_PINTEREST_BOARD/.test(b.montarPost({ id: 'c4', service: 'pinterest' }, k, urls, '').pular));
 });
+t2('Reel: aprovar avisa que o vídeo demora; só tenta de novo depois de falha registrada', () => {
+  const { aplicarAcao: aa } = require('./cliques');
+  const p = nova({ formato: 'reel_narrado' });
+  assert.ok(/vídeo chega em alguns minutos/.test(aa(p, 'ap', '12:00').mensagem));
+  assert.ok(/já aprovado/.test(aa(p, 'ap', '12:01').resposta), 'clique duplo sem falha: sem efeito');
+  p.falhas_arte = 3;
+  const r = aa(p, 'ap', '12:02');
+  assert.ok(r.salvar && /gerando o vídeo de novo/.test(r.resposta) && !p.falhas_arte);
+  assert.ok(/vídeo ainda não ficou pronto/.test(aa(nova({ formato: 'reel_narrado', status: 'aprovado' }), 'pb', '12:00').resposta));
+});
+t2('Buffer: Reel vai como vídeo; YouTube ganha título e perde < >', () => {
+  const b = require('./buffer');
+  const k = { gancho: 'Senado aprova <gasto> recorde', legenda: 'Texto <curto>.', cta: 'Segue.' };
+  const yt = b.montarPost({ id: 'y', service: 'youtube' }, k, ['https://m/reel.mp4'], '', true).input;
+  assert.deepStrictEqual(yt.assets, [{ video: { url: 'https://m/reel.mp4' } }]);
+  assert.ok(!/[<>]/.test(yt.text) && !/[<>]/.test(yt.metadata.youtube.title));
+  assert.strictEqual(yt.metadata.youtube.madeForKids, false);
+  assert.ok(b.montarPost({ id: 'y', service: 'youtube' }, k, ['https://m/1.jpg'], '', false).pular, 'imagem não vai para o YouTube');
+  assert.strictEqual(b.montarPost({ id: 't', service: 'tiktok' }, k, ['https://m/reel.mp4'], '', true).input.assets[0].video.url, 'https://m/reel.mp4');
+});

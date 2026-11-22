@@ -49,7 +49,7 @@ Entre o clique e a ação passam no máximo 30 minutos: o robô acorda de meia e
 | Botões e ajustes com IA pelo celular | pronto |
 | Arte: 4 variantes, carrossel e foto de fundo | pronto |
 | Publicação no Instagram e no Facebook | pronto — 1º post em 15/11 |
-| Reel narrado (telas 9:16 + voz Kokoro) | gerado; publicar depende do motor |
+| Reel narrado (telas 9:16 + voz Kokoro) | gerado e publicado pelo clique (v7.1): Instagram, Facebook e, pelo Buffer, YouTube/TikTok |
 | Motor compartilhado com o robô Sabia Não? | na branch `motor-piloto` |
 | Desempenho por variante | depois de uns 15 posts |
 | Webhook do Telegram na Cloudflare + agendamento em horário livre | no ar desde 19/11 (v6.0) |

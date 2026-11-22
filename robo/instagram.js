@@ -78,14 +78,14 @@ async function diagnostico() {
 const dormir = ms => new Promise(x => setTimeout(x, ms));
 
 // espera o container ficar FINISHED (a Meta baixa e processa a imagem)
-async function esperarPronto(id, tentativas = 20) {
+async function esperarPronto(id, tentativas = 20, intervalo = 3000) {
   for (let i = 1; i <= tentativas; i++) {
     const r = await api('/' + id, { fields: 'status_code,status' });
     if (r.status_code === 'FINISHED') return true;
     if (r.status_code === 'ERROR' || r.status_code === 'EXPIRED') throw new Error('a Meta recusou a imagem: ' + (r.status || r.status_code));
-    await dormir(3000);
+    await dormir(intervalo);
   }
-  throw new Error('a Meta não terminou de processar a imagem a tempo');
+  throw new Error('a Meta não terminou de processar a ' + (intervalo > 3000 ? 'o vídeo' : 'imagem') + ' a tempo');
 }
 
 // limites da legenda no Instagram: 2.200 caracteres e 30 hashtags (acima disso a Meta recusa o post)
@@ -111,6 +111,24 @@ async function publicar(urls, legenda) {
   let container;
   try { container = await prepararContainer(id, lista, legenda); }
   catch (e) { e.antesDePublicar = true; throw e; }   // falhou antes do media_publish: com certeza não foi ao ar
+  return publicarContainer(id, container);
+}
+
+// publica um Reel (vídeo 9:16). A Meta baixa o MP4 da URL e processa — leva de 30 s a alguns minutos.
+async function publicarReel(url, legenda) {
+  const id = await idDaConta();
+  if (!url) throw Object.assign(new Error('nenhum vídeo para publicar'), { antesDePublicar: true });
+  const ruim = problemaLegenda(legenda);
+  if (ruim) throw Object.assign(new Error(ruim), { antesDePublicar: true });
+  let container;
+  try {
+    container = (await api('/' + id + '/media', { media_type: 'REELS', video_url: url, caption: legenda, share_to_feed: 'true' }, 'POST')).id;
+    await esperarPronto(container, 60, 5000);   // até 5 min
+  } catch (e) { e.antesDePublicar = true; throw e; }
+  return publicarContainer(id, container);
+}
+
+async function publicarContainer(id, container) {
   const pub = await api('/' + id + '/media_publish', { creation_id: container }, 'POST');
   const dados = await api('/' + pub.id, { fields: 'permalink,timestamp' }).catch(() => ({}));
   log('publicado: ' + pub.id + ' ' + (dados.permalink || ''));
@@ -171,4 +189,4 @@ async function renovarToken() {
   return { token: r.access_token, dias: Math.round((r.expires_in || 0) / 86400) };
 }
 
-module.exports = { publicar, jaNoAr, mesmaLegenda, problemaLegenda, diagnostico, idDaConta, esperarPronto, diasQueFaltam, renovarToken, api };
+module.exports = { publicar, publicarReel, jaNoAr, mesmaLegenda, problemaLegenda, diagnostico, idDaConta, esperarPronto, diasQueFaltam, renovarToken, api };

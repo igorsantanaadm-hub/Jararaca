@@ -22,7 +22,7 @@ const REDES = {
   linkedin: { texto: 3000, imagens: 10 },
   tiktok:   { texto: 4000, imagens: 10 },
   pinterest:{ texto: 500,  imagens: 1 },
-  youtube:  { texto: 0,    imagens: 0 }
+  youtube:  { texto: 5000, imagens: 0 }   // só vídeo (o Reel vira Short)
 };
 const PELA_META = ['instagram', 'facebook'];   // já publicadas direto pela Meta
 
@@ -55,15 +55,23 @@ function redesEscolhidas(cfg) {
   return [...new Set(lista.map(x => String(x || '').trim().toLowerCase()).filter(x => x && !PELA_META.includes(x)))];
 }
 
-// monta o input do createPost para um canal (puro, testável)
-function montarPost(canal, k, urls, permalink) {
+// YouTube não aceita < nem > na descrição e no título
+const semSinais = t => String(t || '').replace(/[<>]/g, '');
+
+// monta o input do createPost para um canal (puro, testável). video = true: urls[0] é o MP4 do Reel
+function montarPost(canal, k, urls, permalink, video) {
   const servico = canal.service;
   const regra = REDES[servico] || { texto: 500, imagens: 4 };
-  if (!regra.imagens) return { pular: servico + ' não aceita post só de imagem' };
+  if (!video && !regra.imagens) return { pular: servico + ' não aceita post só de imagem' };
+  if (video && !(urls || [])[0]) return { pular: 'sem o vídeo' };
   const lista = (urls || []).slice(0, regra.imagens);   // X e Bluesky: 4 primeiras (capa + 3 fatos)
-  const input = { channelId: canal.id, text: textoParaRede(servico, k, permalink), schedulingType: 'automatic', mode: 'shareNow',
-    assets: lista.map(url => ({ image: { url } })) };
-  if (servico === 'tiktok') input.metadata = { tiktok: { title: cortar((k || {}).gancho || '', 90) } };
+  let texto = textoParaRede(servico, k, permalink);
+  if (servico === 'youtube') texto = semSinais(texto);
+  const input = { channelId: canal.id, text: texto, schedulingType: 'automatic', mode: 'shareNow',
+    assets: video ? [{ video: { url: urls[0] } }] : lista.map(url => ({ image: { url } })) };
+  const titulo = cortar((k || {}).gancho || '', 90);
+  if (servico === 'tiktok') input.metadata = { tiktok: { title: titulo } };
+  if (servico === 'youtube') input.metadata = { youtube: { title: semSinais(titulo) || 'Jararaca', privacy: 'public', madeForKids: false, notifySubscribers: true } };
   if (servico === 'pinterest') {
     const quadro = String(process.env.BUFFER_PINTEREST_BOARD || '').trim();
     if (!quadro) return { pular: 'Pinterest precisa do quadro (segredo BUFFER_PINTEREST_BOARD)' };
@@ -102,7 +110,7 @@ const CRIAR = 'mutation Criar($input: CreatePostInput!) { createPost(input: $inp
   + ' ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }';
 
 // publica nas redes escolhidas. Nunca lança: devolve, por rede, { servico, nome, id } ou { servico, nome, erro }
-async function publicarNasRedes(k, urls, permalink, cfg) {
+async function publicarNasRedes(k, urls, permalink, cfg, video) {
   const redes = redesEscolhidas(cfg);
   if (!redes.length || !temBuffer()) return [];
   let lista;
@@ -113,7 +121,7 @@ async function publicarNasRedes(k, urls, permalink, cfg) {
   for (const c of alvo) {
     const nome = c.displayName || c.name || c.service;
     if (c.isDisconnected || c.isLocked) { res.push({ servico: c.service, nome, erro: 'canal desconectado ou bloqueado no Buffer' }); continue; }
-    const m = montarPost(c, k, urls, permalink);
+    const m = montarPost(c, k, urls, permalink, video);
     if (m.pular) { res.push({ servico: c.service, nome, erro: m.pular }); continue; }
     try {
       const r = (await gql(CRIAR, { input: m.input })).createPost || {};

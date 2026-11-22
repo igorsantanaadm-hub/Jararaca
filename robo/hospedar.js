@@ -47,6 +47,11 @@ async function subir(arquivoLocal, caminhoRemoto) {
 // o Instagram publica JPEG; a arte sai em PNG e JPEG lado a lado (arte.js).
 // Arte gerada antes da v4.0 só tem PNG: o Chrome converte na hora.
 async function comoJpeg(png) {
+  // vídeo do Reel (e qualquer coisa que não seja PNG) sobe como está
+  if (!/\.png$/i.test(String(png))) {
+    if (!fs.existsSync(png)) throw new Error('não achei o arquivo ' + path.basename(png) + ' no repositório');
+    return png;
+  }
   const jpg = String(png).replace(/\.png$/i, '.jpg');
   if (fs.existsSync(jpg)) return jpg;
   if (!fs.existsSync(png)) throw new Error('não achei a arte ' + path.basename(png) + ' no repositório');

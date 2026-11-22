@@ -14,6 +14,30 @@ const RESPIRO = 0.45;   // silêncio no fim de cada trecho, para a fala não eme
 const ff = (args, segundos) => execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y'].concat(args),
   { stdio: ['ignore', 'ignore', 'pipe'], timeout: (segundos || 300) * 1000 });
 
+// voz padrão de cada motor: "antonio" não existe no Kokoro (e "alex" não existe no edge/gemini)
+const vozPadrao = (motor, cfg) => (motor === 'kokoro' ? (cfg && cfg.voz_nome) || 'alex' : 'antonio');
+
+// FFmpeg e o Kokoro só são instalados quando há Reel para montar: rodada de clique sem vídeo não paga esse tempo.
+// No GitHub Actions o sudo não pede senha; fora dele, avisa o que falta em vez de tentar instalar.
+function temComando(cmd, args) {
+  try { execFileSync(cmd, args, { stdio: 'ignore', timeout: 60000 }); return true; } catch (e) { return false; }
+}
+function prepararFerramentas(motor) {
+  const noActions = !!process.env.GITHUB_ACTIONS;
+  if (!temComando('ffmpeg', ['-version'])) {
+    if (!noActions) throw new Error('falta o FFmpeg (instale: sudo apt-get install ffmpeg)');
+    log('instalando o FFmpeg (só nas rodadas com Reel)');
+    execFileSync('bash', ['-c', 'sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg'], { stdio: 'inherit', timeout: 300000 });
+  }
+  const pacotes = motor === 'kokoro' ? ['kokoro-onnx', 'soundfile'] : motor === 'edge' ? ['edge-tts'] : [];
+  const teste = motor === 'kokoro' ? 'import kokoro_onnx, soundfile' : motor === 'edge' ? 'import edge_tts' : '';
+  if (teste && !temComando('python3', ['-c', teste])) {
+    if (!noActions) throw new Error('falta o Python com ' + pacotes.join(' e ') + ' (pip install ' + pacotes.join(' ') + ')');
+    log('instalando ' + pacotes.join(', '));
+    execFileSync('python3', ['-m', 'pip', 'install', '--quiet'].concat(pacotes), { stdio: 'inherit', timeout: 300000 });
+  }
+}
+
 // um trecho = imagem parada + áudio, com zoom lento (puro ffmpeg, sem dependência)
 function trechoEmVideo(imagem, audio, segundos, saida, sentido) {
   const quadros = Math.max(2, Math.round((segundos + RESPIRO) * FPS));
@@ -40,6 +64,7 @@ function juntar(partes, dir, saida) {
 async function gerarReel(pauta, raiz, opcoesVoz) {
   const arte = require('./arte');
   const { narrarVarios } = require('./voz');
+  prepararFerramentas((opcoesVoz && opcoesVoz.motor) || 'kokoro');
   const dir = path.join(raiz, 'pautas', pauta.id + '-reel');
   fs.mkdirSync(dir, { recursive: true });
 
@@ -79,7 +104,7 @@ async function gerarReel(pauta, raiz, opcoesVoz) {
     imagens: imagens.map(x => path.relative(raiz, x)) };
 }
 
-module.exports = { gerarReel, trechoEmVideo, juntar };
+module.exports = { gerarReel, trechoEmVideo, juntar, vozPadrao, prepararFerramentas };
 
 // ---- linha de comando: node robo/reel.js <idDaPauta> [motor] — gera e manda no Telegram
 if (require.main === module) {
@@ -88,7 +113,7 @@ if (require.main === module) {
   const cfg = require('js-yaml').load(fs.readFileSync(path.join(RAIZ, 'config.yml'), 'utf8')) || {};
   const motor = process.argv[3] || cfg.voz_motor || 'kokoro';
   // voz padrão de cada motor: "antonio" não existe no Kokoro (e "alex" não existe no edge/gemini)
-  const voz = process.argv[4] || (motor === 'kokoro' ? cfg.voz_nome || 'alex' : 'antonio');
+  const voz = process.argv[4] || vozPadrao(motor, cfg);
   const tg = async (metodo, campos, arquivo) => {
     const t = process.env.TELEGRAM_TOKEN, chat = String(process.env.TELEGRAM_CHAT_ID || '');
     if (!t) return log('(sem Telegram configurado)');
