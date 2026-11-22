@@ -1,5 +1,6 @@
 // Testes da Fase 3 (montagem das artes) — não usa internet nem Chrome. Rodar: npm test
 const assert = require('assert');
+require('./cta').definir('');   // os testes antigos usam o CTA da IA; o CTA fixo tem teste próprio
 const a = require('./arte');
 let n = 0; const t = (nome, f) => { f(); n++; console.log('✅ ' + nome); };
 
@@ -219,5 +220,39 @@ t('fundo em vídeo: termos da pauta mais a reserva, arquivo nítido e leve', () 
   assert.ok(termos.length > f.RESERVA.length && f.RESERVA.every(r => termos.includes(r)));
   assert.strictEqual(f.escolherArquivo([{ url: 'a', altura: 360 }, { url: 'b', altura: 2160 }, { url: 'c', altura: 1080 }]).url, 'c');
   assert.strictEqual(f.escolherArquivo([{ url: 'a', altura: 1080, bytes: 90 * 1048576 }]), null, 'arquivo de 90 MB fica de fora');
+});
+t('CTA fixo: legenda, slide final e fim do Reel viram "Compartilhe"', () => {
+  const cta = require('./cta'); cta.definir('Compartilhe');
+  try {
+    const { legendaFinal } = require('./diario');
+    assert.strictEqual(legendaFinal({ legenda: 'Texto.', cta: 'Manda no grupo da família que odeia imposto.' }), 'Texto.\n\nCompartilhe');
+    const r = a.comCtaFixo([{ fala: 'A.', tela: 'X' }, { fala: 'Manda no grupo da família.', tela: 'COMPARTILHE AGORA' }]);
+    assert.deepStrictEqual(r[1], { fala: 'Compartilhe.', tela: 'Compartilhe' });
+    const p = base({ formato: 'carrossel' });
+    p.conteudo.slides = [1, 2, 3, 4].map(i => ({ titulo: 'Fato ' + i, texto: 'T', visual: 'x' }));
+    p.conteudo.cta = 'Manda pro amigo que paga imposto.';
+    const pg = a.montarArtes(p).paginas;
+    assert.ok(pg[pg.length - 1].html.includes('Compartilhe') && !pg[pg.length - 1].html.includes('paga imposto'));
+  } finally { cta.definir(''); }
+});
+t('voz (Gemini): corta o áudio inteiro no silêncio mais perto da divisa de cada bloco', () => {
+  const v = require('./voz');
+  const sil = v.lerSilencios('[x] silence_start: 3.9\n[x] silence_end: 4.3 | silence_duration: 0.4\n[x] silence_start: 9.0\n[x] silence_end: 9.4');
+  assert.deepStrictEqual(sil, [{ inicio: 3.9, fim: 4.3 }, { inicio: 9.0, fim: 9.4 }]);
+  assert.deepStrictEqual(v.escolherCortes(sil, 12, [40, 40, 20]), [4.1, 9.2]);
+  assert.deepStrictEqual(v.escolherCortes([], 10, [50, 50]), [5], 'sem silêncio perto, corta na divisa esperada');
+});
+t('trilhas (Openverse): só domínio público, com cara de música, sem voz nem terror; sorteio não repete', () => {
+  const tr = require('./trilhas');
+  const item = (x) => Object.assign({ id: Math.random().toString(36), url: 'u', license: 'cc0', duration: 60000, title: 'Tension music loop', tags: [] }, x);
+  const lista = [item(), item({ license: 'by-nc' }), item({ title: 'Busy street recording' }), item({ title: 'Horror suspense music' }),
+    item({ title: 'Hip hop beat', tags: [{ name: 'vocals' }] }), item({ duration: 10000 }), item({ title: 'Dramatic piano theme', license: 'pdm' })];
+  assert.deepStrictEqual(tr.filtrarResultados(lista).map(x => x.title), ['Tension music loop', 'Dramatic piano theme']);
+  const os = require('os'), fs2 = require('fs'), path2 = require('path');
+  const pasta = fs2.mkdtempSync(path2.join(os.tmpdir(), 'trilhas-'));
+  ['a.mp3', 'b.mp3', 'c.mp3'].forEach(f => fs2.writeFileSync(path2.join(pasta, f), 'x'));
+  const cat = ['a.mp3', 'b.mp3', 'c.mp3', 'sumiu.mp3'].map(arquivo => ({ arquivo }));
+  for (let k = 0; k < 20; k++) assert.strictEqual(tr.sortearTrilha(cat, ['a.mp3', 'b.mp3'], Math.random, pasta).arquivo, 'c.mp3');
+  assert.strictEqual(tr.sortearTrilha([], [], Math.random, pasta), null);
 });
 console.log('\n' + n + ' testes da Fase 3 passaram.');

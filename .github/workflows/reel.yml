@@ -8,15 +8,15 @@ on:
         description: 'ID da pauta (ex.: J261115-1)'
         required: true
       motor:
-        description: 'Motor de voz'
+        description: 'Motor de voz (gemini tem o Kokoro de reserva)'
         type: choice
-        options: [kokoro, edge, gemini]
-        default: kokoro
+        options: [gemini, kokoro]
+        default: gemini
       voz:
-        description: 'Voz (kokoro: alex/santa/dora · edge: antonio/francisca/thalita)'
-        type: choice
-        options: [alex, santa, antonio, francisca, thalita]
-        default: alex
+        description: 'Voz (vazio = a do config.yml · gemini: Kore, Puck, Charon, Aoede, Leda · kokoro: pf_dora, pm_alex, pm_santa)'
+        type: string
+        required: false
+        default: ''
       estilo:
         description: 'Estilo (simples: uma tela por bloco · dinamico: cortes, fundo em vídeo, legenda, trilha)'
         type: choice
@@ -48,7 +48,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .kokoro
-          key: kokoro-v1.0-int8
+          key: kokoro-v1.0-completo   # modelo completo (~310 MB) desde 22/11/2026
 
       - name: Instalar o FFmpeg (a imagem do Ubuntu não traz mais)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
@@ -56,7 +56,7 @@ jobs:
       - name: Instalar dependências
         run: |
           npm ci --no-audit --no-fund || npm install --no-audit --no-fund
-          pip install --quiet kokoro-onnx soundfile edge-tts
+          pip install --quiet kokoro-onnx soundfile
       - name: Gerar o Reel
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}

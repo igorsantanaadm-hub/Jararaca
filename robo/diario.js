@@ -493,7 +493,8 @@ function rodape(p, c) {
 const semFinal = k => Object.assign({}, k, { slides: (k.slides || []).filter(x => !x.final) });
 function fecharCarrossel(k) {
   k.slides = (k.slides || []).filter(x => !x.final);
-  if (String(k.cta || '').trim()) k.slides.push({ titulo: String(k.cta).trim(), texto: '@jararacacorp', visual: 'Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.', final: true });
+  const cta = require('./cta').ctaDe(k);
+  if (cta) k.slides.push({ titulo: cta, texto: '@jararacacorp', visual: 'Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.', final: true });
 }
 const pedeFormato = p => ehReel(p) ? "o 'roteiro' (4 a 10 blocos)" : p.formato === 'carrossel' ? "os 'slides' (4 a 7 telas, sem o slide de CTA)" : "a 'manchete' e a 'nota_visual'";
 async function escrever(p, c) {
@@ -680,7 +681,7 @@ function blocoChecagem(c) {
 }
 const blocoFontes = (p, materias) => ['', '🔗 MATÉRIAS', '[0] Notícia original — ' + p.noticia.link].concat((materias || []).map(m => '[' + m.n + '] ' + (m.oficial ? '📜 OFICIAL ' : '') + m.dominio + ' — ' + m.url));
 // legenda final: fatos + ironia (da IA), depois a citação e o CTA (montados pelo código)
-const legendaFinal = k => [String(k.legenda || '').trim(), k.citacaoExibida, String(k.cta || '').trim()].filter(Boolean).join('\n\n');
+const legendaFinal = k => [String(k.legenda || '').trim(), k.citacaoExibida, require('./cta').ctaDe(k)].filter(Boolean).join('\n\n');
 // parecer (Etapa 5): ✅ conferido pelo robô · ⚠️ tem alerta · 👤 só você consegue conferir
 function checklist(p, c, k, alertas, revisao) {
   const tem = re => alertas.some(a => re.test(a));

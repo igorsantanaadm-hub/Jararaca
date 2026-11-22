@@ -1,0 +1,55 @@
+name: Jararaca Trilhas
+
+# Busca músicas em domínio público (CC0) no Openverse e acrescenta à biblioteca assets/trilhas/.
+# O Reel dinâmico sorteia uma por vídeo. Roda toda segunda às 4h17 de Brasília, ou pelo botão "Run workflow".
+on:
+  schedule:
+    - cron: '17 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jararaca-trilhas
+  cancel-in-progress: false
+
+jobs:
+  trilhas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: npm test
+      - name: Instalar o FFmpeg (corta e converte as músicas)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Buscar trilhas novas
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node robo/trilhas.js
+      - name: Salvar a biblioteca
+        if: always()
+        run: |
+          git config user.name "jararaca-robo"
+          git config user.email "jararaca-robo@users.noreply.github.com"
+          git add -A assets/trilhas 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "trilhas: $(TZ=America/Sao_Paulo date +%d/%m)"
+          for i in 1 2 3 4; do
+            git fetch origin "$GITHUB_REF_NAME"
+            if git rebase -X theirs "origin/$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then
+              echo "salvo na tentativa $i"; exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "::error::não consegui salvar a biblioteca de trilhas"
+          exit 1

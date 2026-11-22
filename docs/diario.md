@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-22 — Narração do Sabia Não?, trilhas do Openverse e CTA fixo (v8.1)
+- **[motor]** Narração portada do Sabia Não?: Gemini TTS (`gemini-3.1-flash-tts-preview`, voz Kore, instrução de tom) grava o vídeo inteiro num pedido só e o robô corta nos silêncios; Kokoro (modelo completo, `pf_dora`, 1,05) grava por **bloco** e entra sozinho se o Gemini falhar. O Telegram mostra 🎙️ voz e 🎵 trilha.
+- **[motor]** Trilhas do Openverse (`robo/trilhas.js`, workflow semanal "Jararaca Trilhas"), só CC0/domínio público. **Bug achado (vale para o Sabia Não?)**: CC0 + `category=music` sempre volta vazio — a categoria só tem Jamendo (licenças NC). Corrigido aqui buscando sem categoria e exigindo cara de música no título/tags. O catálogo do Sabia Não? está vazio por isso.
+- CTA fixo `cta_fixo: Compartilhe` (os da IA saíam estranhos): legenda, último slide do carrossel e fim do Reel (tela e fala).
+- Teste local: reserva Kokoro funcionou (21,6 s, 8 cortes, ~40 s para montar).
+
 ## 2026-11-22 — Reel dinâmico em teste (v8.0, estilo "segura mais")
 - **[motor]** `robo/reel2.js`: corte a cada frase da fala (a voz agora devolve onde cada frase começa), fundo em vídeo do Pixabay/Pexels (`robo/fundo.js`, mesmo filtro da foto), legenda com destaque amarelo, número contando, cartão final amarelo e barra de progresso no lugar do "1 / 4".
 - **[motor]** Trilha composta na hora (`ferramentas/trilha.py`: batida, baixo e fundo de tensão; whoosh nos cortes, "tum" no número) — sem direito autoral. Abaixa sozinha quando a voz fala. Trilhas próprias em `robo/trilhas/` têm preferência.

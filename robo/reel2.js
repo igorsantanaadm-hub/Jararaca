@@ -203,24 +203,28 @@ function corteEmVideo(c, i, fundo, camada, destino) {
 }
 
 // ---------------------------------------------------------------- tudo junto
-async function gerarReelDinamico(pauta, raiz, opcoesVoz) {
+async function gerarReelDinamico(pauta, raiz, opcoes) {
   const arte = require('./arte');
-  const { narrarVarios } = require('./voz');
+  const { narrarRoteiro } = require('./voz');
   const { buscarVideos } = require('./fundo');
-  const o = opcoesVoz || {};
+  const o = opcoes || {};
   const dir = path.join(raiz, 'pautas', pauta.id + '-reel');
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const k = pauta.conteudo || {};
-  const roteiro = (k.roteiro || []).filter(b => String(b.fala || '').trim());
+  const roteiro = arte.comCtaFixo(k.roteiro || []).filter(b => String(b.fala || '').trim());
   if (!roteiro.length) throw new Error('a pauta não tem roteiro para virar Reel');
   // o último bloco é o CTA: na tela final entra o CTA da pauta (ou a tela do bloco)
   const ultimo = roteiro[roteiro.length - 1];
 
   log('reel dinâmico: narrando ' + roteiro.length + ' bloco(s)');
-  const vozes = await narrarVarios(roteiro.map(b => String(b.fala).trim()), dir, o);
+  const narr = await narrarRoteiro(roteiro.map(b => String(b.fala).trim()), dir, o.cfg || {});
+  const vozes = narr.audios;
+  log('reel dinâmico: voz ' + narr.motor);
   const cortes = linhaDoTempo(roteiro, vozes);
-  cortes.filter(c => c.final).forEach(c => { c.tela = ultimo.tela || 'Compartilhe'; c.legenda = k.cta || c.legenda; c.primeiro = true; });
+  // cartão final: com CTA fixo, só ele (sem frase embaixo); sem, a tela do bloco e o CTA da IA
+  const fixo = require('./cta').ctaFixo();
+  cortes.filter(c => c.final).forEach(c => { c.tela = fixo || ultimo.tela || 'Compartilhe'; c.legenda = fixo ? '' : (k.cta || c.legenda); c.primeiro = true; });
   // o bloco final vira um corte só (cartão amarelo do CTA)
   const semFinalRepetido = cortes.filter((c, i) => !c.final || !cortes[i - 1] || !cortes[i - 1].final);
   const fimFinal = cortes[cortes.length - 1].ini + cortes[cortes.length - 1].dur;
@@ -266,8 +270,11 @@ async function gerarReelDinamico(pauta, raiz, opcoesVoz) {
   fs.writeFileSync(pedido, JSON.stringify({ pasta: dir, segundos: total, semente: Number(String(pauta.id).replace(/\D/g, '').slice(-4)) || 7,
     cortes: lista.slice(1).map(c => c.ini), numeros: lista.filter(c => c.numero).map(c => c.ini + 0.62) }));
   execFileSync('python3', [path.join(__dirname, '..', 'ferramentas', 'trilha.py'), pedido], { stdio: ['ignore', 'ignore', 'pipe'], timeout: 120000 });
-  const propria = trilhaPropria(raiz, pauta.id);
+  // trilha: sorteada da biblioteca do Openverse (domínio público); biblioteca vazia → a composta pelo robô
+  const daBiblioteca = require('./trilhas').acharTrilha();
+  const propria = daBiblioteca ? daBiblioteca.caminho : null;
   const trilha = propria || path.join(dir, 'trilha.wav');
+  log('trilha: ' + (daBiblioteca ? daBiblioteca.info.titulo + ' (' + daBiblioteca.info.licenca + ')' : 'composta pelo robô (biblioteca vazia)'));
 
   // voz: os blocos em sequência, cada um com o respiro no fim
   const entradas = []; const fv = [];
@@ -276,13 +283,13 @@ async function gerarReelDinamico(pauta, raiz, opcoesVoz) {
   const iTr = nv + 1, iFx = nv + 2;
   const filtro = fv.join(';') + ';' + vozes.map((v, i) => '[v' + i + ']').join('') + 'concat=n=' + nv + ':v=0:a=1[voz];'
     + '[voz]asplit=2[vozA][vozB];'
-    + '[' + iTr + ':a]aresample=44100,aformat=channel_layouts=stereo,' + (propria ? 'aloop=loop=-1:size=2e9,' : '') + 'atrim=0:' + total.toFixed(3) + ',volume=0.30[mus];'
+    + '[' + iTr + ':a]aresample=44100,aformat=channel_layouts=stereo,' + 'atrim=0:' + total.toFixed(3) + ',afade=t=out:st=' + Math.max(0, total - 1.5).toFixed(2) + ':d=1.5,volume=0.30[mus];'
     + '[mus][vozB]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=400[musd];'
     + '[' + iFx + ':a]aresample=44100,aformat=channel_layouts=stereo,volume=0.55[fx];'
     + '[vozA][musd][fx]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a];'
     + "[0:v]drawbox=x=0:y=0:w='iw*t/" + total.toFixed(3) + "':h=12:color=0xFEC901:t=fill[v]";
   const saidaMp4 = path.join(dir, 'reel.mp4');
-  ff(['-i', soVideo].concat(entradas, ['-i', trilha, '-i', path.join(dir, 'efeitos.wav'), '-filter_complex', filtro,
+  ff(['-i', soVideo].concat(entradas, ['-stream_loop', '-1', '-i', trilha, '-i', path.join(dir, 'efeitos.wav'), '-filter_complex', filtro,
     // teto de 5 Mbps: fundo de vídeo granulado estoura o tamanho (o Instagram recomenda ~5 Mbps e recomprime de todo jeito)
     '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-maxrate', '5M', '-bufsize', '10M', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-t', total.toFixed(3), '-movflags', '+faststart', saidaMp4]), 300);
@@ -290,18 +297,8 @@ async function gerarReelDinamico(pauta, raiz, opcoesVoz) {
   log('reel dinâmico pronto: ' + total.toFixed(1) + ' s, ' + lista.length + ' cortes, ' + mb.toFixed(1) + ' MB, fundo: '
     + (fundos.length ? (fundos[0].video ? fundos.length + ' vídeo(s)' : 'foto') : 'escuro'));
   return { arquivo: saidaMp4, segundos: total, trechos: lista.length, foto: foto ? { credito: foto.credito, url: foto.url } : null,
-    fundos: fundos.map(f => ({ credito: f.credito, pagina: f.pagina || '' })), estilo: 'dinamico' };
-}
-
-// trilhas suas (opcional): arquivos .mp3/.wav em robo/trilhas/ têm preferência sobre a composta.
-// Use só música com licença para isso (biblioteca do YouTube, Pixabay Music etc.). A escolha é fixa por pauta.
-function trilhaPropria(raiz, id) {
-  const pasta = path.join(raiz, 'robo', 'trilhas');
-  let arqs = [];
-  try { arqs = fs.readdirSync(pasta).filter(f => /\.(mp3|wav|m4a)$/i.test(f)).sort(); } catch (e) { return null; }
-  if (!arqs.length) return null;
-  const n = Number(String(id).replace(/\D/g, '').slice(-4)) || 0;
-  return path.join(pasta, arqs[n % arqs.length]);
+    fundos: fundos.map(f => ({ credito: f.credito, pagina: f.pagina || '' })), estilo: 'dinamico', voz: narr.motor,
+    trilha: daBiblioteca ? daBiblioteca.info : { titulo: 'composta pelo robô', licenca: 'própria' } };
 }
 
 module.exports = { gerarReelDinamico, linhaDoTempo, numeroDaTela, formatarContagem, legendaHtml, quadrosDoCorte };

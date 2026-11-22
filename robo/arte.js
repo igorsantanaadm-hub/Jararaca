@@ -94,12 +94,20 @@ function destacarValor(texto) {
 
 // ---- Reel 9:16 (v5.0): uma tela por trecho do roteiro, na mesma identidade.
 // A IA já escreve, por trecho, a FALA (para a voz) e a TELA (o texto grande).
+// Reel: o último bloco é o CTA. Com CTA fixo, a tela e a fala dele viram o CTA fixo ("Compartilhe.")
+function comCtaFixo(roteiro) {
+  const { ctaFixo, ctaFalado } = require('./cta');
+  if (!ctaFixo() || !roteiro.length) return roteiro;
+  const r = roteiro.map(b => Object.assign({}, b));
+  r[r.length - 1].tela = ctaFixo(); r[r.length - 1].fala = ctaFalado({});
+  return r;
+}
 function montarReel(pauta, foto) {
   const k = pauta.conteudo || {};
   const rodape = rodapeDe(pauta) + (foto && foto.credito ? ' · ' + foto.credito : '');
   const html_foto = blocoFoto(foto);
   const tarja = (pauta.pauta && pauta.pauta.tema_manual) || 'Jararaca';
-  const trechos = (k.roteiro || []).filter(t => String(t.fala || '').trim());
+  const trechos = comCtaFixo(k.roteiro || []).filter(t => String(t.fala || '').trim());
   if (!trechos.length) throw new Error('a pauta não tem roteiro para virar Reel');
   const paginas = trechos.map((t, i) => ({
     nome: 'reel-' + String(i + 1).padStart(2, '0'),
@@ -109,7 +117,7 @@ function montarReel(pauta, foto) {
       passo: (i + 1) + ' / ' + trechos.length,
       html_tela: destacarValor(t.tela || ''),
       // no último trecho a chamada entra no lugar do texto de apoio
-      legenda_fala: i === trechos.length - 1 ? (k.cta || '') : '',
+      legenda_fala: i === trechos.length - 1 && !require('./cta').ctaFixo() ? (k.cta || '') : '',
       tela_px: tamanho(String(t.tela || ''), [[16, 184], [24, 156], [34, 128], [48, 104], [9e9, 86]]) })
   }));
   return { paginas, trechos };
@@ -127,7 +135,7 @@ function montarArtes(pauta, varianteForcada, foto) {
     const f = partirFrase(gancho);
     // o slide final (final: true) é o CTA que o robô acrescenta; a lâmina de CTA já existe, então sai dos fatos.
     // A regra do texto fica para pauta antiga ou IA que escreveu o CTA como último "fato".
-    const cta = String(k.cta || '').trim().toLowerCase();
+    const cta = String(k.cta || '').trim().toLowerCase();   // o da IA: tira o slide repetido, mesmo com CTA fixo
     let slides = (k.slides || []).filter(s => !s.final && !/^manda pro amigo/i.test(String(s.titulo || '').trim())
       && !(cta && String(s.titulo || '').trim().toLowerCase() === cta));
     // o Instagram aceita 10 páginas: capa + fatos + princípio + CTA. Sobrando fato, cortam-se os do meio
@@ -143,7 +151,7 @@ function montarArtes(pauta, varianteForcada, foto) {
       num: 'Fato ' + (i + 1), titulo: s.titulo, texto: s.texto, rodape, pagina: (i + 2) + '/' + (slides.length + (comCta ? 3 : 2)) }) }));
     const principio = (String(k.principio || '').split(/(?<=[.;])\s/)[0] || k.principio || '').trim().replace(/[;,]$/, '.');
     paginas.push({ nome: String(slides.length + 2).padStart(2, '0') + '-principio', html: preencher('principio', { texto: principio }) });
-    if (comCta) paginas.push({ nome: String(slides.length + 3).padStart(2, '0') + '-cta', html: preencher('cta', { cta: k.cta || 'Manda pro amigo.', rodape }) });
+    if (comCta) paginas.push({ nome: String(slides.length + 3).padStart(2, '0') + '-cta', html: preencher('cta', { cta: require('./cta').ctaDe(k) || 'Manda pro amigo.', rodape }) });
     return { variante: 'carrossel', paginas };
   }
 
@@ -245,4 +253,4 @@ async function gerarArte(pauta, raiz, varianteForcada) {
   return { variante, arquivos, foto: foto ? { credito: foto.credito, url: foto.url } : null };
 }
 
-module.exports = { escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor };
+module.exports = { comCtaFixo, escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor };

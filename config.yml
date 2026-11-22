@@ -87,5 +87,14 @@ fontes:
   - nome: g1 Economia
     url: https://g1.globo.com/rss/g1/economia/
 reel_estilo: simples           # simples (uma tela por bloco) · dinamico (cortes por frase, fundo em vídeo, legenda, contagem, trilha)
-voz_motor: kokoro               # kokoro (modelo aberto no servidor, sem chave) · edge · gemini
-voz_nome: alex                  # kokoro: alex, santa, dora
+# Narração do Reel (igual ao Sabia Não?): o Gemini grava o vídeo inteiro num pedido só (a cota grátis de voz é pequena);
+# se ele falhar ou a cota acabar, o Kokoro (roda no servidor) grava sozinho e o vídeo sai do mesmo jeito.
+voz_motor: gemini               # gemini (mais natural) · kokoro (só o servidor)
+voz_gemini_modelo: gemini-3.1-flash-tts-preview
+voz_gemini: Kore                # outras: Puck, Charon, Aoede, Leda…
+voz_gemini_estilo: "Narre em português do Brasil, com voz animada e natural, como quem conta uma novidade para um amigo. Faça uma pausa curta entre os parágrafos."
+voz: pf_dora                    # voz do Kokoro (reserva). Outras em português: pm_alex, pm_santa
+velocidade_voz: 1.05            # velocidade do Kokoro (1.0 = normal)
+# CTA fixo (22/11/2026: os CTAs da IA saíam estranhos). Vale para a legenda, o último slide do carrossel e o fim do Reel.
+# Apague a linha (ou deixe vazio) para voltar ao CTA que a IA escreve.
+cta_fixo: Compartilhe

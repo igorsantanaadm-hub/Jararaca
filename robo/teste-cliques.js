@@ -1,5 +1,6 @@
 // Testes da Fase 2 (cliques do Telegram) — não usa internet nem gasta créditos. Rodar: npm test
 const assert = require('assert');
+require('./cta').definir('');   // os testes antigos usam o CTA da IA; o CTA fixo tem teste próprio
 const { lerCallback, aplicarAcao, diagnosticoFilaVazia, textoPronta } = require('./cliques');
 let n = 0; const t = (nome, f) => { f(); n++; console.log('✅ ' + nome); };
 
