@@ -33,7 +33,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main   # a pauta como está agora, não no momento do disparo
+          # o ramo de onde o botão foi disparado, no estado de AGORA (no main, a pauta como está agora;
+          # num ramo de teste, o código novo — antes era sempre o main, e a prévia de um ramo rodava o código velho)
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
