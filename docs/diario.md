@@ -6,6 +6,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-22 — Teste do Buffer: chave salva mascarada
+- **[motor]** O 1º teste com `BUFFER_API_KEY` falhou com "character 8226" — a chave foi copiada mascarada (••••) da tela do Buffer. Agora o robô avisa isso em português, sem chamar a API. Solução: criar chave nova e copiar o valor completo na hora.
+
 ## 2026-11-22 — Reel dinâmico ligado em produção
 - Ramo juntado ao `main` (correções de fonte/foto/volume, Reel dinâmico, voz do Gemini com Kokoro de reserva, trilhas próprias, CTA "Compartilhe") e `reel_estilo: dinamico`.
 - Achado antes de ligar: o robô de cliques não tinha `numpy`/`soundfile` (a prévia tinha, pelo workflow de teste) e os efeitos quebrariam; agora o robô instala na hora, só em rodada com Reel.

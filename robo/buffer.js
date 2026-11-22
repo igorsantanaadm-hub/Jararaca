@@ -82,6 +82,9 @@ function montarPost(canal, k, urls, permalink, video) {
 
 async function gql(query, variables) {
   if (!temBuffer()) throw new Error('falta o segredo BUFFER_API_KEY');
+  // a tela do Buffer mostra a chave mascarada (••••): colada assim, o segredo fica inválido
+  if (/[^\x21-\x7e]/.test(chave())) throw new Error('o segredo BUFFER_API_KEY tem caracteres que não são da chave (ex.: ••••, a versão mascarada da tela). '
+    + 'No Buffer, crie uma chave nova em Settings → API, copie o valor completo que aparece na hora e salve de novo no GitHub');
   const r = await fetch(API, { method: 'POST', signal: AbortSignal.timeout(60000),
     headers: { 'content-type': 'application/json', authorization: 'Bearer ' + chave() },
     body: JSON.stringify({ query, variables: variables || {} }) });

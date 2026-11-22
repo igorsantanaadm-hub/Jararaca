@@ -313,3 +313,8 @@ t2('Buffer: Reel vai como vídeo; YouTube ganha título e perde < >', () => {
   assert.ok(b.montarPost({ id: 'y', service: 'youtube' }, k, ['https://m/1.jpg'], '', false).pular, 'imagem não vai para o YouTube');
   assert.strictEqual(b.montarPost({ id: 't', service: 'tiktok' }, k, ['https://m/reel.mp4'], '', true).input.assets[0].video.url, 'https://m/reel.mp4');
 });
+t2('Buffer: chave colada mascarada (••••) vira aviso claro, sem chamar a API', async () => {
+  const b = require('./buffer'); const antes = process.env.BUFFER_API_KEY;
+  process.env.BUFFER_API_KEY = '••••••••abcd';
+  try { await assert.rejects(() => b.canais(), /mascarada/); } finally { if (antes === undefined) delete process.env.BUFFER_API_KEY; else process.env.BUFFER_API_KEY = antes; }
+});
