@@ -57,6 +57,11 @@ jobs:
         run: |
           npm ci --no-audit --no-fund || npm install --no-audit --no-fund
           pip install --quiet kokoro-onnx soundfile
+      # biblioteca vazia (o workflow de trilhas ainda não rodou): busca algumas só para esta prévia, sem salvar
+      - name: Trilhas para a prévia (Openverse)
+        continue-on-error: true
+        run: |
+          if [ "$(node -e "console.log(require('./robo/trilhas').lerCatalogo().length)")" = "0" ]; then node robo/trilhas.js; fi
       - name: Gerar o Reel
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
