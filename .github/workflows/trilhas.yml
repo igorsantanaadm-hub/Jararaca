@@ -2,9 +2,11 @@ name: Jararaca Trilhas
 
 # Busca músicas em domínio público (CC0) no Openverse e acrescenta à biblioteca assets/trilhas/.
 # O Reel dinâmico sorteia uma por vídeo. Roda toda segunda às 4h17 de Brasília, ou pelo botão "Run workflow".
+# 22/11/2026: busca automática PAUSADA (o Igor deixou o Openverse de lado por enquanto). A biblioteca usa as
+# trilhas próprias, compostas por ferramentas/compor.py. Para voltar a buscar toda semana, devolva o bloco schedule:
+#   schedule:
+#     - cron: '17 7 * * 1'
 on:
-  schedule:
-    - cron: '17 7 * * 1'
   workflow_dispatch:
 
 permissions:

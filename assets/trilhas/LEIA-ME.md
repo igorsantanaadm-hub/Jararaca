@@ -1,4 +1,11 @@
-# Trilhas de fundo do Reel (automáticas)
+# Trilhas de fundo do Reel
+
+**Hoje (22/11/2026):** a biblioteca tem 5 trilhas **próprias**, compostas por código (`ferramentas/compor.py`):
+tensão, trap, documentário, pulso e suspense. Sem direito autoral (nada é baixado). O Reel sorteia uma por vídeo,
+sem repetir as 3 últimas. Para refazer ou criar outra: `python3 ferramentas/compor.py <pasta> <estilo>`.
+A busca no Openverse (abaixo) está **pausada**; o workflow "Jararaca Trilhas" só roda pelo botão.
+
+## Openverse (pausado)
 
 Mesmo esquema do robô Sabia Não? (decisão do Igor, 22/11/2026: o robô escolhe sozinho, sem aprovar música a música).
 

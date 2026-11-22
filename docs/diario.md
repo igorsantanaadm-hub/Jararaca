@@ -6,6 +6,10 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-22 — Trilhas próprias compostas por código (v8.2)
+- **[motor]** `ferramentas/compor.py`: 5 trilhas de ~64 s em tom menor (tensão, trap, documentário, pulso, suspense) com piano de feltro, 808, cordas sintéticas, chimbal com balanço e eco — só numpy, sem direito autoral. Ficam em `assets/trilhas/` (MP3 a -18 LUFS) com o catálogo; o Reel sorteia uma.
+- Openverse/Freesound deixados de lado por decisão do Igor: busca semanal pausada (workflow só pelo botão). Recomendação anotada: Freesound direto (chave grátis) se um dia quiser música de acervo.
+
 ## 2026-11-22 — Narração do Sabia Não?, trilhas do Openverse e CTA fixo (v8.1)
 - **[motor]** Narração portada do Sabia Não?: Gemini TTS (`gemini-3.1-flash-tts-preview`, voz Kore, instrução de tom) grava o vídeo inteiro num pedido só e o robô corta nos silêncios; Kokoro (modelo completo, `pf_dora`, 1,05) grava por **bloco** e entra sozinho se o Gemini falhar. O Telegram mostra 🎙️ voz e 🎵 trilha.
 - **[motor]** Trilhas do Openverse (`robo/trilhas.js`, workflow semanal "Jararaca Trilhas"), só CC0/domínio público. **Bug achado (vale para o Sabia Não?)**: CC0 + `category=music` sempre volta vazio — a categoria só tem Jamendo (licenças NC). Corrigido aqui buscando sem categoria e exigindo cara de música no título/tags. O catálogo do Sabia Não? está vazio por isso.
