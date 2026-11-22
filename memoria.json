@@ -1,14 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Correios registram prejuízo bilionário (Correios registram prejuízo de R$ 7,5 bilhões até o terceiro trimestre) Correios registram bilionario prejuizo financeiro",
-      "ts": 1794825786371
-    },
-    {
-      "t": "Concentração de ações penais no STF (97% das ações penais que tramitam no STF estão com Alexandre de Moraes) Alexandre de Moraes concentra acoes no STF",
-      "ts": 1794825830162
-    },
-    {
       "t": "Senado aprova limite para créditos tributários (Senado aprova ajuste fiscal que limita uso de créditos tributários por empresas) Senado aprova ajuste fiscal limitando créditos tributários",
       "ts": 1794909953664
     },
@@ -47,14 +39,19 @@
     {
       "t": "Alcolumbre e a dependência fiscal de Lula (Papel de Alcolumbre na votação do ajuste fiscal amplia dependência de Lula) Papel de Alcolumbre amplia dependência de Lula",
       "ts": 1795255001595
+    },
+    {
+      "t": "Dino e imunidade parlamentar de van Hattem (Dino reacende debate sobre imunidade parlamentar no caso van Hattem) Dino debate imunidade de van Hattem",
+      "ts": 1795341287746
+    },
+    {
+      "t": "Dez pontos do ajuste fiscal do governo (Entenda em 10 pontos como funciona o ajuste fiscal proposto pelo Governo Lula) Detalhes do ajuste fiscal do governo",
+      "ts": 1795341613905
     }
   ],
   "_barradas": {
-    "caso van hattem testa terreno para radicalizacao autoritaria do stf co": 1795254735480,
-    "painel senadores ainda defendem pec que regulamenta fim da 6x1 apesar ": 1795254825352
+    "stf usa peticoes em investigacoes criminais e levanta debate sobre ata": 1795341357701
   },
-  "correios registram prejuizo de r 7 5 bilhoes ate o terceiro trimestre": 1794825786371,
-  "97 das acoes penais que tramitam no stf estao com alexandre de moraes": 1794825830162,
   "senado aprova ajuste fiscal que limita uso de creditos tributarios por": 1794909953664,
   "petrobras recebe repasse de r 1 9 bi e atinge r 18 bilhoes em subsidio": 1794910245237,
   "aneel forma maioria para recomendar caducidade da enel sp mas decisao ": 1794996334127,
@@ -64,5 +61,7 @@
   "na mira de moraes van hattem sob risco de censura": 1795169100792,
   "novo projeto de lei elaborado por deputados da bancada de apoio ao gov": 1795169218457,
   "lider do governo no congresso randolfe rodrigues apresenta projeto par": 1795254760257,
-  "papel de alcolumbre na votacao do ajuste fiscal amplia dependencia de ": 1795255001595
+  "papel de alcolumbre na votacao do ajuste fiscal amplia dependencia de ": 1795255001595,
+  "dino reacende debate sobre imunidade parlamentar no caso van hattem": 1795341287746,
+  "entenda em 10 pontos como funciona o ajuste fiscal proposto pelo gover": 1795341613905
 }

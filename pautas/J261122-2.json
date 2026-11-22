@@ -1,0 +1,185 @@
+{
+  "id": "J261122-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-22T10:00:15.793Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Dez pontos do ajuste fiscal do governo",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Entenda em 10 pontos como funciona o ajuste fiscal proposto pelo Governo Lula",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWTJMc19JQ0VWV1JmMXQyOTNiTjdfdWcyd1oxRDR0ZTBsZkJRemljNm9wQURuLW9HcUx4UDU2UG1aM1pOakdjeTFwaDF5MVBuVU9UbldvVVdHald2WHdseC1faTlBdm1oTzljRnNYdDJqVU9vMVR2dEZsREhWUlVXcmpfQk9Tb3J1VHRBWmJXSk5ZTGFWOGF0R3kzRk9hbGlybFN6Y3dobWRSNjdpZnVDOA?oc=5",
+      "data": 1795326260000,
+      "veiculo": "082noticias.com",
+      "chave": "entenda em 10 pontos como funciona o ajuste fiscal proposto pelo gover",
+      "id": 32,
+      "nota": 8,
+      "assunto": "Detalhes do ajuste fiscal do governo"
+    },
+    "tema_manual": "Gastos públicos e Orçamento"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O projeto de ajuste fiscal do governo Lula prevê reduzir despesas e ampliar a arrecadação, gerando uma economia estimada entre R$ 45,1 bilhões e R$ 56,1 bilhões em 2027 aos cofres públicos federais.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "pt.org.br"
+        ]
+      },
+      {
+        "texto": "O Projeto de Lei Complementar 299/2026 foi aprovado pelo Senado em 12 de novembro e será analisado pela Câmara dos Deputados.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "BBC",
+          "pt.org.br"
+        ]
+      },
+      {
+        "texto": "A proposta do governo amplia de 10% para 20% o corte em benefícios tributários e permite limitar o uso de créditos de um tributo federal para quitar outro em anos de contenção de despesas.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "pt.org.br"
+        ]
+      },
+      {
+        "texto": "O presidente Luiz Inácio Lula da Silva defendeu o projeto em live nas redes sociais e criticou o mercado financeiro.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "Agência Brasil"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Projeto de Lei Complementar 299/2026",
+    "consulta_oficial": "PLP 299 2026 ajuste fiscal",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Conferir a votação do PLP 299/2026 na Câmara dos Deputados.",
+    "nao_da_para_afirmar": "Explicar os 10 pontos em detalhes na pauta sem exceder o texto das fontes.",
+    "falta": "Texto final consolidado após a votação na Câmara dos Deputados.",
+    "veredito": "PASSA",
+    "motivo": "O fato central do ajuste fiscal e tramitação está confirmado por fontes oficiais e jornalísticas.",
+    "ajustes": [
+      "rebaixei \"O presidente Luiz Inácio Lula da Silva defendeu o …\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "\"O sistema financeiro não vai me ensinar a dirigir o Brasil\", diz Lula | Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-11/o-sistema-financeiro-nao-vai-me-ensinar-dirigir-o-brasil-diz-lula",
+      "data": "Sat, 21 Nov 2026 16:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "pt.org.br",
+      "titulo": "Entenda em 10 pontos como funciona o ajuste fiscal proposto pelo Governo Lula – Partido dos Trabalhadores",
+      "url": "https://pt.org.br/entenda-em-10-pontos-como-funciona-o-ajuste-fiscal-proposto-pelo-governo-lula",
+      "data": "Wed, 18 Nov 2026 20:14:22 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "bbc.com",
+      "titulo": "PLP do ajuste fiscal: O que o mercado cobra de Lula? Entenda por que proposta desagradou muita gente e divide economistas - BBC News Brasil",
+      "url": "https://www.bbc.com/portuguese/articles/cklyw32d9n7vo",
+      "data": "Tue, 17 Nov 2026 00:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "Aborda diretamente a ilusão do ajuste fiscal baseado em aumento de arrecadação e coerção tributária.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Enquanto alguns liberais aceitam ajustes focados apenas em cortes de gastos, a intervenção atual aposta no aumento da arrecadação.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos.",
+    "evitar": "defender reforma tributária ou ajuste fiscal como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O tal ajuste fiscal que só aumenta o seu imposto.",
+    "ganchos_alternativos": [
+      "Economia para quem? O governo gasta, você paga.",
+      "Ajuste fiscal: cortam na sua renda, mantêm o privilégio."
+    ],
+    "legenda": "Segundo a Agência Brasil e o pt.org.br, o Projeto de Lei Complementar 299/2026, aprovado no Senado, prevê gerar uma economia de R$ 45,1 bilhões a R$ 56,1 bilhões em 2027 combinando redução de despesas e ampliação da arrecadação. A proposta amplia de 10% para 20% o corte em benefícios tributários. Chamar aumento de arrecadação de ajuste fiscal é criatividade contábil para disfarçar a conta que sobra para quem trabalha.",
+    "cta": "Manda no grupo da família que acha que governo economiza dinheiro.",
+    "story": "Você acredita que ajuste fiscal com mais impostos funciona?",
+    "enquete": [
+      "Claro que não",
+      "Mais imposto de novo?"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados corretamente, tom e doutrina alinhados ao Manual Jararaca.",
+    "slides": [
+      {
+        "titulo": "O MILAGRE DO AJUSTE FISCAL",
+        "texto": "O Projeto de Lei Complementar 299/2026 promete economizar entre R$ 45,1 bilhões e R$ 56,1 bilhões em 2027. Mas como?",
+        "visual": "Gráfico em barras mostrando montante em destaque e cor amarela."
+      },
+      {
+        "titulo": "CORTAR GASTOS? QUASE ISSO.",
+        "texto": "A proposta aprovada pelo Senado mistura redução de despesas com a velha e boa ampliação da arrecadação.",
+        "visual": "Ícone de cifrão com sinal de interrogação."
+      },
+      {
+        "titulo": "A SUA CONTA AUMENTOU",
+        "texto": "O plano amplia de 10% para 20% o corte em benefícios tributários e restringe créditos de tributos federais.",
+        "visual": "Seta para cima indicando o peso dos tributos."
+      },
+      {
+        "titulo": "O PESO DA MÁQUINA",
+        "texto": "Enquanto o governo inventa novas regras de arrecadação, quem produz é quem paga a conta do ajuste.",
+        "visual": "Balança desequilibrada com o Estado de um lado e o cidadão do outro."
+      },
+      {
+        "titulo": "Manda no grupo da família que acha que governo economiza dinheiro.",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "citacaoExibida": "\"O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.\" — John C. Calhoun citado em Murray N. Rothbard, Governo e Mercado"
+  },
+  "telegram": {
+    "message_ids": [
+      318,
+      319
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-22T10:00:15.793Z",
+      "acao": "criado"
+    }
+  ]
+}

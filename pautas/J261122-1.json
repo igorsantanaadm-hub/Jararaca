@@ -1,0 +1,183 @@
+{
+  "id": "J261122-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-22T09:54:49.625Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Dino e imunidade parlamentar de van Hattem",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Dino reacende debate sobre imunidade parlamentar no caso van Hattem",
+      "link": "https://www.poder360.com.br/poder-justica/dino-reacende-debate-sobre-imunidade-parlamentar-no-caso-van-hattem/",
+      "data": 1795338490000,
+      "veiculo": "Poder360",
+      "chave": "dino reacende debate sobre imunidade parlamentar no caso van hattem",
+      "id": 5,
+      "nota": 8,
+      "assunto": "Dino debate imunidade de van Hattem"
+    },
+    "tema_manual": "Instituições e Estado de Direito"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O ministro Alexandre de Moraes votou para tornar o deputado federal Marcel Van Hattem réu no STF por calúnia e injúria contra o delegado da Polícia Federal Fábio Shor.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "UOL"
+        ]
+      },
+      {
+        "texto": "O voto de Moraes acompanhou o relator Flávio Dino, que defendeu que as falas de Van Hattem não possuem proteção pela imunidade parlamentar.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "UOL"
+        ]
+      },
+      {
+        "texto": "O julgamento ocorre na Primeira Turma do STF e foi levado para análise em sessão presencial após pedido de destaque.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "UOL"
+        ]
+      },
+      {
+        "texto": "A Procuradoria-Geral da República acusa Van Hattem por discursos e postagens em que criticou a atuação do delegado em investigações.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "UOL"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Julgamento de denúncia na Primeira Turma do STF",
+    "consulta_oficial": "STF Primeira Turma Marcel Van Hattem relator Flávio Dino",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Conferir o andamento do julgamento presencial no STF.",
+    "nao_da_para_afirmar": "O impacto político exato do debate sobre imunidade parlamentar além do que consta no processo.",
+    "falta": "Termo de voto e ata da sessão do STF.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a movimentação no STF envolvendo o caso está confirmado pelas fontes.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"Crítica virou crime\" → \"Denúncia no STF\" — Trata como condenação o que ainda é julgamento de denúncia para tornar réu",
+    "🪝 gancho trocado pela opção mais forte — Mostra com deboche o poder do Judiciário de decidir os limites da fala."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "gazetadopovo.com.br",
+      "titulo": "Moraes vota para tornar Marcel Van Hattem réu no STF por calúnia",
+      "url": "https://www.gazetadopovo.com.br/republica/alexandre-de-moraes-vota-para-transformar-marcel-van-hattem-em-reu-no-stf",
+      "data": "Sat, 21 Nov 2026 18:23:29 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "noticias.uol.com.br",
+      "titulo": "Moraes antecipa voto para tornar Van Hattem réu por calúnia contra delegado",
+      "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/11/21/moraes-antecipa-voto-para-tornar-van-hattem-reu-por-calunia-contra-delegado.ghtm",
+      "data": "Sun, 22 Nov 2026 09:25:45 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na defesa dos limites institucionais do poder estatal frente aos indivíduos.",
+    "principio": "O estado julga em causa própria ao monopolizar a definição de limites para a imunidade e a expressão.",
+    "divergencia": "Libertários rejeitam qualquer prerrogativa exclusiva para políticos, enquanto minarquistas exigem rigor estrito nas garantias constitucionais contra o arbítrio.",
+    "contra": "A imunidade parlamentar não pode servir de escudo para ataques pessoais a agentes públicos.",
+    "rebatida": "Dado que o estado perpetuamente julga em sua defesa, permitir que decida quem tem voz é conferir poder absoluto.",
+    "evitar": "Ataques ad hominem a ministros ou ao delegado, focando apenas no mérito da imunidade.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A toga decide quem fala.",
+    "ganchos_alternativos": [
+      "Imunidade para quem?",
+      "Crítica virou crime no Supremo."
+    ],
+    "legenda": "Segundo a Gazeta do Povo e o UOL, o ministro Alexandre de Moraes acompanhou o voto do relator Flávio Dino na Primeira Turma do STF para tornar o deputado federal Marcel Van Hattem réu por calúnia e injúria. A acusação da Procuradoria-Geral da República mira discursos e postagens do parlamentar contra um delegado da Polícia Federal.\n\nQuando o juiz define quem pode criticar o próprio sistema, a garantia de imunidade vira mera autorização temporária.",
+    "cta": "Manda pro amigo que precisa ver isso.",
+    "story": "Você acha que parlamentar deve ter imunidade total para criticar autoridades?",
+    "enquete": [
+      "Sim, é garantia essencial",
+      "Não, deve responder igual"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "Dado que o estado perpetuamente julga em sua defesa, ele conseguir desta forma chegar a decisões justas e legítimas seria 'algo milagroso'. — Murray N. Rothbard, A Anatomia do Estado",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados corretamente e conformidade total com o manual jararaca.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "A imunidade parlamentar está na mira do Supremo Tribunal Federal.",
+        "tela": "Imunidade na mira",
+        "visual": "Texto amarelo gigante em fundo preto com efeito de zoom rápido."
+      },
+      {
+        "tempo": "00:03",
+        "fala": "Segundo a Gazeta do Povo, Flávio Dino votou para afastar a proteção de um deputado.",
+        "tela": "Voto de Dino",
+        "visual": "Barra amarela destacando o nome do relator."
+      },
+      {
+        "tempo": "00:07",
+        "fala": "Alexandre de Moraes acompanhou o entendimento na Primeira Turma.",
+        "tela": "Réu no STF",
+        "visual": "Ícone de balança estilizado que surge na tela."
+      },
+      {
+        "tempo": "00:11",
+        "fala": "A Procuradoria acusa falas e postagens contra a atuação de um delegado.",
+        "tela": "Denúncia no STF",
+        "visual": "Silhueta de celular exibindo postagens com tarja preta."
+      },
+      {
+        "tempo": "00:15",
+        "fala": "O protetor decide quem pode falar e quem paga a conta.",
+        "tela": "Quem decide?",
+        "visual": "Fundo totalmente amarelo com a marca jararaca e o CTA em destaque."
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": "\"Dado que o estado perpetuamente julga em sua própria defesa, ele conseguir desta forma chegar a decisões justas e legítimas seria 'algo milagroso'.\" — Murray N. Rothbard, A Anatomia do Estado"
+  },
+  "telegram": {
+    "message_ids": [
+      316,
+      317
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-22T09:54:49.625Z",
+      "acao": "criado"
+    }
+  ]
+}
