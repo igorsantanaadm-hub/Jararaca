@@ -1,0 +1,68 @@
+name: Jararaca Especiais
+
+# Especiais fixos da semana, preparados na VÉSPERA às 20h de Brasília (23h UTC) e enviados ao Telegram para aprovação:
+#   domingo → "Explica em 30 s" (publicar segunda) · terça → "Quanto custa?" (quarta) · quinta → "O Bote da Semana" (sexta)
+# Usa só fatos já checados das pautas aprovadas/publicadas na semana. Nada é publicado sem o seu clique.
+on:
+  schedule:
+    - cron: '7 23 * * 0,2,4'
+  workflow_dispatch:
+    inputs:
+      tipo:
+        description: 'Qual especial (hoje = o do dia da semana)'
+        type: choice
+        options: [hoje, explica, quanto_custa, bote]
+        default: hoje
+      forcar:
+        description: 'Fazer de novo mesmo se já saiu nas últimas 20 h'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jararaca-diario        # mesmo grupo do diário: os dois mexem nos números das pautas do dia
+  cancel-in-progress: false
+
+jobs:
+  especial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - name: Testar as regras (se falhar, o especial não sai)
+        run: npm test
+      - name: Preparar o especial
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TIPO: ${{ github.event.inputs.tipo || 'hoje' }}
+          FORCAR: ${{ github.event.inputs.forcar }}
+        run: node robo/especiais.js "$TIPO" $([ "$FORCAR" = "true" ] && echo --forcar)
+      - name: Salvar a pauta do especial
+        if: always()
+        run: |
+          git config user.name "jararaca-robo"
+          git config user.email "jararaca-robo@users.noreply.github.com"
+          git add pautas 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "especial: pauta da semana"
+          for i in 1 2 3 4; do
+            git fetch origin main
+            if git rebase -X theirs origin/main && git push origin HEAD:main; then
+              echo "salvo na tentativa $i"; exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "::error::não consegui salvar a pauta do especial"
+          exit 1

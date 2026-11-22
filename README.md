@@ -34,6 +34,8 @@ Todo dia às 7h (horário de Brasília) o robô faz isto:
 
 ## Uso
 
+- **Especiais da semana** (workflow *Jararaca Especiais*, chegam na véspera às 20h): domingo *Explica em 30 s*, terça *Quanto custa?*, quinta *O Bote da Semana*. Usam só fatos já checados das pautas da semana; aprovação igual às outras.
+
 - **Rodar na hora:** aba **Actions** → **Jararaca Diário** → **Run workflow**.
 - **O robô não roda mais sozinho quando você publica uma alteração.** Só no horário ou pelo botão acima (assim não gasta créditos nem queima pautas à toa).
 - **Deu erro:** chega um aviso no Telegram e um e-mail do GitHub. Abra a aba Actions, clique na execução com ❌ e veja o passo que falhou. Se o passo for "Testar as regras", uma alteração no código quebrou uma regra.

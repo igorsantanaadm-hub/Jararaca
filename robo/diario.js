@@ -618,7 +618,11 @@ function travas(p, k, c) {
     const rot = k.roteiro || [];
     const seg = Math.round(rot.reduce((s, b) => s + palavras(b.fala), 0) / 2.5);
     if (!rot.length) alertas.push('roteiro vazio');
-    else if (seg < 20 || seg > 60) alertas.push('duração estimada ' + seg + 's (referência: 20–60s)');
+    else {
+      // especiais têm outra duração (Bote 60–90 s, Quanto custa? 10–20 s…): vem em p.duracao
+      const [dmin, dmax] = (p.duracao && p.duracao.length === 2) ? p.duracao : [20, 60];
+      if (seg < dmin || seg > dmax) alertas.push('duração estimada ' + seg + 's (referência: ' + dmin + '–' + dmax + 's)');
+    }
     rot.forEach(b => { if (palavras(b.tela) > 6) alertas.push('texto na tela longo: "' + b.tela + '"'); });
     if (falas.some(f => /\d/.test(String(f).replace(/\[TRECHO REAL[^\]]*\]/gi, '')))) alertas.push('fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)');
     corpo = ['🎙️ ROTEIRO (~' + seg + 's) — vídeo entregue SEM áudio; a voz é gerada a partir da fala'].concat(rot.map(b => b.tempo + ' | 🗣 ' + b.fala + ' | 📺 ' + b.tela + (b.visual ? ' | 🎨 ' + b.visual : '')));
@@ -788,7 +792,7 @@ async function reescrever(salva, instrucao, novoFormato) {
   if (!String(instrucao || '').trim()) throw new Error('instrução vazia');
   const base = salva.pauta || {};
   const p = { formato: novoFormato || salva.formato, titulo_curto: base.titulo_curto, noticia: base.noticia || {},
-    tema_manual: base.tema_manual || '', nota: base.nota };
+    tema_manual: base.tema_manual || '', nota: base.nota, duracao: base.duracao };   // duracao: especiais (Bote 60–90 s…)
   const c = salva.checagem || {};
   const k0 = salva.conteudo || {};
   const pedido = 'FORMATO: ' + p.formato + (novoFormato ? ' (o texto atual foi escrito para ' + salva.formato + ': refaça para o novo formato)' : '')
@@ -884,4 +888,6 @@ if (require.main === module) {
   });
 }
 module.exports = { emPortugues, principal, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
-  reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero };
+  reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero,
+  // usados pelos especiais (robo/especiais.js)
+  listaFatos, gemini, telegram, schemaConteudo, SISTEMA_TEXTO, salvarPauta, botoesPauta, revisar, fmtData, DIR_PAUTAS, numerosDe };

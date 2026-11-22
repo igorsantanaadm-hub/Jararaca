@@ -318,3 +318,24 @@ t2('Buffer: chave colada mascarada (••••) vira aviso claro, sem chamar a
   process.env.BUFFER_API_KEY = '••••••••abcd';
   try { await assert.rejects(() => b.canais(), /mascarada/); } finally { if (antes === undefined) delete process.env.BUFFER_API_KEY; else process.env.BUFFER_API_KEY = antes; }
 });
+t2('especiais: escolhe só o que foi aprovado/publicado na semana, sem repetir tema nem duplicar no dia', () => {
+  const e = require('./especiais');
+  const agora = Date.parse('2026-11-26T23:00:00Z');
+  const dia = n => new Date(agora - n * 86400000).toISOString();
+  const fato = t => ({ checagem: { afirmacoes: [{ texto: t, status: 'CONFIRMADO' }] } });
+  const ps = [
+    Object.assign({ id: 'J261125-1', status: 'publicado', criado: dia(1), pauta: { nota: 7 } }, fato('Custa R$ 6,2 mil por mês.')),
+    Object.assign({ id: 'J261124-1', status: 'aprovado', criado: dia(2), pauta: { nota: 9 } }, fato('O Senado aprovou o texto.')),
+    Object.assign({ id: 'J261123-1', status: 'pendente', criado: dia(3), pauta: { nota: 10 } }, fato('Nunca aprovado.')),
+    Object.assign({ id: 'J261110-1', status: 'publicado', criado: dia(16), pauta: { nota: 10 } }, fato('Velho demais.')),
+    Object.assign({ id: 'J261122-1', status: 'publicado', criado: dia(4), pauta: { nota: 8 } }, { checagem: { afirmacoes: [{ texto: 'Fonte única.', status: 'FONTE ÚNICA' }] } })];
+  assert.deepStrictEqual(e.escolherPautas(ps, 'bote', agora).map(p => p.id), ['J261125-1', 'J261124-1'], 'publicada primeiro; pendente, velha e sem fato confirmado ficam de fora');
+  assert.deepStrictEqual(e.escolherPautas(ps, 'quanto_custa', agora).map(p => p.id), ['J261125-1'], 'Quanto custa? só com número');
+  const especial = { id: 'J261119-9', especial: 'quanto_custa', criado: dia(7), fontes_pautas: ['J261125-1'], status: 'publicado' };
+  assert.deepStrictEqual(e.escolherPautas(ps.concat([especial]), 'quanto_custa', agora), [], 'tema já usado no mesmo especial não volta');
+  assert.ok(e.jaFeito([{ especial: 'bote', criado: dia(0.2) }], 'bote', agora) && !e.jaFeito([{ especial: 'bote', criado: dia(2) }], 'bote', agora));
+  assert.strictEqual(e.tipoDeHoje(new Date('2026-11-22T23:07:00Z')), 'explica', 'domingo 20h07 em Brasília');
+  assert.strictEqual(e.tipoDeHoje(new Date('2026-11-24T23:07:00Z')), 'quanto_custa');
+  assert.strictEqual(e.tipoDeHoje(new Date('2026-11-26T23:07:00Z')), 'bote');
+  assert.strictEqual(e.tipoDeHoje(new Date('2026-11-23T23:07:00Z')), null);
+});

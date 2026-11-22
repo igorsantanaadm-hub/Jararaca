@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-22 — Especiais fixos da semana (v9.0)
+- `robo/especiais.js` + workflow "Jararaca Especiais" (véspera, 20h07): domingo **Explica em 30 s** (segunda), terça **Quanto custa?** (quarta), quinta **O Bote da Semana** (sexta, 60–90 s, 3 temas). Nomes e grade escolhidos pelo Igor.
+- **[motor]** Especial = pauta de Reel comum (mesma aprovação, vídeo, publicar/agendar, Buffer). Sem pesquisa nova: só fatos CONFIRMADOS de pautas aprovadas/publicadas nos últimos 8 dias; não repete tema no mesmo especial por 3 semanas; não duplica no dia. Travas com duração própria (`duracao` na pauta).
+- Próximo: vídeo longo do YouTube (horizontal, semanal no domingo, preparado no sábado 20h). Metricool conectado nesta conversa (IG, FB, TikTok, YouTube) para ler métricas sob pedido.
+
 ## 2026-11-22 — Buffer ligado: TikTok e YouTube
 - Teste de conexão OK depois de trocar a chave (a primeira tinha sido colada mascarada): Buffer enxerga YouTube (Jararaca Corporation) e TikTok (@jararacacorp). `buffer_redes: [tiktok, youtube]`.
 - Reel publicado vai também para YouTube Shorts e TikTok no mesmo clique; imagem/carrossel vai só para o TikTok (o YouTube é pulado em silêncio, não vira aviso de erro).
