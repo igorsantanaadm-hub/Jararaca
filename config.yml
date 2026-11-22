@@ -19,7 +19,7 @@ publicar_no_facebook: true      # true = o mesmo post vai também para a Página
 # Outras redes pelo Buffer (precisa do segredo BUFFER_API_KEY). Sai junto com o Instagram, no mesmo clique.
 # Opções: threads, twitter, linkedin, bluesky, mastodon, tiktok, pinterest. Instagram e Facebook seguem pela Meta.
 # Lista vazia [] = Buffer desligado.
-buffer_redes: []
+buffer_redes: [tiktok, youtube]
 
 # Checagem
 busca_avancada: true            # busca mais completa (gasta 2 créditos da Tavily em vez de 1)

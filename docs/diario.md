@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-22 — Buffer ligado: TikTok e YouTube
+- Teste de conexão OK depois de trocar a chave (a primeira tinha sido colada mascarada): Buffer enxerga YouTube (Jararaca Corporation) e TikTok (@jararacacorp). `buffer_redes: [tiktok, youtube]`.
+- Reel publicado vai também para YouTube Shorts e TikTok no mesmo clique; imagem/carrossel vai só para o TikTok (o YouTube é pulado em silêncio, não vira aviso de erro).
+- A confirmar no 1º post real: se o TikTok aceita foto/carrossel pelo Buffer.
+
 ## 2026-11-22 — Teste do Buffer: chave salva mascarada
 - **[motor]** O 1º teste com `BUFFER_API_KEY` falhou com "character 8226" — a chave foi copiada mascarada (••••) da tela do Buffer. Agora o robô avisa isso em português, sem chamar a API. Solução: criar chave nova e copiar o valor completo na hora.
 

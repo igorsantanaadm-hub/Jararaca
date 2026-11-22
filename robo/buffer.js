@@ -124,6 +124,8 @@ async function publicarNasRedes(k, urls, permalink, cfg, video) {
   for (const c of alvo) {
     const nome = c.displayName || c.name || c.service;
     if (c.isDisconnected || c.isLocked) { res.push({ servico: c.service, nome, erro: 'canal desconectado ou bloqueado no Buffer' }); continue; }
+    // rede só de vídeo (YouTube) num post de imagem: pula em silêncio — não é erro, é o formato
+    if (!video && !(REDES[c.service] || {}).imagens && REDES[c.service]) continue;
     const m = montarPost(c, k, urls, permalink, video);
     if (m.pular) { res.push({ servico: c.service, nome, erro: m.pular }); continue; }
     try {
