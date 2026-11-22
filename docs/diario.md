@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-22 — Reel dinâmico ligado em produção
+- Ramo juntado ao `main` (correções de fonte/foto/volume, Reel dinâmico, voz do Gemini com Kokoro de reserva, trilhas próprias, CTA "Compartilhe") e `reel_estilo: dinamico`.
+- Achado antes de ligar: o robô de cliques não tinha `numpy`/`soundfile` (a prévia tinha, pelo workflow de teste) e os efeitos quebrariam; agora o robô instala na hora, só em rodada com Reel.
+- A J261121-2 (aprovada, sem vídeo) é refeita na próxima rodada de cliques, já no estilo novo.
+
 ## 2026-11-22 — Trilhas próprias compostas por código (v8.2)
 - **[motor]** `ferramentas/compor.py`: 5 trilhas de ~64 s em tom menor (tensão, trap, documentário, pulso, suspense) com piano de feltro, 808, cordas sintéticas, chimbal com balanço e eco — só numpy, sem direito autoral. Ficam em `assets/trilhas/` (MP3 a -18 LUFS) com o catálogo; o Reel sorteia uma.
 - Openverse/Freesound deixados de lado por decisão do Igor: busca semanal pausada (workflow só pelo botão). Recomendação anotada: Freesound direto (chave grátis) se um dia quiser música de acervo.

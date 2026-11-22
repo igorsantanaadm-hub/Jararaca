@@ -35,8 +35,9 @@ function prepararFerramentas(motor) {
     log('instalando o FFmpeg (só nas rodadas com Reel)');
     execFileSync('bash', ['-c', 'sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg'], { stdio: 'inherit', timeout: 300000 });
   }
-  const pacotes = motor === 'kokoro' ? ['kokoro-onnx', 'soundfile'] : motor === 'edge' ? ['edge-tts'] : [];
-  const teste = motor === 'kokoro' ? 'import kokoro_onnx, soundfile' : motor === 'edge' ? 'import edge_tts' : '';
+  // 'efeitos' = numpy + soundfile para a trilha/efeitos do Reel dinâmico (ferramentas/trilha.py)
+  const pacotes = motor === 'kokoro' ? ['kokoro-onnx', 'soundfile'] : motor === 'edge' ? ['edge-tts'] : motor === 'efeitos' ? ['numpy', 'soundfile'] : [];
+  const teste = motor === 'kokoro' ? 'import kokoro_onnx, soundfile' : motor === 'edge' ? 'import edge_tts' : motor === 'efeitos' ? 'import numpy, soundfile' : '';
   if (teste && !temComando('python3', ['-c', teste])) {
     if (!noActions) throw new Error('falta o Python com ' + pacotes.join(' e ') + ' (pip install ' + pacotes.join(' ') + ')');
     log('instalando ' + pacotes.join(', '));

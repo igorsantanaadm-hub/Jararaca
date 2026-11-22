@@ -208,6 +208,7 @@ async function gerarReelDinamico(pauta, raiz, opcoes) {
   const { narrarRoteiro } = require('./voz');
   const { buscarVideos } = require('./fundo');
   const o = opcoes || {};
+  require('./reel').prepararFerramentas('efeitos');   // numpy + soundfile para os efeitos (whoosh, tum)
   const dir = path.join(raiz, 'pautas', pauta.id + '-reel');
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
