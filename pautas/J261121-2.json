@@ -1,6 +1,6 @@
 {
   "id": "J261121-2",
-  "status": "aprovado",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-11-21T09:56:43.498Z",
   "formato": "reel_narrado",
@@ -204,6 +204,10 @@
     {
       "ts": "2026-11-22T16:08:23.519Z",
       "acao": "vídeo gerado (33 s, 8 telas, 10.2 MB)"
+    },
+    {
+      "ts": "2026-11-22T16:12:19.362Z",
+      "acao": "publicado no Instagram (17955054597048193)"
     }
   ],
   "arte": {
@@ -224,5 +228,19 @@
     },
     "gerada": "2026-11-22T16:08:23.519Z",
     "foto": null
+  },
+  "publicacao": {
+    "id": "17955054597048193",
+    "permalink": "https://www.instagram.com/reel/DgDNHlnnBng/",
+    "quando": "2026-11-22T16:12:08+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261121-2/reel.mp4"
+    ],
+    "agendada": false,
+    "facebook": {
+      "id": "2052780848774179",
+      "permalink": "https://www.facebook.com/reel/2052780848774179/",
+      "pagina": "Jararaca Corporation"
+    }
   }
 }
