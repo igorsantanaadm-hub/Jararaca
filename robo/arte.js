@@ -216,8 +216,11 @@ async function renderizar(paginas, dirSaida) {
       const corte = p.corte || CORTE;
       await page.setViewport({ width: corte.width, height: corte.height });
       await page.setContent(p.html, { waitUntil: 'domcontentloaded', timeout: 60000 });
-      // espera as fontes até 15s; sem internet, segue com a fonte reserva em vez de travar
-      await Promise.race([page.evaluate(() => document.fonts.ready), new Promise(x => setTimeout(x, 15000))]);
+      // espera as fontes até 15s; sem internet, segue com a fonte reserva em vez de travar.
+      // Pede as fontes pelo nome: o document.fonts.ready sozinho resolvia antes de o @import começar a baixar,
+      // e a 1ª página saía na fonte reserva (aconteceu na 1ª tela do Reel J261121-2).
+      await Promise.race([page.evaluate(() => Promise.all(['400 100px Anton', '400 40px Archivo', '700 40px Archivo']
+        .map(f => document.fonts.load(f))).then(() => document.fonts.ready)), new Promise(x => setTimeout(x, 15000))]);
       const arq = path.join(dirSaida, p.nome + '.png');
       await page.screenshot({ path: arq, clip: corte });
       // o PNG é o original (Telegram); o JPEG é o que o Instagram aceita publicar (v4.0).

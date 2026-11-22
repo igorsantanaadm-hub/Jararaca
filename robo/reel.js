@@ -57,7 +57,9 @@ function trechoEmVideo(imagem, audio, segundos, saida, sentido) {
 function juntar(partes, dir, saida) {
   const lista = path.join(dir, 'partes.txt');
   fs.writeFileSync(lista, partes.map(p => "file '" + path.resolve(p).replace(/'/g, "'\\''") + "'").join('\n') + '\n');
-  ff(['-f', 'concat', '-safe', '0', '-i', lista, '-c', 'copy', '-movflags', '+faststart', saida], 240);
+  // vídeo copiado; áudio nivelado em -14 LUFS, o volume dos Reels/Shorts/TikTok (a voz saía em -23, baixa demais)
+  ff(['-f', 'concat', '-safe', '0', '-i', lista, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
+    '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2', '-movflags', '+faststart', saida], 240);
 }
 
 // gera o MP4 de uma pauta de Reel. Devolve { arquivo, segundos, trechos }

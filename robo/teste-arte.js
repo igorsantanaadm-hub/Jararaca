@@ -136,6 +136,12 @@ t('foto: filtro reprova dólar e rosto posado, aprova o resto', () => {
   assert.ok(foto.fotoServe('coins stack table finance brazil'));
   assert.ok(foto.fotoServe('courthouse columns architecture'));
   assert.ok(foto.fotoServe('city center building'), '"center" não pode cair no veto de "cent"');
+  // panqueca (J261120-2 publicado, J261121-2): comida cai no veto, e a foto precisa ser do assunto da busca
+  assert.ok(!foto.fotoServe('pancakes, honey, stack', 'stack of coins dark table'));
+  assert.ok(!foto.fotoServe('books, stack, library', 'stack of coins dark table'), 'pilha de livros não é moeda');
+  assert.ok(foto.fotoServe('coin, money, finance', 'stack of coins dark table'));
+  assert.ok(foto.fotoServe('real, banknotes, brazil', 'brazilian real banknotes money'));
+  assert.ok(foto.fotoServe('court, justice, pillars', 'courthouse columns justice dark'));
 });
 t('foto: crédito curto e inteiriço — número de usuário não entra no rodapé', () => {
   const nb = s => s.replace(/ /g, ' ');   // o crédito usa espaço fixo para não partir de linha

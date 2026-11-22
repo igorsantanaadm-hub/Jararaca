@@ -196,20 +196,10 @@
     {
       "ts": "2026-11-22T04:20:28.392Z",
       "acao": "vídeo gerado (25 s, 4 telas, 3.7 MB)"
+    },
+    {
+      "ts": "2026-11-22T09:43:01.000Z",
+      "acao": "vídeo descartado na revisão (fonte reserva na 1ª tela, foto de panqueca, voz baixa) — refazer"
     }
-  ],
-  "arte": {
-    "variante": "reel",
-    "arquivos": [
-      "pautas/J261121-2-arte/reel.mp4"
-    ],
-    "segundos": 25,
-    "mb": 3.7,
-    "voz": "kokoro",
-    "gerada": "2026-11-22T04:20:28.392Z",
-    "foto": {
-      "credito": "Foto: Pixabay/Daria-Yakovleva",
-      "url": "https://pixabay.com/photos/pancakes-honey-stack-2139844/"
-    }
-  }
+  ]
 }

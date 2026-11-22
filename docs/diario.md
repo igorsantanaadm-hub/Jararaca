@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-22 — Análise do 1º Reel (J261121-2) e limpeza do GitHub
+- Três defeitos: 1ª tela na fonte reserva (o `document.fonts.ready` resolvia antes de o @import baixar; agora pede Anton/Archivo pelo nome), foto de **panqueca** em pauta de orçamento ("stack of coins" casou com "stack"; já tinha saído no post J261120-2) e voz baixa (-22,7 LUFS).
+- **[motor]** Foto: veto a comida e a foto precisa ter nas tags uma palavra do assunto da busca (não vale "stack", "dark", "table"). Áudio do Reel nivelado em -14 LUFS (`loudnorm`), o padrão de Reels/Shorts/TikTok.
+- A J261121-2 voltou para "aprovada sem vídeo": a próxima rodada de cliques refaz com as correções.
+- Repositório pequeno (28 MB, 24 MB de histórico): nada urgente a apagar. Sugestões: apagar o ramo `ccr-…` já juntado, decidir o `motor-piloto` (63 commits atrás), retenção de logs do Actions em 7–14 dias.
+
 ## 2026-11-22 — Ramo da revisão, CTA, Buffer e Reel juntado ao main; receita da indústria digital
 - **[motor]** `docs/industria-digital.md`: receita para publicar em todas as redes num clique (Meta direto + Buffer como ponte), formatos, onde está o dinheiro (vídeo), checklist de canal novo, regras por rede e lições. Feito para o Sabia Não?, o Fafito e os próximos canais.
 - Decisão: o dono nunca sobe arquivo no Buffer; o robô manda texto + URL do repo de mídia e o Buffer baixa sozinho.

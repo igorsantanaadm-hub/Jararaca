@@ -39,15 +39,24 @@ const TERMOS = [
 // tags que reprovam a foto: dinheiro e símbolo de outro país (o post é sobre o Brasil)
 // e retrato posado de gente (rosto desconhecido no fundo confunde quem lê)
 const VETO = ['dollar', 'usd', 'euro', 'cent', 'yen', 'sterling', 'america', 'usa',
-  'united states', 'washington', 'trump', 'biden', 'portrait', 'selfie', 'model'];
+  'united states', 'washington', 'trump', 'biden', 'portrait', 'selfie', 'model',
+  // comida: "stack" trouxe pilha de panquecas num post de orçamento (J261120-2, J261121-2)
+  'food', 'pancake', 'pancakes', 'breakfast', 'cake', 'dessert', 'honey', 'syrup', 'fruit', 'berries', 'meal', 'cookie', 'cookies', 'sweet'];
+// palavras da busca que não dizem o assunto: a foto precisa ter nas tags ao menos uma das OUTRAS
+const GENERICAS = new Set('of a the and dark table desk empty detail stack interior architecture building facade'.split(' '));
 
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 // a foto serve? (puro, testável) — tags/descrição da API contra a lista de veto
-function fotoServe(tags) {
+function fotoServe(tags, termo) {
   const t = norm(tags);
   const palavras = new Set(t.split(/[^a-z]+/).filter(Boolean));
-  return !VETO.some(v => (v.includes(' ') ? t.includes(v) : palavras.has(v)));
+  if (VETO.some(v => (v.includes(' ') ? t.includes(v) : palavras.has(v)))) return false;
+  // a foto tem de ser do assunto da busca: "coins" casa com "coin", "banknotes" com "banknote"
+  const nucleo = norm(termo).split(/[^a-z]+/).filter(w => w && !GENERICAS.has(w));
+  if (!nucleo.length) return true;
+  const raiz = w => w.replace(/(es|s)$/, '');
+  return nucleo.some(n => [...palavras].some(p => raiz(p) === raiz(n) || p.startsWith(raiz(n)) || raiz(n).startsWith(raiz(p)) && p.length >= 4));
 }
 
 // crédito curto: nome de autor só quando é nome mesmo (o Pixabay às vezes devolve
@@ -103,7 +112,7 @@ async function pexels(termo) {
     headers: { Authorization: process.env.PEXELS_API_KEY }, signal: AbortSignal.timeout(30000)
   });
   if (!r.ok) throw new Error('Pexels HTTP ' + r.status);
-  const foto = ((await r.json()).photos || []).find(f => fotoServe([f.alt, f.photographer].join(' ')));
+  const foto = ((await r.json()).photos || []).find(f => fotoServe([f.alt, f.photographer].join(' '), termo));
   if (!foto) return null;
   return { dataUri: await baixar(foto.src.large2x || foto.src.large),
     credito: creditoDe('Pexels', foto.photographer), url: foto.url || '' };
@@ -115,7 +124,7 @@ async function pixabay(termo) {
     signal: AbortSignal.timeout(30000)
   });
   if (!r.ok) throw new Error('Pixabay HTTP ' + r.status);
-  const foto = ((await r.json()).hits || []).find(h => fotoServe(h.tags));
+  const foto = ((await r.json()).hits || []).find(h => fotoServe(h.tags, termo));
   if (!foto) return null;
   return { dataUri: await baixar(foto.largeImageURL || foto.webformatURL),
     credito: creditoDe('Pixabay', foto.user), url: foto.pageURL || '' };
