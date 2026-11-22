@@ -200,6 +200,29 @@
     {
       "ts": "2026-11-22T09:43:01.000Z",
       "acao": "vídeo descartado na revisão (fonte reserva na 1ª tela, foto de panqueca, voz baixa) — refazer"
+    },
+    {
+      "ts": "2026-11-22T16:08:23.519Z",
+      "acao": "vídeo gerado (33 s, 8 telas, 10.2 MB)"
     }
-  ]
+  ],
+  "arte": {
+    "variante": "reel",
+    "arquivos": [
+      "pautas/J261121-2-arte/reel.mp4"
+    ],
+    "segundos": 33,
+    "mb": 10.2,
+    "voz": "Gemini (Kore)",
+    "estilo": "dinamico",
+    "trilha": {
+      "arquivo": "propria-suspense.mp3",
+      "titulo": "Suspense — tímpano, relógio e piano em meio-tom (70 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-11-22T16:08:23.519Z",
+    "foto": null
+  }
 }
