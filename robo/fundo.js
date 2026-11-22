@@ -33,8 +33,8 @@ async function pixabay(termo) {
   }));
 }
 
-async function pexels(termo) {
-  const r = await fetch('https://api.pexels.com/videos/search?query=' + encodeURIComponent(termo) + '&orientation=portrait&per_page=15', {
+async function pexels(termo, horizontal) {
+  const r = await fetch('https://api.pexels.com/videos/search?query=' + encodeURIComponent(termo) + '&orientation=' + (horizontal ? 'landscape' : 'portrait') + '&per_page=15', {
     headers: { Authorization: process.env.PEXELS_API_KEY }, signal: AbortSignal.timeout(30000) });
   if (!r.ok) throw new Error('Pexels vídeos HTTP ' + r.status);
   return ((await r.json()).videos || []).map(v => ({
@@ -45,7 +45,7 @@ async function pexels(termo) {
 }
 
 // busca até `quantos` clipes diferentes e baixa na pasta. Devolve [{ arquivo, duracao, credito }]
-async function buscarVideos(pauta, pasta, quantos = 5) {
+async function buscarVideos(pauta, pasta, quantos = 5, opcoes = {}) {
   const banco = process.env.PEXELS_API_KEY ? pexels : (process.env.PIXABAY_API_KEY ? pixabay : null);
   if (!banco) { log('fundo: sem chave do Pexels/Pixabay — o Reel usa foto'); return []; }
   fs.mkdirSync(pasta, { recursive: true });
@@ -53,7 +53,7 @@ async function buscarVideos(pauta, pasta, quantos = 5) {
   for (const termo of termosVideo(pauta)) {
     if (escolhidos.length >= quantos) break;
     let lista = [];
-    try { lista = await banco(termo); } catch (e) { log('fundo: busca falhou (' + e.message + ')'); break; }
+    try { lista = await banco(termo, opcoes.horizontal); } catch (e) { log('fundo: busca falhou (' + e.message + ')'); break; }
     // até 2 clipes por termo: variedade sem fugir do assunto
     const bons = lista.filter(v => v.arquivo && v.duracao >= 4 && !vistos.has(v.arquivo.url) && fotoServe(v.tags, termo)).slice(0, 2);
     for (const v of bons) {

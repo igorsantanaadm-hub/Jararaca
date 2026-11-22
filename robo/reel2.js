@@ -12,7 +12,11 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const log = (...a) => console.log(new Date().toISOString(), ...a);
-const L = 1080, A = 1920, FPS = 30;
+let L = 1080, A = 1920;            // vertical (Reel); o vídeo longo do YouTube troca para 1280×720
+let H = false;                      // horizontal?
+const FPS = 30;
+const escala = () => (H ? 0.62 : 1);
+function definirFormato(horizontal) { H = !!horizontal; L = H ? 1280 : 1080; A = H ? 720 : 1920; }
 const RESPIRO = 0.45;          // silêncio no fim de cada bloco (igual ao reel.js)
 const MIN_CORTE = 1.0;         // corte mais curto que isso emenda no anterior
 const ff = (args, s) => execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y'].concat(args),
@@ -100,7 +104,16 @@ html,body{background:transparent!important;margin:0}
 .final h1{font-family:'Anton';font-size:170px;line-height:.95;margin:0;text-transform:uppercase}
 .final p{font-size:58px;font-weight:700;line-height:1.3;margin:40px 0 0 0}
 .final .marca{color:#0C0C0C;margin-top:70px;font-size:44px}.final .marca img{height:64px}
-.amarelo{color:#FEC901}</style>
+.amarelo{color:#FEC901}
+${H ? `
+.topo{top:34px;left:48px;right:48px}.topo .tarja{font-size:22px;padding:7px 14px 5px 14px}
+.marca{font-size:22px;gap:8px}.marca img{height:30px}
+.fonte{top:80px;left:48px;right:48px;font-size:15px}
+.tela{left:60px;right:60px;top:140px}
+.leg{left:60px;right:60px;top:470px}
+.leg span.caixa{font-size:34px;padding:8px 14px;border-radius:8px}
+.final{padding:0 80px}.final h1{font-size:110px}.final p{font-size:36px;margin-top:24px}
+.final .marca{margin-top:40px;font-size:30px}.final .marca img{height:44px}` : ''}</style>
 <div class="q">
  <div class="topo"><span class="tarja">${esc(tarja)}</span><span class="marca"><img src="${logo('icone-amarelo.png')}">@jararacacorp</span></div>
  <div class="fonte">${esc(rodape)}</div>
@@ -143,7 +156,7 @@ function quadrosDoCorte(c, n) {
       telaTxt = esc(c.tela).replace(esc(n.token), '<span class="amarelo">' + esc(contagem) + '</span>');
     }
     const pLeg = Math.min(1, p * (c.primeiro ? 1.4 : 1));
-    out.push({ final: c.final, tela: c.tela, legenda: c.legenda, telaHtml: telaTxt, px: pxTela(c.tela),
+    out.push({ final: c.final, tela: c.tela, legenda: c.legenda, telaHtml: telaTxt, px: Math.round(pxTela(c.tela) * escala()),
       sTela: c.primeiro ? pop(pTela) : 1, oTela: c.primeiro ? Math.min(1, pTela * 3) : 1,
       legHtml: legendaHtml(c.legenda, c.tela), sLeg: 0.9 + 0.1 * saida(pLeg), yLeg: 30 * (1 - saida(pLeg)), oLeg: Math.min(1, pLeg * 2.5) });
   }
@@ -159,7 +172,9 @@ async function renderizarCamadas(cortes, pauta, rodape, pasta) {
   try {
     const page = await browser.newPage();
     await page.setViewport({ width: L, height: A });
-    await page.setContent(paginaCamada(pauta, rodape), { waitUntil: 'domcontentloaded', timeout: 60000 });
+    // espera a rede assentar (a folha de estilos do Google Fonts e os arquivos das fontes): só pedir a fonte pelo nome
+    // não bastava — antes de a folha chegar, o navegador nem sabe que a fonte existe e a capa saía na fonte reserva
+    await page.setContent(paginaCamada(pauta, rodape), { waitUntil: 'networkidle0', timeout: 20000 }).catch(() => {});
     await Promise.race([page.evaluate(() => Promise.all(['400 100px Anton', '400 40px Archivo', '700 40px Archivo']
       .map(f => document.fonts.load(f))).then(() => document.fonts.ready)), new Promise(x => setTimeout(x, 15000))]);
     for (let i = 0; i < cortes.length; i++) {
@@ -208,12 +223,14 @@ async function gerarReelDinamico(pauta, raiz, opcoes) {
   const { narrarRoteiro } = require('./voz');
   const { buscarVideos } = require('./fundo');
   const o = opcoes || {};
+  definirFormato(o.horizontal);       // vídeo longo do YouTube: 1280×720
   require('./reel').prepararFerramentas('efeitos');   // numpy + soundfile para os efeitos (whoosh, tum)
   const dir = path.join(raiz, 'pautas', pauta.id + '-reel');
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const k = pauta.conteudo || {};
   const roteiro = arte.comCtaFixo(k.roteiro || []).filter(b => String(b.fala || '').trim());
+  if (H && roteiro.length && !String(roteiro[0].capitulo || '').trim()) roteiro[0] = Object.assign({}, roteiro[0], { capitulo: 'Abertura' });   // o YouTube exige capítulo em 00:00
   if (!roteiro.length) throw new Error('a pauta não tem roteiro para virar Reel');
   // o último bloco é o CTA: na tela final entra o CTA da pauta (ou a tela do bloco)
   const ultimo = roteiro[roteiro.length - 1];
@@ -236,7 +253,7 @@ async function gerarReelDinamico(pauta, raiz, opcoes) {
   log('reel dinâmico: ' + lista.length + ' cortes em ' + total.toFixed(1) + ' s');
 
   // fundos: clipes de vídeo; sem eles, a foto; sem foto, escuro
-  let fundos = (await buscarVideos(pauta, dir, Math.min(6, lista.length))).map(v => Object.assign(v, { video: true }));
+  let fundos = (await buscarVideos(pauta, dir, Math.min(H ? 12 : 6, lista.length), { horizontal: H })).map(v => Object.assign(v, { video: true }));
   let foto = null;
   if (!fundos.length && !pauta.sem_foto) {
     try {
@@ -288,18 +305,84 @@ async function gerarReelDinamico(pauta, raiz, opcoes) {
     + '[mus][vozB]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=400[musd];'
     + '[' + iFx + ':a]aresample=44100,aformat=channel_layouts=stereo,volume=0.55[fx];'
     + '[vozA][musd][fx]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a];'
-    + "[0:v]drawbox=x=0:y=0:w='iw*t/" + total.toFixed(3) + "':h=12:color=0xFEC901:t=fill[v]";
+    + "[0:v]drawbox=x=0:y=0:w='iw*t/" + total.toFixed(3) + "':h=" + (H ? 6 : 12) + ":color=0xFEC901:t=fill[v]";
   const saidaMp4 = path.join(dir, 'reel.mp4');
   ff(['-i', soVideo].concat(entradas, ['-stream_loop', '-1', '-i', trilha, '-i', path.join(dir, 'efeitos.wav'), '-filter_complex', filtro,
     // teto de 5 Mbps: fundo de vídeo granulado estoura o tamanho (o Instagram recomenda ~5 Mbps e recomprime de todo jeito)
-    '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-maxrate', '5M', '-bufsize', '10M', '-pix_fmt', 'yuv420p',
-    '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-t', total.toFixed(3), '-movflags', '+faststart', saidaMp4]), 300);
+    // vídeo longo: 720p a até 1,2 Mbps (~50 MB em 8 min) — cabe no repositório de mídia e o YouTube recomprime
+    '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', H ? '26' : '22', '-maxrate', H ? '1200k' : '5M', '-bufsize', H ? '2400k' : '10M', '-pix_fmt', 'yuv420p',
+    '-c:a', 'aac', '-b:a', H ? '128k' : '160k', '-ar', '44100', '-t', total.toFixed(3), '-movflags', '+faststart', saidaMp4]), H ? 1200 : 300);
   const mb = fs.statSync(saidaMp4).size / 1048576;
   log('reel dinâmico pronto: ' + total.toFixed(1) + ' s, ' + lista.length + ' cortes, ' + mb.toFixed(1) + ' MB, fundo: '
     + (fundos.length ? (fundos[0].video ? fundos.length + ' vídeo(s)' : 'foto') : 'escuro'));
-  return { arquivo: saidaMp4, segundos: total, trechos: lista.length, foto: foto ? { credito: foto.credito, url: foto.url } : null,
+  // capítulos (vídeo longo): o 1º corte de cada bloco que abre capítulo → "00:00 Abertura" na descrição
+  const capitulos = capitulosDe(roteiro, lista);
+  const capa = H ? await desenharCapa(k, fundos, dir) : null;
+  return { arquivo: saidaMp4, segundos: total, trechos: lista.length, capitulos, capa, foto: foto ? { credito: foto.credito, url: foto.url } : null,
     fundos: fundos.map(f => ({ credito: f.credito, pagina: f.pagina || '' })), estilo: 'dinamico', voz: narr.motor,
     trilha: daBiblioteca ? daBiblioteca.info : { titulo: 'composta pelo robô', licenca: 'própria' } };
 }
 
-module.exports = { gerarReelDinamico, linhaDoTempo, numeroDaTela, formatarContagem, legendaHtml, quadrosDoCorte };
+// capítulos a partir dos cortes (puro, testável)
+function capitulosDe(roteiro, cortes) {
+  const out = [];
+  roteiro.forEach((b, i) => {
+    const titulo = String(b.capitulo || '').trim();
+    const c = cortes.find(x => x.bloco === i);
+    if (titulo && c) out.push({ ini: c.ini, titulo });
+  });
+  return out;
+}
+// "00:00 Abertura" … (puro, testável). O YouTube só ativa capítulos com 3 ou mais, o 1º em 00:00 e cada um com 10 s ou mais.
+function marcadores(capitulos) {
+  const fmt = s => { s = Math.floor(s); const m = Math.floor(s / 60); return String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+  const ok = [];
+  for (const c of capitulos) if (!ok.length || c.ini - ok[ok.length - 1].ini >= 10) ok.push(c);
+  if (ok.length) ok[0] = Object.assign({}, ok[0], { ini: 0 });
+  return ok.length >= 3 ? ok.map(c => fmt(c.ini) + ' ' + c.titulo).join('\n') : '';
+}
+
+// capa do YouTube (1280×720): um quadro do fundo, escurecido, com o texto da capa em letra grande
+async function desenharCapa(k, fundos, dir) {
+  const quadro = path.join(dir, 'capa-fundo.jpg');
+  try {
+    const f = fundos.find(x => x.video);
+    if (f) ff(['-ss', '2', '-i', f.arquivo, '-frames:v', '1', '-vf', 'scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,hue=s=0', quadro], 60);
+  } catch (e) { /* sem quadro: fundo escuro */ }
+  const fundo = fs.existsSync(quadro) ? 'data:image/jpeg;base64,' + fs.readFileSync(quadro).toString('base64') : '';
+  const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'templates', 'img', 'icone-amarelo.png')).toString('base64');
+  const BASE = fs.readFileSync(path.join(__dirname, 'templates', 'base.css'), 'utf8');
+  const texto = String(k.texto_capa || k.gancho || '').trim();
+  const px = texto.length <= 14 ? 150 : texto.length <= 24 ? 120 : 96;
+  const html = '<!doctype html><meta charset="utf-8"><style>' + BASE + `
+html,body{margin:0}.c{position:relative;width:1280px;height:720px;overflow:hidden;background:#0C0C0C center/cover no-repeat ${fundo ? "url('" + fundo + "')" : ''}}
+.v{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,12,12,.95) 0%,rgba(12,12,12,.75) 55%,rgba(12,12,12,.35) 100%)}
+.t{position:absolute;left:64px;right:300px;top:50%;transform:translateY(-50%);font-family:'Anton';font-size:${px}px;line-height:.95;color:#fff;text-transform:uppercase}
+.t span{color:#FEC901}.b{position:absolute;left:0;top:0;bottom:0;width:22px;background:#FEC901}
+.m{position:absolute;right:48px;bottom:40px;display:flex;align-items:center;gap:12px;font-family:'Anton';font-size:34px;color:#FEC901}.m img{height:52px}</style>
+<div class="c"><div class="v"></div><div class="b"></div><div class="t">${destacarCapa(texto)}</div><div class="m"><img src="${logo}">@jararacacorp</div></div>`;
+  const puppeteer = require('puppeteer-core');
+  const chrome = process.env.CHROME_PATH || ['/usr/bin/google-chrome', '/usr/bin/chromium-browser', '/usr/bin/chromium'].find(p => fs.existsSync(p));
+  const browser = await puppeteer.launch({ executablePath: chrome, args: ['--no-sandbox', '--force-color-profile=srgb'] });
+  const destino = path.join(dir, 'capa.jpg');
+  try {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1280, height: 720 });
+    // espera a rede assentar (a folha de estilos do Google Fonts e os arquivos das fontes): só pedir a fonte pelo nome
+    // não bastava — antes de a folha chegar, o navegador nem sabe que a fonte existe e a capa saía na fonte reserva
+    await page.setContent(html, { waitUntil: 'networkidle0', timeout: 20000 }).catch(() => {});
+    await Promise.race([page.evaluate(() => document.fonts.load('400 100px Anton').then(() => document.fonts.ready)), new Promise(x => setTimeout(x, 15000))]);
+    await page.screenshot({ path: destino, type: 'jpeg', quality: 90, clip: { x: 0, y: 0, width: 1280, height: 720 } });
+  } finally { await browser.close(); }
+  return destino;
+}
+// na capa, o número (ou a última palavra) sai em amarelo
+function destacarCapa(texto) {
+  const t = esc(texto);
+  const m = t.match(/R\$\s?[\d.,]+(?:\s?(?:mil|mi|bi|tri)\w*)?|\d[\d.,]*\s?%?/i);
+  if (m) return t.replace(m[0], '<span>' + m[0] + '</span>');
+  const p = t.split(' '); if (p.length > 1) p[p.length - 1] = '<span>' + p[p.length - 1] + '</span>';
+  return p.join(' ');
+}
+
+module.exports = { capitulosDe, marcadores, destacarCapa, gerarReelDinamico, linhaDoTempo, numeroDaTela, formatarContagem, legendaHtml, quadrosDoCorte };

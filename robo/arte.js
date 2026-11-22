@@ -223,7 +223,9 @@ async function renderizar(paginas, dirSaida) {
       // o Reel é 1080×1920; o resto do perfil é 1080×1350
       const corte = p.corte || CORTE;
       await page.setViewport({ width: corte.width, height: corte.height });
-      await page.setContent(p.html, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      // espera a rede assentar (a folha de estilos do Google Fonts e os arquivos das fontes): só pedir a fonte pelo nome
+      // não bastava — antes de a folha chegar, o navegador nem sabe que a fonte existe e a capa saía na fonte reserva
+      await page.setContent(p.html, { waitUntil: 'networkidle0', timeout: 20000 }).catch(() => {});
       // espera as fontes até 15s; sem internet, segue com a fonte reserva em vez de travar.
       // Pede as fontes pelo nome: o document.fonts.ready sozinho resolvia antes de o @import começar a baixar,
       // e a 1ª página saía na fonte reserva (aconteceu na 1ª tela do Reel J261121-2).

@@ -166,7 +166,7 @@ const textoPronta = (id, legenda) => ('📤 ' + id + ' — publicar no Instagram
 // a pauta sai sem o slide de CTA? A escolha da pauta vale; sem escolha, vale o config.yml (slide_cta: false)
 const semCta = p => p.sem_cta != null ? !!p.sem_cta : config().slide_cta === false;
 // Reel narrado vira vídeo; o Reel com trecho real depende de você encaixar o trecho, então não é montado aqui
-const ehVideo = p => p.formato === 'reel_narrado';
+const ehVideo = p => p.formato === 'reel_narrado' || p.formato === 'youtube_longo';
 const aprovada = p => p.status === 'aprovado' || p.status === 'aprovado_com_alertas';
 const fechada = p => aprovada(p) || p.status === 'descartado' || p.status === 'publicado';
 
@@ -280,6 +280,7 @@ async function arteAtrasada() {
 // e grava o resultado na pauta. Só é chamada por um clique do dono ou por um
 // agendamento que ele mesmo marcou.
 async function publicarPauta(pauta, agendada) {
+  if (pauta.formato === 'youtube_longo') return publicarLongo(pauta, agendada);
   const dono = String(segredo('TELEGRAM_CHAT_ID'));
   try {
     const { hospedarArtes } = require('./hospedar');
@@ -439,6 +440,7 @@ async function videoDaPauta(pauta) {
   const { gerarReel, opcoesDoConfig } = require('./reel');
   const cfg = config();
   const r = await gerarReel(pauta, RAIZ, opcoesDoConfig(cfg));
+  if (pauta.formato === 'youtube_longo') return longoPronto(pauta, r);
   const dir = path.join(DIR_PAUTAS, pauta.id + '-arte');
   fs.mkdirSync(dir, { recursive: true });
   const destino = path.join(dir, 'reel.mp4');
@@ -649,6 +651,77 @@ async function confirmar() {
   if (!conf || !conf.ok) throw new Error('pautas salvas, mas ' + fonte + ' não aceitou a confirmação: os cliques voltam na próxima rodada');
   try { fs.unlinkSync(ARQ_CONFIRMAR); } catch (e) { /* já confirmado */ }
   log('cliques confirmados até ' + ate + '.');
+}
+
+// ------------------------------------------------------------------ vídeo longo do YouTube (v9.1)
+// O MP4 (~50 MB) não vai para o repositório nem inteiro para o Telegram: sobe direto para o repositório público de
+// mídia (é dali que o Buffer/YouTube busca) e no Telegram chega uma prévia leve em 480p. A capa fica na pasta da arte.
+function descricaoYoutube(pauta) {
+  const { marcadores } = require('./reel2');
+  const k = pauta.conteudo || {};
+  const veiculos = [...new Set(((pauta.checagem || {}).afirmacoes || []).flatMap(a => a.veiculos || []))].slice(0, 8);
+  const caps = marcadores((pauta.arte || {}).capitulos || []);
+  return [String(k.legenda || '').trim(), caps ? 'Capítulos:\n' + caps : '', veiculos.length ? 'Fontes: ' + veiculos.join(', ') + '.' : '',
+    'Instagram: @jararacacorp', require('./cta').ctaDe(k)].filter(Boolean).join('\n\n');
+}
+
+async function longoPronto(pauta, r) {
+  const { subir } = require('./hospedar');
+  const dono = String(segredo('TELEGRAM_CHAT_ID'));
+  const dir = path.join(DIR_PAUTAS, pauta.id + '-arte');
+  fs.mkdirSync(dir, { recursive: true });
+  const mb = fs.statSync(r.arquivo).size / 1048576;
+  const url = await subir(r.arquivo, 'posts/' + pauta.id + '/longo.mp4');
+  let capa = null;
+  if (r.capa && fs.existsSync(r.capa)) { capa = path.join(dir, 'capa.jpg'); fs.copyFileSync(r.capa, capa); }
+  pauta.arte = { variante: 'youtube', video_url: url, arquivos: capa ? [path.relative(RAIZ, capa)] : [], segundos: Math.round(r.segundos),
+    mb: Math.round(mb * 10) / 10, capitulos: r.capitulos || [], voz: r.voz || '', trilha: r.trilha && r.trilha.arquivo ? r.trilha : null, gerada: new Date().toISOString() };
+  delete pauta.falhas_arte;
+  pauta.historico.push({ ts: new Date().toISOString(), acao: 'vídeo longo gerado (' + Math.round(r.segundos) + ' s, ' + mb.toFixed(0) + ' MB)' });
+  salvarPauta(pauta);
+  // prévia leve para o Telegram (o bot só envia até 50 MB)
+  const previa = r.arquivo.replace(/\.mp4$/, '-previa.mp4');
+  require('child_process').execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', r.arquivo, '-vf', 'scale=854:480', '-c:v', 'libx264', '-preset', 'veryfast',
+    '-crf', '32', '-maxrate', '600k', '-bufsize', '1200k', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', previa], { timeout: 900000 });
+  const min = Math.floor(r.segundos / 60) + 'min' + String(Math.round(r.segundos % 60)).padStart(2, '0');
+  if (capa) await tgFotos(pauta.id + ' · capa do YouTube', [capa]);
+  if (fs.statSync(previa).size < 49 * 1048576) {
+    const form = new FormData();
+    form.append('chat_id', dono); form.append('supports_streaming', 'true');
+    form.append('caption', pauta.id + ' · vídeo longo pronto (' + min + ') — prévia em 480p; no YouTube sai em 720p\n🎙️ ' + (r.voz || '?') + (r.trilha ? ' · 🎵 ' + r.trilha.titulo : ''));
+    form.append('video', new Blob([fs.readFileSync(previa)], { type: 'video/mp4' }), 'previa.mp4');
+    await tgForm('sendVideo', form);
+  } else await tg('sendMessage', { chat_id: dono, text: pauta.id + ' · vídeo longo pronto (' + min + '). Prévia grande demais para o Telegram: ' + url });
+  const k = pauta.conteudo || {};
+  await tg('sendMessage', { chat_id: dono, reply_markup: PRONTA(pauta.id), link_preview_options: { is_disabled: true },
+    text: ('▶️ ' + pauta.id + ' — publicar no YouTube?\n\nTÍTULO: ' + (k.titulo_youtube || k.gancho) + '\n\nDESCRIÇÃO:\n' + descricaoYoutube(pauta)).slice(0, 4000) });
+}
+
+async function publicarLongo(pauta, agendada) {
+  const dono = String(segredo('TELEGRAM_CHAT_ID'));
+  try {
+    // à prova de repetição: se uma tentativa anterior chegou a mandar para o Buffer, não manda de novo sozinho
+    if (pauta.publicando) throw Object.assign(new Error('uma tentativa anterior pode ter chegado ao YouTube — confira o canal; se não estiver lá, apague o campo "publicando" da pauta e tente de novo'), { manter: true });
+    const { subir } = require('./hospedar');
+    const capaLocal = ((pauta.arte || {}).arquivos || [])[0];
+    const capaUrl = capaLocal && fs.existsSync(path.join(RAIZ, capaLocal)) ? await subir(path.join(RAIZ, capaLocal), 'posts/' + pauta.id + '/capa.jpg') : null;
+    const k = pauta.conteudo || {};
+    pauta.publicando = new Date().toISOString(); salvarPauta(pauta);
+    const r = await require('./buffer').publicarNoYoutube({ url: pauta.arte.video_url, titulo: k.titulo_youtube || k.gancho, descricao: descricaoYoutube(pauta), capaUrl });
+    pauta.status = 'publicado';
+    pauta.publicacao = { youtube: r, video: pauta.arte.video_url, quando: new Date().toISOString(), agendada: !!agendada };
+    delete pauta.agendado; delete pauta.publicando; delete pauta.falhas_publicacao;
+    pauta.historico.push({ ts: new Date().toISOString(), acao: 'enviado ao YouTube pelo Buffer (' + r.id + ')' });
+    salvarPauta(pauta);
+    await avisarAgenda(pauta.id, null);
+    await tg('sendMessage', { chat_id: dono, text: '▶️ ' + pauta.id + ' enviado ao YouTube (' + r.canal + ') pelo Buffer. O vídeo leva alguns minutos para aparecer no canal.' });
+  } catch (e) {
+    if (!e.manter) delete pauta.publicando;
+    pauta.falhas_publicacao = (pauta.falhas_publicacao || 0) + 1;
+    pauta.historico.push({ ts: new Date().toISOString(), acao: 'falha ao publicar no YouTube: ' + e.message });
+    salvarPauta(pauta);
+    await tg('sendMessage', { chat_id: dono, text: '⚠️ ' + pauta.id + ': não consegui mandar ao YouTube (' + String(e.message).slice(0, 250) + ').', reply_markup: PRONTA(pauta.id) });
+  }
 }
 
 // resposta ao "🕗 horário para J…": entende o texto, confere a pauta e agenda

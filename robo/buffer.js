@@ -137,4 +137,17 @@ async function publicarNasRedes(k, urls, permalink, cfg, video) {
   return res;
 }
 
-module.exports = { publicarNasRedes, canais, montarPost, textoParaRede, redesEscolhidas, temBuffer, cortar, REDES, CRIAR };
+// vídeo longo (v9.1): só no canal do YouTube, com título, descrição (capítulos e fontes) e capa
+async function publicarNoYoutube({ url, titulo, descricao, capaUrl }) {
+  const yt = (await canais()).find(c => c.service === 'youtube' && !c.isDisconnected && !c.isLocked);
+  if (!yt) throw new Error('nenhum canal do YouTube conectado no Buffer');
+  const input = { channelId: yt.id, text: cortar(semSinais(descricao), 4900), schedulingType: 'automatic', mode: 'shareNow',
+    assets: [{ video: Object.assign({ url }, capaUrl ? { thumbnailUrl: capaUrl } : {}) }],
+    // categoria 25 = Notícias e política
+    metadata: { youtube: { title: cortar(semSinais(titulo), 100), privacy: 'public', madeForKids: false, notifySubscribers: true, categoryId: '25' } } };
+  const r = (await gql(CRIAR, { input })).createPost || {};
+  if (!(r.post && r.post.id)) throw new Error(r.message || 'o Buffer não devolveu o post do YouTube');
+  return { id: r.post.id, canal: yt.displayName || yt.name };
+}
+
+module.exports = { publicarNoYoutube, publicarNasRedes, canais, montarPost, textoParaRede, redesEscolhidas, temBuffer, cortar, REDES, CRIAR };

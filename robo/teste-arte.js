@@ -255,4 +255,15 @@ t('trilhas (Openverse): só domínio público, com cara de música, sem voz nem 
   for (let k = 0; k < 20; k++) assert.strictEqual(tr.sortearTrilha(cat, ['a.mp3', 'b.mp3'], Math.random, pasta).arquivo, 'c.mp3');
   assert.strictEqual(tr.sortearTrilha([], [], Math.random, pasta), null);
 });
+t('vídeo longo: capítulos com horário (1º em 00:00, 3 ou mais, 10 s ou mais cada) e capa com o número em amarelo', () => {
+  const r2 = require('./reel2');
+  const roteiro = [{ capitulo: 'Abertura' }, {}, { capitulo: 'Tema 1' }, { capitulo: 'Curto' }, { capitulo: 'Tema 2' }, { capitulo: 'Fechamento' }];
+  const cortes = [{ bloco: 0, ini: 0.4 }, { bloco: 1, ini: 20 }, { bloco: 2, ini: 45 }, { bloco: 3, ini: 50 }, { bloco: 4, ini: 130.6 }, { bloco: 5, ini: 300 }];
+  const caps = r2.capitulosDe(roteiro, cortes);
+  assert.deepStrictEqual(caps.map(c => c.titulo), ['Abertura', 'Tema 1', 'Curto', 'Tema 2', 'Fechamento']);
+  assert.strictEqual(r2.marcadores(caps), '00:00 Abertura\n00:45 Tema 1\n02:10 Tema 2\n05:00 Fechamento', 'o "Curto" (5 s) sai');
+  assert.strictEqual(r2.marcadores(caps.slice(0, 2)), '', 'menos de 3 capítulos: o YouTube não ativa, então nem lista');
+  assert.ok(/<span>R\$ 6,2 MIL<\/span> POR JUIZ/.test(r2.destacarCapa('R$ 6,2 MIL POR JUIZ')));
+  assert.ok(/QUEM <span>PAGOU<\/span>/.test(r2.destacarCapa('QUEM PAGOU')));
+});
 console.log('\n' + n + ' testes da Fase 3 passaram.');

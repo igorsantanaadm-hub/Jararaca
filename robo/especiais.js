@@ -4,6 +4,7 @@
 //   · domingo 20h  → "Explica em 30 s" (publicar na segunda)
 //   · terça 20h    → "Quanto custa?"   (publicar na quarta)
 //   · quinta 20h   → "O Bote da Semana" (publicar na sexta)
+//   · sábado 20h   → vídeo longo do YouTube, horizontal, 5–10 min com capítulos (publicar no domingo, só no YouTube)
 // NÃO há pesquisa nova: o roteiro usa só os FATOS JÁ CHECADOS das pautas da semana que você aprovou ou publicou,
 // com as mesmas fontes. As travas de sempre conferem números, citações e palavras proibidas.
 const fs = require('fs');
@@ -31,6 +32,18 @@ const TIPOS = {
       + '(2) tela = quem paga ou o que significa, fala = uma comparação simples SÓ com dados dos fatos, com a ironia de sempre; '
       + '(3) o CTA. O gancho é a pergunta "Quanto custa…?" com o assunto.'
   },
+  youtube: {
+    nome: 'Jararaca no YouTube', emoji: '▶️', publicar: 'domingo (só no YouTube)', temas: 5, escolhe: 5, formato: 'youtube_longo', duracao: [240, 660],
+    instrucao: 'ESPECIAL "VÍDEO LONGO DO YOUTUBE" — vídeo HORIZONTAL de 5 a 8 minutos (750 a 1200 palavras de fala no total) que '
+      + 'aprofunda os temas abaixo, NA ORDEM dada. Estrutura em CAPÍTULOS: no 1º bloco de cada capítulo, preencha "capitulo" com o '
+      + 'título curto dele (até 40 caracteres); nos outros blocos do capítulo, deixe "capitulo" vazio. Capítulos: "Abertura" (o '
+      + 'gancho da semana, 2 a 3 blocos), um capítulo por tema (4 a 8 blocos cada: o que aconteceu, os números, quem paga, o que diz '
+      + 'cada lado quando estiver nos fatos, o princípio liberal aplicado ao caso), e "Fechamento" (o que une os temas e o CTA). '
+      + 'Cada bloco com 2 a 4 frases curtas. Sem pressa de Reel: explique o contexto, mas sem enrolar. '
+      + '"titulo_youtube": até 70 caracteres, forte, sem caixa alta inteira, sem < nem >. "texto_capa": até 5 palavras para a capa '
+      + '(números em algarismos). A "legenda" vira a descrição do vídeo: 2 a 3 parágrafos resumindo, sem hashtags em excesso. '
+      + 'Use fonte_id = o ID do 1º tema.'
+  },
   bote: {
     nome: 'O Bote da Semana', emoji: '🐍', publicar: 'sexta', temas: 3, escolhe: 3, duracao: [55, 95],
     instrucao: 'ESPECIAL "O BOTE DA SEMANA" — o resumo da semana em 60 a 90 segundos (150 a 230 palavras de fala) com os temas '
@@ -40,7 +53,7 @@ const TIPOS = {
   }
 };
 // dia da semana (Brasília) em que cada especial é preparado: domingo=0 … sábado=6
-const DIA_PREPARO = { 0: 'explica', 2: 'quanto_custa', 4: 'bote' };
+const DIA_PREPARO = { 0: 'explica', 2: 'quanto_custa', 4: 'bote', 6: 'youtube' };
 
 const lerJson = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return null; } };
 function todasPautas() {
@@ -81,7 +94,7 @@ async function prepararEspecial(tipo, opcoes = {}) {
   const pautas = todasPautas();
   if (!opcoes.forcar && jaFeito(pautas, tipo)) { log(t.nome + ': já preparado nas últimas 20 h — nada a fazer'); return null; }
   const candidatas = escolherPautas(pautas, tipo);
-  if (candidatas.length < (tipo === 'bote' ? 2 : 1)) {
+  if (candidatas.length < (t.temas > 1 ? 2 : 1)) {
     await d.telegram(t.emoji + ' ' + t.nome + ': não preparei desta vez — a semana não tem pautas aprovadas ou publicadas suficientes'
       + (t.exigeNumero ? ' com um número checado' : '') + '.');
     return null;
@@ -89,12 +102,12 @@ async function prepararEspecial(tipo, opcoes = {}) {
   // a IA recebe só os fatos checados de cada pauta
   const blocoPauta = p => '[' + p.id + '] ' + ((p.pauta || {}).titulo_curto || '') + ' — ' + (((p.pauta || {}).noticia || {}).titulo || '')
     + '\nFATOS CHECADOS:\n' + d.listaFatos(Object.assign({ afirmacoes: [] }, p.checagem));
-  const p = { formato: 'reel_narrado', duracao: t.duracao, titulo_curto: t.nome, tema_manual: '', nota: 10,
+  const p = { formato: t.formato || 'reel_narrado', duracao: t.duracao, titulo_curto: t.nome, tema_manual: '', nota: 10,
     noticia: { titulo: t.nome + ' — ' + candidatas.map(c => (c.pauta || {}).titulo_curto).join(' · '),
       veiculo: 'pautas ' + candidatas.map(c => c.id).join(', '), data: Date.now(), link: candidatas.map(c => (c.publicacao || {}).permalink || c.id).join(' ') } };
   const schema = d.schemaConteudo(p);
   schema.properties.fonte_id = { type: 'STRING' }; schema.required.push('fonte_id');
-  const pedido = 'HOJE: ' + d.fmtData(new Date(), { day: '2-digit', month: '2-digit', year: 'numeric' }) + '\nFORMATO: reel_narrado\n\n' + t.instrucao
+  const pedido = 'HOJE: ' + d.fmtData(new Date(), { day: '2-digit', month: '2-digit', year: 'numeric' }) + '\nFORMATO: ' + p.formato + '\n\n' + t.instrucao
     + '\n\nRegras que o especial não revoga: nenhum número, data, nome ou fato fora dos FATOS CHECADOS abaixo; números em algarismos na '
     + 'tela e por extenso na fala; nada de imputar crime. Na legenda, cite os veículos dos fatos.\n\nTEMAS DA SEMANA:\n\n'
     + candidatas.map(blocoPauta).join('\n\n');
@@ -111,7 +124,8 @@ async function prepararEspecial(tipo, opcoes = {}) {
   const id = prefixo + '-' + d.proximoNumero(fs.existsSync(DIR) ? fs.readdirSync(DIR) : [], prefixo);
   const msg = [t.emoji + ' ' + t.nome.toUpperCase() + ' · para publicar na ' + t.publicar, 'ID: ' + id,
     'Temas: ' + fontes.map(f => '\n• ' + (f.pauta || {}).titulo_curto + ' (' + f.id + (f.publicacao && f.publicacao.permalink ? ', ' + f.publicacao.permalink : '') + ')').join(''),
-    '', '🪝 Gancho: ' + k.gancho, ''].concat(corpo, [
+    '', '🪝 Gancho: ' + k.gancho].concat(k.titulo_youtube ? ['▶️ Título: ' + k.titulo_youtube, '🖼️ Capa: ' + (k.texto_capa || '—')] : [],
+    (k.roteiro || []).some(b => b.capitulo) ? ['📑 Capítulos: ' + k.roteiro.filter(b => b.capitulo).map(b => b.capitulo).join(' · ')] : [], ['']).concat(corpo, [
     '', '✍️ LEGENDA:', d.legendaFinal(k),
     '', '🧐 REVISOR:' + (revisao.length ? '\n' + revisao.join('\n') : ' ✅ nada a corrigir'),
     '🛡️ TRAVAS: ' + (alertas.length ? '⚠️ ' + alertas.join(' | ') : '✅ nenhum alerta'),

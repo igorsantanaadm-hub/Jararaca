@@ -444,7 +444,8 @@ const listaFatos = c => c.afirmacoes.map(a => '- [' + a.status + '] ' + String(a
   + (c.ato_oficial ? '\nAto oficial: ' + c.ato_oficial : '')
   + (c.status_atual ? '\nStatus atual da medida: ' + c.status_atual : '')
   + (c.envolve_politico ? '\nLado A: ' + c.lado_a + '\nLado B: ' + c.lado_b : '');
-const ehReel = p => p.formato === 'reel_trecho' || p.formato === 'reel_narrado';
+// youtube_longo (v9.1): o vídeo longo horizontal do domingo segue as mesmas regras de roteiro do Reel
+const ehReel = p => p.formato === 'reel_trecho' || p.formato === 'reel_narrado' || p.formato === 'youtube_longo';
 const INCOERENCIA = ['não se aplica', 'discurso x prática', 'meios x fins', 'contradição doutrinária'];
 function schemaConteudo(p) {
   const schema = { type: 'OBJECT', properties: {
@@ -463,6 +464,13 @@ function schemaConteudo(p) {
   }, required: ['linha', 'linha_motivo', 'principio', 'divergencia', 'contra', 'rebatida', 'evitar', 'incoerencia_tipo', 'gancho', 'ganchos_alternativos',
     'legenda', 'cta', 'story', 'enquete', 'citacao_tipo', 'citacao', 'veredito', 'veredito_motivo'] };
   if (ehReel(p)) { schema.required.push('roteiro'); schema.properties.roteiro.minItems = 4; }
+  if (p.formato === 'youtube_longo') {
+    // capítulo: só no 1º bloco de cada capítulo (vira o marcador de tempo da descrição); título e texto da capa do YouTube
+    schema.properties.roteiro.items.properties.capitulo = { type: 'STRING' };
+    schema.properties.roteiro.minItems = 14;
+    schema.properties.titulo_youtube = { type: 'STRING' }; schema.properties.texto_capa = { type: 'STRING' };
+    schema.required.push('titulo_youtube', 'texto_capa');
+  }
   else if (p.formato === 'carrossel') { schema.required.push('slides'); schema.properties.slides.minItems = 4; schema.properties.slides.maxItems = 7; }   // 7 + capa + princípio + CTA = 10, o máximo do Instagram
   else schema.required.push('manchete', 'nota_visual');
   return schema;

@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-22 — Vídeo longo do YouTube (v9.1)
+- Especial "youtube" (sábado 20h07, publicar domingo): roteiro de 5–8 min em capítulos, só com fatos checados da semana; título, texto da capa e descrição com capítulos (00:00…), fontes e @jararacacorp.
+- **[motor]** Montagem dinâmica em modo horizontal (1280×720, até 1,2 Mbps ≈ 50 MB em 8 min), capa 1280×720 gerada pelo robô. O MP4 vai direto para o repositório público de mídia (não entra no repo do robô); no Telegram chega prévia 480p. Publicação SÓ no YouTube, pelo Buffer (categoria Notícias e política), à prova de repetição.
+- **[motor]** Fonte: esperar a rede assentar (`networkidle0`) antes de fotografar a página; pedir a fonte pelo nome não bastava (a capa saiu na fonte reserva no teste).
+- Não testado de verdade ainda: o Gemini narrar 8 min num pedido só (se falhar, o Kokoro grava) e o tempo de montagem no GitHub (estimado 20–40 min; limite da rodada subiu para 60).
+
 ## 2026-11-22 — Especiais fixos da semana (v9.0)
 - `robo/especiais.js` + workflow "Jararaca Especiais" (véspera, 20h07): domingo **Explica em 30 s** (segunda), terça **Quanto custa?** (quarta), quinta **O Bote da Semana** (sexta, 60–90 s, 3 temas). Nomes e grade escolhidos pelo Igor.
 - **[motor]** Especial = pauta de Reel comum (mesma aprovação, vídeo, publicar/agendar, Buffer). Sem pesquisa nova: só fatos CONFIRMADOS de pautas aprovadas/publicadas nos últimos 8 dias; não repete tema no mesmo especial por 3 semanas; não duplica no dia. Travas com duração própria (`duracao` na pauta).

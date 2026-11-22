@@ -21,7 +21,7 @@ concurrency:
 jobs:
   cliques:
     runs-on: ubuntu-latest
-    timeout-minutes: 25           # rodada com Reel: instala FFmpeg/Kokoro, narra e monta o vídeo (~5-10 min)
+    timeout-minutes: 60           # rodada com Reel: ~5-10 min; com o vídeo longo do YouTube (5-8 min de vídeo): ~20-40 min
     steps:
       - name: Baixar o código
         uses: actions/checkout@v4

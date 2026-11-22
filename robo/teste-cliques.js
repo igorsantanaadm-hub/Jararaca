@@ -338,4 +338,5 @@ t2('especiais: escolhe só o que foi aprovado/publicado na semana, sem repetir t
   assert.strictEqual(e.tipoDeHoje(new Date('2026-11-24T23:07:00Z')), 'quanto_custa');
   assert.strictEqual(e.tipoDeHoje(new Date('2026-11-26T23:07:00Z')), 'bote');
   assert.strictEqual(e.tipoDeHoje(new Date('2026-11-23T23:07:00Z')), null);
+  assert.strictEqual(e.tipoDeHoje(new Date('2026-11-28T23:07:00Z')), 'youtube', 'sábado 20h07: vídeo longo do domingo');
 });

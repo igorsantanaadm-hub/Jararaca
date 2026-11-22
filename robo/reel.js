@@ -78,6 +78,7 @@ async function gerarReel(pauta, raiz, opcoes) {
   const cfg = o.cfg || {};
   prepararFerramentas('gemini');   // FFmpeg; o Kokoro só é instalado se precisar entrar de reserva
   // estilo "dinamico" (v8.0): cortes por frase, fundo em vídeo, legenda, contagem e trilha — robo/reel2.js
+  if (pauta.formato === 'youtube_longo') return require('./reel2').gerarReelDinamico(pauta, raiz, Object.assign({}, o, { horizontal: true }));
   if (o.estilo === 'dinamico') return require('./reel2').gerarReelDinamico(pauta, raiz, o);
   const dir = path.join(raiz, 'pautas', pauta.id + '-reel');
   fs.mkdirSync(dir, { recursive: true });
