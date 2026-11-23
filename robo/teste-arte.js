@@ -106,6 +106,20 @@ t('carrossel: o slide final (CTA) não vira "Fato", mesmo sem começar com "Mand
   assert.strictEqual(r.paginas.filter(x => x.html.includes('Salva pra mostrar depois')).length, 1);
   assert.ok(r.paginas[4].html.includes('5/7'));   // o 4º fato é a página 5 de 7
 });
+t('story: capa do post no cartão + pergunta do story (escapada), 1080×1920', () => {
+  const capa = require('path').join(__dirname, 'templates', 'img', 'icone-amarelo.png');   // qualquer PNG serve de capa no teste
+  const p = base(); p.conteudo.story = 'Você pagaria <isso>?';
+  const s = a.montarStory(p, capa);
+  assert.strictEqual(s.corte.height, 1920);
+  assert.ok(s.html.includes('data:image/png;base64,'));
+  assert.ok(s.html.includes('Você pagaria &lt;isso&gt;?'));
+  assert.ok(!/\{\{/.test(s.html), 'sobrou lacuna sem preencher');
+  const sem = base(); sem.conteudo.story = ''; assert.ok(a.montarStory(sem, capa).html.includes(sem.conteudo.gancho));   // sem pergunta, usa o gancho
+  assert.throws(() => a.montarStory(p, 'nao-existe.png'), /capa/);
+  // Reel (só vídeo) não tem capa em imagem: sem story
+  assert.strictEqual(a.capaDoPost({ arte: { arquivos: ['pautas/x/reel.mp4'] } }, '.'), null);
+  assert.ok(a.capaDoPost({ arte: { arquivos: ['pautas/x/01-capa.png'] } }, '.').endsWith('01-capa.png'));
+});
 t('carrossel: nunca passa de 10 páginas, e o último fato (a punchline) fica', () => {
   const p = base({ formato: 'carrossel' });
   p.conteudo.slides = Array.from({ length: 9 }, (_, i) => ({ titulo: 'Fato ' + (i + 1), texto: 't', visual: 'x' }));

@@ -57,3 +57,15 @@ html, body { margin: 0; padding: 0; }
 .arte.reel .miolo { padding-bottom: 360px; }
 .arte.reel .arroba { font-size: 36px; }
 .arte.reel .assin-logo { height: 58px; }
+
+/* ---- Story 9:16 (v9.2): a capa do post num cartão + a pergunta do story.
+   O Instagram cobre ~250px em cima (barra de progresso, perfil) e ~250px embaixo (responder):
+   tudo o que importa fica no meio. */
+.arte.story { width: 1080px; height: 1920px; padding: 260px 90px 280px 90px; }
+.arte.story .topo { display: flex; justify-content: space-between; align-items: center; }
+.arte.story .tarja { font-size: 40px; }
+.arte.story .miolo { align-items: center; text-align: center; }
+.arte.story .cartao { width: 700px; height: 875px; border: 8px solid #FEC901; box-shadow: 0 30px 80px rgba(0,0,0,0.6); background: #0C0C0C; }
+.arte.story .cartao img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.arte.story .pergunta { margin: 64px 0 0 0; line-height: 1.02; text-transform: uppercase; max-width: 900px; overflow-wrap: anywhere; }
+.arte.story .chamada { margin: 28px 0 0 0; font-size: 38px; color: #FEC901; font-weight: 700; letter-spacing: 1px; }

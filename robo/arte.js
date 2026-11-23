@@ -123,6 +123,33 @@ function montarReel(pauta, foto) {
   return { paginas, trechos };
 }
 
+// ---- Story 9:16 (v9.2): divulga o post publicado. A capa do post vai num cartão e embaixo vem a
+// pergunta do story (campo 'story' da pauta; sem ele, o gancho). A API não põe figurinha (enquete,
+// link): a imagem é o story inteiro. capaPng: caminho da imagem de capa do post.
+const STORY = { x: 0, y: 0, width: 1080, height: 1920 };
+function montarStory(pauta, capaPng) {
+  const k = pauta.conteudo || {};
+  const pergunta = String(k.story || k.gancho || '').trim();
+  if (!pergunta) throw new Error('a pauta não tem pergunta de story nem gancho');
+  if (!capaPng || !fs.existsSync(capaPng)) throw new Error('não achei a capa do post para o story');
+  return { nome: 'story', corte: STORY, html: preencher('story', {
+    html_foto: '', tarja: 'Post novo',
+    html_capa: 'data:image/png;base64,' + fs.readFileSync(capaPng).toString('base64'),
+    pergunta, chamada: 'Tá no perfil → @jararacacorp',
+    pergunta_px: tamanho(pergunta, [[30, 96], [55, 80], [90, 66], [9e9, 54]]) }) };
+}
+// capa do post: a 1ª imagem PNG da arte (o Reel não tem; aí não há story)
+const capaDoPost = (pauta, raiz) => {
+  const png = ((pauta.arte || {}).arquivos || []).find(a => /\.png$/i.test(a));
+  return png ? path.join(raiz, png) : null;
+};
+// gera pautas/<id>-arte/story.png e .jpg e devolve o caminho do PNG
+async function gerarStory(pauta, raiz) {
+  const dir = path.join(raiz, 'pautas', pauta.id + '-arte');
+  const [arquivo] = await renderizar([montarStory(pauta, capaDoPost(pauta, raiz))], dir);
+  return arquivo;
+}
+
 function montarArtes(pauta, varianteForcada, foto) {
   const k = pauta.conteudo || {}, c = pauta.checagem || {};
   const rodape = rodapeDe(pauta) + (foto && foto.credito ? ' · ' + foto.credito : '');
@@ -255,4 +282,4 @@ async function gerarArte(pauta, raiz, varianteForcada) {
   return { variante, arquivos, foto: foto ? { credito: foto.credito, url: foto.url } : null };
 }
 
-module.exports = { comCtaFixo, escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor };
+module.exports = { comCtaFixo, escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor, montarStory, capaDoPost, gerarStory };

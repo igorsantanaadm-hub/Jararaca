@@ -128,6 +128,17 @@ async function publicarReel(url, legenda) {
   return publicarContainer(id, container);
 }
 
+// story (v9.2): uma imagem 9:16 em URL pública. A API não aceita figurinhas (enquete, link, menção).
+async function publicarStory(url) {
+  const id = await idDaConta();
+  let container;
+  try {
+    container = (await api('/' + id + '/media', { image_url: url, media_type: 'STORIES' }, 'POST')).id;
+    await esperarPronto(container);
+  } catch (e) { e.antesDePublicar = true; throw e; }   // falhou antes do media_publish: não foi ao ar
+  return publicarContainer(id, container);
+}
+
 async function publicarContainer(id, container) {
   const pub = await api('/' + id + '/media_publish', { creation_id: container }, 'POST');
   const dados = await api('/' + pub.id, { fields: 'permalink,timestamp' }).catch(() => ({}));
@@ -189,4 +200,4 @@ async function renovarToken() {
   return { token: r.access_token, dias: Math.round((r.expires_in || 0) / 86400) };
 }
 
-module.exports = { publicar, publicarReel, jaNoAr, mesmaLegenda, problemaLegenda, diagnostico, idDaConta, esperarPronto, diasQueFaltam, renovarToken, api };
+module.exports = { publicar, publicarReel, publicarStory, jaNoAr, mesmaLegenda, problemaLegenda, diagnostico, idDaConta, esperarPronto, diasQueFaltam, renovarToken, api };

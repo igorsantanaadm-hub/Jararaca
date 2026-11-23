@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-23 — Story de divulgação do post (v9.2)
+- Post de imagem/carrossel no ar → o robô gera `story.png/.jpg` (1080×1920: capa do post num cartão amarelo + a pergunta do campo `story`, ou o gancho) e manda no Telegram com 📲 Publicar story. Nada sai sem o clique. Reel ainda não ganha story (sem capa em imagem).
+- **[motor]** A API da Meta publica story (`media_type=STORIES`, imagem em URL pública), mas **não põe figurinha** (enquete, link, menção): a imagem é o story inteiro. Decisão do Igor: só a imagem.
+- Story nunca derruba o post. Tentativa incerta (caiu depois de chamar a Meta) avisa para conferir o perfil e libera o clique seguinte.
+- Feito primeiro sobre uma cópia local atrasada (v6.2 nunca enviada); refeito sobre o main atual. A v6.2 local ficou no ramo `backup/v6.2-local` (boa parte já feita pela revisão de 20/11).
+
 ## 2026-11-22 — Vídeo longo do YouTube (v9.1)
 - Especial "youtube" (sábado 20h07, publicar domingo): roteiro de 5–8 min em capítulos, só com fatos checados da semana; título, texto da capa e descrição com capítulos (00:00…), fontes e @jararacacorp.
 - **[motor]** Montagem dinâmica em modo horizontal (1280×720, até 1,2 Mbps ≈ 50 MB em 8 min), capa 1280×720 gerada pelo robô. O MP4 vai direto para o repositório público de mídia (não entra no repo do robô); no Telegram chega prévia 480p. Publicação SÓ no YouTube, pelo Buffer (categoria Notícias e política), à prova de repetição.

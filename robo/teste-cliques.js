@@ -113,6 +113,15 @@ t('número da pauta: maior existente + 1, não a contagem', () => {
   assert.strictEqual(proximoNumero(['J261119-1.json', 'J261119-3.json', 'J261118-7.json', 'J261119-2-arte'], 'J261119'), 4);
 });
 
+t('story: só depois do post no ar, uma vez só, e gera a arte se faltar', () => {
+  assert.deepStrictEqual(lerCallback('st|J261119-1'), { acao: 'st', id: 'J261119-1' });
+  assert.ok(/publique o post primeiro/.test(aplicarAcao(nova({ status: 'aprovado' }), 'st', '10:00').resposta));
+  assert.ok(aplicarAcao(nova({ status: 'publicado' }), 'st', '10:00').gerarStory);
+  assert.ok(aplicarAcao(nova({ status: 'publicado', story_arte: { arquivo: 'x.png' } }), 'st', '10:00').publicarStory);
+  const r = aplicarAcao(nova({ status: 'publicado', story_arte: { arquivo: 'x.png' }, story_publicado: { id: '1' } }), 'st', '10:00');
+  assert.ok(!r.publicarStory && /já foi publicado/.test(r.resposta));
+});
+
 console.log('\n' + n + ' testes da Fase 2 passaram.');
 
 // ---- v3.2: botão de foto

@@ -39,7 +39,7 @@ const SUBMENU = id => ({ inline_keyboard: [
 
 // ------------------------------------------------------------------ regras puras (testáveis sem internet)
 function lerCallback(data) {
-  const m = String(data || '').match(/^(ap|aj|de|gc|ca|ft|ct|mc|ma|of|ei|pb|ag|ah|a0|a1|a2|a3)\|(J\d{6}-\d+)$/);
+  const m = String(data || '').match(/^(ap|aj|de|gc|ca|ft|ct|mc|ma|of|ei|pb|ag|ah|a0|a1|a2|a3|st)\|(J\d{6}-\d+)$/);
   return m ? { acao: m[1], id: m[2] } : null;
 }
 // resposta escrita no Telegram: só vale se for resposta à mensagem em que o robô pediu a instrução
@@ -174,6 +174,13 @@ const fechada = p => aprovada(p) || p.status === 'descartado' || p.status === 'p
 // { salvar, botoes: 'principal'|'submenu'|'nenhum', resposta (aviso curto), mensagem (mensagem nova no chat) }
 function aplicarAcao(pauta, acao, hora, agora = new Date()) {
   if (!pauta) return { resposta: 'pauta não encontrada no repositório' };
+  // story (v9.2): só depois do post no ar — ele divulga o post
+  if (acao === 'st') {
+    if (pauta.status !== 'publicado') return { resposta: 'publique o post primeiro: o story divulga o post' };
+    if (pauta.story_publicado) return { resposta: 'o story desta pauta já foi publicado' };
+    if (!pauta.story_arte) return { gerarStory: true, resposta: 'a arte do story não estava pronta — gerando agora' };
+    return { publicarStory: true, resposta: 'publicando o story… o resultado chega aqui' };
+  }
   // post no ar: o texto já está publicado, então só o botão Voltar faz sentido
   if (pauta.status === 'publicado' && acao !== 'ca') return { resposta: 'já publicado no Instagram — nada a mudar por aqui' };
   // depois de aprovada ou descartada, Aprovar/Descartar/Trocar gancho não valem mais;
@@ -342,6 +349,8 @@ async function publicarPauta(pauta, agendada) {
         .concat(redes.map(x => x.id ? '🔁 ' + x.nome + ' (' + x.servico + '): enviado pelo Buffer' : '⚠️ ' + x.nome + ' (' + x.servico + '): ' + String(x.erro).slice(0, 150)))
         .filter(Boolean).join('\n') });
     log('publicado ' + pauta.id + ' → ' + r.id);
+    // story de divulgação (v9.2): só com capa em imagem; nunca derruba o post (storyDaPauta não lança erro)
+    if (!video && !pauta.story_arte && !pauta.story_publicado) await storyDaPauta(pauta);
   } catch (e) {
     const falhas = (pauta.falhas_publicacao || 0) + 1;
     pauta.falhas_publicacao = falhas;
@@ -357,6 +366,69 @@ async function publicarPauta(pauta, agendada) {
     await tg('sendMessage', { chat_id: dono, text: '⚠️ ' + pauta.id + ': não consegui publicar (' + String(e.message).slice(0, 220) + ').'
       + (desiste ? '\n\nDesisti depois de 3 tentativas e tirei do agendamento. A pauta continua aprovada: use 📤 Publicar agora quando resolver.' : '\nA pauta continua aprovada — dá para tentar de novo.'),
       reply_markup: PRONTA(pauta.id) });
+  }
+}
+
+// ------------------------------------------------------------------ story (v9.2)
+// Depois do post no ar, o robô gera a arte do story (capa do post + pergunta) e manda no Telegram com
+// 📲 Publicar story. Nada sai sem esse clique. A API não põe figurinha: a imagem é o story inteiro.
+const BOTAO_STORY = id => ({ inline_keyboard: [[{ text: '📲 Publicar story', callback_data: 'st|' + id }]] });
+async function storyDaPauta(pauta) {
+  const dono = String(segredo('TELEGRAM_CHAT_ID'));
+  try {
+    const { gerarStory, capaDoPost } = require('./arte');
+    if (!capaDoPost(pauta, RAIZ)) { log(pauta.id + ': sem capa em imagem (Reel) — sem story'); return; }
+    const arquivo = await gerarStory(pauta, RAIZ);
+    pauta.story_arte = { arquivo: path.relative(RAIZ, arquivo).replace(/\\/g, '/'), gerada: new Date().toISOString() };
+    pauta.historico.push({ ts: new Date().toISOString(), acao: 'arte do story gerada' });
+    salvarPauta(pauta);
+    const form = new FormData();
+    form.append('chat_id', dono);
+    form.append('caption', '📲 ' + pauta.id + ' · story pronto para divulgar o post. Publicar?');
+    form.append('reply_markup', JSON.stringify(BOTAO_STORY(pauta.id)));
+    form.append('photo', new Blob([fs.readFileSync(arquivo)], { type: 'image/png' }), path.basename(arquivo));
+    await tgForm('sendPhoto', form);
+    log('story gerado para ' + pauta.id);
+  } catch (e) {
+    log('story falhou: ' + e.message);
+    await tg('sendMessage', { chat_id: dono, text: '⚠️ ' + pauta.id + ': o post está no ar, mas a arte do story falhou (' + String(e.message).slice(0, 180) + '). Aperte para tentar de novo.',
+      reply_markup: BOTAO_STORY(pauta.id) });
+  }
+}
+async function publicarStoryDaPauta(pauta) {
+  const dono = String(segredo('TELEGRAM_CHAT_ID'));
+  // tentativa anterior que caiu depois de chamar a Meta: pode estar no ar. Avisa e libera o próximo clique.
+  if (pauta.story_publicando) {
+    delete pauta.story_publicando;
+    pauta.historico.push({ ts: new Date().toISOString(), acao: 'story: tentativa anterior incerta — liberado para nova tentativa' });
+    salvarPauta(pauta);
+    await tg('sendMessage', { chat_id: dono, text: '⚠️ ' + pauta.id + ': uma tentativa anterior do story pode ter ido ao ar. Confira os stories do perfil; se não estiver lá, aperte de novo.',
+      reply_markup: BOTAO_STORY(pauta.id) });
+    return;
+  }
+  try {
+    const { subir } = require('./hospedar');
+    const { publicarStory } = require('./instagram');
+    const png = path.join(RAIZ, pauta.story_arte.arquivo);
+    const jpg = png.replace(/\.png$/i, '.jpg');
+    const arquivo = fs.existsSync(jpg) ? jpg : png;
+    const url = await subir(arquivo, 'posts/' + pauta.id + '/' + path.basename(arquivo));
+    pauta.story_publicando = new Date().toISOString();
+    salvarPauta(pauta);
+    const r = await publicarStory(url);
+    delete pauta.story_publicando;
+    pauta.story_publicado = { id: r.id, quando: r.quando, imagem: url };
+    pauta.historico.push({ ts: new Date().toISOString(), acao: 'story publicado (' + r.id + ')' });
+    salvarPauta(pauta);
+    await tg('sendMessage', { chat_id: dono, text: '📲 ' + pauta.id + ': story no ar! Fica 24 h no perfil.' });
+    log('story publicado ' + pauta.id + ' → ' + r.id);
+  } catch (e) {
+    if (e.antesDePublicar || !pauta.story_publicando) delete pauta.story_publicando;
+    pauta.historico.push({ ts: new Date().toISOString(), acao: 'story falhou: ' + e.message });
+    salvarPauta(pauta);
+    log('story falhou: ' + e.message);
+    await tg('sendMessage', { chat_id: dono, text: '⚠️ ' + pauta.id + ': não consegui publicar o story (' + String(e.message).slice(0, 200) + ').',
+      reply_markup: BOTAO_STORY(pauta.id) });
   }
 }
 
@@ -627,6 +699,9 @@ async function principal() {
     if (r.reescrita) await reescreverPauta(pauta, r.reescrita.atalho);
     // publicar agora (v4.0)
     if (r.publicar) await publicarPauta(pauta, false);
+    // story (v9.2)
+    if (r.gerarStory) await storyDaPauta(pauta);
+    if (r.publicarStory) await publicarStoryDaPauta(pauta);
     // aprovou → gera e manda a arte (Fase 3)
     if (r.salvar && cb && cb.acao === 'ap') await arteDaPauta(pauta);
     log((cb ? cb.acao + ' ' + cb.id : 'clique inválido') + ' → ' + (r.mensagem ? 'ok' : (r.resposta || 'ok')));
