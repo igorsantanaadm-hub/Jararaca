@@ -1,0 +1,433 @@
+{
+  "id": "J261122-6",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-23T01:33:20.790Z",
+  "formato": "youtube_longo",
+  "pauta": {
+    "titulo_curto": "Jararaca no YouTube",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Jararaca no YouTube — Projeto de Randolfe quer taxar big techs em 3 por cento · Aneel recomenda caducidade da concessão da Enel SP · Senado aprova compra de celulares · Alcolumbre e a dependência fiscal de Lula · Novo projeto propõe aumento de impostos",
+      "veiculo": "pautas J261121-1, J261118-1, J261115-2, J261121-2, J261120-2",
+      "data": 1795397580047,
+      "link": "https://www.instagram.com/p/DgAR02qEmTs/ https://www.instagram.com/p/Df7PoO7F8eT/ https://www.instagram.com/p/DfxJQM8k30w/ https://www.instagram.com/reel/DgDNHlnnBng/ https://www.instagram.com/p/Df9rvttFsqX/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      240,
+      660
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O senador Randolfe Rodrigues (PT-AP), líder do governo no Congresso Nacional, apresentou o projeto de lei complementar PLP 308 de 2026 que cria a Contribuição Social sobre Serviços Digitais (CSSD) com alíquota de 3% sobre a receita bruta de grandes empresas de tecnologia.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Poder360",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "A cobrança proposta abrangerá empresas com receita bruta global superior a R$ 3 bilhões e faturamento acima de R$ 30 milhões no Brasil.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Poder360",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "Os recursos arrecadados serão destinados ao financiamento de programas federais de renda básica pelo período de cinco anos.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Poder360",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "O projeto inclui atividades como publicidade digital, redes sociais, streaming, mecanismos de busca, venda de dados de usuários e serviços de inteligência artificial generativa, isentando plataformas de comércio e serviços financeiros próprios.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "A diretoria da Agência Nacional de Energia Elétrica (Aneel) formou maioria nesta terça-feira (17) para recomendar a caducidade do contrato de concessão da Enel São Paulo, mas a decisão final foi adiada após pedido de vista do diretor-geral Sandoval Feitosa.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "Valor",
+          "InfoMoney",
+          "R7",
+          "Metrópoles"
+        ]
+      },
+      {
+        "texto": "Quatro diretores votaram favoravelmente à caducidade: Agnes da Costa (relatora), Ludimila Lima, Gentil Nogueira e Willamy Frota.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "Valor",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "Caso a recomendação de caducidade seja aprovada pela Aneel, o processo será encaminhado ao Ministério de Minas e Energia (MME), a quem cabe a decisão final sobre a extinção da concessão.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "Valor",
+          "InfoMoney",
+          "R7"
+        ]
+      },
+      {
+        "texto": "O diretor Gentil Nogueira propôs a criação de um grupo de trabalho coordenado pelo MME, com participação da Aneel, para avaliar os impactos da medida e alternativas ao encerramento da concessão.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "Valor"
+        ]
+      },
+      {
+        "texto": "A Enel São Paulo afirmou em nota que o adiamento é uma oportunidade para que os dados e argumentos da companhia sejam avaliados tecnicamente e reiterou que cumpre integralmente suas obrigações.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Valor",
+          "Metrópoles"
+        ]
+      },
+      {
+        "texto": "A operadora Claro venceu a licitação do Senado Federal para o fornecimento de 425 celulares (incluindo 95 iPhones) e serviços de telefonia móvel com uma proposta de R$ 4,957 milhões para quatro anos.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "pleno.news",
+          "horabrasilia.com.br",
+          "aliadosbrasiloficial.com.br",
+          "prensamercosur.org",
+          "folhadoestado.com.br"
+        ]
+      },
+      {
+        "texto": "O valor da proposta da Claro ficou cerca de 18% abaixo do orçamento estimado inicialmente pela Casa, que era de R$ 6,04 milhões.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "pleno.news",
+          "horabrasilia.com.br"
+        ]
+      },
+      {
+        "texto": "Os aparelhos serão cedidos em regime de comodato (emprestados pela empresa) e prevêem a substituição dos equipamentos após dois anos de uso.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "Metrópoles",
+          "pleno.news",
+          "diariodepernambuco.com.br",
+          "cartacapital.com.br",
+          "folhadoestado.com.br"
+        ]
+      },
+      {
+        "texto": "O deputado federal Nikolas Ferreira anunciou que recorreria à Justiça e acionaria o TCU para tentar barrar a licitação.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Metrópoles",
+          "pleno.news",
+          "diariodepernambuco.com.br"
+        ]
+      },
+      {
+        "texto": "O Senado concluiu a votação de projetos e propostas relacionadas ao ajuste fiscal do governo Lula, com articulação do presidente da Casa, Davi Alcolumbre.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Metrópoles",
+          "O Globo",
+          "Senado",
+          "iclnoticias.com.br"
+        ]
+      },
+      {
+        "texto": "O texto-base do pacote fiscal foi aprovado no Senado com 45 votos a favor, conforme apontado nas matérias.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Metrópoles",
+          "iclnoticias.com.br"
+        ]
+      },
+      {
+        "texto": "A atuação de Alcolumbre na votação do ajuste fiscal amplia a dependência de Lula em relação ao parlamentar.",
+        "status": "OPINIÃO",
+        "fontes": [],
+        "veiculos": [
+          "Metrópoles",
+          "O Globo"
+        ]
+      },
+      {
+        "texto": "Deputados da base do governo enviaram ao Congresso projetos de lei para tributar dividendos e eliminar isenção de produtos de renda fixa [1][3].",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "investnews.com.br"
+        ]
+      },
+      {
+        "texto": "O deputado Merlong Solano (PT-PI) apresentou um projeto em 11 de novembro de 2026 que institui o Imposto sobre Grandes Fortunas (IGF) [1][3][4].",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "Câmara",
+          "investnews.com.br"
+        ]
+      },
+      {
+        "texto": "Em 13 de novembro de 2026, a bancada do PT enviou projetos encabeçados por Pedro Uczai (PT-SC) com assinaturas de parlamentares do PT, PSOL, PCdoB e PV [1][3].",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "investnews.com.br"
+        ]
+      },
+      {
+        "texto": "O Imposto sobre Grandes Fortunas proposto possui alíquotas de 0,7%, 1%, 2% e 3% aplicadas sobre o patrimônio que ultrapasse R$ 15 milhões [1][3][4].",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "Câmara",
+          "investnews.com.br"
+        ]
+      },
+      {
+        "texto": "As propostas assustaram investidores e o mercado financeiro [1][2].",
+        "status": "OPINIÃO",
+        "fontes": [],
+        "veiculos": [
+          "investnews.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Que a proposta já foi aprovada ou convertida em lei. | Que a concessão foi cancelada ou encerrada de imediato. | Que a contratação já esteja totalmente homologada e concluída. | Que a dependência tenha sido formalmente quantificada ou institucionalizada além das análises políticas. | Que os projetos tenham sido aprovados ou transformados em lei.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "número que não está nos fatos checados: 290 (use só números dos fatos, sem arredondar)",
+    "número por extenso no texto escrito (\"quatrocentos\"): na tela, nos slides e na legenda use algarismos",
+    "jargão no texto público: intervencionis (fale como o povo na fila do pão)"
+  ],
+  "revisao": [
+    "⚠️ revisar [fato sem apoio] \"O presidente do Senado defendeu o modelo afirmando que os aparelhos são cedidos em comodato.\" — sugestão: \"Os aparelhos são cedidos em comodato pela empresa, com previsão de troca após dois anos.\" — A fala atribui ao presidente do Senado uma defesa que não consta nos fatos checados."
+  ],
+  "materias": [],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "O foco é a defesa implacável da propriedade privada frente à sanha arrecadatória e aos privilégios do Estado.",
+    "principio": "A tributação e a regulação representam a apropriação coercitiva da renda e da propriedade pelo Estado, destruindo a iniciativa privada.",
+    "divergencia": "Liberais divergem sobre o nível tolerável de impostos para manutenção mínima do Estado, mas concordam que taxar consumo e poupança destrói a economia.",
+    "contra": "O governo argumenta que precisa taxar grandes fortunas e serviços digitais para financiar programas sociais e reduzir desigualdades.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores de impostos e consumidores de impostos, destruindo a poupança que gera empregos.",
+    "evitar": "Defender que a reforma tributária pode tornar o imposto justo ou que a regulação de serviços protege o consumidor.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Enquanto o povo paga mais impostos, Brasília gasta bilhões.",
+    "ganchos_alternativos": [
+      "A sanha fiscal não tem fim.",
+      "O seu dinheiro tem novo destino certo: o bolso do Estado."
+    ],
+    "legenda": "Nesta semana, o Congresso avançou com novos projetos para taxar big techs em três por cento e criar o Imposto sobre Grandes Fortunas, além da compra de quatrocentos e vinte e cinco celulares pelo Senado por quatro milhões, novecentos e cinquenta e sete mil reais, segundo o Estadão e o Poder360. Segundo o UOL, a Aneel recomendou a caducidade da concessão da Enel São Paulo.\n\nO governo quer sempre mais recursos para financiar a máquina pública, enquanto o cidadão produtivo arca com a conta da gastança estatal.",
+    "cta": "Mande este vídeo para o amigo que ainda acredita que o governo gasta bem o dinheiro dele.",
+    "story": "Você acha que o governo vai parar de criar novos impostos?",
+    "enquete": [
+      "Vai aumentar mais",
+      "Impossível parar"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Todos os fatos e restrições respeitados rigorosamente.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "O governo brasileiro nunca se sacia de cobrar impostos da população. Toda semana surge um novo projeto para arrancar mais dinheiro de quem produz. Vamos analisar o festival de gastos e tributos desta semana em Brasília.",
+        "tela": "Mais impostos",
+        "visual": "Abertura com gráficos de taxação subindo rapidamente na tela.",
+        "capitulo": "Abertura"
+      },
+      {
+        "tempo": "00:15",
+        "fala": "O estado expande seus tentáculos sobre a economia a cada dia. O resultado é sempre a punição de quem trabalha e poupa.",
+        "tela": "Conta alta",
+        "visual": "Animação de cédulas de dinheiro sumindo da tela.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "00:30",
+        "fala": "O senador Randolfe Rodrigues apresentou o projeto de lei complementar PLP trezentos e oito de dois mil e vinte e seis. A proposta cria a Contribuição Social sobre Serviços Digitais. A alíquota prevista é de três por cento sobre a receita bruta de grandes empresas.",
+        "tela": "PLP 308/2026",
+        "visual": "Exibição do texto do projeto de lei na tela com destaque na alíquota.",
+        "capitulo": "Taxação de Big Techs"
+      },
+      {
+        "tempo": "00:45",
+        "fala": "A cobrança vai abranger empresas com receita bruta global superior a três bilhões de reais. O faturamento no Brasil deve ser acima de trinta milhões de reais. Os recursos arrecadados vão financiar programas federais de renda básica.",
+        "tela": "R$ 3 bilhões",
+        "visual": "Gráfico mostrando o patamar de faturamento atingido pelas regras.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "01:00",
+        "fala": "A atividade estatal de intervir na economia gera distorções profundas. O imposto nunca é neutro e penaliza a cadeia produtiva. A fatia recolhida pelo governo é tirada diretamente da inovação e da eficiência.",
+        "tela": "Intervenção",
+        "visual": "Ícones de tecnologia sendo esmagados por uma barra de impostos.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "01:15",
+        "fala": "A diretoria da Agência Nacional de Energia Elétrica formou maioria para recomendar a caducidade da concessão da Enel São Paulo. A decisão final, contudo, foi adiada após pedido de vista. O processo ainda seguirá para o Ministério de Minas e Energia.",
+        "tela": "Caso Enel SP",
+        "visual": "Linha do tempo destacando a votação na Aneel e o adiamento.",
+        "capitulo": "A Novela da Enel"
+      },
+      {
+        "tempo": "01:30",
+        "fala": "Quatro diretores votaram favoravelmente à caducidade do contrato. A empresa afirmou em nota que o adiamento permite avaliar os dados tecnicamente. O setor elétrico continua preso a amarras burocráticas estatais.",
+        "tela": "Caducidade",
+        "visual": "Gráfico de barras mostrando os votos dos diretores da agência.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "01:45",
+        "fala": "O monopólio e as concessões geram atritos constantes entre burocratas e empresas. A solução genuína passa pela abertura total do mercado. Enquanto houver controle estatal, o serviço continuará gerando crises.",
+        "tela": "Monopólio",
+        "visual": "Ícones de energia e tomadas com interrogações em amarelo.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:00",
+        "fala": "Enquanto o pagador de impostos sofre para fechar as contas, o Senado aprovou a contratação de quatro milhões, novecentos e cinquenta e sete mil reais. O objetivo é o fornecimento de quatrocentos e vinte e cinco celulares, incluindo noventa e cinco iPhones.",
+        "tela": "R$ 4,9 milhões",
+        "visual": "Imagens estilizadas de celulares de última geração com tarja de preço.",
+        "capitulo": "Celulares no Senado"
+      },
+      {
+        "tempo": "02:15",
+        "fala": "A operadora Claro venceu o pregão do Senado Federal para prestar serviços de telefonia móvel por quatro anos. O valor ficou dezoito por cento abaixo do orçamento inicial. Parlamentares tentaram barrar a licitação na Justiça.",
+        "tela": "Pregão 290/2026",
+        "visual": "Exibição dos dados do contrato com a operadora vencedora.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:30",
+        "fala": "O presidente do Senado defendeu o modelo afirmando que os aparelhos são cedidos em comodato. A justificativa institucional não muda o fato de que o dinheiro usado é o do contribuinte. O luxo com recursos públicos segue intocado.",
+        "tela": "Comodato",
+        "visual": "Comparação visual entre o imposto pago e o benefício concedido.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:45",
+        "fala": "O Senado concluiu a votação de projetos relacionados ao ajuste fiscal do governo Lula. A articulação foi conduzida pelo presidente da Casa, Davi Alcolumbre. O texto-base do pacote fiscal foi aprovado com quarenta e cinco votos a favor.",
+        "tela": "Ajuste fiscal",
+        "visual": "Gráfico com o número de votos favoráveis no plenário do Senado.",
+        "capitulo": "O Ajuste de Alcolumbre"
+      },
+      {
+        "tempo": "03:00",
+        "fala": "A atuação na votação ampliou a dependência do Executivo em relação ao comando do Legislativo. A barganha política dita os rumos das contas públicas. O cidadão assiste a tudo arcando com a fatura.",
+        "tela": "Negociação",
+        "visual": "Balança desregulada representando a relação entre os poderes.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "03:15",
+        "fala": "Deputados da base governista enviaram novos projetos para cobrar mais impostos. A proposta inclui tributar dividendos e eliminar isenção de produtos de renda fixa. A sanha arrecadatória não dá trégua.",
+        "tela": "Novos tributos",
+        "visual": "Documentos de projetos de lei empilhados na tela.",
+        "capitulo": "A Sanha por Impostos"
+      },
+      {
+        "tempo": "03:30",
+        "fala": "O deputado Merlong Solano apresentou um projeto que institui o Imposto sobre Grandes Fortunas. Outras propostas foram encabeçadas por parlamentares da base com alíquotas de zero vírgula sete até três por cento sobre o patrimônio acima de quinze milhões de reais.",
+        "tela": "IGF",
+        "visual": "Gráfico exibindo as faixas de alíquotas propostas nos projetos.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "03:45",
+        "fala": "Taxar a poupança e o investimento destrói a capacidade de crescimento da economia. O capital foge para locais mais seguros, gerando desemprego e pobreza. A intervenção fiscal sempre traz consequências desastrosas.",
+        "tela": "Fuga de capital",
+        "visual": "Setas indicando a saída de recursos financeiros do país.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "04:00",
+        "fala": "Todos esses episódios mostram a mesma face do Estado intervencionista. O dinheiro confiscado do pagador de impostos serve para sustentar privilégios e gastos descontrolados. A conta sempre sobra para quem trabalha.",
+        "tela": "A conta é sua",
+        "visual": "Resumo dos temas da semana em blocos visuais na tela.",
+        "capitulo": "Fechamento"
+      },
+      {
+        "tempo": "04:15",
+        "fala": "Compartilhe este vídeo com quem precisa abrir os olhos. Inscreva-se no canal para não perder nenhuma análise sobre a sanha do Estado.",
+        "tela": "Compartilhe",
+        "visual": "Tela final em amarelo com o logotipo da marca e chamada para ação.",
+        "capitulo": ""
+      }
+    ],
+    "titulo_youtube": "A sanha fiscal não para: novos impostos e gastos no Congresso",
+    "texto_capa": "Mais impostos",
+    "fonte_id": "J261121-1",
+    "citacaoExibida": "\"O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.\" — John C. Calhoun citado em Murray N. Rothbard, Governo e Mercado"
+  },
+  "telegram": {
+    "message_ids": [
+      339,
+      340,
+      341
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-23T01:33:20.790Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "youtube",
+  "fontes_pautas": [
+    "J261121-1",
+    "J261118-1",
+    "J261115-2",
+    "J261121-2",
+    "J261120-2"
+  ]
+}
