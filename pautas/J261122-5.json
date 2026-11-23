@@ -1,0 +1,269 @@
+{
+  "id": "J261122-5",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-23T01:31:49.400Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "O Bote da Semana",
+    "nota": 10,
+    "noticia": {
+      "titulo": "O Bote da Semana — Projeto de Randolfe quer taxar big techs em 3 por cento · Aneel recomenda caducidade da concessão da Enel SP · Senado aprova compra de celulares",
+      "veiculo": "pautas J261121-1, J261118-1, J261115-2",
+      "data": 1795397495721,
+      "link": "https://www.instagram.com/p/DgAR02qEmTs/ https://www.instagram.com/p/Df7PoO7F8eT/ https://www.instagram.com/p/DfxJQM8k30w/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      55,
+      95
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O senador Randolfe Rodrigues (PT-AP), líder do governo no Congresso Nacional, apresentou o projeto de lei complementar PLP 308 de 2026 que cria a Contribuição Social sobre Serviços Digitais (CSSD) com alíquota de 3% sobre a receita bruta de grandes empresas de tecnologia.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Poder360",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "A cobrança proposta abrangerá empresas com receita bruta global superior a R$ 3 bilhões e faturamento acima de R$ 30 milhões no Brasil.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Poder360",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "Os recursos arrecadados serão destinados ao financiamento de programas federais de renda básica pelo período de cinco anos.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Poder360",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "O projeto inclui atividades como publicidade digital, redes sociais, streaming, mecanismos de busca, venda de dados de usuários e serviços de inteligência artificial generativa, isentando plataformas de comércio e serviços financeiros próprios.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "A diretoria da Agência Nacional de Energia Elétrica (Aneel) formou maioria nesta terça-feira (17) para recomendar a caducidade do contrato de concessão da Enel São Paulo, mas a decisão final foi adiada após pedido de vista do diretor-geral Sandoval Feitosa.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "Valor",
+          "InfoMoney",
+          "R7",
+          "Metrópoles"
+        ]
+      },
+      {
+        "texto": "Quatro diretores votaram favoravelmente à caducidade: Agnes da Costa (relatora), Ludimila Lima, Gentil Nogueira e Willamy Frota.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "Valor",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "Caso a recomendação de caducidade seja aprovada pela Aneel, o processo será encaminhado ao Ministério de Minas e Energia (MME), a quem cabe a decisão final sobre a extinção da concessão.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "Valor",
+          "InfoMoney",
+          "R7"
+        ]
+      },
+      {
+        "texto": "O diretor Gentil Nogueira propôs a criação de um grupo de trabalho coordenado pelo MME, com participação da Aneel, para avaliar os impactos da medida e alternativas ao encerramento da concessão.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "Valor"
+        ]
+      },
+      {
+        "texto": "A Enel São Paulo afirmou em nota que o adiamento é uma oportunidade para que os dados e argumentos da companhia sejam avaliados tecnicamente e reiterou que cumpre integralmente suas obrigações.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Valor",
+          "Metrópoles"
+        ]
+      },
+      {
+        "texto": "A operadora Claro venceu a licitação do Senado Federal para o fornecimento de 425 celulares (incluindo 95 iPhones) e serviços de telefonia móvel com uma proposta de R$ 4,957 milhões para quatro anos.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "pleno.news",
+          "horabrasilia.com.br",
+          "aliadosbrasiloficial.com.br",
+          "prensamercosur.org",
+          "folhadoestado.com.br"
+        ]
+      },
+      {
+        "texto": "O valor da proposta da Claro ficou cerca de 18% abaixo do orçamento estimado inicialmente pela Casa, que era de R$ 6,04 milhões.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "pleno.news",
+          "horabrasilia.com.br"
+        ]
+      },
+      {
+        "texto": "Os aparelhos serão cedidos em regime de comodato (emprestados pela empresa) e prevêem a substituição dos equipamentos após dois anos de uso.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "Metrópoles",
+          "pleno.news",
+          "diariodepernambuco.com.br",
+          "cartacapital.com.br",
+          "folhadoestado.com.br"
+        ]
+      },
+      {
+        "texto": "O deputado federal Nikolas Ferreira anunciou que recorreria à Justiça e acionaria o TCU para tentar barrar a licitação.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Metrópoles",
+          "pleno.news",
+          "diariodepernambuco.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Que a proposta já foi aprovada ou convertida em lei. | Que a concessão foi cancelada ou encerrada de imediato. | Que a contratação já esteja totalmente homologada e concluída.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "número por extenso no texto escrito (\"novecentos\"): na tela, nos slides e na legenda use algarismos",
+    "jargão no texto público: intervencionis (fale como o povo na fila do pão)"
+  ],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"o Senado Federal aprovou a contratação\" → \"o Senado Federal realizou a licitação\" — A fonte diz que a Claro venceu a licitação, não que o Senado aprovou a contratação."
+  ],
+  "materias": [],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "Defende a soberania do indivíduo e a limitação do Estado contra a sanção estatal de taxar e gastar.",
+    "principio": "A tributação obtém renda pela coerção, dividindo a sociedade entre pagadores e consumidores de impostos.",
+    "divergencia": "Alguns liberais aceitam impostos apenas para funções essenciais, mas tarifas e taxas extras sobre serviços geram distorções no mercado.",
+    "contra": "O governo argumenta que a taxação de grandes empresas financia programas sociais e essenciais.",
+    "rebatida": "Nenhum imposto é neutro e a conta sempre sobra para quem consome e produz na ponta.",
+    "evitar": "Aceitar reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A conta da semana chegou. E adivinha quem paga?",
+    "ganchos_alternativos": [
+      "O Estado gasta, você paga a conta.",
+      "Mais uma taxa para a sua conta."
+    ],
+    "legenda": "O líder do governo no Congresso, Randolfe Rodrigues, apresentou o projeto de lei complementar PLP 308 de 2026 para taxar big techs em três por cento, segundo Estadão, Poder360 e InfoMoney. Enquanto isso, a Aneel formou maioria para recomendar a caducidade da concessão da Enel São Paulo, conforme UOL e Valor. Para fechar a conta, o Senado Federal contratou a licitação de quatro milhões, novecentos e cinquenta e sete mil reais em celulares com a Claro, segundo Poder360 e pleno.news. O governo cria a taxa, atrapalha o serviço e garante o celular novo. Quem paga a conta é sempre o mesmo.",
+    "cta": "Manda pro amigo que precisa ver isso!",
+    "story": "Você acha que essa conta sobra para quem?",
+    "enquete": [
+      "Para o cidadão",
+      "Para o governo"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "Na linha de Murray N. Rothbard, o estado obtém o seu rendimento através do uso da coerção e divide a sociedade entre pagadores e consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Todos os dados foram verificados diretamente dos fatos e seguem rigorosamente as regras de formatação e tom.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "A conta da semana chegou. E quem paga é sempre você.",
+        "tela": "A CONTA",
+        "visual": "Texto amarelo gigante na tela preta com animação de impacto."
+      },
+      {
+        "tempo": "00:05",
+        "fala": "O senador Randolfe Rodrigues apresentou o projeto de lei complementar PLP trezentos e oito de dois mil e vinte e seis para taxar big techs em três por cento.",
+        "tela": "3 POR CENTO",
+        "visual": "Gráfico de porcentagem subindo na tarja amarela."
+      },
+      {
+        "tempo": "00:15",
+        "fala": "A cobrança vai faturar empresas com receita bruta global superior a três bilhões de reais e faturamento acima de trinta milhões de reais no Brasil.",
+        "tela": "BILHÕES",
+        "visual": "Números grandes em destaque na tela."
+      },
+      {
+        "tempo": "00:25",
+        "fala": "Enquanto isso, a Aneel formou maioria para recomendar a caducidade da concessão da Enel São Paulo.",
+        "tela": "ENEL",
+        "visual": "Ícone de raio cortado aparecendo na tela."
+      },
+      {
+        "tempo": "00:35",
+        "fala": "E para fechar a semana com chave de ouro, o Senado Federal realizou a licitação de quatro milhões, novecentos e cinquenta e sete mil reais para quatrocentos e vinte e cinco celulares.",
+        "tela": "R$ 4,95 MILHÕES",
+        "visual": "Desenho de celular na tela com cifrão ao lado."
+      },
+      {
+        "tempo": "00:45",
+        "fala": "O Estado cria o imposto, atrapalha o serviço e garante o aparelho novo. O intervencionismo sempre cobra o seu preço.",
+        "tela": "A CONTA É SUA",
+        "visual": "Balas de cálculo aparecendo rapidamente."
+      },
+      {
+        "tempo": "00:55",
+        "fala": "Manda pro amigo que precisa ver isso!",
+        "tela": "COMPARTILHE",
+        "visual": "Fundo totalmente amarelo com texto preto e logo."
+      }
+    ],
+    "manchete": "A conta da semana chegou para você",
+    "nota_visual": "Fundo preto com tarja amarela e números grandes em destaque.",
+    "fonte_id": "J261121-1",
+    "citacaoExibida": "\"Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...\" — Murray N. Rothbard, A Anatomia do Estado"
+  },
+  "telegram": {
+    "message_ids": [
+      335
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-23T01:31:49.400Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "bote",
+  "fontes_pautas": [
+    "J261121-1",
+    "J261118-1",
+    "J261115-2"
+  ]
+}
