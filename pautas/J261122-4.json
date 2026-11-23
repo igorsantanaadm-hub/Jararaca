@@ -1,0 +1,162 @@
+{
+  "id": "J261122-4",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-23T01:30:24.992Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Quanto custa?",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Quanto custa? — Projeto de Randolfe quer taxar big techs em 3 por cento · Aneel recomenda caducidade da concessão da Enel SP · Senado aprova compra de celulares · Alcolumbre e a dependência fiscal de Lula",
+      "veiculo": "pautas J261121-1, J261118-1, J261115-2, J261121-2",
+      "data": 1795397412235,
+      "link": "https://www.instagram.com/p/DgAR02qEmTs/ https://www.instagram.com/p/Df7PoO7F8eT/ https://www.instagram.com/p/DfxJQM8k30w/ https://www.instagram.com/reel/DgDNHlnnBng/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      10,
+      22
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A operadora Claro venceu a licitação do Senado Federal para o fornecimento de 425 celulares (incluindo 95 iPhones) e serviços de telefonia móvel com uma proposta de R$ 4,957 milhões para quatro anos.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "pleno.news",
+          "horabrasilia.com.br",
+          "aliadosbrasiloficial.com.br",
+          "prensamercosur.org",
+          "folhadoestado.com.br"
+        ]
+      },
+      {
+        "texto": "O valor da proposta da Claro ficou cerca de 18% abaixo do orçamento estimado inicialmente pela Casa, que era de R$ 6,04 milhões.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "pleno.news",
+          "horabrasilia.com.br"
+        ]
+      },
+      {
+        "texto": "Os aparelhos serão cedidos em regime de comodato (emprestados pela empresa) e prevêem a substituição dos equipamentos após dois anos de uso.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "Metrópoles",
+          "pleno.news",
+          "diariodepernambuco.com.br",
+          "cartacapital.com.br",
+          "folhadoestado.com.br"
+        ]
+      },
+      {
+        "texto": "O deputado federal Nikolas Ferreira anunciou que recorreria à Justiça e acionaria o TCU para tentar barrar a licitação.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Metrópoles",
+          "pleno.news",
+          "diariodepernambuco.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Que a contratação já esteja totalmente homologada e concluída.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "cobra incoerência sem Lado A e Lado B documentados (use \"não se aplica\" e critique o ato)",
+    "número por extenso no texto escrito (\"novecentos\"): na tela, nos slides e na legenda use algarismos",
+    "jargão no texto público: aparato estatal (fale como o povo na fila do pão)"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — Mais provocativo e direto ao ponto sobre o uso de dinheiro público."
+  ],
+  "materias": [],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "O foco é demonstrar como o gasto estatal com privilégios é financiado pelo bolso do cidadão.",
+    "principio": "Tributação é a obtenção de renda pelo Estado através da coerção, dividindo a sociedade entre quem paga e quem consome.",
+    "divergencia": "Alguns liberais aceitam licitações estatais estritas, enquanto defensores do livre mercado rejeitam qualquer gasto público com mordomias.",
+    "contra": "O governo argumenta que os celulares são necessários para a comunicação institucional dos parlamentares.",
+    "rebatida": "Nenhum imposto é neutro e a compra de luxo com dinheiro público apenas transfere a conta para quem trabalha.",
+    "evitar": "Falar em corrupção ou roubo ao criticar a licitação.",
+    "incoerencia_tipo": "discurso x prática",
+    "gancho": "Quem paga o iPhone da República?",
+    "ganchos_alternativos": [
+      "Quanto custa o celular do político?",
+      "Mordomia de luxo com o seu imposto."
+    ],
+    "legenda": "Segundo o Poder360 e o pleno.news, o Senado Federal contratou a operadora Claro por quatro milhões, novecentos e cinquenta e sete mil reais para o fornecimento de quatrocentos e vinte e cinco celulares, incluindo noventa e cinco iPhones.\n\nEnquanto o contribuinte sofre com o peso dos impostos, o aparato estatal garante aparelhos novos a cada dois anos pagos por quem trabalha.",
+    "cta": "Manda pro amigo que paga essa conta.",
+    "story": "Você sabia que o Senado gasta milhões em celulares para parlamentares?",
+    "enquete": [
+      "Absurdo total",
+      "Normalidade"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as diretrizes do formato especial e do manual Jararaca.",
+    "roteiro": [
+      {
+        "tempo": "00-04",
+        "fala": "Quem paga o iPhone da República? Quatro milhões, novecentos e cinquenta e sete mil reais.",
+        "tela": "R$ 4,95 MILHÕES",
+        "visual": "Texto gigante em amarelo sobre fundo preto com efeito de impacto."
+      },
+      {
+        "tempo": "04-09",
+        "fala": "Tudo para quatrocentos e vinte e cinco celulares, incluindo noventa e cinco iPhones. O pagador de impostos paga a conta.",
+        "tela": "425 CELULARES",
+        "visual": "Gráfico de barras estilizado mostrando o montante da licitação."
+      },
+      {
+        "tempo": "09-14",
+        "fala": "Manda pro amigo que paga essa conta.",
+        "tela": "MANDA PRO AMIGO",
+        "visual": "Fundo totalmente amarelo com logo do Jararaca e texto em preto."
+      },
+      {
+        "tempo": "14-15",
+        "fala": "Compartilhe a verdade.",
+        "tela": "COMPARTILHE",
+        "visual": "Logotipo e chamada para ação final."
+      }
+    ],
+    "manchete": "Senado gasta milhões com celulares",
+    "nota_visual": "Número R$ 4,95 milhões em destaque na cor amarela sobre fundo escuro.",
+    "fonte_id": "J261115-2",
+    "flagrante_factual": "O Senado Federal contratou o fornecimento de 425 celulares por R$ 4,957 milhões.",
+    "flagrante_ironico": "O contribuinte trabalha o ano todo para garantir o iPhone novo do andar de cima.",
+    "citacaoExibida": "\"Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...\" — Murray N. Rothbard, A Anatomia do Estado"
+  },
+  "telegram": {
+    "message_ids": [
+      334
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-23T01:30:24.992Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "quanto_custa",
+  "fontes_pautas": [
+    "J261115-2"
+  ]
+}
