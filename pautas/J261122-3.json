@@ -1,0 +1,158 @@
+{
+  "id": "J261122-3",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-23T01:28:31.089Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Explica em 30 s",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Explica em 30 s — Projeto de Randolfe quer taxar big techs em 3 por cento · Aneel recomenda caducidade da concessão da Enel SP · Senado aprova compra de celulares",
+      "veiculo": "pautas J261121-1, J261118-1, J261115-2",
+      "data": 1795397298039,
+      "link": "https://www.instagram.com/p/DgAR02qEmTs/ https://www.instagram.com/p/Df7PoO7F8eT/ https://www.instagram.com/p/DfxJQM8k30w/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      25,
+      45
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O senador Randolfe Rodrigues (PT-AP), líder do governo no Congresso Nacional, apresentou o projeto de lei complementar PLP 308 de 2026 que cria a Contribuição Social sobre Serviços Digitais (CSSD) com alíquota de 3% sobre a receita bruta de grandes empresas de tecnologia.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Poder360",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "A cobrança proposta abrangerá empresas com receita bruta global superior a R$ 3 bilhões e faturamento acima de R$ 30 milhões no Brasil.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Poder360",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "Os recursos arrecadados serão destinados ao financiamento de programas federais de renda básica pelo período de cinco anos.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Poder360",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "O projeto inclui atividades como publicidade digital, redes sociais, streaming, mecanismos de busca, venda de dados de usuários e serviços de inteligência artificial generativa, isentando plataformas de comércio e serviços financeiros próprios.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Poder360"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Que a proposta já foi aprovada ou convertida em lei.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "⚠️ revisar [imprecisão] \"Status atual da medida: EM VIGOR\" — sugestão: \"\" — Os fatos mostram que é apenas um projeto apresentado, logo não está em vigor.",
+    "✏️ corrigido [imprecisão] \"O texto ainda não vale e precisa ser votado.\" → \"O projeto foi apresentado no Congresso.\" — Os fatos dizem que o status atual é em vigor, contradizendo o texto."
+  ],
+  "materias": [],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "Abordagem institucional e explicativa sobre o funcionamento do Estado",
+    "principio": "Tributação e regulação como mecanismos estatais que afetam a economia e os preços",
+    "divergencia": "Liberais divergem sobre o impacto imediato de novas contribuições no preço final ao consumidor",
+    "contra": "A arrecadação será destinada a programas sociais de renda básica",
+    "rebatida": "Nenhum imposto é neutro e o custo recai sobre quem consome",
+    "evitar": "Aprovar ou justificar a criação do tributo como medida de justiça social",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O QUE MUDA NA TAXAÇÃO DAS BIG TECHS?",
+    "ganchos_alternativos": [
+      "Entenda o novo projeto para as grandes empresas de tecnologia",
+      "O que é a nova contribuição proposta no Senado?"
+    ],
+    "legenda": "O senador Randolfe Rodrigues apresentou o projeto de lei complementar PLP 308 de 2026, que cria a Contribuição Social sobre Serviços Digitais com alíquota de 3% sobre a receita bruta de grandes empresas de tecnologia, segundo o Estadão, Poder360 e InfoMoney. A cobrança proposta abrangerá empresas com receita bruta global superior a R$ 3 bilhões e faturamento acima de R$ 30 milhões no Brasil. Os recursos arrecadados serão destinados ao financiamento de programas federais de renda básica pelo período de cinco anos.\n\nEntenda os detalhes da proposta apresentada no Congresso e o seu alcance no mercado digital.",
+    "cta": "Manda pro amigo que quer entender as novas regras.",
+    "story": "Você acompanhou a proposta do novo projeto para o setor digital?",
+    "enquete": [
+      "Sim, acompanhei",
+      "Não vi os detalhes"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as regras do especial didático e fatos checados.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "O que muda na taxação das grandes empresas de tecnologia no Brasil?",
+        "tela": "TAXAÇÃO TECH",
+        "visual": "Texto centralizado em amarelo sobre fundo preto"
+      },
+      {
+        "tempo": "00:06",
+        "fala": "O senador Randolfe Rodrigues apresentou o projeto de lei complementar PLP trezentos e oito de dois mil e vinte e seis.",
+        "tela": "PLP 308/2026",
+        "visual": "Gráfico simples com o número do projeto"
+      },
+      {
+        "tempo": "00:15",
+        "fala": "A proposta cria uma alíquota de três por cento sobre a receita bruta de empresas com faturamento superior a três bilhões de reais no mundo e trinta milhões no país.",
+        "tela": "ALÍQUOTA 3%",
+        "visual": "Destaque para os percentuais e valores"
+      },
+      {
+        "tempo": "00:24",
+        "fala": "A arrecadação será usada para financiar programas federais de renda básica por cinco anos. O projeto foi apresentado no Congresso.",
+        "tela": "AINDA NÃO VALE",
+        "visual": "Ícone de relógio e status do projeto"
+      },
+      {
+        "tempo": "00:32",
+        "fala": "Manda para o amigo que quer entender o cenário econômico.",
+        "tela": "COMPARTILHE",
+        "visual": "Tela final amarela com o logotipo e chamada"
+      }
+    ],
+    "manchete": "Projeto quer taxar big techs em 3 por cento",
+    "nota_visual": "Fundo preto com tarjas amarelas e letras em caixa alta",
+    "fonte_id": "J261121-1",
+    "subtitulo": "Entenda os detalhes da nova proposta apresentada no Senado",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      332
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-23T01:28:31.090Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "explica",
+  "fontes_pautas": [
+    "J261121-1"
+  ]
+}
