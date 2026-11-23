@@ -1,6 +1,6 @@
 {
   "id": "J261122-4",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-11-23T01:30:24.992Z",
   "formato": "reel_narrado",
@@ -153,10 +153,37 @@
     {
       "ts": "2026-11-23T01:30:24.992Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-23T01:32:14.954Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-11-23T01:33:30.362Z",
+      "acao": "vídeo gerado (23 s, 6 telas, 6.2 MB)"
     }
   ],
   "especial": "quanto_custa",
   "fontes_pautas": [
     "J261115-2"
-  ]
+  ],
+  "arte": {
+    "variante": "reel",
+    "arquivos": [
+      "pautas/J261122-4-arte/reel.mp4"
+    ],
+    "segundos": 23,
+    "mb": 6.2,
+    "voz": "Gemini (Kore)",
+    "estilo": "dinamico",
+    "trilha": {
+      "arquivo": "propria-pulso.mp3",
+      "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-11-23T01:33:30.362Z",
+    "foto": null
+  }
 }
