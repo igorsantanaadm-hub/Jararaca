@@ -1,0 +1,158 @@
+{
+  "id": "J261123-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-23T10:18:43.387Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Ajuste fiscal avança para votação na Câmara",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Ajuste fiscal avança para votação na Câmara nesta segunda (23) após aval do Senado; proposta prevê impacto bilionário",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSVZ3UHNER01IZzdIQ1FPcWdvc2N3RWtaaU5JX1RkR1pqSHZTZ2REcjRxeGJvYWNkcERkNU5wM0xmSjNjUHh6clhYLWJ5T1Zia2h0bGg0SDJfZ1ZWd09GVVlpc0oxT1Z2WHllSUFfSzlFWFJLbG4xR0hXQ3dNWUUxdmVkeXVwbVFzSzZ4OHFQXzVpdHdoUHR3?oc=5",
+      "data": 1795426419000,
+      "veiculo": "ND Mais",
+      "chave": "ajuste fiscal avanca para votacao na camara nesta segunda 23 apos aval",
+      "id": 21,
+      "nota": 8,
+      "assunto": "Ajuste fiscal avanca na Camara"
+    },
+    "tema_manual": "Orçamento e Gasto Público"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O ajuste fiscal avança para votação na Câmara dos Deputados nesta segunda-feira (23), após o plano ter impacto estimado de até R$ 56 bilhões.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "BBC",
+          "Folha",
+          "pt.org.br"
+        ]
+      },
+      {
+        "texto": "O Projeto de Lei Complementar 299/2026 teve o texto-base aprovado pelos senadores em 12 de novembro, por 45 votos a 31.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "Folha",
+          "pt.org.br"
+        ]
+      },
+      {
+        "texto": "A proposta do governo amplia de 10% para 20% o corte em uma série de benefícios tributários concedidos pela União.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "pt.org.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "Projeto de Lei Complementar 299/2026",
+    "consulta_oficial": "Projeto de Lei Complementar 299 2026 Congresso Nacional",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Conferir a pauta de votação da Câmara dos Deputados no dia 23 de novembro de 2026.",
+    "nao_da_para_afirmar": "Aprovação já garantida na Câmara sem alterações.",
+    "falta": "Registro oficial da votação final na Câmara dos Deputados.",
+    "veredito": "PASSA",
+    "motivo": "O fato central e os dados essenciais da pauta estão sustentados pelas matérias fornecidas.",
+    "ajustes": [
+      "rebaixei \"A proposta do governo amplia de 10% para 20% o cor…\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"promete mais impacto no bolso de quem produz\" → \"avança para morder ainda mais o bolso de quem produz\" — O status atual é que a medida ainda não vale e a fonte não usa a palavra promete para essa consequência."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "pt.org.br",
+      "titulo": "Entenda em 10 pontos como funciona o ajuste fiscal proposto pelo Governo Lula – Partido dos Trabalhadores",
+      "url": "https://pt.org.br/entenda-em-10-pontos-como-funciona-o-ajuste-fiscal-proposto-pelo-governo-lula",
+      "data": "Wed, 18 Nov 2026 20:14:22 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "bbc.com",
+      "titulo": "Plano de Moretti é só 'primeiro passo', e governo Lula deve ...",
+      "url": "https://www.bbc.com/portuguese/articles/cm1dvg9n5w2xo",
+      "data": "Mon, 23 Nov 2026 09:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "Senado retoma análise do 'plano Moretti' de ajuste - 18/11/2026 - Economia - Folha",
+      "url": "https://www1.folha.uol.com.br/mercado/2026/11/senado-retoma-analise-de-possiveis-mudancas-no-plano-moretti-de-ajuste-nas-contas.shtml",
+      "data": "Wed, 18 Nov 2026 16:19:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "Entenda a proposta de ajuste fiscal do governo Lula - 19/11/2026 - Economia - Folha",
+      "url": "https://www1.folha.uol.com.br/mercado/2026/11/entenda-o-plano-moretti-proposta-de-ajuste-fiscal-do-governo-lula-que-foi-aprovada-pelo-senado.shtml",
+      "data": "Thu, 19 Nov 2026 04:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na limitação do Estado e no impacto do gasto público sobre o pagador de impostos.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Alguns aceitam ajustes fiscais para conter o déficit, enquanto outros apontam que o problema real é o tamanho do Estado.",
+    "contra": "O governo devolve em serviços.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios pagos por quem trabalha.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Ajuste bilionário. Adivinha quem paga a conta?",
+    "ganchos_alternativos": [
+      "Mais um ajuste para cobrir o apetite estatal.",
+      "A conta do tamanho do Estado chegou."
+    ],
+    "legenda": "Segundo a Folha, o Projeto de Lei Complementar 299/2026 avança para votação na Câmara dos Deputados após o plano ter impacto estimado de até R$ 56 bilhões e aval dos senadores. A proposta amplia de 10% para 20% o corte em benefícios tributários concedidos pela União.\n\nO governo gasta, o buraco aumenta e a solução encontrada é sempre mexer nos mesmos bolsos.",
+    "cta": "Manda pro amigo que acha que ajuste fiscal é corte de privilégio do governo.",
+    "story": "Você acredita que o governo vai gastar menos com esse ajuste?",
+    "enquete": [
+      "Vai sobrar para o povo",
+      "Vai cortar privilégio"
+    ],
+    "citacao_tipo": "parafrase",
+    "citacao": "Na linha de Rothbard, o Estado obtém seu rendimento através do uso da coerção.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados corretamente, tom e diretrizes seguidos.",
+    "manchete": "Ajuste bilionário de até R$ 56 bilhões avança",
+    "nota_visual": "Fundo preto com tarja amarela destacando o impacto de até R$ 56 bilhões do Projeto de Lei Complementar 299/2026.",
+    "subtitulo": "Projeto de Lei Complementar 299/2026 avança para morder ainda mais o bolso de quem produz.",
+    "citacaoExibida": "Na linha de Rothbard, o Estado obtém seu rendimento através do uso da coerção."
+  },
+  "telegram": {
+    "message_ids": [
+      348,
+      349
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-23T10:18:43.387Z",
+      "acao": "criado"
+    }
+  ]
+}

@@ -1,22 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Senado aprova limite para créditos tributários (Senado aprova ajuste fiscal que limita uso de créditos tributários por empresas) Senado aprova ajuste fiscal limitando créditos tributários",
-      "ts": 1794909953664
-    },
-    {
-      "t": "Petrobras recebe novos repasses e subsídios (Petrobras recebe repasse de R$ 1,9 bi e atinge R$ 18 bilhões em subsídios) Petrobras recebe bilhões em subsídios estatais",
-      "ts": 1794910245237
-    },
-    {
-      "t": "Aneel recomenda caducidade da concessão da Enel SP (Aneel forma maioria para recomendar caducidade da Enel SP, mas decisão final é adiada) Aneel recomenda caducidade da Enel SP",
-      "ts": 1794996334127
-    },
-    {
-      "t": "Custo Brasil chega a R$ 3,5 trilhões (Custo Brasil atinge R$ 3,5 trilhões com inclusão de gastos com segurança e juros reais) Custo Brasil atinge trilhões",
-      "ts": 1794996403432
-    },
-    {
       "t": "TCU mantém Correios na lista de riscos fiscais (TCU mantém Correios em lista de estatais da administração federal com riscos fiscais) TCU mantém Correios em lista de riscos",
       "ts": 1795082855382
     },
@@ -47,15 +31,19 @@
     {
       "t": "Dez pontos do ajuste fiscal do governo (Entenda em 10 pontos como funciona o ajuste fiscal proposto pelo Governo Lula) Detalhes do ajuste fiscal do governo",
       "ts": 1795341613905
+    },
+    {
+      "t": "Pacote fiscal de R$ 50 bilhões em análise (Deputados analisam pacote fiscal com estimativa de R$ 50 bi) Deputados analisam pacote fiscal bilionário",
+      "ts": 1795429006660
+    },
+    {
+      "t": "Ajuste fiscal avança para votação na Câmara (Ajuste fiscal avança para votação na Câmara nesta segunda (23) após aval do Senado; proposta prevê impacto bilionário) Ajuste fiscal avanca na Camara",
+      "ts": 1795429121298
     }
   ],
   "_barradas": {
-    "stf usa peticoes em investigacoes criminais e levanta debate sobre ata": 1795341357701
+    "estrategia na camara relator blinda ajuste fiscal para acelerar votaca": 1795429044340
   },
-  "senado aprova ajuste fiscal que limita uso de creditos tributarios por": 1794909953664,
-  "petrobras recebe repasse de r 1 9 bi e atinge r 18 bilhoes em subsidio": 1794910245237,
-  "aneel forma maioria para recomendar caducidade da enel sp mas decisao ": 1794996334127,
-  "custo brasil atinge r 3 5 trilhoes com inclusao de gastos com seguranc": 1794996403432,
   "tcu mantem correios em lista de estatais da administracao federal com ": 1795082855382,
   "senado aprova pl dos postes que vai a sancao presidencial": 1795082922555,
   "na mira de moraes van hattem sob risco de censura": 1795169100792,
@@ -63,5 +51,7 @@
   "lider do governo no congresso randolfe rodrigues apresenta projeto par": 1795254760257,
   "papel de alcolumbre na votacao do ajuste fiscal amplia dependencia de ": 1795255001595,
   "dino reacende debate sobre imunidade parlamentar no caso van hattem": 1795341287746,
-  "entenda em 10 pontos como funciona o ajuste fiscal proposto pelo gover": 1795341613905
+  "entenda em 10 pontos como funciona o ajuste fiscal proposto pelo gover": 1795341613905,
+  "deputados analisam pacote fiscal com estimativa de r 50 bi": 1795429006660,
+  "ajuste fiscal avanca para votacao na camara nesta segunda 23 apos aval": 1795429121298
 }

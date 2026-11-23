@@ -1,0 +1,217 @@
+{
+  "id": "J261123-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-23T10:16:48.792Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Pacote fiscal de R$ 50 bilhões em análise",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Deputados analisam pacote fiscal com estimativa de R$ 50 bi",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0xYnNialdCNGtrTGswWFZFYmJxVENrZkVZVlBueFM5b0o4NTFfV1JySFJfWThXT0RwWVoyN0lJUUthTjY1dmZoUjh2V2NLa0FvNUV5d09ITDJEM0FhT0NJSXIxTzcyWXJOVFNkMHpxdWpKUzd3QXJxekU5eEROQQ?oc=5",
+      "data": 1795404360000,
+      "veiculo": "SpaceMoney",
+      "chave": "deputados analisam pacote fiscal com estimativa de r 50 bi",
+      "id": 69,
+      "nota": 9,
+      "assunto": "Deputados analisam pacote fiscal bilionário"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Senado concluiu a votação do projeto de ajuste fiscal do governo, com texto indo para a Câmara dos Deputados.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "veiculos": [
+          "O Globo",
+          "g1",
+          "Agência Brasil",
+          "cartacapital.com.br"
+        ]
+      },
+      {
+        "texto": "O impacto nas contas públicas em 2027 é estimado em R$ 50 bilhões segundo o ministro Bruno Moretti [1] e o relator Eduardo Braga [2], ou entre R$ 45,1 bilhões e R$ 56,1 bilhões [3], ou até R$ 60 bilhões [4].",
+        "status": "DIVERGENTE",
+        "fontes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "veiculos": [
+          "O Globo",
+          "g1",
+          "Agência Brasil",
+          "cartacapital.com.br"
+        ]
+      },
+      {
+        "texto": "O Senado rejeitou destaques da oposição que tentavam modificar o projeto de ajuste fiscal.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "O Globo",
+          "Agência Brasil"
+        ]
+      },
+      {
+        "texto": "O relator Eduardo Braga aceitou flexibilizar trecho dos repasses da Lei Kandir, elevando o teto de R$ 1 bilhão para R$ 2 bilhões por ano entre 2027 e 2030, quitando o passivo até 2030.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "O Globo",
+          "Agência Brasil"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "Projeto de Lei Complementar (PLP 299/2026) aprovado no Senado",
+    "consulta_oficial": "PLP 299/2026 Senado Federal",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar a tramitação e votação na Câmara dos Deputados.",
+    "nao_da_para_afirmar": "Que a votação na Câmara já ocorreu.",
+    "falta": "Aprovação final na Câmara dos Deputados e sanção presidencial.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da pauta e os números gerais estão amplamente respaldados pelas matérias fornecidas.",
+    "ajustes": [
+      "rechecado com 1 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [
+    "há número DIVERGENTE entre veículos: confira se o texto não usa a versão em disputa"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — É direto, verdadeiro e alinhado com o tom crítico do perfil sem usar números divergentes."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "oglobo.globo.com",
+      "titulo": "Senado conclui votação do pacote fiscal após destaques serem rejeitados e governo fechar acordo sobre repasse a estados",
+      "url": "https://oglobo.globo.com/economia/noticia/2026/11/18/senado-mudancas-no-pacote-fiscal.ghtml",
+      "data": "Wed, 18 Nov 2026 10:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "g1.globo.com",
+      "titulo": "Ajuste fiscal: Câmara vota projeto com economia de R$ 50 bilhões | G1",
+      "url": "https://g1.globo.com/politica/noticia/2026/11/23/camara-vota-projeto-de-ajuste-fiscal-nesta-segunda-projecao-de-economia-e-de-r-50-bilhoes-em-2027.ghtml",
+      "data": "Mon, 23 Nov 2026 03:00:01 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Senado rejeita mudanças no texto e aprova ajuste fiscal do governo | Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-11/senado-rejeita-mudancas-no-texto-e-aprova-ajuste-fiscal-do-governo",
+      "data": "Thu, 19 Nov 2026 01:39:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "cartacapital.com.br",
+      "titulo": "Senado conclui votação do ajuste fiscal; texto vai à Câmara",
+      "url": "https://www.cartacapital.com.br/economia/senado-conclui-votacao-do-ajuste-fiscal-que-pode-gerar-economia-de-ate-r-60-bi-texto-vai-a-camara",
+      "data": "Wed, 18 Nov 2026 22:09:19 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "cartacapital.com.br",
+      "titulo": "Balanço de pagamentos e ajuste fiscal",
+      "url": "https://www.cartacapital.com.br/artigo/balanco-de-pagamentos-e-ajuste-fiscal",
+      "data": "Thu, 19 Nov 2026 10:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na limitação estrita do poder estatal sobre a economia e os recursos gerados pela sociedade.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Alguns liberais aceitam ajustes fiscais para conter o endividamento, enquanto outros apontam que qualquer corte de gastos via novos tributos apenas valida a expansão do Estado.",
+    "contra": "O governo devolve em serviços.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A conta do Estado sempre sobra para você.",
+    "ganchos_alternativos": [
+      "Cinquenta bilhões de problemas criados por quem governa.",
+      "Mais um pacote fiscal para o seu bolso pagar."
+    ],
+    "legenda": "Segundo o g1 e a Agência Brasil, o Senado concluiu a votação do projeto de ajuste fiscal do governo, enviando o texto para análise da Câmara dos Deputados. O impacto nas contas públicas é estimado em dezenas de bilhões de reais, enquanto o relator Eduardo Braga negociou repasses bilionários da Lei Kandir.\n\nAnotou quem vai pagar a conta dessa festa de repasses e ajustes? Pois é, sempre o mesmo.",
+    "cta": "Manda pro amigo que acha que conta pública se resolve cobrando mais.",
+    "story": "Você acha que esse pacote fiscal vai sobrar para quem?",
+    "enquete": [
+      "Para o governo",
+      "Para o seu bolso"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Todos os dados foram checados e o tom está rigorosamente alinhado ao manual.",
+    "slides": [
+      {
+        "titulo": "Ajuste fiscal bilionário no forno",
+        "texto": "Segundo o g1 e a Agência Brasil, o Senado concluiu a votação do projeto de ajuste fiscal do governo, enviando o texto para a Câmara dos Deputados.",
+        "visual": "Ícone de documento com marca de aprovação e setas indicando trâmite."
+      },
+      {
+        "titulo": "Dezenas de bilhões na mesa",
+        "texto": "O impacto nas contas públicas é estimado em dezenas de bilhões de reais para os próximos anos.",
+        "visual": "Gráfico de barras em amarelo destacando montantes bilionários."
+      },
+      {
+        "titulo": "Negociações e repasses elevados",
+        "texto": "O relator Eduardo Braga aceitou flexibilizar trechos e elevar repasses bilionários previstos na Lei Kandir entre 2027 e 2030.",
+        "visual": "Balança desregulada simbolizando negociações políticas."
+      },
+      {
+        "titulo": "Quem paga a conta?",
+        "texto": "Enquanto o governo movimenta bilhões em repasses e ajustes, a fatura final sempre sobra inteira para quem produz.",
+        "visual": "Ícone de cifrão cercado por traços de interrogação."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "manchete": "",
+    "nota_visual": "",
+    "subtitulo": "",
+    "citacaoExibida": "\"O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.\" — John C. Calhoun citado em Murray N. Rothbard, Governo e Mercado"
+  },
+  "telegram": {
+    "message_ids": [
+      346,
+      347
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-23T10:16:48.792Z",
+      "acao": "criado"
+    }
+  ]
+}
