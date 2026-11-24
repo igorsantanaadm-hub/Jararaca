@@ -1,6 +1,6 @@
 {
   "id": "J261124-2",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-11-24T10:15:27.972Z",
   "formato": "carrossel",
@@ -202,6 +202,28 @@
     {
       "ts": "2026-11-24T10:15:27.972Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-24T11:20:30.314Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-11-24T11:22:34.888Z",
+      "acao": "arte gerada (carrossel, 7 imagem(ns))"
     }
-  ]
+  ],
+  "arte": {
+    "variante": "carrossel",
+    "arquivos": [
+      "pautas/J261124-2-arte/01-capa.png",
+      "pautas/J261124-2-arte/02-fato.png",
+      "pautas/J261124-2-arte/03-fato.png",
+      "pautas/J261124-2-arte/04-fato.png",
+      "pautas/J261124-2-arte/05-fato.png",
+      "pautas/J261124-2-arte/06-principio.png",
+      "pautas/J261124-2-arte/07-cta.png"
+    ],
+    "gerada": "2026-11-24T11:22:34.888Z",
+    "foto": null
+  }
 }

@@ -1,6 +1,6 @@
 {
   "id": "J261124-1",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-11-24T10:12:29.244Z",
   "formato": "imagem",
@@ -178,6 +178,25 @@
     {
       "ts": "2026-11-24T10:12:29.244Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-24T11:20:12.067Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-11-24T11:20:24.706Z",
+      "acao": "arte gerada (numero, 1 imagem(ns))"
     }
-  ]
+  ],
+  "arte": {
+    "variante": "numero",
+    "arquivos": [
+      "pautas/J261124-1-arte/arte.png"
+    ],
+    "gerada": "2026-11-24T11:20:24.706Z",
+    "foto": {
+      "credito": "Foto: Pixabay/PublicDomainPictures",
+      "url": "https://pixabay.com/photos/business-cash-coin-concept-credit-18061/"
+    }
+  }
 }
