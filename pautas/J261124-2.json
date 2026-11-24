@@ -1,0 +1,207 @@
+{
+  "id": "J261124-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-24T10:15:27.972Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Investimentos recordes e queda nas ações da Petrobras",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Com ações em baixa, Petrobras apresenta previsão recorde de investimentos: o que preocupa investidores na estatal?",
+      "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNSXJCOHVwNks5VjRlNWM1UTNQbHdFcXZSSnR6WXpaTk04RW5uTUxYcWxzNWtoeGZObjU5cWkycDl3bzNJVjlvY0dXYjJVOTlYYXRjbjB1UXhJM1ZsOGVlbS1Fd1hyUFd6MlV1VmVtcUM0Y3VnQmx4OGNHLVdCSmFlajBrdVhQaTVmQjQzMEdTcW12V2FIZWJNUkdFd1FVekNtMUVmS3dtdS0zZE5VWmUydUNFY3FrME1lSVFudV95clZUbjZQYkdzUnJFRzEwSkdlTjB5Q3I0dUVWSFRSaldsb2thSldFRkduNF9wOTk0YlFxVTFocURTdkRERVRjTUgwVkhpSzdzalRtRGvSAZoCQVVfeXFMT0cxRjVCMzNuNW0xSkRWeno3TVF5cG5GR1pOdWJwNWMwMjVDN0lDczdQYldlMUFnM1hYOXk2by0tQ1JFOXJaTTVxWjRWd1hLSzVOUXdWOWVLSnRhOWdhaDhBeTNzRC1TRnItTnlKTHFkWjlnSjYzYS1qdEdpeTIwb3BRYmtnMldYSGtqeDNXT3V6MkdMSnJvNnNvaWxDcXJnX0pQb04zaHJ6eEZUeFBUOEZtMW9YUWJ1OWNyODlGTUw5OWYzVUFKS05oWmF4UE9ZM0Rfdm5iM3pUT0ZZTjYzTTRRcmk0NGtZT1NUSHFTYkJ0VDIzWFc2aDRUWDFRZWFhWnJKcTJ3ZHkzVFpRcGstcHZJY0hTdTY0ZHZ3?oc=5",
+      "data": 1795489200000,
+      "veiculo": "O GLOBO",
+      "chave": "com acoes em baixa petrobras apresenta previsao recorde de investiment",
+      "id": 86,
+      "nota": 8,
+      "assunto": "Petrobras apresenta investimentos bilionarios"
+    },
+    "tema_manual": "Estatais e privatização"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "As ações da Petrobras (PETR3 e PETR4) tiveram queda em sessão recente.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "veiculos": [
+          "InfoMoney",
+          "moneytimes.com.br",
+          "statusinvest.com.br",
+          "investidor10.com.br"
+        ]
+      },
+      {
+        "texto": "A Petrobras deverá apresentar um plano estratégico com aumento dos investimentos para os próximos anos, avaliado por analistas como um fator que pode limitar o potencial de dividendos.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "InfoMoney",
+          "moneytimes.com.br"
+        ]
+      },
+      {
+        "texto": "O Citi cortou o preço-alvo da Petrobras para R$ 48 ante R$ 56 em relatório e manteve recomendação neutra.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "moneytimes.com.br"
+        ]
+      },
+      {
+        "texto": "O Citi e o UBS BB apontaram preocupações de investidores com o aumento do capex e os reflexos nos dividendos da estatal.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "moneytimes.com.br"
+        ]
+      },
+      {
+        "texto": "O que preocupa investidores na estatal.",
+        "status": "OPINIÃO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "InfoMoney",
+          "moneytimes.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "A extensão exata do impacto ou o teor definitivo do novo plano de investimentos sem a confirmação oficial da divulgação pela empresa.",
+    "falta": "Divulgação oficial do plano estratégico da Petrobras.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a previsão de investimentos e o comportamento das ações possui sustentação nas matérias, sendo a preocupação classificada como opinião.",
+    "ajustes": []
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "⚠️ revisar [intenção atribuída] \"O foco é político\" — sugestão: \"O plano estratégico\" — Atribui motivo político específico à diretoria ou plano estratégico sem constar nos fatos checados.",
+    "🪝 gancho trocado pela opção mais forte — A opção 2 usa ironia direta e deboche sobre a dinâmica da estatal sem violar regras."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "moneytimes.com.br",
+      "titulo": "Petrobras (PETR4): Citi coloca novo risco para dividendos e corta preço-alvo – Money Times",
+      "url": "https://www.moneytimes.com.br/mercado-ve-alta-de-capex-como-risco-em-novo-plano-da-petrobras-citi-corta-preco-alvo-rnda",
+      "data": "Tue, 17 Nov 2026 21:20:58 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "infomoney.com.br",
+      "titulo": "Petrobras (PETR3;PETR4): 3 fatores que fizeram as ações caírem mais de 3% nesta 2ª",
+      "url": "https://www.infomoney.com.br/mercados/petrobras-petr3petr4-3-fatores-que-fizeram-as-acoes-cairem-mais-de-3-nesta-2a",
+      "data": "Mon, 23 Nov 2026 21:39:04 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "statusinvest.com.br",
+      "titulo": "Ações, fundos imobiliários e tudo sobre investimentos | Status Invest",
+      "url": "https://statusinvest.com.br",
+      "data": "Wed, 18 Nov 2026 21:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "investidor10.com.br",
+      "titulo": "Dólar avança e Ibovespa volta a cair à espera de ajuste fiscal - Investidor10",
+      "url": "https://investidor10.com.br/noticias/dolar-avanca-e-ibovespa-volta-a-cair-a-espera-de-ajuste-fiscal-123963",
+      "data": "Wed, 18 Nov 2026 15:14:52 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "O foco está na proteção da propriedade dos acionheiros contra a gastança política em estatal.",
+    "principio": "Monopólio é privilégio concedido pelo governo e gerido para atender a interesses políticos e não aos acionheiros.",
+    "divergencia": "Liberais divergem sobre o ritmo de privatização imediata frente ao controle estatal remanescente.",
+    "contra": "Existem monopólios naturais onde o Estado precisa direcionar os investimentos estratégicos.",
+    "rebatida": "O monopólio estatal apenas garante privilégios exclusivos dados a grupos políticos e esmaga o retorno de quem trabalha.",
+    "evitar": "Propor conselhos de administração mais técnicos ou planos de investimento eficientes para a estatal.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A estatal gasta mais e o acionista chora.",
+    "ganchos_alternativos": [
+      "Recorde de gasto, queda na ação.",
+      "O dinheiro some e a ação despenca."
+    ],
+    "legenda": "Segundo a imprensa, as ações da Petrobras registraram queda em sessão recente após projeções de aumento nos investimentos da estatal. Segundo o moneytimes.com.br, analistas apontaram que o encarecimento do capex pode limitar o pagamento de dividendos aos acionheiros.\n\nO dinheiro nunca é do governo, mas o prejuízo é sempre de quem carrega o piano nas costas.",
+    "cta": "Manda pro amigo que acha que estatal dá lucro.",
+    "story": "Você confia seu dinheiro em plano de investimento de estatal?",
+    "enquete": [
+      "Sim, confio",
+      "Corre que é cilada"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos corretos, tom adequado e alinhado ao manual.",
+    "slides": [
+      {
+        "titulo": "Investimento recorde",
+        "texto": "As ações da Petrobras fecharam em queda em sessão recente após o mercado reagir a projeções de forte aumento de investimentos da estatal.",
+        "visual": "Gráfico de ações apontando para baixo em fundo preto com tarja amarela."
+      },
+      {
+        "titulo": "A conta não fecha",
+        "texto": "Segundo o moneytimes.com.br, o Citi cortou o preço-alvo da Petrobras para R$ 48 e manteve recomendação neutra devido aos novos planos.",
+        "visual": "Número R$ 48 em destaque com ícone de alerta."
+      },
+      {
+        "titulo": "Cadê o dividendo?",
+        "texto": "O aumento do capex gerou forte preocupação entre investidores com o reflexo direto na distribuição dos dividendos.",
+        "visual": "Ilustração de carteira vazia e cifrão cortado."
+      },
+      {
+        "titulo": "O foco é político",
+        "texto": "Enquanto o plano estratégico incha os gastos da empresa, quem paga a conta da festa é sempre o acionista e o cidadão.",
+        "visual": "Silhueta de político com chave de cofre e cifrão."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      367,
+      368
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-24T10:15:27.972Z",
+      "acao": "criado"
+    }
+  ]
+}

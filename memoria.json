@@ -1,14 +1,6 @@
 {
   "_temas": [
     {
-      "t": "TCU mantém Correios na lista de riscos fiscais (TCU mantém Correios em lista de estatais da administração federal com riscos fiscais) TCU mantém Correios em lista de riscos",
-      "ts": 1795082855382
-    },
-    {
-      "t": "Senado aprova PL dos postes para sanção (Senado aprova PL dos postes, que vai à sanção presidencial) Senado aprova lei dos postes",
-      "ts": 1795082922555
-    },
-    {
       "t": "Deputado Van Hattem na mira do STF (Na mira de Moraes: Van Hattem sob risco de censura) Deputado Van Hattem sob risco de censura",
       "ts": 1795169100792
     },
@@ -39,13 +31,21 @@
     {
       "t": "Ajuste fiscal avança para votação na Câmara (Ajuste fiscal avança para votação na Câmara nesta segunda (23) após aval do Senado; proposta prevê impacto bilionário) Ajuste fiscal avanca na Camara",
       "ts": 1795429121298
+    },
+    {
+      "t": "Cr3dito suplementar de R$ 2,2 bilh#es para Petrobras (Portaria abre crédito suplementar de R$ 2,2 bilhões para Petrobras) Governo abre crédito suplementar para Petrobras",
+      "ts": 1795515147148
+    },
+    {
+      "t": "Investimentos recordes e queda nas ações da Petrobras (Com ações em baixa, Petrobras apresenta previsão recorde de investimentos: o que preocupa investidores na estatal?) Petrobras apresenta investimentos bilionarios",
+      "ts": 1795515326022
     }
   ],
   "_barradas": {
-    "estrategia na camara relator blinda ajuste fiscal para acelerar votaca": 1795429044340
+    "camara pode votar aumento do limite do mei para r 130 mil": 1795515186119,
+    "camara aprova projeto que permite parques sustentaveis em terrenos pri": 1795515227931,
+    "camara aprova ajuste fiscal de lula por que pacote e tao polemico e na": 1795515253850
   },
-  "tcu mantem correios em lista de estatais da administracao federal com ": 1795082855382,
-  "senado aprova pl dos postes que vai a sancao presidencial": 1795082922555,
   "na mira de moraes van hattem sob risco de censura": 1795169100792,
   "novo projeto de lei elaborado por deputados da bancada de apoio ao gov": 1795169218457,
   "lider do governo no congresso randolfe rodrigues apresenta projeto par": 1795254760257,
@@ -53,5 +53,7 @@
   "dino reacende debate sobre imunidade parlamentar no caso van hattem": 1795341287746,
   "entenda em 10 pontos como funciona o ajuste fiscal proposto pelo gover": 1795341613905,
   "deputados analisam pacote fiscal com estimativa de r 50 bi": 1795429006660,
-  "ajuste fiscal avanca para votacao na camara nesta segunda 23 apos aval": 1795429121298
+  "ajuste fiscal avanca para votacao na camara nesta segunda 23 apos aval": 1795429121298,
+  "portaria abre credito suplementar de r 2 2 bilhoes para petrobras": 1795515147148,
+  "com acoes em baixa petrobras apresenta previsao recorde de investiment": 1795515326022
 }

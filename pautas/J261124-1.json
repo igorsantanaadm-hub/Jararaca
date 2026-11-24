@@ -1,0 +1,183 @@
+{
+  "id": "J261124-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-24T10:12:29.244Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Cr3dito suplementar de R$ 2,2 bilh#es para Petrobras",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Portaria abre crédito suplementar de R$ 2,2 bilhões para Petrobras",
+      "link": "https://www.poder360.com.br/poder-governo/portaria-abre-credito-suplementar-de-r-22-bilhoes-para-petrobras/",
+      "data": 1795513205000,
+      "veiculo": "Poder360",
+      "chave": "portaria abre credito suplementar de r 2 2 bilhoes para petrobras",
+      "id": 12,
+      "nota": 8,
+      "assunto": "Governo abre crédito suplementar para Petrobras"
+    },
+    "tema_manual": "Gastos e or#amento"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Ministério da Gestão e da Inovação em Serviços Públicos abriu um crédito suplementar de R$ 2,2 bilhões ao Orçamento de Investimento da União em favor da Petróleo Brasileiro S.A. (Petrobras).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          4
+        ],
+        "veiculos": [
+          "otempo.com.br",
+          "atlaspublico.com.br"
+        ]
+      },
+      {
+        "texto": "A medida foi formalizada por meio da Portaria MGI nº 9.532, publicada no Diário Oficial da União (DOU) e assinada pela ministra Esther Dweck.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "otempo.com.br"
+        ]
+      },
+      {
+        "texto": "Do valor total, R$ 2,039 bilhões serão alocados na manutenção da infraestrutura operacional e suporte ao segmento de exploração e produção de petróleo e gás natural em âmbito nacional.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "otempo.com.br"
+        ]
+      },
+      {
+        "texto": "Foram destinados R$ 161 milhões para o desenvolvimento da produção de combustíveis minerais, sendo R$ 31 milhões para a Região Norte e R$ 130 milhões para a Região Nordeste.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "otempo.com.br"
+        ]
+      },
+      {
+        "texto": "O crédito suplementar é financiado pela anulação parcial de uma dotação orçamentária no mesmo valor, com cancelamento de verbas originalmente destinadas ao desenvolvimento da produção de petróleo e gás natural na Região Sudeste.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "otempo.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "Portaria MGI nº 9.532, publicada no Diário Oficial da União",
+    "consulta_oficial": "Portaria MGI nº 9.532 crédito suplementar Petrobras R$ 2,2 bilhões",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "O impacto financeiro de longo prazo nas contas da estatal.",
+    "falta": "Texto integral da Portaria MGI nº 9.532 no Diário Oficial da União.",
+    "veredito": "PASSA",
+    "motivo": "O fato central está confirmado por múltiplas fontes e amparado em ato oficial informado na matéria.",
+    "ajustes": [
+      "rechecado com 2 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 1 é curto, direto e tem forte apelo irônico contra gastos estatais."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "otempo.com.br",
+      "titulo": "Governo altera orçamento da Petrobras e redireciona R$ 2,2 bilhões para manutenção",
+      "url": "https://www.otempo.com.br/politica/2026/11/24/governo-altera-orcamento-da-petrobras-e-redireciona-r-22-bilhoes-para-manutencao",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "contrapontobrasil.com.br",
+      "titulo": "Propaganda, EBC e Lei Rouanet: quanto o governo gasta e com quem | Contraponto Brasil",
+      "url": "https://contrapontobrasil.com.br/propaganda-ebc-e-rouanet",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "c-level.folha.uol.com.br",
+      "titulo": "IPO da Anthropic deve ser precificado nesta quarta (18) - 18/11/2026 - IA - C-Level Folha",
+      "url": "https://c-level.folha.uol.com.br/ia/2026/11/anthropic-deve-anunciar-preco-de-acoes-para-ipo-nesta-quarta-feira.shtml",
+      "data": "Wed, 18 Nov 2026 11:17:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "atlaspublico.com.br",
+      "titulo": "Ministério da Gestão abre crédito suplementar de R$ 2,2 ...",
+      "url": "https://atlaspublico.com.br/noticias/ministerio-da-gestao-abre-credito-suplementar-de-rs-2-2-104558",
+      "data": "Tue, 24 Nov 2026 08:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "assets.imprensaoficial.ms.gov.br",
+      "titulo": "Diário Oficial Eletrônico n. 12.333",
+      "url": "https://assets.imprensaoficial.ms.gov.br/public/prd/Diario%20Oficial/2026/11/18/DO12333_18_11_2026.pdf",
+      "data": "Wed, 18 Nov 2026 12:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "O foco está na alocação coercitiva de recursos e na divisão fiscal promovida pelo Estado.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o grau aceitável de intervenção estatal em empresas de economia mista.",
+    "contra": "O governo devolve em serviços e investimentos estratégicos.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios pagos por quem trabalha.",
+    "evitar": "Defender ajuste fiscal ou melhor gestão estatal dos recursos.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Canetada libera R$ 2,2 bilhões.",
+    "ganchos_alternativos": [
+      "Dois bilhões e duzentos milhões de reais para a Petrobras.",
+      "Dinheiro público custeando a estatal."
+    ],
+    "legenda": "Segundo o otempo.com.br, o Ministério da Gestão e da Inovação em Serviços Públicos publicou no Diário Oficial da União a Portaria MGI nº 9.532, abrindo um crédito suplementar de R$ 2,2 bilhões para a Petrobras. A medida realoca verbas entre regiões para manutenção e exploração.\n\nParece que o dinheiro brota do mato, mas a conta sempre sobra para quem trabalha.",
+    "cta": "Manda pro amigo que paga imposto.",
+    "story": "Você sabia para onde vai o dinheiro do seu imposto?",
+    "enquete": [
+      "Sim, claro",
+      "Imaginava"
+    ],
+    "citacao_tipo": "parafrase",
+    "citacao": "Na linha de Rothbard, a ação fiscal divide a sociedade entre pagadores de impostos e consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados com o manual e tom exigido.",
+    "manchete": "R$ 2,2 BILHÕES PARA A PETROBRAS",
+    "nota_visual": "Fundo preto com textura, texto em amarelo #FEC901 e tarjas com números grandes destacando os R$ 2,2 bilhões da Portaria MGI nº 9.532.",
+    "aviso_angulo": "",
+    "subtitulo": "Ministério da Gestão abre crédito suplementar e realoca verbas pelo Diário Oficial da União.",
+    "citacaoExibida": "Na linha de Rothbard, a ação fiscal divide a sociedade entre pagadores de impostos e consumidores de impostos."
+  },
+  "telegram": {
+    "message_ids": [
+      365,
+      366
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-24T10:12:29.244Z",
+      "acao": "criado"
+    }
+  ]
+}
