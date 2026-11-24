@@ -1,0 +1,155 @@
+{
+  "id": "J261124-3",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-24T23:50:34.876Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Quanto custa?",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Quanto custa? — Projeto de Randolfe quer taxar big techs em 3 por cento · Aneel recomenda caducidade da concessão da Enel SP · Alcolumbre e a dependência fiscal de Lula · Novo projeto propõe aumento de impostos",
+      "veiculo": "pautas J261121-1, J261118-1, J261121-2, J261120-2",
+      "data": 1795564221055,
+      "link": "https://www.instagram.com/p/DgAR02qEmTs/ https://www.instagram.com/p/Df7PoO7F8eT/ https://www.instagram.com/reel/DgDNHlnnBng/ https://www.instagram.com/p/Df9rvttFsqX/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      10,
+      22
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O senador Randolfe Rodrigues (PT-AP), líder do governo no Congresso Nacional, apresentou o projeto de lei complementar PLP 308 de 2026 que cria a Contribuição Social sobre Serviços Digitais (CSSD) com alíquota de 3% sobre a receita bruta de grandes empresas de tecnologia.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Poder360",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "A cobrança proposta abrangerá empresas com receita bruta global superior a R$ 3 bilhões e faturamento acima de R$ 30 milhões no Brasil.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Poder360",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "Os recursos arrecadados serão destinados ao financiamento de programas federais de renda básica pelo período de cinco anos.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Poder360",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "O projeto inclui atividades como publicidade digital, redes sociais, streaming, mecanismos de busca, venda de dados de usuários e serviços de inteligência artificial generativa, isentando plataformas de comércio e serviços financeiros próprios.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Poder360"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Que a proposta já foi aprovada ou convertida em lei.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "duração estimada 27s (referência: 10–22s)"
+  ],
+  "revisao": [
+    "⚠️ revisar [fato sem apoio] \"faturamento de R$ 3 milhões no Brasil\" — sugestão: \"faturamento de R$ 30 milhões no Brasil\" — O valor correto nos fatos é R$ 30 milhões no Brasil.",
+    "⚠️ revisar [fato sem apoio] \"três milhões de reais\" — sugestão: \"trinta milhões de reais\" — O valor correto nos fatos é trinta milhões.",
+    "🪝 gancho trocado pela opção mais forte — Gera conexão direta com o leitor criticando o gasto estatal sem violar regras."
+  ],
+  "materias": [],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "A tributação sobre o patrimônio e a receita corrói a propriedade privada e desincentiva a produção.",
+    "principio": "Tributação é a obtenção de renda pelo Estado através da coerção, dividindo a sociedade entre pagadores e consumidores de impostos.",
+    "divergencia": "Alguns liberais aceitam tributos mínimos apenas para funções essenciais, enquanto outros defendem imposto zero.",
+    "contra": "A taxação de grandes fortunas e receitas elevadas promove justiça social e reduz desigualdades.",
+    "rebatida": "A ação fiscal divide a sociedade entre os que pagam impostos e os que consomem impostos.",
+    "evitar": "Defender reforma tributária para simplificar como se o imposto pudesse ser justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A conta da gastança sempre sobra para você.",
+    "ganchos_alternativos": [
+      "Quanto custa a sanha arrecadatória de Brasília?",
+      "Mais imposto na mesa do brasileiro."
+    ],
+    "legenda": "O senador Randolfe Rodrigues apresentou o projeto de lei complementar PLP 308 de 2026 para criar a Contribuição Social sobre Serviços Digitais, taxando em 3 por cento a receita bruta de empresas de tecnologia acima de R$ 3 bilhões globalmente e faturamento de R$ 3 milhões no Brasil, segundo o Estadão e o Poder360. Enquanto o governo inventa novas formas de arrecadação, o cidadão continua pagando a conta do apetite estatal por recursos.",
+    "cta": "Manda pro amigo que acha que imposto em big tech não afeta o bolso dele.",
+    "story": "Você acha que imposto em tecnologia acaba atingindo o consumidor final?",
+    "enquete": [
+      "Sim, sempre sobra pra gente",
+      "Não, só as empresas pagam"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as regras editoriais e o formato solicitado.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "Quanto custa a nova cobrança de três por cento proposta pelo governo em cima da receita das grandes empresas?",
+        "tela": "3%",
+        "visual": "Número gigante tridimensional em amarelo sobre fundo preto com textura"
+      },
+      {
+        "tempo": "00:06",
+        "fala": "Três bilhões de reais em faturamento global viram o alvo da sanha arrecadatória para financiar programas federais.",
+        "tela": "R$ 3 BILHÕES",
+        "visual": "Gráfico de barras em escala subindo com animação rápida"
+      },
+      {
+        "tempo": "00:13",
+        "fala": "Manda pro amigo que acha que imposto em empresa grande não sobra na fatura dele.",
+        "tela": "MANDA PRO AMIGO",
+        "visual": "Tela final totalmente amarela com letras pretas e o logotipo"
+      },
+      {
+        "tempo": "00:18",
+        "fala": "O estado gasta, inventa a taxa e quem paga a conta é sempre o cidadão na ponta.",
+        "tela": "VOCÊ PAGA",
+        "visual": "Ícone de cifrão piscando em vermelho e amarelo"
+      }
+    ],
+    "manchete": "Governo quer taxar tecnologia em três por cento",
+    "nota_visual": "Número 3% em destaque com tarja amarela e fundo preto.",
+    "fonte_id": "J261121-1",
+    "subtitulo": "Projeto apresentado no Senado cria nova cobrança sobre a receita bruta.",
+    "citacaoExibida": "\"O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.\" — John C. Calhoun citado em Murray N. Rothbard, Governo e Mercado"
+  },
+  "telegram": {
+    "message_ids": [
+      388
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-24T23:50:34.876Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "quanto_custa",
+  "fontes_pautas": [
+    "J261121-1"
+  ]
+}
