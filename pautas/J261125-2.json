@@ -1,6 +1,6 @@
 {
   "id": "J261125-2",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-11-25T10:18:42.312Z",
   "formato": "imagem",
@@ -152,6 +152,25 @@
     {
       "ts": "2026-11-25T10:18:42.312Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-25T11:02:45.974Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-11-25T11:02:51.457Z",
+      "acao": "arte gerada (numero, 1 imagem(ns))"
     }
-  ]
+  ],
+  "arte": {
+    "variante": "numero",
+    "arquivos": [
+      "pautas/J261125-2-arte/arte.png"
+    ],
+    "gerada": "2026-11-25T11:02:51.457Z",
+    "foto": {
+      "credito": "Foto: Pixabay/PublicDomainPictures",
+      "url": "https://pixabay.com/photos/business-cash-coin-concept-credit-18061/"
+    }
+  }
 }
