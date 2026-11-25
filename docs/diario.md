@@ -6,6 +6,10 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-25 — Horários direto na mensagem da arte pronta (v9.4)
+- A mensagem com a legenda agora traz 📤 Publicar agora, 🕛 12h · 🕖 19h · 🌅 amanhã 8h, ⌨️ Outro dia/horário e ✏️ Ajustar, tudo junto: acabou o passo extra do 🕗 Agendar. Com horário marcado, aparece ✖️ Cancelar agendamento. Pedido do Igor.
+- 12h/19h já passados caem no dia seguinte (a confirmação diz a data). O 🕗 Agendar das mensagens antigas continua funcionando.
+
 ## 2026-11-25 — Relatório de métricas dos posts (v9.3)
 - `node robo/ig.js metricas` (workflow "Jararaca Instagram", opção **metricas**): para cada pauta publicada, busca na Meta alcance, visualizações, curtidas, comentários, compartilhamentos, salvamentos, seguidores ganhos e tempo médio do Reel; salva em `metricas/AAAA-MM-DD.json` e `metricas/ultimo.json` e manda o resumo no Telegram. Só lê.
 - Taxas calculadas pelo código: engajamento (interações ÷ alcance) e envio+salvo ÷ alcance; médias por formato, variante, tema e agendado × na hora.

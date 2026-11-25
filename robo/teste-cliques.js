@@ -138,6 +138,14 @@ t('métricas: lê os dois jeitos da Meta, calcula as taxas e agrupa por formato'
   assert.ok(m.resumoTelegram({ coletado_br: 'x', conta: { seguidores: 120 }, posts: [l], grupos: { formato: g } }).includes('J261120-1'));
 });
 
+t('arte pronta: horários direto na mensagem (sem o passo 🕗 Agendar); ✖️ só com agendamento marcado', () => {
+  const { PRONTA } = require('./cliques');
+  const cod = k => k.inline_keyboard.flat().map(b => b.callback_data.split('|')[0]);
+  assert.deepStrictEqual(cod(PRONTA('J261125-1')), ['pb', 'a1', 'a2', 'a3', 'ah', 'aj']);
+  assert.deepStrictEqual(cod(PRONTA('J261125-1', '2026-11-25T22:00:00.000Z')).slice(-1), ['a0']);
+  assert.ok(PRONTA('J261125-1').inline_keyboard.flat().every(b => b.callback_data.endsWith('|J261125-1')));
+});
+
 console.log('\n' + n + ' testes da Fase 2 passaram.');
 
 // ---- v3.2: botão de foto

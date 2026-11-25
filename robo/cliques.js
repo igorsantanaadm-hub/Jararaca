@@ -157,9 +157,14 @@ const diaHoraBR = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/S
 const naoPronta = p => !aprovada(p) ? 'aprove a pauta primeiro'
   : (!p.arte ? (ehVideo(p) ? 'o vídeo ainda não ficou pronto' : 'a arte ainda não ficou pronta') + ' — espere a próxima rodada' : null);
 const horaBRde = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
-const PRONTA = id => ({ inline_keyboard: [
-  [{ text: '📤 Publicar agora', callback_data: 'pb|' + id }, { text: '🕗 Agendar', callback_data: 'ag|' + id }],
-  [{ text: '✏️ Ajustar', callback_data: 'aj|' + id }]] });
+// arte pronta (v9.4): os horários já vêm aqui, sem o passo extra do 🕗 Agendar. Com agendamento marcado,
+// aparece também o ✖️ para desistir. (O 🕗 Agendar das mensagens antigas continua abrindo o submenu.)
+const PRONTA = (id, agendado) => ({ inline_keyboard: [
+  [{ text: '📤 Publicar agora', callback_data: 'pb|' + id }],
+  [{ text: '🕛 ' + rotuloSlot('a1'), callback_data: 'a1|' + id }, { text: '🕖 ' + rotuloSlot('a2'), callback_data: 'a2|' + id },
+    { text: '🌅 ' + rotuloSlot('a3'), callback_data: 'a3|' + id }],
+  [{ text: '⌨️ Outro dia/horário', callback_data: 'ah|' + id }, { text: '✏️ Ajustar', callback_data: 'aj|' + id }]]
+  .concat(agendado ? [[{ text: '✖️ Cancelar agendamento', callback_data: 'a0|' + id }]] : []) });
 // mensagem que acompanha os botões Publicar/Agendar: mostra a legenda exata que vai para o Instagram
 const textoPronta = (id, legenda) => ('📤 ' + id + ' — publicar no Instagram?\n\n✍️ LEGENDA (vai do jeito que está aqui):\n\n'
   + (String(legenda || '').trim() || '⚠️ legenda vazia — a publicação vai ser recusada')).slice(0, 4000);
@@ -679,7 +684,7 @@ async function principal() {
       const teclado = r.botoes === 'nenhum' ? { inline_keyboard: [] }
         : r.botoes === 'submenu' ? SUBMENU(cb.id)
         : r.botoes === 'agenda' ? AGENDA(cb.id)
-        : r.botoes === 'pronta' ? PRONTA(cb.id) : BOTOES(cb.id);
+        : r.botoes === 'pronta' ? PRONTA(cb.id, pauta && pauta.agendado) : BOTOES(cb.id);
       await tg('editMessageReplyMarkup', { chat_id: dono, message_id: msgId, reply_markup: teclado });
     }
     if (r.mensagem) await tg('sendMessage', { chat_id: dono, text: r.mensagem, link_preview_options: { is_disabled: true } });
@@ -815,11 +820,11 @@ async function aplicarHorarioEscrito(hor, dono) {
   const r = agendar(pauta, h.iso);
   salvarPauta(pauta);
   await avisarAgenda(pauta.id, pauta.agendado);
-  await tg('sendMessage', { chat_id: dono, text: r.mensagem, reply_markup: PRONTA(pauta.id) });
+  await tg('sendMessage', { chat_id: dono, text: r.mensagem, reply_markup: PRONTA(pauta.id, pauta.agendado) });
   log('horário escrito em ' + hor.id + ': "' + hor.texto + '" → ' + h.iso);
 }
 
 if (require.main === module) {
   (process.argv.includes('--confirmar') ? confirmar() : principal()).catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { lerCallback, lerInstrucaoEscrita, lerHorarioEscrito, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };
+module.exports = { PRONTA, lerCallback, lerInstrucaoEscrita, lerHorarioEscrito, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };
