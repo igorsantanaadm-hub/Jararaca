@@ -122,6 +122,22 @@ t('story: só depois do post no ar, uma vez só, e gera a arte se faltar', () =>
   assert.ok(!r.publicarStory && /já foi publicado/.test(r.resposta));
 });
 
+// ---- v9.3: relatório de métricas (sem internet: só a montagem)
+t('métricas: lê os dois jeitos da Meta, calcula as taxas e agrupa por formato', () => {
+  const m = require('./metricas');
+  assert.deepStrictEqual(m.lerInsights({ data: [{ name: 'reach', values: [{ value: 200 }] }, { name: 'shares', total_value: { value: 6 } }, { name: 'x' }] }), { reach: 200, shares: 6 });
+  const pub = (id, formato, quando) => ({ id, status: 'publicado', formato, pauta: {}, publicacao: { id: '9' + id.slice(-1), quando } });
+  const lidas = m.pautasPublicadas(['J261120-1.json', 'J261119-1.json', 'J261119-2.json', 'leia.txt'],
+    n => n === 'J261119-2.json' ? { id: 'J261119-2', status: 'aprovado' } : pub(n.slice(0, 9), 'imagem', n === 'J261120-1.json' ? '2026-11-20T12:00:00Z' : '2026-11-19T12:00:00Z'));
+  assert.deepStrictEqual(lidas.map(p => p.id), ['J261119-1', 'J261120-1']);   // só publicadas, na ordem em que foram ao ar
+  const l = m.linha(pub('J261120-1', 'reel_narrado', '2026-11-20T12:00:00Z'), { reach: 200, likes: 10, comments: 2, shares: 6, saved: 2, ig_reels_avg_watch_time: 7300 }, Date.parse('2026-11-21T12:00:00Z'));
+  assert.strictEqual(l.interacoes, 20); assert.strictEqual(l.taxa_engajamento, 10); assert.strictEqual(l.taxa_envio_salvo, 4);
+  assert.strictEqual(l.tempo_medio_s, 7.3); assert.strictEqual(l.horas_no_ar, 24);
+  const g = m.porGrupo([l, Object.assign({}, l, { formato: 'imagem', alcance: 50 }), Object.assign({}, l, { erro: 'x' })], 'formato');
+  assert.deepStrictEqual(g.map(x => x.grupo + ':' + x.posts), ['reel_narrado:1', 'imagem:1']);   // com erro fica de fora
+  assert.ok(m.resumoTelegram({ coletado_br: 'x', conta: { seguidores: 120 }, posts: [l], grupos: { formato: g } }).includes('J261120-1'));
+});
+
 console.log('\n' + n + ' testes da Fase 2 passaram.');
 
 // ---- v3.2: botão de foto

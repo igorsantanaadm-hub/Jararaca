@@ -1,6 +1,7 @@
 // 🐍 Ferramentas do Instagram — v4.0
 //   node robo/ig.js teste    → diz se o token vale, que conta ele enxerga e quanta cota sobra (NÃO publica)
 //   node robo/ig.js renovar  → renova o token de 60 dias e regrava o segredo IG_TOKEN
+//   node robo/ig.js metricas → números dos posts publicados (metricas/ultimo.json + resumo no Telegram)
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 const ig = require('./instagram');
 
@@ -68,9 +69,18 @@ async function renovar() {
   await telegram('🔑 Token do Instagram renovado por ~' + r.dias + ' dia(s). Nada a fazer.');
 }
 
+// números de cada post publicado pelo robô → metricas/ (o workflow salva no repositório) + resumo no Telegram
+async function metricas() {
+  const m = require('./metricas');
+  const rel = await m.coletar();
+  const resumo = m.resumoTelegram(rel);
+  console.log(resumo);
+  await telegram(resumo);
+}
+
 const comando = process.argv[2] || 'teste';
-const tarefas = { teste, renovar };
-if (!tarefas[comando]) { console.error('uso: node robo/ig.js teste|renovar'); process.exit(1); }
+const tarefas = { teste, renovar, metricas };
+if (!tarefas[comando]) { console.error('uso: node robo/ig.js teste|renovar|metricas'); process.exit(1); }
 tarefas[comando]().catch(async e => {
   const msg = '⚠️ Instagram (' + comando + '): ' + e.message
     + (e.codigo === 190 ? '\n\nO token venceu ou foi revogado. Gere outro no painel da Meta e atualize o segredo IG_TOKEN.' : '');

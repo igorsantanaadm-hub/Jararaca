@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-25 — Relatório de métricas dos posts (v9.3)
+- `node robo/ig.js metricas` (workflow "Jararaca Instagram", opção **metricas**): para cada pauta publicada, busca na Meta alcance, visualizações, curtidas, comentários, compartilhamentos, salvamentos, seguidores ganhos e tempo médio do Reel; salva em `metricas/AAAA-MM-DD.json` e `metricas/ultimo.json` e manda o resumo no Telegram. Só lê.
+- Taxas calculadas pelo código: engajamento (interações ÷ alcance) e envio+salvo ÷ alcance; médias por formato, variante, tema e agendado × na hora.
+- **[motor]** A Meta recusa o pacote inteiro quando uma métrica não vale para o tipo de mídia: o robô pede junto e, se falhar, uma a uma. Story só tem números nas primeiras 24 h.
+
 ## 2026-11-23 — Story de divulgação do post (v9.2)
 - Post de imagem/carrossel no ar → o robô gera `story.png/.jpg` (1080×1920: capa do post num cartão amarelo + a pergunta do campo `story`, ou o gancho) e manda no Telegram com 📲 Publicar story. Nada sai sem o clique. Reel ainda não ganha story (sem capa em imagem).
 - **[motor]** A API da Meta publica story (`media_type=STORIES`, imagem em URL pública), mas **não põe figurinha** (enquete, link, menção): a imagem é o story inteiro. Decisão do Igor: só a imagem.
