@@ -1,6 +1,6 @@
 {
   "id": "J261124-3",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-11-24T23:50:34.876Z",
   "formato": "reel_narrado",
@@ -146,10 +146,37 @@
     {
       "ts": "2026-11-24T23:50:34.876Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-25T10:15:55.194Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-11-25T10:17:27.300Z",
+      "acao": "vídeo gerado (24 s, 4 telas, 6.1 MB)"
     }
   ],
   "especial": "quanto_custa",
   "fontes_pautas": [
     "J261121-1"
-  ]
+  ],
+  "arte": {
+    "variante": "reel",
+    "arquivos": [
+      "pautas/J261124-3-arte/reel.mp4"
+    ],
+    "segundos": 24,
+    "mb": 6.1,
+    "voz": "Gemini (Kore)",
+    "estilo": "dinamico",
+    "trilha": {
+      "arquivo": "propria-trap.mp3",
+      "titulo": "Trap — 808 deslizando, chimbal rápido, sino em tom menor (70/140 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-11-25T10:17:27.300Z",
+    "foto": null
+  }
 }
