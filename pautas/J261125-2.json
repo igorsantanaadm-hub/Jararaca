@@ -1,0 +1,157 @@
+{
+  "id": "J261125-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-25T10:18:42.312Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Governo libera bilhões após ajuste fiscal",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Governo libera R$ 3,43 bilhões do Orçamento após ajuste fiscal",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZVBxUlM0UWtray11aVduQTJxYmk0NkdYVlV6RHUwNHBhbjFweUEySjZJSEQtM1JXSHd1THozYWYyOGRmZVlJTlgtNlBpTHBma25jMjFob1pDZ1pFOWt5QTBJYXY3UTNhQkxLSnhfaFc3cXczUHBOckFOazAxRW1aWi12ZkpzYjl0bzBGcnBjV2RMOUlmSUdaUjNYSzdob1VHN2dBYnl2VXdiY1ByQ0d5cFJxZ09KVkNuRWc?oc=5",
+      "data": 1795600920000,
+      "veiculo": "Agência Brasil",
+      "chave": "governo libera r 3 43 bilhoes do orcamento apos ajuste fiscal",
+      "id": 3,
+      "nota": 8,
+      "assunto": "Governo libera bilhões após ajuste fiscal"
+    },
+    "tema_manual": "Orçamento e Gasto Público"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O governo anunciou nesta terça-feira (24) a redução da contenção de gastos do Orçamento de 2026, passando de R$ 16,1 bilhões para R$ 12,6 bilhões, liberando R$ 3,43 bilhões em despesas [1][2].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Folha",
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "A redução da contenção de gastos ocorre após a exclusão de R$ 10,5 bilhões em subsídios ao diesel da meta fiscal [1][2].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Folha",
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "Os dados constam no Relatório de Avaliação de Receitas e Despesas do 5º bimestre, divulgado pelo Ministério do Planejamento e Orçamento [1][2].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Folha",
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "O projeto de ajuste fiscal que permitiu a medida foi aprovado pelo Congresso e sancionado pelo presidente Lula na terça-feira (24) [2].",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          2
+        ],
+        "veiculos": [
+          "Poder360"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Relatório de Avaliação de Receitas e Despesas do 5º bimestre de 2026 do Ministério do Planejamento e Orçamento",
+    "consulta_oficial": "Relatório de Avaliação de Receitas e Despesas 5º bimestre 2026 Ministério do Planejamento",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "Verificar se houve alterações adicionais nos bloqueios orçamentários do 5º bimestre.",
+    "nao_da_para_afirmar": "A pauta não especifica detalhadamente todas as rubricas que compõem o valor total liberado além da relação com o diesel.",
+    "falta": "Íntegra do Relatório de Avaliação de Receitas e Despesas do 5º bimestre.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da liberação de recursos do orçamento e a redução da contenção após a exclusão de despesas da meta fiscal estão confirmados por fontes oficiais e jornalísticas.",
+    "ajustes": []
+  },
+  "alertas": [
+    "sem CTA",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "Governo Lula libera R$ 3,4 bi ao excluir despesas da meta - 24/11/2026 - Economia - Folha",
+      "url": "https://www1.folha.uol.com.br/mercado/2026/11/governo-lula-libera-r-34-bi-do-orcamento-apos-excluir-mais-despesas-da-meta-de-2026.shtml",
+      "data": "Tue, 24 Nov 2026 23:13:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "poder360.com.br",
+      "titulo": "Governo reduz contenção de gastos no Orçamento para R$ 12,6 bi",
+      "url": "https://www.poder360.com.br/poder-economia/governo-reduz-contencao-de-gastos-no-orcamento-para-r-126-bi",
+      "data": "Wed, 25 Nov 2026 07:00:55 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "g1.globo.com",
+      "titulo": "Câmara aprova texto-base do projeto de ajuste fiscal | G1",
+      "url": "https://g1.globo.com/politica/noticia/2026/11/23/camara-aprova-projeto-de-ajuste-fiscal.ghtml",
+      "data": "Tue, 24 Nov 2026 01:33:27 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "Aborda de forma direta a contradição entre a promessa de responsabilidade fiscal e a expansão dos gastos públicos.",
+    "principio": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, onde o Estado obtém renda pela coerção.",
+    "divergencia": "Liberais divergem sobre o ritmo aceitável de corte de gastos versus a necessidade de extinção imediata de subsídios.",
+    "contra": "O governo devolve esses bilhões em serviços essenciais para a população.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios pagos por quem trabalha.",
+    "evitar": "Propor ajuste fiscal sem questionar a legitimidade do gasto estatal.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Ajuste fiscal só dura até a próxima gastança.",
+    "ganchos_alternativos": [
+      "Economizou para gastar depois.",
+      "A meta muda, o imposto continua."
+    ],
+    "legenda": "Segundo a Folha e o Poder360, o Ministério do Planejamento e Orçamento divulgou o Relatório de Avaliação de Receitas e Despesas do 5º bimestre. O governo reduziu a contenção de gastos do Orçamento de 2026, passando de R$ 16,1 bilhões para R$ 12,6 bilhões e liberando R$ 3,43 bilhões em despesas após retirar subsídios da meta.\n\nPrometem controle de gastos para depois abrir a porteira e liberar bilhões. É a criatividade contábil de sempre.",
+    "cta": "",
+    "story": "Você acredita que ajuste fiscal no Brasil realmente significa menos gastos?",
+    "enquete": [
+      "Sim, confio",
+      "Claro que não"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "Na linha de Murray N. Rothbard, o resultado inevitável da ação fiscal do governo é dividir a comunidade entre pagadores de impostos e consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados, tom adequado e alinhado às diretrizes do manual.",
+    "manchete": "Ajuste fiscal cancelado: governo libera R$ 3,43 bilhões.",
+    "nota_visual": "Fundo preto com textura, tarjas em amarelo #FEC901 com texto em preto. Destaque para o número R$ 3,43 bilhões em fonte Anton, acompanhado de gráfico de barras simples mostrando a gangorra entre o corte prometido e a liberação de verbas.",
+    "aviso_angulo": "",
+    "citacaoExibida": "\"O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.\" — John C. Calhoun citado em Murray N. Rothbard, Governo e Mercado"
+  },
+  "telegram": {
+    "message_ids": [
+      395,
+      396
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-25T10:18:42.312Z",
+      "acao": "criado"
+    }
+  ]
+}

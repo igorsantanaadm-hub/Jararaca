@@ -1,14 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Deputado Van Hattem na mira do STF (Na mira de Moraes: Van Hattem sob risco de censura) Deputado Van Hattem sob risco de censura",
-      "ts": 1795169100792
-    },
-    {
-      "t": "Novo projeto propõe aumento de impostos (Novo Projeto de Lei elaborado por deputados da bancada de apoio ao governo propõe aumento na cobrança de imposto para população) Deputados propõem aumento de imposto",
-      "ts": 1795169218457
-    },
-    {
       "t": "Projeto de Randolfe quer taxar big techs em 3 por cento (Líder do governo no congresso, Randolfe Rodrigues apresenta projeto para taxar big techs em 3%) Randolfe apresenta projeto para taxar big techs",
       "ts": 1795254760257
     },
@@ -39,15 +31,17 @@
     {
       "t": "Investimentos recordes e queda nas ações da Petrobras (Com ações em baixa, Petrobras apresenta previsão recorde de investimentos: o que preocupa investidores na estatal?) Petrobras apresenta investimentos bilionarios",
       "ts": 1795515326022
+    },
+    {
+      "t": "Lula sanciona pacote de ajuste fiscal (Lula sanciona pacote de ajuste fiscal que prevê mudanças em gastos e benefícios tributários) Lula sanciona pacote de ajuste fiscal",
+      "ts": 1795601682792
+    },
+    {
+      "t": "Governo libera bilhões após ajuste fiscal (Governo libera R$ 3,43 bilhões do Orçamento após ajuste fiscal) Governo libera bilhões após ajuste fiscal",
+      "ts": 1795601920256
     }
   ],
-  "_barradas": {
-    "camara pode votar aumento do limite do mei para r 130 mil": 1795515186119,
-    "camara aprova projeto que permite parques sustentaveis em terrenos pri": 1795515227931,
-    "camara aprova ajuste fiscal de lula por que pacote e tao polemico e na": 1795515253850
-  },
-  "na mira de moraes van hattem sob risco de censura": 1795169100792,
-  "novo projeto de lei elaborado por deputados da bancada de apoio ao gov": 1795169218457,
+  "_barradas": {},
   "lider do governo no congresso randolfe rodrigues apresenta projeto par": 1795254760257,
   "papel de alcolumbre na votacao do ajuste fiscal amplia dependencia de ": 1795255001595,
   "dino reacende debate sobre imunidade parlamentar no caso van hattem": 1795341287746,
@@ -55,5 +49,7 @@
   "deputados analisam pacote fiscal com estimativa de r 50 bi": 1795429006660,
   "ajuste fiscal avanca para votacao na camara nesta segunda 23 apos aval": 1795429121298,
   "portaria abre credito suplementar de r 2 2 bilhoes para petrobras": 1795515147148,
-  "com acoes em baixa petrobras apresenta previsao recorde de investiment": 1795515326022
+  "com acoes em baixa petrobras apresenta previsao recorde de investiment": 1795515326022,
+  "lula sanciona pacote de ajuste fiscal que preve mudancas em gastos e b": 1795601682792,
+  "governo libera r 3 43 bilhoes do orcamento apos ajuste fiscal": 1795601920256
 }

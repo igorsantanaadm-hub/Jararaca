@@ -1,0 +1,220 @@
+{
+  "id": "J261125-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-25T10:14:45.070Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Lula sanciona pacote de ajuste fiscal",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Lula sanciona pacote de ajuste fiscal que prevê mudanças em gastos e benefícios tributários",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOEM2NGFWV19NQXY1eUwzOHpGOW51dDc2M0JtMVdHdFZ0amVtNldmUzhmLTRKbW1EVTVMbnBMVGxTV2s1czhheGRDRXVrQ0lPNmVvb0JYb0ViaV9qRXhFMnVJS2F4QWl2bmRncFBxU2xRTnJNOWxBcUZaM1NwSktRLWk0RzlqS01WSVQwNThRSnFYVlpLaVFoOXE5Mk9wRm13Y0QwcnZLZXRmWDJfZEhuR2ZFUEdFdGhvS1pzMVNndWNWaFNTQllLUg?oc=5",
+      "data": 1795569960000,
+      "veiculo": "Gazeta do Paraná",
+      "chave": "lula sanciona pacote de ajuste fiscal que preve mudancas em gastos e b",
+      "id": 88,
+      "nota": 9,
+      "assunto": "Lula sanciona pacote de ajuste fiscal"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O presidente Luiz Inácio Lula da Silva sancionou a lei complementar do ajuste fiscal em 24 de novembro de 2026.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "UOL",
+          "Planalto"
+        ]
+      },
+      {
+        "texto": "A lei complementar, derivada do PLP nº 299/2026, prevê economia estimada entre R$ 45,1 bilhões e R$ 56,1 bilhões em 2027.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "BBC",
+          "Agência Brasil"
+        ]
+      },
+      {
+        "texto": "O texto amplia o corte linear de incentivos e benefícios tributários federais de 10% para 20%.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "Agência Brasil"
+        ]
+      },
+      {
+        "texto": "A proposta foi aprovada pelo Senado na quinta-feira (19) e pela Câmara dos Deputados na segunda-feira (23) de novembro de 2026.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "BBC",
+          "Agência Brasil"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Lei Complementar nº 239, de 24 de novembro de 2026, publicada em edição extra do Diário Oficial da União",
+    "consulta_oficial": "Lei Complementar 239 24 de novembro de 2026 Diário Oficial da União",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "A pauta não traz detalhes adicionais além do ato de sanção.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": [
+      "rechecado com 2 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [],
+  "revisao": [
+    "⚠️ revisar [intenção atribuída] \"para tentar tapar o buraco das próprias contas.\" — sugestão: \"para apresentar mais uma desculpa de arrecadação.\" — Atribui intenção específica e subjetiva ao governo para o ato.",
+    "🪝 gancho trocado pela opção mais forte — Mais forte e direto, sintetiza a crítica sem violar as regras."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "g1.globo.com",
+      "titulo": "Entenda ajuste fiscal do governo Lula aprovado na Câmara dos Deputados | G1",
+      "url": "https://g1.globo.com/politica/noticia/2026/11/24/entenda-projeto-de-ajuste-fiscal-de-ate-r-56-bilhoes-para-governo-lula-aprovado-pela-camara.ghtml",
+      "data": "Tue, 24 Nov 2026 03:35:06 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "bbc.com",
+      "titulo": "Câmara aprova ajuste fiscal de Lula: por que pacote é tão polêmico e não deve ser suficiente, segundo economistas - BBC News Brasil",
+      "url": "https://www.bbc.com/portuguese/articles/cqx2we1jgnzgo",
+      "data": "Tue, 24 Nov 2026 02:50:44 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Entenda o pacote fiscal que prevê ajuste de até R$ 56 bilhões | Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-11/entenda-o-pacote-fiscal-que-preve-ajuste-de-ate-r-56-bilhoes",
+      "data": "Tue, 24 Nov 2026 21:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "economia.uol.com.br",
+      "titulo": "Lula sanciona integralmente projeto de lei complementar do ajuste fiscal",
+      "url": "https://economia.uol.com.br/noticias/estadao-conteudo/2026/11/24/lula-sanciona-integralmente-projeto-de-lei-complementar-do-ajuste-fiscal.htm",
+      "data": "Tue, 24 Nov 2026 18:39:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "planalto.gov.br",
+      "titulo": "lcp239",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm",
+      "data": "Tue, 24 Nov 2026 22:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Lei do ajuste fiscal é publicada e já está valendo — Senado Notícias",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/11/24/lei-do-ajuste-fiscal-e-publicada-e-ja-esta-valendo",
+      "data": "",
+      "oficial": true
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na limitação do Estado e no corte de gastos e privilégios públicos.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o tamanho ideal do corte estatal necessário para equilibrar as contas.",
+    "contra": "O governo devolve em serviços.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Mais corte, mais imposto, mesma conta.",
+    "ganchos_alternativos": [
+      "Ajuste fiscal: menos no bolso do trabalhador.",
+      "A conta do ajuste sobra para quem produz."
+    ],
+    "legenda": "Segundo a Agência Brasil e o g1, o presidente Luiz Inácio Lula da Silva sancionou a Lei Complementar nº 239, de 24 de novembro de 2026, com regras do ajuste fiscal. O texto prevê economia estimada entre R$ 45,1 bilhões e R$ 56,1 bilhões em 2027 e amplia o corte linear de incentivos e benefícios tributários federais de 10% para 20%, após aprovação no Congresso.\n\nO governo gasta à vontade e depois chama o boleto de ajuste. Quem paga a conta da festa é sempre quem trabalha.",
+    "cta": "Manda pro amigo que acha que governo sabe economizar.",
+    "story": "Você acredita que o governo vai gastar menos com esse ajuste?",
+    "enquete": [
+      "Vai gastar mais",
+      "Vai gastar menos"
+    ],
+    "citacao_tipo": "parafrase",
+    "citacao": "Na linha de Murray N. Rothbard, o estado obtém seu rendimento através da coerção e divide a sociedade entre pagadores e consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados às regras do manual.",
+    "slides": [
+      {
+        "titulo": "Ajuste fiscal chegou",
+        "texto": "O governo sancionou o novo pacote para tentar tapar o buraco das próprias contas.",
+        "visual": "Gráfico com dados do ajuste fiscal."
+      },
+      {
+        "titulo": "De R$ 45,1 bilhões a R$ 56,1 bilhões",
+        "texto": "Segundo o g1 e a Agência Brasil, essa é a economia estimada pelo governo para o ano de 2027.",
+        "visual": "Números gigantes em destaque na tela."
+      },
+      {
+        "titulo": "Corte de 20 por cento",
+        "texto": "A lei complementar amplia o corte linear de incentivos e benefícios tributários federais de 10% para 20%.",
+        "visual": "Barras mostrando o aumento do corte."
+      },
+      {
+        "titulo": "A conta é sua",
+        "texto": "O governo gasta sem limite, cria o problema e depois apresenta a fatura para o setor produtivo.",
+        "visual": "Ícone de imposto e boleto em fundo amarelo."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": "Na linha de Murray N. Rothbard, o estado obtém seu rendimento através da coerção e divide a sociedade entre pagadores e consumidores de impostos."
+  },
+  "telegram": {
+    "message_ids": [
+      389,
+      390
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-25T10:14:45.070Z",
+      "acao": "criado"
+    }
+  ]
+}
