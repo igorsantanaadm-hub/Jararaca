@@ -41,9 +41,10 @@ const horaBR = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_
 // uma linha do relatório: dados da pauta + números da Meta + taxas calculadas aqui
 function linha(p, numeros, agora = Date.now()) {
   const n = numeros || {};
-  const alcance = n.reach || 0;
+  const val = k => n[k] != null ? n[k] : null;   // número que a Meta não mandou fica vazio, não zero
+  const alcance = val('reach');
   const interacoes = n.total_interactions != null ? n.total_interactions
-    : (n.likes || 0) + (n.comments || 0) + (n.shares || 0) + (n.saved || 0);
+    : (n.shares != null || n.saved != null) ? (n.likes || 0) + (n.comments || 0) + (n.shares || 0) + (n.saved || 0) : null;
   const quando = p.publicacao.quando;
   return {
     id: p.id, formato: p.formato, variante: (p.arte || {}).variante || '', tema: (p.pauta || {}).tema_manual || '',
@@ -51,14 +52,14 @@ function linha(p, numeros, agora = Date.now()) {
     publicado: quando, publicado_br: horaBR(quando), agendado: !!p.publicacao.agendada,
     horas_no_ar: Math.round((agora - Date.parse(quando)) / 3600000),
     permalink: p.publicacao.permalink || '',
-    alcance, visualizacoes: n.views || 0, curtidas: n.likes || 0, comentarios: n.comments || 0,
-    compartilhamentos: n.shares || 0, salvamentos: n.saved || 0, interacoes,
+    alcance, visualizacoes: val('views'), curtidas: val('likes'), comentarios: val('comments'),
+    compartilhamentos: val('shares'), salvamentos: val('saved'), interacoes,
     seguiram: n.follows != null ? n.follows : null, visitas_perfil: n.profile_visits != null ? n.profile_visits : null,
     tempo_medio_s: n.ig_reels_avg_watch_time != null ? Math.round(n.ig_reels_avg_watch_time / 100) / 10 : null,   // a Meta manda em ms
     // taxa de engajamento sobre o alcance (%): quanto de quem viu fez alguma coisa
-    taxa_engajamento: alcance ? Math.round(interacoes / alcance * 1000) / 10 : null,
+    taxa_engajamento: alcance && interacoes != null ? Math.round(interacoes / alcance * 1000) / 10 : null,
     // compartilhamento + salvamento sobre o alcance (%): o sinal que mais pesa na distribuição
-    taxa_envio_salvo: alcance ? Math.round(((n.shares || 0) + (n.saved || 0)) / alcance * 1000) / 10 : null,
+    taxa_envio_salvo: alcance && n.shares != null ? Math.round(((n.shares || 0) + (n.saved || 0)) / alcance * 1000) / 10 : null,
     redes_buffer: (p.publicacao.buffer || []).map(x => x.servico + (x.id ? '' : ' (falhou)')),
     story: p.story_publicado ? { id: p.story_publicado.id, numeros: null } : null
   };
@@ -72,14 +73,15 @@ function porGrupo(linhas, chave) {
     const k = typeof chave === 'function' ? chave(l) : String(l[chave] || '—');
     (g[k] = g[k] || []).push(l);
   }
-  const media = (ls, c) => Math.round(ls.reduce((s, l) => s + (l[c] || 0), 0) / ls.length);
+  const media = (ls, c) => { const v = ls.map(l => l[c]).filter(x => x != null); return v.length ? Math.round(v.reduce((s, x) => s + x, 0) / v.length) : null; };
   return Object.entries(g).map(([k, ls]) => ({ grupo: k, posts: ls.length, alcance_medio: media(ls, 'alcance'),
-    interacoes_medias: media(ls, 'interacoes'), envios_salvos_medios: media(ls, 'compartilhamentos') + media(ls, 'salvamentos') }))
-    .sort((a, b) => b.alcance_medio - a.alcance_medio);
+    curtidas_medias: media(ls, 'curtidas'), comentarios_medios: media(ls, 'comentarios'),
+    interacoes_medias: media(ls, 'interacoes'), compartilhamentos_medios: media(ls, 'compartilhamentos'), salvamentos_medios: media(ls, 'salvamentos') }))
+    .sort((a, b) => (b.alcance_medio || 0) - (a.alcance_medio || 0) || (b.curtidas_medias || 0) - (a.curtidas_medias || 0));
 }
 
 function resumoTelegram(rel) {
-  const ls = rel.posts.filter(l => !l.erro).slice().sort((a, b) => b.alcance - a.alcance);
+  const ls = rel.posts.filter(l => !l.erro).slice().sort((a, b) => (b.alcance || 0) - (a.alcance || 0) || (b.curtidas || 0) - (a.curtidas || 0));
   const fmt = n => n == null ? '—' : Number(n).toLocaleString('pt-BR');
   const linhas = ['📊 Métricas do Jararaca — ' + rel.coletado_br,
     '👥 Seguidores: ' + fmt(rel.conta.seguidores) + ' · ' + rel.posts.length + ' post(s) publicados pelo robô', ''];
@@ -87,7 +89,8 @@ function resumoTelegram(rel) {
     + ' · 💬 ' + fmt(l.comentarios) + ' · 🔁 ' + fmt(l.compartilhamentos) + ' · 🔖 ' + fmt(l.salvamentos));
   const erros = rel.posts.filter(l => l.erro);
   if (erros.length) linhas.push('', '⚠️ Sem números: ' + erros.map(l => l.id + ' (' + String(l.erro).slice(0, 80) + ')').join('; '));
-  linhas.push('', 'Por formato: ' + rel.grupos.formato.map(g => g.grupo + ' ' + fmt(g.alcance_medio) + ' (' + g.posts + ')').join(' · '));
+  linhas.push('', 'Por formato (média de curtidas): ' + rel.grupos.formato.map(g => g.grupo + ' ' + fmt(g.curtidas_medias) + ' (' + g.posts + ')').join(' · '));
+  if (rel.aviso) linhas.push('', '⚠️ ' + rel.aviso);
   return linhas.join('\n').slice(0, 3900);
 }
 
@@ -117,15 +120,22 @@ async function coletar() {
   for (const p of pautas) {
     try {
       const reel = /^reel|youtube/.test(p.formato || '');
-      const numeros = await insights(api, p.publicacao.id, BASICAS.concat(reel ? EXTRAS_REEL : EXTRAS_FEED));
+      // curtidas e comentários vêm do próprio post (basta a permissão de leitura); se nem isso vier, o post sumiu
+      const b = await api('/' + p.publicacao.id, { fields: 'like_count,comments_count,media_product_type' });
+      const numeros = { likes: b.like_count, comments: b.comments_count };
+      let semInsights = '';
+      try { Object.assign(numeros, await insights(api, p.publicacao.id, BASICAS.concat(reel ? EXTRAS_REEL : EXTRAS_FEED))); }
+      catch (e) { semInsights = e.message; }
       const l = linha(p, numeros);
+      if (semInsights) l.sem_insights = semInsights;
       // story só tem números nas primeiras 24 h (depois a Meta apaga)
       if (l.story && Date.now() - Date.parse(p.story_publicado.quando) < 24 * 3600000)
         l.story.numeros = await insights(api, p.story_publicado.id, DO_STORY).catch(e => ({ erro: e.message }));
       posts.push(l);
-      log(p.id + ': alcance ' + l.alcance + ', interações ' + l.interacoes);
+      log(p.id + ': curtidas ' + l.curtidas + ', comentários ' + l.comentarios + ', alcance ' + l.alcance + (semInsights ? ' (sem métricas: ' + semInsights + ')' : ''));
     } catch (e) {
-      posts.push(Object.assign(linha(p, {}), { erro: e.message }));
+      // código 100 = a Meta não acha o post (apagado no app, ou id de outra conta)
+      posts.push(Object.assign(linha(p, {}), { erro: e.codigo === 100 ? 'post não encontrado no Instagram (apagado?)' : e.message }));
       log(p.id + ': sem números (' + e.message + ')');
     }
   }
@@ -134,6 +144,9 @@ async function coletar() {
     coletado: agora.toISOString(), coletado_br: horaBR(agora.toISOString()),
     conta: { usuario: conta.username || '', seguidores: conta.followers_count != null ? conta.followers_count : null, posts_no_perfil: conta.media_count || null },
     posts,
+    // sem a permissão instagram_manage_insights a Meta só entrega curtidas e comentários
+    aviso: posts.some(l => l.sem_insights && /\(#10\)|\(código 10\)/.test(l.sem_insights))
+      ? 'o token do Instagram não tem a permissão de métricas (instagram_manage_insights): só curtidas e comentários. Gere o token de novo marcando essa permissão para ter alcance, compartilhamentos e salvamentos.' : '',
     grupos: { formato: porGrupo(posts, 'formato'), variante: porGrupo(posts, 'variante'), tema: porGrupo(posts, 'tema'),
       agendado: porGrupo(posts, l => l.agendado ? 'agendado' : 'na hora') }
   };
