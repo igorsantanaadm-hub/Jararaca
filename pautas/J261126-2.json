@@ -1,6 +1,6 @@
 {
   "id": "J261126-2",
-  "status": "aprovado_com_alertas",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-11-26T10:15:46.182Z",
   "formato": "imagem",
@@ -167,6 +167,14 @@
     {
       "ts": "2026-11-26T12:32:43.521Z",
       "acao": "agendado para 2026-11-26T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-11-26T22:00:48.299Z",
+      "acao": "publicado no Instagram (18448590607177932)"
+    },
+    {
+      "ts": "2026-11-26T22:00:59.446Z",
+      "acao": "arte do story gerada"
     }
   ],
   "arte": {
@@ -180,5 +188,29 @@
       "url": "https://pixabay.com/photos/calculator-calculation-mathematics-7574111/"
     }
   },
-  "agendado": "2026-11-26T22:00:00.000Z"
+  "publicacao": {
+    "id": "18448590607177932",
+    "permalink": "https://www.instagram.com/p/DgOINIoG1vO/",
+    "quando": "2026-11-26T22:00:29+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261126-2/arte.jpg"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "113428610355794_1852887936415212",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1852887936415212",
+      "pagina": "Jararaca Corporation"
+    },
+    "buffer": [
+      {
+        "servico": "tiktok",
+        "nome": "jararacacorp",
+        "id": "6b08ac062b711838a8bc34cf"
+      }
+    ]
+  },
+  "story_arte": {
+    "arquivo": "pautas/J261126-2-arte/story.png",
+    "gerada": "2026-11-26T22:00:59.446Z"
+  }
 }
