@@ -193,6 +193,10 @@
     {
       "ts": "2026-11-26T12:02:27.403Z",
       "acao": "arte gerada (carrossel, 7 imagem(ns))"
+    },
+    {
+      "ts": "2026-11-26T12:32:42.208Z",
+      "acao": "agendado para 2026-11-26T15:00:00.000Z"
     }
   ],
   "arte": {
@@ -211,5 +215,6 @@
       "credito": "Foto: Pixabay/PublicDomainPictures",
       "url": "https://pixabay.com/photos/business-cash-coin-concept-credit-18061/"
     }
-  }
+  },
+  "agendado": "2026-11-26T15:00:00.000Z"
 }

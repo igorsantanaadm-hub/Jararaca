@@ -163,6 +163,10 @@
     {
       "ts": "2026-11-26T12:02:34.094Z",
       "acao": "arte gerada (frase, 1 imagem(ns))"
+    },
+    {
+      "ts": "2026-11-26T12:32:43.521Z",
+      "acao": "agendado para 2026-11-26T22:00:00.000Z"
     }
   ],
   "arte": {
@@ -175,5 +179,6 @@
       "credito": "Foto: Pixabay/sweetlouise",
       "url": "https://pixabay.com/photos/calculator-calculation-mathematics-7574111/"
     }
-  }
+  },
+  "agendado": "2026-11-26T22:00:00.000Z"
 }
