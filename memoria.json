@@ -1,14 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Projeto de Randolfe quer taxar big techs em 3 por cento (Líder do governo no congresso, Randolfe Rodrigues apresenta projeto para taxar big techs em 3%) Randolfe apresenta projeto para taxar big techs",
-      "ts": 1795254760257
-    },
-    {
-      "t": "Alcolumbre e a dependência fiscal de Lula (Papel de Alcolumbre na votação do ajuste fiscal amplia dependência de Lula) Papel de Alcolumbre amplia dependência de Lula",
-      "ts": 1795255001595
-    },
-    {
       "t": "Dino e imunidade parlamentar de van Hattem (Dino reacende debate sobre imunidade parlamentar no caso van Hattem) Dino debate imunidade de van Hattem",
       "ts": 1795341287746
     },
@@ -39,11 +31,17 @@
     {
       "t": "Governo libera bilhões após ajuste fiscal (Governo libera R$ 3,43 bilhões do Orçamento após ajuste fiscal) Governo libera bilhões após ajuste fiscal",
       "ts": 1795601920256
+    },
+    {
+      "t": "TCU retira multas de Dilma Rousseff (TCU retira multas de Dilma Rousseff e ex-auxiliares por gestão fiscal de 2014) TCU retira multas de Dilma Rousseff",
+      "ts": 1795688103351
+    },
+    {
+      "t": "Haddad planeja taxação de bilionários fora do governo (Haddad planeja voltar à USP e atuar pela taxação de bilionários fora do governo Lula) Haddad planeja taxação de bilionários fora do governo",
+      "ts": 1795688144356
     }
   ],
   "_barradas": {},
-  "lider do governo no congresso randolfe rodrigues apresenta projeto par": 1795254760257,
-  "papel de alcolumbre na votacao do ajuste fiscal amplia dependencia de ": 1795255001595,
   "dino reacende debate sobre imunidade parlamentar no caso van hattem": 1795341287746,
   "entenda em 10 pontos como funciona o ajuste fiscal proposto pelo gover": 1795341613905,
   "deputados analisam pacote fiscal com estimativa de r 50 bi": 1795429006660,
@@ -51,5 +49,7 @@
   "portaria abre credito suplementar de r 2 2 bilhoes para petrobras": 1795515147148,
   "com acoes em baixa petrobras apresenta previsao recorde de investiment": 1795515326022,
   "lula sanciona pacote de ajuste fiscal que preve mudancas em gastos e b": 1795601682792,
-  "governo libera r 3 43 bilhoes do orcamento apos ajuste fiscal": 1795601920256
+  "governo libera r 3 43 bilhoes do orcamento apos ajuste fiscal": 1795601920256,
+  "tcu retira multas de dilma rousseff e ex auxiliares por gestao fiscal ": 1795688103351,
+  "haddad planeja voltar a usp e atuar pela taxacao de bilionarios fora d": 1795688144356
 }

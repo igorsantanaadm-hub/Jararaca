@@ -1,0 +1,160 @@
+{
+  "id": "J261126-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-26T10:15:46.182Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Haddad planeja taxação de bilionários fora do governo",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Haddad planeja voltar à USP e atuar pela taxação de bilionários fora do governo Lula",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQmJ4bmZjLUxud0d5TVZLOFlidXg1WWFzcExHQ0pDdUhXdWdLVnpMMjFuX2RQdHlDOXJFamtaREZRTlNQaW1Qb3JYRzVXV2kzc3Nub3RFcGZvc01FQlpUdl9mc1lKdVRxYWJucVBXN09VcXJxSmxIRGpkNGdJY0REVTd2Ym5OemRadmh2YjJSRUhlU2kxVnJwS0YxT2s5MWxHLVdfY05IZTJHNjlOd1FuUmhKZ1ZTNkl0?oc=5",
+      "data": 1795686729000,
+      "veiculo": "Brasil 247",
+      "chave": "haddad planeja voltar a usp e atuar pela taxacao de bilionarios fora d",
+      "id": 3,
+      "nota": 8,
+      "assunto": "Haddad planeja taxação de bilionários fora do governo"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Fernando Haddad planeja voltar a dar aulas na USP, retomar sua empresa de consultoria e atuar pela taxação de bilionários fora do governo Lula.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "O Globo",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "Os planos foram definidos após Haddad e o presidente Luiz Inácio Lula da Silva acertarem em reunião no Palácio da Alvorada que o ex-ministro ficará fora do primeiro escalão do próximo mandato.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "O Globo",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "Lula ofereceu a Haddad o comando de uma secretaria com status de ministério para cuidar de investimentos em projetos estratégicos, mas Haddad avaliou que as áreas deveriam ficar sob a Fazenda e a Casa Civil.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "O Globo",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "O senador Camilo Santana é o nome mais cotado para assumir a Casa Civil.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "O Globo",
+          "brasil247.com"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "que Haddad já iniciou as aulas na USP ou a consultoria.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "O fato central e os desdobramentos sobre os planos de Fernando Haddad estão confirmados por múltiplas matérias jornalísticas.",
+    "ajustes": []
+  },
+  "alertas": [
+    "atribui fato a veículo que não está na checagem: Globo (cite só veículos da lista dos fatos)"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 2 traz forte ironia sobre a continuidade da sanha arrecadatória de forma direta e curta."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "brasil247.com",
+      "titulo": "Haddad planeja dar aulas na USP, retomar consultoria e defender taxação de bilionários – Brasil 247",
+      "url": "https://www.brasil247.com/sudeste/haddad-planeja-dar-aulas-na-usp-retomar-consultoria-e-defender-taxacao-de-bilionarios",
+      "data": "Thu, 26 Nov 2026 08:14:26 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "oglobo.globo.com",
+      "titulo": "Aulas na USP, consultoria e campanha pela taxação de bilionários: os planos de Haddad fora do governo",
+      "url": "https://oglobo.globo.com/politica/noticia/2026/11/26/aulas-na-usp-consultoria-e-campanha-pela-taxacao-de-bilionarios-os-planos-de-haddad-fora-do-governo.ghtml",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "veronoticias.com",
+      "titulo": "Haddad defende taxação de bilionários e alerta para concentração de riqueza em Paris | Vero Notícias",
+      "url": "https://veronoticias.com/politica/haddad-defende-taxacao-de-bilionarios-e-alerta-para-concentracao-de-riqueza-em-paris",
+      "data": "Sat, 21 Nov 2026 23:40:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na redução drástica da intervenção do Estado na economia e na recusa de novos tributos.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Enquanto alguns aceitam tributos mínimos para funções essenciais, a taxação de grandes patrimônios é vista como mera sanha arrecadatória sem limite.",
+    "contra": "O governo devolve em serviços.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios pagos por quem trabalha.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Sai o ministro, fica a sanha por imposto.",
+    "ganchos_alternativos": [
+      "Sair do cargo para inventar mais imposto.",
+      "O plano é cobrar dos outros."
+    ],
+    "legenda": "Segundo O Globo e brasil247.com, Fernando Haddad planeja voltar à USP e atuar pela taxação de bilionários fora do governo Lula após ficar de fora do próximo mandato.\n\nSair do governo não significa largar o vício de inventar novas formas de morder o bolso alheio.",
+    "cta": "Manda pro amigo que acha que o Estado tem limite.",
+    "story": "Você aceitaria pagar mais impostos para sustentar a máquina pública?",
+    "enquete": [
+      "Com certeza não",
+      "Já pago demais"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "Nenhum imposto pode ser verdadeiramente neutro, todos causarão distorção. A neutralidade só pode ser obtida em um genuíno livre mercado, em que as receitas do governo sejam oriundas apenas de compras voluntárias.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Todos os campos preenchidos conforme as regras e restrições estritas.",
+    "manchete": "SAI DO CARGO, MAS O PLANO DE TRIBUTAR CONTINUA",
+    "nota_visual": "Fundo preto com tarja amarela. Texto grande em destaque: FORA DO GOVERNO, MAS FOCADO EM MAIS IMPOSTO.",
+    "aviso_angulo": "",
+    "citacaoExibida": "\"Nenhum imposto pode ser verdadeiramente neutro, todos causarão distorção. A neutralidade só pode ser obtida em um genuíno livre mercado, em que as receitas do governo sejam oriundas apenas de compras voluntárias.\" — Murray N. Rothbard, Governo e Mercado"
+  },
+  "telegram": {
+    "message_ids": [
+      406,
+      407
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-26T10:15:46.182Z",
+      "acao": "criado"
+    }
+  ]
+}

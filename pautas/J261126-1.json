@@ -1,0 +1,190 @@
+{
+  "id": "J261126-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-26T10:15:05.321Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "TCU retira multas de Dilma Rousseff",
+    "nota": 9,
+    "noticia": {
+      "titulo": "TCU retira multas de Dilma Rousseff e ex-auxiliares por gestão fiscal de 2014",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTEdMSFc2TnlMTTlRMFBjbk5EcDFFZ3M2VmxVRDY2UTZuUFVVMjNKMGdlREtHblhoV192eTQzSkpWcmt6Z2Jnc05RNWd6ZFlnZUx6dk1iOVJ1NXRQSTQ1QkdGWUNkaVdXa096dy15dlV2VzBSS3IzTzJLYWxBakVvR0dRSDBEN050b1VyNGxxNHFrUFNYWTlRdkM0T3QzeWp4OWowUlRwY19aUXJ5UnRxel83SmpFN0NxSzg4?oc=5",
+      "data": 1795648920000,
+      "veiculo": "CartaCapital",
+      "chave": "tcu retira multas de dilma rousseff e ex auxiliares por gestao fiscal ",
+      "id": 107,
+      "nota": 9,
+      "assunto": "TCU retira multas de Dilma Rousseff"
+    },
+    "tema_manual": "Gastos públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Tribunal de Contas da União (TCU) decidiu, por unanimidade, retirar as multas aplicadas à ex-presidenta Dilma Rousseff e a ex-integrantes de sua equipe econômica por irregularidades na gestão fiscal e orçamentária de 2014.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "Folha",
+          "cartacapital.com.br"
+        ]
+      },
+      {
+        "texto": "A decisão do TCU foi tomada nesta quarta-feira, 25 de novembro de 2026, durante sessão do colegiado.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "Folha",
+          "cartacapital.com.br"
+        ]
+      },
+      {
+        "texto": "O relator do caso foi o ministro Odair Cunha, que avaliou não haver elementos suficientes ou dolo para responsabilizar individualmente os agentes.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "Folha"
+        ]
+      },
+      {
+        "texto": "A decisão não altera a rejeição das contas do governo de 2014 pelo tribunal, parecer que embasou o processo de impeachment de Dilma em 2016.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "Folha",
+          "cartacapital.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Decisão do Tribunal de Contas da União (TCU), tomada em sessão de 25/11/2026, afastando multas relativas a irregularidades fiscais de 2014",
+    "consulta_oficial": "TCU acórdão contas 2014 multas Dilma Rousseff novembro 2026",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Quais eram os valores exatos das multas retiradas.",
+    "falta": "Acórdão publicado no Diário Oficial da União com a íntegra da decisão.",
+    "veredito": "PASSA",
+    "motivo": "O fato central está amplamente confirmado por múltiplos veículos de imprensa com base na sessão do TCU.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "cartacapital.com.br",
+      "titulo": "TCU retira multas de Dilma Rousseff e ex-auxiliares por gestão fiscal de 2014",
+      "url": "https://www.cartacapital.com.br/politica/tcu-retira-multas-de-dilma-rousseff-e-ex-auxiliares-por-gestao-fiscal-de-2014",
+      "data": "Wed, 25 Nov 2026 20:22:50 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "TCU afasta multas a Dilma e auxiliares por irregularidades fiscais",
+      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-11/tcu-afasta-multas-dilma-e-auxiliares-por-irregularidades-fiscais",
+      "data": "Thu, 26 Nov 2026 01:29:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "TCU livra Dilma por irregularidades fiscais em 2014 - 25/11/2026 - Política - Folha",
+      "url": "https://www1.folha.uol.com.br/poder/2026/11/tcu-livra-dilma-de-multas-por-irregularidades-fiscais-em-2014.shtml",
+      "data": "Wed, 25 Nov 2026 18:36:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "Aborda a irresponsabilidade fiscal e a proteção estatal a quem gasta o dinheiro alheio.",
+    "principio": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, protegendo quem gasta.",
+    "divergencia": "Liberais divergem sobre o papel de tribunais de contas, mas concordam que a gestão sem responsabilidade rompe com o governo limitado.",
+    "contra": "O governo devolve em serviços para a sociedade.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A conta fiscal fecha. Para os outros.",
+    "ganchos_alternativos": [
+      "Gestão fiscal criativa sem fatura.",
+      "O perdão oficial para a gastança."
+    ],
+    "legenda": "Segundo a Agência Brasil e a Folha, o Tribunal de Contas da União decidiu retirar as multas aplicadas à ex-presidenta Dilma Rousseff e a ex-integrantes de sua equipe econômica por irregularidades na gestão fiscal de 2014.\n\nEnquanto o contribuinte paga a fatura da festa fiscal no imposto de todo dia, o sistema encontra um jeito criativo de apagar o histórico de quem comandou o estrago.",
+    "cta": "Manda pro amigo que paga imposto em dia.",
+    "story": "Você sabia que multas por rombo fiscal podem simplesmente sumir?",
+    "enquete": [
+      "Absurdo total",
+      "Normalidade no Brasil"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados corretamente, tom e diretrizes respeitados.",
+    "slides": [
+      {
+        "titulo": "A festa fiscal acabou",
+        "texto": "Segundo a Agência Brasil e a Folha, o Tribunal de Contas da União decidiu retirar as multas aplicadas por irregularidades na gestão fiscal de 2014.",
+        "visual": "Gavel do tribunal sobre extrato bancário vermelho."
+      },
+      {
+        "titulo": "Sem dolo, sem fatura",
+        "texto": "O relator avaliou não haver elementos suficientes para responsabilizar individualmente os agentes pelas contas reprovadas.",
+        "visual": "Burocrata empurrando a conta para baixo do tapete."
+      },
+      {
+        "titulo": "Contas reprovadas, multas apagadas",
+        "texto": "A decisão não altera a rejeição das contas daquele ano, mas cancela as punições financeiras para a equipe econômica.",
+        "visual": "Carimbo de anulado sobre documento oficial."
+      },
+      {
+        "titulo": "O privilégio da caneta",
+        "texto": "Para quem produz, a cobrança é implacável e automática. Para quem gasta o alheio, sempre cabe uma revisão generosa.",
+        "visual": "Balança desgovernada pendendo para o lado do Estado."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": "\"O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.\" — John C. Calhoun citado em Murray N. Rothbard, Governo e Mercado"
+  },
+  "telegram": {
+    "message_ids": [
+      404,
+      405
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-26T10:15:05.321Z",
+      "acao": "criado"
+    }
+  ]
+}
