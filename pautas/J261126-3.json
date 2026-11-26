@@ -1,0 +1,247 @@
+{
+  "id": "J261126-3",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-26T23:56:14.176Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "O Bote da Semana",
+    "nota": 10,
+    "noticia": {
+      "titulo": "O Bote da Semana — TCU retira multas de Dilma Rousseff · Haddad planeja taxação de bilionários fora do governo · Investimentos recordes e queda nas ações da Petrobras",
+      "veiculo": "pautas J261126-1, J261126-2, J261124-2",
+      "data": 1795737360988,
+      "link": "https://www.instagram.com/p/DgNYPupjcGl/ https://www.instagram.com/p/DgOINIoG1vO/ https://www.instagram.com/p/DgIOpqpF8fd/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      55,
+      95
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Tribunal de Contas da União (TCU) decidiu, por unanimidade, retirar as multas aplicadas à ex-presidenta Dilma Rousseff e a ex-integrantes de sua equipe econômica por irregularidades na gestão fiscal e orçamentária de 2014.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "Folha",
+          "cartacapital.com.br"
+        ]
+      },
+      {
+        "texto": "A decisão do TCU foi tomada nesta quarta-feira, 25 de novembro de 2026, durante sessão do colegiado.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "Folha",
+          "cartacapital.com.br"
+        ]
+      },
+      {
+        "texto": "O relator do caso foi o ministro Odair Cunha, que avaliou não haver elementos suficientes ou dolo para responsabilizar individualmente os agentes.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "Folha"
+        ]
+      },
+      {
+        "texto": "A decisão não altera a rejeição das contas do governo de 2014 pelo tribunal, parecer que embasou o processo de impeachment de Dilma em 2016.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "Folha",
+          "cartacapital.com.br"
+        ]
+      },
+      {
+        "texto": "Fernando Haddad planeja voltar a dar aulas na USP, retomar sua empresa de consultoria e atuar pela taxação de bilionários fora do governo Lula.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "O Globo",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "Os planos foram definidos após Haddad e o presidente Luiz Inácio Lula da Silva acertarem em reunião no Palácio da Alvorada que o ex-ministro ficará fora do primeiro escalão do próximo mandato.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "O Globo",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "Lula ofereceu a Haddad o comando de uma secretaria com status de ministério para cuidar de investimentos em projetos estratégicos, mas Haddad avaliou que as áreas deveriam ficar sob a Fazenda e a Casa Civil.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "O Globo",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "O senador Camilo Santana é o nome mais cotado para assumir a Casa Civil.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "O Globo",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "As ações da Petrobras (PETR3 e PETR4) tiveram queda em sessão recente.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "InfoMoney",
+          "moneytimes.com.br",
+          "statusinvest.com.br",
+          "investidor10.com.br"
+        ]
+      },
+      {
+        "texto": "A Petrobras deverá apresentar um plano estratégico com aumento dos investimentos para os próximos anos, avaliado por analistas como um fator que pode limitar o potencial de dividendos.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "InfoMoney",
+          "moneytimes.com.br"
+        ]
+      },
+      {
+        "texto": "O Citi cortou o preço-alvo da Petrobras para R$ 48 ante R$ 56 em relatório e manteve recomendação neutra.",
+        "status": "FONTE ÚNICA",
+        "fontes": [],
+        "veiculos": [
+          "moneytimes.com.br"
+        ]
+      },
+      {
+        "texto": "O Citi e o UBS BB apontaram preocupações de investidores com o aumento do capex e os reflexos nos dividendos da estatal.",
+        "status": "FONTE ÚNICA",
+        "fontes": [],
+        "veiculos": [
+          "moneytimes.com.br"
+        ]
+      },
+      {
+        "texto": "O que preocupa investidores na estatal.",
+        "status": "OPINIÃO",
+        "fontes": [],
+        "veiculos": [
+          "InfoMoney",
+          "moneytimes.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Quais eram os valores exatos das multas retiradas. | que Haddad já iniciou as aulas na USP ou a consultoria. | A extensão exata do impacto ou o teor definitivo do novo plano de investimentos sem a confirmação oficial da divulgação pela empresa.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "duração estimada 44s (referência: 55–95s)",
+    "atribui fato a veículo que não está na checagem: Globo (cite só veículos da lista dos fatos)",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [],
+  "materias": [],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "O especial aborda a impunidade fiscal, a insistência em cartazes de taxação e o uso político de estatal, defendendo governo limitado e propriedade.",
+    "principio": "A tributação e o gasto estatal financiado por coerção dividem a sociedade entre pagadores de impostos e consumidores de impostos, ignorando as consequências não pretendidas.",
+    "divergencia": "Alguns liberais aceitam estatais se gerarem dividendos, mas a escola austríaca aponta que o controle político destrói o valor da empresa.",
+    "contra": "O governo argumenta que investimentos em estatais e controle de bilionários reduzem desigualdades e corrigem falhas de mercado.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores de impostos e consumidores de impostos.",
+    "evitar": "Propor gestão técnica sem ideologia ou regulação moderada de estatais.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A conta da festa estatal sempre sobra para quem trabalha.",
+    "ganchos_alternativos": [
+      "O circo não para, e a fatura chega.",
+      "Privilégio para os amigos, imposto para o povo."
+    ],
+    "legenda": "No resumo da semana segundo a Agência Brasil, O Globo e o InfoMoney, o Tribunal de Contas da União retirou multas de Dilma Rousseff, Haddad planeja taxação de bilionários fora do governo e a Petrobras enfrenta queda com previsão de investimentos.\nQuem paga a conta dessa festa toda é sempre o cidadão na ponta.",
+    "cta": "Manda pro amigo que precisa ver para onde vai o dinheiro dele.",
+    "story": "Você acha que o governo melhora a economia gastando mais?",
+    "enquete": [
+      "Sim, claro",
+      "Não, é o caos"
+    ],
+    "citacao_tipo": "parafrase",
+    "citacao": "Na linha de Ludwig von Mises, as medidas de controle e intervenção paralisam o funcionamento do mercado e geram instabilidade.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as diretrizes da linha editorial e restrições de fatos.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "A conta da festa estatal sempre sobra para quem trabalha. Vamos ao resumo da semana.",
+        "tela": "CONTA PAGA",
+        "visual": "Texto amarelo em caixa alta subindo rápido com fundo preto texturizado."
+      },
+      {
+        "tempo": "00:06",
+        "fala": "Segundo a Agência Brasil e a Folha, o Tribunal de Contas da União retirou as multas de Dilma Rousseff. Por gestão fiscal irregular de dois mil e catorze.",
+        "tela": "MULTAS RETIRADAS",
+        "visual": "Gráfico de barras sumindo da tela e dados em destaque."
+      },
+      {
+        "tempo": "00:15",
+        "fala": "Enquanto isso, segundo O Globo, Fernando Haddad planeja atuar pela taxação de bilionários fora do governo Lula.",
+        "tela": "FORA DO GOVERNO",
+        "visual": "Ícone de cifrão cortado cruzando a tela da direita para a esquerda."
+      },
+      {
+        "tempo": "00:23",
+        "fala": "E na Petrobras, segundo o InfoMoney e o Money Times, ações caíram após previsão de aumento de investimentos.",
+        "tela": "QUEDA NA BOLSA",
+        "visual": "Linha vermelha despencando do topo para o rodapé."
+      },
+      {
+        "tempo": "00:31",
+        "fala": "A intervenção do Estado na economia gera sempre o mesmo resultado. O prejuízo é socializado e o privilégio é garantido.",
+        "tela": "PREJUÍZO NOSSO",
+        "visual": "Barras amarelas subindo e descendo sem padrão."
+      },
+      {
+        "tempo": "00:40",
+        "fala": "Manda pro amigo que precisa ver para onde vai o dinheiro dele.",
+        "tela": "COMPARTILHE",
+        "visual": "Fundo amarelo sólido com logo e CTA centralizado em preto."
+      }
+    ],
+    "manchete": "O resumo da semana: contas, taxas e estatais",
+    "nota_visual": "Tela dividida com destaques em amarelo sobre fundo preto com dados em algarismos.",
+    "fonte_id": "J261126-1",
+    "citacaoExibida": "Na linha de Ludwig von Mises, as medidas de controle e intervenção paralisam o funcionamento do mercado e geram instabilidade."
+  },
+  "telegram": {
+    "message_ids": [
+      431
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-26T23:56:14.176Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "bote",
+  "fontes_pautas": [
+    "J261126-1",
+    "J261126-2",
+    "J261124-2"
+  ]
+}
