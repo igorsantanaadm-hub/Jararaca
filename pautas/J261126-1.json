@@ -1,6 +1,6 @@
 {
   "id": "J261126-1",
-  "status": "aprovado",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-11-26T10:15:05.321Z",
   "formato": "carrossel",
@@ -197,6 +197,14 @@
     {
       "ts": "2026-11-26T12:32:42.208Z",
       "acao": "agendado para 2026-11-26T15:00:00.000Z"
+    },
+    {
+      "ts": "2026-11-26T15:01:52.752Z",
+      "acao": "publicado no Instagram (18129281002677925)"
+    },
+    {
+      "ts": "2026-11-26T15:01:57.806Z",
+      "acao": "arte do story gerada"
     }
   ],
   "arte": {
@@ -216,5 +224,35 @@
       "url": "https://pixabay.com/photos/business-cash-coin-concept-credit-18061/"
     }
   },
-  "agendado": "2026-11-26T15:00:00.000Z"
+  "publicacao": {
+    "id": "18129281002677925",
+    "permalink": "https://www.instagram.com/p/DgNYPupjcGl/",
+    "quando": "2026-11-26T15:01:24+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261126-1/01-capa.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261126-1/02-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261126-1/03-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261126-1/04-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261126-1/05-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261126-1/06-principio.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261126-1/07-cta.jpg"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "113428610355794_1852522509785088",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1852522509785088",
+      "pagina": "Jararaca Corporation"
+    },
+    "buffer": [
+      {
+        "servico": "tiktok",
+        "nome": "jararacacorp",
+        "id": "6b0849d64a47eaba731f2ca5"
+      }
+    ]
+  },
+  "story_arte": {
+    "arquivo": "pautas/J261126-1-arte/story.png",
+    "gerada": "2026-11-26T15:01:57.806Z"
+  }
 }
