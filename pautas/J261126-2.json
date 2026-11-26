@@ -1,6 +1,6 @@
 {
   "id": "J261126-2",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-11-26T10:15:46.182Z",
   "formato": "imagem",
@@ -155,6 +155,25 @@
     {
       "ts": "2026-11-26T10:15:46.182Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-26T12:02:30.135Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-11-26T12:02:34.094Z",
+      "acao": "arte gerada (frase, 1 imagem(ns))"
     }
-  ]
+  ],
+  "arte": {
+    "variante": "frase",
+    "arquivos": [
+      "pautas/J261126-2-arte/arte.png"
+    ],
+    "gerada": "2026-11-26T12:02:34.094Z",
+    "foto": {
+      "credito": "Foto: Pixabay/sweetlouise",
+      "url": "https://pixabay.com/photos/calculator-calculation-mathematics-7574111/"
+    }
+  }
 }
