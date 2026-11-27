@@ -165,6 +165,10 @@
     {
       "ts": "2026-11-27T11:17:02.762Z",
       "acao": "arte gerada (numero, 1 imagem(ns))"
+    },
+    {
+      "ts": "2026-11-27T11:20:55.619Z",
+      "acao": "agendado para 2026-11-27T22:00:00.000Z"
     }
   ],
   "arte": {
@@ -177,5 +181,6 @@
       "credito": "Foto: Pixabay",
       "url": "https://pixabay.com/photos/figure-of-justice-new-york-city-237109/"
     }
-  }
+  },
+  "agendado": "2026-11-27T22:00:00.000Z"
 }
