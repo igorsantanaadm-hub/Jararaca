@@ -1,14 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Dino e imunidade parlamentar de van Hattem (Dino reacende debate sobre imunidade parlamentar no caso van Hattem) Dino debate imunidade de van Hattem",
-      "ts": 1795341287746
-    },
-    {
-      "t": "Dez pontos do ajuste fiscal do governo (Entenda em 10 pontos como funciona o ajuste fiscal proposto pelo Governo Lula) Detalhes do ajuste fiscal do governo",
-      "ts": 1795341613905
-    },
-    {
       "t": "Pacote fiscal de R$ 50 bilhões em análise (Deputados analisam pacote fiscal com estimativa de R$ 50 bi) Deputados analisam pacote fiscal bilionário",
       "ts": 1795429006660
     },
@@ -39,11 +31,19 @@
     {
       "t": "Haddad planeja taxação de bilionários fora do governo (Haddad planeja voltar à USP e atuar pela taxação de bilionários fora do governo Lula) Haddad planeja taxação de bilionários fora do governo",
       "ts": 1795688144356
+    },
+    {
+      "t": "STF absolve furto de desodorante em farmácia (Ministro do STF absolve acusado de tentar furtar desodorantes em farmácia de Tubarão) STF absolve acusado de furto",
+      "ts": 1795774299542
+    },
+    {
+      "t": "STF determina pagamento do piso dos professores (STF determina pagamento do piso nacional dos professores) STF determina piso de professores",
+      "ts": 1795774375786
     }
   ],
-  "_barradas": {},
-  "dino reacende debate sobre imunidade parlamentar no caso van hattem": 1795341287746,
-  "entenda em 10 pontos como funciona o ajuste fiscal proposto pelo gover": 1795341613905,
+  "_barradas": {
+    "combustiveis subsidio do diesel e prorrogado por 30 dias custo pode ch": 1795774258820
+  },
   "deputados analisam pacote fiscal com estimativa de r 50 bi": 1795429006660,
   "ajuste fiscal avanca para votacao na camara nesta segunda 23 apos aval": 1795429121298,
   "portaria abre credito suplementar de r 2 2 bilhoes para petrobras": 1795515147148,
@@ -51,5 +51,7 @@
   "lula sanciona pacote de ajuste fiscal que preve mudancas em gastos e b": 1795601682792,
   "governo libera r 3 43 bilhoes do orcamento apos ajuste fiscal": 1795601920256,
   "tcu retira multas de dilma rousseff e ex auxiliares por gestao fiscal ": 1795688103351,
-  "haddad planeja voltar a usp e atuar pela taxacao de bilionarios fora d": 1795688144356
+  "haddad planeja voltar a usp e atuar pela taxacao de bilionarios fora d": 1795688144356,
+  "ministro do stf absolve acusado de tentar furtar desodorantes em farma": 1795774299542,
+  "stf determina pagamento do piso nacional dos professores": 1795774375786
 }

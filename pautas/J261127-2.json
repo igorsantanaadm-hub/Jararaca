@@ -1,0 +1,187 @@
+{
+  "id": "J261127-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-27T10:12:57.949Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "STF determina pagamento do piso dos professores",
+    "nota": 8,
+    "noticia": {
+      "titulo": "STF determina pagamento do piso nacional dos professores",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxORWFjNk1seEtJX1FiTU9OUldfZS0yamtqbHNxUnk4RGVMenJ4cTZwRmh0OVl4VXFhcktYNHotNkMzSExUakg4RVRfUkdxYWlpblVLMnoxQTdIREJTZThRMlhxRW51Vko0ZndJYmtDdFpCY0pNLXd1eXQyaDdtbzZuY0NNajFyeXlHdl82Zy1DMWRGQ3JoZWc2a0l3SQ?oc=5",
+      "data": 1795766400000,
+      "veiculo": "Maringá Post",
+      "chave": "stf determina pagamento do piso nacional dos professores",
+      "id": 29,
+      "nota": 8,
+      "assunto": "STF determina piso de professores"
+    },
+    "tema_manual": "Federação e Orçamento"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Supremo Tribunal Federal (STF) decidiu que os estados, municípios e Distrito Federal são obrigados a pagar o piso salarial nacional do magistério público da educação básica.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "STF",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "A decisão foi tomada no julgamento conjunto de recursos com repercussão geral (Tema 1.324 e Tema 1.218).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3
+        ],
+        "veiculos": [
+          "STF",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "O STF definiu que o piso vale para o vencimento inicial da carreira, e que não há repercussão automática ('efeito cascata') nas demais faixas sem previsão em lei local.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "STF"
+        ]
+      },
+      {
+        "texto": "Caso os entes não façam a adequação até o fim do exercício financeiro, o Judiciário poderá determinar a aplicação do piso.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "STF",
+          "migalhas.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Julgamento de Recursos Extraordinários com repercussão geral (Tema 1.324 e Tema 1.218) pelo Plenário do STF em 26/11/2026",
+    "consulta_oficial": "STF julgamento piso salarial professores Tema 1324 Tema 1218 novembro 2026",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "A pauta generaliza o pagamento sem especificar que o STF restringiu a obrigatoriedade ao vencimento inicial e afastou o reajuste automático em cascata.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — Gera impacto imediato criticando o divórcio entre quem decide e quem paga, com forte tom irônico."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "STF: estados e municípios são obrigados a pagar piso dos professores | Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-11/stf-estados-e-municipios-sao-obrigados-pagar-piso-dos-professores",
+      "data": "Thu, 26 Nov 2026 21:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "noticias.stf.jus.br",
+      "titulo": "Estados e municípios devem observar piso salarial nacional de professores da educação básica, decide STF",
+      "url": "https://noticias.stf.jus.br/postsnoticias/estados-e-municipios-devem-observar-piso-salarial-nacional-de-professores-da-educacao-basica-decide-stf",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "migalhas.com.br",
+      "titulo": "AO VIVO: STF julga piso salarial dos professores - Migalhas",
+      "url": "https://www.migalhas.com.br/quentes/469265/stf-julga-piso-salarial-dos-professores",
+      "data": "Thu, 26 Nov 2026 17:36:01 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na limitação do poder estatal e na invasão de competências orçamentárias.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Enquanto alguns liberais aceitam o piso como garantia, a escola austríaca aponta que preços fixados à força geram desequilíbrio e caos fiscal.",
+    "contra": "O governo devolve em serviços.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios pagos por quem trabalha.",
+    "evitar": "Propor ajuste fiscal da previdência ou contribuição compulsória a fundo privado.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A caneta decide, o contribuinte paga.",
+    "ganchos_alternativos": [
+      "Quem paga a conta da canetada?",
+      "Orçamento dos outros é festa."
+    ],
+    "legenda": "Segundo a Agência Brasil e o STF, o Supremo Tribunal Federal determinou que estados, municípios e o Distrito Federal são obrigados a pagar o piso salarial nacional do magistério público. A decisão estabelece que, caso os entes não façam a adequação até o fim do exercício financeiro, o Judiciário poderá determinar a aplicação.\n\nFácil decidir o aumento dos outros quando a conta não sai do próprio bolso. Mais uma canetada que ignora a realidade orçamentária de quem trabalha e paga imposto.",
+    "cta": "Manda no grupo da família que adora uma canetada alheia.",
+    "story": "Você acha que o governo local tem dinheiro infinito para bancar piso decretado de cima?",
+    "enquete": [
+      "Tem, o cofre é cheio",
+      "Não, vai faltar em outro lugar"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados corretamente, tom e diretrizes seguidos rigorosamente.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "O Supremo decidiu. Estados e municípios têm que pagar o piso dos professores.",
+        "tela": "PISO DECRETADO",
+        "visual": "Texto amarelo gigante na tela preta com textura."
+      },
+      {
+        "tempo": "00:05",
+        "fala": "A conta foi dada. Se o ente não pagar até o fim do exercício, a justiça obriga.",
+        "tela": "A CONTA CHEGOU",
+        "visual": "Barra amarela destacando o prazo."
+      },
+      {
+        "tempo": "00:10",
+        "fala": "Canetada em Brasília é fácil. O dinheiro para bancar é que nunca vem junto.",
+        "tela": "QUEM PAGA?",
+        "visual": "Ícone de cifrão cortado na tela."
+      },
+      {
+        "tempo": "00:15",
+        "fala": "Manda pro amigo que acha que orçamento público nasce em árvore.",
+        "tela": "COMPARTILHE",
+        "visual": "Fundo amarelo com logo da Jararaca."
+      }
+    ],
+    "manchete": "STF manda pagar o piso dos professores",
+    "nota_visual": "Fundo preto, tarja amarela com letra Anton e o valor da imposição judicial.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      438,
+      439
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-27T10:12:57.950Z",
+      "acao": "criado"
+    }
+  ]
+}

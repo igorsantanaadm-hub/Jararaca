@@ -1,0 +1,162 @@
+{
+  "id": "J261127-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-27T10:11:41.665Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "STF absolve furto de desodorante em farmácia",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Ministro do STF absolve acusado de tentar furtar desodorantes em farmácia de Tubarão",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNa0lvS3g2VG5IQVhNWFlqa2FpLWVqZnNpdGVyT2h0OFN1bC1tR2RzOV9CdXRMQThFMlY1RzloT1ZWZHZsZFRiZG5IZzFzRGV1RmVId0dZQUdxTVBTSzdyUElpQTZmZ0NZNVVDNFd4cHdzWnA2UF9BU3B1VDg2NEtiX1FYOE8xUWlFemVLcDdwYTg5ajBoQ0xtZTgyd2dCSnE3RkdqdzRYVGczMElfNnNDc05NbjdVdkFqbFZlU3FIckdSN0RuQmRDMlVReGJ1QQ?oc=5",
+      "data": 1795771120000,
+      "veiculo": "Folha Regional",
+      "chave": "ministro do stf absolve acusado de tentar furtar desodorantes em farma",
+      "id": 10,
+      "nota": 8,
+      "assunto": "STF absolve acusado de furto"
+    },
+    "tema_manual": "Regulação e Justiça"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O ministro do STF Nunes Marques absolveu um homem acusado de tentar furtar quatro desodorantes em farmácia de Tubarão.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "folharegionalwebtv.com",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "Os produtos eram avaliados em R$ 60 e foram devolvidos à farmácia.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "folharegionalwebtv.com",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "A decisão de Nunes Marques acolheu um recurso da Defensoria Pública de Santa Catarina com base no princípio da insignificância e foi assinada em 23 de novembro.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "folharegionalwebtv.com",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "Na Justiça comum, o caso havia sido enquadrado como tentativa de furto qualificado mediante fraude, e o Superior Tribunal de Justiça (STJ) havia rejeitado o pedido anterior da defesa.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "folharegionalwebtv.com",
+          "ndmais.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "Decisão monocrática do STF proferida pelo ministro Nunes Marques em 23 de novembro de 2026",
+    "consulta_oficial": "decisão Nunes Marques STF furto desodorante Tubarão 23 de novembro 2026",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "",
+    "falta": "Número do processo no STF.",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "⚠️ revisar [fato sem apoio] \"Segundo o folharegionalwebtv.com e o ndmais.com.br, o ministro\" — sugestão: \"O ministro\" — Citar fontes explicitamente quebra o estilo irônico do perfil e expõe a engenharia da notícia.",
+    "⚠️ revisar [acusação velada] \"O crime compensa no STF\" — sugestão: \"Mais uma genialidade do STF.\" — Insinua que o tribunal promove o crime, o que é vedado.",
+    "🪝 gancho trocado pela opção mais forte — O gancho 2 foca no ônus do pagador de impostos sem apelar para acusações veladas ou quebra de tom.",
+    "✏️ corrigido [post no ar] \"Segundo o folharegionalwebtv.com e o ndmais.com.br, o\" → \"O\" — Cita fontes nominais diretamente no texto de forma informal e estranha ao estilo do perfil. (2ª revisão)",
+    "⚠️ revisar [acusação velada] \"O crime compensa no STF.\" — sugestão: \"Justiça de gabinete.\" — Insinua crime de forma direta na opção de gancho. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "folharegionalwebtv.com",
+      "titulo": "Ministro do STF absolve acusado de tentar furtar desodorantes em farmácia de Tubarão | Folha Regional",
+      "url": "https://folharegionalwebtv.com/tubarao-sc/ministro-do-stf-absolve-acusado-de-tentar-furtar-desodorantes-em-farmacia-de-tubarao-198603",
+      "data": "Fri, 27 Nov 2026 10:06:46 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "ndmais.com.br",
+      "titulo": "Ministro do STF absolve homem acusado de tentar furtar quatro desodorantes avaliados em R$ 60 de farmácia em SC",
+      "url": "https://ndmais.com.br/justica/ministro-do-stf-absolve-homem-acusado-de-tentar-furtar-quatro-desodorantes-avaliados-em-r-60-de-farmacia-em-sc",
+      "data": "Thu, 26 Nov 2026 16:06:55 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "noticias.stf.jus.br",
+      "titulo": "Supremo Tribunal Federal",
+      "url": "https://noticias.stf.jus.br",
+      "data": "Mon, 23 Nov 2026 15:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na falência do monopólio estatal da justiça e na inversão de prioridades do aparato público.",
+    "principio": "Segurança: o Estado julga em causa própria; protetor financiado por impostos é contradição",
+    "divergencia": "Liberais divergem sobre o limite da aplicação do princípio da insignificância pelo Estado.",
+    "contra": "A Justiça precisa focar em crimes graves e aliviar o sistema prisional.",
+    "rebatida": "O problema não é aliviar o sistema, mas a inflação de leis que criminaliza tudo e a impunidade seletiva.",
+    "evitar": "Discutir a punição individual em vez da falha sistêmica do aparato estatal.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Enquanto isso, o pagador de impostos paga a conta.",
+    "ganchos_alternativos": [
+      "Justiça para quem?",
+      "O crime compensa no STF."
+    ],
+    "legenda": "O ministro do STF Nunes Marques absolveu um homem acusado de tentar furtar quatro desodorantes avaliados em R$ 60 em farmácia de Tubarão. A decisão acolheu um recurso da Defensoria Pública de Santa Catarina com base no princípio da insignificância.\n\nEnquanto o cidadão comum paga a conta da farmácia, da segurança privada e do tribunal, o tribunal decide o que vale ou não a pena julgar.",
+    "cta": "Manda pro amigo que ainda acredita na justiça dos tribunais.",
+    "story": "Você acha justa a atuação dos tribunais superiores na economia do país?",
+    "enquete": [
+      "Justo",
+      "Absurdo"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados, tom correto e restrições seguidas.",
+    "manchete": "R$ 60 de desodorante e o STF decide.",
+    "nota_visual": "Fundo preto com tarja amarela destacando R$ 60 e a decisão do STF.",
+    "subtitulo": "Ministro absolve furto e quem paga a conta é sempre o cidadão produtivo.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      436,
+      437
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-27T10:11:41.665Z",
+      "acao": "criado"
+    }
+  ]
+}
