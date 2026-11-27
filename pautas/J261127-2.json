@@ -1,6 +1,6 @@
 {
   "id": "J261127-2",
-  "status": "pendente",
+  "status": "aprovado",
   "versao": 1,
   "criado": "2026-11-27T10:12:57.949Z",
   "formato": "reel_narrado",
@@ -182,6 +182,33 @@
     {
       "ts": "2026-11-27T10:12:57.950Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-27T11:17:05.410Z",
+      "acao": "aprovado"
+    },
+    {
+      "ts": "2026-11-27T11:18:37.177Z",
+      "acao": "vídeo gerado (23 s, 7 telas, 10.8 MB)"
     }
-  ]
+  ],
+  "arte": {
+    "variante": "reel",
+    "arquivos": [
+      "pautas/J261127-2-arte/reel.mp4"
+    ],
+    "segundos": 23,
+    "mb": 10.8,
+    "voz": "Gemini (Kore)",
+    "estilo": "dinamico",
+    "trilha": {
+      "arquivo": "propria-suspense.mp3",
+      "titulo": "Suspense — tímpano, relógio e piano em meio-tom (70 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-11-27T11:18:37.177Z",
+    "foto": null
+  }
 }

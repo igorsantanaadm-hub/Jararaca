@@ -1,6 +1,6 @@
 {
   "id": "J261127-1",
-  "status": "pendente",
+  "status": "aprovado",
   "versao": 1,
   "criado": "2026-11-27T10:11:41.665Z",
   "formato": "imagem",
@@ -157,6 +157,25 @@
     {
       "ts": "2026-11-27T10:11:41.665Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-27T11:16:50.766Z",
+      "acao": "aprovado"
+    },
+    {
+      "ts": "2026-11-27T11:17:02.762Z",
+      "acao": "arte gerada (numero, 1 imagem(ns))"
     }
-  ]
+  ],
+  "arte": {
+    "variante": "numero",
+    "arquivos": [
+      "pautas/J261127-1-arte/arte.png"
+    ],
+    "gerada": "2026-11-27T11:17:02.762Z",
+    "foto": {
+      "credito": "Foto: Pixabay",
+      "url": "https://pixabay.com/photos/figure-of-justice-new-york-city-237109/"
+    }
+  }
 }
