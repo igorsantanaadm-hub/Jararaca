@@ -1,6 +1,6 @@
 {
   "id": "J261126-3",
-  "status": "aprovado_com_alertas",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-11-26T23:56:14.176Z",
   "formato": "reel_narrado",
@@ -248,6 +248,10 @@
     {
       "ts": "2026-11-27T01:04:07.286Z",
       "acao": "agendado para 2026-11-27T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-11-27T22:01:33.041Z",
+      "acao": "publicado no Instagram (18121206968104990)"
     }
   ],
   "especial": "bote",
@@ -275,5 +279,30 @@
     "gerada": "2026-11-27T00:41:02.068Z",
     "foto": null
   },
-  "agendado": "2026-11-27T22:00:00.000Z"
+  "publicacao": {
+    "id": "18121206968104990",
+    "permalink": "https://www.instagram.com/reel/DgQtChtKgI0/",
+    "quando": "2026-11-27T22:01:10+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261126-3/reel.mp4"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "1467493698075626",
+      "permalink": "https://www.facebook.com/reel/1467493698075626/",
+      "pagina": "Jararaca Corporation"
+    },
+    "buffer": [
+      {
+        "servico": "youtube",
+        "nome": "Jararaca Corporation",
+        "erro": "Invalid post: YouTube posts require a category."
+      },
+      {
+        "servico": "tiktok",
+        "nome": "jararacacorp",
+        "id": "6b09fdb2c02ca0988abb6945"
+      }
+    ]
+  }
 }

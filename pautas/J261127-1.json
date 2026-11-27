@@ -1,6 +1,6 @@
 {
   "id": "J261127-1",
-  "status": "aprovado",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-11-27T10:11:41.665Z",
   "formato": "imagem",
@@ -169,6 +169,14 @@
     {
       "ts": "2026-11-27T11:20:55.619Z",
       "acao": "agendado para 2026-11-27T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-11-27T22:01:59.490Z",
+      "acao": "publicado no Instagram (18148528843609377)"
+    },
+    {
+      "ts": "2026-11-27T22:02:25.475Z",
+      "acao": "arte do story gerada"
     }
   ],
   "arte": {
@@ -182,5 +190,29 @@
       "url": "https://pixabay.com/photos/figure-of-justice-new-york-city-237109/"
     }
   },
-  "agendado": "2026-11-27T22:00:00.000Z"
+  "publicacao": {
+    "id": "18148528843609377",
+    "permalink": "https://www.instagram.com/p/DgQtJGajSn5/",
+    "quando": "2026-11-27T22:01:41+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261127-1/arte.jpg"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "113428610355794_1854180772952595",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1854180772952595",
+      "pagina": "Jararaca Corporation"
+    },
+    "buffer": [
+      {
+        "servico": "tiktok",
+        "nome": "jararacacorp",
+        "id": "6b09fdcdeada83daa6a0b2ed"
+      }
+    ]
+  },
+  "story_arte": {
+    "arquivo": "pautas/J261127-1-arte/story.png",
+    "gerada": "2026-11-27T22:02:25.475Z"
+  }
 }
