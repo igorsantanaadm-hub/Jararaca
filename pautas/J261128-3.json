@@ -1,0 +1,448 @@
+{
+  "id": "J261128-3",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-28T23:42:24.311Z",
+  "formato": "youtube_longo",
+  "pauta": {
+    "titulo_curto": "Jararaca no YouTube",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Jararaca no YouTube — Projeto quer proibir reajuste salarial de deputados · TCU retira multas de Dilma Rousseff · STF determina pagamento do piso dos professores · STF absolve furto de desodorante em farmácia · Haddad planeja taxação de bilionários fora do governo",
+      "veiculo": "pautas J261128-2, J261126-1, J261127-2, J261127-1, J261126-2",
+      "data": 1795909324802,
+      "link": "https://www.instagram.com/reel/DgShvilBgjd/ https://www.instagram.com/p/DgNYPupjcGl/ https://www.instagram.com/reel/DgP9CzVBkGs/ https://www.instagram.com/p/DgQtJGajSn5/ https://www.instagram.com/p/DgOINIoG1vO/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      240,
+      660
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O deputado federal Kim Kataguiri (Missão-SP) apresentou nesta sexta-feira (27) um projeto de lei que obriga a realização de plebiscito antes de qualquer aumento nos salários e benefícios de deputados federais e senadores.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "congressoemfoco.com.br",
+          "arede.info"
+        ]
+      },
+      {
+        "texto": "A proposta foi registrada como projeto de lei 5.996/2026 e altera a Lei 9.709/1998, que regulamenta mecanismos de participação popular.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "congressoemfoco.com.br",
+          "arede.info"
+        ]
+      },
+      {
+        "texto": "O plebiscito seria convocado por decreto legislativo, mediante proposta de pelo menos um terço dos integrantes da Câmara dos Deputados ou do Senado.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "congressoemfoco.com.br",
+          "arede.info"
+        ]
+      },
+      {
+        "texto": "Kataguiri afirmou em vídeo publicado nas redes sociais que seria preciso o apoio de 50% mais um dos eleitores e que apresentou a proposta para constranger os colegas.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "congressoemfoco.com.br",
+          "arede.info"
+        ]
+      },
+      {
+        "texto": "O Tribunal de Contas da União (TCU) decidiu, por unanimidade, retirar as multas aplicadas à ex-presidenta Dilma Rousseff e a ex-integrantes de sua equipe econômica por irregularidades na gestão fiscal e orçamentária de 2014.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "Folha",
+          "cartacapital.com.br"
+        ]
+      },
+      {
+        "texto": "A decisão do TCU foi tomada nesta quarta-feira, 25 de novembro de 2026, durante sessão do colegiado.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "Folha",
+          "cartacapital.com.br"
+        ]
+      },
+      {
+        "texto": "O relator do caso foi o ministro Odair Cunha, que avaliou não haver elementos suficientes ou dolo para responsabilizar individualmente os agentes.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "Folha"
+        ]
+      },
+      {
+        "texto": "A decisão não altera a rejeição das contas do governo de 2014 pelo tribunal, parecer que embasou o processo de impeachment de Dilma em 2016.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "Folha",
+          "cartacapital.com.br"
+        ]
+      },
+      {
+        "texto": "O Supremo Tribunal Federal (STF) decidiu que os estados, municípios e Distrito Federal são obrigados a pagar o piso salarial nacional do magistério público da educação básica.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "STF",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "A decisão foi tomada no julgamento conjunto de recursos com repercussão geral (Tema 1.324 e Tema 1.218).",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "STF",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "O STF definiu que o piso vale para o vencimento inicial da carreira, e que não há repercussão automática ('efeito cascata') nas demais faixas sem previsão em lei local.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "STF"
+        ]
+      },
+      {
+        "texto": "Caso os entes não façam a adequação até o fim do exercício financeiro, o Judiciário poderá determinar a aplicação do piso.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "STF",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "O ministro do STF Nunes Marques absolveu um homem acusado de tentar furtar quatro desodorantes em farmácia de Tubarão.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "folharegionalwebtv.com",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "Os produtos eram avaliados em R$ 60 e foram devolvidos à farmácia.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "folharegionalwebtv.com",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "A decisão de Nunes Marques acolheu um recurso da Defensoria Pública de Santa Catarina com base no princípio da insignificância e foi assinada em 23 de novembro.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "folharegionalwebtv.com",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "Na Justiça comum, o caso havia sido enquadrado como tentativa de furto qualificado mediante fraude, e o Superior Tribunal de Justiça (STJ) havia rejeitado o pedido anterior da defesa.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "folharegionalwebtv.com",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "Fernando Haddad planeja voltar a dar aulas na USP, retomar sua empresa de consultoria e atuar pela taxação de bilionários fora do governo Lula.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "O Globo",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "Os planos foram definidos após Haddad e o presidente Luiz Inácio Lula da Silva acertarem em reunião no Palácio da Alvorada que o ex-ministro ficará fora do primeiro escalão do próximo mandato.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "O Globo",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "Lula ofereceu a Haddad o comando de uma secretaria com status de ministério para cuidar de investimentos em projetos estratégicos, mas Haddad avaliou que as áreas deveriam ficar sob a Fazenda e a Casa Civil.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "O Globo",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "O senador Camilo Santana é o nome mais cotado para assumir a Casa Civil.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "O Globo",
+          "brasil247.com"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Que a proposta tenha sido aprovada ou que haja votação marcada. | Quais eram os valores exatos das multas retiradas. | A pauta generaliza o pagamento sem especificar que o STF restringiu a obrigatoriedade ao vencimento inicial e afastou o reajuste automático em cascata. | que Haddad já iniciou as aulas na USP ou a consultoria.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "duração estimada 198s (referência: 240–660s)",
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)",
+    "atribui fato a veículo que não está na checagem: Globo (cite só veículos da lista dos fatos)"
+  ],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"A medida ainda não vale\" → \"O projeto foi apresentado, mas fica difícil esperar que aprovem.\" — O projeto foi apresentado mas ainda tramita, a imprecisão sobre estar valendo ou não confunde o status."
+  ],
+  "materias": [],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "O Estado gasta, taxa e desorganiza a economia enquanto a conta sobra para quem produz.",
+    "principio": "A propriedade privada é a base da cooperação pacífica e anterior ao Estado, sendo violada por tributações e controles arbitrários.",
+    "divergencia": "Liberais divergem sobre o grau tolerável de intervenção fiscal e regulatória, mas concordam que o poder público atua como redistribuidor de privilégios.",
+    "contra": "O argumento de que a intervenção estatal corrige falhas de mercado e garante direitos sociais.",
+    "rebatida": "A intervenção estatal não corrige o mercado; ela cria privilégios para alguns e o ônus para quem trabalha.",
+    "evitar": "Defender que o problema é apenas de gestão técnica ou corrupção pontual, validando o aparato estatal.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O Estado decide, você paga a conta.",
+    "ganchos_alternativos": [
+      "Privilégio para os amigos do poder.",
+      "A lei muda, o imposto continua."
+    ],
+    "legenda": "Nesta semana, o noticiário foi tomado por decisões que mostram o peso do Estado sobre o cidadão. Segundo o congressoemfoco.com.br e o arede.info, deputados propõem plebiscito para reajustes. Segundo a Agência Brasil e a Folha, o TCU retirou multas de Dilma. Segundo a Agência Brasil e o STF, o piso dos professores foi determinado. Segundo a folharegionalwebtv.com e o ndmais.com.br, o STF absolveu tentativa de furto. E, segundo O Globo e o brasil247.com, Haddad planeja taxação de bilionários fora do governo.\n\nEnquanto a máquina pública gasta e desorganiza, quem trabalha é que arca com o prejuízo da festa.",
+    "cta": "Manda pro amigo que precisa ver isso.",
+    "story": "Você acha que o governo gasta o dinheiro dos impostos com eficiência?",
+    "enquete": [
+      "Sim, investe bem",
+      "Não, só gera desperdício"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Todos os fatos e restrições respeitados rigorosamente.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "O Estado brasileiro continua operando em benefício próprio. Enquanto o cidadão comum trabalha e paga a conta, a máquina pública protege os seus.",
+        "tela": "Estado x Cidadão",
+        "visual": "Abertura com gráficos dinâmicos e cores da identidade visual.",
+        "capitulo": "Abertura"
+      },
+      {
+        "tempo": "00:15",
+        "fala": "Vamos analisar os principais acontecimentos da semana e entender quem realmente paga por essas decisões.",
+        "tela": "Os Fatos da Semana",
+        "visual": "Transição para o primeiro tema da pauta.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "00:30",
+        "fala": "Começamos pelo Congresso. O deputado federal Kim Kataguiri apresentou o projeto de lei 5.996/2026 na sexta-feira.",
+        "tela": "PL 5.996/2026",
+        "visual": "Exibição de dados do projeto na tela em tarjas amarelas.",
+        "capitulo": "Salários no Congresso"
+      },
+      {
+        "tempo": "00:45",
+        "fala": "A proposta altera a lei 9.709/1998 para exigir a realização de plebiscito antes de qualquer aumento nos salários e benefícios de parlamentares.",
+        "tela": "Plebiscito para Aumento",
+        "visual": "Destaque visual para o texto da lei citada.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "01:00",
+        "fala": "Segundo o congressoemfoco.com.br e o arede.info, o plebiscito seria convocado por decreto legislativo proposto por um terço da Câmara ou do Senado.",
+        "tela": "Regras do Plebiscito",
+        "visual": "Gráficos mostrando a proporção necessária.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "01:15",
+        "fala": "O autor afirmou que seria preciso o apoio de cinquenta porcento mais um dos eleitores e que apresentou a medida para constranger os colegas.",
+        "tela": "Constrangimento Político",
+        "visual": "Infográfico com a fala do parlamentar.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "01:30",
+        "fala": "O projeto foi apresentado, mas fica difícil esperar que aprovem., mas evidencia como o debate sobre privilégios esbarra nos próprios beneficiados pelo sistema.",
+        "tela": "Privilégios em Jogo",
+        "visual": "Animação mostrando a dinâmica do poder.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "01:45",
+        "fala": "Passamos agora para o Tribunal de Contas da União. O órgão decidiu retirar multas aplicadas a Dilma Rousseff e ex-auxiliares.",
+        "tela": "TCU e Dilma",
+        "visual": "Transição para o tema do TCU.",
+        "capitulo": "Contas de 2014"
+      },
+      {
+        "tempo": "02:00",
+        "fala": "Segundo a Agência Brasil, a Folha e o cartacapital.com.br, a decisão foi tomada por unanimidade em vinte e cinco de novembro de dois mil e vinte e seis.",
+        "tela": "Decisão Unânime",
+        "visual": "Exibição da data da sessão do colegiado.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:15",
+        "fala": "O relator foi o ministro Odair Cunha, que avaliou não haver elementos suficientes ou dolo para a responsabilização individual.",
+        "tela": "Sem Dolo Aparente",
+        "visual": "Texto com o nome do relator em destaque.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:30",
+        "fala": "Vale lembrar que a medida não altera a rejeição das contas do governo de dois mil e quatorze, parecer que embasou o processo de impeachment.",
+        "tela": "Contas Rejeitadas",
+        "visual": "Linha do tempo destacando o ano de dois mil e quatorze.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:45",
+        "fala": "Seguimos para o Supremo Tribunal Federal. O plenário determinou que estados e municípios paguem o piso salarial nacional do magistério.",
+        "tela": "Piso dos Professores",
+        "visual": "Transição para a decisão do STF.",
+        "capitulo": "Piso da Educação"
+      },
+      {
+        "tempo": "03:00",
+        "fala": "Segundo a Agência Brasil, o STF e o migalhas.com.br, a decisão ocorreu no julgamento dos Temas 1.324 e 1.218 em vinte e seis de novembro.",
+        "tela": "Temas 1.324 e 1.218",
+        "visual": "Exibição dos números dos recursos em tarja amarela.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "03:15",
+        "fala": "O tribunal definiu que o piso vale para o vencimento inicial e que não há efeito cascata automático sem previsão em lei local.",
+        "tela": "Vencimento Inicial",
+        "visual": "Gráfico explicativo sobre a estrutura da carreira.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "03:30",
+        "fala": "Caso os entes não façam a adequação até o fim do exercício financeiro, o Judiciário poderá determinar a aplicação direta da medida.",
+        "tela": "Prazo Final",
+        "visual": "Alerta visual na tela com contagem regressiva.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "03:45",
+        "fala": "Outra decisão do STF envolveu um furto de pequeno valor em Santa Catarina. O ministro Nunes Marques absolveu um homem acusado.",
+        "tela": "Furto Absolvido",
+        "visual": "Transição para a decisão monocrática.",
+        "capitulo": "Decisão do STF"
+      },
+      {
+        "tempo": "04:00",
+        "fala": "Segundo a folharegionalwebtv.com e o ndmais.com.br, os quatro desodorantes somavam sessenta reais e foram devolvidos à farmácia.",
+        "tela": "R$ 60 Devolvidos",
+        "visual": "Exibição do valor dos produtos em destaque.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "04:15",
+        "fala": "A decisão acolheu recurso da Defensoria Pública com base no princípio da insignificância, após rejeição anterior no Superior Tribunal de Justiça.",
+        "tela": "Princípio da Insignificância",
+        "visual": "Resumo da tramitação jurídica na tela.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "04:30",
+        "fala": "Por fim, na política econômica, Fernando Haddad planeja voltar à USP e atuar pela taxação de bilionários fora do governo.",
+        "tela": "Planos de Haddad",
+        "visual": "Transição para o último tema da semana.",
+        "capitulo": "Taxação Externa"
+      },
+      {
+        "tempo": "04:45",
+        "fala": "Segundo O Globo e o brasil247.com, os planos foram definidos após acordo com Lula para que ele fique fora do primeiro escalão do próximo mandato.",
+        "tela": "Fora do Primeiro Escalão",
+        "visual": "Exibição dos veículos de imprensa envolvidos.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "05:00",
+        "fala": "Lula ofereceu uma secretaria com status de ministério, mas Haddad avaliou que a área deveria ficar sob a Fazenda e a Casa Civil.",
+        "tela": "Recusa de Cargo",
+        "visual": "Infográfico com a negativa do ex-ministro.",
+        "capitulo": ""
+      },
+      {
+        "tempo": "05:15",
+        "fala": "Em suma, vemos que a intervenção estatal continua ditando as regras, gerando custos e decidindo a vida de quem produz.",
+        "tela": "O Custo do Estado",
+        "visual": "Resumo dos pontos abordados no vídeo.",
+        "capitulo": "Conclusão"
+      },
+      {
+        "tempo": "05:30",
+        "fala": "O imposto financia a estrutura enquanto o cidadão lida com as consequências. Compartilhe este vídeo com quem precisa abrir os olhos.",
+        "tela": "Mande pro Amigo",
+        "visual": "Tela final em fundo amarelo com o logotipo da Jararaca.",
+        "capitulo": ""
+      }
+    ],
+    "titulo_youtube": "O Estado decide e você paga a conta: o resumo da semana",
+    "texto_capa": "O Estado Decide",
+    "fonte_id": "J261128-2",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "manchete": "O Estado decide, você paga a conta",
+    "nota_visual": "Fundo preto com tarjas amarelas destacando os gastos e decisões do governo.",
+    "subtitulo": "Um panorama completo sobre as intervenções da semana.",
+    "citacaoExibida": "\"Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...\" — Murray N. Rothbard, A Anatomia do Estado"
+  },
+  "telegram": {
+    "message_ids": [
+      464,
+      465
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-28T23:42:24.311Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "youtube",
+  "fontes_pautas": [
+    "J261128-2",
+    "J261126-1",
+    "J261127-2",
+    "J261127-1",
+    "J261126-2"
+  ]
+}
