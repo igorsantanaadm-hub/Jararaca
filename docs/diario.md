@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-28 — Decisão: salto de qualidade, sem custo
+- **Igor topa mudar formatos e estratégia** para subir a qualidade do conteúdo; a única condição é continuar grátis (por enquanto). O jeito atual do Reel (HTML quadro a quadro + FFmpeg) não é intocável.
+- Ferramentas avaliadas pelos READMEs: a que mais encaixa é o **HyperFrames** (HTML+GSAP → MP4 pela linha de comando, Apache-2.0, Node 22 + FFmpeg — a mesma base do robô). Remotion é grátis só para indivíduo/até 3 funcionários e exige reescrever em React. WhisperX dá tempo por palavra (CPU ok; português precisa de modelo do Hugging Face). Descartados: 3D, Lottie, OpenMontage (AGPL e precisa de agente), anything2explainer (não comercial).
+- Nada instalado: próximo passo seria um teste de render no GitHub Actions.
+
 ## 2026-11-25 — Horários direto na mensagem da arte pronta (v9.4)
 - A mensagem com a legenda agora traz 📤 Publicar agora, 🕛 12h · 🕖 19h · 🌅 amanhã 8h, ⌨️ Outro dia/horário e ✏️ Ajustar, tudo junto: acabou o passo extra do 🕗 Agendar. Com horário marcado, aparece ✖️ Cancelar agendamento. Pedido do Igor.
 - 12h/19h já passados caem no dia seguinte (a confirmação diz a data). O 🕗 Agendar das mensagens antigas continua funcionando.
