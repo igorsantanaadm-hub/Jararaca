@@ -1,6 +1,6 @@
 {
   "id": "J261128-2",
-  "status": "pendente",
+  "status": "aprovado",
   "versao": 1,
   "criado": "2026-11-28T09:57:32.795Z",
   "formato": "reel_narrado",
@@ -190,6 +190,33 @@
     {
       "ts": "2026-11-28T09:57:32.795Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-28T10:40:08.697Z",
+      "acao": "aprovado"
+    },
+    {
+      "ts": "2026-11-28T10:42:11.200Z",
+      "acao": "vídeo gerado (28 s, 6 telas, 8.6 MB)"
     }
-  ]
+  ],
+  "arte": {
+    "variante": "reel",
+    "arquivos": [
+      "pautas/J261128-2-arte/reel.mp4"
+    ],
+    "segundos": 28,
+    "mb": 8.6,
+    "voz": "Gemini (Kore)",
+    "estilo": "dinamico",
+    "trilha": {
+      "arquivo": "propria-tensao.mp3",
+      "titulo": "Tensão — batida média, baixo grave, arpejo (92 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-11-28T10:42:11.200Z",
+    "foto": null
+  }
 }
