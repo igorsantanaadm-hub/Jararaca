@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-28 — Amostra do Reel em HyperFrames + GSAP (só teste, fora do robô)
+- Os 2 primeiros blocos da J261124-3 ("3%" e "R$ 3 BILHÕES", 16,8 s) refeitos com o MESMO áudio do Reel publicado: legenda palavra por palavra (tempo estimado nas pausas medidas da voz), número batendo e contando, sublinhado e mira desenhados no instante da fala, cortina amarela no corte, fundo e anéis sempre em movimento. Nada fica parado.
+- Render no PC do Igor: **2 min 20 s** para 16,8 s (sem GPU); no GitHub ainda não medido. Licença Apache-2.0, sem conta. O HyperFrames acha o FFmpeg por `HYPERFRAMES_FFMPEG_PATH`/`HYPERFRAMES_FFPROBE_PATH` (o PATH não bastou no Windows).
+- Sem fundo em vídeo nesta amostra (só textura) e sem tempo exato por palavra (WhisperX daria). Nada foi ligado no robô.
+
 ## 2026-11-28 — Decisão: salto de qualidade, sem custo
 - **Igor topa mudar formatos e estratégia** para subir a qualidade do conteúdo; a única condição é continuar grátis (por enquanto). O jeito atual do Reel (HTML quadro a quadro + FFmpeg) não é intocável.
 - Ferramentas avaliadas pelos READMEs: a que mais encaixa é o **HyperFrames** (HTML+GSAP → MP4 pela linha de comando, Apache-2.0, Node 22 + FFmpeg — a mesma base do robô). Remotion é grátis só para indivíduo/até 3 funcionários e exige reescrever em React. WhisperX dá tempo por palavra (CPU ok; português precisa de modelo do Hugging Face). Descartados: 3D, Lottie, OpenMontage (AGPL e precisa de agente), anything2explainer (não comercial).
