@@ -1,6 +1,6 @@
 {
   "id": "J261128-3",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-11-28T23:42:24.311Z",
   "formato": "youtube_longo",
@@ -435,6 +435,14 @@
     {
       "ts": "2026-11-28T23:42:24.311Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-28T23:43:02.626Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-11-28T23:48:36.220Z",
+      "acao": "vídeo longo gerado (198 s, 19 MB)"
     }
   ],
   "especial": "youtube",
@@ -444,5 +452,53 @@
     "J261127-2",
     "J261127-1",
     "J261126-2"
-  ]
+  ],
+  "arte": {
+    "variante": "youtube",
+    "video_url": "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261128-3/longo.mp4",
+    "arquivos": [
+      "pautas/J261128-3-arte/capa.jpg"
+    ],
+    "segundos": 198,
+    "mb": 18.7,
+    "capitulos": [
+      {
+        "ini": 0,
+        "titulo": "Abertura"
+      },
+      {
+        "ini": 15.836,
+        "titulo": "Salários no Congresso"
+      },
+      {
+        "ini": 66.434,
+        "titulo": "Contas de 2014"
+      },
+      {
+        "ini": 100.603,
+        "titulo": "Piso da Educação"
+      },
+      {
+        "ini": 136.52,
+        "titulo": "Decisão do STF"
+      },
+      {
+        "ini": 162.364,
+        "titulo": "Taxação Externa"
+      },
+      {
+        "ini": 188.656,
+        "titulo": "Conclusão"
+      }
+    ],
+    "voz": "Kokoro (reserva: Gemini (voz): resposta sem áudio)",
+    "trilha": {
+      "arquivo": "propria-pulso.mp3",
+      "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-11-28T23:48:36.220Z"
+  }
 }
