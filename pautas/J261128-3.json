@@ -443,6 +443,10 @@
     {
       "ts": "2026-11-28T23:48:36.220Z",
       "acao": "vídeo longo gerado (198 s, 19 MB)"
+    },
+    {
+      "ts": "2026-11-28T23:50:00.608Z",
+      "acao": "falha ao publicar no YouTube: Invalid post: Video thumbnailUrl is not supported: social networks do not accept custom video thumbnail images, so this value is never sent to the network. Remove thumbnailUrl from the video asset. To pick the video thumbnail, set metadata.thumbnailOffset on the video (offset into the video in milliseconds; supported for Instagram, TikTok, and Pinterest only)."
     }
   ],
   "especial": "youtube",
@@ -500,5 +504,6 @@
       "fonte": "composta por código, sem amostras de terceiros"
     },
     "gerada": "2026-11-28T23:48:36.220Z"
-  }
+  },
+  "falhas_publicacao": 1
 }
