@@ -1,6 +1,6 @@
 {
   "id": "J261128-1",
-  "status": "pendente",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-11-28T09:56:58.232Z",
   "formato": "imagem",
@@ -201,6 +201,10 @@
     {
       "ts": "2026-11-28T09:56:58.232Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-11-28T10:39:23.531Z",
+      "acao": "descartado"
     }
   ]
 }
