@@ -6,6 +6,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-28 — YouTube recusou a capa pelo Buffer
+- **[motor]** O 1º vídeo longo (J261128-3) falhou: o Buffer não aceita `thumbnailUrl` (capa própria), e a escolha de quadro (`thumbnailOffset`) só vale para Instagram, TikTok e Pinterest. O vídeo agora vai sem capa e o YouTube escolhe; a capa do robô continua no Telegram para trocar à mão no YouTube Studio (só canal verificado).
+
 ## 2026-11-28 — Amostra do Reel em HyperFrames + GSAP (só teste, fora do robô)
 - Os 2 primeiros blocos da J261124-3 ("3%" e "R$ 3 BILHÕES", 16,8 s) refeitos com o MESMO áudio do Reel publicado: legenda palavra por palavra (tempo estimado nas pausas medidas da voz), número batendo e contando, sublinhado e mira desenhados no instante da fala, cortina amarela no corte, fundo e anéis sempre em movimento. Nada fica parado.
 - Render no PC do Igor: **2 min 20 s** para 16,8 s (sem GPU); no GitHub ainda não medido. Licença Apache-2.0, sem conta. O HyperFrames acha o FFmpeg por `HYPERFRAMES_FFMPEG_PATH`/`HYPERFRAMES_FFPROBE_PATH` (o PATH não bastou no Windows).

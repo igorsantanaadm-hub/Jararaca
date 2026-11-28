@@ -138,11 +138,14 @@ async function publicarNasRedes(k, urls, permalink, cfg, video) {
 }
 
 // vídeo longo (v9.1): só no canal do YouTube, com título, descrição (capítulos e fontes) e capa
-async function publicarNoYoutube({ url, titulo, descricao, capaUrl }) {
+// capa: o Buffer recusa imagem de capa própria ("thumbnailUrl") e a escolha de quadro (thumbnailOffset) não vale para o
+// YouTube — o vídeo vai sem nada e o YouTube escolhe. A capa desenhada pelo robô chega no Telegram para trocar à mão
+// no YouTube Studio, se quiser (o YouTube só libera capa personalizada para canal verificado).
+async function publicarNoYoutube({ url, titulo, descricao }) {
   const yt = (await canais()).find(c => c.service === 'youtube' && !c.isDisconnected && !c.isLocked);
   if (!yt) throw new Error('nenhum canal do YouTube conectado no Buffer');
   const input = { channelId: yt.id, text: cortar(semSinais(descricao), 4900), schedulingType: 'automatic', mode: 'shareNow',
-    assets: [{ video: Object.assign({ url }, capaUrl ? { thumbnailUrl: capaUrl } : {}) }],
+    assets: [{ video: { url } }],
     // categoria 25 = Notícias e política
     metadata: { youtube: { title: cortar(semSinais(titulo), 100), privacy: 'public', madeForKids: false, notifySubscribers: true, categoryId: '25' } } };
   const r = (await gql(CRIAR, { input })).createPost || {};

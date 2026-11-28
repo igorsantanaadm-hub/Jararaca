@@ -782,12 +782,9 @@ async function publicarLongo(pauta, agendada) {
   try {
     // à prova de repetição: se uma tentativa anterior chegou a mandar para o Buffer, não manda de novo sozinho
     if (pauta.publicando) throw Object.assign(new Error('uma tentativa anterior pode ter chegado ao YouTube — confira o canal; se não estiver lá, apague o campo "publicando" da pauta e tente de novo'), { manter: true });
-    const { subir } = require('./hospedar');
-    const capaLocal = ((pauta.arte || {}).arquivos || [])[0];
-    const capaUrl = capaLocal && fs.existsSync(path.join(RAIZ, capaLocal)) ? await subir(path.join(RAIZ, capaLocal), 'posts/' + pauta.id + '/capa.jpg') : null;
     const k = pauta.conteudo || {};
     pauta.publicando = new Date().toISOString(); salvarPauta(pauta);
-    const r = await require('./buffer').publicarNoYoutube({ url: pauta.arte.video_url, titulo: k.titulo_youtube || k.gancho, descricao: descricaoYoutube(pauta), capaUrl });
+    const r = await require('./buffer').publicarNoYoutube({ url: pauta.arte.video_url, titulo: k.titulo_youtube || k.gancho, descricao: descricaoYoutube(pauta) });
     pauta.status = 'publicado';
     pauta.publicacao = { youtube: r, video: pauta.arte.video_url, quando: new Date().toISOString(), agendada: !!agendada };
     delete pauta.agendado; delete pauta.publicando; delete pauta.falhas_publicacao;
