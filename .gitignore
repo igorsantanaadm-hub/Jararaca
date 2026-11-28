@@ -12,3 +12,7 @@ cloudflare/.wrangler/
 
 # até onde confirmar os cliques (vive só dentro de uma rodada do workflow)
 .cliques-confirmar.json
+
+# experimento HyperFrames: a cena é gerada pelo gerar.js; artefatos do CLI ficam fora
+experimentos/hyperframes/amostra/index.html
+experimentos/hyperframes/amostra/.hyperframes/

@@ -1,0 +1,58 @@
+name: Teste HyperFrames (amostra)
+
+# Experimento de 28/11/2026: renderiza no GitHub a amostra do Reel em HyperFrames + GSAP
+# (experimentos/hyperframes) para medir o tempo de render aqui. Não publica nada e não mexe nas pautas.
+# O vídeo fica para baixar em "Artifacts" na página da rodada (some em 7 dias).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Instalar FFmpeg e o HyperFrames (versão fixa)
+        run: |
+          start=$(date +%s)
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          mkdir -p /tmp/hf && cd /tmp/hf && npm init -y >/dev/null && npm install --no-audit --no-fund hyperframes@0.9.104
+          echo "INSTALAR_S=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
+
+      - name: Gerar a cena e renderizar
+        working-directory: experimentos/hyperframes
+        env:
+          HYPERFRAMES_SKIP_SKILLS: '1'
+        run: |
+          node gerar.js
+          cd amostra
+          start=$(date +%s)
+          /tmp/hf/node_modules/.bin/hyperframes render -o "$GITHUB_WORKSPACE/amostra-hyperframes.mp4" 2>&1 | tail -20
+          echo "RENDER_S=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
+          ls -la "$GITHUB_WORKSPACE/amostra-hyperframes.mp4"
+
+      - name: Resumo
+        run: |
+          {
+            echo "## Teste HyperFrames"
+            echo "- Instalar FFmpeg + HyperFrames: ${INSTALAR_S} s"
+            echo "- Render da amostra (16,8 s de vídeo): ${RENDER_S} s"
+            echo "- Núcleos: $(nproc) · memória: $(free -m | awk '/Mem:/{print $2}') MB"
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amostra-hyperframes
+          path: amostra-hyperframes.mp4
+          retention-days: 7
