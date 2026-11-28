@@ -1,0 +1,195 @@
+{
+  "id": "J261128-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-28T09:57:32.795Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Projeto quer proibir reajuste salarial de deputados",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Kim Kataguiri quer proibir que deputados reajustem o próprio salário",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPREJMY2RxWHJfc1RaMGpITVk3WWE0U0N0SmNZVXdBTkY0SUktaXdLTzctaktqUEpDNlNPbUlhbks0Q3pCY3JGRXVNRjBVRHMtYW9tMEV1bEZFcHRWNTM2T3otNmwxcVFhSk9wM3dmYnhkR3U2cnNxMl8tbnMyOC1faWVxSzJjZXBaVTlfdS1GMWVHNWZFRHJSNVhfZnp6cGRicFhWOENmSVQtX2lGdk45WXQyNGpsN0I2eVE?oc=5",
+      "data": 1795813757000,
+      "veiculo": "Congresso em Foco",
+      "chave": "kim kataguiri quer proibir que deputados reajustem o proprio salario",
+      "id": 149,
+      "nota": 9,
+      "assunto": "Deputado quer proibir reajuste de salário"
+    },
+    "tema_manual": "Orçamento Público"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O deputado federal Kim Kataguiri (Missão-SP) apresentou nesta sexta-feira (27) um projeto de lei que obriga a realização de plebiscito antes de qualquer aumento nos salários e benefícios de deputados federais e senadores.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "congressoemfoco.com.br",
+          "arede.info"
+        ]
+      },
+      {
+        "texto": "A proposta foi registrada como projeto de lei 5.996/2026 e altera a Lei 9.709/1998, que regulamenta mecanismos de participação popular.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "congressoemfoco.com.br",
+          "arede.info"
+        ]
+      },
+      {
+        "texto": "O plebiscito seria convocado por decreto legislativo, mediante proposta de pelo menos um terço dos integrantes da Câmara dos Deputados ou do Senado.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "congressoemfoco.com.br",
+          "arede.info"
+        ]
+      },
+      {
+        "texto": "Kataguiri afirmou em vídeo publicado nas redes sociais que seria preciso o apoio de 50% mais um dos eleitores e que apresentou a proposta para constranger os colegas.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "congressoemfoco.com.br",
+          "arede.info"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Projeto de Lei nº 5.996/2026, apresentado na Câmara dos Deputados",
+    "consulta_oficial": "projeto de lei 5996 2026 camara dos deputados kim kataguiri",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar tramitação do PL 5.996/2026 no site da Câmara dos Deputados.",
+    "nao_da_para_afirmar": "Que a proposta tenha sido aprovada ou que haja votação marcada.",
+    "falta": "Consulta à íntegra do projeto de lei 5.996/2026 no portal da Câmara dos Deputados.",
+    "veredito": "PASSA",
+    "motivo": "O fato central está confirmado por duas matérias de veículos diferentes.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho faz uma pergunta direta que engaja o leitor e expõe o absurdo do privilégio."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "congressoemfoco.com.br",
+      "titulo": "Kim Kataguiri quer proibir que deputados reajustem o próprio salário",
+      "url": "https://www.congressoemfoco.com.br/noticia/131973/kim-kataguiri-quer-proibir-que-deputados-reajustem-o-proprio-salario",
+      "data": "Fri, 27 Nov 2026 21:09:17 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "arede.info",
+      "titulo": "Deputado Kim Kataguiri quer barrar aumento sem aval da população - aRede",
+      "url": "https://arede.info/cotidiano/696019/deputado-kim-kataguiri-quer-barrar-aumento-sem-aval-da-populacao",
+      "data": "Fri, 27 Nov 2026 22:30:53 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "sbtnews.sbt.com.br",
+      "titulo": "Kim Kataguiri critica ajuste fiscal: \"Não teve corte\"",
+      "url": "https://sbtnews.sbt.com.br/colunas/coluna-do-ranier/kim-kataguiri-critica-ajuste-fiscal-nao-teve-corte",
+      "data": "Tue, 24 Nov 2026 21:09:25 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na limitação estrita do poder estatal e no combate aos privilégios políticos.",
+    "principio": "A tributação e o gasto público financiam a máquina estatal sem troca voluntária, dividindo a sociedade entre quem paga e quem consome impostos.",
+    "divergencia": "Enquanto alguns apostam em regras de autocontrole, outros defendem o fim de qualquer privilégio financiado por coerção.",
+    "contra": "O governo devolve em serviços essenciais para a população.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos.",
+    "evitar": "Defender reformas parciais como solução definitiva para a gula estatal.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Quem decide o próprio aumento?",
+    "ganchos_alternativos": [
+      "Salário de político sem plebiscito?",
+      "A farra do aumento salarial."
+    ],
+    "legenda": "Segundo o congressoemfoco.com.br, o deputado federal Kim Kataguiri apresentou o projeto de lei 5.996/2026 para exigir plebiscito antes de reajustes salariais no Congresso.\n\nEnquanto o imposto do trabalhador é decidido na marra, o salário da elite política precisa de consulta popular para tentar barrar a gula estatal.",
+    "cta": "Manda pro amigo que precisa ver isso.",
+    "story": "Você acha justo político decidir o próprio aumento?",
+    "enquete": [
+      "Justo",
+      "Absurdo"
+    ],
+    "citacao_tipo": "parafrase",
+    "citacao": "Na linha de John C. Calhoun, a ação fiscal divide a sociedade entre os que pagam impostos e os que consomem impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados com o tom da marca.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "Quem decide o próprio aumento de salário na sua empresa.",
+        "tela": "Quem decide?",
+        "visual": "Texto amarelo gigante na tela preta com textura."
+      },
+      {
+        "tempo": "00:03",
+        "fala": "Pois no Congresso a regra é bem diferente.",
+        "tela": "No Congresso",
+        "visual": "Barras amarelas subindo na tela."
+      },
+      {
+        "tempo": "00:06",
+        "fala": "O projeto de lei cinco mil novecentos e noventa e seis de dois mil e vinte e seis quer mudar isso.",
+        "tela": "PL 5.996/2026",
+        "visual": "Destaque para o número do projeto em amarelo."
+      },
+      {
+        "tempo": "00:10",
+        "fala": "A proposta quer exigir plebiscito antes de reajustar salários de deputados e senadores.",
+        "tela": "Plebiscito?",
+        "visual": "Ícone de urna estilizado piscando."
+      },
+      {
+        "tempo": "00:15",
+        "fala": "O dinheiro sai do seu bolso para bancar o privilégio alheio.",
+        "tela": "Seu bolso",
+        "visual": "Gráfico simples de barras mostrando o fluxo do imposto."
+      },
+      {
+        "tempo": "00:20",
+        "fala": "Manda pro amigo que acha essa conta injusta.",
+        "tela": "Manda pro amigo",
+        "visual": "Fundo amarelo total com logo da Jararaca e chamada para ação."
+      }
+    ],
+    "manchete": "Projeto quer plebiscito para aumento no Congresso",
+    "nota_visual": "Fundo preto com textura, tarjas amarelas e texto em fonte Anton gigante.",
+    "citacaoExibida": "Na linha de John C. Calhoun, a ação fiscal divide a sociedade entre os que pagam impostos e os que consomem impostos."
+  },
+  "telegram": {
+    "message_ids": [
+      455,
+      456
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-28T09:57:32.795Z",
+      "acao": "criado"
+    }
+  ]
+}

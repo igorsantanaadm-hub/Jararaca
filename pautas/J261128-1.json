@@ -1,0 +1,206 @@
+{
+  "id": "J261128-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-28T09:56:58.232Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Dino suspende emendas parlamentares no Orçamento",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Dino suspende emendas de Flávio Bolsonaro ao Orçamento de 2027",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOV21XS25nN1NvWTNFVmwxcldiSkllRUFGNkM1OEd4bHpWWEp4TGRnTUNyWUFhOTVxMzU4TGpoUkUzXzBXdFljNlRIQzdqay03ellfa0lBbHZjdmdIOHFfVEQzR1RtZ25uNmxlWjdYRTIxcjVGdUhmbDVacjZWMkxvS2RJMEtuMGVTOE5qbGU2TUZVbVk?oc=5",
+      "data": 1795824373000,
+      "veiculo": "Painel Político",
+      "chave": "dino suspende emendas de flavio bolsonaro ao orcamento de 2027",
+      "id": 96,
+      "nota": 9,
+      "assunto": "Dino suspende emendas parlamentares"
+    },
+    "tema_manual": "Orçamento Público"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O ministro Flávio Dino, do Supremo Tribunal Federal (STF), determinou a suspensão imediata da tramitação das emendas parlamentares individuais indicadas pelo senador Flávio Bolsonaro (PL-RJ) ao Orçamento de 2027.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "veiculos": [
+          "STF",
+          "O Globo",
+          "InfoMoney",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "O bloqueio atinge 14 emendas individuais que somam R$ 79,3 milhões (ou R$ 79,4 milhões segundo [3]), apresentadas durante a permanência do parlamentar nos Estados Unidos.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "veiculos": [
+          "STF",
+          "O Globo",
+          "InfoMoney",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "A decisão foi tomada na Arguição de Descumprimento de Preceito Fundamental (ADPF) 854, após petição do deputado federal Alencar Santana Braga (PT-SP).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "veiculos": [
+          "STF",
+          "O Globo",
+          "InfoMoney",
+          "migalhas.com.br",
+          "blogjorgevieira.com"
+        ]
+      },
+      {
+        "texto": "O ministro Flávio Dino deu prazo de cinco dias para que o Senado Federal preste esclarecimentos sobre as condições em que o senador exerce atualmente seu mandato e as circunstâncias de sua saída do país.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "veiculos": [
+          "STF",
+          "O Globo",
+          "InfoMoney",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "O ministro determinou a intimação do senador por edital, por considerar que ele se encontra em local incerto e não sabido.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          4
+        ],
+        "veiculos": [
+          "O Globo",
+          "InfoMoney"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Decisão liminar do STF proferida pelo ministro Flávio Dino na ADPF 854 em 27 de novembro de 2026",
+    "consulta_oficial": "ADPF 854 STF Flávio Dino suspensão emendas",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "Verificar novas manifestações nos autos da ADPF 854 no portal do STF ou deliberações do plenário da Corte.",
+    "nao_da_para_afirmar": "A data exata da publicação da decisão no Diário de Justiça Eletrônico do STF.",
+    "falta": "Íntegra da decisão publicada no Diário de Justiça Eletrônico do STF.",
+    "veredito": "PASSA",
+    "motivo": "O fato central e os desdobramentos estão amplamente confirmados por matérias jornalísticas e nota oficial do STF.",
+    "ajustes": [
+      "rechecado com 2 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [],
+  "revisao": [
+    "⚠️ revisar [fato sem apoio] \"Segundo o g1 e o InfoMoney\" — sugestão: \"Segundo o InfoMoney\" — O g1 não consta na lista de veículos dos fatos checados para esta informação."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "noticias.stf.jus.br",
+      "titulo": "Supremo Tribunal Federal",
+      "url": "https://noticias.stf.jus.br/postsnoticias/relator-suspende-tramitacao-de-emendas-parlamentares-indicadas-por-flavio-bolsonaro",
+      "data": "Fri, 27 Nov 2026 20:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "oglobo.globo.com",
+      "titulo": "Dino suspende emendas de R$ 79 milhões apresentadas por Flávio Bolsonaro durante permanência nos EUA",
+      "url": "https://oglobo.globo.com/politica/noticia/2026/11/27/dino-suspende-emendas-de-r-79-milhoes-apresentadas-por-flavio-bolsonaro-durante-permanencia-nos-eua.ghtml",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "migalhas.com.br",
+      "titulo": "Dino suspende emendas de Flávio Bolsonaro e pede explicações ao Senado - Migalhas",
+      "url": "https://www.migalhas.com.br/quentes/469444/dino-suspende-emendas-de-flavio-bolsonaro-e-pede-explicacoes-ao-senado",
+      "data": "Fri, 27 Nov 2026 19:47:10 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "infomoney.com.br",
+      "titulo": "Dino suspende emendas individuais de Flávio Bolsonaro",
+      "url": "https://www.infomoney.com.br/politica/dino-suspende-r-793-milhoes-em-emendas-de-flavio-bolsonaro",
+      "data": "Fri, 27 Nov 2026 20:26:30 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "blogjorgevieira.com",
+      "titulo": "Jorge Vieira – Cobertura política e notícias do poder pelo ...",
+      "url": "https://www.blogjorgevieira.com",
+      "data": "Thu, 26 Nov 2026 09:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na limitação estrita do poder estatal e na arbitrariedade de burocratas sobre recursos.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o controle de emendas ser um freio institucional válido ou pura expansão do poder do STF.",
+    "contra": "O governo devolve em serviços.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios longe de quem trabalha.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O orçamento é deles. A conta é sua.",
+    "ganchos_alternativos": [
+      "Milhões bloqueados, o pagador de impostos esquecido.",
+      "Canetada no orçamento: quem decide é o STF."
+    ],
+    "legenda": "Segundo o InfoMoney e o O Globo, o ministro Flávio Dino, do STF, determinou a suspensão imediata da tramitação de 14 emendas individuais que somam R$ 79,3 milhões, indicadas ao Orçamento de 2027. O dinheiro do seu trabalho continua circulando nas mãos de quem decide tudo de cima. Enquanto a burocracia briga pelo controle do cofre, o cidadão segue pagando a conta sozinho.",
+    "cta": "Manda no grupo de WhatsApp pra quem acha que o voto ainda vale alguma coisa.",
+    "story": "Você confia em quem controla o orçamento?",
+    "enquete": [
+      "Sim, confio",
+      "Não, é só teatro"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "\"Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...\" — Murray N. Rothbard, A Anatomia do Estado",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos corretos, tom adequado e alinhado às diretrizes do manual.",
+    "manchete": "R$ 79,3 milhões bloqueados no orçamento por canetada.",
+    "nota_visual": "Fundo preto com tarja amarela. Texto em caixa alta com destaque para R$ 79,3 milhões e a logo do Jararaca no canto.",
+    "subtitulo": "A disputa pelo cofri público continua enquanto o pagador de impostos paga a conta.",
+    "citacaoExibida": "\"Enquanto os outros indivíduos ou instituições obtêm o seu rendimento por meio da produção de bens e serviços e da venda voluntária e pacífica desses bens e serviços ao próximo, o estado obtém o seu rendimento através do uso da coerção...\" — Murray N. Rothbard, A Anatomia do Estado"
+  },
+  "telegram": {
+    "message_ids": [
+      453,
+      454
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-28T09:56:58.232Z",
+      "acao": "criado"
+    }
+  ]
+}

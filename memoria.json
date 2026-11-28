@@ -39,10 +39,18 @@
     {
       "t": "STF determina pagamento do piso dos professores (STF determina pagamento do piso nacional dos professores) STF determina piso de professores",
       "ts": 1795774375786
+    },
+    {
+      "t": "Dino suspende emendas parlamentares no Orçamento (Dino suspende emendas de Flávio Bolsonaro ao Orçamento de 2027) Dino suspende emendas parlamentares",
+      "ts": 1795859816312
+    },
+    {
+      "t": "Projeto quer proibir reajuste salarial de deputados (Kim Kataguiri quer proibir que deputados reajustem o próprio salário) Deputado quer proibir reajuste de salário",
+      "ts": 1795859850891
     }
   ],
   "_barradas": {
-    "combustiveis subsidio do diesel e prorrogado por 30 dias custo pode ch": 1795774258820
+    "stf autoriza repasse de r 316 5 milhoes do banco master ao brb por dec": 1795859748062
   },
   "deputados analisam pacote fiscal com estimativa de r 50 bi": 1795429006660,
   "ajuste fiscal avanca para votacao na camara nesta segunda 23 apos aval": 1795429121298,
@@ -53,5 +61,7 @@
   "tcu retira multas de dilma rousseff e ex auxiliares por gestao fiscal ": 1795688103351,
   "haddad planeja voltar a usp e atuar pela taxacao de bilionarios fora d": 1795688144356,
   "ministro do stf absolve acusado de tentar furtar desodorantes em farma": 1795774299542,
-  "stf determina pagamento do piso nacional dos professores": 1795774375786
+  "stf determina pagamento do piso nacional dos professores": 1795774375786,
+  "dino suspende emendas de flavio bolsonaro ao orcamento de 2027": 1795859816312,
+  "kim kataguiri quer proibir que deputados reajustem o proprio salario": 1795859850891
 }
