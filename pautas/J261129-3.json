@@ -1,0 +1,157 @@
+{
+  "id": "J261129-3",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-29T23:46:57.435Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Explica em 30 s",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Explica em 30 s — Projeto quer proibir reajuste salarial de deputados · TCU retira multas de Dilma Rousseff · Decisao do STF sobre Lei da Dosimetria",
+      "veiculo": "pautas J261128-2, J261126-1, J261129-2",
+      "data": 1795996004358,
+      "link": "https://www.instagram.com/reel/DgShvilBgjd/ https://www.instagram.com/p/DgNYPupjcGl/ https://www.instagram.com/p/DgUnqCrjiiA/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      25,
+      45
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O deputado federal Kim Kataguiri (Missão-SP) apresentou nesta sexta-feira (27) um projeto de lei que obriga a realização de plebiscito antes de qualquer aumento nos salários e benefícios de deputados federais e senadores.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "congressoemfoco.com.br",
+          "arede.info"
+        ]
+      },
+      {
+        "texto": "A proposta foi registrada como projeto de lei 5.996/2026 e altera a Lei 9.709/1998, que regulamenta mecanismos de participação popular.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "congressoemfoco.com.br",
+          "arede.info"
+        ]
+      },
+      {
+        "texto": "O plebiscito seria convocado por decreto legislativo, mediante proposta de pelo menos um terço dos integrantes da Câmara dos Deputados ou do Senado.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "congressoemfoco.com.br",
+          "arede.info"
+        ]
+      },
+      {
+        "texto": "Kataguiri afirmou em vídeo publicado nas redes sociais que seria preciso o apoio de 50% mais um dos eleitores e que apresentou a proposta para constranger os colegas.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "congressoemfoco.com.br",
+          "arede.info"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Que a proposta tenha sido aprovada ou que haja votação marcada.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "duração estimada 22s (referência: 25–45s)",
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)"
+  ],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"Por enquanto a medida ainda não vale e precisa tramitar no Congresso Nacional.\" → \"O projeto agora segue para tramitação na Câmara e no Senado.\" — Os fatos checados afirmam que o status atual da medida é EM VIGOR (o que contradiz a tramitação futura).",
+    "🪝 gancho trocado pela opção mais forte — O gancho 1 é direto, chama atenção para o tema de interesse público e para o tom crítico do perfil."
+  ],
+  "materias": [],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "Abordagem institucional e explicativa sobre regras do Estado e leis.",
+    "principio": "O governo obtém renda por coerção, dividindo a sociedade entre pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre a eficácia de propor mecanismos burocráticos para conter gastos estatais.",
+    "contra": "Aumento de salário de parlamentares precisa acompanhar a inflação da economia.",
+    "rebatida": "Nenhum imposto financia um serviço que supere a escolha voluntária do cidadão.",
+    "evitar": "Acreditar que a gestão técnica de salários pelo Estado resolve o problema do gasto público.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "AUMENTO NO CONGRESSO",
+    "ganchos_alternativos": [
+      "SALÁRIO DE DEPUTADO",
+      "PLEBISCITO NO SALÁRIO"
+    ],
+    "legenda": "Segundo o congressoemfoco.com.br e a arede.info, o deputado federal Kim Kataguiri apresentou o projeto de lei 5.996/2026. A proposta obriga a realização de plebiscito para qualquer reajuste nos salários de deputados e senadores. Entenda o que muda na proposta apresentada nesta semana.",
+    "cta": "Manda pro amigo que precisa saber disso.",
+    "story": "Você sabia que um novo projeto quer plebiscito para reajuste de deputados?",
+    "enquete": [
+      "Sim",
+      "Não"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Especial explicativo de 30 segundos criado rigorosamente dentro das regras factuais e do formato.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "O QUE MUDA NO SALÁRIO?",
+        "tela": "SALÁRIO",
+        "visual": "Texto amarelo em destaque sobre fundo preto com texto centralizado."
+      },
+      {
+        "tempo": "00:06",
+        "fala": "O deputado federal Kim Kataguiri apresentou o projeto de lei 5.996/2026 na Câmara dos Deputados.",
+        "tela": "PL 5.996",
+        "visual": "Barras gráficas limpas exibindo o número do projeto de lei na tela."
+      },
+      {
+        "tempo": "00:15",
+        "fala": "A proposta obriga a realização de um plebiscito antes de qualquer reajuste nos salários de deputados e senadores.",
+        "tela": "PLEBISCITO",
+        "visual": "Ícone de urna estilizada ao lado do texto explicativo em caixa alta."
+      },
+      {
+        "tempo": "00:22",
+        "fala": "O projeto agora segue para tramitação na Câmara e no Senado.",
+        "tela": "NÃO VALE",
+        "visual": "Linha do tempo simplificada indicando o status atual da proposta legislativa."
+      },
+      {
+        "tempo": "00:28",
+        "fala": "Manda pro amigo que precisa saber disso.",
+        "tela": "COMPARTILHA",
+        "visual": "Fundo totalmente amarelo com texto em preto chamando para o compartilhamento."
+      }
+    ],
+    "manchete": "Projeto quer proibir reajuste salarial de deputados",
+    "nota_visual": "Grafismo simples em amarelo e preto explicando o projeto de lei de forma didática.",
+    "fonte_id": "J261128-2",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      493
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-29T23:46:57.436Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "explica",
+  "fontes_pautas": [
+    "J261128-2"
+  ]
+}
