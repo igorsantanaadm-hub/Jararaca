@@ -1,0 +1,199 @@
+{
+  "id": "J261129-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-29T10:03:33.624Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Decisao do STF sobre Lei da Dosimetria",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Trama golpista: Decisão do STF sobre Lei da Dosimetria pode beneficiar 455 condenados por crimes graves",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNVkhRVzN3VmVfZmFkTVNid3ZhVDhCMmN2cmJlZ2JvZG1RN1RlQUlKbXlYSnhvS19aMlRuTEJOTmZRcXlMYjI2TEZBVlc2RHFXRHFzbl9aMTBVQzFxS0Z4R29QaV9DZjRGZjdEaU5xM0JSajllSFJabW5zRkNQZVZiZGFxellTYlU1b1V6OENpSGtBWTNaVGhlbWZabmJUMVhhdTMzeVBkV0g1M2JDSTRqbVFfd0xTalV6WmgzOGdUOXl5VDVGR0VWanlfc2d6Q0R1UzhwbmV6YkNrZE5MeGMyUk01ODg2QV9QV19uSmdR0gH8AUFVX3lxTE95R2k2UENmbk1JSERCaUtfZlJVVnZSZWVwZmRLRFhjZ3B1RUNzX3A5Y0pwVTdtQVJ4aF90V1JLR3hSdmlDS0VEVkRHMGR4NlFsRXVVVjVsNFFQeWJ3RGNxTHhxYzRiTTJRT05DcWNoUTZmMjB1eVN1RmZJSFpHUzI1RWoyOEpfZlJ4dk5nWWtoc0syMS1DSU54N2JwNzZTSGt3MGhGVVVfLVowQTVibVhBVmlnRm9WbWVlQXFmZVc3eUVROWRzYk1jV21ZOHM4Z1JkdF9JR1ZOSy1nSTlQZmtLQU5pOVl2N3RxQl80RTZBOEEza2hDdkdqMkhXTA?oc=5",
+      "data": 1795921200000,
+      "veiculo": "G1",
+      "chave": "trama golpista decisao do stf sobre lei da dosimetria pode beneficiar ",
+      "id": 64,
+      "nota": 8,
+      "assunto": "STF avalia lei da dosimetria para condenados"
+    },
+    "tema_manual": "Regulamentacao"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Supremo Tribunal Federal deve começar a julgar entre os dias 4 e 15 de dezembro a validade da Lei da Dosimetria.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "cartacapital.com.br"
+        ]
+      },
+      {
+        "texto": "A norma pode beneficiar cerca de 455 condenados pelos atos antidemocráticos de 8 de janeiro de 2023 e pela tentativa de golpe de Estado.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "g1"
+        ]
+      },
+      {
+        "texto": "O ex-presidente Jair Bolsonaro foi condenado a 27 anos e três meses de prisão pela Primeira Turma do Supremo por liderar a trama golpista.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "g1"
+        ]
+      },
+      {
+        "texto": "As ações contra a lei foram apresentadas ao STF por Associação Brasileira de Imprensa (ABI), Federação PSOL e Rede Sustentabilidade, Partido Democrático Trabalhista (PDT) e Federação Brasil da Esperança.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "g1"
+        ]
+      },
+      {
+        "texto": "A tendência é que o plenário confirme a lei, podendo sofrer ajustes pontuais, avaliam ministros de forma reservada.",
+        "status": "OPINIÃO",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "g1"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Lei da Dosimetria promulgada pelo Congresso Nacional após derrubada de veto presidencial",
+    "consulta_oficial": "ações penais e arguições de descumprimento ou inconstitucionalidade sobre a Lei da Dosimetria no STF",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Conferir se o julgamento no plenário virtual do STF será mantido entre 4 e 15 de dezembro e se haverá pedido de vista ou destaque.",
+    "nao_da_para_afirmar": "Que a decisão já foi tomada pelo STF ou que a aplicação da lei aos condenados é automática.",
+    "falta": "Andamento processual das ações no portal eletrônico do STF.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre o início do julgamento da lei no STF está confirmado por múltiplas fontes, embora projeções sobre o resultado sejam opinativas.",
+    "ajustes": []
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "⚠️ revisar [fato sem apoio] \"por crimes graves e atos antidemocráticos\" — sugestão: \"pelos atos antidemocráticos\" — Os fatos dizem apenas atos antidemocráticos e tentativa de golpe, sem o termo 'crimes graves'.",
+    "✏️ corrigido [post no ar] \"O Supremo Tribunal Federal deve começar a julgar entre 4 e 15 de dezembro a validade da Lei da Dosimetria.\" → \"O Supremo Tribunal Federal marcou para julgar entre 4 e 15 de dezembro a validade da Lei da Dosimetria.\" — Usa verbo no presente/futuro como se estivesse acontecendo ao vivo, mas o perfil é atemporal ou retroativo ao post no ar. (2ª revisão)",
+    "✏️ corrigido [imprecisão] \"AUMENTO DE TRAMAS\" → \"CONTESTAÇÃO NO SUPREMO\" — O título do slide fala em 'aumento de tramas' sem respaldo nos fatos checados. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "g1.globo.com",
+      "titulo": "Trama golpista: Decisão do STF sobre Lei da Dosimetria pode beneficiar 455 condenados por crimes graves | G1",
+      "url": "https://g1.globo.com/politica/noticia/2026/11/29/trama-golpista-decisao-do-stf-sobre-lei-da-dosimetria-pode-beneficiar-455-condenados-por-crimes-graves.ghtml",
+      "data": "Sun, 29 Nov 2026 03:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "poder360.com.br",
+      "titulo": "Paulinho da Força espera placar unânime do STF pela Lei da Dosimetria",
+      "url": "https://www.poder360.com.br/poder-justica/paulinho-da-forca-espera-placar-unanime-do-stf-pela-lei-da-dosimetria",
+      "data": "Wed, 25 Nov 2026 19:44:47 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "cartacapital.com.br",
+      "titulo": "Lei que reduz pena de Bolsonaro é inconstitucional por abuso de poder, avalia Pedro Serrano",
+      "url": "https://www.cartacapital.com.br/politica/lei-que-reduz-pena-de-bolsonaro-e-inconstitucional-por-abuso-de-poder-avalia-pedro-serrano",
+      "data": "Sat, 28 Nov 2026 10:04:10 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na limitação estrita do poder estatal e na previsibilidade das regras.",
+    "principio": "Regulação: substitui a escolha do consumidor pelo decreto do burocrata, gera escassez e cartéis; intervenção gera nova intervenção",
+    "divergencia": "Liberais divergem sobre o grau aceitável de modulação de penas pelo Judiciário em leis de dosimetria.",
+    "contra": "A regulação pode ser pontual para corrigir distorções anteriores no sistema penal.",
+    "rebatida": "Toda intervenção pede outra para corrigir a anterior, gerando instabilidade jurídica infinita.",
+    "evitar": "Propor agências reguladoras ou tribunais mais eficientes em vez de combater a própria intervenção.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A regra muda no meio do jogo.",
+    "ganchos_alternativos": [
+      "A lei serve para quem?",
+      "Privilégio disfarçado de regra jurídica."
+    ],
+    "legenda": "Segundo o g1, O Supremo Tribunal Federal marcou para julgar entre 4 e 15 de dezembro a validade da Lei da Dosimetria. A norma promulgada pelo Congresso pode beneficiar 455 condenados, e as ações contra a lei foram apresentadas por partidos e entidades.\n\nQuando a regra muda de acordo com o tamanho do grupo, a lei deixa de ser para todos e vira detalhe de bastidor.",
+    "cta": "Manda pro amigo que acha que a regra é igual pra todo mundo.",
+    "story": "Você confia que a regra do jogo vale igual para todos?",
+    "enquete": [
+      "Sim",
+      "Com certeza não"
+    ],
+    "citacao_tipo": "parafrase",
+    "citacao": "Na linha de Ludwig von Mises, toda intervenção coercitiva nas questões humanas traz maiores problemas que exigem novas escolhas.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados conforme o estipulado e tom adequado ao manual.",
+    "slides": [
+      {
+        "titulo": "A REGRA DO JOGO",
+        "texto": "Segundo o g1, o STF julga entre 4 e 15 de dezembro a validade da Lei da Dosimetria.",
+        "visual": "Calendário destacado com datas em amarelo."
+      },
+      {
+        "titulo": "QUEM ENTRA NA CONTA",
+        "texto": "Segundo o g1, a norma pode beneficiar 455 condenados por atos antidemocráticos.",
+        "visual": "Bloco numérico gigante com o número 455."
+      },
+      {
+        "titulo": "A ORIGEM DA NORMA",
+        "texto": "A Lei da Dosimetria foi promulgada pelo Congresso Nacional após a derrubada de veto presidencial.",
+        "visual": "Martelo estilizado sobre fundo preto e tarja amarela."
+      },
+      {
+        "titulo": "CONTESTAÇÃO NO SUPREMO",
+        "texto": "Segundo o g1, partidos como PDT, PSOL e Rede apresentaram ações contra a lei no tribunal.",
+        "visual": "Balões de texto cruzados representando embate político."
+      },
+      {
+        "titulo": "QUANDO A REGRA MUDA",
+        "texto": "A intervenção gera nova intervenção e o direito vira privilégio de acordo com a conveniência.",
+        "visual": "Interrogação gigante em amarelo."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": "Na linha de Ludwig von Mises, toda intervenção coercitiva nas questões humanas traz maiores problemas que exigem novas escolhas."
+  },
+  "telegram": {
+    "message_ids": [
+      475,
+      476
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-29T10:03:33.624Z",
+      "acao": "criado"
+    }
+  ]
+}

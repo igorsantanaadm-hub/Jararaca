@@ -1,0 +1,205 @@
+{
+  "id": "J261129-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-29T09:57:58.926Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "STF arquiva In&#233;rito das Fake News",
+    "nota": 9,
+    "noticia": {
+      "titulo": "STF arquiva Inquérito das Fake News: balanço de 7 anos e polêmicas",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPUXVUUlhBOXlQSktKdkZpRlVhX2hnNE42NG1JazJQdzhFTHFTUEpqanRyMXhoZl9TZmpsR1N6RWxjdDlXRE1PY3REaVQ2a0lFWlpSdUc1QTlqVTB3RzRFa0h6VDZkYnlNYXM0Q2U1S1VGUmZyR3JVMzdaSlRjY2ttdGNLWWFwMzBEY2tMM3VERUhHTkJhSkV4UV9aQ0FSOUtTdzUybHNBbkpQelJpS0J1MQ?oc=5",
+      "data": 1795916580000,
+      "veiculo": "Gazeta do Povo",
+      "chave": "stf arquiva inquerito das fake news balanco de 7 anos e polemicas",
+      "id": 76,
+      "nota": 9,
+      "assunto": "STF arquiva Inquérito das Fake News"
+    },
+    "tema_manual": "Institui&#231;&#245;es"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O presidente do Supremo Tribunal Federal, ministro Edson Fachin, determinou o arquivamento do Inquérito das Fake News em novembro de 2026.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "Estadão"
+        ]
+      },
+      {
+        "texto": "A investigação durou mais de sete anos sob a relatoria de Alexandre de Moraes.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo"
+        ]
+      },
+      {
+        "texto": "O inquérito foi aberto em 2019 e o encerramento ocorreu após Fachin assumir a relatoria em setembro de 2026.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          4
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "Estadão"
+        ]
+      },
+      {
+        "texto": "O inquérito das fake news foi um dos procedimentos mais controversos da história recente do STF e gerou falhas processuais.",
+        "status": "OPINIÃO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Decisão de arquivamento do Inquérito das Fake News pelo STF, sob a relatoria do ministro Edson Fachin, em novembro de 2026.",
+    "consulta_oficial": "Supremo Tribunal Federal arquivamento Inquérito das Fake News Edson Fachin novembro 2026",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Que o balanço detalhado e todas as polêmicas listadas na manchete constituem decisões unânimes do tribunal.",
+    "falta": "Integra da decisão de arquivamento no portal do STF.",
+    "veredito": "PASSA",
+    "motivo": "O fato central do arquivamento do Inquérito das Fake News pelo STF sob a gestão de Fachin está confirmado por múltiplos veículos.",
+    "ajustes": [
+      "rechecado com 1 matéria(s) a mais (busca por fato)",
+      "rebaixei \"A investigação durou mais de sete anos sob a relat…\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 1 usa deboche direto e irônico sobre os sete anos do inquérito para parar o feed."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "gazetadopovo.com.br",
+      "titulo": "STF arquiva Inquérito das Fake News: balanço de 7 anos e polêmicas",
+      "url": "https://www.gazetadopovo.com.br/ideias/supremo-encerra-inquerito-das-fake-news-apos-sete-anos-de-controversias",
+      "data": "Sun, 29 Nov 2026 01:43:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "gazetadopovo.com.br",
+      "titulo": "Cinco fake news que marcaram o Inquérito das Fake News no STF",
+      "url": "https://www.gazetadopovo.com.br/ideias/cinco-fake-news-do-inquerito-das-fake-news",
+      "data": "Mon, 23 Nov 2026 22:42:35 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "jornalgrandebahia.com.br",
+      "titulo": "Falta de comando | Por Luiz Holanda - Jornal Grande Bahia (JGB)",
+      "url": "https://jornalgrandebahia.com.br/2026/11/falta-de-comando-por-luiz-holanda",
+      "data": "Tue, 24 Nov 2026 07:30:49 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "estadao.com.br",
+      "titulo": "Fim do inquérito das fake news não encerra era dos ' ...",
+      "url": "https://www.estadao.com.br/amp/politica/fim-do-inquerito-das-fake-news-nao-encerra-era-dos-superprocessos-no-stf",
+      "data": "Sun, 29 Nov 2026 08:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "noticias.stf.jus.br",
+      "titulo": "Supremo Tribunal Federal",
+      "url": "https://noticias.stf.jus.br/postsnoticias/presidente-do-stf-arquiva-inquerito-das-fake-news-inquerito-4-781",
+      "data": "",
+      "oficial": true
+    }
+  ],
+  "conteudo": {
+    "linha": "libertário",
+    "linha_motivo": "O foco é a censura estatal e a usurpação da liberdade que decorre da propriedade e da autopropriedade.",
+    "principio": "A liberdade de expressão decorre da propriedade privada e da autopropriedade; a censura dá ao governo o papel de juiz da verdade.",
+    "divergencia": "Alguns liberais discutem o timing institucional do encerramento, enquanto outros apontam que a própria existência do inquérito foi uma agressão ilegítima desde o início.",
+    "contra": "Estado deve punir discurso de ódio",
+    "rebatida": "entrega à burocracia um instrumento de censura contra opositores.",
+    "evitar": "propor agência de combate à desinformação ou aceitar censura estatal.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A piada durou sete anos.",
+    "ganchos_alternativos": [
+      "Sete anos de censura sob medida.",
+      "Quem decide o que você fala?"
+    ],
+    "legenda": "Segundo a Gazeta do Povo e o Estadão, o presidente do Supremo Tribunal Federal, ministro Edson Fachin, determinou o arquivamento do Inquérito das Fake News em novembro de 2026. Segundo a Gazeta do Povo, a investigação durou mais de sete anos sob a relatoria de Alexandre de Moraes, após ser aberta em 2019 e encerrada após Fachin assumir a relatoria em setembro de 2026.\n\nSete anos para descobrir que dar o monopólio da verdade para quem julga em causa própria é uma péssima ideia. A intervenção cria a regra, e o estrago já está feito.",
+    "cta": "Manda pro amigo que lembra da censura.",
+    "story": "Você acha que a liberdade de expressão foi respeitada nos últimos sete anos?",
+    "enquete": [
+      "Sim, com certeza",
+      "Claro que não"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "A ideia nova, e principalmente a ideia nova e crítica, só pode ter início como uma pequena opinião minoritária; como tal, o estado tem de cortar a ideia pela raiz, ridicularizando qualquer ponto de vista que desafie a opinião das massas.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados com o manual jararaca.",
+    "slides": [
+      {
+        "titulo": "SETE ANOS DE INQUÉRITO",
+        "texto": "Segundo a Gazeta do Povo e o Estadão, o Supremo Tribunal Federal determinou o arquivamento do Inquérito das Fake News em novembro de 2026.",
+        "visual": "Cronômetro marcando anos."
+      },
+      {
+        "titulo": "A INVESTIGAÇÃO",
+        "texto": "Segundo a Gazeta do Povo, a investigação durou mais de sete anos sob a relatoria de Alexandre de Moraes.",
+        "visual": "Gavel do tribunal ao fundo."
+      },
+      {
+        "titulo": "MUDANÇA DE RELATOR",
+        "texto": "Segundo a Gazeta do Povo e o Estadão, a abertura ocorreu em 2019 e o encerramento veio após Fachin assumir a relatoria em setembro de 2026.",
+        "visual": "Transição de pastas e documentos."
+      },
+      {
+        "titulo": "QUEM JULGA A VERDADE?",
+        "texto": "Dar ao Estado o poder de definir o que pode ou não ser dito é transformar o governante em juiz da própria conduta.",
+        "visual": "Balança desgovernada."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "citacaoExibida": "\"A ideia nova, e principalmente a ideia nova e crítica, só pode ter início como uma pequena opinião minoritária; como tal, o estado tem de cortar a ideia pela raiz, ridicularizando qualquer ponto de vista que desafie a opinião das massas.\" — Murray N. Rothbard, A Anatomia do Estado"
+  },
+  "telegram": {
+    "message_ids": [
+      472,
+      473
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-29T09:57:58.926Z",
+      "acao": "criado"
+    }
+  ]
+}

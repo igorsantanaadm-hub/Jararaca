@@ -1,14 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Pacote fiscal de R$ 50 bilhões em análise (Deputados analisam pacote fiscal com estimativa de R$ 50 bi) Deputados analisam pacote fiscal bilionário",
-      "ts": 1795429006660
-    },
-    {
-      "t": "Ajuste fiscal avança para votação na Câmara (Ajuste fiscal avança para votação na Câmara nesta segunda (23) após aval do Senado; proposta prevê impacto bilionário) Ajuste fiscal avanca na Camara",
-      "ts": 1795429121298
-    },
-    {
       "t": "Cr3dito suplementar de R$ 2,2 bilh#es para Petrobras (Portaria abre crédito suplementar de R$ 2,2 bilhões para Petrobras) Governo abre crédito suplementar para Petrobras",
       "ts": 1795515147148
     },
@@ -47,13 +39,22 @@
     {
       "t": "Projeto quer proibir reajuste salarial de deputados (Kim Kataguiri quer proibir que deputados reajustem o próprio salário) Deputado quer proibir reajuste de salário",
       "ts": 1795859850891
+    },
+    {
+      "t": "STF arquiva In&#233;rito das Fake News (STF arquiva Inquérito das Fake News: balanço de 7 anos e polêmicas) STF arquiva Inquérito das Fake News",
+      "ts": 1795946276817
+    },
+    {
+      "t": "Decisao do STF sobre Lei da Dosimetria (Trama golpista: Decisão do STF sobre Lei da Dosimetria pode beneficiar 455 condenados por crimes graves) STF avalia lei da dosimetria para condenados",
+      "ts": 1795946611559
     }
   ],
   "_barradas": {
-    "stf autoriza repasse de r 316 5 milhoes do banco master ao brb por dec": 1795859748062
+    "fim da 6 x 1 pode levar a 130 mil demissoes diz associacao de shopping": 1795946146255,
+    "peru de natal e rabanada garantidos rio metropole dobra auxilio refeic": 1795946298789,
+    "divida dos meis cresce 142 no governo lula e chega a r 12 57 bilhoes": 1795946334932,
+    "janones protocola projeto que lhe garante mais tempo de fala na camara": 1795946405912
   },
-  "deputados analisam pacote fiscal com estimativa de r 50 bi": 1795429006660,
-  "ajuste fiscal avanca para votacao na camara nesta segunda 23 apos aval": 1795429121298,
   "portaria abre credito suplementar de r 2 2 bilhoes para petrobras": 1795515147148,
   "com acoes em baixa petrobras apresenta previsao recorde de investiment": 1795515326022,
   "lula sanciona pacote de ajuste fiscal que preve mudancas em gastos e b": 1795601682792,
@@ -63,5 +64,7 @@
   "ministro do stf absolve acusado de tentar furtar desodorantes em farma": 1795774299542,
   "stf determina pagamento do piso nacional dos professores": 1795774375786,
   "dino suspende emendas de flavio bolsonaro ao orcamento de 2027": 1795859816312,
-  "kim kataguiri quer proibir que deputados reajustem o proprio salario": 1795859850891
+  "kim kataguiri quer proibir que deputados reajustem o proprio salario": 1795859850891,
+  "stf arquiva inquerito das fake news balanco de 7 anos e polemicas": 1795946276817,
+  "trama golpista decisao do stf sobre lei da dosimetria pode beneficiar ": 1795946611559
 }
