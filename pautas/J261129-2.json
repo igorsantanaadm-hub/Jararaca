@@ -1,6 +1,6 @@
 {
   "id": "J261129-2",
-  "status": "aprovado_com_alertas",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-11-29T10:03:33.624Z",
   "formato": "carrossel",
@@ -202,6 +202,14 @@
     {
       "ts": "2026-11-29T10:26:01.542Z",
       "acao": "arte gerada (carrossel, 8 imagem(ns))"
+    },
+    {
+      "ts": "2026-11-29T10:31:18.231Z",
+      "acao": "publicado no Instagram (18120030196824520)"
+    },
+    {
+      "ts": "2026-11-29T10:31:22.881Z",
+      "acao": "arte do story gerada"
     }
   ],
   "arte": {
@@ -221,5 +229,37 @@
       "credito": "Foto: Pixabay",
       "url": "https://pixabay.com/photos/figure-of-justice-new-york-city-237109/"
     }
+  },
+  "publicacao": {
+    "id": "18120030196824520",
+    "permalink": "https://www.instagram.com/p/DgUnqCrjiiA/",
+    "quando": "2026-11-29T10:30:46+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261129-2/01-capa.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261129-2/02-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261129-2/03-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261129-2/04-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261129-2/05-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261129-2/06-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261129-2/07-principio.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261129-2/08-cta.jpg"
+    ],
+    "agendada": false,
+    "facebook": {
+      "id": "113428610355794_1855950492775623",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1855950492775623",
+      "pagina": "Jararaca Corporation"
+    },
+    "buffer": [
+      {
+        "servico": "tiktok",
+        "nome": "jararacacorp",
+        "id": "6b0bfeeb7efd61abd329eb6d"
+      }
+    ]
+  },
+  "story_arte": {
+    "arquivo": "pautas/J261129-2-arte/story.png",
+    "gerada": "2026-11-29T10:31:22.881Z"
   }
 }
