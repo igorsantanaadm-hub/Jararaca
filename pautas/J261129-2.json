@@ -210,6 +210,10 @@
     {
       "ts": "2026-11-29T10:31:22.881Z",
       "acao": "arte do story gerada"
+    },
+    {
+      "ts": "2026-11-29T10:34:06.314Z",
+      "acao": "story publicado (18362044396174507)"
     }
   ],
   "arte": {
@@ -261,5 +265,10 @@
   "story_arte": {
     "arquivo": "pautas/J261129-2-arte/story.png",
     "gerada": "2026-11-29T10:31:22.881Z"
+  },
+  "story_publicado": {
+    "id": "18362044396174507",
+    "quando": "2026-11-29T10:34:03+0000",
+    "imagem": "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261129-2/story.jpg"
   }
 }
