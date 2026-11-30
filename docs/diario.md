@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-30 — ⚠️ Minutos grátis do GitHub esgotados: robô parado
+- Desde a rodada #300 de cliques (30/11 de manhã), todo workflow falha em 2–5 s: "recent account payments have failed or your spending limit needs to be increased". A cota de 2.000 min do repositório privado acabou (uso bruto de novembro ≈ US$ 12,36).
+- O gasto por dia dobrou com o Reel dinâmico (22/11): ~US$ 0,30 → ~US$ 0,90/dia. Rodada com Reel leva 5–6 min; diário ~8 min. Nesse ritmo a cota acaba por volta do dia 20 de cada mês.
+- Cliques continuam guardados na fila do Worker; voltam a ser processados quando a cota renovar (período de cobrança novo em 1/12). O teste do HyperFrames não chegou a rodar.
+- Decisão pendente do Igor: render pesado em repositório público (minutos ilimitados) × cortar minutos. Não subir o limite de gasto sem decisão dele.
+
 ## 2026-11-30 — Ramo da outra conta juntado; karaokê do reel2 em pausa
 - Juntado no `main` o ramo `ccr-25c14f94-r9qlh3` (fontes embutidas, legenda corrigida, TikTok só vídeo, especiais com correção, `ferramentas/palavras.py`). Sem conflito; 66 testes passando; story conferido com as fontes embutidas.
 - Decisão do Igor: os 10 itens de visual (bote como assinatura, ícones desenhados, gráficos só com fatos, som casado, final em loop, cara própria por formato, capa padronizada, carrossel no mesmo nível…) vão para um **Reel novo em HyperFrames**, se o render couber no GitHub. Por isso o karaokê NÃO será desenhado no `reel2.js`; o alinhador de palavras fica e alimenta o Reel novo.
