@@ -1,5 +1,7 @@
 name: Teste HyperFrames (amostra)
 
+# ⚠️ Cópia para o repositório PÚBLICO jararaca-midia (.github/workflows/teste-hyperframes.yml): lá os minutos são
+# ilimitados. Baixa o experimento do repositório privado com o token ROBO_PAT.
 # Experimento de 28/11/2026: renderiza no GitHub a amostra do Reel em HyperFrames + GSAP
 # (experimentos/hyperframes) para medir o tempo de render aqui. Não publica nada e não mexe nas pautas.
 # O vídeo fica para baixar em "Artifacts" na página da rodada (some em 7 dias).
@@ -16,7 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          repository: ${{ github.repository_owner }}/Jararaca
           ref: main
+          token: ${{ secrets.ROBO_PAT }}
 
       - uses: actions/setup-node@v4
         with:

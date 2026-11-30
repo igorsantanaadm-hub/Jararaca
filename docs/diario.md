@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-30 — Render no repositório público (v10.0, desligado até instalar)
+- **[motor]** Decisão do Igor: o vídeo (a parte que mais gasta minutos) passa a ser montado no `jararaca-midia`, que é público e tem minutos ilimitados. Com `render_remoto: true`, o robô privado só pede (`repository_dispatch: render`, com o JARARACA_PAT); o workflow "Render" de lá baixa o código do privado (token `ROBO_PAT`), roda `robo/render-remoto.js` (mesmo código do Reel), manda no Telegram e devolve a pauta ao privado.
+- Pedido sem resposta é refeito depois de 90 min (até 3 falhas). Lá só passam pautas aprovadas; publicar continua no privado. O teste do HyperFrames também foi para o público (o do privado foi apagado).
+- Instalação (token, 6 segredos, 2 workflows) em `publico/LEIAME.md`. Até lá `render_remoto: false` e nada muda.
+
 ## 2026-11-30 — ⚠️ Minutos grátis do GitHub esgotados: robô parado
 - Desde a rodada #300 de cliques (30/11 de manhã), todo workflow falha em 2–5 s: "recent account payments have failed or your spending limit needs to be increased". A cota de 2.000 min do repositório privado acabou (uso bruto de novembro ≈ US$ 12,36).
 - O gasto por dia dobrou com o Reel dinâmico (22/11): ~US$ 0,30 → ~US$ 0,90/dia. Rodada com Reel leva 5–6 min; diário ~8 min. Nesse ritmo a cota acaba por volta do dia 20 de cada mês.

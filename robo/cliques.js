@@ -489,7 +489,7 @@ async function arteDaPauta(pauta) {
     return;
   }
   try {
-    if (ehVideo(pauta)) return await videoDaPauta(pauta);
+    if (ehVideo(pauta)) return renderRemoto() ? await pedirRender(pauta) : await videoDaPauta(pauta);
     const { gerarArte } = require('./arte');
     const { variante, arquivos, foto } = await gerarArte(pauta, RAIZ);
     pauta.arte = { variante, arquivos: arquivos.map(a => path.relative(RAIZ, a)), gerada: new Date().toISOString(), foto: foto || null };
@@ -509,6 +509,31 @@ async function arteDaPauta(pauta) {
     await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), text: '⚠️ ' + pauta.id + ': aprovação registrada, mas ' + oque + ' falhou (' + String(e.message).slice(0, 180) + '). '
       + (pauta.falhas_arte >= 3 ? 'Desisti depois de 3 tentativas: clique ✅ Aprovar de novo quando quiser tentar outra vez.' : 'Tento de novo na próxima rodada.') });
   }
+}
+
+// ------------------------------------------------------------------ render remoto (v10.0)
+// O vídeo (voz + montagem) é o que mais gasta minutos do GitHub: em 30/11/2026 a cota grátis do repositório
+// privado acabou e o robô parou. Com render_remoto: true, o vídeo é montado no repositório PÚBLICO de mídia
+// (minutos ilimitados): este robô só pede, e o workflow "Render" de lá roda o mesmo código (robo/render-remoto.js),
+// manda o vídeo no Telegram e devolve a pauta com a arte. Lá só passam pautas já aprovadas.
+const renderRemoto = () => config().render_remoto === true && !process.env.RENDER_LOCAL;
+const ESPERA_RENDER_MIN = 90;   // pedido sem resposta depois disso é pedido de novo (até 3 falhas)
+async function pedirRender(pauta) {
+  const pedido = Date.parse(pauta.render_pedido || '');
+  if (Number.isFinite(pedido) && Date.now() - pedido < ESPERA_RENDER_MIN * 60000) { log(pauta.id + ': vídeo já pedido ao render remoto'); return; }
+  const dono = (process.env.GITHUB_REPOSITORY || '').split('/')[0] || process.env.GITHUB_DONO || '';
+  const repo = dono + '/' + (process.env.MIDIA_REPO || 'jararaca-midia');
+  const r = await fetch('https://api.github.com/repos/' + repo + '/dispatches', {
+    method: 'POST', signal: AbortSignal.timeout(30000),
+    headers: { authorization: 'Bearer ' + segredo('JARARACA_PAT'), accept: 'application/vnd.github+json', 'user-agent': 'jararaca-robo', 'content-type': 'application/json' },
+    body: JSON.stringify({ event_type: 'render', client_payload: { id: pauta.id } }) });
+  if (r.status !== 204) throw new Error('o render remoto não aceitou o pedido (GitHub ' + r.status + ': ' + (await r.text()).slice(0, 150) + ')');
+  pauta.render_pedido = new Date().toISOString();
+  pauta.historico.push({ ts: pauta.render_pedido, acao: 'vídeo pedido ao render remoto (' + repo + ')' });
+  salvarPauta(pauta);
+  await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')),
+    text: '🎬 ' + pauta.id + ': montando o vídeo (voz + telas). Chega aqui em 5 a 15 min, com os botões de publicar.' });
+  log(pauta.id + ': vídeo pedido ao render remoto');
 }
 
 // Reel narrado (v7.1): voz + telas → MP4 9:16. O vídeo fica em pautas/<id>-arte/reel.mp4 (vai para o git, como as artes),
@@ -824,4 +849,4 @@ async function aplicarHorarioEscrito(hor, dono) {
 if (require.main === module) {
   (process.argv.includes('--confirmar') ? confirmar() : principal()).catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { PRONTA, lerCallback, lerInstrucaoEscrita, lerHorarioEscrito, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };
+module.exports = { arteDaPauta, lerPauta, salvarPauta, PRONTA, lerCallback, lerInstrucaoEscrita, lerHorarioEscrito, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };

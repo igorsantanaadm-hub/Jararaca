@@ -1,0 +1,95 @@
+# ⚠️ Este arquivo vai no repositório PÚBLICO jararaca-midia, em .github/workflows/render.yml
+# (aqui no Jararaca ele é só a cópia de referência — veja publico/LEIAME.md).
+#
+# Render remoto do vídeo (v10.0). Repositório público tem minutos ilimitados no GitHub; o privado acabou com a cota
+# grátis em 30/11/2026. O robô privado pede ("repository_dispatch: render") e este workflow:
+#   1. baixa o código e as pautas do repositório PRIVADO (token ROBO_PAT);
+#   2. monta o vídeo da pauta com o mesmo código do robô (robo/render-remoto.js) e manda no Telegram;
+#   3. devolve a pauta com a arte ao repositório privado.
+# Só passam por aqui pautas já APROVADAS. Segredos continuam secretos (o GitHub mascara nos logs e
+# não os entrega a forks). Nada aqui publica no Instagram.
+name: Render
+
+on:
+  repository_dispatch:
+    types: [render]
+  workflow_dispatch:
+    inputs:
+      pauta:
+        description: 'ID da pauta (ex.: J261130-1)'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jararaca-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PAUTA: ${{ github.event.client_payload.id || github.event.inputs.pauta }}
+    steps:
+      - name: Conferir o pedido
+        run: |
+          if ! [[ "$PAUTA" =~ ^J[0-9]{6}-[0-9]+$ ]]; then echo "::error::pedido sem ID de pauta válido"; exit 1; fi
+          echo "pauta: $PAUTA"
+
+      - name: Baixar o robô (repositório privado)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/Jararaca
+          ref: main
+          token: ${{ secrets.ROBO_PAT }}
+          path: robo
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Guardar o modelo de voz entre as rodadas
+        uses: actions/cache@v4
+        with:
+          path: robo/.kokoro
+          key: kokoro-v1.0
+
+      - name: Instalar dependências
+        working-directory: robo
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Montar o vídeo
+        working-directory: robo
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          JARARACA_PAT: ${{ secrets.ROBO_PAT }}     # vídeo longo do YouTube sobe direto para este repositório de mídia
+          GITHUB_DONO: ${{ github.repository_owner }}
+        run: node robo/render-remoto.js "$PAUTA"
+
+      - name: Devolver a pauta ao repositório privado
+        if: always()
+        working-directory: robo
+        run: |
+          git config user.name "jararaca-robo"
+          git config user.email "jararaca-robo@users.noreply.github.com"
+          git add pautas 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "render: vídeo de $PAUTA"
+          for i in 1 2 3 4; do
+            git fetch origin main
+            if git rebase -X theirs origin/main && git push origin HEAD:main; then echo "devolvido na tentativa $i"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "::error::não consegui devolver a pauta ao repositório privado"
+          exit 1
