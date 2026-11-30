@@ -1,0 +1,188 @@
+{
+  "id": "J261130-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-30T10:31:11.914Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Liberdade econômica recua com gastos públicos",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Liberdade econômica recua no país com gastos públicos em alta. Estado do sul lidera ranking",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNRXlJZWVTUTBMU1lTWW5nSE9CcWt5aV94Mkd5WGVQUXh4aHdiRnNBX1hVUngzZ1djdVVpajFuUzVOVzctbm8xSUlwbk5IbmlNekZaVHBzZjNlN3ktSzJGcXFRVXYwb3JGMlJlZWlYZ2V4STIwT09zd1lfeTllbzZOVjBkQUNxMHM0T0tJa0dsYTB6ODhvb1l5eXpuaGVOaDBZMEZPeWxsSHdmSmlxMjVWX0RScw?oc=5",
+      "data": 1795998600000,
+      "veiculo": "redeutv.com.br",
+      "chave": "liberdade economica recua no pais com gastos publicos em alta estado d",
+      "id": 121,
+      "nota": 9,
+      "assunto": "Liberdade econômica recua com gastos públicos"
+    },
+    "tema_manual": "Liberdade econômica"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A liberdade econômica nos estados brasileiros registrou uma queda de 1,8% em 2024, motivada principalmente pelo aumento dos gastos públicos estaduais e municipais, de acordo com o Índice Mackenzie de Liberdade Econômica Estadual.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "zug.net.br"
+        ]
+      },
+      {
+        "texto": "O Rio Grande do Sul subiu quatro posições, saltando da quinta para a primeira posição e conquistando a liderança do ranking nacional de liberdade econômica.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "zug.net.br"
+        ]
+      },
+      {
+        "texto": "A nota média do país no índice caiu de 7,26 para 7,02 em uma escala de zero a dez.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "zug.net.br"
+        ]
+      },
+      {
+        "texto": "Das 26 unidades da federação analisadas, 18 registraram piora em seus indicadores.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "zug.net.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "",
+    "falta": "Índice Mackenzie de Liberdade Econômica Estadual (IMLEE) completo para conferência de todas as colocações.",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — Vai direto ao ponto usando a queda da nota e o gasto público confirmados."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "zug.net.br",
+      "titulo": "Rio Grande do Sul assume topo do ranking nacional de liberdade econômica",
+      "url": "https://zug.net.br/2026/11/rio-grande-do-sul-assume-topo-do-ranking-nacional-de-liberdade-economica",
+      "data": "Mon, 30 Nov 2026 04:23:07 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "gazetadopovo.com.br",
+      "titulo": "Estado do sul vira líder em ranking de liberdade econômica",
+      "url": "https://www.gazetadopovo.com.br/economia/liberdade-economica-gasto-publico-ranking",
+      "data": "Sun, 29 Nov 2026 23:50:20 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "redeutv.com.br",
+      "titulo": "Liberdade econômica recua no país com gastos públicos em alta. Estado do sul lidera ranking",
+      "url": "https://redeutv.com.br/liberdade-economica-recua-no-pais-com-gastos-publicos-em-alta-estado-do-sul-lidera-ranking",
+      "data": "Mon, 30 Nov 2026 00:30:03 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "Foco na contenção do gasto público e no governo limitado como base para a liberdade econômica.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Enquanto alguns liberais aceitam impostos mínimos para funções essenciais, os libertários rejeitam qualquer tributação.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos (privilégio pago por quem trabalha)",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A nota do país despenca enquanto a gastança continua.",
+    "ganchos_alternativos": [
+      "Liberdade em queda: o governo gasta e você paga a conta.",
+      "Mais estado, menos liberdade no ranking nacional."
+    ],
+    "legenda": "Segundo a Gazeta do Povo, a liberdade econômica nos estados brasileiros registrou uma queda de 1,8% em 2024, motivada principalmente pelo aumento dos gastos públicos estaduais e municipais, de acordo com o Índice Mackenzie de Liberdade Econômica Estadual. A nota média do país caiu de 7,26 para 7,02, e 18 unidades da federação registraram piora em seus indicadores.\n\nO governo gasta o que não tem e o resultado é menos espaço para quem produz de verdade.",
+    "cta": "Manda pro amigo que acha que o governo gasta pouco.",
+    "story": "Você sente no bolso quando o governo aumenta os gastos?",
+    "enquete": [
+      "Sim, todo dia",
+      "Com certeza"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Todos os fatos estão ancorados nas fontes e seguem rigorosamente o manual.",
+    "slides": [
+      {
+        "titulo": "Liberdade em queda",
+        "texto": "Segundo a Gazeta do Povo, a liberdade econômica no país caiu 1,8% impulsionada pelos gastos públicos.",
+        "visual": "Gráfico em queda com tarja amarela."
+      },
+      {
+        "titulo": "Nota mais baixa",
+        "texto": "A nota média do país despencou de 7,26 para 7,02 em uma escala de zero a dez.",
+        "visual": "Número grande em destaque na tela."
+      },
+      {
+        "titulo": "A maioria piorou",
+        "texto": "Das 26 unidades da federação analisadas, 18 registraram piora em seus indicadores.",
+        "visual": "Mapa do Brasil com marcações em vermelho."
+      },
+      {
+        "titulo": "O topo do ranking",
+        "texto": "O Rio Grande do Sul subiu quatro posições, saltando da quinta para a primeira colocação nacional.",
+        "visual": "Destaque para o primeiro lugar no pódio."
+      },
+      {
+        "titulo": "A conta não fecha",
+        "texto": "O governo gasta, aumenta a máquina e quem paga a conta da festa é sempre quem trabalha.",
+        "visual": "Balança desgovernada com símbolos de dinheiro."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      501,
+      502
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-30T10:31:11.914Z",
+      "acao": "criado"
+    }
+  ]
+}

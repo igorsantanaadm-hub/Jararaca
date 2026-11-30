@@ -1,0 +1,184 @@
+{
+  "id": "J261130-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-11-30T10:29:41.299Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Lula soma dezenas de medidas de alta de tributos",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Lula soma ao menos 34 medidas de alta de tributos desde 2023",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTjVpN3JkR3BYalhrRXVfdl82aFRhTVdUZGJ2cUg4RmIyUXFVSnE3S19vbG4xVHRJQlZxMGVybjIzRHBGcUc5TTdVSXoyTExjVW1WNWFuWWZ6b1FzS3F4MWk4V1dFeG41bGNOQmxDcWY4LTcxSzZwejc1cjFLam5paWdWVkZpWGJubFhnZnhILU5CRlpQYUVieDgybTFGbk1VLWpTa0hHSQ?oc=5",
+      "data": 1796029320000,
+      "veiculo": "Poder360",
+      "chave": "lula soma ao menos 34 medidas de alta de tributos desde 2023",
+      "id": 31,
+      "nota": 9,
+      "assunto": "Lula soma medidas de alta tributação"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O governo do presidente Luiz Inácio Lula da Silva adotou 34 medidas de aumento de tributos ou redução de benefícios fiscais desde janeiro de 2023, segundo levantamento do Poder360.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "A Lei Complementar 239, sancionada em 24 de novembro de 2026, amplia a redução de determinados incentivos tributários, que poderá passar de 10% para 20%.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Poder360",
+          "jornalcontabil.com.br"
+        ]
+      },
+      {
+        "texto": "A carga tributária bruta brasileira atingiu 32,40% do PIB em 2025, segundo estimativa do Tesouro Nacional.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "A Lei Complementar 239/2026 autoriza o Poder Executivo a limitar a compensação de débitos de tributos federais com créditos relativos a outros tributos administrados pela Receita Federal.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Poder360",
+          "jornalcontabil.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Lei Complementar 239, de 24 de novembro de 2026",
+    "consulta_oficial": "Lei Complementar 239 2026 compensação tributária beneficios fiscais",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Que todas as 34 medidas citadas no levantamento tenham sido confirmadas por fontes independentes adicionais além do próprio veículo de imprensa.",
+    "falta": "Consulta à totalidade das normas indicadas no levantamento para confirmação individual de cada ato.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da pauta e os dados principais encontram-se respaldados pelas matérias fornecidas, com menção explícita ao levantamento e às leis complementares citadas.",
+    "ajustes": [
+      "rechecado com 1 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — Usa deboche direto e forte contra o apetite arrecadatório sem exceder o limite de palavras.",
+    "✏️ corrigido [imprecisão] \"Sancionada em 24 de novembro de 2026, a Lei Complementar 239 amplia incentivos reduzidos e aperta o cerco da Receita.\" → \"Sancionada em 24 de novembro de 2026, a Lei Complementar 239 amplia a redução de incentivos tributários.\" — A lei amplia a redução de incentivos tributários, não os incentivos em si. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "poder360.com.br",
+      "titulo": "Lula soma ao menos 34 medidas de alta de tributos desde 2023",
+      "url": "https://www.poder360.com.br/poder-economia/lula-soma-ao-menos-34-medidas-de-alta-de-tributos-desde-2023",
+      "data": "Mon, 30 Nov 2026 09:00:44 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "jornalcontabil.com.br",
+      "titulo": "Governo muda regras de compensação tributária. Veja como afeta sua empresa - Jornal Contábil - Independência e compromisso",
+      "url": "https://jornalcontabil.com.br/noticia/governo-muda-regras-de-compensacao-tributaria-veja-como-afeta-sua-empresa",
+      "data": "Wed, 25 Nov 2026 12:55:22 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na limitação do aparato estatal e no avanço do fisco sobre a renda privada.",
+    "principio": "O estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o teto ideal de arrecadação para manter apenas as funções essenciais de defesa e justiça.",
+    "contra": "O governo devolve em serviços essenciais.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios com o suor de quem trabalha.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O apetite fiscal não tira férias.",
+    "ganchos_alternativos": [
+      "Trinta e quatro vezes mão no seu bolso.",
+      "Mais uma lei, menos dinheiro no bolso."
+    ],
+    "legenda": "Segundo o Poder360, o governo de Luiz Inácio Lula da Silva adotou 34 medidas de aumento de tributos ou redução de benefícios fiscais desde janeiro de 2023. A Lei Complementar 239 de 2026, sancionada em 24 de novembro de 2026, ainda autorizou o Poder Executivo a limitar a compensação de débitos de tributos federais com créditos da Receita Federal.\n\nQuando o governo quer mais recursos para se sustentar, a conta sempre sobra para quem produz e trabalha.",
+    "cta": "Manda no grupo do WhatsApp para o amigo que acha que imposto é brinde.",
+    "story": "Você acha que o governo gasta bem o imposto que arrecada?",
+    "enquete": [
+      "Sim, entrega tudo",
+      "Não, só consome renda"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados estritamente ao manual.",
+    "slides": [
+      {
+        "titulo": "34 vezes no seu bolso",
+        "texto": "Segundo o Poder360, o governo adotou 34 medidas de alta de tributos ou corte de benefícios desde janeiro de 2023.",
+        "visual": "Número 34 gigante em amarelo com fundo texturizado preto."
+      },
+      {
+        "titulo": "A sanção da Lei Complementar 239",
+        "texto": "Sancionada em 24 de novembro de 2026, a Lei Complementar 239 amplia a redução de incentivos tributários.",
+        "visual": "Ícone de documento oficial com tarja amarela."
+      },
+      {
+        "titulo": "Trava nos créditos",
+        "texto": "A mesma Lei Complementar 239/2026 autoriza o Poder Executivo a limitar a compensação de débitos com créditos federais.",
+        "visual": "Gráfico de barras cortado ao meio."
+      },
+      {
+        "titulo": "A conta não para",
+        "texto": "Segundo o Poder360, a carga tributária bruta brasileira já atingiu 32,40% do PIB em 2025.",
+        "visual": "Porcentagem 32,40% em destaque."
+      },
+      {
+        "titulo": "Pagadores e consumidores",
+        "texto": "Enquanto o governo consome mais, o cidadão comum arca com o peso da máquina.",
+        "visual": "Balança desregulada puxada para o lado do governo."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": "\"O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.\" — John C. Calhoun citado em Murray N. Rothbard, Governo e Mercado"
+  },
+  "telegram": {
+    "message_ids": [
+      499,
+      500
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-11-30T10:29:41.299Z",
+      "acao": "criado"
+    }
+  ]
+}

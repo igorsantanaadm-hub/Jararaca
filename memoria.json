@@ -1,22 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Cr3dito suplementar de R$ 2,2 bilh#es para Petrobras (Portaria abre crédito suplementar de R$ 2,2 bilhões para Petrobras) Governo abre crédito suplementar para Petrobras",
-      "ts": 1795515147148
-    },
-    {
-      "t": "Investimentos recordes e queda nas ações da Petrobras (Com ações em baixa, Petrobras apresenta previsão recorde de investimentos: o que preocupa investidores na estatal?) Petrobras apresenta investimentos bilionarios",
-      "ts": 1795515326022
-    },
-    {
-      "t": "Lula sanciona pacote de ajuste fiscal (Lula sanciona pacote de ajuste fiscal que prevê mudanças em gastos e benefícios tributários) Lula sanciona pacote de ajuste fiscal",
-      "ts": 1795601682792
-    },
-    {
-      "t": "Governo libera bilhões após ajuste fiscal (Governo libera R$ 3,43 bilhões do Orçamento após ajuste fiscal) Governo libera bilhões após ajuste fiscal",
-      "ts": 1795601920256
-    },
-    {
       "t": "TCU retira multas de Dilma Rousseff (TCU retira multas de Dilma Rousseff e ex-auxiliares por gestão fiscal de 2014) TCU retira multas de Dilma Rousseff",
       "ts": 1795688103351
     },
@@ -47,18 +31,20 @@
     {
       "t": "Decisao do STF sobre Lei da Dosimetria (Trama golpista: Decisão do STF sobre Lei da Dosimetria pode beneficiar 455 condenados por crimes graves) STF avalia lei da dosimetria para condenados",
       "ts": 1795946611559
+    },
+    {
+      "t": "Lula soma dezenas de medidas de alta de tributos (Lula soma ao menos 34 medidas de alta de tributos desde 2023) Lula soma medidas de alta tributação",
+      "ts": 1796034579275
+    },
+    {
+      "t": "Liberdade econômica recua com gastos públicos (Liberdade econômica recua no país com gastos públicos em alta. Estado do sul lidera ranking) Liberdade econômica recua com gastos públicos",
+      "ts": 1796034669869
     }
   ],
   "_barradas": {
-    "fim da 6 x 1 pode levar a 130 mil demissoes diz associacao de shopping": 1795946146255,
-    "peru de natal e rabanada garantidos rio metropole dobra auxilio refeic": 1795946298789,
-    "divida dos meis cresce 142 no governo lula e chega a r 12 57 bilhoes": 1795946334932,
-    "janones protocola projeto que lhe garante mais tempo de fala na camara": 1795946405912
+    "governo injeta r 240 bi em credito subsidiado em ano eleitoral e dific": 1796034496876,
+    "sabesp atinge em dois anos volume de investimentos que levou quase sei": 1796034591658
   },
-  "portaria abre credito suplementar de r 2 2 bilhoes para petrobras": 1795515147148,
-  "com acoes em baixa petrobras apresenta previsao recorde de investiment": 1795515326022,
-  "lula sanciona pacote de ajuste fiscal que preve mudancas em gastos e b": 1795601682792,
-  "governo libera r 3 43 bilhoes do orcamento apos ajuste fiscal": 1795601920256,
   "tcu retira multas de dilma rousseff e ex auxiliares por gestao fiscal ": 1795688103351,
   "haddad planeja voltar a usp e atuar pela taxacao de bilionarios fora d": 1795688144356,
   "ministro do stf absolve acusado de tentar furtar desodorantes em farma": 1795774299542,
@@ -66,5 +52,7 @@
   "dino suspende emendas de flavio bolsonaro ao orcamento de 2027": 1795859816312,
   "kim kataguiri quer proibir que deputados reajustem o proprio salario": 1795859850891,
   "stf arquiva inquerito das fake news balanco de 7 anos e polemicas": 1795946276817,
-  "trama golpista decisao do stf sobre lei da dosimetria pode beneficiar ": 1795946611559
+  "trama golpista decisao do stf sobre lei da dosimetria pode beneficiar ": 1795946611559,
+  "lula soma ao menos 34 medidas de alta de tributos desde 2023": 1796034579275,
+  "liberdade economica recua no pais com gastos publicos em alta estado d": 1796034669869
 }
