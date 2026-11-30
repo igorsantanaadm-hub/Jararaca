@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-30 — Render público instalado e ligado; HyperFrames medido no GitHub
+- `jararaca-midia` (público) com os workflows "Render" e "Teste HyperFrames" e 4 segredos (ROBO_PAT = token `jararaca-render`, Contents RW em Jararaca e jararaca-midia; TELEGRAM_TOKEN, TELEGRAM_CHAT_ID, GEMINI_API_KEY). Sem PIXABAY por ora: o Reel sai com fundo de textura, sem vídeo.
+- **Repositório público roda em 4 núcleos e 16 GB e não foi bloqueado pela cota.** Amostra HyperFrames (16,8 s de vídeo): render em **53 s** (no PC do Igor: 2 min 20 s), instalação 29 s, rodada inteira 1 min 47 s.
+- Render testado com pauta que já tinha vídeo (23 s, "nada a fazer": token e código chegam). `render_remoto: true`: o 1º Reel aprovado é o teste de verdade (voz, montagem, Telegram, devolução da pauta).
+
 ## 2026-11-30 — Render no repositório público (v10.0, desligado até instalar)
 - **[motor]** Decisão do Igor: o vídeo (a parte que mais gasta minutos) passa a ser montado no `jararaca-midia`, que é público e tem minutos ilimitados. Com `render_remoto: true`, o robô privado só pede (`repository_dispatch: render`, com o JARARACA_PAT); o workflow "Render" de lá baixa o código do privado (token `ROBO_PAT`), roda `robo/render-remoto.js` (mesmo código do Reel), manda no Telegram e devolve a pauta ao privado.
 - Pedido sem resposta é refeito depois de 90 min (até 3 falhas). Lá só passam pautas aprovadas; publicar continua no privado. O teste do HyperFrames também foi para o público (o do privado foi apagado).
