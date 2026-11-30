@@ -341,10 +341,17 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
 
   fs.writeFileSync(path.join(proj, 'index.html'), html);
   fs.writeFileSync(path.join(proj, 'hyperframes.json'), JSON.stringify({ paths: { assets: 'assets' }, media: { autoProxy: true } }, null, 2));
+  const bruto = path.join(dir, 'reel-bruto.mp4');
   const saida = path.join(dir, 'reel.mp4');
   log('reel hyperframes: renderizando ' + total.toFixed(1) + ' s');
-  execFileSync(garantirHyperframes(), ['render', '-o', saida], { cwd: proj, stdio: 'inherit', timeout: 1800000,
+  execFileSync(garantirHyperframes(), ['render', '-o', bruto], { cwd: proj, stdio: 'inherit', timeout: 1800000,
     env: Object.assign({}, process.env, { HYPERFRAMES_SKIP_SKILLS: '1' }), shell: process.platform === 'win32' });
+  // o render sai em qualidade máxima (~4 MB/s com fundo em vídeo): 98 MB num Reel de 24 s, e o Telegram só aceita 50.
+  // Recomprime como o Reel dinâmico: teto de 5 Mbps (o Instagram recomenda ~5 e recomprime de todo jeito).
+  ff(['-i', bruto, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-maxrate', '5M', '-bufsize', '10M', '-pix_fmt', 'yuv420p',
+    '-c:a', 'copy', '-movflags', '+faststart', saida], 600);
+  log('reel hyperframes: ' + (fs.statSync(bruto).size / 1048576).toFixed(0) + ' MB → ' + (fs.statSync(saida).size / 1048576).toFixed(1) + ' MB');
+  fs.rmSync(bruto, { force: true });
   const mb = fs.statSync(saida).size / 1048576;
   log('reel hyperframes pronto: ' + total.toFixed(1) + ' s, ' + mb.toFixed(1) + ' MB');
   return { arquivo: saida, segundos: total, trechos: cortes.length, estilo: 'hyperframes', voz: narr.motor,
@@ -367,7 +374,7 @@ async function previa(id) {
     form.append('video', new Blob([fs.readFileSync(r.arquivo)], { type: 'video/mp4' }), 'previa.mp4');
     const j = await (await fetch('https://api.telegram.org/bot' + t + '/sendVideo', { method: 'POST', body: form })).json();
     log('prévia no Telegram: ' + (j.ok ? 'enviada' : j.description));
-  }
+  } else if (t && chat) log('⚠️ prévia NÃO enviada ao Telegram: ' + (fs.statSync(r.arquivo).size / 1048576).toFixed(0) + ' MB (o limite é 50 MB) — baixe em Artifacts');
   console.log(r.arquivo);
 }
 

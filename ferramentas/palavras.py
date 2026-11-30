@@ -10,8 +10,11 @@
 import difflib
 import json
 import re
+import subprocess
 import sys
 import unicodedata
+
+import numpy as np
 
 from faster_whisper import WhisperModel
 
@@ -56,6 +59,15 @@ def alinhar(roteiro, reconhecidas, duracao):
     return [(w, round(s, 3), round(e, 3)) for w, (s, e) in zip(roteiro, tempos)]
 
 
+def ler_audio(arquivo):
+    """áudio → float32 mono 16 kHz pelo FFmpeg. O decodificador do faster-whisper (PyAV) quebra conforme a
+    versão instalada ("open() got an unexpected keyword argument 'metadata_errors'", 30/11/2026); o FFmpeg
+    já está no servidor por causa do vídeo."""
+    bruto = subprocess.run(['ffmpeg', '-v', 'error', '-i', arquivo, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'],
+                           check=True, capture_output=True).stdout
+    return np.frombuffer(bruto, dtype=np.float32)
+
+
 def main(caminho):
     with open(caminho, encoding='utf-8') as f:
         p = json.load(f)
@@ -63,7 +75,7 @@ def main(caminho):
     saida = []
     for b in p['blocos']:
         roteiro = b['texto'].split()
-        segs, info = modelo.transcribe(b['audio'], language='pt', word_timestamps=True, beam_size=1,
+        segs, info = modelo.transcribe(ler_audio(b['audio']), language='pt', word_timestamps=True, beam_size=1,
                                        vad_filter=False, initial_prompt=b['texto'][:200])
         reconhecidas = [(w.word.strip(), w.start, w.end) for s in segs for w in (s.words or [])]
         saida.append([{'p': w, 'ini': s, 'fim': e} for w, s, e in alinhar(roteiro, reconhecidas, info.duration)])

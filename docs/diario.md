@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-30 — Reel novo em HyperFrames (etapa 1) e 1ª prévia no GitHub
+- `robo/reel3.js` (estilo `hyperframes`, ainda não ligado): mesma voz/fundos/trilha do reel2, desenho novo — gancho no 1º segundo, bote (faixa amarela + cobra) entre blocos, legenda palavra por palavra, número que bate e conta, som casado (whoosh no bote, tum nas entradas), fundo P&B com grão, final que volta ao 1º quadro. Workflow "Prévia Reel (HyperFrames)" no jararaca-midia manda 🧪 PRÉVIA no Telegram sem publicar.
+- 1ª prévia (J261124-3): 3 min 45 s, 4 fundos do Pixabay, mas **98 MB** — o Telegram só aceita 50, e o envio foi pulado calado. Agora o render é recomprimido (5 Mbps) e o robô avisa se não couber.
+- **[motor]** O alinhador `ferramentas/palavras.py` quebrou com o PyAV ("metadata_errors") e a legenda caiu nos horários estimados. Agora o áudio é lido pelo FFmpeg (float32 16 kHz) e entregue pronto ao faster-whisper.
+
 ## 2026-11-30 — Render público instalado e ligado; HyperFrames medido no GitHub
 - `jararaca-midia` (público) com os workflows "Render" e "Teste HyperFrames" e 4 segredos (ROBO_PAT = token `jararaca-render`, Contents RW em Jararaca e jararaca-midia; TELEGRAM_TOKEN, TELEGRAM_CHAT_ID, GEMINI_API_KEY). Sem PIXABAY por ora: o Reel sai com fundo de textura, sem vídeo.
 - **Repositório público roda em 4 núcleos e 16 GB e não foi bloqueado pela cota.** Amostra HyperFrames (16,8 s de vídeo): render em **53 s** (no PC do Igor: 2 min 20 s), instalação 29 s, rodada inteira 1 min 47 s.
