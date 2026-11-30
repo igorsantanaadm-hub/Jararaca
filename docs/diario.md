@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-30 — Reel novo ligado (`reel_estilo: hyperframes`)
+- 2ª prévia da J261124-3 aprovada pelo Igor: alinhador acertou 19/17/15/1 palavras dos 4 blocos (legenda no tempo exato da fala), 4 fundos do Pixabay, 94 MB → 12,9 MB, render ~2 min, rodada inteira ~7 min — tudo no repositório público, fora da cota.
+- A partir de agora todo Reel aprovado (inclusive os especiais) sai no estilo novo, montado pelo render remoto. O vídeo longo do YouTube continua no reel2 (horizontal). Para voltar: `reel_estilo: dinamico`.
+- Próximo: etapa 2 (ícones desenhados, gráficos só com números checados, cara própria por formato) e etapa 3 (capa padronizada, carrossel e imagem no mesmo nível).
+
 ## 2026-11-30 — Reel novo em HyperFrames (etapa 1) e 1ª prévia no GitHub
 - `robo/reel3.js` (estilo `hyperframes`, ainda não ligado): mesma voz/fundos/trilha do reel2, desenho novo — gancho no 1º segundo, bote (faixa amarela + cobra) entre blocos, legenda palavra por palavra, número que bate e conta, som casado (whoosh no bote, tum nas entradas), fundo P&B com grão, final que volta ao 1º quadro. Workflow "Prévia Reel (HyperFrames)" no jararaca-midia manda 🧪 PRÉVIA no Telegram sem publicar.
 - 1ª prévia (J261124-3): 3 min 45 s, 4 fundos do Pixabay, mas **98 MB** — o Telegram só aceita 50, e o envio foi pulado calado. Agora o render é recomprimido (5 Mbps) e o robô avisa se não couber.
