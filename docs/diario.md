@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-30 — Fontes embutidas, legenda corrigida, TikTok só vídeo, especiais com correção (em andamento: karaokê)
+- **[motor]** Fontes Anton/Archivo embutidas (`robo/fontes.js`, @fontsource, OFL): a arte e o vídeo não dependem mais do Google Fonts (causa das telas na fonte reserva).
+- Legenda (análise de 27/11): algarismos sempre, 1ª frase é gancho (começar por "Segundo…" vira alerta corrigível), revisor corrige ortografia ("acionheiros"), Reel sem citação. TikTok só com vídeo (foto teve 0 visualização). Especiais com a correção automática das pautas e vídeo longo com mínimo de 750 palavras.
+- Karaokê em andamento: `ferramentas/palavras.py` (faster-whisper) alinha cada palavra do roteiro à narração; falta desenhar a palavra acesa no Reel dinâmico. Teste local travado em hosts do Hugging Face.
+
 ## 2026-11-28 — YouTube recusou a capa pelo Buffer
 - **[motor]** O 1º vídeo longo (J261128-3) falhou: o Buffer não aceita `thumbnailUrl` (capa própria), e a escolha de quadro (`thumbnailOffset`) só vale para Instagram, TikTok e Pinterest. O vídeo agora vai sem capa e o YouTube escolhe; a capa do robô continua no Telegram para trocar à mão no YouTube Studio (só canal verificado).
 

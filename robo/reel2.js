@@ -83,7 +83,7 @@ const pxTela = t => { const n = String(t || '').length; return n <= 12 ? 170 : n
 
 // ---------------------------------------------------------------- página das camadas (texto transparente)
 function paginaCamada(pauta, rodape) {
-  const BASE = fs.readFileSync(path.join(__dirname, 'templates', 'base.css'), 'utf8');
+  const BASE = require('./fontes').baseCss();   // fontes embutidas
   const logo = f => 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'templates', 'img', f)).toString('base64');
   const tarja = (pauta.pauta && pauta.pauta.tema_manual) || 'Jararaca';
   return '<!doctype html><meta charset="utf-8"><style>' + BASE + `
@@ -351,7 +351,7 @@ async function desenharCapa(k, fundos, dir) {
   } catch (e) { /* sem quadro: fundo escuro */ }
   const fundo = fs.existsSync(quadro) ? 'data:image/jpeg;base64,' + fs.readFileSync(quadro).toString('base64') : '';
   const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'templates', 'img', 'icone-amarelo.png')).toString('base64');
-  const BASE = fs.readFileSync(path.join(__dirname, 'templates', 'base.css'), 'utf8');
+  const BASE = require('./fontes').baseCss();   // fontes embutidas
   const texto = String(k.texto_capa || k.gancho || '').trim();
   const px = texto.length <= 14 ? 150 : texto.length <= 24 ? 120 : 96;
   const html = '<!doctype html><meta charset="utf-8"><style>' + BASE + `

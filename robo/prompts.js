@@ -91,10 +91,10 @@ CONFORME O FORMATO, preencha:
 - carrossel: 'slides' de 4 a 7 telas {titulo (até 8 palavras), texto (até 30 palavras), visual}. Slide 1 = capa com o gancho (tem que funcionar sozinho no feed; pode ter "arrasta →"). Meio = 1 ideia por slide ("entenda o caso", linha do tempo, prometeram × entregaram, mitos × fatos). O SEU último slide é a punchline. NÃO crie o slide de CTA: o robô acrescenta sozinho o slide final (CTA + logo, fundo amarelo).
 - imagem: 'manchete' (título de até 8 palavras), 'subtitulo' (opcional, até 20 palavras) e 'nota_visual'. Uma ideia só, entendida em 3 segundos. Modelos: número do dia (número grande + 1 frase irônica); contraste lado a lado "você paga X / eles recebem Y" (mesma base); frase × ato com datas (só com Lado A/B documentado); pergunta provocativa.
 Sempre:
-- 'legenda' em 2 parágrafos: o 1º com os fatos e as fontes nomeadas; o 2º com a ironia em 1–2 frases. Até 600 caracteres. NÃO coloque a citação nem o CTA na legenda: o robô acrescenta os dois no fim.
+- 'legenda' (é TEXTO ESCRITO, também nos Reels: números SEMPRE em algarismos, nunca por extenso — "R$ 4,95 milhões", "425 celulares", "3%"). A 1ª FRASE é um gancho de impacto que funciona sozinho no feed (é o que aparece antes do "mais"); NUNCA comece por "Segundo…". Depois, os fatos com as fontes nomeadas; por fim a ironia em 1–2 frases. Até 600 caracteres. NÃO coloque a citação nem o CTA na legenda: o robô acrescenta os dois no fim.
 - 'story': 1 pergunta ligada ao post; 'enquete': exatamente 2 opções curtas de resposta.
 
-CITAÇÃO: no máximo 1. Literal SÓ se estiver na lista de citações do manual, copiada exatamente; senão paráfrase, sem aspas, começando com "Na linha de Autor"; ou nenhuma. A citação vai SOMENTE no campo 'citacao' (nunca na narração, na legenda ou nos slides).
+CITAÇÃO: no máximo 1, e só quando ela reforça muito o post (na dúvida, "nenhuma"). Em Reel, sempre "nenhuma" (legenda de vídeo é curta). Literal SÓ se estiver na lista de citações do manual, copiada exatamente; senão paráfrase, sem aspas, começando com "Na linha de Autor"; ou nenhuma. A citação vai SOMENTE no campo 'citacao' (nunca na narração, na legenda ou nos slides).
 
 'veredito': APROVÁVEL / AJUSTAR / NÃO PUBLICAR, com 'veredito_motivo' em 1 linha.
 Preencha os campos do formato pedido; deixe vazios os campos dos outros formatos.`;
@@ -107,6 +107,7 @@ const SYS_REVISOR = `Você é o revisor final do Jararaca, perfil de Instagram p
 - comparação enganosa: compara valores de bases diferentes sem deixar claro (ex.: fundo do partido inteiro × dívida de uma campanha; valor anual × mensal; pesquisa estadual × nacional).
 - vida privada: família, saúde, vida pessoal, empresa privada de terceiro.
 - post no ar: escreve como se o post já estivesse publicado.
+- ortografia: palavra escrita errada ou erro de digitação (ex.: 'acionheiros' em vez de 'acionistas'), concordância errada. A correção é só a palavra certa.
 Ironia, deboche e opinião sobre o ATO e a INSTITUIÇÃO são permitidos: NÃO corrija estilo, só os problemas acima. Número por extenso na 'fala' do Reel NÃO é problema (é para a voz).
 Para cada problema: 'trecho' copiado EXATAMENTE do texto (curto, só a parte problemática), 'tipo', 'motivo' (1 linha) e 'correcao' (o texto que substitui o trecho, mantendo a ironia e o tamanho parecido, sem o problema). A 'correcao' NUNCA pode trazer fato, número, meta ou promessa que não esteja nos FATOS CHECADOS, nem defender ou elogiar a medida (nada de 'o projeto busca conter gastos', 'a regra promete segurar despesas'). Na dúvida, a correção é cortar o trecho ou trocar por uma frase mais curta e irônica sobre o ato. Se estiver tudo certo, devolva a lista vazia.
 
