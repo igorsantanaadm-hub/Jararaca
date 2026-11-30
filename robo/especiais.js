@@ -35,7 +35,7 @@ const TIPOS = {
   youtube: {
     nome: 'Jararaca no YouTube', emoji: '▶️', publicar: 'domingo (só no YouTube)', temas: 5, escolhe: 5, formato: 'youtube_longo', duracao: [240, 660],
     instrucao: 'ESPECIAL "VÍDEO LONGO DO YOUTUBE" — vídeo HORIZONTAL de 5 a 8 minutos (750 a 1200 palavras de fala no total) que '
-      + 'aprofunda os temas abaixo, NA ORDEM dada. Estrutura em CAPÍTULOS: no 1º bloco de cada capítulo, preencha "capitulo" com o '
+      + 'aprofunda os temas abaixo, NA ORDEM dada, com pelo menos 6 blocos por tema. Estrutura em CAPÍTULOS: no 1º bloco de cada capítulo, preencha "capitulo" com o '
       + 'título curto dele (até 40 caracteres); nos outros blocos do capítulo, deixe "capitulo" vazio. Capítulos: "Abertura" (o '
       + 'gancho da semana, 2 a 3 blocos), um capítulo por tema (4 a 8 blocos cada: o que aconteceu, os números, quem paga, o que diz '
       + 'cada lado quando estiver nos fatos, o princípio liberal aplicado ao caso), e "Fechamento" (o que une os temas e o CTA). '
@@ -109,7 +109,9 @@ async function prepararEspecial(tipo, opcoes = {}) {
   schema.properties.fonte_id = { type: 'STRING' }; schema.required.push('fonte_id');
   const pedido = 'HOJE: ' + d.fmtData(new Date(), { day: '2-digit', month: '2-digit', year: 'numeric' }) + '\nFORMATO: ' + p.formato + '\n\n' + t.instrucao
     + '\n\nRegras que o especial não revoga: nenhum número, data, nome ou fato fora dos FATOS CHECADOS abaixo; números em algarismos na '
-    + 'tela e por extenso na fala; nada de imputar crime. Na legenda, cite os veículos dos fatos.\n\nTEMAS DA SEMANA:\n\n'
+    + 'tela e por extenso na fala (a LEGENDA é texto escrito: algarismos); nada de imputar crime. Na legenda, cite os veículos dos fatos.'
+    + (t.formato === 'youtube_longo' ? '\n\nDURAÇÃO É OBRIGATÓRIA: no mínimo 750 palavras de fala no total (conte!). O vídeo de 22/11 saiu com 3 minutos — curto demais.' : '')
+    + '\n\nTEMAS DA SEMANA:\n\n'
     + candidatas.map(blocoPauta).join('\n\n');
   let k = await d.gemini(d.SISTEMA_TEXTO(), pedido, schema, 0.6, t.nome, (opcoes.cfg || {}).modelo_texto);
   // fontes do especial: as pautas usadas (no Explica e no Quanto custa?, só a escolhida)
@@ -117,7 +119,11 @@ async function prepararEspecial(tipo, opcoes = {}) {
   const c = juntarChecagens(fontes);
   let revisao = [];
   try { revisao = await d.revisar(p, c, k); } catch (e) { revisao = ['⚠️ revisor falhou: ' + e.message]; }
-  const { alertas, corpo } = d.travas(p, k, c);
+  // correção automática das travas, como nas pautas diárias (faltava aqui: os especiais de 22/11 saíram com alertas)
+  const corr = await d.corrigirTravas(p, c, k);
+  k = corr.k;
+  const { alertas, corpo } = corr;
+  if (corr.nota) revisao.push(corr.nota);
 
   // pauta salva como as outras (mesmo número do dia), com a marca do especial
   const prefixo = 'J' + new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: '2-digit', month: '2-digit', day: '2-digit' }).format(new Date()).replace(/-/g, '');

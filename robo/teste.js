@@ -41,7 +41,7 @@ t('veto da IA é respeitado', () => {
 });
 
 const c0 = { afirmacoes: [{ texto: 'Prefeito autorizou show por R$ 320 mil', status: 'CONFIRMADO', fontes: [1, 2], veiculos: ['g1', 'poder360'] }], status_atual: 'EM VIGOR' };
-const base = () => ({ linha: 'libertário', gancho: 'Corte de gastos? Só pra você.', legenda: 'Segundo o g1, o show custou R$ 320 mil.\n\nOs dois lados fazem igual.', cta: 'Manda pro amigo que paga imposto.',
+const base = () => ({ linha: 'libertário', gancho: 'Corte de gastos? Só pra você.', legenda: 'O show saiu caro. Segundo o g1, custou R$ 320 mil.\n\nOs dois lados fazem igual.', cta: 'Manda pro amigo que paga imposto.',
   story: 'Você pagaria esse show?', enquete: ['Pagaria', 'Jamais'], citacao_tipo: 'nenhuma', citacao: '', incoerencia_tipo: 'não se aplica' });
 const reel = { formato: 'reel_narrado', titulo_curto: 'x', tema_manual: 'Tributação', noticia: { titulo: 'Prefeito autoriza show por R$ 320 mil' } };
 const fala = 'O prefeito mandou cortar gastos e na mesma semana autorizou o show pago com o seu imposto enquanto falta remédio no posto e a fila só cresce na cidade inteira sem previsão de melhora para ninguém. E quem paga essa conta é você, que trabalha, paga imposto e ainda ouve que não tem dinheiro para o básico.';
@@ -104,9 +104,9 @@ t('matéria republicada com o mesmo título conta como 1; atribuição a veícul
   assert.deepStrictEqual(c.afirmacoes[1].veiculos, ['Metrópoles', 'diariodorn.com.br', 'bnews.com.br']);
   const img = Object.assign({}, reel, { formato: 'imagem' });
   const c1 = { afirmacoes: [{ texto: 'Prefeito autorizou show por R$ 320 mil', status: 'CONFIRMADO', fontes: [1, 2], veiculos: ['Gazeta do Povo', 'UOL'] }], status_atual: 'EM VIGOR' };
-  const k = Object.assign(base(), { manchete: 'Corte pra você, show pra eles', legenda: 'Segundo o g1 e a Gazeta do Povo, o show custou R$ 320 mil.' });
+  const k = Object.assign(base(), { manchete: 'Corte pra você, show pra eles', legenda: 'Show de R$ 320 mil. Segundo o g1 e a Gazeta do Povo, foi pago com dinheiro público.' });
   assert.ok(/não está na checagem: g1/.test(r.travas(img, k, c1).alertas.join()));
-  k.legenda = 'Segundo a Gazeta do Povo e o UOL, o show custou R$ 320 mil. Segundo a AGU, tudo certo.';
+  k.legenda = 'Show caro. Segundo a Gazeta do Povo e o UOL, o show custou R$ 320 mil. Segundo a AGU, tudo certo.';
   assert.deepStrictEqual(r.travas(img, k, c1).alertas, []);
 });
 
@@ -128,4 +128,12 @@ t('repetidas: grupo solto, id inexistente e lista vazia não quebram', () => {
   assert.deepStrictEqual(rr.aplicarGrupos(lista, [[2, 2]]).lista.map(c => c.id), [1, 2], 'id repetido no grupo não se descarta sozinho');
 });
 
+t('legenda: começar por "Segundo…" vira alerta corrigível; Reel sai sem citação', () => {
+  const img0 = Object.assign({}, reel, { formato: 'imagem' });
+  const res = r.travas(img0, Object.assign(base(), { manchete: 'Show caro', legenda: 'Segundo o g1, o show custou R$ 320 mil.' }), c0);
+  assert.ok(res.alertas.some(a => /começa pela fonte/.test(a)));
+  const k = Object.assign(base(), { citacao_tipo: 'parafrase', citacao: 'Na linha de Mises, o Estado gasta.', roteiro: [{ tempo: '0-5', fala: 'Fala um.', tela: 'UM', visual: 'v' }] });
+  r.travas(reel, k, c0);
+  assert.strictEqual(k.citacao_tipo, 'nenhuma'); assert.strictEqual(k.citacaoExibida, '');
+});
 console.log('\n' + n + ' testes passaram.');

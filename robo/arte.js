@@ -7,7 +7,7 @@ const path = require('path');
 
 const DIR_TPL = path.join(__dirname, 'templates');
 const MAX_FATOS = 7;   // 7 fatos + capa + princípio + CTA = 10 páginas, o máximo do carrossel do Instagram
-const BASE = () => fs.readFileSync(path.join(DIR_TPL, 'base.css'), 'utf8');
+const BASE = () => require('./fontes').baseCss();   // fontes embutidas, sem depender do Google Fonts
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // tamanho de fonte que cabe: quanto mais texto, menor a letra (faixas calibradas nos exemplos aprovados)

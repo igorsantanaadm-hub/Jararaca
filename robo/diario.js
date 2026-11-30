@@ -543,7 +543,7 @@ async function revisar(p, c, k, escolherGancho) {
   const opcoes = [k.gancho].concat((k.ganchos_alternativos || []).slice(0, 2));
   const schema = { type: 'OBJECT', properties: {
     problemas: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
-      trecho: { type: 'STRING' }, tipo: { type: 'STRING', enum: ['fato sem apoio', 'imprecisão', 'intenção atribuída', 'acusação velada', 'comparação enganosa', 'vida privada', 'post no ar'] },
+      trecho: { type: 'STRING' }, tipo: { type: 'STRING', enum: ['fato sem apoio', 'imprecisão', 'intenção atribuída', 'acusação velada', 'comparação enganosa', 'vida privada', 'post no ar', 'ortografia'] },
       motivo: { type: 'STRING' }, correcao: { type: 'STRING' } }, required: ['trecho', 'tipo', 'motivo', 'correcao'] } },
     melhor_gancho: { type: 'INTEGER' }, motivo_gancho: { type: 'STRING' }
   }, required: ['problemas', 'melhor_gancho', 'motivo_gancho'] };
@@ -552,7 +552,7 @@ async function revisar(p, c, k, escolherGancho) {
   // O revisor só troca sozinho o que é objetivo (termo errado, acusação, vida privada) e sem número novo.
   // "Fato sem apoio", "intenção atribuída" e "comparação enganosa" ficam como SUGESTÃO: quem decide é o humano
   // (na rodada real, a troca automática apagou a ironia e colocou afirmações novas no lugar).
-  const AUTOMATICO = ['imprecisão', 'acusação velada', 'vida privada', 'post no ar'];
+  const AUTOMATICO = ['imprecisão', 'acusação velada', 'vida privada', 'post no ar', 'ortografia'];
   const numerosOk = new Set(numerosDe(listaFatos(c)));
   const linhas = [];
   for (const x of (r.problemas || []).slice(0, 8)) {
@@ -589,6 +589,7 @@ function textosDoPost(p, k) {
 function travas(p, k, c) {
   const alertas = [];
   if (!String(k.citacao || '').trim()) k.citacao_tipo = 'nenhuma';   // citação vazia = sem citação
+  if (ehReel(p)) k.citacao_tipo = 'nenhuma';                            // Reel: legenda curta, sem citação (análise de 27/11)
   if (p.formato === 'carrossel') fecharCarrossel(k);
   const proibidas = (cfg.palavras_proibidas || []).map(norm).filter(Boolean);
   const campos = { gancho: k.gancho, legenda: k.legenda, CTA: k.cta, story: k.story + ' ' + (k.enquete || []).join(' '), citação: k.citacao_tipo === 'literal' ? '' : k.citacao, flagrante: k.flagrante_ironico };
@@ -598,6 +599,8 @@ function travas(p, k, c) {
   const achadas = [];
   for (const [onde, t] of Object.entries(campos)) for (const w of norm(t).split(' ')) if (proibidas.includes(w)) achadas.push('"' + w + '" (' + onde + ')');
   if (achadas.length) alertas.push('palavra proibida: ' + [...new Set(achadas)].join(', '));
+  // a 1ª linha da legenda é o que aparece no feed: começar por "Segundo o…" desperdiça o gancho (análise de 27/11)
+  if (/^\s*(segundo|de acordo com|conforme)\b/i.test(String(k.legenda || ''))) alertas.push('legenda começa pela fonte ("Segundo…"): a 1ª frase tem de ser o gancho; a fonte vem depois');
   if (palavras(k.gancho) > 10) alertas.push('gancho com ' + palavras(k.gancho) + ' palavras (máx. 10)');
   if (!LINHAS.includes(k.linha)) alertas.push('linha inválida: ' + k.linha);
   if (!String(k.cta || '').trim()) alertas.push('sem CTA');
@@ -783,6 +786,24 @@ async function produzir(p, ordem, pautaId) {
   return { ok: true, msg: msg.join('\n'), k, c, materias, alertas, revisao };
 }
 
+// correção automática das travas (a mesma das pautas diárias), reaproveitada pelos especiais:
+// pede à IA para corrigir SÓ os alertas corrigíveis e fica com a versão nova se ela tiver menos alertas
+async function corrigirTravas(p, c, k) {
+  let { alertas, corpo } = travas(p, k, c);
+  const corrigiveis = alertas.filter(a => !naoCorrigivel(a));
+  if (!corrigiveis.length) return { k, alertas, corpo, nota: '' };
+  try {
+    const novo = await gemini(SISTEMA_TEXTO(),
+      'FORMATO: ' + p.formato + '\nFATOS CHECADOS:\n' + listaFatos(c) + '\n\nCONTEÚDO ATUAL (JSON):\n' + JSON.stringify(semFinal(k)) +
+      '\n\nCORRIJA SOMENTE estes problemas e mantenha todo o resto igual:\n- ' + corrigiveis.join('\n- '), schemaConteudo(p), 0.4, 'Correção', cfg.modelo_texto);
+    const k2 = Object.assign({}, k, novo, { ganchos_alternativos: k.ganchos_alternativos });
+    const r2 = travas(p, k2, c);
+    if (r2.alertas.filter(a => !naoCorrigivel(a)).length < corrigiveis.length)
+      return { k: k2, alertas: r2.alertas, corpo: r2.corpo, nota: '🔧 Corrigido automaticamente: ' + corrigiveis.filter(a => !r2.alertas.includes(a)).join('; ') };
+  } catch (e) { log('  correção automática falhou:', e.message); }
+  return { k, alertas, corpo, nota: '' };
+}
+
 // ------------------------------------------------------------------ 5c. reescrita sob instrução (v2.9)
 // Recebe a pauta já salva em pautas/<id>.json e uma instrução do editor (um dos atalhos abaixo
 // ou uma frase escrita no Telegram) e devolve o texto reescrito, já passado pelas travas.
@@ -898,4 +919,4 @@ if (require.main === module) {
 module.exports = { emPortugues, principal, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
   reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero,
   // usados pelos especiais (robo/especiais.js)
-  listaFatos, gemini, telegram, schemaConteudo, SISTEMA_TEXTO, salvarPauta, botoesPauta, revisar, fmtData, DIR_PAUTAS, numerosDe };
+  listaFatos, gemini, telegram, schemaConteudo, corrigirTravas, SISTEMA_TEXTO, salvarPauta, botoesPauta, revisar, fmtData, DIR_PAUTAS, numerosDe };
