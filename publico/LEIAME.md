@@ -24,7 +24,6 @@ baixado do privado só durante a rodada, e o GitHub mascara os segredos nos logs
 | `TELEGRAM_TOKEN` | o mesmo do Jararaca |
 | `TELEGRAM_CHAT_ID` | o mesmo do Jararaca |
 | `GEMINI_API_KEY` | o mesmo do Jararaca (voz) |
-| `PEXELS_API_KEY` | o mesmo do Jararaca (vídeos de fundo) |
 | `PIXABAY_API_KEY` | o mesmo do Jararaca (vídeos de fundo) |
 
 **3. Os workflows.** No `jararaca-midia`, crie os arquivos (Add file → Create new file), copiando o conteúdo daqui:
