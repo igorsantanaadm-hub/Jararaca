@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-11-30 — Ramo da outra conta juntado; karaokê do reel2 em pausa
+- Juntado no `main` o ramo `ccr-25c14f94-r9qlh3` (fontes embutidas, legenda corrigida, TikTok só vídeo, especiais com correção, `ferramentas/palavras.py`). Sem conflito; 66 testes passando; story conferido com as fontes embutidas.
+- Decisão do Igor: os 10 itens de visual (bote como assinatura, ícones desenhados, gráficos só com fatos, som casado, final em loop, cara própria por formato, capa padronizada, carrossel no mesmo nível…) vão para um **Reel novo em HyperFrames**, se o render couber no GitHub. Por isso o karaokê NÃO será desenhado no `reel2.js`; o alinhador de palavras fica e alimenta o Reel novo.
+- Regra a partir de agora: **uma sessão só mexe no Reel** (duas contas no mesmo arquivo já deram conflito).
+
 ## 2026-11-30 — Fontes embutidas, legenda corrigida, TikTok só vídeo, especiais com correção (em andamento: karaokê)
 - **[motor]** Fontes Anton/Archivo embutidas (`robo/fontes.js`, @fontsource, OFL): a arte e o vídeo não dependem mais do Google Fonts (causa das telas na fonte reserva).
 - Legenda (análise de 27/11): algarismos sempre, 1ª frase é gancho (começar por "Segundo…" vira alerta corrigível), revisor corrige ortografia ("acionheiros"), Reel sem citação. TikTok só com vídeo (foto teve 0 visualização). Especiais com a correção automática das pautas e vídeo longo com mínimo de 750 palavras.
