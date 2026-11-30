@@ -1,0 +1,70 @@
+# Prévia do Reel novo (HyperFrames + GSAP) de uma pauta, com voz, fundos e trilha de verdade.
+# Não publica nada e não mexe na pauta: o vídeo vai para o Telegram (🧪 PRÉVIA) e fica em Artifacts por 7 dias.
+name: Prévia Reel (HyperFrames)
+
+on:
+  workflow_dispatch:
+    inputs:
+      pauta:
+        description: 'ID da pauta de Reel (ex.: J261124-3)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  previa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PAUTA: ${{ github.event.inputs.pauta }}
+    steps:
+      - name: Conferir o pedido
+        run: |
+          if ! [[ "$PAUTA" =~ ^J[0-9]{6}-[0-9]+$ ]]; then echo "::error::ID de pauta inválido"; exit 1; fi
+
+      - name: Baixar o robô (repositório privado)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/Jararaca
+          ref: main
+          token: ${{ secrets.ROBO_PAT }}
+          path: robo
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Guardar o modelo de voz entre as rodadas
+        uses: actions/cache@v4
+        with:
+          path: robo/.kokoro
+          key: kokoro-v1.0
+
+      - name: Instalar dependências
+        working-directory: robo
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Montar a prévia
+        working-directory: robo
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          HYPERFRAMES_SKIP_SKILLS: '1'
+        run: |
+          start=$(date +%s)
+          node robo/reel3.js "$PAUTA"
+          echo "- Prévia de $PAUTA montada em $(( $(date +%s) - start )) s" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: previa-${{ github.event.inputs.pauta }}
+          path: robo/pautas/${{ github.event.inputs.pauta }}-reel/reel.mp4
+          retention-days: 7

@@ -280,4 +280,28 @@ t('vídeo longo: capítulos com horário (1º em 00:00, 3 ou mais, 10 s ou mais 
   assert.ok(/<span>R\$ 6,2 MIL<\/span> POR JUIZ/.test(r2.destacarCapa('R$ 6,2 MIL POR JUIZ')));
   assert.ok(/QUEM <span>PAGOU<\/span>/.test(r2.destacarCapa('QUEM PAGOU')));
 });
+// ---- v11.0: Reel em HyperFrames (só a montagem da cena; render não roda no teste)
+t('reel hyperframes: palavras no tempo, legenda em trechos, gancho, bote e sons casados', () => {
+  const r3 = require('./reel3');
+  const blocos = [
+    { ini: 0, fim: 4, tela: '3%', fala: 'Quanto custa a cobrança de três por cento?', frases: null, segundos: 3.5, final: false },
+    { ini: 4, fim: 8, tela: 'R$ 3 BILHÕES', fala: 'Três bilhões de reais.', frases: null, segundos: 3.5, final: false },
+    { ini: 8, fim: 10, tela: 'Compartilhe', fala: 'Compartilhe.', frases: null, segundos: 1.5, final: true }];
+  const pal = r3.palavrasNoTempo(blocos.filter(b => !b.final), null);
+  assert.strictEqual(pal.length, 12);
+  assert.ok(pal.every((p, i) => i === 0 || p.ini >= pal[i - 1].ini), 'palavras fora de ordem');
+  assert.strictEqual(pal.find(p => p.p === 'Três').ini, 4);   // o 2º bloco começa no 2º bloco
+  const tr = r3.trechosDeLegenda(pal);
+  assert.ok(tr.every(t => t.length <= 3 && new Set(t.map(p => p.bloco)).size === 1), 'trecho grande demais ou atravessando bloco');
+  assert.deepStrictEqual(r3.numeroDe('R$ 1.500 MIL'), { token: '1.500', valor: 1500, casas: 0, milhar: true });
+  const { html, sons } = r3.montarComposicao({ total: 10, blocos, cortes: blocos.map((b, i) => ({ ini: b.ini, dur: b.fim - b.ini, bloco: i })),
+    palavras: pal, fundos: ['assets/fundo-1.mp4'], rodape: 'Fonte: g1', tarja: 'Quanto custa?', gancho: 'A conta <sobra> pra você.', fontesCss: '', logo: 'data:,', audio: 'assets/audio.m4a' });
+  assert.deepStrictEqual(sons.botes, [4, 8]);                 // bote em cada troca de bloco
+  assert.ok(sons.batidas.length >= 3);                        // gancho + telas + cartão final
+  assert.ok(html.includes('&lt;sobra&gt;') && !html.includes('<sobra>'), 'gancho sem escapar');
+  assert.ok(html.includes('data-composition-id="main"') && html.includes("window.__timelines['main']"));
+  assert.ok(html.includes('<video id="f0"') && html.includes('assets/audio.m4a'));
+  assert.ok(!/\{\{|undefined|NaN/.test(html), 'sobrou lacuna, undefined ou NaN na cena');
+});
+
 console.log('\n' + n + ' testes da Fase 3 passaram.');
