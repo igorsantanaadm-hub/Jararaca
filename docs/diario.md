@@ -6,6 +6,10 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-01 — Reel: o CTA fixo apagava a punchline
+- Analisando a prévia da J261124-3: com `cta_fixo`, o robô trocava o ÚLTIMO bloco do roteiro por "Compartilhe". A IA pôs o CTA dela no penúltimo ("Manda pro amigo…") e a punchline no último ("O Estado gasta… quem paga é o cidadão") — a punchline sumia e saíam dois CTAs seguidos. Valia para o estilo atual e o novo.
+- Agora `comCtaFixo` tira os blocos que já são CTA e acrescenta o CTA fixo no fim; a punchline fica.
+
 ## 2026-12-01 — Diário não disparou no agendamento; rodado à mão
 - A cota do GitHub voltou em 1/12 (cliques #312–#314 rodaram de madrugada), mas o "Jararaca Diário" das 6h08 não foi disparado pelo GitHub — nenhuma rodada agendada apareceu. Rodado à mão (#38). Se repetir, vale um segundo horário de segurança no cron (o robô não duplica: os números da pauta seguem os do dia).
 

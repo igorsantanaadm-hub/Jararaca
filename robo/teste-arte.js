@@ -242,6 +242,9 @@ t('CTA fixo: legenda, slide final e fim do Reel viram "Compartilhe"', () => {
     assert.strictEqual(legendaFinal({ legenda: 'Texto.', cta: 'Manda no grupo da família que odeia imposto.' }), 'Texto.\n\nCompartilhe');
     const r = a.comCtaFixo([{ fala: 'A.', tela: 'X' }, { fala: 'Manda no grupo da família.', tela: 'COMPARTILHE AGORA' }]);
     assert.deepStrictEqual(r[1], { fala: 'Compartilhe.', tela: 'Compartilhe' });
+    // CTA da IA no penúltimo e punchline no último (J261124-3): a punchline fica, o CTA da IA sai
+    const r2 = a.comCtaFixo([{ fala: 'Fato.', tela: '3%' }, { fala: 'Manda pro amigo que paga imposto.', tela: 'MANDA PRO AMIGO' }, { fala: 'Quem paga é você.', tela: 'VOCÊ PAGA' }]);
+    assert.deepStrictEqual(r2.map(b => b.tela), ['3%', 'VOCÊ PAGA', 'Compartilhe']);
     const p = base({ formato: 'carrossel' });
     p.conteudo.slides = [1, 2, 3, 4].map(i => ({ titulo: 'Fato ' + i, texto: 'T', visual: 'x' }));
     p.conteudo.cta = 'Manda pro amigo que paga imposto.';

@@ -98,8 +98,14 @@ function destacarValor(texto) {
 function comCtaFixo(roteiro) {
   const { ctaFixo, ctaFalado } = require('./cta');
   if (!ctaFixo() || !roteiro.length) return roteiro;
-  const r = roteiro.map(b => Object.assign({}, b));
-  r[r.length - 1].tela = ctaFixo(); r[r.length - 1].fala = ctaFalado({});
+  // Antes trocava o ÚLTIMO bloco pelo CTA fixo. Mas a IA costuma pôr o CTA dela no penúltimo e a punchline no
+  // último: o robô apagava a punchline e mantinha o CTA da IA — dois CTAs seguidos e sem soco final (J261124-3).
+  // Agora: tira todo bloco que já é CTA e acrescenta o CTA fixo no fim; a punchline fica.
+  const ehCta = b => /\b(manda (pro|pra|para|no|na|pros|pras)\b|compartilh|salva (pra|para|esse|este|o post)|marca (um|o|a|aquele|quem)\b|segue o perfil|me segue)/i
+    .test(String(b.tela || '') + ' ' + String(b.fala || ''));
+  const r = roteiro.filter(b => !ehCta(b)).map(b => Object.assign({}, b));
+  if (!r.length) return [{ fala: ctaFalado({}), tela: ctaFixo() }];
+  r.push({ fala: ctaFalado({}), tela: ctaFixo() });
   return r;
 }
 function montarReel(pauta, foto) {
