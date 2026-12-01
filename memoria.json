@@ -39,9 +39,21 @@
     {
       "t": "C&acirc;mara vota novas regras para big techs (Câmara vota hoje projeto que muda as regras para as big techs no Brasil) Câmara vota regulação das big techs",
       "ts": 1796121031094
+    },
+    {
+      "t": "Transisao na Fazenda discute contensão de gastos (Trabuco começa transição na Fazenda em reunião com Durigan sobre contenção de gastos) Transição Fazenda discute contenção gastos",
+      "ts": 1796124073877
     }
   ],
-  "_barradas": {},
+  "_barradas": {
+    "stf pode restringir imunidade parlamentar ao aceitar denuncia contra v": 1796123998643,
+    "proposta em discussao pode elevar subsidio dos ministros do stf para r": 1796124031729,
+    "gastos com subsidios a combustiveis em 2026 devem superar em quase cin": 1796124097584,
+    "no leilao de baterias o governo reduziu os juros mas nao pra todo mund": 1796124169645,
+    "governo zera pis e cofins do diesel para evitar alta do combustivel": 1796124199899,
+    "governo de pernambuco propoe cobranca de ipva para carros eletricos ac": 1796124230525,
+    "decoracao de natal em sp prefeitura aluga urso cenografico por r 55 mi": 1796124363848
+  },
   "ministro do stf absolve acusado de tentar furtar desodorantes em farma": 1795774299542,
   "stf determina pagamento do piso nacional dos professores": 1795774375786,
   "dino suspende emendas de flavio bolsonaro ao orcamento de 2027": 1795859816312,
@@ -51,5 +63,6 @@
   "lula soma ao menos 34 medidas de alta de tributos desde 2023": 1796034579275,
   "liberdade economica recua no pais com gastos publicos em alta estado d": 1796034669869,
   "conta de agua da sabesp tera reajuste veja valores": 1796120948187,
-  "camara vota hoje projeto que muda as regras para as big techs no brasi": 1796121031094
+  "camara vota hoje projeto que muda as regras para as big techs no brasi": 1796121031094,
+  "trabuco comeca transicao na fazenda em reuniao com durigan sobre conte": 1796124073877
 }
