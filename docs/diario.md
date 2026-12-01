@@ -6,6 +6,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-01 — Diário não disparou no agendamento; rodado à mão
+- A cota do GitHub voltou em 1/12 (cliques #312–#314 rodaram de madrugada), mas o "Jararaca Diário" das 6h08 não foi disparado pelo GitHub — nenhuma rodada agendada apareceu. Rodado à mão (#38). Se repetir, vale um segundo horário de segurança no cron (o robô não duplica: os números da pauta seguem os do dia).
+
 ## 2026-11-30 — Reel novo ligado (`reel_estilo: hyperframes`)
 - 2ª prévia da J261124-3 aprovada pelo Igor: alinhador acertou 19/17/15/1 palavras dos 4 blocos (legenda no tempo exato da fala), 4 fundos do Pixabay, 94 MB → 12,9 MB, render ~2 min, rodada inteira ~7 min — tudo no repositório público, fora da cota.
 - A partir de agora todo Reel aprovado (inclusive os especiais) sai no estilo novo, montado pelo render remoto. O vídeo longo do YouTube continua no reel2 (horizontal). Para voltar: `reel_estilo: dinamico`.
