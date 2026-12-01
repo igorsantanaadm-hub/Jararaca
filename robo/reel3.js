@@ -395,6 +395,12 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
     return { ini, fim: t0, tela: b.tela || '', fala: String(b.fala).trim(), frases: vozes[i].frases, segundos: vozes[i].segundos, final: i === roteiro.length - 1,
       destaques: Array.isArray(b.destaques) ? b.destaques.map(x => String(x || '').trim()).filter(Boolean) : [], busca: String(b.busca || '').trim() }; });
   const total = t0;
+  // ---- revisor (v12.0): conserta antes de montar; nada aqui derruba o vídeo
+  const revisor = require('./revisor');
+  const revisao = [];
+  let gancho = String(k.gancho || '').trim();
+  try { const r = await revisor.revisarTextos(gancho, blocos); gancho = r.gancho; r.feitas.forEach(f => revisao.push('grafia ' + f)); }
+  catch (e) { log('revisor: texto da tela sem revisão (' + e.message + ')'); }
   const cortes = reel2.linhaDoTempo(roteiro, vozes).map(c => ({ ini: c.ini, dur: c.dur, bloco: c.bloco, legenda: c.legenda, primeiro: c.primeiro }));
   const medidas = medirPalavras(vozes, blocos.map(b => b.fala), dir);
   const palavras = palavrasNoTempo(blocos.filter(b => !b.final), medidas && medidas.slice(0, blocos.length - 1));
@@ -411,6 +417,16 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
     achados.forEach(f => usados.add(f.url));
     doBloco.push(achados);
   }
+  let nTroca = 0;
+  const buscarOutro = (b, evitar) => buscarVideos(pauta, path.join(dir, 'fundos-r' + (++nTroca)), 1, { termos: [b.busca || ''].filter(Boolean), evitar });
+  try {
+    revisao.push(...await revisor.revisarFundos(blocos, doBloco, buscarOutro, dir, usados));
+    // os gerais (bloco sem busca própria) também passam pela IA, contra o título da pauta; reprovado sai do rodízio
+    const titulo = { fala: ((pauta.pauta || {}).titulo_curto || '') + '. ' + ((pauta.pauta || {}).noticia || {}).titulo, tela: '' };
+    const lista = [gerais.slice()];
+    (await revisor.revisarFundos([titulo], lista, async () => [], dir, usados)).forEach(f => revisao.push(f.replace('do bloco 1', 'geral')));
+    gerais.splice(0, gerais.length, ...lista[0]);
+  } catch (e) { log('revisor: fundos sem conferência (' + e.message + ')'); }
   const fundos = gerais.concat(...doBloco);
   const nomeDe = new Map();
   fundos.forEach((f, i) => { const n = 'assets/fundo-' + (i + 1) + path.extname(f.arquivo || '.mp4'); fs.copyFileSync(f.arquivo, path.join(proj, n)); nomeDe.set(f, n); });
@@ -425,7 +441,6 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   const creditos = [...new Set(fundos.map(f => f.credito).filter(Boolean))];
   const rodape = arte.rodapeDe(pauta) + (creditos.length ? ' · Vídeos: ' + creditos.slice(0, 2).join(', ') : '');
 
-  const gancho = String(k.gancho || '').trim();
   const { html, sons } = montarComposicao({ total, blocos, cortes, palavras, fundos: nomes, rodape, ganchoFim: fimDoGancho(gancho, palavras),
     tarja: (pauta.pauta && pauta.pauta.tema_manual) || (pauta.especial ? 'Quanto custa?' : 'Jararaca'),
     gancho, fontesCss: require('./fontes').fontesCss(),
@@ -440,25 +455,48 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   const trilha = daBiblioteca ? daBiblioteca.caminho : path.join(dir, 'trilha.wav');
   mixarAudio(vozes, trilha, path.join(dir, 'efeitos.wav'), total, path.join(proj, 'assets', 'audio.m4a'));
 
-  fs.writeFileSync(path.join(proj, 'index.html'), html);
+  let cena = html;
+  fs.writeFileSync(path.join(proj, 'index.html'), cena);
   fs.writeFileSync(path.join(proj, 'hyperframes.json'), JSON.stringify({ paths: { assets: 'assets' }, media: { autoProxy: true } }, null, 2));
-  const bruto = path.join(dir, 'reel-bruto.mp4');
+  try {
+    const r = revisor.encolher(cena, await revisor.medirTextos(proj));
+    if (r.feitas.length) { cena = r.html; fs.writeFileSync(path.join(proj, 'index.html'), cena); revisao.push(...r.feitas); }
+  } catch (e) { log('revisor: textos sem medida (' + e.message + ')'); }
   const saida = path.join(dir, 'reel.mp4');
+  renderizarProjeto(proj, dir, saida, total);
+  try {
+    const v = await revisor.legivel(saida, total, dir);
+    if (!v.legivel) {
+      log('revisor: leitura difícil — ' + v.problemas.join(' | ') + ' — montando de novo com o fundo mais escuro');
+      cena = cena.replace('brightness(.8)', 'brightness(.5)').replace('rgba(12,12,12,.2) 0%', 'rgba(12,12,12,.5) 0%');
+      fs.writeFileSync(path.join(proj, 'index.html'), cena);
+      renderizarProjeto(proj, dir, saida, total);
+      revisao.push('fundo escurecido e vídeo montado de novo (' + (v.problemas[0] || 'leitura difícil') + ')');
+    }
+  } catch (e) { log('revisor: vídeo pronto sem conferência (' + e.message + ')'); }
+  log('revisor: ' + (revisao.length ? revisao.join(' · ') : 'nada a consertar'));
+  const mb = fs.statSync(saida).size / 1048576;
+  log('reel hyperframes pronto: ' + total.toFixed(1) + ' s, ' + mb.toFixed(1) + ' MB');
+  return { arquivo: saida, segundos: total, trechos: cortes.length, estilo: 'hyperframes', voz: narr.motor, revisao,
+    fundos: fundos.map(f => ({ credito: f.credito, pagina: f.pagina || '' })),
+    trilha: daBiblioteca ? daBiblioteca.info : { titulo: 'composta pelo robô', licenca: 'própria' } };
+}
+
+// render + recompressão. O render sai em qualidade máxima (~4 MB/s com fundo em vídeo): 98 MB num Reel de 24 s, e o
+// Telegram só aceita 50. Recomprime como o Reel dinâmico: teto de 5 Mbps (o Instagram recomenda ~5 e recomprime de todo jeito).
+function renderizarProjeto(proj, dir, saida, total) {
+  const bruto = path.join(dir, 'reel-bruto.mp4');
   log('reel hyperframes: renderizando ' + total.toFixed(1) + ' s');
   execFileSync(garantirHyperframes(), ['render', '-o', bruto], { cwd: proj, stdio: 'inherit', timeout: 1800000,
     env: Object.assign({}, process.env, { HYPERFRAMES_SKIP_SKILLS: '1' }), shell: process.platform === 'win32' });
-  // o render sai em qualidade máxima (~4 MB/s com fundo em vídeo): 98 MB num Reel de 24 s, e o Telegram só aceita 50.
-  // Recomprime como o Reel dinâmico: teto de 5 Mbps (o Instagram recomenda ~5 e recomprime de todo jeito).
   ff(['-i', bruto, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-maxrate', '5M', '-bufsize', '10M', '-pix_fmt', 'yuv420p',
     '-c:a', 'copy', '-movflags', '+faststart', saida], 600);
   log('reel hyperframes: ' + (fs.statSync(bruto).size / 1048576).toFixed(0) + ' MB → ' + (fs.statSync(saida).size / 1048576).toFixed(1) + ' MB');
   fs.rmSync(bruto, { force: true });
-  const mb = fs.statSync(saida).size / 1048576;
-  log('reel hyperframes pronto: ' + total.toFixed(1) + ' s, ' + mb.toFixed(1) + ' MB');
-  return { arquivo: saida, segundos: total, trechos: cortes.length, estilo: 'hyperframes', voz: narr.motor,
-    fundos: fundos.map(f => ({ credito: f.credito, pagina: f.pagina || '' })),
-    trilha: daBiblioteca ? daBiblioteca.info : { titulo: 'composta pelo robô', licenca: 'própria' } };
 }
+
+// o que o revisor consertou, numa linha para o Telegram
+const resumoRevisao = r => '🔎 Revisor: ' + (r.revisao && r.revisao.length ? r.revisao.slice(0, 4).join(' · ') + (r.revisao.length > 4 ? ' · +' + (r.revisao.length - 4) : '') : 'nada a consertar');
 
 // prévia sem publicar: gera o vídeo e manda no Telegram (não mexe na pauta)
 async function previa(id) {
@@ -471,7 +509,7 @@ async function previa(id) {
   if (t && chat && fs.statSync(r.arquivo).size < 49 * 1048576) {
     const form = new FormData();
     form.append('chat_id', chat); form.append('supports_streaming', 'true');
-    form.append('caption', '🧪 ' + id + ' · PRÉVIA do Reel novo (HyperFrames) — não publica nada\n🎙️ ' + r.voz + ' · ' + Math.round(r.segundos) + ' s');
+    form.append('caption', ('🧪 ' + id + ' · PRÉVIA do Reel novo (HyperFrames) — não publica nada\n🎙️ ' + r.voz + ' · ' + Math.round(r.segundos) + ' s\n' + resumoRevisao(r)).slice(0, 1000));
     form.append('video', new Blob([fs.readFileSync(r.arquivo)], { type: 'video/mp4' }), 'previa.mp4');
     const j = await (await fetch('https://api.telegram.org/bot' + t + '/sendVideo', { method: 'POST', body: form })).json();
     log('prévia no Telegram: ' + (j.ok ? 'enviada' : j.description));
@@ -480,4 +518,4 @@ async function previa(id) {
 }
 
 if (require.main === module) previa(process.argv[2]).catch(e => { console.error(e); process.exit(1); });
-module.exports = { gerarReelHyperframes, montarComposicao, palavrasNoTempo, trechosDeLegenda, numeroDe, palavraChave, fimDoGancho };
+module.exports = { gerarReelHyperframes, resumoRevisao, montarComposicao, palavrasNoTempo, trechosDeLegenda, numeroDe, palavraChave, fimDoGancho };

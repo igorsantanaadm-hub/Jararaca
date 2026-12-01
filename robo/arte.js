@@ -288,4 +288,4 @@ async function gerarArte(pauta, raiz, varianteForcada) {
   return { variante, arquivos, foto: foto ? { credito: foto.credito, url: foto.url } : null };
 }
 
-module.exports = { comCtaFixo, escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor, montarStory, capaDoPost, gerarStory };
+module.exports = { comCtaFixo, escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor, montarStory, capaDoPost, gerarStory, abrirChrome };

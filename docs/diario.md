@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-01 — Revisor de mídia do Reel, que conserta sozinho (v12.0)
+- `robo/revisor.js`, a pedido do Igor ("já quero com ele resolvendo"). Antes do render: (1) grafia do texto da tela corrigida pela IA — só aceita se não mexe em número nem muda o tamanho mais de 25%; (2) IA de visão olha um quadro de cada fundo (fora do assunto, bandeira/moeda estrangeira, rosto de político, marca, impróprio) e troca por outro clipe da mesma busca, até 2 vezes, senão fica o geral; (3) o Chrome mede cada texto grande e encolhe a letra se passa da borda.
+- Depois do render: a IA olha 6 quadros; leitura difícil → monta de novo com o fundo mais escuro (1 vez).
+- O que foi consertado vai numa linha "🔎 Revisor: …" junto do vídeo no Telegram. Qualquer falha do revisor só é registrada: o vídeo sai do mesmo jeito. Medida de texto testada aqui (420 → 312 px); a parte da IA de visão só roda no GitHub.
+
 ## 2026-12-01 — Prévia com fundo por bloco: fundos certos, destaques presos
 - Prévia #4 (J261124-3): fundos agora combinam (papelada com números no bloco do imposto, prédios/cidade no dos bilhões, mãos pagando no "você paga"), 1 clipe por bloco, 8,9 MB.
 - Problema: a voz às vezes devolve o bloco inteiro como uma "frase" só; escolhendo o destaque pela frase, o 1º ("ALVO DO GOVERNO") ficava 8 s e o 2º nunca aparecia. Agora, se as frases não separam as janelas, os destaques são espalhados pelo bloco na ordem.

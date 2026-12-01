@@ -322,4 +322,23 @@ t('reel hyperframes: palavras no tempo, legenda em trechos, gancho, bote e sons 
   assert.ok(!html.includes("id='n1'") && !/getElementById\('n1'\)/.test(html), 'R$ 3 não devia contar (número pequeno entra batendo)');
 });
 
+// ---- v12.0: revisor de mídia (só as regras; a IA de visão e o Chrome rodam no GitHub)
+t('revisor: corrige grafia sem mexer em número nem reescrever; encolhe a letra na medida do excesso', () => {
+  const rv = require('./revisor');
+  const blocos = [{ tela: 'R$ 3 BILHOES', destaques: ['ACIONHEIROS', 'QUEM PAGA'] }, { tela: '3%', destaques: [] }];
+  const lista = rv.textosDaTela('A conta sobra', blocos);
+  assert.deepStrictEqual(lista.map(x => x.onde), ['gancho', 'tela:0', 'destaque:0:0', 'destaque:0:1', 'tela:1']);
+  const r = rv.aplicarCorrecoes('A conta sobra', blocos, [
+    { onde: 'tela:0', correto: 'R$ 3 BILHÕES' },              // acento: aceita
+    { onde: 'destaque:0:0', correto: 'ACIONISTAS' },          // grafia: aceita
+    { onde: 'tela:1', correto: '5%' },                        // mexeu no número: recusa
+    { onde: 'gancho', correto: 'Um texto totalmente diferente e bem mais comprido' }]);   // reescrita: recusa
+  assert.strictEqual(blocos[0].tela, 'R$ 3 BILHÕES'); assert.strictEqual(blocos[0].destaques[0], 'ACIONISTAS');
+  assert.strictEqual(blocos[1].tela, '3%'); assert.strictEqual(r.gancho, 'A conta sobra'); assert.strictEqual(r.feitas.length, 2);
+  assert.strictEqual(rv.letraQueCabe(420, 1237, 960), 312);
+  assert.strictEqual(rv.letraQueCabe(100, 5000, 960), 60);   // nunca abaixo de 60 px
+  const e = rv.encolher('<div id="t1" style="font-size:420px">X</div>', [{ id: 't1', px: 420, largura: 1237, limite: 960 }]);
+  assert.ok(e.html.includes('font-size:312px') && e.feitas.length === 1);
+});
+
 console.log('\n' + n + ' testes da Fase 3 passaram.');

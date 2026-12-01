@@ -557,7 +557,8 @@ async function videoDaPauta(pauta) {
   const dono = String(segredo('TELEGRAM_CHAT_ID'));
   // a mensagem diz qual voz entrou (🎙️) — se o Gemini falhou e o Kokoro gravou, o motivo vem junto — e qual trilha (🎵)
   const legenda = pauta.id + ' · Reel pronto (' + Math.round(r.segundos) + ' s) — assista antes de publicar'
-    + '\n🎙️ ' + (r.voz || '?') + (r.trilha ? ' · 🎵 ' + r.trilha.titulo : '');
+    + '\n🎙️ ' + (r.voz || '?') + (r.trilha ? ' · 🎵 ' + r.trilha.titulo : '')
+    + (r.revisao ? '\n' + require('./reel3').resumoRevisao(r) : '');
   if (mb < 49) {   // o bot do Telegram só envia até 50 MB
     const form = new FormData();
     form.append('chat_id', dono); form.append('caption', legenda); form.append('supports_streaming', 'true');
