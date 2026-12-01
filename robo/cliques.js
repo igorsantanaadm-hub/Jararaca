@@ -84,7 +84,7 @@ const DEPOIS_DE_FECHADA = ['ca', 'ft', 'ct', 'aj', 'mc', 'ma', 'of', 'ei', 'pb',
 const SLOTS = { a1: { hora: 12, rotulo: '12h' }, a2: { hora: 19, rotulo: '19h' }, a3: { hora: 8, amanha: true, rotulo: 'amanhã 8h' } };
 const AGENDA = (id, agora = new Date(), lista) => ({ inline_keyboard: botoesVagas(id, agora, lista).concat([
   [{ text: '⌨️ Outro dia/horário', callback_data: 'ah|' + id }, { text: '📅 Ver agenda', callback_data: 'vg|' + id }],
-  [{ text: '✖️ Cancelar agendamento', callback_data: 'a0|' + id }],
+  [{ text: '✖️ Tirar da agenda', callback_data: 'a0|' + id }],
   [{ text: '↩️ Voltar', callback_data: 'ca|' + id }]]) });
 
 // partes da hora de Brasília (puro, testável com uma data fixa)
@@ -241,15 +241,29 @@ const naoPronta = p => !aprovada(p) ? 'aprove a pauta primeiro'
 const horaBRde = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 // arte pronta (v9.4): os horários já vêm aqui, sem o passo extra do 🕗 Agendar. Com agendamento marcado,
 // aparece também o ✖️ para desistir. (O 🕗 Agendar das mensagens antigas continua abrindo o submenu.)
-// v12.1: no lugar de "12h / 19h / amanhã 8h" fixos, os próximos horários de costume LIVRES (de vários dias)
-const PRONTA = (id, agendado, agora = new Date(), lista) => ({ inline_keyboard: [
-  [{ text: '📤 Publicar agora', callback_data: 'pb|' + id }]].concat(botoesVagas(id, agora, lista), [
-  [{ text: '⌨️ Outro dia/horário', callback_data: 'ah|' + id }, { text: '📅 Ver agenda', callback_data: 'vg|' + id }],
-  [{ text: '✏️ Ajustar', callback_data: 'aj|' + id }]],
-  agendado ? [[{ text: '✖️ Cancelar agendamento', callback_data: 'a0|' + id }]] : []) });
+// v12.2: pauta já agendada (o Aprovar reserva o horário sozinho) → Trocar horário / Publicar agora / Tirar da agenda.
+// Sem agendamento → os próximos horários de costume LIVRES (de vários dias), como na v12.1.
+const PRONTA = (id, agendado, agora = new Date(), lista) => agendado
+  ? { inline_keyboard: [
+    [{ text: '🔁 Trocar horário', callback_data: 'ag|' + id }, { text: '📤 Publicar agora', callback_data: 'pb|' + id }],
+    [{ text: '✏️ Ajustar', callback_data: 'aj|' + id }, { text: '✖️ Tirar da agenda', callback_data: 'a0|' + id }],
+    [{ text: '📅 Ver agenda', callback_data: 'vg|' + id }]] }
+  : { inline_keyboard: [
+    [{ text: '📤 Publicar agora', callback_data: 'pb|' + id }]].concat(botoesVagas(id, agora, lista), [
+    [{ text: '⌨️ Outro dia/horário', callback_data: 'ah|' + id }, { text: '📅 Ver agenda', callback_data: 'vg|' + id }],
+    [{ text: '✏️ Ajustar', callback_data: 'aj|' + id }]]) };
 // mensagem que acompanha os botões Publicar/Agendar: mostra a legenda exata que vai para o Instagram
-const textoPronta = (id, legenda) => ('📤 ' + id + ' — publicar no Instagram?\n\n✍️ LEGENDA (vai do jeito que está aqui):\n\n'
+const textoPronta = (id, legenda, agendado) => ((agendado
+  ? '🗓 ' + id + ' agendado: ' + diaHoraBR(agendado) + ' — publica sozinho nesse horário.'
+  : '📤 ' + id + ' — publicar no Instagram?') + '\n\n✍️ LEGENDA (vai do jeito que está aqui):\n\n'
   + (String(legenda || '').trim() || '⚠️ legenda vazia — a publicação vai ser recusada')).slice(0, 4000);
+// v12.2: o Aprovar já reserva o próximo horário de costume livre (12h/19h), na ordem dos cliques.
+// Fica de fora o que não vai sozinho para o feed: Reel com trecho real (montado à mão) e vídeo longo do YouTube.
+const reservaSozinha = p => p.formato !== 'reel_trecho' && p.formato !== 'youtube_longo';
+function proximaVaga(agora = new Date(), lista = agendadasNoDisco(), excetoId = null) {
+  const v = horariosProximos(agora, lista, undefined, 30, excetoId).find(x => !x.ocupado);
+  return v ? v.iso : null;
+}
 // a pauta sai sem o slide de CTA? A escolha da pauta vale; sem escolha, vale o config.yml (slide_cta: false)
 const semCta = p => p.sem_cta != null ? !!p.sem_cta : config().slide_cta === false;
 // Reel narrado vira vídeo; o Reel com trecho real depende de você encaixar o trecho, então não é montado aqui
@@ -280,7 +294,13 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
   if (acao === 'ap' && aprovada(pauta) && !pauta.arte && pauta.falhas_arte && pauta.formato !== 'reel_trecho') {
     delete pauta.falhas_arte;
     marca('nova tentativa de arte');
-    return { salvar: true, botoes: 'nenhum', resposta: (ehVideo(pauta) ? 'gerando o vídeo' : 'gerando a arte') + ' de novo…' };
+    // saiu da agenda depois das falhas? reserva de novo (v12.2)
+    if (reservaSozinha(pauta) && !pauta.agendado) {
+      const vaga = proximaVaga(agora, lista || agendadasNoDisco(), pauta.id);
+      if (vaga) { pauta.agendado = vaga; marca('agendado para ' + vaga + ' (reserva automática ao aprovar)'); }
+    }
+    return { salvar: true, botoes: 'nenhum', resposta: (ehVideo(pauta) ? 'gerando o vídeo' : 'gerando a arte') + ' de novo…'
+      + (pauta.agendado ? ' Reservada para ' + rotuloHorario(pauta.agendado, agora) + '.' : '') };
   }
   if (fechada(pauta) && !DEPOIS_DE_FECHADA.includes(acao)) return { resposta: 'já ' + pauta.status.replace(/_/g, ' ') + ' — clique sem efeito' };
   if (pauta.status === 'descartado' && (acao === 'ft' || acao === 'ct')) return { resposta: 'pauta descartada — sem arte para mudar' };
@@ -289,9 +309,19 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
     const comAlertas = (pauta.alertas || []).length > 0;
     pauta.status = comAlertas ? 'aprovado_com_alertas' : 'aprovado';
     marca(pauta.status);
+    // reserva o horário JÁ no clique: duas aprovações seguidas pegam 12h e 19h, nunca o mesmo horário
+    let reserva = '';
+    if (reservaSozinha(pauta) && !pauta.agendado) {
+      const vaga = proximaVaga(agora, lista || agendadasNoDisco(), pauta.id);
+      if (vaga) {
+        pauta.agendado = vaga;
+        marca('agendado para ' + vaga + ' (reserva automática ao aprovar)');
+        reserva = '\n🗓 Reservada para ' + rotuloHorario(vaga, agora) + '. Publica sozinha nesse horário; dá para trocar quando a arte chegar.';
+      }
+    }
     return { salvar: true, botoes: 'nenhum', mensagem: '✅ ' + pauta.id + ' aprovada às ' + hora
-      + (comAlertas ? ' — COM ALERTAS: releia os ⚠️ antes de publicar.' : '.')
-      + (ehVideo(pauta) ? ' O vídeo chega em alguns minutos (voz + montagem).' : ' A arte chega em seguida.') };
+      + (comAlertas ? ' — COM ALERTAS: releia os ⚠️ antes de ir ao ar.' : '.')
+      + (ehVideo(pauta) ? ' O vídeo chega em alguns minutos (voz + montagem).' : ' A arte chega em seguida.') + reserva };
   }
   if (acao === 'de') {
     pauta.status = 'descartado';
@@ -346,7 +376,8 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
     return { pedirInstrucao: true, resposta: 'responda a próxima mensagem com a sua instrução' };
   }
   if (acao === 'aj') return { botoes: 'submenu', resposta: 'escolha o ajuste' };
-  if (acao === 'ca') return { botoes: 'principal', resposta: 'ajuste cancelado' };
+  // Voltar: pauta aprovada com arte volta para os botões de publicar/agenda, não para Aprovar/Descartar
+  if (acao === 'ca') return { botoes: aprovada(pauta) && pauta.arte ? 'pronta' : 'principal', resposta: 'voltei' };
   if (acao === 'gc') {
     const cont = pauta.conteudo || {};
     const fila = (cont.ganchos_alternativos || []).filter(Boolean);
@@ -460,7 +491,7 @@ async function publicarPauta(pauta, agendada) {
     log('publicação falhou (' + falhas + '): ' + e.message);
     await tg('sendMessage', { chat_id: dono, text: '⚠️ ' + pauta.id + ': não consegui publicar (' + String(e.message).slice(0, 220) + ').'
       + (desiste ? '\n\nDesisti depois de 3 tentativas e tirei do agendamento. A pauta continua aprovada: use 📤 Publicar agora quando resolver.' : '\nA pauta continua aprovada — dá para tentar de novo.'),
-      reply_markup: PRONTA(pauta.id) });
+      reply_markup: PRONTA(pauta.id, pauta.agendado) });
   }
 }
 
@@ -537,6 +568,24 @@ async function agendadasVencidas() {
     if (p.agendado && aprovada(p) && p.arte && new Date(p.agendado).getTime() <= agora) {
       log('agendamento vencido: ' + p.id + ' (' + p.agendado + ') — publicando');
       await publicarPauta(p, true);
+    } else if (p.agendado && aprovada(p) && !p.arte && new Date(p.agendado).getTime() <= agora) {
+      // v12.2: chegou a hora e a arte/vídeo não ficou pronto → passa para o próximo horário livre (sem perder a vez).
+      // Se a arte já falhou 3 vezes, sai da agenda (senão pularia de horário em horário para sempre).
+      const dono = String(segredo('TELEGRAM_CHAT_ID'));
+      const antigo = p.agendado;
+      if ((p.falhas_arte || 0) >= 3) {
+        delete p.agendado;
+        p.historico.push({ ts: new Date().toISOString(), acao: 'tirado da agenda: arte falhou 3 vezes' });
+        salvarPauta(p); await avisarAgenda(p.id, null);
+        await tg('sendMessage', { chat_id: dono, text: '⚠️ ' + p.id + ' saiu da agenda de ' + diaHoraBR(antigo) + ': a ' + (ehVideo(p) ? 'montagem do vídeo' : 'arte') + ' falhou 3 vezes. Clique ✅ Aprovar de novo para tentar outra vez.' });
+      } else {
+        const nova = proximaVaga(new Date(), agendadasNoDisco(), p.id);
+        if (nova) { p.agendado = nova; } else delete p.agendado;
+        p.historico.push({ ts: new Date().toISOString(), acao: 'arte atrasada: ' + (nova ? 'remarcado para ' + nova : 'tirado da agenda') });
+        salvarPauta(p); await avisarAgenda(p.id, p.agendado || null);
+        await tg('sendMessage', { chat_id: dono, text: '⏭ ' + p.id + ': a ' + (ehVideo(p) ? 'montagem do vídeo' : 'arte') + ' não ficou pronta para ' + diaHoraBR(antigo)
+          + (nova ? '. Passei para ' + diaHoraBR(nova) + '.' : '. Tirei da agenda.') });
+      }
     }
   }
 }
@@ -588,8 +637,8 @@ async function arteDaPauta(pauta) {
     salvarPauta(pauta);
     await tgFotos(pauta.id + ' · arte pronta (' + variante + ') — confira antes de publicar', arquivos);
     const { legendaFinal } = require('./diario');
-    await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), reply_markup: PRONTA(pauta.id),
-      link_preview_options: { is_disabled: true }, text: textoPronta(pauta.id, legendaFinal(pauta.conteudo || {})) });
+    await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), reply_markup: PRONTA(pauta.id, pauta.agendado),
+      link_preview_options: { is_disabled: true }, text: textoPronta(pauta.id, legendaFinal(pauta.conteudo || {}), pauta.agendado) });
   } catch (e) {
     log('arte falhou: ' + e.message);
     pauta.falhas_arte = (pauta.falhas_arte || 0) + 1;
@@ -656,8 +705,8 @@ async function videoDaPauta(pauta) {
     await tgForm('sendVideo', form);
   } else await tg('sendMessage', { chat_id: dono, text: legenda + '\n⚠️ o vídeo tem ' + mb.toFixed(0) + ' MB, grande demais para o Telegram mostrar.' });
   const { legendaFinal } = require('./diario');
-  await tg('sendMessage', { chat_id: dono, reply_markup: PRONTA(pauta.id), link_preview_options: { is_disabled: true },
-    text: textoPronta(pauta.id, legendaFinal(pauta.conteudo || {})) });
+  await tg('sendMessage', { chat_id: dono, reply_markup: PRONTA(pauta.id, pauta.agendado), link_preview_options: { is_disabled: true },
+    text: textoPronta(pauta.id, legendaFinal(pauta.conteudo || {}), pauta.agendado) });
 }
 
 // manda 1 foto (sendPhoto) ou várias (sendMediaGroup, até 10 por grupo)

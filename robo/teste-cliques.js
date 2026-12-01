@@ -39,7 +39,8 @@ t('aprovar: pendente vira aprovado e tira os botões', () => {
   assert.strictEqual(p.status, 'aprovado');
   assert.ok(r.salvar); assert.strictEqual(r.botoes, 'nenhum');
   assert.ok(/aprovada às 14:32/.test(r.mensagem));
-  assert.strictEqual(p.historico.length, 2);
+  assert.strictEqual(p.historico.length, 3, 'aprovado + reserva automática do horário (v12.2)');
+  assert.ok(p.agendado && /Reservada para/.test(r.mensagem));
 });
 t('aprovar com alertas: vira aprovado_com_alertas e avisa', () => {
   const p = nova({ alertas: ['há fato de FONTE ÚNICA'] });
@@ -152,8 +153,35 @@ t('arte pronta: horários direto na mensagem (sem o passo 🕗 Agendar); ✖️ 
   const { PRONTA } = require('./cliques');
   const cod = k => k.inline_keyboard.flat().map(b => b.callback_data.split('|')[0]);
   assert.deepStrictEqual(cod(PRONTA('J261125-1', null, new Date(), [])), ['pb', 'dt', 'dt', 'dt', 'dt', 'ah', 'vg', 'aj']);
-  assert.deepStrictEqual(cod(PRONTA('J261125-1', '2026-11-25T22:00:00.000Z', new Date(), [])).slice(-1), ['a0']);
+  // v12.2: já agendada → Trocar horário / Publicar agora / Ajustar / Tirar da agenda / Ver agenda
+  assert.deepStrictEqual(cod(PRONTA('J261125-1', '2026-11-25T22:00:00.000Z', new Date(), [])), ['ag', 'pb', 'aj', 'a0', 'vg']);
   assert.ok(PRONTA('J261125-1', null, new Date(), []).inline_keyboard.flat().every(b => /\|J261125-1(\|\d{8})?$/.test(b.callback_data)));
+});
+
+// ---- v12.2: o Aprovar já reserva o horário
+t('aprovar: reserva o próximo 12h/19h livre na ordem dos cliques (duas seguidas = 12h e 19h)', () => {
+  const { aplicarAcao, textoPronta } = require('./cliques');
+  const ter10h = new Date('2026-12-01T13:00:00Z');   // terça 01/12/2026 10:00 em Brasília
+  const pa = { id: 'J261201-1', status: 'pendente', formato: 'carrossel', alertas: [], historico: [] };
+  const pb = { id: 'J261201-2', status: 'pendente', formato: 'reel_narrado', alertas: ['x'], historico: [] };
+  const r1 = aplicarAcao(pa, 'ap', '10:00', ter10h, null, []);
+  assert.strictEqual(pa.agendado, '2026-12-01T15:00:00.000Z'); assert.ok(/Reservada para hoje 12h/.test(r1.mensagem));
+  const lista = [{ id: pa.id, quando: pa.agendado }];
+  aplicarAcao(pb, 'ap', '10:00', ter10h, null, lista);
+  assert.strictEqual(pb.agendado, '2026-12-01T22:00:00.000Z', 'a 2ª aprovação pega as 19h');
+  const pc = { id: 'J261201-3', status: 'pendente', formato: 'imagem', alertas: [], historico: [] };
+  aplicarAcao(pc, 'ap', '10:00', ter10h, null, lista.concat([{ id: pb.id, quando: pb.agendado }]));
+  assert.strictEqual(pc.agendado, '2026-12-02T15:00:00.000Z', 'a 3ª vai para amanhã 12h');
+  // às 15h só sobra o 19h de hoje (regra "a": aproveita o horário)
+  const pd = { id: 'J261201-4', status: 'pendente', formato: 'imagem', alertas: [], historico: [] };
+  aplicarAcao(pd, 'ap', '15:00', new Date('2026-12-01T18:00:00Z'), null, []);
+  assert.strictEqual(pd.agendado, '2026-12-01T22:00:00.000Z');
+  // trecho real e vídeo longo não entram sozinhos; quem já tinha horário mantém
+  const tr = { id: 'J261201-5', status: 'pendente', formato: 'reel_trecho', alertas: [], historico: [] };
+  aplicarAcao(tr, 'ap', '10:00', ter10h, null, []); assert.ok(!tr.agendado);
+  const ja = { id: 'J261201-6', status: 'pendente', formato: 'imagem', alertas: [], historico: [], agendado: '2026-12-05T11:00:00.000Z' };
+  aplicarAcao(ja, 'ap', '10:00', ter10h, null, []); assert.strictEqual(ja.agendado, '2026-12-05T11:00:00.000Z');
+  assert.ok(/^🗓 J261201-1 agendado: /.test(textoPronta('J261201-1', 'leg', pa.agendado)));
 });
 
 // ---- v12.1: agenda dos próximos dias

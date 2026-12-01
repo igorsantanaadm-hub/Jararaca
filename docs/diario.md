@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-01 — Aprovar já agenda (v12.2)
+- Decisão do Igor: todo post aprovado vai para a agenda. O ✅ Aprovar reserva NA HORA DO CLIQUE o próximo 12h/19h livre (duas aprovações seguidas = 12h e 19h; se hoje só sobra 19h, uma vai hoje 19h e a outra amanhã 12h — regra "a"). Fora: reel_trecho e vídeo longo do YouTube.
+- Arte pronta chega como "🗓 agendado: …" com 🔁 Trocar horário · 📤 Publicar agora · ✏️ Ajustar · ✖️ Tirar da agenda · 📅 Ver agenda. Sem agendamento, continuam os botões de horários livres da v12.1.
+- Chegou a hora e a arte/vídeo não ficou pronto: remarca para o próximo horário livre e avisa; com 3 falhas de arte, sai da agenda. ↩️ Voltar em pauta aprovada com arte volta para os botões de publicar (antes voltava para Aprovar/Descartar).
+- Ideia combinada para depois: resumo "📦 Prontas hoje" com 🔄 Inverter a ordem e ➡️ Passar o par para o dia seguinte.
+
 ## 2026-12-01 — Agenda dos próximos dias, gancho na legenda, especiais sem repetir, métricas (v12.1)
 - Telegram: os botões fixos "12h / 19h / amanhã 8h" viraram os 4 próximos horários LIVRES de costume (`horarios_agenda: [12, 19]` no config.yml), de vários dias (callback `dt|ID|AAMMDDHH`). Novo botão 📅 Ver agenda: lista os agendados e os horários livres dos próximos 7 dias; a confirmação do agendamento já traz a agenda. Sem mudar o Worker (só botões).
 - Legenda que abre por "Segundo…" (9 de 12 posts de 24/11 a 01/12): o código põe o gancho na 1ª linha sozinho, sem repetir; o alerta só sobra quando não há gancho.
