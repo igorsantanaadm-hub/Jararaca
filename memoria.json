@@ -1,14 +1,6 @@
 {
   "_temas": [
     {
-      "t": "TCU retira multas de Dilma Rousseff (TCU retira multas de Dilma Rousseff e ex-auxiliares por gestão fiscal de 2014) TCU retira multas de Dilma Rousseff",
-      "ts": 1795688103351
-    },
-    {
-      "t": "Haddad planeja taxação de bilionários fora do governo (Haddad planeja voltar à USP e atuar pela taxação de bilionários fora do governo Lula) Haddad planeja taxação de bilionários fora do governo",
-      "ts": 1795688144356
-    },
-    {
       "t": "STF absolve furto de desodorante em farmácia (Ministro do STF absolve acusado de tentar furtar desodorantes em farmácia de Tubarão) STF absolve acusado de furto",
       "ts": 1795774299542
     },
@@ -39,14 +31,17 @@
     {
       "t": "Liberdade econômica recua com gastos públicos (Liberdade econômica recua no país com gastos públicos em alta. Estado do sul lidera ranking) Liberdade econômica recua com gastos públicos",
       "ts": 1796034669869
+    },
+    {
+      "t": "Sabesp anuncia reajuste na conta de &aacute;gua (Conta de água da Sabesp terá reajuste; veja valores) Sabesp aplica reajuste na conta de água",
+      "ts": 1796120948187
+    },
+    {
+      "t": "C&acirc;mara vota novas regras para big techs (Câmara vota hoje projeto que muda as regras para as big techs no Brasil) Câmara vota regulação das big techs",
+      "ts": 1796121031094
     }
   ],
-  "_barradas": {
-    "governo injeta r 240 bi em credito subsidiado em ano eleitoral e dific": 1796034496876,
-    "sabesp atinge em dois anos volume de investimentos que levou quase sei": 1796034591658
-  },
-  "tcu retira multas de dilma rousseff e ex auxiliares por gestao fiscal ": 1795688103351,
-  "haddad planeja voltar a usp e atuar pela taxacao de bilionarios fora d": 1795688144356,
+  "_barradas": {},
   "ministro do stf absolve acusado de tentar furtar desodorantes em farma": 1795774299542,
   "stf determina pagamento do piso nacional dos professores": 1795774375786,
   "dino suspende emendas de flavio bolsonaro ao orcamento de 2027": 1795859816312,
@@ -54,5 +49,7 @@
   "stf arquiva inquerito das fake news balanco de 7 anos e polemicas": 1795946276817,
   "trama golpista decisao do stf sobre lei da dosimetria pode beneficiar ": 1795946611559,
   "lula soma ao menos 34 medidas de alta de tributos desde 2023": 1796034579275,
-  "liberdade economica recua no pais com gastos publicos em alta estado d": 1796034669869
+  "liberdade economica recua no pais com gastos publicos em alta estado d": 1796034669869,
+  "conta de agua da sabesp tera reajuste veja valores": 1796120948187,
+  "camara vota hoje projeto que muda as regras para as big techs no brasi": 1796121031094
 }

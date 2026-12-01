@@ -1,0 +1,210 @@
+{
+  "id": "J261201-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-01T10:30:36.320Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "C&acirc;mara vota novas regras para big techs",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Câmara vota hoje projeto que muda as regras para as big techs no Brasil",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbEQwZjQ0d25nSUZGa1A4V2YwZ194bFUyNGZ2V044Z2Q3LTA1c18xQk5VWlNELTZkbVJzWUVyWVpkTk1YdlJ4UFpqdTFmanN5cnRNSWVhRmIwS2g2Z3N2ck8yRWVXRjNSakJ3Unl0RWVubmJLbGU0dWNLRnJqYjJ0SlB3TS1pQlVqRURlc1pLb3ZuWEphVlVPRzNpSHRlTjV5UVk5Zk1acjM?oc=5",
+      "data": 1796116730000,
+      "veiculo": "TV Sim Brasil",
+      "chave": "camara vota hoje projeto que muda as regras para as big techs no brasi",
+      "id": 19,
+      "nota": 9,
+      "assunto": "Câmara vota regulação das big techs"
+    },
+    "tema_manual": "Regula&ccedil;&atilde;o"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O PL 4.675 de 2025, que estabelece regras para a regulação econômica das big techs, deve ser votado na Câmara dos Deputados.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "UOL",
+          "Agência Brasil"
+        ]
+      },
+      {
+        "texto": "O relator do projeto é o deputado Aliel Machado (PV-PR) e o presidente da Casa é o deputado Hugo Motta (Republicanos-PB).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "UOL",
+          "Agência Brasil"
+        ]
+      },
+      {
+        "texto": "O projeto prevê a criação de uma superintendência especializada em mercados digitais no âmbito do Cade.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "UOL",
+          "Agência Brasil"
+        ]
+      },
+      {
+        "texto": "Para serem enquadradas no regime especial, as empresas deverão ter faturamento bruto anual superior a R$ 50 bilhões no mundo ou a R$ 5 bilhões no Brasil.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "UOL",
+          "Agência Brasil"
+        ]
+      },
+      {
+        "texto": "A votação estava prevista para esta terça-feira (1º), mas a Câmara suspendeu as atividades em luto pela morte de Eunício Oliveira segundo o UOL [2], enquanto o Poder360 e a Agência Brasil informam a previsão para 1º de dezembro [1][3].",
+        "status": "DIVERGENTE",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "UOL",
+          "Agência Brasil"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "O deputado Nikolas Ferreira (PL-MG) afirmou nas redes sociais que o projeto cria uma autoridade com poderes para interferir no funcionamento das plataformas digitais, e o deputado Gustavo Gayer (PL-GO) disse que a proposta dará ao governo o poder de decidir tudo sobre as redes sociais, conforme matéria do UOL de novembro de 2026 [2].",
+    "lado_b": "O relator Aliel Machado incluiu um trecho no parecer para proibir o Cade de impor obrigações que violem a liberdade de expressão dos usuários e desautorizar o órgão a tratar da moderação de conteúdo, conforme matérias de novembro de 2026 [1][2].",
+    "ato_oficial": "Projeto de Lei 4.675/2025",
+    "consulta_oficial": "PL 4675/2025 Câmara dos Deputados",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Conferir a pauta do plenário da Câmara dos Deputados e o andamento da votação do PL 4.675/2025.",
+    "nao_da_para_afirmar": "Que a votação ocorreu efetivamente na data anunciada, visto que houve suspensão de atividades na Câmara.",
+    "falta": "Registro oficial de votação em plenário.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a tramitação e votação do projeto de lei das big techs na Câmara dos Deputados está confirmado por múltiplas fontes jornalísticas.",
+    "ajustes": []
+  },
+  "alertas": [
+    "há número DIVERGENTE entre veículos: confira se o texto não usa a versão em disputa"
+  ],
+  "revisao": [
+    "⚠️ revisar [intenção atribuída] \"O plano é sempre o mesmo: criar o xerife para depois mandar na sua tela.\" — sugestão: \"Mais uma taxa e mais um cabide de emprego para o Estado controlar tudo.\" — Atribui intenção oculta de mandar na tela ao ato de criar a regulação.",
+    "🪝 gancho trocado pela opção mais forte — A opção 1 é forte, direta e traz um deboche imediato sobre o controle burocrático sem violar as regras."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "poder360.com.br",
+      "titulo": "Câmara deve votar projeto de regulação das big techs em 1º de dezembro",
+      "url": "https://www.poder360.com.br/poder-congresso/camara-deve-votar-projeto-de-regulacao-das-big-techs-em-1o-de-dezembro",
+      "data": "Tue, 24 Nov 2026 23:47:36 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "noticias.uol.com.br",
+      "titulo": "Câmara deve votar PL das big techs; entenda o que está em jogo",
+      "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/01/entenda-pl-das-big-techs.ghtm",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Projeto de regulação das big techs será votado na próxima semana | Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-11/projeto-de-regulacao-das-big-techs-sera-votado-na-proxima-semana",
+      "data": "Tue, 24 Nov 2026 23:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "libertário",
+    "linha_motivo": "Foca na defesa intransigente contra a intromissão do Estado na economia e na livre escolha.",
+    "principio": "Regulação substitui a escolha do consumidor pelo decreto do burocrata e gera cartéis.",
+    "divergencia": "Liberais divergem sobre o papel de órgãos antitruste na restrição de grandes empresas.",
+    "contra": "A regulação pode ser pontual para garantir a concorrência.",
+    "rebatida": "Toda intervenção pede outra para corrigir a anterior.",
+    "evitar": "Propor agências reguladoras mais eficientes.",
+    "incoerencia_tipo": "discurso x prática",
+    "gancho": "A burocracia quer controlar a sua tela.",
+    "ganchos_alternativos": [
+      "O Estado quer decidir o que você vê.",
+      "Mais uma canetada para calar o mercado."
+    ],
+    "legenda": "A Câmara discute o Projeto de Lei 4.675 de 2025 para criar regras e uma superintendência no Cade voltada para empresas com faturamento bruto anual superior a R$ 50 bilhões no mundo ou a R$ 5 bilhões no Brasil, segundo o UOL e o Poder360. Enquanto o relator Aliel Machado incluiu um trecho para proibir o Cade de interferir na moderação de conteúdo, deputados apontam que o texto amplia o poder estatal sobre as plataformas digitais, conforme o UOL. O plano é sempre o mesmo: criar o xerife para depois mandar na sua tela.",
+    "cta": "Manda no grupo de quem acha que o Estado entende de tecnologia.",
+    "story": "Você confia no governo para regular as redes sociais?",
+    "enquete": [
+      "Sim, precisa de regra",
+      "Não, é censura disfarçada"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post alinhado à doutrina e com dados corretos conforme os fatos checados.",
+    "slides": [
+      {
+        "titulo": "O xerife digital vem aí",
+        "texto": "A Câmara vota o Projeto de Lei 4.675 de 2025 para criar novas regras econômicas para as plataformas digitais.",
+        "visual": "Ícone de celular com grades e cifrões."
+      },
+      {
+        "titulo": "Quem paga o pato?",
+        "texto": "O alvo são empresas com faturamento bruto anual superior a R$ 50 bilhões no mundo ou a R$ 5 bilhões no Brasil, segundo o UOL e o Poder360.",
+        "visual": "Gráfico em barras destacando os valores bilionários."
+      },
+      {
+        "titulo": "O novo superpoder",
+        "texto": "O texto prevê a criação de uma superintendência especializada em mercados digitais no âmbito do Cade, segundo o UOL e o Poder360.",
+        "visual": "Prédio do governo com lupa e algemas."
+      },
+      {
+        "titulo": "A ilusão do controle",
+        "texto": "Enquanto o relator Aliel Machado diz que o Cade não vai tratar de moderação, deputados apontam o risco de intervenção estatal, segundo o UOL.",
+        "visual": "Burocrata com carimbo de censura."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "flagrante_factual": "O relator Aliel Machado incluiu salvaguardas no parecer, mas parlamentares apontam que a criação da superintendência no Cade amplia o poder de interferência do Estado nas plataformas, segundo o UOL.",
+    "flagrante_ironico": "Prometem que o fiscal do Estado só vai olhar os números, mas a caneta nunca para na economia.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      536,
+      537
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-01T10:30:36.320Z",
+      "acao": "criado"
+    }
+  ]
+}

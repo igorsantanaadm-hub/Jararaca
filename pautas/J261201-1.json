@@ -1,0 +1,173 @@
+{
+  "id": "J261201-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-01T10:29:10.186Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Sabesp anuncia reajuste na conta de &aacute;gua",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Conta de água da Sabesp terá reajuste; veja valores",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSl83RTk2OUdUdjF6bkowOEFURENVVzR1YWpfX2ZjQmJMYXZTTGk3OHdxYzZYQ1R1dnFaUllhTXRaWlJuZHZ6TFpDYXBVai1QOVVWMHhMeVZheGwtTXpsZ05vZXI4dk94QURrNnNuQ3lJSGlxVkUzSXdyOENpZF8yUjB2cGlCVHZibEkxSlhTcEpJczZaYnZ3WmNB0gGfAUFVX3lxTE45cTB4OXh5bVhpcWlGS2VnakFxT1BON3h1NHZkMTBFNUhJaVphZ044alFWTzBFZDJTeHFGM0JoN3d3NFB1TlM0RnRmQUI5VnppNTc2cm8tVVNiZEVLYVYxamN2MWpjYlNrczV4cDJha1ZfZkQtdXFETG5SU1ZsV0w2UnVqcjE4dnBTMWFYNGpzRlZXYWozLXdHREFCT2dwTQ?oc=5",
+      "data": 1796117460000,
+      "veiculo": "Estadão",
+      "chave": "conta de agua da sabesp tera reajuste veja valores",
+      "id": 16,
+      "nota": 9,
+      "assunto": "Sabesp aplica reajuste na conta de água"
+    },
+    "tema_manual": "Regula&ccedil;&atilde;o"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A conta de água e esgoto da Sabesp terá um reajuste de 6,2% para os consumidores dos 376 municípios atendidos no Estado de São Paulo, anunciado pela Agência Reguladora de Serviços Públicos do Estado de São Paulo (Arsesp) no Diário Oficial do Estado.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "Estadão",
+          "UOL"
+        ]
+      },
+      {
+        "texto": "O governo de São Paulo prevê um subsídio de R$ 4 bilhões por meio do Fundo de Apoio à Universalização do Saneamento no Estado (Fausp) para amortecer o reajuste tarifário.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "Estadão",
+          "UOL"
+        ]
+      },
+      {
+        "texto": "Sem o mecanismo de subsídio do Fausp, a conta de água seria 17,24% mais cara segundo o governo estadual [1], ou 20,84% segundo a Arsesp [3].",
+        "status": "DIVERGENTE",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "Estadão",
+          "UOL"
+        ]
+      },
+      {
+        "texto": "A Sabesp foi privatizada em julho de 2024.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Estadão",
+          "UOL",
+          "neofeed.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Resolução de reajuste tarifário da Sabesp, Arsesp, publicada no Diário Oficial do Estado em 1º de dezembro de 2026",
+    "consulta_oficial": "resolução reajuste tarifa Sabesp Arsesp Diário Oficial 01/12/2026",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "Conferir o Diário Oficial do Estado de São Paulo para confirmar os detalhes finais da publicação da Arsesp.",
+    "nao_da_para_afirmar": "Que o reajuste terá impacto imediato em todas as categorias de consumidores sem exceção.",
+    "falta": "Cópia da resolução completa publicada no Diário Oficial do Estado.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre o reajuste da tarifa da Sabesp e o subsídio do governo estadual está confirmado por fontes oficiais e jornalísticas.",
+    "ajustes": []
+  },
+  "alertas": [
+    "há número DIVERGENTE entre veículos: confira se o texto não usa a versão em disputa"
+  ],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"O decreto decide.\" → \"A agência decide.\" — O ato oficial correto é uma resolução da Arsesp, não um decreto.",
+    "✏️ corrigido [imprecisão] \"Água mais cara por decreto\" → \"Água mais cara por resolução\" — O reajuste foi autorizado por resolução da agência reguladora, não por decreto.",
+    "🪝 gancho trocado pela opção mais forte — Mostra de forma direta e irônica que a decisão vem de cima e o custo sobra para o cidadão."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "estadao.com.br",
+      "titulo": "Conta de água da Sabesp terá reajuste; veja valores - Estadão",
+      "url": "https://www.estadao.com.br/amp/sao-paulo/conta-de-agua-da-sabesp-tera-reajuste-em-sp-veja-valores",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "neofeed.com.br",
+      "titulo": "Regulador valida R$ 97,8 bilhões em obras da Sabesp e reduz incertezas sobre aumento da conta de água - NeoFeed",
+      "url": "https://neofeed.com.br/negocios/regulador-valida-r-978-bilhoes-em-obras-da-sabesp-e-reduz-incertezas-sobre-aumento-da-conta-de-agua",
+      "data": "Fri, 27 Nov 2026 16:42:58 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "c-level.folha.uol.com.br",
+      "titulo": "Tarifa da Sabesp vai subir 6,2%; fundo injetou R$ 4 bi - 01/12/2026 - Infraestrutura  - C-Level Folha",
+      "url": "https://c-level.folha.uol.com.br/infraestrutura/2026/12/tarifa-da-sabesp-subira-62-em-2027-fundo-do-governo-de-sp-injetou-r-4-bi-para-amortecer-reajuste.shtml",
+      "data": "Tue, 01 Dec 2026 06:38:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "brasildefato.com.br",
+      "titulo": "‘Nós sabíamos que isso aconteceria’: surto de diarreia em SP expõe preço da privatização da Sabesp",
+      "url": "https://www.brasildefato.com.br/2026/11/25/nos-sabiamos-que-isso-aconteceria-surto-de-diarreia-em-sp-expoe-preco-da-privatizacao-da-sabesp",
+      "data": "Thu, 26 Nov 2026 00:32:29 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na crítica à regulação estatal e aos monopólios blindados por agências do governo.",
+    "principio": "Regulação substitui a escolha do consumidor pelo decreto do burocrata e gera privilégios tarifários.",
+    "divergencia": "Liberais divergem sobre o grau de autonomia de agências reguladoras em mercados recentemente desestatizados.",
+    "contra": "A regulação tarifária e os subsídios protegem o consumidor de aumentos abusivos.",
+    "rebatida": "A intervenção estatal via agência e subsídio apenas oculta o custo real e distorce a economia.",
+    "evitar": "Propor agências reguladoras mais eficientes ou tabelamentos alternativos.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A agência decide, você paga a conta.",
+    "ganchos_alternativos": [
+      "A conta sobe. O decreto decide.",
+      "O imposto que sai pela torneira."
+    ],
+    "legenda": "A agência decide e a fatura do cidadão só faz subir. Segundo o Estadão e o UOL, a Agência Reguladora de Serviços Públicos do Estado de São Paulo publicou no Diário Oficial do Estado o reajuste de 6,2% na conta de água e esgoto da Sabesp para 376 municípios. O governo estadual prevê um subsídio de R$ 4 bilhões via Fausp para amortecer a tarifa. Quando a burocracia define o preço, o cidadão descobre que a fatura nunca diminui de verdade.",
+    "cta": "Manda pro amigo que vai pagar mais caro na conta de água.",
+    "story": "Você acha que agência reguladora protege o consumidor ou garante o cartel?",
+    "enquete": [
+      "Protege",
+      "Garante o cartel"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Todos os dados conferidos, tom e formato corretos.",
+    "manchete": "Água mais cara por resolução",
+    "nota_visual": "Fundo preto com textura, tarjas em amarelo #FEC901 com texto preto, exibindo o número 6,2% em destaque na fonte Anton e o logotipo @jararacacorp no topo.",
+    "aviso_angulo": "",
+    "subtitulo": "Arsesp autoriza reajuste de 6,2% na Sabesp",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      534,
+      535
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-01T10:29:10.186Z",
+      "acao": "criado"
+    }
+  ]
+}
