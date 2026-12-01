@@ -160,9 +160,15 @@ function montarComposicao(d) {
     const frases = (b.frases && b.frases.length ? b.frases : [{ ini: 0, fim: b.segundos || (b.fim - b.ini) }]);
     const fraseEm = t => { const r = t - b.ini; const j = frases.findIndex(f => r >= f.ini - 0.05 && r < f.fim); return j < 0 ? frases.length - 1 : j; };
     const janelas = [];
-    for (let t = entra + 2.0; t < b.fim - 1.0; t += JANELA) {
+    const inicios = [];
+    for (let t = entra + 2.0; t < b.fim - 1.0; t += JANELA) inicios.push(t);
+    const D = (b.destaques || []).length;
+    for (const [k, t] of inicios.entries()) {
       const fim = Math.min(t + JANELA, b.fim - 0.1);
-      const daIA = (b.destaques || [])[fraseEm(t + 0.3)];
+      // os destaques da IA são espalhados pelo bloco, na ordem: a voz às vezes junta o bloco inteiro numa "frase" só,
+      // e escolher pela frase deixava o 1º destaque 8 s na tela (prévia de 01/12)
+      const porFrase = frases.length >= D ? fraseEm(t + 0.3) : -1;
+      const daIA = D ? b.destaques[porFrase >= 0 && new Set(inicios.map(x => fraseEm(x + 0.3))).size > 1 ? Math.min(D - 1, porFrase) : Math.min(D - 1, Math.floor(k * D / inicios.length))] : '';
       const chave = String(daIA || palavraChave(ditas.filter(p => p.ini >= t - 0.2 && p.ini < fim).map(p => p.p).join(' '))).toUpperCase().trim();
       if (!chave || (b.tela && String(b.tela).toUpperCase() === chave)) continue;
       const ult = janelas[janelas.length - 1];

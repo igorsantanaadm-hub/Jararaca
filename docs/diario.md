@@ -6,6 +6,10 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-01 — Prévia com fundo por bloco: fundos certos, destaques presos
+- Prévia #4 (J261124-3): fundos agora combinam (papelada com números no bloco do imposto, prédios/cidade no dos bilhões, mãos pagando no "você paga"), 1 clipe por bloco, 8,9 MB.
+- Problema: a voz às vezes devolve o bloco inteiro como uma "frase" só; escolhendo o destaque pela frase, o 1º ("ALVO DO GOVERNO") ficava 8 s e o 2º nunca aparecia. Agora, se as frases não separam as janelas, os destaques são espalhados pelo bloco na ordem.
+
 ## 2026-12-01 — Reel: destaques e fundo escritos pela IA, sem buraco no fim do bloco (v11.1)
 - Roteiro ganha, por bloco, `destaques` (1 por frase, 1–3 palavras para o marca-texto) e `busca` (vídeo de fundo em inglês, concreto e filmável). O Reel usa o destaque da frase que está sendo dita; sem ele, a regra das palavras do fim.
 - Fundo por bloco: cada bloco busca os seus clipes pela `busca` (até 2, sem repetir clipe), ordenados por quanto as tags casam com o termo; sem achado, os clipes gerais da pauta. Na 2ª prévia, o "3% sobre a receita das empresas" saiu com um sofá.
