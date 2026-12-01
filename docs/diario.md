@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-01 — Reel novo: 8 ajustes depois de analisar a prévia
+- Imagem nova a cada ~2,5 s: a tela do bloco sobe e encolhe, e a palavra-chave do trecho falado (2–4 palavras do fim, ex.: "É SEMPRE O CIDADÃO") entra no centro com marca-texto amarelo. Antes o "3%" ficava 8 s parado.
+- Gancho fica até a voz terminar de dizê-lo (horário da última palavra dele), mínimo 1,6 s; prompts do Reel e dos especiais pedem a fala do bloco 1 abrindo com o gancho e NÃO escrever bloco de CTA (o robô põe o cartão final).
+- Fundo mais claro (brilho .55 → .8, véu mais leve no centro); o bote agora é uma jararaca desenhada (SVG, boca aberta e presas) sobre a faixa amarela — o logo preto virava uma mancha; número no centro; número < 10 entra batendo sem contar; sem o sublinhado; legenda sem palavras "fantasma".
+- Conferido em render local (sem voz/fundo reais). Falta a prévia no GitHub.
+
 ## 2026-12-01 — Reel: o CTA fixo apagava a punchline
 - Analisando a prévia da J261124-3: com `cta_fixo`, o robô trocava o ÚLTIMO bloco do roteiro por "Compartilhe". A IA pôs o CTA dela no penúltimo ("Manda pro amigo…") e a punchline no último ("O Estado gasta… quem paga é o cidadão") — a punchline sumia e saíam dois CTAs seguidos. Valia para o estilo atual e o novo.
 - Agora `comCtaFixo` tira os blocos que já são CTA e acrescenta o CTA fixo no fim; a punchline fica.

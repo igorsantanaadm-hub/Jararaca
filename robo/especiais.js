@@ -21,7 +21,7 @@ const TIPOS = {
     instrucao: 'ESPECIAL "EXPLICA EM 30 S" — explique UM tema da semana para quem não acompanhou. Neste especial, deixe de lado o tom '
       + 'combativo e a ironia: tom didático, direto e sem opinião. Diga o que foi decidido, quem decidiu, o que muda para o cidadão '
       + 'e o que ainda falta acontecer. 4 a 5 blocos, 60 a 100 palavras de fala no total. Primeiro bloco: a pergunta que o vídeo '
-      + 'responde (tela curta, ex.: "O QUE MUDA NO IR?"). Último bloco: o CTA. Escolha o tema mais fácil de explicar e mais útil para '
+      + 'responde (tela curta, ex.: "O QUE MUDA NO IR?"). NÃO escreva bloco de CTA (o robô acrescenta o cartão final). Escolha o tema mais fácil de explicar e mais útil para '
       + 'o leitor e informe o ID dele em "fonte_id".'
   },
   quanto_custa: {
@@ -30,7 +30,7 @@ const TIPOS = {
       + 'que mais choque quem paga a conta e informe o ID da pauta em "fonte_id". 3 blocos, 25 a 50 palavras de fala no total: '
       + '(1) tela = o valor em algarismos, exatamente como nos fatos (ex.: "R$ 6,2 MIL"), fala = o valor por extenso e o que ele paga; '
       + '(2) tela = quem paga ou o que significa, fala = uma comparação simples SÓ com dados dos fatos, com a ironia de sempre; '
-      + '(3) o CTA. O gancho é a pergunta "Quanto custa…?" com o assunto.'
+      + '(3) a punchline: quem paga a conta, em uma frase. NÃO escreva bloco de CTA (o robô acrescenta o cartão final). O gancho é a pergunta "Quanto custa…?" com o assunto, e a fala do bloco 1 começa com ele.'
   },
   youtube: {
     nome: 'Jararaca no YouTube', emoji: '▶️', publicar: 'domingo (só no YouTube)', temas: 5, escolhe: 5, formato: 'youtube_longo', duracao: [240, 660],
@@ -49,7 +49,7 @@ const TIPOS = {
     instrucao: 'ESPECIAL "O BOTE DA SEMANA" — o resumo da semana em 60 a 90 segundos (150 a 230 palavras de fala) com os temas '
       + 'abaixo, NA ORDEM dada. 1º bloco: o gancho da semana (o que une os temas, ex.: quem pagou a conta). Depois, 1 ou 2 blocos por '
       + 'tema, cada um abrindo com o fato ou número mais forte na tela. Penúltimo bloco: uma frase que costure a semana com o '
-      + 'princípio liberal (sem jargão). Último bloco: o CTA. Use fonte_id = o ID do 1º tema.'
+      + 'princípio liberal (sem jargão), que é o último bloco. NÃO escreva bloco de CTA (o robô acrescenta o cartão final). Use fonte_id = o ID do 1º tema.'
   }
 };
 // dia da semana (Brasília) em que cada especial é preparado: domingo=0 … sábado=6

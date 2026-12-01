@@ -43,6 +43,15 @@ function palavrasNoTempo(blocos, medidas) {
   return out;
 }
 
+// a fala abre com o gancho? Então ele fica na tela até a voz terminar de dizê-lo (horário da última palavra dele)
+const semAcento = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+function fimDoGancho(gancho, palavras) {
+  const g = semAcento(gancho).split(' ').filter(Boolean);
+  if (!g.length || !palavras || palavras.length < g.length) return null;
+  const abertura = palavras.slice(0, g.length).map(p => semAcento(p.p)).join(' ');
+  return abertura === g.join(' ') ? +(palavras[g.length - 1].fim + 0.15).toFixed(2) : null;
+}
+
 // trechos da legenda: até 3 palavras / 16 letras; quebra em pontuação e nunca atravessa bloco
 function trechosDeLegenda(palavras) {
   const trechos = []; let atual = [];
@@ -63,10 +72,28 @@ function numeroDe(tela) {
   if (!m) return null;
   return { token: m[0], valor: Number(m[1].replace(/\./g, '') + (m[2] ? '.' + m[2].slice(1) : '')), casas: m[2] ? m[2].length - 1 : 0, milhar: /\./.test(m[1]) };
 }
-const pxTela = t => { const n = String(t || '').length; return n <= 4 ? 420 : n <= 8 ? 300 : n <= 14 ? 200 : n <= 22 ? 150 : 120; };
+// palavra-chave de uma frase (2 palavras de conteúdo, as do fim: em português o peso fica no fim da frase)
+const VAZIAS = new Set('a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo pelas pelos para pra pro com sem que se e ou mas mais menos muito muita sua seu suas seus dele dela isso esse essa este esta aquele aquela ao aos à às é são foi ser ter tem vai vão já não sim também quando como onde quem qual cada toda todo todos todas sobre entre até depois antes agora sempre nunca ainda só lá aqui você vocês ele ela eles elas nós eu me te lhe nossa nosso'.split(' '));
+function palavraChave(frase) {
+  const ws = String(frase || '').replace(/[“”"«»()]/g, '').split(/\s+/).map(w => w.replace(/[.,;:!?]+$/, '')).filter(Boolean);
+  const idx = ws.map((w, i) => (w.length >= 4 && !VAZIAS.has(w.toLowerCase()) ? i : -1)).filter(i => i >= 0);
+  if (!idx.length) return '';
+  // da penúltima palavra de conteúdo até o fim, mantendo as miudinhas do meio ("CIDADÃO NA PONTA"); no máximo 4
+  return ws.slice(idx.length > 1 ? idx[idx.length - 2] : idx[0], idx[idx.length - 1] + 1).slice(-4).join(' ').toUpperCase();
+}
+const pxTela = t => { const n = String(t || '').length; return n <= 4 ? 400 : n <= 8 ? 290 : n <= 14 ? 200 : n <= 22 ? 150 : 120; };
+const pxChave = t => { const n = String(t || '').length; return n <= 10 ? 150 : n <= 16 ? 124 : n <= 24 ? 104 : 88; };
 const pxGancho = t => { const n = String(t || '').length; return n <= 24 ? 150 : n <= 40 ? 124 : 104; };
 // palavras que acendem em amarelo na legenda: números, "você" e as que também estão na tela
 const destaque = (p, tela) => { const w = p.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); return /\d/.test(w) || /^(voc[eê]|seu|sua)$/.test(w) || (w.length > 3 && String(tela || '').toLowerCase().includes(w)); };
+
+// a jararaca do bote, desenhada (preta sobre a faixa amarela): corpo em S, cabeça de boca aberta e presas
+const COBRA = '<svg id="cobra" viewBox="0 0 760 500" xmlns="http://www.w3.org/2000/svg">'
+  + '<path d="M10 430 C 140 430, 150 300, 280 300 S 430 410, 500 300" fill="none" stroke="#0C0C0C" stroke-width="58" stroke-linecap="round"/>'
+  + '<path d="M470 268 L700 150 L735 196 L540 300 Z" fill="#0C0C0C"/>'
+  + '<path d="M478 322 L705 380 L688 420 L520 352 Z" fill="#0C0C0C"/>'
+  + '<path d="M668 176 L690 236 L650 196 Z M676 388 L660 330 L694 372 Z" fill="#fff"/>'
+  + '<circle cx="585" cy="232" r="15" fill="#FEC901"/><circle cx="589" cy="230" r="6" fill="#0C0C0C"/></svg>';
 
 // textura de granulação (ruído de filme) como imagem: SVG com feTurbulence, sem arquivo externo
 const GRAO = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>');
@@ -78,7 +105,8 @@ function montarComposicao(d) {
   const T = +d.total.toFixed(3);
   const blocos = d.blocos;
   const botes = blocos.slice(1).map(b => b.ini);              // a cobra dá o bote em cada troca de bloco
-  const FIM_GANCHO = d.gancho ? 1.15 : 0;
+  // o gancho fica até a voz terminar de dizê-lo (quando a fala abre com ele) ou ~1,9 s: dá tempo de ler
+  const FIM_GANCHO = d.gancho ? Math.max(1.6, d.ganchoFim || 1.9) : 0;
   const batidas = [];
   const js = [];
   const at = (s, code) => js.push(code.replace(/@/g, f2(s)));
@@ -103,22 +131,48 @@ function montarComposicao(d) {
     if (b.final) return;
     const n = numeroDe(b.tela);
     const txt = esc(b.tela).replace(n ? esc(n.token) : '\u0000', `<span class="am"><span id="n${i}">${n ? esc(n.token) : ''}</span></span>`);
-    telasHtml += `<div class="cena" id="c${i}"><div class="tela" id="t${i}" style="font-size:${pxTela(b.tela)}px">${txt}</div><div class="risco" id="r${i}"></div></div>`;
+    telasHtml += `<div class="cena" id="c${i}"><div class="tw" id="w${i}"><div class="tela" id="t${i}" style="font-size:${pxTela(b.tela)}px">${txt}</div></div></div>`;
     const entra = i === 0 ? Math.max(b.ini, FIM_GANCHO) : b.ini + 0.05;
     batidas.push(entra + 0.12);
     at(entra, `tl.set('#c${i}', {visibility:'visible'}, @);`);
     at(entra, `tl.fromTo('#t${i}', {scale:2.6, rotation:-6, opacity:0}, {scale:1, rotation:0, opacity:1, duration:.42, ease:'expo.out'}, @);`);
     at(entra + 0.3, `tl.to('#root', {keyframes:{x:[0,-16,12,-7,3,0]}, duration:.28}, @);`);
-    if (n) {
+    // número pequeno (3%, R$ 3 bi) entra batendo já no valor: contar 1, 2, 3 não impressiona e confunde
+    if (n && n.valor >= 10) {
       const fmt = `v.toLocaleString('pt-BR',{minimumFractionDigits:${n.casas},maximumFractionDigits:${n.casas},useGrouping:${n.milhar}})`;
       at(entra, `(()=>{const o={v:0};tl.to(o,{v:${n.valor},duration:.7,ease:'power2.out',onUpdate:()=>{const v=o.v;document.getElementById('n${i}').textContent=${fmt};}}, @);})();`);
     }
-    at(entra + 0.45, `tl.fromTo('#r${i}', {width:0}, {width:${Math.min(820, 120 + String(b.tela).length * 38)}, duration:.32, ease:'power3.out'}, @);`);
     at(entra + 0.5, `tl.to('#t${i}', {scale:1.07, duration:${f2(Math.max(0.5, b.fim - entra - 0.5))}, ease:'none'}, @);`);
     at(b.fim, `tl.set('#c${i}', {visibility:'hidden'}, @);`);
   });
-  // pulso na tela a cada frase nova dentro do bloco (o olho percebe a troca junto com o fundo)
-  d.cortes.forEach(c => { if (c.ini > 0.2 && !blocos[c.bloco].final && !blocos.some(b => Math.abs(b.ini - c.ini) < 0.05)) at(c.ini, `tl.fromTo('#t${c.bloco}', {y:-14}, {y:0, duration:.25, ease:'back.out(3)', immediateRender:false}, @);`); });
+  // ---- uma imagem nova a cada ~2,5 s: a tela do bloco sobe e encolhe, e a palavra-chave do trecho entra no centro
+  // com marca-texto amarelo (a tela parada por 8 s era o maior motivo de abandono)
+  let chavesHtml = '';
+  // janelas de ~2,6 s dentro de cada bloco, a partir de ~2 s depois que a tela entrou: cada janela mostra a
+  // palavra-chave do que a voz diz nela (frase longa de 7 s também ganha imagem nova, não só a troca de frase)
+  const JANELA = 2.6;
+  let nk = 0;
+  blocos.forEach((b, bi) => {
+    if (b.final) return;
+    const ditas = d.palavras.filter(p => p.bloco === bi);
+    const entra = bi === 0 ? Math.max(b.ini, FIM_GANCHO) : b.ini + 0.05;
+    let primeira = true;
+    for (let t = entra + 2.0; t < b.fim - 1.0; t += JANELA) {
+      const fim = Math.min(t + JANELA, b.fim - 0.1);
+      const chave = palavraChave(ditas.filter(p => p.ini >= t - 0.2 && p.ini < fim).map(p => p.p).join(' '));
+      if (!chave || (b.tela && String(b.tela).toUpperCase().includes(chave))) continue;
+      if (primeira) { primeira = false; at(t, `tl.to('#w${bi}', {y:-210, scale:.5, duration:.35, ease:'power3.inOut'}, @);`); }
+      const i = nk++;
+      chavesHtml += `<div class="chave" id="k${i}"><span class="kbox"><span class="marca" id="km${i}"></span><span class="ktx" id="kt${i}" style="font-size:${pxChave(chave)}px">${esc(chave)}</span></span></div>`;
+      at(t + 0.05, `tl.set('#k${i}', {visibility:'visible'}, @);`);
+      at(t + 0.05, `tl.fromTo('#km${i}', {scaleX:0}, {scaleX:1, duration:.22, ease:'power3.out'}, @);`);
+      at(t + 0.12, `tl.fromTo('#kt${i}', {y:40, opacity:0}, {y:0, opacity:1, duration:.2, ease:'back.out(2)'}, @);`);
+      at(t + 0.3, `tl.to('#k${i}', {scale:1.06, duration:${f2(Math.max(0.3, fim - t - 0.45))}, ease:'none'}, @);`);
+      at(fim - 0.12, `tl.to('#k${i}', {opacity:0, duration:.12}, @);`);
+      at(fim, `tl.set('#k${i}', {visibility:'hidden'}, @);`);
+      batidas.push(t + 0.1);
+    }
+  });
 
   // ---- cartão final (CTA) amarelo
   const fin = blocos.find(b => b.final);
@@ -138,10 +192,12 @@ function montarComposicao(d) {
   botes.forEach(b => {
     at(b - 0.3, `tl.set('#faixa', {visibility:'visible', x:-1900}, @);`);
     at(b - 0.3, `tl.to('#faixa', {x:0, duration:.24, ease:'power4.in'}, @);`);
-    at(b - 0.3, `tl.set('#cobra', {visibility:'visible', x:-520, y:520, scale:.3, rotation:-35, opacity:1}, @);`);
-    at(b - 0.3, `tl.to('#cobra', {x:0, y:0, scale:1.15, rotation:0, duration:.26, ease:'back.out(1.6)'}, @);`);
+    // a cobra vem junto com a faixa e dá o bote para frente quando ela cobre a tela
+    at(b - 0.3, `tl.set('#cobra', {visibility:'visible', x:-1100, y:120, scale:.8, rotation:8, opacity:1}, @);`);
+    at(b - 0.3, `tl.to('#cobra', {x:-120, y:0, rotation:0, duration:.24, ease:'power4.in'}, @);`);
+    at(b - 0.06, `tl.to('#cobra', {x:160, scale:1.25, duration:.1, ease:'expo.out'}, @);`);
     at(b, `tl.to('#faixa', {x:1900, duration:.28, ease:'power4.out'}, @);`);
-    at(b, `tl.to('#cobra', {scale:3.2, opacity:0, duration:.28, ease:'power2.in'}, @);`);
+    at(b + 0.04, `tl.to('#cobra', {x:1300, duration:.26, ease:'power4.in'}, @);`);
     at(b + 0.3, `tl.set('#faixa', {visibility:'hidden'}, @);`);
     at(b + 0.3, `tl.set('#cobra', {visibility:'hidden'}, @);`);
   });
@@ -196,8 +252,8 @@ ${d.fontesCss || ''}
 html, body { width:${L}px; height:${A}px; overflow:hidden; background:var(--pr); }
 #root { position:relative; width:${L}px; height:${A}px; overflow:hidden; font-family:'Archivo',sans-serif; color:#fff; background:var(--pr); }
 .fundo { position:absolute; left:0; top:0; width:${L}px; height:${A}px; object-fit:cover; background-size:cover; background-position:center;
-  filter:grayscale(1) contrast(1.15) brightness(.55) blur(1.5px); }
-.veu { position:absolute; inset:0; background:radial-gradient(circle at 50% 45%, rgba(12,12,12,.35) 0%, rgba(12,12,12,.78) 60%, rgba(12,12,12,.97) 100%); }
+  filter:grayscale(1) contrast(1.1) brightness(.8) blur(1px); }
+.veu { position:absolute; inset:0; background:radial-gradient(circle at 50% 48%, rgba(12,12,12,.2) 0%, rgba(12,12,12,.6) 62%, rgba(12,12,12,.93) 100%); }
 #grao { position:absolute; left:-200px; top:-200px; width:${L + 400}px; height:${A + 400}px; background:url("${GRAO}"); opacity:.13; mix-blend-mode:screen; }
 .topo { position:absolute; left:80px; right:80px; top:150px; display:flex; justify-content:space-between; align-items:center; }
 .tarja { background:var(--am); color:var(--pr); font-family:'Anton'; font-size:42px; letter-spacing:2px; padding:12px 28px 8px; text-transform:uppercase; }
@@ -205,15 +261,19 @@ html, body { width:${L}px; height:${A}px; overflow:hidden; background:var(--pr);
 .fonte { position:absolute; left:80px; right:80px; top:228px; font-size:21px; color:#9a9a9a; line-height:1.35; }
 #barra { position:absolute; left:0; top:0; height:12px; width:0; background:var(--am); }
 .cena { position:absolute; inset:0; visibility:hidden; }
-.tela { position:absolute; left:60px; right:60px; top:520px; text-align:center; font-family:'Anton'; line-height:.92; text-transform:uppercase;
+.tw { position:absolute; left:0; right:0; top:0; height:${A}px; transform-origin:50% 30%; }
+.tela { position:absolute; left:60px; right:60px; top:600px; text-align:center; font-family:'Anton'; line-height:.92; text-transform:uppercase;
   letter-spacing:-1px; text-shadow:0 10px 40px rgba(0,0,0,.6); }
 .am { color:var(--am); }
-.risco { position:absolute; left:50%; top:1120px; height:20px; width:0; background:var(--am); transform:translateX(-50%); }
+.chave { position:absolute; left:60px; right:60px; top:780px; text-align:center; visibility:hidden; }
+.chave .kbox { position:relative; display:inline-block; max-width:960px; }
+.chave .marca { position:absolute; left:0; right:0; top:-6px; bottom:-10px; background:var(--am); transform-origin:0 50%; }
+.chave .ktx { position:relative; display:block; font-family:'Anton'; color:var(--pr); line-height:1.02; text-transform:uppercase; padding:14px 30px 6px; }
 .gancho { position:absolute; left:70px; right:70px; top:560px; text-align:center; font-family:'Anton'; line-height:1.02; text-transform:uppercase; visibility:hidden; }
 .gancho span { display:inline-block; }
 .leg { position:absolute; left:50px; right:50px; top:1290px; text-align:center; font-family:'Anton'; font-size:100px; line-height:1.05; text-transform:uppercase; visibility:hidden; }
 .w { position:relative; display:inline-block; margin:0 .13em; }
-.w .b { color:rgba(255,255,255,.35); }
+.w .b { color:transparent; }   /* a palavra só aparece quando é dita: nada de texto "fantasma" */
 .w .y { position:absolute; left:0; top:0; color:#fff; opacity:0; text-shadow:0 6px 24px rgba(0,0,0,.7); }
 .w.am .y { color:var(--am); }
 .cartao { background:var(--am); }
@@ -221,7 +281,7 @@ html, body { width:${L}px; height:${A}px; overflow:hidden; background:var(--pr);
 .cartao .logo-cf { position:absolute; left:50%; top:430px; width:240px; margin-left:-120px; filter:brightness(0); }
 .cartao .arroba-cf { position:absolute; left:0; right:0; top:1180px; text-align:center; font-family:'Anton'; font-size:64px; color:var(--pr); letter-spacing:2px; }
 #faixa { position:absolute; left:-400px; top:-500px; width:1900px; height:2900px; background:var(--am); transform:rotate(-14deg); visibility:hidden; }
-#cobra { position:absolute; left:50%; top:50%; width:420px; height:420px; margin:-210px 0 0 -210px; visibility:hidden; filter:brightness(0); }
+#cobra { position:absolute; left:50%; top:50%; width:760px; height:500px; margin:-250px 0 0 -380px; visibility:hidden; }
 </style></head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="${f2(T)}" data-width="${L}" data-height="${A}">
@@ -231,12 +291,13 @@ html, body { width:${L}px; height:${A}px; overflow:hidden; background:var(--pr);
   <div id="grao"></div>
   ${ganchoHtml}
   ${telasHtml}
+  ${chavesHtml}
   ${legHtml}
   <div class="topo"><span class="tarja">${esc(d.tarja)}</span><span class="arroba">@jararacacorp</span></div>
   <div class="fonte">${esc(d.rodape)}</div>
   ${finalHtml}
   <div id="faixa"></div>
-  <img id="cobra" src="${d.logo}" alt="">
+  ${COBRA}
   <div id="barra"></div>
 </div>
 <script>
@@ -316,7 +377,7 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   const blocos = roteiro.map((b, i) => { const ini = t0; t0 += vozes[i].segundos + RESPIRO;
     return { ini, fim: t0, tela: b.tela || '', fala: String(b.fala).trim(), frases: vozes[i].frases, segundos: vozes[i].segundos, final: i === roteiro.length - 1 }; });
   const total = t0;
-  const cortes = reel2.linhaDoTempo(roteiro, vozes).map(c => ({ ini: c.ini, dur: c.dur, bloco: c.bloco }));
+  const cortes = reel2.linhaDoTempo(roteiro, vozes).map(c => ({ ini: c.ini, dur: c.dur, bloco: c.bloco, legenda: c.legenda, primeiro: c.primeiro }));
   const medidas = medirPalavras(vozes, blocos.map(b => b.fala), dir);
   const palavras = palavrasNoTempo(blocos.filter(b => !b.final), medidas && medidas.slice(0, blocos.length - 1));
 
@@ -325,9 +386,10 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   const creditos = [...new Set(fundos.map(f => f.credito).filter(Boolean))];
   const rodape = arte.rodapeDe(pauta) + (creditos.length ? ' · Vídeos: ' + creditos.slice(0, 2).join(', ') : '');
 
-  const { html, sons } = montarComposicao({ total, blocos, cortes, palavras, fundos: nomes, rodape,
+  const gancho = String(k.gancho || '').trim();
+  const { html, sons } = montarComposicao({ total, blocos, cortes, palavras, fundos: nomes, rodape, ganchoFim: fimDoGancho(gancho, palavras),
     tarja: (pauta.pauta && pauta.pauta.tema_manual) || (pauta.especial ? 'Quanto custa?' : 'Jararaca'),
-    gancho: String(k.gancho || '').trim(), fontesCss: require('./fontes').fontesCss(),
+    gancho, fontesCss: require('./fontes').fontesCss(),
     logo: 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'templates', 'img', 'icone-amarelo.png')).toString('base64'),
     audio: 'assets/audio.m4a' });
 
@@ -379,4 +441,4 @@ async function previa(id) {
 }
 
 if (require.main === module) previa(process.argv[2]).catch(e => { console.error(e); process.exit(1); });
-module.exports = { gerarReelHyperframes, montarComposicao, palavrasNoTempo, trechosDeLegenda, numeroDe };
+module.exports = { gerarReelHyperframes, montarComposicao, palavrasNoTempo, trechosDeLegenda, numeroDe, palavraChave, fimDoGancho };

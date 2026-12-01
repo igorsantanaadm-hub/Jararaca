@@ -305,6 +305,13 @@ t('reel hyperframes: palavras no tempo, legenda em trechos, gancho, bote e sons 
   assert.ok(html.includes('data-composition-id="main"') && html.includes("window.__timelines['main']"));
   assert.ok(html.includes('<video id="f0"') && html.includes('assets/audio.m4a'));
   assert.ok(!/\{\{|undefined|NaN/.test(html), 'sobrou lacuna, undefined ou NaN na cena');
+  // 01/12: palavra-chave a cada ~2,5 s, gancho até a voz terminar de dizê-lo, número pequeno não conta
+  assert.strictEqual(r3.palavraChave('O estado gasta e quem paga é o cidadão na ponta.'), 'CIDADÃO NA PONTA');
+  assert.strictEqual(r3.palavraChave('de um para o'), '');
+  assert.strictEqual(r3.fimDoGancho('A conta sobra.', [{ p: 'A', fim: .2 }, { p: 'conta', fim: .6 }, { p: 'sobra.', fim: 1.1 }, { p: 'Hoje', fim: 1.5 }]), 1.25);
+  assert.strictEqual(r3.fimDoGancho('Outra frase.', [{ p: 'A', fim: .2 }, { p: 'conta', fim: .6 }]), null);
+  assert.ok(html.includes('class="chave"'), 'sem palavra-chave no meio do bloco');
+  assert.ok(!html.includes("id='n1'") && !/getElementById\('n1'\)/.test(html), 'R$ 3 não devia contar (número pequeno entra batendo)');
 });
 
 console.log('\n' + n + ' testes da Fase 3 passaram.');
