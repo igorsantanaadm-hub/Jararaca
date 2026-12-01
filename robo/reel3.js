@@ -156,22 +156,33 @@ function montarComposicao(d) {
     if (b.final) return;
     const ditas = d.palavras.filter(p => p.bloco === bi);
     const entra = bi === 0 ? Math.max(b.ini, FIM_GANCHO) : b.ini + 0.05;
-    let primeira = true;
+    // a frase que está sendo dita num instante (para usar o destaque que a IA escreveu para ela)
+    const frases = (b.frases && b.frases.length ? b.frases : [{ ini: 0, fim: b.segundos || (b.fim - b.ini) }]);
+    const fraseEm = t => { const r = t - b.ini; const j = frases.findIndex(f => r >= f.ini - 0.05 && r < f.fim); return j < 0 ? frases.length - 1 : j; };
+    const janelas = [];
     for (let t = entra + 2.0; t < b.fim - 1.0; t += JANELA) {
       const fim = Math.min(t + JANELA, b.fim - 0.1);
-      const chave = palavraChave(ditas.filter(p => p.ini >= t - 0.2 && p.ini < fim).map(p => p.p).join(' '));
-      if (!chave || (b.tela && String(b.tela).toUpperCase().includes(chave))) continue;
-      if (primeira) { primeira = false; at(t, `tl.to('#w${bi}', {y:-210, scale:.5, duration:.35, ease:'power3.inOut'}, @);`); }
-      const i = nk++;
-      chavesHtml += `<div class="chave" id="k${i}"><span class="kbox"><span class="marca" id="km${i}"></span><span class="ktx" id="kt${i}" style="font-size:${pxChave(chave)}px">${esc(chave)}</span></span></div>`;
-      at(t + 0.05, `tl.set('#k${i}', {visibility:'visible'}, @);`);
-      at(t + 0.05, `tl.fromTo('#km${i}', {scaleX:0}, {scaleX:1, duration:.22, ease:'power3.out'}, @);`);
-      at(t + 0.12, `tl.fromTo('#kt${i}', {y:40, opacity:0}, {y:0, opacity:1, duration:.2, ease:'back.out(2)'}, @);`);
-      at(t + 0.3, `tl.to('#k${i}', {scale:1.06, duration:${f2(Math.max(0.3, fim - t - 0.45))}, ease:'none'}, @);`);
-      at(fim - 0.12, `tl.to('#k${i}', {opacity:0, duration:.12}, @);`);
-      at(fim, `tl.set('#k${i}', {visibility:'hidden'}, @);`);
-      batidas.push(t + 0.1);
+      const daIA = (b.destaques || [])[fraseEm(t + 0.3)];
+      const chave = String(daIA || palavraChave(ditas.filter(p => p.ini >= t - 0.2 && p.ini < fim).map(p => p.p).join(' '))).toUpperCase().trim();
+      if (!chave || (b.tela && String(b.tela).toUpperCase() === chave)) continue;
+      const ult = janelas[janelas.length - 1];
+      if (ult && ult.chave === chave) { ult.fim = fim; continue; }   // mesmo destaque: fica na tela, sem piscar
+      janelas.push({ t, fim, chave });
     }
+    // o último destaque fica até o bote (antes sobrava ~2 s só com o número pequeno no topo)
+    if (janelas.length) janelas[janelas.length - 1].fim = Math.max(janelas[janelas.length - 1].fim, b.fim - 0.35);
+    janelas.forEach((w, k) => {
+      if (k === 0) at(w.t, `tl.to('#w${bi}', {y:-210, scale:.5, duration:.35, ease:'power3.inOut'}, @);`);
+      const i = nk++;
+      chavesHtml += `<div class="chave" id="k${i}"><span class="kbox"><span class="marca" id="km${i}"></span><span class="ktx" id="kt${i}" style="font-size:${pxChave(w.chave)}px">${esc(w.chave)}</span></span></div>`;
+      at(w.t + 0.05, `tl.set('#k${i}', {visibility:'visible'}, @);`);
+      at(w.t + 0.05, `tl.fromTo('#km${i}', {scaleX:0}, {scaleX:1, duration:.22, ease:'power3.out'}, @);`);
+      at(w.t + 0.12, `tl.fromTo('#kt${i}', {y:40, opacity:0}, {y:0, opacity:1, duration:.2, ease:'back.out(2)'}, @);`);
+      at(w.t + 0.3, `tl.to('#k${i}', {scale:1.06, duration:${f2(Math.max(0.3, w.fim - w.t - 0.45))}, ease:'none'}, @);`);
+      at(w.fim - 0.12, `tl.to('#k${i}', {opacity:0, duration:.12}, @);`);
+      at(w.fim, `tl.set('#k${i}', {visibility:'hidden'}, @);`);
+      batidas.push(w.t + 0.1);
+    });
   });
 
   // ---- cartão final (CTA) amarelo
@@ -375,14 +386,36 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   const vozes = narr.audios;
   let t0 = 0;
   const blocos = roteiro.map((b, i) => { const ini = t0; t0 += vozes[i].segundos + RESPIRO;
-    return { ini, fim: t0, tela: b.tela || '', fala: String(b.fala).trim(), frases: vozes[i].frases, segundos: vozes[i].segundos, final: i === roteiro.length - 1 }; });
+    return { ini, fim: t0, tela: b.tela || '', fala: String(b.fala).trim(), frases: vozes[i].frases, segundos: vozes[i].segundos, final: i === roteiro.length - 1,
+      destaques: Array.isArray(b.destaques) ? b.destaques.map(x => String(x || '').trim()).filter(Boolean) : [], busca: String(b.busca || '').trim() }; });
   const total = t0;
   const cortes = reel2.linhaDoTempo(roteiro, vozes).map(c => ({ ini: c.ini, dur: c.dur, bloco: c.bloco, legenda: c.legenda, primeiro: c.primeiro }));
   const medidas = medirPalavras(vozes, blocos.map(b => b.fala), dir);
   const palavras = palavrasNoTempo(blocos.filter(b => !b.final), medidas && medidas.slice(0, blocos.length - 1));
 
-  const fundos = await buscarVideos(pauta, dir, Math.min(6, cortes.length), {});
-  const nomes = fundos.map((f, i) => { const n = 'assets/fundo-' + (i + 1) + path.extname(f.arquivo || '.mp4'); fs.copyFileSync(f.arquivo, path.join(proj, n)); return n; });
+  // fundo de cada bloco pela busca que a IA escreveu para ele (o 3% de imposto saía com um sofá); bloco sem busca,
+  // ou cuja busca não achou nada, usa os clipes gerais da pauta
+  const gerais = await buscarVideos(pauta, path.join(dir, 'fundos'), Math.min(4, cortes.length), {});
+  const usados = new Set(gerais.map(f => f.url));
+  const doBloco = [];
+  for (const [i, b] of blocos.entries()) {
+    if (b.final || !b.busca) { doBloco.push([]); continue; }
+    const n = Math.min(2, cortes.filter(c => c.bloco === i).length);
+    const achados = await buscarVideos(pauta, path.join(dir, 'fundos-b' + (i + 1)), n, { termos: [b.busca], evitar: usados }).catch(() => []);
+    achados.forEach(f => usados.add(f.url));
+    doBloco.push(achados);
+  }
+  const fundos = gerais.concat(...doBloco);
+  const nomeDe = new Map();
+  fundos.forEach((f, i) => { const n = 'assets/fundo-' + (i + 1) + path.extname(f.arquivo || '.mp4'); fs.copyFileSync(f.arquivo, path.join(proj, n)); nomeDe.set(f, n); });
+  // um fundo por corte: o do bloco (alternando entre os 2), senão o geral (em rodízio)
+  let rodizio = 0;
+  const nomes = cortes.map(c => {
+    const proprios = doBloco[c.bloco] || [];
+    if (proprios.length) return nomeDe.get(proprios[cortes.filter(x => x.bloco === c.bloco && x.ini < c.ini).length % proprios.length]);
+    return gerais.length ? nomeDe.get(gerais[rodizio++ % gerais.length]) : '';
+  });
+  log('reel hyperframes: fundos por bloco — ' + blocos.map((b, i) => (b.busca || '—') + ' (' + (doBloco[i] || []).length + ')').join(' | '));
   const creditos = [...new Set(fundos.map(f => f.credito).filter(Boolean))];
   const rodape = arte.rodapeDe(pauta) + (creditos.length ? ' · Vídeos: ' + creditos.slice(0, 2).join(', ') : '');
 

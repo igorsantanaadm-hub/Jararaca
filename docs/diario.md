@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-01 — Reel: destaques e fundo escritos pela IA, sem buraco no fim do bloco (v11.1)
+- Roteiro ganha, por bloco, `destaques` (1 por frase, 1–3 palavras para o marca-texto) e `busca` (vídeo de fundo em inglês, concreto e filmável). O Reel usa o destaque da frase que está sendo dita; sem ele, a regra das palavras do fim.
+- Fundo por bloco: cada bloco busca os seus clipes pela `busca` (até 2, sem repetir clipe), ordenados por quanto as tags casam com o termo; sem achado, os clipes gerais da pauta. Na 2ª prévia, o "3% sobre a receita das empresas" saiu com um sofá.
+- O último destaque de cada bloco fica até o bote (sobravam ~2 s só com o número pequeno). J261124-3 ganhou destaques/busca à mão para a prévia.
+
 ## 2026-12-01 — Reel novo: 8 ajustes depois de analisar a prévia
 - Imagem nova a cada ~2,5 s: a tela do bloco sobe e encolhe, e a palavra-chave do trecho falado (2–4 palavras do fim, ex.: "É SEMPRE O CIDADÃO") entra no centro com marca-texto amarelo. Antes o "3%" ficava 8 s parado.
 - Gancho fica até a voz terminar de dizê-lo (horário da última palavra dele), mínimo 1,6 s; prompts do Reel e dos especiais pedem a fala do bloco 1 abrindo com o gancho e NÃO escrever bloco de CTA (o robô põe o cartão final).

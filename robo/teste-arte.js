@@ -311,6 +311,14 @@ t('reel hyperframes: palavras no tempo, legenda em trechos, gancho, bote e sons 
   assert.strictEqual(r3.fimDoGancho('A conta sobra.', [{ p: 'A', fim: .2 }, { p: 'conta', fim: .6 }, { p: 'sobra.', fim: 1.1 }, { p: 'Hoje', fim: 1.5 }]), 1.25);
   assert.strictEqual(r3.fimDoGancho('Outra frase.', [{ p: 'A', fim: .2 }, { p: 'conta', fim: .6 }]), null);
   assert.ok(html.includes('class="chave"'), 'sem palavra-chave no meio do bloco');
+  // v11.1: destaque escrito pela IA vence a regra; o último destaque vai até o bote (sem buraco no fim do bloco)
+  const comIA = blocos.map(b => Object.assign({}, b, { destaques: b.final ? [] : ['DESTAQUE ' + (b.ini + 1)] }));
+  const longo = comIA.map((b, i) => i === 0 ? Object.assign(b, { fim: 9 }) : i === 1 ? Object.assign(b, { ini: 9, fim: 13 }) : Object.assign(b, { ini: 13, fim: 15 }));
+  const r2 = r3.montarComposicao({ total: 15, blocos: longo, cortes: longo.map((b, i) => ({ ini: b.ini, dur: b.fim - b.ini, bloco: i })), palavras: pal,
+    fundos: [], rodape: '', tarja: 'x', gancho: '', fontesCss: '', logo: 'data:,', audio: 'a.m4a' }).html;
+  assert.ok(r2.includes('DESTAQUE 1'), 'o destaque da IA não entrou');
+  const some = +(r2.match(/tl\.set\('#k0', \{visibility:'hidden'\}, ([\d.]+)\)/) || [])[1];
+  assert.ok(some >= 8.6, 'o último destaque do bloco devia ir até o bote, sumiu em ' + some);
   assert.ok(!html.includes("id='n1'") && !/getElementById\('n1'\)/.test(html), 'R$ 3 não devia contar (número pequeno entra batendo)');
 });
 

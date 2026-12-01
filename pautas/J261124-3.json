@@ -110,25 +110,44 @@
         "tempo": "00:00",
         "fala": "Quanto custa a nova cobrança de três por cento proposta pelo governo em cima da receita das grandes empresas?",
         "tela": "3%",
-        "visual": "Número gigante tridimensional em amarelo sobre fundo preto com textura"
+        "visual": "Número gigante tridimensional em amarelo sobre fundo preto com textura",
+        "destaques": [
+          "NOVA COBRANÇA",
+          "SOBRE A RECEITA"
+        ],
+        "busca": "corporate office tax documents"
       },
       {
         "tempo": "00:06",
         "fala": "Três bilhões de reais em faturamento global viram o alvo da sanha arrecadatória para financiar programas federais.",
         "tela": "R$ 3 BILHÕES",
-        "visual": "Gráfico de barras em escala subindo com animação rápida"
+        "visual": "Gráfico de barras em escala subindo com animação rápida",
+        "destaques": [
+          "ALVO DO GOVERNO",
+          "PROGRAMAS FEDERAIS"
+        ],
+        "busca": "government building columns"
       },
       {
         "tempo": "00:13",
         "fala": "Manda pro amigo que acha que imposto em empresa grande não sobra na fatura dele.",
         "tela": "MANDA PRO AMIGO",
-        "visual": "Tela final totalmente amarela com letras pretas e o logotipo"
+        "visual": "Tela final totalmente amarela com letras pretas e o logotipo",
+        "destaques": [
+          "MANDA PRO AMIGO"
+        ],
+        "busca": "people sharing phone"
       },
       {
         "tempo": "00:18",
         "fala": "O estado gasta, inventa a taxa e quem paga a conta é sempre o cidadão na ponta.",
         "tela": "VOCÊ PAGA",
-        "visual": "Ícone de cifrão piscando em vermelho e amarelo"
+        "visual": "Ícone de cifrão piscando em vermelho e amarelo",
+        "destaques": [
+          "QUEM PAGA É VOCÊ",
+          "O CIDADÃO NA PONTA"
+        ],
+        "busca": "people paying cashier queue"
       }
     ],
     "manchete": "Governo quer taxar tecnologia em três por cento",
@@ -158,6 +177,10 @@
     {
       "ts": "2026-11-25T11:04:27.092Z",
       "acao": "publicado no Instagram (18081313481561056)"
+    },
+    {
+      "ts": "2026-12-01T13:31:30.795Z",
+      "acao": "destaques e busca de fundo preenchidos à mão para testar a prévia do Reel novo (v11.1)"
     }
   ],
   "especial": "quanto_custa",

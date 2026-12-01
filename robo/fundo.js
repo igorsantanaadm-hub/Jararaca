@@ -50,12 +50,17 @@ async function buscarVideos(pauta, pasta, quantos = 5, opcoes = {}) {
   if (!banco) { log('fundo: sem chave do Pexels/Pixabay — o Reel usa foto'); return []; }
   fs.mkdirSync(pasta, { recursive: true });
   const escolhidos = []; const vistos = new Set();
-  for (const termo of termosVideo(pauta)) {
+  // opcoes.termos: a busca escrita pela IA para o bloco (v11.1); sem ela, os termos da pauta + reserva
+  const termos = opcoes.termos && opcoes.termos.length ? opcoes.termos : termosVideo(pauta);
+  for (const termo of termos) {
     if (escolhidos.length >= quantos) break;
     let lista = [];
     try { lista = await banco(termo, opcoes.horizontal); } catch (e) { log('fundo: busca falhou (' + e.message + ')'); break; }
     // até 2 clipes por termo: variedade sem fugir do assunto
-    const bons = lista.filter(v => v.arquivo && v.duracao >= 4 && !vistos.has(v.arquivo.url) && fotoServe(v.tags, termo)).slice(0, 2);
+    // os que mais casam com o termo primeiro ("tax forms calculator": tags com tax + forms ganham de só calculator)
+    const casa = v => termo.toLowerCase().split(/\s+/).filter(w => w.length > 2 && String(v.tags).toLowerCase().includes(w.replace(/s$/, ''))).length;
+    const bons = lista.filter(v => v.arquivo && v.duracao >= 4 && !vistos.has(v.arquivo.url) && !(opcoes.evitar || new Set()).has(v.arquivo.url) && fotoServe(v.tags, termo))
+      .sort((a, b) => casa(b) - casa(a)).slice(0, 2);
     for (const v of bons) {
       if (escolhidos.length >= quantos) break;
       try {
@@ -64,7 +69,7 @@ async function buscarVideos(pauta, pasta, quantos = 5, opcoes = {}) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         fs.writeFileSync(destino, Buffer.from(await r.arrayBuffer()));
         vistos.add(v.arquivo.url);
-        escolhidos.push({ arquivo: destino, duracao: v.duracao, termo, credito: v.banco + (v.autor ? '/' + v.autor : ''), pagina: v.pagina });
+        escolhidos.push({ arquivo: destino, duracao: v.duracao, termo, credito: v.banco + (v.autor ? '/' + v.autor : ''), pagina: v.pagina, url: v.arquivo.url });
       } catch (e) { log('fundo: download falhou (' + e.message + ')'); }
     }
   }
