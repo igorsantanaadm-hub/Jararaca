@@ -6,6 +6,13 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-01 — Agenda dos próximos dias, gancho na legenda, especiais sem repetir, métricas (v12.1)
+- Telegram: os botões fixos "12h / 19h / amanhã 8h" viraram os 4 próximos horários LIVRES de costume (`horarios_agenda: [12, 19]` no config.yml), de vários dias (callback `dt|ID|AAMMDDHH`). Novo botão 📅 Ver agenda: lista os agendados e os horários livres dos próximos 7 dias; a confirmação do agendamento já traz a agenda. Sem mudar o Worker (só botões).
+- Legenda que abre por "Segundo…" (9 de 12 posts de 24/11 a 01/12): o código põe o gancho na 1ª linha sozinho, sem repetir; o alerta só sobra quando não há gancho.
+- Especiais: nada publicado nas últimas 72 h nem agendado; tema usado por qualquer especial nos últimos 7 dias fica de fora; aprovadas que não foram ao ar vêm primeiro (o YouTube longo segue usando tudo). Motivo: Explica de 29/11 repetiu o Reel de 28/11; Randolfe saiu em 3 especiais.
+- Métricas: o relatório de 25/11 voltou com erro #10 em todos os posts. Curtidas/comentários agora vêm da lista do perfil (`/{conta}/media`); o "teste" mostra as permissões do token (falta `instagram_manage_insights`?); a segunda (cron) também tira as métricas — antes só saíam pelo Run workflow. A permissão em si só se resolve gerando o token de novo na Meta.
+- Pendente (Igor decide depois): o robô usa o `manual.txt` (com citações de *Governo e Mercado*), que não é o Manual Jararaca do projeto.
+
 ## 2026-12-01 — Revisor de mídia do Reel, que conserta sozinho (v12.0)
 - `robo/revisor.js`, a pedido do Igor ("já quero com ele resolvendo"). Antes do render: (1) grafia do texto da tela corrigida pela IA — só aceita se não mexe em número nem muda o tamanho mais de 25%; (2) IA de visão olha um quadro de cada fundo (fora do assunto, bandeira/moeda estrangeira, rosto de político, marca, impróprio) e troca por outro clipe da mesma busca, até 2 vezes, senão fica o geral; (3) o Chrome mede cada texto grande e encolhe a letra se passa da borda.
 - Depois do render: a IA olha 6 quadros; leitura difícil → monta de novo com o fundo mais escuro (1 vez).

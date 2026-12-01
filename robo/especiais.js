@@ -68,12 +68,28 @@ const criada = p => Date.parse(p.criado || '') || 0;
 // · só o que você aprovou ou publicou, dos últimos 8 dias, com fato confirmado
 // · nada de especial dentro de especial, nem pauta já usada pelo mesmo especial nas últimas 3 semanas
 // · publicadas primeiro, depois a nota da triagem, depois a mais recente
+// v12.1 (análise de 01/12): o Explica de 29/11 repetiu o Reel de 28/11 e o tema do Randolfe saiu em 3 especiais.
+// · nada publicado (ou agendado) nas últimas 72 h, nem agendado para sair: o especial não repete o post de ontem
+// · tema usado por QUALQUER especial nos últimos 7 dias também fica de fora (além da regra das 3 semanas por especial)
+// · primeiro as aprovadas que NÃO foram ao ar (material bom que estava parado), depois as publicadas há mais tempo
+// O vídeo longo do YouTube é o resumo da semana em outra rede: continua podendo usar tudo.
+const RECENTE_MS = 72 * 3600000;
+const quandoNoAr = p => Date.parse((p.publicacao || {}).quando || '') || (p.status === 'publicado' ? criada(p) : 0);
+function recenteDemais(p, agora) {
+  if (p.agendado && p.status !== 'publicado') return true;   // vai ao ar daqui a pouco
+  const q = quandoNoAr(p);
+  return q > 0 && q > agora - RECENTE_MS;
+}
 function escolherPautas(pautas, tipo, agora = Date.now()) {
   const t = TIPOS[tipo];
-  const usadas = new Set(pautas.filter(p => p.especial === tipo && criada(p) > agora - 21 * DIA_MS).flatMap(p => p.fontes_pautas || []));
+  const longo = t.formato === 'youtube_longo';
+  const usadas = new Set(pautas.filter(p => (p.especial === tipo && criada(p) > agora - 21 * DIA_MS)
+      || (!longo && p.especial && p.especial !== 'youtube' && criada(p) > agora - 7 * DIA_MS)).flatMap(p => p.fontes_pautas || []));
+  const noAr = p => p.status === 'publicado';
   return pautas.filter(p => !p.especial && ['publicado', 'aprovado', 'aprovado_com_alertas'].includes(p.status)
-      && criada(p) > agora - 8 * DIA_MS && confirmadas(p).length && !usadas.has(p.id) && (!t.exigeNumero || temNumero(p)))
-    .sort((a, b) => (b.status === 'publicado') - (a.status === 'publicado') || ((b.pauta || {}).nota || 0) - ((a.pauta || {}).nota || 0) || criada(b) - criada(a))
+      && criada(p) > agora - 8 * DIA_MS && confirmadas(p).length && !usadas.has(p.id) && (!t.exigeNumero || temNumero(p))
+      && (longo || !recenteDemais(p, agora)))
+    .sort((a, b) => (longo ? noAr(b) - noAr(a) : noAr(a) - noAr(b)) || ((b.pauta || {}).nota || 0) - ((a.pauta || {}).nota || 0) || criada(b) - criada(a))
     .slice(0, t.escolhe);
 }
 // já foi feito este especial nas últimas 20 h? (rodada manual + automática no mesmo dia não duplicam)

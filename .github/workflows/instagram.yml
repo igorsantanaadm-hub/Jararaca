@@ -3,7 +3,7 @@ name: Jararaca Instagram
 # Três usos:
 #   · botão "Run workflow" → teste de conexão (não publica nada)
 #   · botão "Run workflow" com "metricas" → números de cada post publicado, salvos em metricas/ (só lê)
-#   · toda segunda de manhã → renova o token de 60 dias antes de ele vencer
+#   · toda segunda de manhã → renova o token de 60 dias antes de ele vencer e tira as métricas da semana
 on:
   workflow_dispatch:
     inputs:
@@ -46,8 +46,19 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node robo/ig.js ${{ github.event.inputs.comando || 'renovar' }}
 
+      # v12.1: na segunda (cron) também tira as métricas da semana — antes só saíam pelo Run workflow
+      - name: Métricas da semana (segunda)
+        if: always() && github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node robo/ig.js metricas
+
       - name: Salvar o relatório de métricas
-        if: github.event.inputs.comando == 'metricas'
+        if: always() && (github.event.inputs.comando == 'metricas' || github.event_name == 'schedule')
         run: |
           git config user.name "jararaca-robo"
           git config user.email "jararaca-robo@users.noreply.github.com"

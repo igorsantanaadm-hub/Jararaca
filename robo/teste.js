@@ -128,12 +128,28 @@ t('repetidas: grupo solto, id inexistente e lista vazia não quebram', () => {
   assert.deepStrictEqual(rr.aplicarGrupos(lista, [[2, 2]]).lista.map(c => c.id), [1, 2], 'id repetido no grupo não se descarta sozinho');
 });
 
-t('legenda: começar por "Segundo…" vira alerta corrigível; Reel sai sem citação', () => {
+t('legenda: começar por "Segundo…" sem gancho vira alerta corrigível; Reel sai sem citação', () => {
   const img0 = Object.assign({}, reel, { formato: 'imagem' });
-  const res = r.travas(img0, Object.assign(base(), { manchete: 'Show caro', legenda: 'Segundo o g1, o show custou R$ 320 mil.' }), c0);
+  const res = r.travas(img0, Object.assign(base(), { gancho: '', manchete: 'Show caro', legenda: 'Segundo o g1, o show custou R$ 320 mil.' }), c0);
   assert.ok(res.alertas.some(a => /começa pela fonte/.test(a)));
   const k = Object.assign(base(), { citacao_tipo: 'parafrase', citacao: 'Na linha de Mises, o Estado gasta.', roteiro: [{ tempo: '0-5', fala: 'Fala um.', tela: 'UM', visual: 'v' }] });
   r.travas(reel, k, c0);
   assert.strictEqual(k.citacao_tipo, 'nenhuma'); assert.strictEqual(k.citacaoExibida, '');
+});
+// v12.1: legenda que abre pela fonte ganha o gancho na frente (o aviso sozinho não bastava)
+t('legenda que começa por "Segundo…" passa a abrir com o gancho, sem alerta e sem repetir', () => {
+  const img = { formato: 'imagem', titulo_curto: 'x', tema_manual: 'Tributação', noticia: { titulo: 'Prefeito autoriza show por R$ 320 mil' } };
+  const k = Object.assign(base(), { manchete: 'Show de R$ 320 mil', legenda: 'Segundo o g1, o prefeito autorizou um show de R$ 320 mil.\n\nCorte de gastos? Só pra você.' });
+  const a = r.travas(img, k, c0).alertas.join(' | ');
+  assert.ok(k.legenda.startsWith('Corte de gastos? Só pra você.\n\nSegundo o g1'), k.legenda);
+  assert.strictEqual(k.legenda.split('Corte de gastos').length, 2, 'o gancho não pode aparecer duas vezes');
+  assert.ok(!/começa pela fonte/.test(a));
+  const k2 = Object.assign(base(), { manchete: 'Show', gancho: 'A conta é sua', legenda: 'No resumo da semana segundo o g1, o show custou R$ 320 mil.' });
+  r.travas(img, k2, c0);
+  assert.ok(k2.legenda.startsWith('A conta é sua.\n\nNo resumo'));
+  r.travas(img, k2, c0);   // rodar de novo não empilha o gancho
+  assert.strictEqual(k2.legenda.split('A conta é sua').length, 2);
+  const k3 = Object.assign(base(), { manchete: 'Show', gancho: '', legenda: 'Segundo o g1, o show custou R$ 320 mil.' });
+  assert.ok(/começa pela fonte/.test(r.travas(img, k3, c0).alertas.join()), 'sem gancho, o alerta continua');
 });
 console.log('\n' + n + ' testes passaram.');

@@ -23,6 +23,10 @@ async function teste() {
   linhas.push(dias == null ? 'Validade do token: a Meta não informou (renovo mesmo assim toda semana)'
     : dias > 3000 ? 'Token sem prazo de validade (token de Página) — nada a renovar'
     : 'Token vence em ~' + dias + ' dia(s)');
+  // v12.1: sem instagram_manage_insights o relatório de métricas sai zerado
+  const perm = await ig.permissoesDoToken().catch(() => null);
+  if (perm) linhas.push(perm.faltam.length ? '⚠️ Permissões que faltam no token: ' + perm.faltam.join(', ') + ' — gere o token de novo marcando essas'
+    : '✅ Permissões: publicar e ler métricas');
   // Facebook: só existe no caminho do Facebook
   const fb = require('./facebook');
   if (!fb.temCaminhoFacebook()) linhas.push('Facebook: fora (este token é só do Instagram)');

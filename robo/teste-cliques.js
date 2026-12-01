@@ -138,12 +138,59 @@ t('métricas: lê os dois jeitos da Meta, calcula as taxas e agrupa por formato'
   assert.ok(m.resumoTelegram({ coletado_br: 'x', conta: { seguidores: 120 }, posts: [l], grupos: { formato: g } }).includes('J261120-1'));
 });
 
+t('métricas: acha o post na lista do perfil pelo id ou pelo link; erro #10 vira aviso de permissão', () => {
+  const m = require('./metricas');
+  const lista = [{ id: '111', like_count: 3, permalink: 'https://www.instagram.com/p/AAA/' }, { id: '222', like_count: 5, permalink: 'https://www.instagram.com/reel/BBB/' }];
+  assert.strictEqual(m.acharNoPerfil(lista, { id: '222' }).like_count, 5);
+  assert.strictEqual(m.acharNoPerfil(lista, { id: '999', permalink: 'https://www.instagram.com/p/AAA' }).id, '111');
+  assert.strictEqual(m.acharNoPerfil(lista, { id: '999' }), null);
+  assert.ok(/instagram_manage_insights/.test(m.avisoPermissao([], '(#10) Application does not have permission for this action (código 10)')));
+  assert.ok(/instagram_manage_insights/.test(m.avisoPermissao([{ erro: 'sem permissão de leitura na Meta (veja o aviso)' }], '')));
+  assert.strictEqual(m.avisoPermissao([{ alcance: 10 }], ''), '');
+});
 t('arte pronta: horários direto na mensagem (sem o passo 🕗 Agendar); ✖️ só com agendamento marcado', () => {
   const { PRONTA } = require('./cliques');
   const cod = k => k.inline_keyboard.flat().map(b => b.callback_data.split('|')[0]);
-  assert.deepStrictEqual(cod(PRONTA('J261125-1')), ['pb', 'a1', 'a2', 'a3', 'ah', 'aj']);
-  assert.deepStrictEqual(cod(PRONTA('J261125-1', '2026-11-25T22:00:00.000Z')).slice(-1), ['a0']);
-  assert.ok(PRONTA('J261125-1').inline_keyboard.flat().every(b => b.callback_data.endsWith('|J261125-1')));
+  assert.deepStrictEqual(cod(PRONTA('J261125-1', null, new Date(), [])), ['pb', 'dt', 'dt', 'dt', 'dt', 'ah', 'vg', 'aj']);
+  assert.deepStrictEqual(cod(PRONTA('J261125-1', '2026-11-25T22:00:00.000Z', new Date(), [])).slice(-1), ['a0']);
+  assert.ok(PRONTA('J261125-1', null, new Date(), []).inline_keyboard.flat().every(b => /\|J261125-1(\|\d{8})?$/.test(b.callback_data)));
+});
+
+// ---- v12.1: agenda dos próximos dias
+t('agenda: botões mostram os próximos 12h/19h livres e pulam o horário ocupado', () => {
+  const { PRONTA, lerCallback } = require('./cliques');
+  const ter15h = new Date('2026-12-01T18:00:00Z');   // terça 01/12/2026 15:00 em Brasília
+  const outra = [{ id: 'J261201-9', quando: '2026-12-01T22:00:00.000Z', formato: 'carrossel', titulo: 'x' }];   // hoje 19h ocupado
+  const vagas = PRONTA('J261201-2', null, ter15h, outra).inline_keyboard.flat().filter(b => b.callback_data.startsWith('dt|'));
+  assert.deepStrictEqual(vagas.map(b => b.callback_data.split('|')[2]), ['26120212', '26120219', '26120312', '26120319']);
+  assert.ok(/amanhã 12h/.test(vagas[0].text));
+  // o próprio horário da pauta não conta como ocupado (dá para trocar de horário)
+  const propria = [{ id: 'J261201-2', quando: '2026-12-01T22:00:00.000Z' }];
+  assert.strictEqual(PRONTA('J261201-2', null, ter15h, propria).inline_keyboard.flat().find(b => b.callback_data.startsWith('dt|')).callback_data.split('|')[2], '26120119');
+  assert.deepStrictEqual(lerCallback('dt|J261201-2|26120219'), { acao: 'dt', id: 'J261201-2', slot: '26120219' });
+  assert.strictEqual(lerCallback('dt|J261201-2'), null);
+  assert.strictEqual(lerCallback('ap|J261201-2|26120219'), null);
+});
+t('agenda: botão de dia agenda no horário certo e recusa horário vencido', () => {
+  const { aplicarAcao, isoDoSlot } = require('./cliques');
+  const ter15h = new Date('2026-12-01T18:00:00Z');
+  assert.strictEqual(isoDoSlot('26120219'), '2026-12-02T22:00:00.000Z');
+  const p = { id: 'J261201-2', status: 'aprovado', arte: { arquivos: ['a.png'] }, historico: [], pauta: { titulo_curto: 'Sabesp sobe a conta' }, formato: 'imagem' };
+  const r = aplicarAcao(p, 'dt', '15:00', ter15h, '26120219', []);
+  assert.strictEqual(p.agendado, '2026-12-02T22:00:00.000Z');
+  assert.ok(r.salvar && /AGENDA/.test(r.mensagem) && /amanhã 19h — J261201-2/.test(r.mensagem));
+  const velho = aplicarAcao(p, 'dt', '15:00', ter15h, '26113012', []);
+  assert.ok(/já passou/.test(velho.resposta) && p.agendado === '2026-12-02T22:00:00.000Z');
+});
+t('agenda: "Ver agenda" lista os agendados em ordem e os horários livres', () => {
+  const { aplicarAcao } = require('./cliques');
+  const ter15h = new Date('2026-12-01T18:00:00Z');
+  const lista = [{ id: 'J261201-3', quando: '2026-12-03T15:00:00.000Z', formato: 'reel_narrado', titulo: 'B' },
+    { id: 'J261201-2', quando: '2026-12-01T22:00:00.000Z', formato: 'imagem', titulo: 'A' }];
+  const r = aplicarAcao(null, 'vg', '15:00', ter15h, null, lista);
+  assert.ok(r.mensagem.indexOf('J261201-2') < r.mensagem.indexOf('J261201-3'));
+  assert.ok(/hoje 19h — J261201-2/.test(r.mensagem));
+  assert.ok(/Livres[\s\S]*amanhã 12h/.test(r.mensagem) && !/Livres[\s\S]*hoje 19h/.test(r.mensagem));
 });
 
 console.log('\n' + n + ' testes da Fase 2 passaram.');
@@ -362,10 +409,18 @@ t2('especiais: escolhe só o que foi aprovado/publicado na semana, sem repetir t
     Object.assign({ id: 'J261123-1', status: 'pendente', criado: dia(3), pauta: { nota: 10 } }, fato('Nunca aprovado.')),
     Object.assign({ id: 'J261110-1', status: 'publicado', criado: dia(16), pauta: { nota: 10 } }, fato('Velho demais.')),
     Object.assign({ id: 'J261122-1', status: 'publicado', criado: dia(4), pauta: { nota: 8 } }, { checagem: { afirmacoes: [{ texto: 'Fonte única.', status: 'FONTE ÚNICA' }] } })];
-  assert.deepStrictEqual(e.escolherPautas(ps, 'bote', agora).map(p => p.id), ['J261125-1', 'J261124-1'], 'publicada primeiro; pendente, velha e sem fato confirmado ficam de fora');
-  assert.deepStrictEqual(e.escolherPautas(ps, 'quanto_custa', agora).map(p => p.id), ['J261125-1'], 'Quanto custa? só com número');
-  const especial = { id: 'J261119-9', especial: 'quanto_custa', criado: dia(7), fontes_pautas: ['J261125-1'], status: 'publicado' };
+  // v12.1: publicada há 5 dias (pode voltar num especial) — a de ontem (J261125-1) não pode
+  ps.push(Object.assign({ id: 'J261121-1', status: 'publicado', criado: dia(5), publicacao: { quando: dia(5) }, pauta: { nota: 6 } }, fato('Custa R$ 4 milhões.')));
+  assert.deepStrictEqual(e.escolherPautas(ps, 'bote', agora).map(p => p.id), ['J261124-1', 'J261121-1'],
+    'aprovada que não foi ao ar primeiro; publicada nas últimas 72 h, pendente, velha e sem fato confirmado ficam de fora');
+  assert.deepStrictEqual(e.escolherPautas(ps, 'quanto_custa', agora).map(p => p.id), ['J261121-1'], 'Quanto custa? só com número e nada de ontem');
+  assert.deepStrictEqual(e.escolherPautas(ps, 'youtube', agora).map(p => p.id), ['J261125-1', 'J261121-1', 'J261124-1'], 'o vídeo longo da semana continua usando tudo');
+  const especial = { id: 'J261119-9', especial: 'quanto_custa', criado: dia(7), fontes_pautas: ['J261121-1'], status: 'publicado' };
   assert.deepStrictEqual(e.escolherPautas(ps.concat([especial]), 'quanto_custa', agora), [], 'tema já usado no mesmo especial não volta');
+  const outro = { id: 'J261124-9', especial: 'quanto_custa', criado: dia(2), fontes_pautas: ['J261121-1'], status: 'publicado' };
+  assert.deepStrictEqual(e.escolherPautas(ps.concat([outro]), 'explica', agora).map(p => p.id), ['J261124-1'], 'tema de outro especial da semana também não volta');
+  const agendada = Object.assign({}, ps[1], { agendado: new Date(agora + 3600000).toISOString() });
+  assert.ok(!e.escolherPautas([agendada], 'explica', agora).length, 'agendada para sair não vira especial');
   assert.ok(e.jaFeito([{ especial: 'bote', criado: dia(0.2) }], 'bote', agora) && !e.jaFeito([{ especial: 'bote', criado: dia(2) }], 'bote', agora));
   assert.strictEqual(e.tipoDeHoje(new Date('2026-11-22T23:07:00Z')), 'explica', 'domingo 20h07 em Brasília');
   assert.strictEqual(e.tipoDeHoje(new Date('2026-11-24T23:07:00Z')), 'quanto_custa');

@@ -66,6 +66,18 @@ async function idDaConta() {
 }
 
 // quem é a conta e quantos posts ainda cabem nas 24h (usado pelo teste; não publica nada)
+// v12.1: permissões que o token tem (debug_token, com o token do app). Sem app id/secret, devolve null.
+const PERMISSOES_NECESSARIAS = ['instagram_basic', 'instagram_content_publish', 'instagram_manage_insights', 'pages_read_engagement'];
+async function permissoesDoToken() {
+  const app = process.env.META_APP_ID, segredoApp = process.env.META_APP_SECRET;
+  if (!app || !segredoApp || /^IGAA/.test(token())) return null;
+  const r = await chamar(HOSTS[1], '/debug_token', { input_token: token(), access_token: app + '|' + segredoApp }).catch(() => null);
+  const d = r && r.data;
+  if (!d) return null;
+  const tem = d.scopes || [];
+  return { tem, faltam: PERMISSOES_NECESSARIAS.filter(p => !tem.includes(p)) };
+}
+
 async function diagnostico() {
   const id = await idDaConta();
   const conta = await api('/' + id, { fields: 'username,name,followers_count,media_count' }).catch(() => ({}));
@@ -200,4 +212,4 @@ async function renovarToken() {
   return { token: r.access_token, dias: Math.round((r.expires_in || 0) / 86400) };
 }
 
-module.exports = { publicar, publicarReel, publicarStory, jaNoAr, mesmaLegenda, problemaLegenda, diagnostico, idDaConta, esperarPronto, diasQueFaltam, renovarToken, api };
+module.exports = { permissoesDoToken, PERMISSOES_NECESSARIAS, publicar, publicarReel, publicarStory, jaNoAr, mesmaLegenda, problemaLegenda, diagnostico, idDaConta, esperarPronto, diasQueFaltam, renovarToken, api };

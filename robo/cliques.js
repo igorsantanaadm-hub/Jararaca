@@ -39,7 +39,11 @@ const SUBMENU = id => ({ inline_keyboard: [
 
 // ------------------------------------------------------------------ regras puras (testáveis sem internet)
 function lerCallback(data) {
-  const m = String(data || '').match(/^(ap|aj|de|gc|ca|ft|ct|mc|ma|of|ei|pb|ag|ah|a0|a1|a2|a3|st)\|(J\d{6}-\d+)$/);
+  const s = String(data || '');
+  // v12.1: "dt|J…|AAMMDDHH" agenda num horário de um dos próximos dias (só esta ação leva o 3º pedaço)
+  const d = s.match(/^dt\|(J\d{6}-\d+)\|(\d{8})$/);
+  if (d) return { acao: 'dt', id: d[1], slot: d[2] };
+  const m = s.match(/^(ap|aj|de|gc|ca|ft|ct|mc|ma|of|ei|pb|ag|ah|a0|a1|a2|a3|st|vg)\|(J\d{6}-\d+)$/);
   return m ? { acao: m[1], id: m[2] } : null;
 }
 // resposta escrita no Telegram: só vale se for resposta à mensagem em que o robô pediu a instrução
@@ -73,16 +77,15 @@ function diagnosticoFilaVazia(info, worker) {
   return null;
 }
 const ATALHOS = { mc: 'curto', ma: 'acido', of: 'formato' };
-const DEPOIS_DE_FECHADA = ['ca', 'ft', 'ct', 'aj', 'mc', 'ma', 'of', 'ei', 'pb', 'ag', 'ah', 'a0', 'a1', 'a2', 'a3'];
+const DEPOIS_DE_FECHADA = ['ca', 'ft', 'ct', 'aj', 'mc', 'ma', 'of', 'ei', 'pb', 'ag', 'ah', 'a0', 'a1', 'a2', 'a3', 'dt'];
 
 // ------------------------------------------------------------------ agenda (v4.0)
 // Horários fixos, em Brasília. "já passou hoje" vira amanhã sozinho.
 const SLOTS = { a1: { hora: 12, rotulo: '12h' }, a2: { hora: 19, rotulo: '19h' }, a3: { hora: 8, amanha: true, rotulo: 'amanhã 8h' } };
-const AGENDA = id => ({ inline_keyboard: [
-  [{ text: '🕛 ' + rotuloSlot('a1'), callback_data: 'a1|' + id }, { text: '🕖 ' + rotuloSlot('a2'), callback_data: 'a2|' + id }],
-  [{ text: '🌅 amanhã 8h', callback_data: 'a3|' + id }, { text: '⌨️ Outro dia/horário', callback_data: 'ah|' + id }],
+const AGENDA = (id, agora = new Date(), lista) => ({ inline_keyboard: botoesVagas(id, agora, lista).concat([
+  [{ text: '⌨️ Outro dia/horário', callback_data: 'ah|' + id }, { text: '📅 Ver agenda', callback_data: 'vg|' + id }],
   [{ text: '✖️ Cancelar agendamento', callback_data: 'a0|' + id }],
-  [{ text: '↩️ Voltar', callback_data: 'ca|' + id }]] });
+  [{ text: '↩️ Voltar', callback_data: 'ca|' + id }]]) });
 
 // partes da hora de Brasília (puro, testável com uma data fixa)
 function partesBR(agora) {
@@ -101,6 +104,83 @@ function quandoSlot(codigo, agora = new Date()) {
   return d.toISOString();
 }
 const rotuloSlot = codigo => (SLOTS[codigo] || {}).rotulo || codigo;
+
+// ------------------------------------------------------------------ agenda dos próximos dias (v12.1)
+// Os horários de costume (config.yml → horarios_agenda, padrão 12h e 19h) dos próximos 7 dias viram botões;
+// horário já ocupado por outro post agendado some da lista. "📅 Ver agenda" mostra o que já está marcado.
+const DIAS_AGENDA = 7;
+const horariosAgenda = () => {
+  const h = (config().horarios_agenda || []).map(Number).filter(x => Number.isInteger(x) && x >= 0 && x <= 23);
+  return h.length ? [...new Set(h)].sort((a, b) => a - b) : [12, 19];
+};
+// posts agendados que ainda não foram ao ar (lidos do disco; nos testes, a lista vem pronta)
+function agendadasNoDisco() {
+  let nomes = [];
+  try { nomes = fs.readdirSync(DIR_PAUTAS).filter(n => /^J\d{6}-\d+\.json$/.test(n)); } catch (e) { return []; }
+  const lista = [];
+  for (const n of nomes) {
+    let p; try { p = JSON.parse(fs.readFileSync(path.join(DIR_PAUTAS, n), 'utf8')); } catch (e) { continue; }
+    if (p.agendado && p.status !== 'publicado' && p.status !== 'descartado') lista.push(resumoAgendada(p));
+  }
+  return lista;
+}
+// títulos vindos do RSS às vezes trazem "&acirc;" e afins
+const semEntidades = t => String(t || '').replace(/&([a-z])(acute|grave|circ|tilde|cedil|uml);/gi, (m, l, a) =>
+  (l + { acute: '́', grave: '̀', circ: '̂', tilde: '̃', cedil: '̧', uml: '̈' }[a.toLowerCase()]).normalize('NFC'))
+  .replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&amp;/g, '&');
+const resumoAgendada = p => ({ id: p.id, quando: p.agendado, formato: p.formato || '',
+  titulo: semEntidades((p.pauta || {}).titulo_curto || (p.conteudo || {}).gancho || '').slice(0, 60) });
+// junta a lista com a pauta que acabou de mudar (ela ainda não foi salva quando a mensagem é montada)
+function comPauta(lista, pauta) {
+  const fora = (lista || []).filter(x => !pauta || x.id !== pauta.id);
+  if (pauta && pauta.agendado && pauta.status !== 'publicado') fora.push(resumoAgendada(pauta));
+  return fora.sort((a, b) => Date.parse(a.quando) - Date.parse(b.quando));
+}
+const codigoSlot = iso => { const p = partesBR(new Date(iso)); return [p.year % 100, p.month, p.day, p.hour].map(x => String(x).padStart(2, '0')).join(''); };
+function isoDoSlot(cod) {
+  const m = String(cod || '').match(/^(\d{2})(\d{2})(\d{2})(\d{2})$/);
+  if (!m) return null;
+  const d = new Date(Date.UTC(2000 + Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]) + 3, 0, 0));   // Brasília = UTC-3
+  return isNaN(d) ? null : d.toISOString();
+}
+const nomeDia = (iso, agora) => {
+  const hoje = partesBR(agora), dia = partesBR(new Date(iso));
+  const dif = Math.round((Date.UTC(dia.year, dia.month - 1, dia.day) - Date.UTC(hoje.year, hoje.month - 1, hoje.day)) / 86400000);
+  if (dif === 0) return 'hoje';
+  if (dif === 1) return 'amanhã';
+  return new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'short' }).format(new Date(iso)).replace('.', '') + ' ' + String(dia.day).padStart(2, '0') + '/' + String(dia.month).padStart(2, '0');
+};
+const rotuloHorario = (iso, agora) => nomeDia(iso, agora) + ' ' + partesBR(new Date(iso)).hour + 'h' + (partesBR(new Date(iso)).minute ? String(partesBR(new Date(iso)).minute).padStart(2, '0') : '');
+// horários de costume dos próximos dias, marcando os ocupados (outro post agendado na mesma hora)
+function horariosProximos(agora = new Date(), lista = [], horas = horariosAgenda(), dias = DIAS_AGENDA, excetoId = null) {
+  const hoje = partesBR(agora); const saida = [];
+  for (let d = 0; d < dias; d++) for (const h of horas) {
+    const iso = new Date(Date.UTC(hoje.year, hoje.month - 1, hoje.day, h + 3, 0, 0) + d * 86400000).toISOString();
+    if (Date.parse(iso) <= agora.getTime() + 10 * 60000) continue;   // já passou (ou está em cima da hora)
+    const dono = lista.find(x => x.id !== excetoId && Math.abs(Date.parse(x.quando) - Date.parse(iso)) < 3600000);
+    saida.push({ iso, codigo: codigoSlot(iso), ocupado: dono ? dono.id : null });
+  }
+  return saida;
+}
+// até 4 horários livres em botões (2 por linha)
+function botoesVagas(id, agora = new Date(), lista) {
+  const livres = horariosProximos(agora, lista || agendadasNoDisco(), undefined, undefined, id).filter(x => !x.ocupado).slice(0, 4)
+    .map(x => ({ text: '🗓 ' + rotuloHorario(x.iso, agora), callback_data: 'dt|' + id + '|' + x.codigo }));
+  const linhas = [];
+  for (let i = 0; i < livres.length; i += 2) linhas.push(livres.slice(i, i + 2));
+  return linhas;
+}
+// texto do "📅 Ver agenda": o que já está marcado e os horários de costume livres
+function textoAgenda(agora = new Date(), lista = agendadasNoDisco()) {
+  const ordem = [...lista].filter(x => Date.parse(x.quando) > agora.getTime() - 3600000).sort((a, b) => Date.parse(a.quando) - Date.parse(b.quando));
+  const horas = horariosAgenda();
+  const livres = horariosProximos(agora, ordem, horas).filter(x => !x.ocupado);
+  return ['📅 AGENDA', '',
+    ordem.length ? '🕗 Agendados:' : '🕗 Nenhum post agendado.'].concat(
+    ordem.map(x => '• ' + rotuloHorario(x.quando, agora) + ' — ' + x.id + (x.formato ? ' · ' + x.formato.replace('_', ' ') : '') + (x.titulo ? ' — ' + x.titulo : '')),
+    ['', '🟢 Livres (' + horas.map(h => h + 'h').join(' e ') + ', próximos ' + DIAS_AGENDA + ' dias):',
+      livres.length ? livres.map(x => rotuloHorario(x.iso, agora)).join(' · ') : 'nenhum — todos os horários de costume já têm post']).join('\n');
+}
 
 // Horário livre (v6.0): entende "19h", "19:30", "hoje 21h", "amanhã 8h", "sex 18h30", "22/11 9h", "22/11/2026 09:00".
 // Sem dia: hoje, ou amanhã se a hora já passou. Dia da semana: a próxima vez que ele cair.
@@ -146,11 +226,13 @@ function interpretarHorario(texto, agora = new Date()) {
   return { iso: d.toISOString() };
 }
 // grava o agendamento na pauta (usado pelos botões fixos e pelo horário escrito)
-function agendar(pauta, iso) {
+function agendar(pauta, iso, agora = new Date(), lista) {
   pauta.agendado = iso;
   pauta.historico.push({ ts: new Date().toISOString(), acao: 'agendado para ' + iso });
+  // a confirmação já mostra a agenda inteira (v12.1)
   return { salvar: true, botoes: 'pronta',
-    mensagem: '🕗 ' + pauta.id + ' agendada para ' + diaHoraBR(iso) + '. Publica sozinha nesse horário. Para desistir: Agendar → Cancelar.' };
+    mensagem: '🕗 ' + pauta.id + ' agendada para ' + diaHoraBR(iso) + '. Publica sozinha nesse horário. Para desistir: ✖️ Cancelar agendamento.\n\n'
+      + textoAgenda(agora, comPauta(lista || agendadasNoDisco(), pauta)) };
 }
 const diaHoraBR = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 // pauta pronta para ir ao ar? (aprovada e com arte) — devolve o motivo se não estiver
@@ -159,12 +241,12 @@ const naoPronta = p => !aprovada(p) ? 'aprove a pauta primeiro'
 const horaBRde = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 // arte pronta (v9.4): os horários já vêm aqui, sem o passo extra do 🕗 Agendar. Com agendamento marcado,
 // aparece também o ✖️ para desistir. (O 🕗 Agendar das mensagens antigas continua abrindo o submenu.)
-const PRONTA = (id, agendado) => ({ inline_keyboard: [
-  [{ text: '📤 Publicar agora', callback_data: 'pb|' + id }],
-  [{ text: '🕛 ' + rotuloSlot('a1'), callback_data: 'a1|' + id }, { text: '🕖 ' + rotuloSlot('a2'), callback_data: 'a2|' + id },
-    { text: '🌅 ' + rotuloSlot('a3'), callback_data: 'a3|' + id }],
-  [{ text: '⌨️ Outro dia/horário', callback_data: 'ah|' + id }, { text: '✏️ Ajustar', callback_data: 'aj|' + id }]]
-  .concat(agendado ? [[{ text: '✖️ Cancelar agendamento', callback_data: 'a0|' + id }]] : []) });
+// v12.1: no lugar de "12h / 19h / amanhã 8h" fixos, os próximos horários de costume LIVRES (de vários dias)
+const PRONTA = (id, agendado, agora = new Date(), lista) => ({ inline_keyboard: [
+  [{ text: '📤 Publicar agora', callback_data: 'pb|' + id }]].concat(botoesVagas(id, agora, lista), [
+  [{ text: '⌨️ Outro dia/horário', callback_data: 'ah|' + id }, { text: '📅 Ver agenda', callback_data: 'vg|' + id }],
+  [{ text: '✏️ Ajustar', callback_data: 'aj|' + id }]],
+  agendado ? [[{ text: '✖️ Cancelar agendamento', callback_data: 'a0|' + id }]] : []) });
 // mensagem que acompanha os botões Publicar/Agendar: mostra a legenda exata que vai para o Instagram
 const textoPronta = (id, legenda) => ('📤 ' + id + ' — publicar no Instagram?\n\n✍️ LEGENDA (vai do jeito que está aqui):\n\n'
   + (String(legenda || '').trim() || '⚠️ legenda vazia — a publicação vai ser recusada')).slice(0, 4000);
@@ -177,7 +259,9 @@ const fechada = p => aprovada(p) || p.status === 'descartado' || p.status === 'p
 
 // Aplica um clique à pauta e diz o que fazer no Telegram (sem internet aqui dentro):
 // { salvar, botoes: 'principal'|'submenu'|'nenhum', resposta (aviso curto), mensagem (mensagem nova no chat) }
-function aplicarAcao(pauta, acao, hora, agora = new Date()) {
+function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) {
+  // 📅 Ver agenda (v12.1): vale em qualquer mensagem, até de pauta já publicada
+  if (acao === 'vg') return { mensagem: textoAgenda(agora, lista || agendadasNoDisco()), resposta: 'agenda' };
   if (!pauta) return { resposta: 'pauta não encontrada no repositório' };
   // story (v9.2): só depois do post no ar — ele divulga o post
   if (acao === 'st') {
@@ -233,7 +317,7 @@ function aplicarAcao(pauta, acao, hora, agora = new Date()) {
       + (tinhaArte ? ' — regenerando' : '') };
   }
   // ---- publicação (v4.0): nada vai ao ar sem este clique
-  if (acao === 'pb' || acao === 'ag' || acao === 'ah' || acao === 'a0' || SLOTS[acao]) {
+  if (acao === 'pb' || acao === 'ag' || acao === 'ah' || acao === 'a0' || acao === 'dt' || SLOTS[acao]) {
     const motivo = naoPronta(pauta);
     if (motivo) return { resposta: motivo };
     if (acao === 'pb') return { publicar: true, resposta: 'publicando no Instagram… o resultado chega aqui' };
@@ -245,7 +329,13 @@ function aplicarAcao(pauta, acao, hora, agora = new Date()) {
       marca('agendamento cancelado');
       return { salvar: true, botoes: 'pronta', resposta: 'agendamento cancelado' };
     }
-    return agendar(pauta, quandoSlot(acao, agora));
+    if (acao === 'dt') {
+      // botão de um horário dos próximos dias; mensagem antiga pode trazer horário que já passou
+      const iso = isoDoSlot(slot);
+      if (!iso || Date.parse(iso) <= agora.getTime() + 60000) return { botoes: 'pronta', resposta: 'esse horário já passou — os botões foram atualizados' };
+      return agendar(pauta, iso, agora, lista);
+    }
+    return agendar(pauta, quandoSlot(acao, agora), agora, lista);
   }
   if (ATALHOS[acao]) {
     if (pauta.status === 'descartado') return { resposta: 'pauta descartada — nada a reescrever' };
@@ -696,7 +786,7 @@ async function principal() {
     const cb = lerCallback(q.data);
     const pauta = cb && lerPauta(cb.id);
     const antes = pauta ? pauta.agendado || null : null;
-    const r = aplicarAcao(pauta, cb ? cb.acao : '?', horaBR());
+    const r = aplicarAcao(pauta, cb ? cb.acao : '?', horaBR(), new Date(), cb && cb.slot);
     if (r.salvar) salvarPauta(pauta);
     if (pauta && (pauta.agendado || null) !== antes) await avisarAgenda(pauta.id, pauta.agendado || null);
     await tg('answerCallbackQuery', { callback_query_id: q.id, text: String(r.resposta || 'feito ✅').slice(0, 190) });
@@ -850,4 +940,4 @@ async function aplicarHorarioEscrito(hor, dono) {
 if (require.main === module) {
   (process.argv.includes('--confirmar') ? confirmar() : principal()).catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { arteDaPauta, lerPauta, salvarPauta, PRONTA, lerCallback, lerInstrucaoEscrita, lerHorarioEscrito, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };
+module.exports = { arteDaPauta, lerPauta, salvarPauta, PRONTA, AGENDA, lerCallback, horariosProximos, textoAgenda, isoDoSlot, codigoSlot, lerInstrucaoEscrita, lerHorarioEscrito, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };

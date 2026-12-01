@@ -587,6 +587,18 @@ function textosDoPost(p, k) {
   if (ehReel(p)) escritos.shift();   // no Reel, o gancho é falado (já está na fala do 1º bloco)
   return { escritos: escritos.filter(Boolean), falas: falas.filter(Boolean) };
 }
+// legenda que abre pela fonte ("Segundo o g1…", "No resumo da semana segundo…") ganha o gancho na 1ª linha;
+// se o gancho já estava no meio do texto, ele sai de lá (não aparece duas vezes)
+const COMECA_PELA_FONTE = /^\s*(?:no resumo da semana,?\s+)?(segundo|de acordo com|conforme)\b/i;
+function abrirComGancho(k) {
+  const leg = String(k.legenda || '').trim();
+  const g = String(k.gancho || '').trim().replace(/^["“]|["”]$/g, '');
+  if (!g || !COMECA_PELA_FONTE.test(leg)) return false;
+  const i = leg.indexOf(g);
+  const resto = (i >= 0 ? leg.slice(0, i) + leg.slice(i + g.length) : leg).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').replace(/\s+$/, '').trim();
+  k.legenda = (/[.!?…]$/.test(g) ? g : g + '.') + '\n\n' + resto;
+  return true;
+}
 function travas(p, k, c) {
   const alertas = [];
   if (!String(k.citacao || '').trim()) k.citacao_tipo = 'nenhuma';   // citação vazia = sem citação
@@ -600,8 +612,10 @@ function travas(p, k, c) {
   const achadas = [];
   for (const [onde, t] of Object.entries(campos)) for (const w of norm(t).split(' ')) if (proibidas.includes(w)) achadas.push('"' + w + '" (' + onde + ')');
   if (achadas.length) alertas.push('palavra proibida: ' + [...new Set(achadas)].join(', '));
-  // a 1ª linha da legenda é o que aparece no feed: começar por "Segundo o…" desperdiça o gancho (análise de 27/11)
-  if (/^\s*(segundo|de acordo com|conforme)\b/i.test(String(k.legenda || ''))) alertas.push('legenda começa pela fonte ("Segundo…"): a 1ª frase tem de ser o gancho; a fonte vem depois');
+  // a 1ª linha da legenda é o que aparece no feed: começar por "Segundo o…" desperdiça o gancho (análise de 27/11).
+  // v12.1: o aviso não bastava (9 de 12 posts de 24/11 a 01/12 saíram assim) — o código põe o gancho na frente sozinho
+  abrirComGancho(k);
+  if (COMECA_PELA_FONTE.test(String(k.legenda || ''))) alertas.push('legenda começa pela fonte ("Segundo…"): a 1ª frase tem de ser o gancho; a fonte vem depois');
   if (palavras(k.gancho) > 10) alertas.push('gancho com ' + palavras(k.gancho) + ' palavras (máx. 10)');
   if (!LINHAS.includes(k.linha)) alertas.push('linha inválida: ' + k.linha);
   if (!String(k.cta || '').trim()) alertas.push('sem CTA');
