@@ -1,0 +1,148 @@
+{
+  "id": "J261202-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-02T20:12:53.812Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Comissão mista analisa MP do Imposto Seletivo",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Congresso instala comissão mista para analisar MP das alíquotas do Imposto Seletivo",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZ3pzb0gzS2Q5dUI1YV9UNy1pSi1rRFhVMldLd3R3d214bTduZE1DblB3RnVxSUgwbzBXeWcwMS16ZnJqb0dmTGh2RkZKQk5RUXhjWGc0ZmUxaTRDRjhrbUVnOWdTV1F4VUpZQmVHLS1TaUxBWkJsdVl5bUlXdUkxUXVvcDhBbWxSUzV0bWpySQ?oc=5",
+      "data": 1796241040000,
+      "veiculo": "BPMoney",
+      "chave": "congresso instala comissao mista para analisar mp das aliquotas do imp",
+      "id": 18,
+      "nota": 9,
+      "assunto": "Congresso instala comissão do Imposto Seletivo"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Congresso Nacional instalou nesta quarta-feira a comissão mista responsável por analisar a medida provisória que estabelece as alíquotas do Imposto Seletivo.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "O Globo",
+          "Senado"
+        ]
+      },
+      {
+        "texto": "O colegiado será presidido pela senadora Eliziane Gama (PT-MA) e terá como relator o deputado Reginaldo Lopes (PT-MG).",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "O Globo"
+        ]
+      },
+      {
+        "texto": "A medida provisória foi publicada pelo governo federal em 4 de novembro.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "O Globo"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Medida Provisória sobre alíquotas do Imposto Seletivo",
+    "consulta_oficial": "medida provisoria imposto seletivo novembro 2026",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar se houve andamento na comissão mista e deliberação nos plenários da Câmara e do Senado.",
+    "nao_da_para_afirmar": "Aprovação imediata do texto pelo Congresso.",
+    "falta": "Texto oficial da medida provisória publicado no Diário Oficial da União.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da instalação da comissão mista está confirmado por mais de uma fonte.",
+    "ajustes": []
+  },
+  "alertas": [
+    "atribui fato a veículo que não está na checagem: Globo (cite só veículos da lista dos fatos)",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 2 traz uma verdade inconveniente direta sobre a dinâmica de impostos.",
+    "⚠️ revisar [fato sem apoio] \"segundo O Globo e Senado\" — sugestão: \".\" — Citação de fontes explícitas no texto quebra o estilo da página. (2ª revisão)",
+    "⚠️ revisar [fato sem apoio] \"segundo O Globo\" — sugestão: \".\" — Citação de fonte explícita no texto quebra o estilo da página. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "oglobo.globo.com",
+      "titulo": "Congresso instala comissão para analisar medida do governo que fixa alíquotas do Imposto Seletivo",
+      "url": "https://oglobo.globo.com/economia/noticia/2026/12/02/congresso-instala-comissao-para-analisar-medida-do-governo-que-fixa-aliquotas-do-imposto-seletivo.ghtml",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Comissão mista da MP do Imposto Seletivo é instalada",
+      "url": "https://www12.senado.leg.br/tv/plenario-e-comissoes/comissao-mista-medida-provisoria/2026/12/comissao-mista-da-mp-do-imposto-seletivo-e-instalada",
+      "data": "Wed, 02 Dec 2026 14:30:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "MP fixa alíquotas do Imposto Seletivo para cigarros, bebidas e veículos — Rádio Senado",
+      "url": "https://www12.senado.leg.br/radio/1/noticia/2026/11/06/mp-fixa-aliquotas-do-imposto-seletivo-para-cigarros-bebidas-e-veiculos",
+      "data": "",
+      "oficial": true
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na limitação estrita do poder estatal sobre a economia e a tributação compulsória.",
+    "principio": "O Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Enquanto alguns aceitam taxas para serviços essenciais, os minarquistas rejeitam impostos punitivos e comportamentais.",
+    "contra": "O imposto pode ser repassado ao consumidor.",
+    "rebatida": "Nenhum imposto é repassado de graça; ele reduz a renda de quem produz.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O governo cria, você paga.",
+    "ganchos_alternativos": [
+      "Mais um imposto pra sua conta.",
+      "A comissão que custa caro."
+    ],
+    "legenda": "O Congresso Nacional instalou nesta quarta-feira a comissão mista responsável por analisar a medida provisória que estabelece as alíquotas do Imposto Seletivo, segundo O Globo e Senado. A medida provisória foi publicada pelo governo federal em 4 de novembro, segundo O Globo. A máquina não para de inventar taxa para manter o privilégio de quem vive de imposto.",
+    "cta": "Manda pro amigo que acha que imposto é pouco.",
+    "story": "Você acha que esse novo imposto vai melhorar sua vida?",
+    "enquete": [
+      "Sim, confio",
+      "Não, é só cobrança"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Postagem direta focada na crítica à tributação compulsória, seguindo rigorosamente os fatos e o manual.",
+    "manchete": "MAIS UM IMPOSTO NO CARDÁPIO",
+    "nota_visual": "Fundo preto com tarja amarela e letras grandes em preto com a frase 'IMPOSTO SELETIVO: VOCÊ PAGA A CONTA'.",
+    "subtitulo": "Congresso instala comissão para definir alíquotas.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      580,
+      581
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-02T20:12:53.812Z",
+      "acao": "criado"
+    }
+  ]
+}

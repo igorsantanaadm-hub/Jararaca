@@ -1,0 +1,241 @@
+{
+  "id": "J261202-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-02T20:11:47.651Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Programa protege empresas de multas da reforma tributária",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Que imposto é esse: Governo cria programa para proteger empresas de multas na adaptação à reforma tributária",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNdGUyeW0tWFlUU2J4Zmw2TElZekk1dVk5T2NseEhFUkdXVWpOd09idktNSWUxa3hrNm9hU2dZSjQtSTNUQ0hYTW9LM1hPU0FKa1NReUpOeTVBTHFrSE0zY1N3djJobl9raV9lWHJGaW1Nb1djazY0QlJyNzdRREo4bnMxWWxMU2tsUExrTTRfWmlCaWdOM0tLVGFiVUlka0FVR2JOTVZ4UlVaLWxZS2Q2bzBEdTVWYlhMZ21LYW0xMnZVb0hHV1FlYmIwWFFDRXdrUHlUQm93cXR5WUFFV1VWZDVyZHFRNzBqQWNldldB?oc=5",
+      "data": 1796241360000,
+      "veiculo": "Folha de S.Paulo",
+      "chave": "que imposto e esse governo cria programa para proteger empresas de mul",
+      "id": 10,
+      "nota": 9,
+      "assunto": "Governo cria programa sobre reforma tributária"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Governo publica norma conjunta para regulamentar o Programa Nacional de Conformidade Tributária (PNCT) para 2027, garantindo que empresas de boa-fé não sejam penalizadas por divergências interpretativas no cumprimento de obrigações acessórias relativas ao Imposto sobre Bens e Serviços (IBS) e à Contribuição Social sobre Bens e Serviços (CBS) durante o primeiro ano de transição.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4,
+          9
+        ],
+        "veiculos": [
+          "UOL",
+          "tribunapr.com.br",
+          "reformatributaria.com",
+          "contabeis.com.br"
+        ]
+      },
+      {
+        "texto": "A adesão ao programa de conformidade ocorre de maneira automática para todos os pagadores de impostos sujeitos aos novos tributos, dispensando pedido formal prévio.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          2
+        ],
+        "veiculos": [
+          "UOL"
+        ]
+      },
+      {
+        "texto": "A garantia foi detalhada em ato conjunto publicado pela Receita Federal e pelo Comitê Gestor do IBS (CGIBS).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3
+        ],
+        "veiculos": [
+          "UOL",
+          "reformatributaria.com"
+        ]
+      },
+      {
+        "texto": "O programa protege contra multas, mas não substitui o controle de créditos ou gestão das margens.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          5
+        ],
+        "veiculos": [
+          "alianzo.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Ato Conjunto publicado pela Receita Federal e pelo Comitê Gestor do IBS (CGIBS) regulamentando o Programa Nacional de Conformidade Tributária (PNCT) para 2027",
+    "consulta_oficial": "Ato conjunto Receita Federal Comitê Gestor IBS PNCT 2027",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Que a medida representa perdão de dívidas tributárias passadas, tratando-se especificamente de proteção contra penalidades por falhas e divergências de interpretação no primeiro ano de vigência do novo sistema.",
+    "falta": "Texto integral do ato conjunto publicado no Diário Oficial da União.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a criação do programa de conformidade e dispensa de multas para empresas de boa-fé na reforma tributária está amplamente confirmado por múltiplas fontes e por ato conjunto oficial citado.",
+    "ajustes": [
+      "rechecado com 1 matéria(s) a mais (busca por fato)",
+      "rebaixei \"A adesão ao programa de conformidade ocorre de man…\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "tribunapr.com.br",
+      "titulo": "Reforma tributária começa em 2027 sem multas para erros de boa-fé",
+      "url": "https://www.tribunapr.com.br/noticias/economia/reforma-tributaria-comeca-em-2027-sem-multas-para-erros-de-boa-fe",
+      "data": "Sun, 29 Nov 2026 13:07:12 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "economia.uol.com.br",
+      "titulo": "Reforma tributária em 2027: Fisco perdoa multas de boa-fé",
+      "url": "https://economia.uol.com.br/noticias/redacao/2026/12/02/receita-e-cgibs-perdoam-multas-em-duvidas-da-reforma-tributaria.ghtm",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "reformatributaria.com",
+      "titulo": "Receita deve publicar na 4ª feira detalhes sobre dispensa de multas da CBS por “boa-fé”",
+      "url": "https://www.reformatributaria.com/iva/receita-deve-publicar-na-4a-feira-detalhes-sobre-dispensa-de-multas-da-cbs-por-boa-fe",
+      "data": "Tue, 01 Dec 2026 21:00:03 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "contabeis.com.br",
+      "titulo": "IBS e CBS: empresas de boa-fé terão proteção contra multas em 2027",
+      "url": "https://www.contabeis.com.br/noticias/81384/ibs-e-cbs-empresas-de-boa-fe-terao-protecao-contra-multas-em-2027",
+      "data": "Wed, 02 Dec 2026 12:45:01 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "alianzo.com.br",
+      "titulo": "Apuração assistida da CBS: o que muda no fechamento fiscal de 2027 - Alianzo",
+      "url": "https://alianzo.com.br/blog/apuracao-assistida-da-cbs-o-que-muda-no-fechamento-fiscal-de-2027",
+      "data": "Tue, 01 Dec 2026 22:30:09 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "ibpt.org.br",
+      "titulo": "Home - IBPT Instituto",
+      "url": "https://www.ibpt.org.br",
+      "data": "Wed, 02 Dec 2026 06:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "gov.br",
+      "titulo": "Governo Federal mobiliza forças de segurança na prevenção e repressão a incêndios no Pará — Casa Civil",
+      "url": "https://www.gov.br/casacivil/pt-br/assuntos/noticias/2026/novembro/governo-federal-mobiliza-forcas-de-seguranca-na-prevencao-e-repressao-a-incendios-no-para",
+      "data": "Wed, 02 Dec 2026 00:36:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 8,
+      "dominio": "mtplay.com.br",
+      "titulo": "Nike Electronic Sneakers - NIKE s self lacing sneakers can be controlled from your smartphone - MT PLAY",
+      "url": "https://mtplay.com.br/product/340221231/",
+      "data": "Wed, 02 Dec 2026 04:01:30 GMT",
+      "oficial": false
+    },
+    {
+      "n": 9,
+      "dominio": "cgibs.gov.br",
+      "titulo": "Programa de conformidade para 2027 reconhece boa-fé do contribuinte na transição da reforma tributária - CGIBS - Comitê Gestor do IBS",
+      "url": "https://cgibs.gov.br/programa-de-conformidade-reconhece-boa-fe-do-contribuinte-na-transicao-da-reforma-tributaria",
+      "data": "",
+      "oficial": true
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "O foco está em expor o labirinto burocrático e punitivo que o próprio Estado cria e depois tenta gerenciar.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Alguns veem conformidade como alívio, enquanto minarquistas apontam que a regra complexa exige indulto estatal para o próprio erro que ela impõe.",
+    "contra": "O governo devolve em serviços e protege quem quer cumprir a lei.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, exigindo perdão de multas para um monstro criado pelo próprio Estado.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Cria o problema. Vende o perdão.",
+    "ganchos_alternativos": [
+      "A burocracia é tão cara que precisa de anistia.",
+      "Erro estatal vira multa para o cidadão."
+    ],
+    "legenda": "O governo cria um labirinto tributário tão complexo que precisa lançar o Programa Nacional de Conformidade Tributária para garantir que empresas não sejam punidas por divergências de interpretação no primeiro ano do Imposto sobre Bens e Serviços e da Contribuição Social sobre Bens e Serviços, segundo o UOL e a tribunapr.com.br. A adesão é automática, segundo o UOL. O Estado inventa o imposto, complica a regra e depois cobra gratidão por não multar quem tenta adivinhar o manual.",
+    "cta": "Manda pro amigo que acha que reforma tributária é simplificação.",
+    "story": "Você acha que a reforma tributária vai simplificar sua vida?",
+    "enquete": [
+      "Vai piorar tudo",
+      "Mais imposto disfarçado"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post coerente com o manual, fatos checados e tom combativo adequado.",
+    "slides": [
+      {
+        "titulo": "Cria o problema. Vende o perdão.",
+        "texto": "O governo inventa uma reforma tributária tão confusa que precisa criar um programa para salvar as empresas das próprias multas que ele mesmo aplicaria.",
+        "visual": "Gráfico em tom de alerta com documentos acumulados e carimbo de multas."
+      },
+      {
+        "titulo": "O labirinto do imposto novo",
+        "texto": "Para o Imposto sobre Bens e Serviços e a Contribuição Social sobre Bens e Serviços, a regra é tão intrincada que exige um escudo contra a sanha arrecadadora.",
+        "visual": "Esquema visual mostrando engrenagens emperradas e textos oficiais longos."
+      },
+      {
+        "titulo": "A burocracia que perdoa a si mesma",
+        "texto": "Segundo o UOL, a adesão ao Programa Nacional de Conformidade Tributária é automática para 2027. O Estado cria a armadilha e depois chama de favor não prender o pé.",
+        "visual": "Ícone de um escudo estilizado sobreposto a um bloco de leis complexas."
+      },
+      {
+        "titulo": "A vida real × A teoria do burocrata",
+        "texto": "Enquanto quem produz tenta adivinhar a interpretação correta da norma publicada pela Receita Federal e pelo Comitê Gestor do IBS, o Estado gerencia o próprio caos.",
+        "visual": "Divisão de tela comparando o empresário na planilha e o burocrata assinando regras."
+      },
+      {
+        "titulo": "A conta nunca fecha sozinha",
+        "texto": "Toda intervenção pede outra para consertar a anterior. O imposto é compulsório, a regra é impossível e a solução é um indulto estatal.",
+        "visual": "Balança desregulada com pesos desproporcionais."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      578,
+      579
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-02T20:11:47.651Z",
+      "acao": "criado"
+    }
+  ]
+}
