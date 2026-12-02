@@ -33,7 +33,20 @@ function prepararFerramentas(motor) {
   if (!temComando('ffmpeg', ['-version'])) {
     if (!noActions) throw new Error('falta o FFmpeg (instale: sudo apt-get install ffmpeg)');
     log('instalando o FFmpeg (só nas rodadas com Reel)');
-    execFileSync('bash', ['-c', 'sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg'], { stdio: 'inherit', timeout: 300000 });
+    // v12.3: o apt-get update às vezes passa de 5 min (espelho lento). O binário estático do GitHub baixa em segundos;
+    // o apt fica de reserva.
+    const pasta = require('path').join(require('os').homedir(), 'ffmpeg-estatico');
+    try {
+      execFileSync('bash', ['-c', 'mkdir -p "' + pasta + '" && curl -fsSL --retry 3 --max-time 180 '
+        + 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz'
+        + ' | tar -xJ --strip-components=2 -C "' + pasta + '" --wildcards "*/bin/ffmpeg" "*/bin/ffprobe"'], { stdio: 'inherit', timeout: 240000 });
+      process.env.PATH = pasta + require('path').delimiter + process.env.PATH;
+      if (!temComando('ffmpeg', ['-version'])) throw new Error('binário estático não rodou');
+      log('FFmpeg estático pronto');
+    } catch (e) {
+      log('FFmpeg estático falhou (' + e.message + '): indo pelo apt');
+      execFileSync('bash', ['-c', 'sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg'], { stdio: 'inherit', timeout: 420000 });
+    }
   }
   // 'efeitos' = numpy + soundfile para a trilha/efeitos do Reel dinâmico (ferramentas/trilha.py)
   const pacotes = motor === 'kokoro' ? ['kokoro-onnx', 'soundfile'] : motor === 'edge' ? ['edge-tts'] : motor === 'efeitos' ? ['numpy', 'soundfile'] : [];

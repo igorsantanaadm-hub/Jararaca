@@ -6,6 +6,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-02 — FFmpeg estático no Actions (v12.3)
+- **[motor]** A prévia #5 caiu antes do revisor: o `apt-get update` do FFmpeg passou de 5 min (espelho lento). Agora baixa o binário estático do GitHub (BtbN), que leva segundos; o apt fica de reserva com 7 min.
+
 ## 2026-12-01 — Aprovar já agenda (v12.2)
 - Decisão do Igor: todo post aprovado vai para a agenda. O ✅ Aprovar reserva NA HORA DO CLIQUE o próximo 12h/19h livre (duas aprovações seguidas = 12h e 19h; se hoje só sobra 19h, uma vai hoje 19h e a outra amanhã 12h — regra "a"). Fora: reel_trecho e vídeo longo do YouTube.
 - Arte pronta chega como "🗓 agendado: …" com 🔁 Trocar horário · 📤 Publicar agora · ✏️ Ajustar · ✖️ Tirar da agenda · 📅 Ver agenda. Sem agendamento, continuam os botões de horários livres da v12.1.
