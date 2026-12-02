@@ -1,6 +1,6 @@
 {
   "id": "J261202-2",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-12-02T20:12:53.812Z",
   "formato": "imagem",
@@ -143,6 +143,30 @@
     {
       "ts": "2026-12-02T20:12:53.812Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-02T21:45:40.409Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-12-02T21:45:40.437Z",
+      "acao": "agendado para 2026-12-03T15:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-02T21:45:45.905Z",
+      "acao": "arte gerada (frase, 1 imagem(ns))"
     }
-  ]
+  ],
+  "agendado": "2026-12-03T15:00:00.000Z",
+  "arte": {
+    "variante": "frase",
+    "arquivos": [
+      "pautas/J261202-2-arte/arte.png"
+    ],
+    "gerada": "2026-12-02T21:45:45.905Z",
+    "foto": {
+      "credito": "Foto: Pixabay/sweetlouise",
+      "url": "https://pixabay.com/photos/calculator-calculation-mathematics-7574111/"
+    }
+  }
 }
