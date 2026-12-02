@@ -1,6 +1,6 @@
 {
   "id": "J261202-1",
-  "status": "aprovado_com_alertas",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-12-02T20:11:47.651Z",
   "formato": "carrossel",
@@ -248,9 +248,16 @@
     {
       "ts": "2026-12-02T20:20:20.511Z",
       "acao": "arte gerada (carrossel, 8 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-02T22:02:11.528Z",
+      "acao": "publicado no Instagram (18128695039940683)"
+    },
+    {
+      "ts": "2026-12-02T22:02:16.214Z",
+      "acao": "arte do story gerada"
     }
   ],
-  "agendado": "2026-12-02T22:00:00.000Z",
   "arte": {
     "variante": "carrossel",
     "arquivos": [
@@ -268,5 +275,30 @@
       "credito": "Foto: Pixabay/sweetlouise",
       "url": "https://pixabay.com/photos/calculator-calculation-mathematics-7574111/"
     }
+  },
+  "publicacao": {
+    "id": "18128695039940683",
+    "permalink": "https://www.instagram.com/p/DgdlIFJm84o/",
+    "quando": "2026-12-02T22:01:49+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261202-1/01-capa.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261202-1/02-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261202-1/03-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261202-1/04-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261202-1/05-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261202-1/06-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261202-1/07-principio.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261202-1/08-cta.jpg"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "113428610355794_1860312205672785",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1860312205672785",
+      "pagina": "Jararaca Corporation"
+    }
+  },
+  "story_arte": {
+    "arquivo": "pautas/J261202-1-arte/story.png",
+    "gerada": "2026-12-02T22:02:16.214Z"
   }
 }
