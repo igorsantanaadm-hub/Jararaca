@@ -1,6 +1,6 @@
 {
   "id": "J261201-2",
-  "status": "aprovado_com_alertas",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-12-01T10:30:36.320Z",
   "formato": "carrossel",
@@ -221,6 +221,14 @@
     {
       "ts": "2026-12-01T19:51:11.686Z",
       "acao": "agendado para 2026-12-02T11:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-02T11:01:58.930Z",
+      "acao": "publicado no Instagram (18441707647181376)"
+    },
+    {
+      "ts": "2026-12-02T11:02:06.147Z",
+      "acao": "arte do story gerada"
     }
   ],
   "arte": {
@@ -237,5 +245,28 @@
     "gerada": "2026-12-01T10:36:02.463Z",
     "foto": null
   },
-  "agendado": "2026-12-02T11:00:00.000Z"
+  "publicacao": {
+    "id": "18441707647181376",
+    "permalink": "https://www.instagram.com/p/DgcZlY7m34G/",
+    "quando": "2026-12-02T11:01:39+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261201-2/01-capa.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261201-2/02-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261201-2/03-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261201-2/04-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261201-2/05-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261201-2/06-principio.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261201-2/07-cta.jpg"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "113428610355794_1859648699072469",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1859648699072469",
+      "pagina": "Jararaca Corporation"
+    }
+  },
+  "story_arte": {
+    "arquivo": "pautas/J261201-2-arte/story.png",
+    "gerada": "2026-12-02T11:02:06.147Z"
+  }
 }
