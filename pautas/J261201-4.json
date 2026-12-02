@@ -1,0 +1,176 @@
+{
+  "id": "J261201-4",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-02T00:41:40.126Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Quanto custa?",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Quanto custa? — Governo libera bilhões após ajuste fiscal · Cr3dito suplementar de R$ 2,2 bilh#es para Petrobras · STF determina pagamento do piso dos professores · STF absolve furto de desodorante em farmácia",
+      "veiculo": "pautas J261125-2, J261124-1, J261127-2, J261127-1",
+      "data": 1796172079878,
+      "link": "J261125-2 J261124-1 https://www.instagram.com/reel/DgP9CzVBkGs/ https://www.instagram.com/p/DgQtJGajSn5/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      10,
+      22
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O governo anunciou nesta terça-feira (24) a redução da contenção de gastos do Orçamento de 2026, passando de R$ 16,1 bilhões para R$ 12,6 bilhões, liberando R$ 3,43 bilhões em despesas [1][2].",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Folha",
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "A redução da contenção de gastos ocorre após a exclusão de R$ 10,5 bilhões em subsídios ao diesel da meta fiscal [1][2].",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Folha",
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "Os dados constam no Relatório de Avaliação de Receitas e Despesas do 5º bimestre, divulgado pelo Ministério do Planejamento e Orçamento [1][2].",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Folha",
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "O projeto de ajuste fiscal que permitiu a medida foi aprovado pelo Congresso e sancionado pelo presidente Lula na terça-feira (24) [2].",
+        "status": "FONTE ÚNICA",
+        "fontes": [],
+        "veiculos": [
+          "Poder360"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "A pauta não especifica detalhadamente todas as rubricas que compõem o valor total liberado além da relação com o diesel.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "duração estimada 36s (referência: 10–22s)",
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "⚠️ revisar [intenção atribuída] \"O estado cria a regra, fura a regra e festeja com o seu dinheiro.\" — sugestão: \"A regra é alterada e o orçamento é executado.\" — Atribui intenção festiva a um órgão do Estado sem respaldo nos fatos checados.",
+    "🪝 gancho trocado pela opção mais forte — Usa deboche direto e resume bem a farsa do ajuste fiscal sem infringir regras."
+  ],
+  "materias": [],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "Foca na responsabilidade fiscal e na crítica ao gasto estatal compulsório que penaliza o pagador de impostos.",
+    "principio": "A tributação e o gasto estatal compulsório dividem a sociedade entre pagadores de impostos e consumidores de recursos públicos.",
+    "divergencia": "Liberais divergem sobre o tamanho aceitável do corte de gastos, mas concordam que subsídios e expansões orçamentárias distorcem a economia.",
+    "contra": "O governo argumenta que o ajuste fiscal e a liberação de verbas estimulam a economia e financiam serviços essenciais.",
+    "rebatida": "O governo não investe o que recolhe, apenas redistribui recursos tirados à força de quem produz.",
+    "evitar": "Defender ajuste fiscal técnico sem questionar a legitimidade do gasto público.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Ajuste fiscal para inglês ver.",
+    "ganchos_alternativos": [
+      "Quanto custa liberar bilhões após o ajuste fiscal?",
+      "O dinheiro some e a conta sobra."
+    ],
+    "legenda": "Quanto custa liberar bilhões após o ajuste fiscal? Segundo a Folha e o Poder360, o governo reduziu a contenção de gastos de R$ 16,1 bilhões para R$ 12,6 bilhões após excluir subsídios da meta, liberando R$ 3,43 bilhões. Cortam na teoria para gastar na prática. E a conta sempre sobra para quem trabalha.",
+    "cta": "Manda pro amigo que acha que ajuste fiscal no papel significa menos gastos.",
+    "story": "Você confia em ajuste fiscal que libera bilhões logo depois?",
+    "enquete": [
+      "Sim, é gestão",
+      "Não, é ilusão"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as diretrizes do especial Quanto Custa e do manual Jararaca.",
+    "roteiro": [
+      {
+        "tempo": "00-05",
+        "fala": "Ajuste fiscal para inglês ver. Três bilhões, quatrocentos e trinta milhões de reais liberados do orçamento. A fatia que o governo tira de você.",
+        "tela": "R$ 3,43 BI",
+        "visual": "Texto gigante amarelo em fundo preto com animação rápida de impacto.",
+        "destaques": [
+          "QUANTO CUSTA",
+          "R$ 3,43 BILHÕES",
+          "VOCÊ"
+        ],
+        "busca": "tax forms calculator"
+      },
+      {
+        "tempo": "05-12",
+        "fala": "Segundo a Folha e o Poder360, a contenção caiu de dezesseis bilhões e cem milhões para doze bilhões e seiscentos milhões de reais. Cortam no papel para gastar de novo.",
+        "tela": "R$ 16,1 BI",
+        "visual": "Gráfico em barras verticais subindo rapidamente na tela.",
+        "destaques": [
+          "FOLHA",
+          "DEZESSEIS BILHÕES",
+          "GASTAR"
+        ],
+        "busca": "empty parliament seats"
+      },
+      {
+        "tempo": "12-20",
+        "fala": "O estado cria a regra, fura a regra e festeja com o seu dinheiro. Quem paga a conta é sempre o trabalhador.",
+        "tela": "A CONTA",
+        "visual": "Texto final em destaque máximo com fundo piscando levemente.",
+        "destaques": [
+          "CRIA A REGRA",
+          "SEU DINHEIRO",
+          "TRABALHADOR"
+        ],
+        "busca": "crowded bus commute"
+      },
+      {
+        "tempo": "20-25",
+        "fala": "O governo gasta, o estado festeja e o pagador de impostos paga a conta.",
+        "tela": "QUEM PAGA?",
+        "visual": "Texto estático em destaque absoluto na tela.",
+        "destaques": [
+          "GOVERNO GASTA",
+          "ESTADO",
+          "PAGA A CONTA"
+        ],
+        "busca": "empty streets warning"
+      }
+    ],
+    "manchete": "Quanto custa liberar R$ 3,43 bilhões?",
+    "nota_visual": "Número gigante R$ 3,43 bilhões em amarelo sobre fundo preto com tarja de aviso.",
+    "fonte_id": "J261125-2",
+    "subtitulo": "O ajuste fiscal que vira farra com o seu dinheiro.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      570
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-02T00:41:40.127Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "quanto_custa",
+  "fontes_pautas": [
+    "J261125-2"
+  ]
+}
