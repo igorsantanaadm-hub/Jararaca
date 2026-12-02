@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-02 — Busca sem matérias e revisor que não perguntava (v12.4)
+- Diário de 02/12: 0 de 8 pautas; 7 barradas com "a busca não encontrou matérias", sem erro da Tavily. O código não mudou desde 01/12 (3 entregues). O parâmetro `days` sumiu da documentação da Tavily: a janela agora vai por `start_date`. Se as notícias vierem vazias, há uma busca geral de reserva (Brasil). O log conta quantos resultados cada filtro tira.
+- Prévia #6: o FFmpeg estático instalou em 3 s, mas o revisor falhou em tudo com "parts is not defined" (erro meu no v12.0: a variável se chama `partes`). Corrigido; novo teste com um Gemini de mentira pega esse erro.
+- Pendente: confirmar no próximo diário que a busca voltou e rodar a prévia de novo para ver o revisor agindo.
+
 ## 2026-12-02 — FFmpeg estático no Actions (v12.3)
 - **[motor]** A prévia #5 caiu antes do revisor: o `apt-get update` do FFmpeg passou de 5 min (espelho lento). Agora baixa o binário estático do GitHub (BtbN), que leva segundos; o apt fica de reserva com 7 min.
 

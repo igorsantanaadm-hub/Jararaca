@@ -342,3 +342,21 @@ t('revisor: corrige grafia sem mexer em número nem reescrever; encolhe a letra 
 });
 
 console.log('\n' + n + ' testes da Fase 3 passaram.');
+
+// v12.3: a 1ª prévia com o revisor caiu em "parts is not defined" — este teste chama um Gemini de mentira e confere o pedido
+(async () => {
+  const rv = require('./revisor');
+  const antes = global.fetch, chave = process.env.GEMINI_API_KEY;
+  let pedido = null;
+  process.env.GEMINI_API_KEY = 'teste';
+  global.fetch = async (url, op) => { pedido = JSON.parse(op.body); return { ok: true, status: 200,
+    json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ correcoes: [{ onde: 'tela:0', correto: 'BILHÕES' }] }) }] } }] }) }; };
+  try {
+    const blocos = [{ tela: 'BILHOES', destaques: [] }];
+    const r = await rv.revisarTextos('', blocos);
+    assert.ok(pedido && pedido.contents[0].parts[0].text.includes('BILHOES'), 'o texto devia ir no pedido');
+    assert.strictEqual(blocos[0].tela, 'BILHÕES'); assert.strictEqual(r.feitas.length, 1);
+    console.log('✅ revisor: pergunta ao Gemini com o texto no pedido e aplica a correção devolvida');
+  } catch (e) { console.error('❌ revisor com Gemini de mentira:', e.message); process.exitCode = 1; }
+  finally { global.fetch = antes; if (chave === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = chave; }
+})();

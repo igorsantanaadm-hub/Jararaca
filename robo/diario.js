@@ -170,15 +170,22 @@ async function pesquisar(consulta, modo) {
   if (!q.trim()) return [];
   const corpo = modo === 'oficial'
     ? { query: q, topic: 'general', time_range: 'month', max_results: 5, search_depth: 'basic', include_answer: false, include_raw_content: true, include_domains: OFICIAIS }
-    : { query: q, topic: 'news', days: cfg.dias_busca, max_results: 8, search_depth: modo === 'avancada' ? 'advanced' : 'basic', include_answer: false, include_raw_content: true, exclude_domains: FORA_DA_BUSCA };
+    // v12.4: 'days' sumiu da documentação da Tavily; a janela vai por start_date (AAAA-MM-DD).
+    // 'geral' = reserva sem o filtro de notícias (topic news às vezes volta vazio)
+    : { query: q, topic: modo === 'geral' ? 'general' : 'news', start_date: new Date(Date.now() - (cfg.dias_busca || 4) * 86400000).toISOString().slice(0, 10),
+        max_results: 8, search_depth: modo === 'avancada' ? 'advanced' : 'basic', include_answer: false, include_raw_content: true, exclude_domains: FORA_DA_BUSCA,
+        ...(modo === 'geral' ? { country: 'brazil' } : {}) };
   CONTA.tavily += modo === 'avancada' ? 2 : 1;
   const r = await buscar('https://api.tavily.com/search', {
     method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + segredo('TAVILY_API_KEY') }, body: JSON.stringify(corpo)
   }, 90000);
   if (!r.ok) throw new Error('Tavily: HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
   const j = await r.json();
-  return (j.results || []).filter(x => x && x.url && !FORA_DA_BUSCA.some(d => host(x.url) === d || host(x.url).endsWith('.' + d)))
-    .filter(x => modo === 'oficial' || emPortugues((x.title || '') + ' ' + (x.content || ''))).map(x => ({
+  const brutos = j.results || [];
+  const nosDominios = brutos.filter(x => x && x.url && !FORA_DA_BUSCA.some(d => host(x.url) === d || host(x.url).endsWith('.' + d)));
+  const emPt = nosDominios.filter(x => modo === 'oficial' || emPortugues((x.title || '') + ' ' + (x.content || '')));
+  log('    tavily ' + modo + ': ' + brutos.length + ' resultado(s), ' + nosDominios.length + ' fora da lista de exclusão, ' + emPt.length + ' em português');
+  return emPt.map(x => ({
     titulo: x.title || '', url: x.url, dominio: host(x.url), data: x.published_date || '', oficial: modo === 'oficial',
     trecho: limpa(x.content).slice(0, 900), completo: limpa(x.raw_content).slice(0, 5000)
   }));
@@ -325,6 +332,10 @@ async function pesquisarPauta(p) {
   if (new Set(lista.map(m => m.dominio)).size < 2) {
     log('  busca fraca (' + lista.length + ' relevantes) — tentando com a manchete');
     lista = juntar(lista, relevantes(await pesquisar(manchete, 'basica').catch(() => []), manchete));
+  }
+  if (!lista.length) {
+    log('  nada nas notícias — tentando a busca geral');
+    lista = relevantes(await pesquisar(p.busca || manchete, 'geral').catch(e => { log('  busca geral falhou:', e.message); return []; }), manchete);
   }
   return lista.slice(0, 7);
 }

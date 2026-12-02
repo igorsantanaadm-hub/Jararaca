@@ -24,7 +24,7 @@ async function perguntar(instrucao, partes, schema) {
   const modelo = c.modelo_visao || c.modelo || 'gemini-2.5-flash';
   const corpo = {
     systemInstruction: { parts: [{ text: instrucao }] },
-    contents: [{ role: 'user', parts }],
+    contents: [{ role: 'user', parts: partes }],
     generationConfig: { temperature: 0.1, responseMimeType: 'application/json', responseSchema: schema }
   };
   for (let t = 1; t <= 3; t++) {
