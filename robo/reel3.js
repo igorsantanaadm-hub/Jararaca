@@ -424,7 +424,7 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
     // os gerais (bloco sem busca própria) também passam pela IA, contra o título da pauta; reprovado sai do rodízio
     const titulo = { fala: ((pauta.pauta || {}).titulo_curto || '') + '. ' + ((pauta.pauta || {}).noticia || {}).titulo, tela: '' };
     const lista = [gerais.slice()];
-    (await revisor.revisarFundos([titulo], lista, async () => [], dir, usados)).forEach(f => revisao.push(f.replace('do bloco 1', 'geral')));
+    revisao.push(...await revisor.revisarFundos([titulo], lista, async () => [], dir, usados, () => 'geral'));
     gerais.splice(0, gerais.length, ...lista[0]);
   } catch (e) { log('revisor: fundos sem conferência (' + e.message + ')'); }
   const fundos = gerais.concat(...doBloco);

@@ -108,20 +108,23 @@ async function fundoServe(clipe, b, pasta) {
 
 // confere os clipes de cada bloco; reprovado → busca outro com a mesma busca (até 2 vezes) → senão, fica sem (entra o geral)
 // doBloco: [[clipe]] por bloco (muda no lugar) · buscar: (bloco, evitar) => Promise<[clipe]>
-async function revisarFundos(blocos, doBloco, buscar, pasta, usados) {
+// nome: como o log chama o fundo ('do bloco 2', 'geral'); sem troca, o reprovado sai e entra o geral (ou, se já é geral, sai do rodízio)
+async function revisarFundos(blocos, doBloco, buscar, pasta, usados, nome) {
   const feitas = [];
+  const qual = nome || (i => 'do bloco ' + (i + 1));
+  const semTroca = nome ? ' — saiu do rodízio' : ' — ficou o fundo geral';
   for (const [i, b] of blocos.entries()) {
     const lista = doBloco[i] || [];
     for (let k = 0; k < lista.length; k++) {
       let clipe = lista[k];
       for (let tentativa = 0; tentativa < 3 && clipe; tentativa++) {
         let v;
-        try { v = await fundoServe(clipe, b, pasta); } catch (e) { log('revisor: fundo do bloco ' + (i + 1) + ' sem conferência (' + e.message + ')'); break; }
+        try { v = await fundoServe(clipe, b, pasta); } catch (e) { log('revisor: fundo ' + qual(i) + ' sem conferência (' + e.message + ')'); break; }
         if (v.serve) break;
-        log('revisor: fundo do bloco ' + (i + 1) + ' reprovado — ' + v.motivo);
+        log('revisor: fundo ' + qual(i) + ' reprovado — ' + v.motivo);
         const novo = tentativa < 2 ? ((await buscar(b, usados).catch(() => []))[0]) : null;
         if (novo) usados.add(novo.url);
-        feitas.push('fundo do bloco ' + (i + 1) + ' trocado (' + v.motivo + ')' + (novo ? '' : ' — ficou o fundo geral'));
+        feitas.push('fundo ' + qual(i) + (novo ? ' trocado' : ' reprovado') + ' (' + v.motivo + ')' + (novo ? '' : semTroca));
         clipe = novo || null;
       }
       lista[k] = clipe;
