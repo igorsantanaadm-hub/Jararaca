@@ -1,6 +1,6 @@
 {
   "id": "J261201-4",
-  "status": "pendente",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-12-02T00:41:40.126Z",
   "formato": "reel_narrado",
@@ -167,6 +167,10 @@
     {
       "ts": "2026-12-02T00:41:40.127Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-02T21:46:25.744Z",
+      "acao": "descartado"
     }
   ],
   "especial": "quanto_custa",
