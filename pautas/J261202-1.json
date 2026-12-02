@@ -1,6 +1,6 @@
 {
   "id": "J261202-1",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-12-02T20:11:47.651Z",
   "formato": "carrossel",
@@ -236,6 +236,37 @@
     {
       "ts": "2026-12-02T20:11:47.651Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-02T20:17:53.366Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-12-02T20:17:53.403Z",
+      "acao": "agendado para 2026-12-02T22:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-02T20:20:20.511Z",
+      "acao": "arte gerada (carrossel, 8 imagem(ns))"
     }
-  ]
+  ],
+  "agendado": "2026-12-02T22:00:00.000Z",
+  "arte": {
+    "variante": "carrossel",
+    "arquivos": [
+      "pautas/J261202-1-arte/01-capa.png",
+      "pautas/J261202-1-arte/02-fato.png",
+      "pautas/J261202-1-arte/03-fato.png",
+      "pautas/J261202-1-arte/04-fato.png",
+      "pautas/J261202-1-arte/05-fato.png",
+      "pautas/J261202-1-arte/06-fato.png",
+      "pautas/J261202-1-arte/07-principio.png",
+      "pautas/J261202-1-arte/08-cta.png"
+    ],
+    "gerada": "2026-12-02T20:20:20.511Z",
+    "foto": {
+      "credito": "Foto: Pixabay/sweetlouise",
+      "url": "https://pixabay.com/photos/calculator-calculation-mathematics-7574111/"
+    }
+  }
 }
