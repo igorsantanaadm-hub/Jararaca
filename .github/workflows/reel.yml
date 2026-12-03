@@ -68,7 +68,6 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           # o texto digitado vai por variável, nunca colado no comando (evita injeção no shell)
           PAUTA: ${{ github.event.inputs.pauta }}
           MOTOR: ${{ github.event.inputs.motor }}
