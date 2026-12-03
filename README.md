@@ -37,6 +37,7 @@ Todo dia às 7h (horário de Brasília) o robô faz isto:
 - **Especiais da semana** (workflow *Jararaca Especiais*, chegam na véspera às 20h): domingo *Explica em 30 s*, terça *Quanto custa?*, quinta *O Bote da Semana*. Usam só fatos já checados das pautas da semana; aprovação igual às outras.
 
 - **Rodar na hora:** aba **Actions** → **Jararaca Diário** → **Run workflow**.
+- **Pauta sob encomenda:** no Telegram, `/pauta <notícia ou assunto>` (pode colar o link; se quiser, diga o formato: carrossel, reel ou imagem). O robô faz UMA pauta com as mesmas regras de checagem e manda com os botões em 5 a 10 min; se não passar, explica o motivo. Também roda em **Actions → Pauta sob encomenda → Run workflow**.
 - **O robô não roda mais sozinho quando você publica uma alteração.** Só no horário ou pelo botão acima (assim não gasta créditos nem queima pautas à toa).
 - **Deu erro:** chega um aviso no Telegram e um e-mail do GitHub. Abra a aba Actions, clique na execução com ❌ e veja o passo que falhou. Se o passo for "Testar as regras", uma alteração no código quebrou uma regra.
 - **Mudar o horário:** em `.github/workflows/diario.yml`, a linha `cron: '7 10 * * *'` está em UTC (minuto e hora). Brasília = UTC − 3, então 7h07 = `7 10`, 8h07 = `7 11`, 6h07 = `7 9`.

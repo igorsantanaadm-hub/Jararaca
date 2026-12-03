@@ -1,0 +1,104 @@
+name: Pauta sob encomenda
+
+# Você manda a notícia ou o assunto (pode ter link) e o robô faz UMA pauta com ele, pelo mesmo caminho das pautas
+# do dia (pesquisa, checagem, texto, revisor, travas), e manda no Telegram com os botões de sempre.
+# Dois jeitos de pedir:
+#   - aqui: aba Actions → "Pauta sob encomenda" → "Run workflow" → escreva a pauta → botão verde
+#   - no Telegram: /pauta <notícia ou assunto>   (o robô dos cliques chama este workflow)
+on:
+  workflow_dispatch:
+    inputs:
+      pauta:
+        description: 'Notícia ou assunto da pauta (pode colar o link; formato opcional: carrossel, reel ou imagem)'
+        type: string
+        required: true
+      origem:
+        description: 'De onde veio o pedido (não precisa mexer)'
+        type: string
+        default: github
+
+permissions:
+  contents: write         # para salvar a pauta no repositório
+
+# Grupo próprio: o pedido nunca é cancelado nem segurado por um clique ou pelo diário.
+# Ele só cria um arquivo novo (pautas/J<data>-51.json em diante, faixa só das encomendas), então não briga
+# com os outros robôs pelos números nem na hora de salvar.
+concurrency:
+  group: jararaca-encomenda
+  cancel-in-progress: false
+
+jobs:
+  encomenda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      # o texto entra por variável (nunca colado direto no comando), para nenhum caractere virar comando
+      PAUTA: ${{ inputs.pauta }}
+      ORIGEM: ${{ inputs.origem }}
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+        with:
+          ref: main   # o main de agora: os números das pautas do dia já estão lá
+
+      - name: Preparar o Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Testar as regras (se falhar, o robô não roda)
+        run: npm test
+
+      - name: Montar a pauta
+        id: montar
+        run: node robo/encomenda.js
+
+      - name: Salvar a pauta (antes de mandar, para os botões já acharem ela)
+        id: salvar
+        run: |
+          git config user.name "jararaca-robo"
+          git config user.email "jararaca-robo@users.noreply.github.com"
+          git add pautas 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "encomenda: pauta de $(TZ=America/Sao_Paulo date +%d/%m)"
+          # arquivo novo, de número só das encomendas: o rebase não tem com o que brigar; repete se o push perder a corrida
+          for i in 1 2 3 4; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then echo "salvo na tentativa $i"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          exit 1
+
+      - name: Mandar no Telegram
+        id: enviar
+        run: node robo/encomenda.js --enviar
+
+      - name: Salvar o número da mensagem
+        id: salvar2
+        run: |
+          git add pautas 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "encomenda: enviada"
+          # Se você clicar antes deste push, os cliques mexem no mesmo arquivo. Na briga, vale o que já está
+          # no GitHub (-X ours no rebase = lado do origin/main): perde-se só o número da mensagem, nunca o seu clique.
+          for i in 1 2 3 4; do
+            git fetch origin main
+            if git rebase -X ours origin/main && git push origin HEAD:main; then echo "salvo na tentativa $i"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          exit 1
+
+      # montar e mandar já avisam sozinhos quando falham; aqui é o resto (testes, salvar no GitHub…)
+      - name: Avisar no Telegram se algum passo falhou
+        if: failure() && steps.montar.outcome != 'failure' && steps.enviar.outcome != 'failure'
+        run: node robo/encomenda.js --falhou

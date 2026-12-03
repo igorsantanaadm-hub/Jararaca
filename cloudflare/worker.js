@@ -9,6 +9,7 @@
 //   POST /robo/fila/confirmar      ← o robô confirma até um update_id {ate}     (idem)
 //   POST /robo/agenda              ← o robô marca/desmarca {id, quando|null}    (idem)
 //   GET  /robo/agenda              ← consulta a agenda                          (idem)
+//   (mensagens escritas: só respostas a pedidos do robô e o comando /pauta entram na fila)
 //   GET  /instalar?chave=…         → liga o webhook do Telegram apontando para cá
 //   GET  /desinstalar?chave=…      → desliga o webhook (o robô volta a buscar de hora em hora)
 //
@@ -44,6 +45,9 @@ async function disparar(env, tipo) {
   if (r.status !== 204) throw new Error('GitHub respondeu ' + r.status + ': ' + (await r.text()).slice(0, 200));
 }
 
+// é o comando /pauta? (mesma regra do robo/cliques.js → lerComandoPauta)
+const ehPauta = t => /^\/pauta(?:@\w+)?(?:\s|$)/i.test(String(t || ''));
+
 // quem mandou o update (clique ou mensagem)
 const autor = u => String(((u.callback_query || u.message || {}).from || {}).id || '');
 
@@ -62,8 +66,9 @@ export default {
         if (u.callback_query) ctx.waitUntil(tg(env, 'answerCallbackQuery', { callback_query_id: u.callback_query.id }));
         return texto('ok');
       }
-      // mensagem solta (que não responde a um pedido do robô) é ignorada pelo robô: nem guarda
-      if (u.message && !u.message.reply_to_message) return texto('ok');
+      // mensagem solta (que não responde a um pedido do robô) é ignorada pelo robô: nem guarda.
+      // Única exceção: o comando /pauta <assunto> (pauta sob encomenda), que o robô lê da fila como um clique.
+      if (u.message && !u.message.reply_to_message && !ehPauta(u.message.text)) return texto('ok');
       // guarda ANTES de responder: se falhar, devolve erro e o Telegram entrega de novo
       await central.fetch('https://central/guardar', { method: 'POST', body: JSON.stringify(u) });
       if (u.callback_query) ctx.waitUntil(tg(env, 'answerCallbackQuery', { callback_query_id: u.callback_query.id, text: '⏳ recebido — o robô responde em 1 a 2 min' })

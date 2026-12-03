@@ -127,4 +127,19 @@ Na dúvida, NÃO agrupe: separar demais custa pouco, juntar errado faz o perfil 
 
 Responda só com os grupos de ids que são o mesmo fato. Manchete sem par não entra em grupo nenhum.`;
 
-module.exports = { SYS_TRIAGEM, SYS_REPETIDAS, SYS_PAUTA, SYS_CHECA, SYS_OFICIAL, SYS_CONTEUDO, SYS_REVISOR };
+// Pauta sob encomenda (/pauta no Telegram ou "Run workflow"): o Igor manda a notícia ou o assunto (às vezes com link)
+// e a IA só arruma o pedido no formato das pautas do dia. A pesquisa, a checagem e as travas são as mesmas.
+const SYS_ENCOMENDA = `Você é o editor de pautas de ${PERFIL}. O dono do perfil mandou um PEDIDO de pauta: uma notícia, um assunto ou um link (às vezes com o título da página do link). Prepare UMA pauta com ele, sem trocar de assunto. Você NÃO escreve o post e NÃO publica nada.
+
+Informe:
+- 'manchete': a notícia em uma frase, como manchete de jornal (quem fez o quê). Se veio o título da página do link, use-o quase igual. Não invente número, data nem nome que não esteja no pedido; na dúvida, escreva mais simples.
+- 'titulo_curto': o assunto em até 8 palavras.
+- 'tema_manual': o tema do Manual Jararaca, escolhido pelo ASSUNTO (juros/Selic/Copom → Moeda e inflação; tarifa/importação → Comércio; imposto → Tributação; agência/licença → Regulação etc.).
+- 'formato': o que melhor serve ao tema, somente entre os formatos permitidos (mesmos critérios da rodada do dia: "reel_narrado" = história com virada; "carrossel" = vários dados ou "entenda o caso"; "imagem" = recado rápido). Se o pedido disser o formato, obedeça.
+- 'formato_motivo': por que esse formato, em 1 linha.
+- 'segundo_formato': o segundo formato que também serviria, ou vazio.
+- 'busca': consulta curta (até 8 palavras, em português) para achar matérias sobre o MESMO fato. Use nomes, órgão e o fato, sem opinião.
+- 'nota': de 0 a 10, com os mesmos critérios da triagem (ato concreto do poder público, tema do manual, bolso do cidadão, alcance nacional). A nota só informa: a pauta segue mesmo com nota baixa.
+LINGUAGEM: ${PROIBIDAS}`;
+
+module.exports = { SYS_TRIAGEM, SYS_REPETIDAS, SYS_PAUTA, SYS_CHECA, SYS_OFICIAL, SYS_CONTEUDO, SYS_REVISOR, SYS_ENCOMENDA };

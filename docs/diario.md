@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-03 — Pauta sob encomenda (/pauta)
+- `/pauta <notícia ou assunto>` no Telegram (ou "Run workflow" no workflow novo "Pauta sob encomenda", encomenda.yml) faz UMA pauta na hora pelo mesmo caminho do diário (`diario.produzir`: pesquisa, checagem, ato oficial, texto, revisor, travas). Pode ter link (o título da página entra no pedido) e formato ("carrossel", "reel", "imagem"); sem formato, a IA escolhe. Barrada na checagem: o robô explica o motivo e não faz.
+- Dois tempos, molde do Sabia Não?: robo/encomenda.js grava a pauta, o workflow salva no GitHub e só então manda no Telegram (os botões já acham a pauta). Grupo de concorrência próprio; números a partir de 51 (J261203-51) para nunca colidir com diário/especiais. A rodada do dia lê as encomendas recentes e não repete o assunto (a encomenda não grava memoria.json).
+- Número que só está no pedido não passa nas travas (só os dos fatos checados). O Worker passou a guardar mensagens soltas que começam com /pauta: precisa de `npx wrangler deploy` na pasta cloudflare. cliques.yml ganhou `actions: write`. 77 testes.
+
 ## 2026-12-02 — Busca sem matérias e revisor que não perguntava (v12.4)
 - Diário de 02/12: 0 de 8 pautas; 7 barradas com "a busca não encontrou matérias", sem erro da Tavily. O código não mudou desde 01/12 (3 entregues). O parâmetro `days` sumiu da documentação da Tavily: a janela agora vai por `start_date`. Se as notícias vierem vazias, há uma busca geral de reserva (Brasil). O log conta quantos resultados cada filtro tira.
 - Prévia #6: o FFmpeg estático instalou em 3 s, mas o revisor falhou em tudo com "parts is not defined" (erro meu no v12.0: a variável se chama `partes`). Corrigido; novo teste com um Gemini de mentira pega esse erro.

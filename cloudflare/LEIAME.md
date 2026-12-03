@@ -61,6 +61,10 @@ esperado, e some quando o 6 for feito.
 **7. Testar.** Aperte qualquer botão de uma pauta. O "⏳ recebido" aparece na hora, e na aba Actions surge
 uma rodada *Jararaca Cliques* com o evento `repository_dispatch`. A resposta do robô chega em 1 a 2 min.
 
+## Atualizar o Worker (quando o worker.js mudar)
+Na pasta `cloudflare`: `npx wrangler deploy`. Os segredos e o webhook continuam os mesmos (não precisa abrir o /instalar).
+Ex.: 03/12/2026, o Worker passou a guardar o comando `/pauta` (pauta sob encomenda); sem o deploy, o `/pauta` no Telegram é ignorado.
+
 ## Trocar o token do Telegram depois
 
 Copie o token novo e dê dois cliques em `cloudflare/gravar-token.cmd`: ele grava no Worker sem mostrar na tela

@@ -1,0 +1,150 @@
+// 🐍 Robô Jararaca — PAUTA SOB ENCOMENDA
+// O Igor manda a notícia ou o assunto (pelo /pauta no Telegram ou pelo botão "Run workflow" do GitHub), com ou sem link,
+// e o robô faz UMA pauta com ele pelo MESMO caminho das pautas do dia (diario.produzir):
+// pesquisa (Tavily) → checagem → busca dos fatos fracos → ato oficial → texto → revisor → travas → Telegram com ✅ ✏️ 🗑.
+// As regras não afrouxam: se a checagem barrar, o robô explica o motivo no Telegram e não faz a pauta.
+//
+// Roda em dois tempos (workflow "Pauta sob encomenda"):
+//   node robo/encomenda.js           → monta a pauta e grava em pautas/<id>.json (número a partir de 51: J261203-51)
+//   (o workflow salva no GitHub)
+//   node robo/encomenda.js --enviar  → manda no Telegram. Só depois de salvar: quando você clicar, a pauta já está lá.
+//   node robo/encomenda.js --falhou  → aviso no Telegram se o workflow quebrou num passo sem aviso próprio
+// O diario.js só é carregado dentro das funções: o cliques.js usa limparPedido sem puxar o robô inteiro.
+const fs = require('fs');
+const path = require('path');
+
+const LIMITE = 1000;   // tamanho máximo do pedido (caracteres)
+
+// Limpa o texto do pedido. Devolve '' se não sobrou nada.
+function limparPedido(texto) {
+  return String(texto || '').replace(/\s+/g, ' ').trim().slice(0, LIMITE);
+}
+
+// primeiro link do pedido (se houver)
+function linkDoPedido(texto) {
+  const m = String(texto || '').match(/https?:\/\/[^\s<>"']+/i);
+  return m ? m[0].replace(/[).,;!?]+$/, '') : '';
+}
+
+// formato escrito no pedido ("/pauta carrossel: …", "faz um reel sobre…"); '' = a IA escolhe, como no diário
+function formatoDoPedido(texto, permitidos) {
+  const t = String(texto || '').toLowerCase().replace(/https?:\/\/\S+/g, ' ');   // palavra dentro do link não conta
+  const achado = /\bcarross[eé]l\b/.test(t) ? 'carrossel'
+    : /\b(reel|reels|v[ií]deo)\b/.test(t) ? 'reel_narrado'
+    : /\b(imagem|imagem [uú]nica|post [uú]nico|card)\b/.test(t) ? 'imagem' : '';
+  return achado && (permitidos || []).includes(achado) ? achado : '';
+}
+
+// título da página do link (og:title ou <title>), para a IA saber de que notícia se trata. Falhou = '' (segue sem).
+async function tituloDoLink(url) {
+  if (!url) return '';
+  try {
+    const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; jararaca-robo/1.0)' }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok) return '';
+    const html = (await r.text()).slice(0, 300000);
+    const m = html.match(/<meta[^>]+property=["']og:title["'][^>]*content=["']([^"']+)["']/i)
+      || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]*property=["']og:title["']/i)
+      || html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    return m ? m[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim().slice(0, 300) : '';
+  } catch (e) { return ''; }
+}
+
+// A IA transforma o pedido em uma pauta no mesmo formato da rodada do dia (o que diario.prepararPautas devolve)
+async function virarPauta(d, P, pedido, link, tituloLink) {
+  const permitidos = d.formatosPermitidos();
+  const schema = { type: 'OBJECT', properties: {
+    manchete: { type: 'STRING' }, titulo_curto: { type: 'STRING' }, tema_manual: { type: 'STRING' },
+    formato: { type: 'STRING', enum: permitidos }, formato_motivo: { type: 'STRING' }, segundo_formato: { type: 'STRING' },
+    busca: { type: 'STRING' }, nota: { type: 'INTEGER' }
+  }, required: ['manchete', 'titulo_curto', 'tema_manual', 'formato', 'formato_motivo', 'segundo_formato', 'busca', 'nota'] };
+  const r = await d.gemini(P.SYS_ENCOMENDA, 'FORMATOS PERMITIDOS: ' + permitidos.join(', ') + '\n\nPEDIDO DO DONO: ' + pedido
+    + (tituloLink ? '\nTÍTULO DA PÁGINA DO LINK: ' + tituloLink : ''), schema, 0.4, 'Encomenda');
+  const pedido_formato = formatoDoPedido(pedido, permitidos);
+  if (pedido_formato && pedido_formato !== r.formato) { r.formato = pedido_formato; r.formato_motivo = 'você pediu esse formato'; }
+  if (!permitidos.includes(r.formato)) r.formato = 'carrossel';
+  const manchete = String(tituloLink || r.manchete || pedido).trim();
+  const noticia = {
+    titulo: manchete, link: link || 'sem link (pauta sob encomenda)', data: Date.now(), chave: d.chave(manchete), assunto: r.titulo_curto,
+    veiculo: link ? d.nomeVeiculo(d.host(link)) : 'pedido do Igor',
+    encomenda: true   // diario.travasExtras: números do título do pedido não valem como "checados"
+  };
+  return { id: 1, titulo_curto: r.titulo_curto || manchete, tema_manual: r.tema_manual || '', formato: r.formato, formato_motivo: r.formato_motivo || '',
+    segundo_formato: r.segundo_formato || '', busca: r.busca || manchete, nota: Math.max(0, Math.min(10, Number(r.nota) || 0)), noticia };
+}
+
+// ------------------------------------------------------------------ 1º tempo: montar a pauta
+async function montar() {
+  const d = require('./diario');
+  const P = require('./prompts');
+  const pedido = limparPedido(process.env.PAUTA);
+  const resumo = '"' + pedido.slice(0, 200) + '"';
+  if (!pedido) { await d.telegram('⚠️ Pauta sob encomenda: o pedido veio vazio. Ex.: /pauta Câmara aprova taxa das blusinhas'); return; }
+  let passo = 'entender o pedido';
+  try {
+    console.log('pedido: ' + pedido);
+    const link = linkDoPedido(pedido);
+    const p = await virarPauta(d, P, pedido, link, await tituloDoLink(link));
+    console.log('→ ' + p.titulo_curto + ' [' + p.formato + '] — ' + p.noticia.titulo);
+
+    // mesmo id do diário, na faixa das encomendas (51, 52…): não colide com o diário nem com os especiais rodando juntos
+    const prefixo = 'J' + new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: '2-digit', month: '2-digit', day: '2-digit' }).format(new Date()).replace(/-/g, '');
+    const id = prefixo + '-' + d.proximoNumero(fs.existsSync(d.DIR_PAUTAS) ? fs.readdirSync(d.DIR_PAUTAS) : [], prefixo, true);
+
+    passo = 'pesquisa, checagem e texto';
+    const r = await d.produzir(p, '(encomenda)', id);
+    if (!r.ok) {
+      await d.telegram('🐍 Pauta sob encomenda: ' + resumo + '\n❌ ' + (r.erro ? 'Erro técnico, não é a pauta: ' : 'Não passou na checagem, então não virou pauta.\nMotivo: ')
+        + String(r.motivo || '?').slice(0, 600)
+        + '\n\nNotícia procurada: ' + p.noticia.titulo + '\nBusca: ' + p.busca
+        + (r.erro ? '\n\nTente de novo daqui a pouco.' : '\n\nA busca olha as matérias dos últimos dias; se quiser, mande de novo com mais detalhe (quem, o quê, órgão) ou com o link da matéria.'));
+      return;
+    }
+    // você pediu, então o robô não barra assunto já entregue: só avisa
+    const memoria = d.lerMemoria();
+    const repetido = (memoria._temas || []).some(t => d.mesmoAssunto(p.titulo_curto + ' ' + p.noticia.titulo, t.t));
+    const cabeca = '📝 PAUTA SOB ENCOMENDA — você pediu: ' + resumo + (repetido ? '\n⚠️ assunto parecido com uma pauta entregue nos últimos dias' : '') + '\n\n';
+    d.salvarPauta(id, p, r, [], {
+      encomenda: { pedido, origem: process.env.ORIGEM || 'github', pedida_em: new Date().toISOString() },
+      mensagem_pendente: cabeca + r.msg   // o 2º tempo manda isto e apaga o campo
+    });
+    console.log('pauta ' + id + ' gravada; vai para o Telegram depois de salvar no GitHub');
+  } catch (e) {
+    console.error(e);
+    try { await d.telegram('⚠️ Pauta sob encomenda ' + resumo + ' falhou no passo "' + passo + '": ' + e.message + '\nVeja os detalhes em GitHub → Actions.'); } catch (e2) {}
+    process.exitCode = 1;
+  }
+}
+
+// ------------------------------------------------------------------ 2º tempo: mandar no Telegram
+async function enviar() {
+  const d = require('./diario');
+  const nomes = fs.existsSync(d.DIR_PAUTAS) ? fs.readdirSync(d.DIR_PAUTAS).filter(a => /^J\d{6}-\d+\.json$/.test(a)) : [];
+  for (const nome of nomes) {
+    const arq = path.join(d.DIR_PAUTAS, nome);
+    let p; try { p = JSON.parse(fs.readFileSync(arq, 'utf8')); } catch (e) { continue; }
+    if (!p || !p.encomenda || !p.mensagem_pendente || ((p.telegram || {}).message_ids || []).length) continue;
+    try {
+      const ids = await d.telegram(p.mensagem_pendente, d.botoesPauta(p.id));
+      p.telegram = { message_ids: ids };
+      delete p.mensagem_pendente;
+      p.historico.push({ ts: new Date().toISOString(), acao: 'enviada ao Telegram (pauta sob encomenda)' });
+      fs.writeFileSync(arq, JSON.stringify(p, null, 2) + '\n');
+      console.log('pauta ' + p.id + ' enviada');
+    } catch (e) {
+      console.error(e);
+      try { await d.telegram('⚠️ Pauta sob encomenda ' + p.id + ': a pauta ficou salva no repositório, mas não consegui mandar no Telegram (' + e.message + '). Para refazer, mande o /pauta de novo.'); } catch (e2) {}
+      process.exitCode = 1;
+    }
+  }
+}
+
+// aviso genérico (passo do workflow que quebrou sem avisar sozinho: testes, salvar no GitHub)
+async function falhou() {
+  await require('./diario').telegram('⚠️ Pauta sob encomenda: o workflow falhou num passo (testes das regras ou salvar no GitHub). Abra a aba Actions → "Pauta sob encomenda" e veja o passo com ❌.');
+}
+
+if (require.main === module) {
+  (process.argv.includes('--enviar') ? enviar() : process.argv.includes('--falhou') ? falhou() : montar())
+    .catch(e => { console.error(e); process.exit(1); });
+}
+module.exports = { limparPedido, linkDoPedido, formatoDoPedido, LIMITE, montar, enviar };

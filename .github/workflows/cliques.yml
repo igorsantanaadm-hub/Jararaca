@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write                 # para salvar as pautas atualizadas e o offset
+  actions: write                  # para o /pauta chamar o workflow "Pauta sob encomenda"
 
 concurrency:
   group: jararaca-cliques
@@ -60,6 +61,7 @@ jobs:
           BUFFER_PINTEREST_BOARD: ${{ secrets.BUFFER_PINTEREST_BOARD }}
           JARARACA_WORKER_URL: ${{ secrets.JARARACA_WORKER_URL }}       # v6.0: vazio = jeito antigo (getUpdates)
           JARARACA_WORKER_SECRET: ${{ secrets.JARARACA_WORKER_SECRET }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}                     # /pauta: chama o workflow "Pauta sob encomenda"
         run: node robo/cliques.js
 
       - name: Salvar pautas e offset

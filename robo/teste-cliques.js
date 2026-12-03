@@ -114,6 +114,56 @@ t('número da pauta: maior existente + 1, não a contagem', () => {
   assert.strictEqual(proximoNumero(['J261119-1.json', 'J261119-3.json', 'J261118-7.json', 'J261119-2-arte'], 'J261119'), 4);
 });
 
+t('pauta sob encomenda: /pauta lido, pedido limpo, link e formato pedidos', () => {
+  const { lerComandoPauta } = require('./cliques');
+  const e = require('./encomenda');
+  assert.strictEqual(lerComandoPauta({ text: '/pauta Câmara aprova\n taxa das blusinhas ' }), 'Câmara aprova taxa das blusinhas');
+  assert.strictEqual(lerComandoPauta({ text: '/pauta@JararacaBot taxa' }), 'taxa');
+  assert.strictEqual(lerComandoPauta({ text: '/PAUTA' }), '', 'só o comando: pede o assunto');
+  assert.strictEqual(lerComandoPauta({ text: '/pautas' }), null);
+  assert.strictEqual(lerComandoPauta({ text: 'faz uma /pauta disso' }), null);
+  assert.strictEqual(lerComandoPauta({}), null);
+  assert.strictEqual(e.limparPedido('x'.repeat(5000)).length, e.LIMITE);
+  assert.strictEqual(e.linkDoPedido('veja https://g1.globo.com/economia/noticia/x.ghtml).'), 'https://g1.globo.com/economia/noticia/x.ghtml');
+  assert.strictEqual(e.linkDoPedido('sem link'), '');
+  const todos = ['reel_narrado', 'carrossel', 'imagem'];
+  assert.strictEqual(e.formatoDoPedido('carrossel sobre a taxa', todos), 'carrossel');
+  assert.strictEqual(e.formatoDoPedido('faz um reel da taxa', todos), 'reel_narrado');
+  assert.strictEqual(e.formatoDoPedido('taxa das blusinhas', todos), '', 'sem formato: a IA escolhe');
+  assert.strictEqual(e.formatoDoPedido('https://site.com/video/123 taxa', todos), '', 'palavra dentro do link não conta');
+  assert.strictEqual(e.formatoDoPedido('reel_trecho? reel', ['carrossel']), '', 'formato não permitido não vale');
+});
+t('pauta sob encomenda: números em faixa própria (51+), o diário e os especiais seguem do 1', () => {
+  const { proximoNumero } = require('./diario');
+  const dia = ['J261203-1.json', 'J261203-2.json', 'J261203-51.json', 'J261203-52-arte'];
+  assert.strictEqual(proximoNumero(dia, 'J261203'), 3, 'encomenda não empurra o número do diário');
+  assert.strictEqual(proximoNumero(dia, 'J261203', true), 52);
+  assert.strictEqual(proximoNumero(['J261203-1.json'], 'J261203', true), 51);
+});
+t('pauta sob encomenda: o diário lembra o assunto (não repete no dia seguinte); título do pedido não libera número', () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const d = require('./diario');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jararaca-'));
+  try {
+    const noticia = { titulo: 'Câmara aprova taxa das blusinhas de 20%', chave: 'camara aprova taxa das blusinhas', encomenda: true };
+    const base = { pauta: { titulo_curto: 'Taxa das blusinhas', noticia }, criado: new Date().toISOString() };
+    fs.writeFileSync(path.join(dir, 'J261203-51.json'), JSON.stringify(Object.assign({ encomenda: { pedido: 'x' } }, base)));
+    fs.writeFileSync(path.join(dir, 'J261203-1.json'), JSON.stringify(Object.assign({}, base, { pauta: { titulo_curto: 'Outra', noticia: { chave: 'outra' } } })));
+    fs.writeFileSync(path.join(dir, 'J261120-51.json'), JSON.stringify(Object.assign({ encomenda: {} }, base, { criado: '2026-11-20T10:00:00Z',
+      pauta: { titulo_curto: 'Velha', noticia: { chave: 'velha' } } })));
+    const m = {};
+    assert.strictEqual(d.lembrarEncomendas(m, dir), 1, 'só a encomenda recente');
+    assert.ok(m['camara aprova taxa das blusinhas'] && m._temas.length === 1 && !m.outra && !m.velha);
+    assert.strictEqual(d.lembrarEncomendas(m, dir), 0, 'não lembra duas vezes');
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  // o "título" de uma encomenda saiu do pedido: o 20% só vale se estiver nos fatos checados
+  const c = { afirmacoes: [{ texto: 'A Câmara aprovou a taxa.', status: 'CONFIRMADO', fontes: [1], veiculos: ['g1'] }] };
+  const k = { linha: 'libertário', gancho: 'Taxa de 20%', legenda: 'A taxa é de 20%.', cta: 'Comente', story: 's', enquete: ['a', 'b'], citacao_tipo: 'nenhuma', manchete: 'Taxa de 20%' };
+  const p = { formato: 'imagem', noticia: { titulo: 'Câmara aprova taxa das blusinhas de 20%' } };
+  assert.ok(!d.travas(p, Object.assign({}, k), c).alertas.some(a => /não está nos fatos/.test(a)), 'notícia do diário: título da manchete vale');
+  assert.ok(d.travas(Object.assign({}, p, { noticia: Object.assign({ encomenda: true }, p.noticia) }), Object.assign({}, k), c).alertas.some(a => /não está nos fatos checados: 20/.test(a)));
+});
+
 t('story: só depois do post no ar, uma vez só, e gera a arte se faltar', () => {
   assert.deepStrictEqual(lerCallback('st|J261119-1'), { acao: 'st', id: 'J261119-1' });
   assert.ok(/publique o post primeiro/.test(aplicarAcao(nova({ status: 'aprovado' }), 'st', '10:00').resposta));

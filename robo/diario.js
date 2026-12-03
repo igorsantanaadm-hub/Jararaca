@@ -693,7 +693,8 @@ const numerosDe = t => (String(t || '').match(/\d+(?:[.,]\d+)*/g) || []).map(n =
 const JARGAO = ['aparato estatal', 'meios e fins', 'praxeolog', 'intervencionis', 'coercitiv', 'expropria', 'consumidores liquidos', 'pagadores liquidos', 'expansao fiduciaria', 'custo de oportunidade', 'crowding out'];
 function travasExtras(p, k, c, alertas) {
   const { escritos, falas } = textosDoPost(p, k);
-  const permitidos = new Set(numerosDe(listaFatos(c) + ' ' + p.noticia.titulo).concat([String(new Date().getFullYear())]));
+  // na pauta sob encomenda o "título" saiu do pedido (não de um veículo): só os números dos fatos checados valem
+  const permitidos = new Set(numerosDe(listaFatos(c) + ' ' + (p.noticia.encomenda ? '' : p.noticia.titulo)).concat([String(new Date().getFullYear())]));
   const fora = [...new Set(escritos.flatMap(numerosDe))].filter(n => parseFloat(n) > 10 && !permitidos.has(n));
   if (fora.length) alertas.push('número que não está nos fatos checados: ' + fora.join(', ') + ' (use só números dos fatos, sem arredondar)');
   const extenso = escritos.map(t => norm(t).match(POR_EXTENSO)).filter(Boolean).map(m => m[0]);
@@ -873,12 +874,33 @@ const botoesPauta = id => ({ inline_keyboard: [[
   { text: '✏️ Ajustar', callback_data: 'aj|' + id },
   { text: '🗑 Descartar', callback_data: 'de|' + id }]] });
 // próximo número livre do dia: maior "-N" existente + 1 (nomes = arquivos da pasta de pautas)
-function proximoNumero(nomes, prefixo) {
+// Pautas sob encomenda (/pauta, robo/encomenda.js) usam a faixa a partir de 51 (J261203-51, -52…): elas rodam
+// em paralelo com o diário e os especiais, e com faixas separadas os números nunca colidem.
+const ENCOMENDA_BASE = 50;
+function proximoNumero(nomes, prefixo, encomenda) {
   const re = new RegExp('^' + prefixo + '-(\\d+)\\.json$');
-  return nomes.reduce((max, n) => { const m = re.exec(n); return m ? Math.max(max, Number(m[1])) : max; }, 0) + 1;
+  const naFaixa = n => encomenda ? n > ENCOMENDA_BASE : n <= ENCOMENDA_BASE;
+  return nomes.reduce((max, n) => { const m = re.exec(n); return m && naFaixa(Number(m[1])) ? Math.max(max, Number(m[1])) : max; }, encomenda ? ENCOMENDA_BASE : 0) + 1;
 }
 
-function salvarPauta(id, p, r, ids) {
+// A pauta sob encomenda não grava memoria.json (roda em paralelo com o diário e brigaria no salvamento).
+// Por isso a rodada do dia lê as encomendas recentes das pautas salvas e bloqueia o assunto delas também.
+function lembrarEncomendas(memoria, dir = DIR_PAUTAS) {
+  const limite = Date.now() - (cfg.memoria_dias || 5) * 86400000;
+  let n = 0;
+  const nomes = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
+  for (const nome of nomes.filter(a => /^J\d{6}-\d+\.json$/.test(a))) {
+    let d; try { d = JSON.parse(fs.readFileSync(path.join(dir, nome), 'utf8')); } catch (e) { continue; }
+    const noticia = (d && d.pauta && d.pauta.noticia) || {};
+    if (!d.encomenda || !noticia.chave || memoria[noticia.chave] || !(Date.parse(d.criado) >= limite)) continue;
+    lembrar(memoria, { titulo_curto: d.pauta.titulo_curto, noticia });
+    n++;
+  }
+  if (n) log('encomendas recentes lembradas na memória: ' + n);
+  return n;
+}
+
+function salvarPauta(id, p, r, ids, extra) {
   fs.mkdirSync(DIR_PAUTAS, { recursive: true });
   const dados = {
     id, status: 'pendente', versao: 1, criado: new Date().toISOString(), formato: p.formato,
@@ -888,6 +910,7 @@ function salvarPauta(id, p, r, ids) {
     conteudo: r.k, telegram: { message_ids: ids },
     historico: [{ ts: new Date().toISOString(), acao: 'criado' }]
   };
+  Object.assign(dados, extra || {});   // campos a mais (ex.: "encomenda" da pauta sob encomenda)
   fs.writeFileSync(path.join(DIR_PAUTAS, id + '.json'), JSON.stringify(dados, null, 2) + '\n');
 }
 
@@ -895,6 +918,7 @@ function salvarPauta(id, p, r, ids) {
 async function principal() {
   if (CITACOES.length < 20) throw new Error('manual.txt sem a lista de citações');
   const memoria = lerMemoria();
+  lembrarEncomendas(memoria);   // assunto pedido pelo /pauta não volta na rodada do dia
   const { candidatos } = await coletar(memoria);
   if (!candidatos.length) { await telegram('🐍 Jararaca ' + hoje() + ': nenhuma notícia nova nas fontes hoje.'); return; }
   const triadas = await triagem(candidatos, memoria);
@@ -944,5 +968,7 @@ if (require.main === module) {
 }
 module.exports = { emPortugues, principal, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
   reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero,
+  // usados pela pauta sob encomenda (robo/encomenda.js)
+  produzir, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,
   // usados pelos especiais (robo/especiais.js)
   listaFatos, gemini, telegram, schemaConteudo, corrigirTravas, SISTEMA_TEXTO, salvarPauta, botoesPauta, revisar, fmtData, DIR_PAUTAS, numerosDe };

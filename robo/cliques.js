@@ -63,6 +63,26 @@ function lerHorarioEscrito(msg) {
   const texto = String(msg.text || '').trim();
   return id && texto ? { id, texto: texto.slice(0, 80) } : null;
 }
+// comando /pauta <notícia ou assunto> (pauta sob encomenda): vale como mensagem solta, sem responder a nada.
+// Devolve o texto do pedido ('' se veio só o comando) ou null se a mensagem não é o comando.
+function lerComandoPauta(msg) {
+  const m = String((msg && msg.text) || '').match(/^\/pauta(?:@\w+)?(?:\s+([\s\S]*))?$/i);
+  return m ? require('./encomenda').limparPedido(m[1]) : null;
+}
+// chama o workflow "Pauta sob encomenda" (precisa de "actions: write" no cliques.yml e do GITHUB_TOKEN no env)
+async function dispararEncomenda(pedido) {
+  const repo = process.env.GITHUB_REPOSITORY, token = String(process.env.GITHUB_TOKEN || '').trim();
+  if (!repo || !token) { log('sem GITHUB_TOKEN/GITHUB_REPOSITORY: não dá para chamar a pauta sob encomenda'); return false; }
+  try {
+    const r = await fetch('https://api.github.com/repos/' + repo + '/actions/workflows/encomenda.yml/dispatches', {
+      method: 'POST', signal: AbortSignal.timeout(30000),
+      headers: { authorization: 'Bearer ' + token, accept: 'application/vnd.github+json', 'user-agent': 'jararaca-robo', 'content-type': 'application/json' },
+      body: JSON.stringify({ ref: 'main', inputs: { pauta: pedido, origem: 'telegram' } }) });
+    if (r.status === 204) return true;
+    log('o GitHub recusou a pauta sob encomenda: HTTP ' + r.status + ' ' + (await r.text()).slice(0, 150));
+  } catch (e) { log('não consegui chamar a pauta sob encomenda: ' + e.message); }
+  return false;
+}
 // fila vazia: diz se o motivo é webhook no lugar errado ou cliques parados que a leitura não pegou.
 // Sem Worker, qualquer webhook rouba os cliques; com Worker, o webhook TEM de apontar para ele.
 function diagnosticoFilaVazia(info, worker) {
@@ -816,6 +836,17 @@ async function principal() {
     // instrução escrita (resposta à mensagem em que o robô pediu)
     if (u.message) {
       if (String(u.message.from && u.message.from.id) !== dono) continue;
+      // pauta sob encomenda: /pauta <notícia ou assunto> → o workflow "Pauta sob encomenda" faz UMA pauta agora
+      const pedido = lerComandoPauta(u.message);
+      if (pedido !== null) {
+        if (!pedido) { await tg('sendMessage', { chat_id: dono, text: 'Escreva a notícia ou o assunto depois do comando. Ex.: /pauta Câmara aprova taxa das blusinhas (pode colar o link da matéria; se quiser um formato, diga: carrossel, reel ou imagem).' }); continue; }
+        log('pauta sob encomenda: ' + pedido);
+        const ok = await dispararEncomenda(pedido);
+        await tg('sendMessage', { chat_id: dono, link_preview_options: { is_disabled: true }, text: ok
+          ? '📝 Pauta recebida: "' + pedido.slice(0, 200) + '".\nO robô vai pesquisar e checar agora (mesmas regras das pautas do dia); chega aqui em uns 5 a 10 minutos, com os botões de sempre. Se não passar na checagem, ele explica o motivo.'
+          : '⚠️ Não consegui começar a pauta "' + pedido.slice(0, 200) + '" agora. Para fazer na hora: GitHub → aba Actions → "Pauta sob encomenda" → "Run workflow" → cole o pedido.' });
+        continue;
+      }
       // horário escrito (v6.0): resposta ao "🕗 horário para J…"
       const hor = lerHorarioEscrito(u.message);
       if (hor) { await aplicarHorarioEscrito(hor, dono); continue; }
@@ -989,4 +1020,4 @@ async function aplicarHorarioEscrito(hor, dono) {
 if (require.main === module) {
   (process.argv.includes('--confirmar') ? confirmar() : principal()).catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { arteDaPauta, lerPauta, salvarPauta, PRONTA, AGENDA, lerCallback, horariosProximos, textoAgenda, isoDoSlot, codigoSlot, lerInstrucaoEscrita, lerHorarioEscrito, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };
+module.exports = { arteDaPauta, lerPauta, salvarPauta, PRONTA, AGENDA, lerCallback, horariosProximos, textoAgenda, isoDoSlot, codigoSlot, lerInstrucaoEscrita, lerHorarioEscrito, lerComandoPauta, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };
