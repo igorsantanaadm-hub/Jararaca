@@ -55,7 +55,6 @@ jobs:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           JARARACA_PAT: ${{ secrets.JARARACA_PAT }}       # sobe o JPEG para o repo público de mídia
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}                 # v7.0: outras redes pelo Buffer (opcional)
           BUFFER_PINTEREST_BOARD: ${{ secrets.BUFFER_PINTEREST_BOARD }}
