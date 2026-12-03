@@ -1,6 +1,6 @@
 {
   "id": "J261203-1",
-  "status": "aprovado",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-12-03T11:25:53.587Z",
   "formato": "carrossel",
@@ -211,9 +211,16 @@
     {
       "ts": "2026-12-03T11:35:54.381Z",
       "acao": "arte gerada (carrossel, 8 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-03T22:01:43.964Z",
+      "acao": "publicado no Instagram (17919945576498272)"
+    },
+    {
+      "ts": "2026-12-03T22:01:55.292Z",
+      "acao": "arte do story gerada"
     }
   ],
-  "agendado": "2026-12-03T22:00:00.000Z",
   "arte": {
     "variante": "carrossel",
     "arquivos": [
@@ -231,5 +238,28 @@
       "credito": "Foto: Pixabay/detait",
       "url": "https://pixabay.com/photos/budapest-parliament-hungarian-10333108/"
     }
+  },
+  "publicacao": {
+    "id": "17919945576498272",
+    "permalink": "https://www.instagram.com/p/DggJ6JbDfuB/",
+    "quando": "2026-12-03T22:01:39+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261203-1/01-capa.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261203-1/02-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261203-1/03-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261203-1/04-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261203-1/05-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261203-1/06-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261203-1/07-principio.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261203-1/08-cta.jpg"
+    ],
+    "agendada": true,
+    "facebook": {
+      "erro": "o token é da Página 1431993116671383, diferente do FB_PAGE_ID cadastrado"
+    }
+  },
+  "story_arte": {
+    "arquivo": "pautas/J261203-1-arte/story.png",
+    "gerada": "2026-12-03T22:01:55.292Z"
   }
 }
