@@ -1,14 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Dino suspende emendas parlamentares no Orçamento (Dino suspende emendas de Flávio Bolsonaro ao Orçamento de 2027) Dino suspende emendas parlamentares",
-      "ts": 1795859816312
-    },
-    {
-      "t": "Projeto quer proibir reajuste salarial de deputados (Kim Kataguiri quer proibir que deputados reajustem o próprio salário) Deputado quer proibir reajuste de salário",
-      "ts": 1795859850891
-    },
-    {
       "t": "STF arquiva In&#233;rito das Fake News (STF arquiva Inquérito das Fake News: balanço de 7 anos e polêmicas) STF arquiva Inquérito das Fake News",
       "ts": 1795946276817
     },
@@ -43,20 +35,19 @@
     {
       "t": "Comissão mista analisa MP do Imposto Seletivo (Congresso instala comissão mista para analisar MP das alíquotas do Imposto Seletivo) Congresso instala comissão do Imposto Seletivo",
       "ts": 1796242371593
+    },
+    {
+      "t": "STF julga constitucionalidade da Lei da Dosimetria (STF vai julgar a constitucionalidade da Lei da Dosimetria nesta sexta-feira (4)) STF julga lei da dosimetria",
+      "ts": 1796297151452
+    },
+    {
+      "t": "PEC fiscal preve corte de emendas e Previdencia (PEC do ajuste fiscal deve prever corte de emendas e contenção na Previdência se dívida pública subir) PEC do ajuste fiscal prevve cortes",
+      "ts": 1796297208849
     }
   ],
   "_barradas": {
-    "moraes rejeita pedido de r 324 milhoes extras para bancar supersalario": 1796210203153,
-    "stf estuda enviar projeto de lei ao congresso para reajustar salarios ": 1796210212357,
-    "senado vota projeto que acaba com quarentena para politicos em agencia": 1796210231807,
-    "a eutanasia estatal do lucro presumido": 1796210245909,
-    "stf flexibiliza contratacao de portuarios para adequacao a escala 5 2": 1796210260910,
-    "nova taxa do governo aparece em 45 das notas fiscais mas maioria das e": 1796210270038,
-    "aposentados de mais de 65 anos ficam isentos do imposto de renda com n": 1796210305200,
-    "com reforma militar travada na camara gastos superam contribuicoes em ": 1796210316623
+    "moraes determina busca e apreensao a jornalista apos reportagem sobre ": 1796297123200
   },
-  "dino suspende emendas de flavio bolsonaro ao orcamento de 2027": 1795859816312,
-  "kim kataguiri quer proibir que deputados reajustem o proprio salario": 1795859850891,
   "stf arquiva inquerito das fake news balanco de 7 anos e polemicas": 1795946276817,
   "trama golpista decisao do stf sobre lei da dosimetria pode beneficiar ": 1795946611559,
   "lula soma ao menos 34 medidas de alta de tributos desde 2023": 1796034579275,
@@ -65,5 +56,7 @@
   "camara vota hoje projeto que muda as regras para as big techs no brasi": 1796121031094,
   "trabuco comeca transicao na fazenda em reuniao com durigan sobre conte": 1796124073877,
   "que imposto e esse governo cria programa para proteger empresas de mul": 1796242305302,
-  "congresso instala comissao mista para analisar mp das aliquotas do imp": 1796242371593
+  "congresso instala comissao mista para analisar mp das aliquotas do imp": 1796242371593,
+  "stf vai julgar a constitucionalidade da lei da dosimetria nesta sexta ": 1796297151452,
+  "pec do ajuste fiscal deve prever corte de emendas e contencao na previ": 1796297208849
 }

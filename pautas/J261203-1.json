@@ -1,0 +1,204 @@
+{
+  "id": "J261203-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-03T11:25:53.587Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "STF julga constitucionalidade da Lei da Dosimetria",
+    "nota": 8,
+    "noticia": {
+      "titulo": "STF vai julgar a constitucionalidade da Lei da Dosimetria nesta sexta-feira (4)",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxObklSM3VsWGdSQzZ4NXhYc2NsdWM0OXVibml0dnBSaHpPeVlOSTloUVBzZER0ZFNKYjJUb3FaNXVkNGVzSVFZZ2tOOE9ReFlTODY1S2UtN1VoNlhqU05tUENsV2FJOHo4SF82ZktyMjlIa3V3MmtZQ0NuckNKcExCVnljR1lKZlNJLVhURVJWbmdVQTdvQXVMbjVpbDNZT1ZTQ0p1LWRSS09aTHF1TngwM3VFN0FpOVFQdVlMcjl0bEVVQkk?oc=5",
+      "data": 1796295900000,
+      "veiculo": "TV Guararapes",
+      "chave": "stf vai julgar a constitucionalidade da lei da dosimetria nesta sexta ",
+      "id": 7,
+      "nota": 8,
+      "assunto": "STF julga lei da dosimetria"
+    },
+    "tema_manual": "Regulação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O STF (Supremo Tribunal Federal) vai começar a julgar, nesta sexta-feira (4), a constitucionalidade da Lei da Dosimetria [1].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "R7",
+          "cartacapital.com.br",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "O julgamento ocorrerá no plenário virtual, com início previsto para 4 de dezembro e encerramento em 15 de dezembro [1].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "R7",
+          "cartacapital.com.br",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "A aplicação da Lei da Dosimetria está suspensa por determinação do ministro Alexandre de Moraes, relator das ações na Corte, desde maio [1].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "R7",
+          "cartacapital.com.br",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "A Lei 15.402/2026 foi promulgada em 8 de maio, depois que o Congresso derrubou o veto integral do presidente Luiz Inácio Lula da Silva ao projeto [1].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "R7",
+          "cartacapital.com.br",
+          "migalhas.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Conferir se o julgamento no plenário virtual do STF foi mantido ou alterado para o plenário físico.",
+    "nao_da_para_afirmar": "Que a decisão final sobre a constitucionalidade da lei ocorrerá e será publicada obrigatoriamente ainda no dia 4 de dezembro.",
+    "falta": "Pauta oficial de julgamentos do STF.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da pauta está confirmado por múltiplas fontes jornalísticas.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — Mais direto e informativo sobre o conflito entre os Poderes."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "noticias.r7.com",
+      "titulo": "STF vai julgar se Lei da Dosimetria é constitucional após seis meses da suspensão – R7 Notícias",
+      "url": "https://noticias.r7.com/brasilia/stf-vai-julgar-se-lei-da-dosimetria-e-constitucional-apos-seis-meses-da-suspensao-03122026",
+      "data": "Thu, 03 Dec 2026 05:00:01 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "cartacapital.com.br",
+      "titulo": "STF julga nesta semana redução da pena de Bolsonaro; saiba como será",
+      "url": "https://www.cartacapital.com.br/politica/stf-julga-nesta-semana-reducao-da-pena-de-bolsonaro-saiba-como-sera",
+      "data": "Mon, 30 Nov 2026 13:55:37 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "migalhas.com.br",
+      "titulo": "STF retoma análise da lei da dosimetria após seis meses de suspensão - Migalhas",
+      "url": "https://www.migalhas.com.br/quentes/469486/stf-retoma-analise-da-lei-da-dosimetria-apos-seis-meses-de-suspensao",
+      "data": "Mon, 30 Nov 2026 15:30:59 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "jota.info",
+      "titulo": "Moraes nega pedido de partidos de esquerda para que dosimetria seja analisada em plenário físico",
+      "url": "https://www.jota.info/stf/do-supremo/moraes-nega-pedido-de-partidos-de-esquerda-para-que-dosimetria-seja-analisada-em-plenario-fisico",
+      "data": "Wed, 02 Dec 2026 21:20:02 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "Foca na limitação do poder estatal e na invasão de competências entre os Poderes.",
+    "principio": "Regulação: substitui a escolha do consumidor pelo decreto do burocrata, gera escassez e cartéis; intervenção gera nova intervenção",
+    "divergencia": "Liberais divergem sobre o grau aceitável de controle judicial sobre leis aprovadas pelo Legislativo.",
+    "contra": "A regulação pode ser pontual.",
+    "rebatida": "Toda intervenção pede outra para corrigir a anterior.",
+    "evitar": "Propor agências reguladoras mais eficientes.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Congresso vota, o Supremo suspende.",
+    "ganchos_alternativos": [
+      "A caneta decide, o voto suspende.",
+      "Quem manda de verdade?"
+    ],
+    "legenda": "O Congresso derrubou o veto, a Lei 15.402/2026 foi promulgada, mas a caneta do STF suspendeu tudo em maio. Segundo o R7, o julgamento no plenário virtual vai de 4 de dezembro até 15 de dezembro. O jogo das regras nunca para.",
+    "cta": "Manda pro amigo que acha que voto no Congresso serve para alguma coisa.",
+    "story": "Você acha que o Congresso ou o STF manda mais no país?",
+    "enquete": [
+      "Congresso",
+      "STF"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados com a doutrina do manual.",
+    "slides": [
+      {
+        "titulo": "A caneta decide, o voto suspende.",
+        "texto": "O Congresso aprova. O presidente veta. O Congresso derruba o veto. E o STF suspende. Entenda o caso da Lei 15.402/2026. Arrasta →",
+        "visual": "Fundo preto, texto grande em amarelo, ícone de balança e martelo cruzados."
+      },
+      {
+        "titulo": "Promulgada em maio",
+        "texto": "A Lei 15.402/2026 foi promulgada em 8 de maio, depois que o Congresso derrubou o veto integral do presidente Luiz Inácio Lula da Silva.",
+        "visual": "Linha do tempo simples mostrando o veto derrubado e a promulgação."
+      },
+      {
+        "titulo": "Suspensa antes de andar",
+        "texto": "A aplicação da Lei da Dosimetria está suspensa por determinação do ministro Alexandre de Moraes, relator das ações na Corte, desde maio.",
+        "visual": "Gráfico de barras indicando o status de suspensão."
+      },
+      {
+        "titulo": "Julgamento virtual",
+        "texto": "Segundo o R7, o STF começa a julgar a constitucionalidade da norma no plenário virtual, com início em 4 de dezembro e encerramento em 15 de dezembro.",
+        "visual": "Calendário estilizado com as datas destacadas em amarelo."
+      },
+      {
+        "titulo": "A intervenção infinita",
+        "texto": "Toda intervenção pede outra para corrigir a anterior. O jogo de forças entre os Poderes nunca acaba, e quem paga a conta é sempre o cidadão.",
+        "visual": "Texto centralizado em caixa alta com tarja amarela."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      603,
+      604
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-03T11:25:53.587Z",
+      "acao": "criado"
+    }
+  ]
+}

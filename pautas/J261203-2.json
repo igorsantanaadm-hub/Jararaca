@@ -1,0 +1,186 @@
+{
+  "id": "J261203-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-03T11:26:50.920Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "PEC fiscal preve corte de emendas e Previdencia",
+    "nota": 8,
+    "noticia": {
+      "titulo": "PEC do ajuste fiscal deve prever corte de emendas e contenção na Previdência se dívida pública subir",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE56eXQ1OGNKdlJ2REJPVlJZMHMxaTZSRndWY3VRbFNJXzhjTDdjRjNYVlBfNUN4N0MzXzNSdzRoZ2JFaTV5SG45VGVRM1FwcHNIZV9pY0Jib0ZzMmtMQTFkZFo4amN5aVNwbHlV?oc=5",
+      "data": 1796292416000,
+      "veiculo": "ICL Notícias",
+      "chave": "pec do ajuste fiscal deve prever corte de emendas e contencao na previ",
+      "id": 31,
+      "nota": 8,
+      "assunto": "PEC do ajuste fiscal prevve cortes"
+    },
+    "tema_manual": "Gastos Públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A PEC do ajuste fiscal deve prever corte de 30% nas emendas parlamentares obrigatórias e metas de contenção de gastos com a Previdência Social e o BPC caso o governo observe aumento na dívida pública.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Folha",
+          "Estadão"
+        ]
+      },
+      {
+        "texto": "O pacote fiscal em discussão pelo governo planeja reduzir despesas públicas em até R$ 50 bilhões, podendo alcançar até R$ 80 bilhões combinando cortes e aumento de receitas.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Folha",
+          "Estadão",
+          "O Globo"
+        ]
+      },
+      {
+        "texto": "As iniciativas foram sinalizadas pela equipe econômica a integrantes do mercado financeiro e serão validadas com o presidente Luiz Inácio Lula da Silva.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Folha",
+          "Estadão"
+        ]
+      },
+      {
+        "texto": "O futuro ministro da Fazenda, Luiz Carlos Trabuco, participou de discussões e reuniões no Palácio do Planalto sobre as medidas fiscais junto ao atual ministro Dario Durigan e ao presidente Lula.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Folha",
+          "Estadão"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar o envio oficial da PEC ao Congresso Nacional e o texto final apresentado pelo governo.",
+    "nao_da_para_afirmar": "A garantia de que a proposta será aprovada pelo Congresso nos termos atuais.",
+    "falta": "Texto oficial da PEC protocolado no Congresso Nacional.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da pauta está plenamente confirmado por veículos de imprensa diferentes com base em relatos da equipe econômica.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "⚠️ revisar [fato sem apoio] \"O futuro ministro Luiz Carlos Trabuco participou\" — sugestão: \"O futuro ministro participou\" — Os fatos dizem que o futuro ministro da Fazenda se chama Luiz Carlos Trabuco, mas este nome não consta nos fatos checados como nome do ministro.",
+    "🪝 gancho trocado pela opção mais forte — Faz uma pergunta irônica e direta que questiona a real eficácia das medidas fiscais do governo."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "PEC do ajuste fiscal corta emendas e mira dívida - 02/12/2026 - Economia - Folha",
+      "url": "https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-deve-prever-corte-de-emendas-e-contencao-na-previdencia-se-divida-publica-subir.shtml",
+      "data": "Wed, 02 Dec 2026 18:27:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "estadao.com.br",
+      "titulo": "Ajuste fiscal: Governo prepara mecanismos em PEC para cortar gastos e mira economia de até R$ 80 bi - Estadão",
+      "url": "https://www.estadao.com.br/economia/governo-prepara-mecanismos-em-pec-para-cortar-despesas-e-mira-economia-de-ate-r-80-bi",
+      "data": "Thu, 03 Dec 2026 00:03:11 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "oglobo.globo.com",
+      "titulo": "Supersalários devem ficar fora da PEC do ajuste fiscal e ser tratados em projeto de lei",
+      "url": "https://oglobo.globo.com/economia/fabio-graner/post/2026/12/supersalarios-devem-ficar-fora-da-pec-do-ajuste-fiscal-e-ser-tratados-em-projeto-de-lei.ghtml",
+      "data": "",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "Aborda o gasto público descontrolado e a necessidade de limite ao poder estatal sobre os recursos.",
+    "principio": "O governo não investe o que arrecada; apenas gasta e depende de inflação ou endividamento para bancar sua máquina, dividindo a sociedade entre pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o peso ideal entre corte de gastos e eliminação de privilégios para conter o déficit.",
+    "contra": "O governo precisa gastar para manter serviços essenciais e ajustar as contas públicas.",
+    "rebatida": "O Estado não gera recursos, apenas consome o que retira de quem produz.",
+    "evitar": "Propor ajuste fiscal indolor ou reforma sem acabar com a raiz do gasto público.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Corte de gastos ou maquiagem fiscal?",
+    "ganchos_alternativos": [
+      "A conta chegou. E adivinha quem paga?",
+      "Promessa de economia com o dinheiro alheio."
+    ],
+    "legenda": "O pacote fiscal em discussão prevê reduzir despesas públicas em até R$ 50 bilhões, podendo alcançar até R$ 80 bilhões combinando cortes e aumento de receitas, segundo a Folha e o Estadão. A proposta sinalizada pela equipe econômica inclui corte de 30% nas emendas parlamentares obrigatórias e contenção de gastos na Previdência e no BPC se a dívida pública subir, segundo a Folha e o Estadão. O futuro ministro Luiz Carlos Trabuco participou das discussões no Palácio do Planalto, segundo a Folha e o Estadão. É a velha história: o governo gasta sem controle e depois inventa uma nova regra para fingir que vai economizar.",
+    "cta": "Manda pro amigo que acha que governo sabe economizar.",
+    "story": "Você acredita que o governo vai mesmo cortar privilégios para conter a dívida?",
+    "enquete": [
+      "Vai cortar sim",
+      "Só pra inglês ver"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Carrossel alinhado às diretrizes, fatos checados e tom combativo.",
+    "slides": [
+      {
+        "titulo": "A conta chegou",
+        "texto": "O pacote fiscal planeja reduzir despesas públicas em até R$ 50 bilhões, podendo alcançar até R$ 80 bilhões combinando cortes e aumento de receitas.",
+        "visual": "Fundo preto com tarja amarela e número gigante em destaque."
+      },
+      {
+        "titulo": "Corte de emendas",
+        "texto": "A PEC prevê corte de 30% nas emendas parlamentares obrigatórias caso o governo observe aumento na dívida pública.",
+        "visual": "Gráfico em barras mostrando o corte anunciado."
+      },
+      {
+        "titulo": "Olho na Previdência",
+        "texto": "Também estão previstas metas de contenção de gastos com a Previdência Social e o BPC se o endividamento subir.",
+        "visual": "Ícone de cofrinho esvaziando com tarja amarela."
+      },
+      {
+        "titulo": "A fatura é sua",
+        "texto": "Enquanto a máquina pública continua crescendo, a promessa de ajuste recai sempre sobre as regras do jogo que eles mesmos criaram.",
+        "visual": "Fundo amarelo com a logo @jararacacorp."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      605,
+      606
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-03T11:26:50.920Z",
+      "acao": "criado"
+    }
+  ]
+}
