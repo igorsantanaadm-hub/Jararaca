@@ -1,4 +1,4 @@
-// 🐍 Busca de foto de fundo (Pexels / Pixabay) — v3.3
+// 🐍 Busca de foto de fundo (Pixabay) — v3.3
 // A pauta vira termo de busca em inglês (tabela abaixo), a API devolve a foto,
 // e ela entra na arte como fundo em preto e branco escurecido, com crédito no rodapé.
 // Sem chave de API, tudo segue funcionando — só sai sem foto.
@@ -81,12 +81,12 @@ function escolherTermoFoto(pauta) {
   return melhorPts >= 1 ? melhor : null;
 }
 
-// busca a foto (Pexels ou Pixabay, conforme a chave disponível) e devolve
+// busca a foto no Pixabay e devolve
 // { dataUri, credito, url } ou null (nunca derruba a geração da arte)
 async function buscarFoto(termos) {
   const lista = Array.isArray(termos) ? termos : (termos ? [termos] : []);
   if (!lista.length) return null;
-  const banco = process.env.PEXELS_API_KEY ? pexels : (process.env.PIXABAY_API_KEY ? pixabay : null);
+  const banco = process.env.PIXABAY_API_KEY ? pixabay : null;
   if (!banco) return null;
   for (const termo of lista) {
     try {
@@ -105,17 +105,6 @@ async function baixar(url) {
   const img = await fetch(url, { signal: AbortSignal.timeout(60000) });
   if (!img.ok) throw new Error('download HTTP ' + img.status);
   return 'data:image/jpeg;base64,' + Buffer.from(await img.arrayBuffer()).toString('base64');
-}
-
-async function pexels(termo) {
-  const r = await fetch('https://api.pexels.com/v1/search?query=' + encodeURIComponent(termo) + '&orientation=portrait&size=large&per_page=20', {
-    headers: { Authorization: process.env.PEXELS_API_KEY }, signal: AbortSignal.timeout(30000)
-  });
-  if (!r.ok) throw new Error('Pexels HTTP ' + r.status);
-  const foto = ((await r.json()).photos || []).find(f => fotoServe([f.alt, f.photographer].join(' '), termo));
-  if (!foto) return null;
-  return { dataUri: await baixar(foto.src.large2x || foto.src.large),
-    credito: creditoDe('Pexels', foto.photographer), url: foto.url || '' };
 }
 
 async function pixabay(termo) {
