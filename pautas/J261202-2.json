@@ -1,6 +1,6 @@
 {
   "id": "J261202-2",
-  "status": "aprovado_com_alertas",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-12-02T20:12:53.812Z",
   "formato": "imagem",
@@ -155,9 +155,16 @@
     {
       "ts": "2026-12-02T21:45:45.905Z",
       "acao": "arte gerada (frase, 1 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-03T15:00:49.412Z",
+      "acao": "publicado no Instagram (17889386067624004)"
+    },
+    {
+      "ts": "2026-12-03T15:00:56.539Z",
+      "acao": "arte do story gerada"
     }
   ],
-  "agendado": "2026-12-03T15:00:00.000Z",
   "arte": {
     "variante": "frase",
     "arquivos": [
@@ -168,5 +175,21 @@
       "credito": "Foto: Pixabay/sweetlouise",
       "url": "https://pixabay.com/photos/calculator-calculation-mathematics-7574111/"
     }
+  },
+  "publicacao": {
+    "id": "17889386067624004",
+    "permalink": "https://www.instagram.com/p/DgfZuxPjhdS/",
+    "quando": "2026-12-03T15:00:44+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261202-2/arte.jpg"
+    ],
+    "agendada": true,
+    "facebook": {
+      "erro": "o token é da Página 1431993116671383, diferente do FB_PAGE_ID cadastrado"
+    }
+  },
+  "story_arte": {
+    "arquivo": "pautas/J261202-2-arte/story.png",
+    "gerada": "2026-12-03T15:00:56.539Z"
   }
 }
