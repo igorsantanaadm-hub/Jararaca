@@ -1,4 +1,4 @@
-// 🎞️ Vídeos de fundo do Reel dinâmico (Pixabay / Pexels) — v8.0
+// 🎞️ Vídeos de fundo do Reel dinâmico (Pixabay) — v8.0
 // Mesma ideia da foto (foto.js): a pauta vira termos de busca em inglês, a API devolve clipes,
 // e o mesmo filtro reprova o que não é do assunto (panqueca, dólar, retrato posado).
 // Sem chave ou sem clipe aprovado, o Reel usa a foto, e sem foto um fundo escuro: nunca derruba o vídeo.
@@ -33,21 +33,10 @@ async function pixabay(termo) {
   }));
 }
 
-async function pexels(termo, horizontal) {
-  const r = await fetch('https://api.pexels.com/videos/search?query=' + encodeURIComponent(termo) + '&orientation=' + (horizontal ? 'landscape' : 'portrait') + '&per_page=15', {
-    headers: { Authorization: process.env.PEXELS_API_KEY }, signal: AbortSignal.timeout(30000) });
-  if (!r.ok) throw new Error('Pexels vídeos HTTP ' + r.status);
-  return ((await r.json()).videos || []).map(v => ({
-    // o Pexels não tem tags: o endereço da página descreve o vídeo ("/video/stack-of-coins-123/")
-    tags: String(v.url || '').split('/video/')[1] || '', duracao: v.duration || 0, autor: (v.user || {}).name || '', pagina: v.url || '', banco: 'Pexels',
-    arquivo: escolherArquivo((v.video_files || []).filter(f => /mp4/.test(f.file_type || '')).map(f => ({ url: f.link, altura: Math.min(f.width || 0, f.height || 0) })))
-  }));
-}
-
 // busca até `quantos` clipes diferentes e baixa na pasta. Devolve [{ arquivo, duracao, credito }]
 async function buscarVideos(pauta, pasta, quantos = 5, opcoes = {}) {
-  const banco = process.env.PEXELS_API_KEY ? pexels : (process.env.PIXABAY_API_KEY ? pixabay : null);
-  if (!banco) { log('fundo: sem chave do Pexels/Pixabay — o Reel usa foto'); return []; }
+  const banco = process.env.PIXABAY_API_KEY ? pixabay : null;
+  if (!banco) { log('fundo: sem chave do Pixabay — o Reel usa foto'); return []; }
   fs.mkdirSync(pasta, { recursive: true });
   const escolhidos = []; const vistos = new Set();
   // opcoes.termos: a busca escrita pela IA para o bloco (v11.1); sem ela, os termos da pauta + reserva
