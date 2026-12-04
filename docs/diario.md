@@ -287,3 +287,7 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Pedido do Igor (aba Métricas da Central). Novo `robo/metricas-diarias.js` + workflow **Jararaca Métricas** (todo dia 22h21, ~1 min): grava em `dados/metricas.jsonl` os números do Facebook (Meta) e do TikTok/YouTube (Buffer) dos posts dos últimos 14 dias, e em `dados/seguidores.jsonl` os seguidores de Instagram, Facebook e YouTube.
 - YouTube: chave grátis `YOUTUBE_API_KEY` (passo a passo no docs/youtube.md do giro60); sem ela, só pula. TikTok: o Buffer não dá seguidores e não há fonte grátis simples.
 - O relatório do Instagram da segunda (metricas/) não mudou. `buffer.js` passou a exportar `gql`.
+
+## 2026-12-04 — Reagendamento excepcional do J261203-3
+- Pedido do Igor: o reel "O Bote da Semana" (J261203-3), marcado para hoje 19h, passou para **domingo 06/12, 12h** (`agendado` = 2026-12-06T15:00Z). Exceção pontual; os horários de costume não mudaram.
+- O Metricool não tinha nada agendado: a agenda de verdade é o campo `agendado` das pautas, lido pelo robô no main.

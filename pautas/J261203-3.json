@@ -306,6 +306,10 @@
     {
       "ts": "2026-12-04T02:31:38.796Z",
       "acao": "vídeo gerado (66 s, 11 telas, 27.4 MB)"
+    },
+    {
+      "ts": "2026-12-04T19:00:17.909Z",
+      "acao": "agendado para 2026-12-06T15:00:00.000Z (pedido do Igor: excepcionalmente, de sex 19h para dom 12h)"
     }
   ],
   "especial": "bote",
@@ -314,7 +318,7 @@
     "J261127-2",
     "J261127-1"
   ],
-  "agendado": "2026-12-04T22:00:00.000Z",
+  "agendado": "2026-12-06T15:00:00.000Z",
   "arte": {
     "variante": "reel",
     "arquivos": [
