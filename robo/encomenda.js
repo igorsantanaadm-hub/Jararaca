@@ -105,7 +105,8 @@ async function montar() {
     const cabeca = '📝 PAUTA SOB ENCOMENDA — você pediu: ' + resumo + (repetido ? '\n⚠️ assunto parecido com uma pauta entregue nos últimos dias' : '') + '\n\n';
     d.salvarPauta(id, p, r, [], {
       encomenda: { pedido, origem: process.env.ORIGEM || 'github', pedida_em: new Date().toISOString() },
-      mensagem_pendente: cabeca + r.msg   // o 2º tempo manda isto e apaga o campo
+      mensagem_pendente: r.msg,   // o 2º tempo manda isto (detalhes recolhidos) e apaga os dois campos
+      cartao_pendente: cabeca + r.cartao
     });
     console.log('pauta ' + id + ' gravada; vai para o Telegram depois de salvar no GitHub');
   } catch (e) {
@@ -124,9 +125,9 @@ async function enviar() {
     let p; try { p = JSON.parse(fs.readFileSync(arq, 'utf8')); } catch (e) { continue; }
     if (!p || !p.encomenda || !p.mensagem_pendente || ((p.telegram || {}).message_ids || []).length) continue;
     try {
-      const ids = await d.telegram(p.mensagem_pendente, d.botoesPauta(p.id));
+      const ids = await d.telegram(p.mensagem_pendente, d.botoesPauta(p.id), p.cartao_pendente);
       p.telegram = { message_ids: ids };
-      delete p.mensagem_pendente;
+      delete p.mensagem_pendente; delete p.cartao_pendente;
       p.historico.push({ ts: new Date().toISOString(), acao: 'enviada ao Telegram (pauta sob encomenda)' });
       fs.writeFileSync(arq, JSON.stringify(p, null, 2) + '\n');
       console.log('pauta ' + p.id + ' enviada');

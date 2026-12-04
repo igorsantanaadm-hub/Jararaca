@@ -6,6 +6,13 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-04 — Pauta em cartão no Telegram
+- Decisão do Igor (versão A, testada com 5 pautas reais): no topo vão tema, o que aconteceu, o que vamos debater, nosso lado, gancho, "ainda não vale" e os alertas por extenso. A IA escreve 4 campos novos (`cartao_*`).
+- **[motor]** O resto (checagem, legenda, revisor, fontes) vai recolhido no Telegram (`<blockquote expandable>`, abre com um toque) em vez de um botão: o botão custaria uma rodada de Actions por clique. Se o Telegram recusar o HTML, a mensagem sai do jeito antigo. Vale para a rodada diária e o /pauta; especiais e reescritas continuam como antes.
+- Temas novos pedidos: escândalos, falas polêmicas (não precisa ser Lado A × Lado B nem Disse × Fez), artistas falando de política, fatos históricos.
+- Vídeo longo do YouTube: o Igor quer tirar o teto de 11 min; está em discussão se o vídeo também vai para as outras redes ou se elas recebem só um aviso.
+
+
 ## 2026-12-03 — Pauta sob encomenda (/pauta)
 - `/pauta <notícia ou assunto>` no Telegram (ou "Run workflow" no workflow novo "Pauta sob encomenda", encomenda.yml) faz UMA pauta na hora pelo mesmo caminho do diário (`diario.produzir`: pesquisa, checagem, ato oficial, texto, revisor, travas). Pode ter link (o título da página entra no pedido) e formato ("carrossel", "reel", "imagem"); sem formato, a IA escolhe. Barrada na checagem: o robô explica o motivo e não faz.
 - Dois tempos, molde do Sabia Não?: robo/encomenda.js grava a pauta, o workflow salva no GitHub e só então manda no Telegram (os botões já acham a pauta). Grupo de concorrência próprio; números a partir de 51 (J261203-51) para nunca colidir com diário/especiais. A rodada do dia lê as encomendas recentes e não repete o assunto (a encomenda não grava memoria.json).

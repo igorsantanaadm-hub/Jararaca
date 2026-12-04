@@ -96,6 +96,12 @@ Sempre:
 
 CITAÇÃO: no máximo 1, e só quando ela reforça muito o post (na dúvida, "nenhuma"). Em Reel, sempre "nenhuma" (legenda de vídeo é curta). Literal SÓ se estiver na lista de citações do manual, copiada exatamente; senão paráfrase, sem aspas, começando com "Na linha de Autor"; ou nenhuma. A citação vai SOMENTE no campo 'citacao' (nunca na narração, na legenda ou nos slides).
 
+CARTÃO DA PAUTA (é o resumo que o editor lê primeiro no Telegram; NÃO vai para o post, então escreva claro e direto, sem ironia):
+- 'cartao_tema': do que o post trata, até 10 palavras (ex.: "STF × Congresso na Lei da Dosimetria").
+- 'cartao_aconteceu': o fato em 1 ou 2 frases curtas, só com o que está nos FATOS CHECADOS, números em algarismos.
+- 'cartao_debate': a pergunta que o post coloca para o público, em 1 frase (ex.: "Quem manda na lei: quem foi eleito ou quem tem a caneta?").
+- 'cartao_lado': a posição do Jararaca em 1 frase, sem fato que não esteja nos FATOS CHECADOS.
+
 'veredito': APROVÁVEL / AJUSTAR / NÃO PUBLICAR, com 'veredito_motivo' em 1 linha.
 Preencha os campos do formato pedido; deixe vazios os campos dos outros formatos.`;
 

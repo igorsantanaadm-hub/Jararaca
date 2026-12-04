@@ -152,4 +152,16 @@ t('legenda que começa por "Segundo…" passa a abrir com o gancho, sem alerta e
   const k3 = Object.assign(base(), { manchete: 'Show', gancho: '', legenda: 'Segundo o g1, o show custou R$ 320 mil.' });
   assert.ok(/começa pela fonte/.test(r.travas(img, k3, c0).alertas.join()), 'sem gancho, o alerta continua');
 });
+t('cartão: resumo no topo, alerta por extenso, detalhes recolhidos e escapados', () => {
+  const p = { formato: 'carrossel', nota: 8, titulo_curto: 'STF julga lei', noticia: { titulo: 'STF julga lei' } };
+  const c = { status_atual: 'AINDA NÃO VALE', revisar_vespera: 'Conferir a data', afirmacoes: [{ texto: 'O STF julga a lei [1].' }] };
+  const k = { cartao_tema: 'STF × Congresso', cartao_debate: 'Quem manda?', cartao_lado: 'O voto vale menos.', gancho: 'Congresso vota.', veredito: 'APROVÁVEL' };
+  const cart = r.cartao(p, c, k, ['FONTE ÚNICA: fato x'], 'J1');
+  assert.ok(cart.includes('📌 TEMA: STF × Congresso') && cart.includes('📰 O QUE ACONTECEU: O STF julga a lei.'), 'sem a IA, usa o 1º fato sem o [1]');
+  assert.ok(cart.includes('Ainda não vale. Antes de publicar: conferir a data') && cart.includes('⚠️ FONTE ÚNICA: fato x'));
+  const b = r.blocosDetalhes(cart, Array(300).fill('linha <a> & b').join('\n'));
+  const visivel = x => x.replace(/<[^>]+>/g, '').replace(/&(lt|gt|amp);/g, '-');   // o Telegram conta o texto já sem as marcas
+  assert.ok(b.length > 1 && b.every(x => visivel(x).length < 4096));
+  assert.ok(b[0].startsWith('🐍 PAUTA J1') && b[0].includes('<blockquote expandable>linha &lt;a&gt; &amp; b'));
+});
 console.log('\n' + n + ' testes passaram.');

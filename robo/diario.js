@@ -103,7 +103,13 @@ function lembrar(memoria, p) {
 
 // ------------------------------------------------------------------ Telegram
 // "botoes" (opcional) entra só na última parte da mensagem. Devolve os IDs das mensagens enviadas.
-async function telegram(texto, botoes) {
+// com 'cartao': o cartão vai aberto no topo e 'texto' (os detalhes) vai recolhido num bloco que abre com um toque.
+// Se o Telegram recusar o HTML, manda do jeito antigo (cartão + detalhes em texto corrido).
+async function telegram(texto, botoes, cartao) {
+  if (cartao) {
+    try { return await telegramCartao(cartao, texto, botoes); }
+    catch (e) { if (!e.html) throw e; log('  cartão recusado (' + e.message + '); mandando em texto corrido'); return telegram(cartao + '\n\n📋 DETALHES\n' + texto, botoes); }
+  }
   const partes = []; let atual = '';
   for (const l of String(texto).split('\n')) {
     if (atual && (atual + '\n' + l).length > 3900) { partes.push(atual); atual = l; } else atual = atual ? atual + '\n' + l : l;
@@ -124,6 +130,38 @@ async function telegram(texto, botoes) {
         if (j.ok) { ids.push(j.result && j.result.message_id); break; }
         throw new Error('Telegram: ' + (j.description || r.status));
       } catch (e) { if (t === 3) throw e; await dormir(3000 * t); }
+    }
+  }
+  return ids;
+}
+const escHtml = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// divide os detalhes em blocos que cabem numa mensagem (o 1º divide espaço com o cartão)
+function blocosDetalhes(cartao, detalhes) {
+  const blocos = []; let atual = '', limite = 3600 - cartao.length;   // folga: o Telegram conta emoji como 2
+  for (const l of String(detalhes).split('\n')) {
+    if (atual && (atual + '\n' + l).length > limite) { blocos.push(atual); atual = l; limite = 3600; } else atual = atual ? atual + '\n' + l : l;
+  }
+  if (atual) blocos.push(atual);
+  return blocos.map((b, i) => (i ? '📋 Detalhes (continuação ' + (i + 1) + '/' + blocos.length + ')' : escHtml(cartao) + '\n\n📋 Detalhes (toque para abrir):')
+    + '\n<blockquote expandable>' + escHtml(b) + '</blockquote>');
+}
+async function telegramCartao(cartao, detalhes, botoes) {
+  const textos = blocosDetalhes(cartao, detalhes), ids = [];
+  for (let i = 0; i < textos.length; i++) {
+    if (i) await dormir(1200);
+    const corpo = { chat_id: segredo('TELEGRAM_CHAT_ID'), parse_mode: 'HTML', text: textos[i], link_preview_options: { is_disabled: true } };
+    if (botoes && i === textos.length - 1) corpo.reply_markup = botoes;
+    for (let t = 1; t <= 3; t++) {
+      try {
+        const r = await buscar('https://api.telegram.org/bot' + segredo('TELEGRAM_TOKEN') + '/sendMessage', {
+          method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo)
+        }, 30000);
+        const j = await r.json();
+        if (j.ok) { ids.push(j.result && j.result.message_id); break; }
+        const err = new Error('Telegram: ' + (j.description || r.status));
+        if (!i && /parse|entit|too long/i.test(err.message)) err.html = true;   // só cai no texto corrido se nada foi mandado ainda
+        throw err;
+      } catch (e) { if (e.html || t === 3) throw e; await dormir(3000 * t); }
     }
   }
   return ids;
@@ -472,8 +510,9 @@ function schemaConteudo(p) {
     legenda: { type: 'STRING' }, cta: { type: 'STRING' },
     story: { type: 'STRING' }, enquete: { type: 'ARRAY', items: { type: 'STRING' } },
     citacao_tipo: { type: 'STRING', enum: ['literal', 'parafrase', 'nenhuma'] }, citacao: { type: 'STRING' },
-    veredito: { type: 'STRING', enum: ['APROVÁVEL', 'AJUSTAR', 'NÃO PUBLICAR'] }, veredito_motivo: { type: 'STRING' }
-  }, required: ['linha', 'linha_motivo', 'principio', 'divergencia', 'contra', 'rebatida', 'evitar', 'incoerencia_tipo', 'gancho', 'ganchos_alternativos',
+    veredito: { type: 'STRING', enum: ['APROVÁVEL', 'AJUSTAR', 'NÃO PUBLICAR'] }, veredito_motivo: { type: 'STRING' },
+    cartao_tema: { type: 'STRING' }, cartao_aconteceu: { type: 'STRING' }, cartao_debate: { type: 'STRING' }, cartao_lado: { type: 'STRING' }
+  }, required: ['cartao_tema', 'cartao_aconteceu', 'cartao_debate', 'cartao_lado', 'linha', 'linha_motivo', 'principio', 'divergencia', 'contra', 'rebatida', 'evitar', 'incoerencia_tipo', 'gancho', 'ganchos_alternativos',
     'legenda', 'cta', 'story', 'enquete', 'citacao_tipo', 'citacao', 'veredito', 'veredito_motivo'] };
   if (ehReel(p)) { schema.required.push('roteiro'); schema.properties.roteiro.minItems = 4; }
   if (p.formato === 'youtube_longo') {
@@ -743,6 +782,22 @@ function checklist(p, c, k, alertas, revisao) {
     '👤 visual dentro da identidade (a arte ainda não foi gerada)'];
 }
 
+// cartão (04/12/2026, versão A escolhida pelo Igor): o resumo que vai no topo da mensagem; o resto fica recolhido em "Detalhes"
+function cartao(p, c, k, alertas, pautaId) {
+  const fato = k.cartao_aconteceu || ((c.afirmacoes || [])[0] || {}).texto || p.noticia.titulo;
+  const L = ['🐍 PAUTA ' + pautaId + ' · ' + (FORMATOS[p.formato] || p.formato) + ' · nota ' + p.nota + '/10', '',
+    '📌 TEMA: ' + (k.cartao_tema || p.titulo_curto),
+    '📰 O QUE ACONTECEU: ' + String(fato).replace(/\s*\[\d+\]/g, '')];
+  if (k.cartao_debate) L.push('💬 O QUE VAMOS DEBATER: ' + k.cartao_debate);
+  if (k.cartao_lado) L.push('🎯 NOSSO LADO: ' + k.cartao_lado);
+  L.push('🪝 GANCHO: "' + k.gancho + '"', '');
+  if (c.status_atual === 'REVERTIDO OU SUSPENSO') L.push('🚨 Segundo as matérias, a medida foi revertida ou suspensa.');
+  else if (c.status_atual && c.status_atual !== 'EM VIGOR') L.push('⚠️ ' + (c.status_atual === 'AINDA NÃO VALE' ? 'Ainda não vale' : 'Status: ' + c.status_atual) + (c.revisar_vespera ? '. Antes de publicar: ' + c.revisar_vespera.charAt(0).toLowerCase() + c.revisar_vespera.slice(1) : ''));
+  for (const a of alertas || []) L.push('⚠️ ' + a);
+  L.push('✅ Checado · IA: ' + String(k.veredito || '?').toLowerCase());
+  return L.join('\n');
+}
+
 async function produzir(p, ordem, pautaId) {
   // pesquisa + checagem
   let materias = prepararTexto(await pesquisarPauta(p));
@@ -810,7 +865,7 @@ async function produzir(p, ordem, pautaId) {
     '', '⚖️ VEREDITO DA IA: ' + k.veredito + ' — ' + k.veredito_motivo + (alertas.length ? ' (revise os alertas)' : ''),
     'Nada foi publicado: material para a sua aprovação.'
   ], blocoFontes(p, materias));
-  return { ok: true, msg: msg.join('\n'), k, c, materias, alertas, revisao };
+  return { ok: true, msg: msg.join('\n'), cartao: cartao(p, c, k, alertas, pautaId), k, c, materias, alertas, revisao };
 }
 
 // correção automática das travas (a mesma das pautas diárias), reaproveitada pelos especiais:
@@ -942,7 +997,7 @@ async function principal() {
       let r;
       try { r = await produzir(p, entregues + 1, pautaId); }
       catch (e) { r = { ok: false, erro: true, motivo: 'erro inesperado: ' + e.message }; }
-      if (r.ok) { entregues++; lembrar(memoria, p); const ids = await telegram(r.msg, botoesPauta(pautaId)); salvarPauta(pautaId, p, r, ids); }
+      if (r.ok) { entregues++; lembrar(memoria, p); const ids = await telegram(r.msg, botoesPauta(pautaId), r.cartao); salvarPauta(pautaId, p, r, ids); }
       else {
         // barrada na checagem: fica de fora só por algumas horas. Erro de IA/busca: não guarda nada (pode voltar na próxima rodada).
         if (!r.erro) lembrarBarrada(memoria, p);
@@ -971,4 +1026,4 @@ module.exports = { emPortugues, principal, travas, checar, aplicarRegras, grupoV
   // usados pela pauta sob encomenda (robo/encomenda.js)
   produzir, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,
   // usados pelos especiais (robo/especiais.js)
-  listaFatos, gemini, telegram, schemaConteudo, corrigirTravas, SISTEMA_TEXTO, salvarPauta, botoesPauta, revisar, fmtData, DIR_PAUTAS, numerosDe };
+  listaFatos, gemini, telegram, cartao, blocosDetalhes, schemaConteudo, corrigirTravas, SISTEMA_TEXTO, salvarPauta, botoesPauta, revisar, fmtData, DIR_PAUTAS, numerosDe };
