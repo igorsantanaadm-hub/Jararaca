@@ -282,3 +282,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ## 2026-11-14 — Horários
 - Diário às **6h08** (era 7h07): 10h UTC é pico no GitHub e os agendamentos atrasavam. Primeira rodada de cliques às 6h33, para o primeiro clique não esperar meia hora.
+
+## 2026-12-04 — Métricas diárias das outras redes
+- Pedido do Igor (aba Métricas da Central). Novo `robo/metricas-diarias.js` + workflow **Jararaca Métricas** (todo dia 22h21, ~1 min): grava em `dados/metricas.jsonl` os números do Facebook (Meta) e do TikTok/YouTube (Buffer) dos posts dos últimos 14 dias, e em `dados/seguidores.jsonl` os seguidores de Instagram, Facebook e YouTube.
+- YouTube: chave grátis `YOUTUBE_API_KEY` (passo a passo no docs/youtube.md do giro60); sem ela, só pula. TikTok: o Buffer não dá seguidores e não há fonte grátis simples.
+- O relatório do Instagram da segunda (metricas/) não mudou. `buffer.js` passou a exportar `gql`.

@@ -179,4 +179,40 @@ t('roteiro do Igor: formato pedido, texto exato, blocos pela linha em branco', (
   assert.strictEqual(R.lerRoteiro('Câmara aprova roteiro'), null);
   assert.strictEqual(E.limparPedido('Câmara  aprova\n taxa'), 'Câmara aprova taxa', 'pedido comum continua numa linha só');
 });
+// ---- métricas diárias: Facebook, TikTok/YouTube pelo Buffer e seguidores (04/12/2026)
+const md = require('./metricas-diarias');
+t('métricas diárias: acha os posts do Facebook e do Buffer publicados nos últimos 14 dias', () => {
+  const agora = Date.parse('2026-12-04T23:00:00Z');
+  const pautas = [
+    { id: 'J1', status: 'publicado', formato: 'carrossel', pauta: { titulo_curto: 'T1' }, publicacao: { id: 'ig1', quando: '2026-12-03T15:00:44+0000',
+      facebook: { id: 'pg_1', permalink: 'https://www.facebook.com/1/posts/1' }, buffer: [{ servico: 'tiktok', id: 'b1' }, { servico: 'youtube', erro: 'falhou' }] } },
+    { id: 'J2', status: 'publicado', publicacao: { id: 'ig2', quando: '2026-12-04T15:00:00+0000', facebook: { erro: 'token de outra Página' } } },
+    { id: 'J3', status: 'publicado', publicacao: { id: 'ig3', quando: '2026-12-04T15:00:00+0000', facebook: { id: '99', permalink: 'https://www.facebook.com/reel/99/' } } },
+    { id: 'J4', status: 'publicado', publicacao: { id: 'ig4', quando: '2026-11-01T15:00:00+0000', facebook: { id: 'velho' } } },
+    { id: 'J5', status: 'aprovado', publicacao: null },
+  ];
+  const ps = md.postsParaMedir(pautas, agora);
+  assert.deepStrictEqual(ps.map(p => p.id + ':' + p.rede + ':' + p.post), ['J1:facebook:pg_1', 'J1:tiktok:b1', 'J3:facebook:99']);
+  assert.strictEqual(ps[0].horas_no_ar, 32);
+  assert.deepStrictEqual([ps[0].reel, ps[2].reel], [false, true]);
+});
+t('métricas diárias: números do Facebook e do Buffer viram os nomes da central', () => {
+  assert.deepStrictEqual(md.numerosFacebook({ id: 'x', reactions: { summary: { total_count: 12 } }, comments: { summary: { total_count: 3 } }, shares: { count: 2 } },
+    { post_impressions_unique: 400 }), { curtidas: 12, comentarios: 3, compartilhamentos: 2, alcance: 400 });
+  assert.deepStrictEqual(md.numerosFacebook({ id: 'x', reactions: { summary: { total_count: 1 } } }, { fb_reels_total_plays: 90 }),
+    { curtidas: 1, compartilhamentos: 0, visualizacoes: 90 });
+  const b = md.numerosBuffer([{ name: 'Video Views', value: 142 }, { name: 'Reactions', value: 3 }, { name: 'Comments', value: 1 }, { name: 'Eng. Rate', value: 2.8 }]);
+  assert.deepStrictEqual(b.numeros, { visualizacoes: 142, curtidas: 3, comentarios: 1 });
+  assert.strictEqual(b.bruto['Eng. Rate'], 2.8);
+});
+t('métricas diárias: seguidores 1 vez por dia (data de Brasília) e canal do YouTube achado pelo nome', () => {
+  assert.strictEqual(md.diaBR(new Date('2026-12-05T01:21:00Z')), '2026-12-04');
+  assert.deepStrictEqual([...md.jaGravadas([{ dia: '2026-12-04', rede: 'facebook', n: 5 }, { dia: '2026-12-03', rede: 'instagram', n: 1 }], '2026-12-04')], ['facebook']);
+  assert.deepStrictEqual([md.numero('15'), md.numero(0), md.numero(null), md.numero('x'), md.numero(-2)], [15, 0, null, null, null]);
+  const pautas = [{ publicacao: { buffer: [{ servico: 'youtube', nome: 'Velho' }] } }, { publicacao: { buffer: [{ servico: 'youtube', nome: 'Jararaca Corporation', id: 'a' }] } }];
+  assert.strictEqual(md.nomeYoutube(pautas), 'Jararaca Corporation');
+  const canais = [{ service: 'youtube', name: 'Outro', serviceId: 'UCa' }, { service: 'youtube', name: 'Jararaca Corporation', serviceId: 'UCj' }];
+  assert.strictEqual(md.canalYoutube(canais, 'Jararaca Corporation'), 'UCj');
+  assert.strictEqual(md.canalYoutube(canais, ''), '', 'com 2 canais e sem nome, não chuta');
+});
 console.log('\n' + n + ' testes passaram.');

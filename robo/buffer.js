@@ -155,4 +155,4 @@ async function publicarNoYoutube({ url, titulo, descricao }) {
   return { id: r.post.id, canal: yt.displayName || yt.name };
 }
 
-module.exports = { publicarNoYoutube, publicarNasRedes, canais, montarPost, textoParaRede, redesEscolhidas, temBuffer, cortar, REDES, CRIAR };
+module.exports = { gql, publicarNoYoutube, publicarNasRedes, canais, montarPost, textoParaRede, redesEscolhidas, temBuffer, cortar, REDES, CRIAR };
