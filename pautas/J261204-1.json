@@ -201,6 +201,10 @@
     {
       "ts": "2026-12-04T22:28:16.589Z",
       "acao": "agendamento cancelado"
+    },
+    {
+      "ts": "2026-12-04T23:00:01.406Z",
+      "acao": "agendado para 2026-12-07T15:00:00.000Z"
     }
   ],
   "arte": {
@@ -219,5 +223,6 @@
       "credito": "Foto: Pixabay/PublicDomainPictures",
       "url": "https://pixabay.com/photos/business-cash-coin-concept-credit-18061/"
     }
-  }
+  },
+  "agendado": "2026-12-07T15:00:00.000Z"
 }
