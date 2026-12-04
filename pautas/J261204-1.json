@@ -197,9 +197,12 @@
     {
       "ts": "2026-12-04T10:21:33.783Z",
       "acao": "arte gerada (carrossel, 7 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-04T22:28:16.589Z",
+      "acao": "agendamento cancelado"
     }
   ],
-  "agendado": "2026-12-05T15:00:00.000Z",
   "arte": {
     "variante": "carrossel",
     "arquivos": [
