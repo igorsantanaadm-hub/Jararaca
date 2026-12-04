@@ -1,6 +1,6 @@
 {
   "id": "J261203-2",
-  "status": "aprovado",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-12-03T11:26:50.920Z",
   "formato": "carrossel",
@@ -193,9 +193,16 @@
     {
       "ts": "2026-12-03T11:38:02.676Z",
       "acao": "arte gerada (carrossel, 7 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-04T15:01:26.734Z",
+      "acao": "publicado no Instagram (18145145287616297)"
+    },
+    {
+      "ts": "2026-12-04T15:01:31.502Z",
+      "acao": "arte do story gerada"
     }
   ],
-  "agendado": "2026-12-04T15:00:00.000Z",
   "arte": {
     "variante": "carrossel",
     "arquivos": [
@@ -212,5 +219,29 @@
       "credito": "Foto: Pixabay/PublicDomainPictures",
       "url": "https://pixabay.com/photos/business-cash-coin-concept-credit-18061/"
     }
+  },
+  "publicacao": {
+    "id": "18145145287616297",
+    "permalink": "https://www.instagram.com/p/Dgh-lPPGKb2/",
+    "quando": "2026-12-04T15:01:09+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261203-2/01-capa.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261203-2/02-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261203-2/03-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261203-2/04-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261203-2/05-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261203-2/06-principio.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261203-2/07-cta.jpg"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "113428610355794_1862352375468768",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1862352375468768",
+      "pagina": "Jararaca Corporation"
+    }
+  },
+  "story_arte": {
+    "arquivo": "pautas/J261203-2-arte/story.png",
+    "gerada": "2026-12-04T15:01:31.502Z"
   }
 }
