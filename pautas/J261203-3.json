@@ -1,0 +1,301 @@
+{
+  "id": "J261203-3",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-04T01:18:58.356Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "O Bote da Semana",
+    "nota": 10,
+    "noticia": {
+      "titulo": "O Bote da Semana — Decisao do STF sobre Lei da Dosimetria · STF determina pagamento do piso dos professores · STF absolve furto de desodorante em farmácia",
+      "veiculo": "pautas J261129-2, J261127-2, J261127-1",
+      "data": 1796347110678,
+      "link": "https://www.instagram.com/p/DgUnqCrjiiA/ https://www.instagram.com/reel/DgP9CzVBkGs/ https://www.instagram.com/p/DgQtJGajSn5/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      55,
+      95
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Supremo Tribunal Federal deve começar a julgar entre os dias 4 e 15 de dezembro a validade da Lei da Dosimetria.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "g1",
+          "cartacapital.com.br"
+        ]
+      },
+      {
+        "texto": "A norma pode beneficiar cerca de 455 condenados pelos atos antidemocráticos de 8 de janeiro de 2023 e pela tentativa de golpe de Estado.",
+        "status": "FONTE ÚNICA",
+        "fontes": [],
+        "veiculos": [
+          "g1"
+        ]
+      },
+      {
+        "texto": "O ex-presidente Jair Bolsonaro foi condenado a 27 anos e três meses de prisão pela Primeira Turma do Supremo por liderar a trama golpista.",
+        "status": "FONTE ÚNICA",
+        "fontes": [],
+        "veiculos": [
+          "g1"
+        ]
+      },
+      {
+        "texto": "As ações contra a lei foram apresentadas ao STF por Associação Brasileira de Imprensa (ABI), Federação PSOL e Rede Sustentabilidade, Partido Democrático Trabalhista (PDT) e Federação Brasil da Esperança.",
+        "status": "FONTE ÚNICA",
+        "fontes": [],
+        "veiculos": [
+          "g1"
+        ]
+      },
+      {
+        "texto": "A tendência é que o plenário confirme a lei, podendo sofrer ajustes pontuais, avaliam ministros de forma reservada.",
+        "status": "OPINIÃO",
+        "fontes": [],
+        "veiculos": [
+          "g1"
+        ]
+      },
+      {
+        "texto": "O Supremo Tribunal Federal (STF) decidiu que os estados, municípios e Distrito Federal são obrigados a pagar o piso salarial nacional do magistério público da educação básica.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "STF",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "A decisão foi tomada no julgamento conjunto de recursos com repercussão geral (Tema 1.324 e Tema 1.218).",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "STF",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "O STF definiu que o piso vale para o vencimento inicial da carreira, e que não há repercussão automática ('efeito cascata') nas demais faixas sem previsão em lei local.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "STF"
+        ]
+      },
+      {
+        "texto": "Caso os entes não façam a adequação até o fim do exercício financeiro, o Judiciário poderá determinar a aplicação do piso.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "STF",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "O ministro do STF Nunes Marques absolveu um homem acusado de tentar furtar quatro desodorantes em farmácia de Tubarão.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "folharegionalwebtv.com",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "Os produtos eram avaliados em R$ 60 e foram devolvidos à farmácia.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "folharegionalwebtv.com",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "A decisão de Nunes Marques acolheu um recurso da Defensoria Pública de Santa Catarina com base no princípio da insignificância e foi assinada em 23 de novembro.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "folharegionalwebtv.com",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "Na Justiça comum, o caso havia sido enquadrado como tentativa de furto qualificado mediante fraude, e o Superior Tribunal de Justiça (STJ) havia rejeitado o pedido anterior da defesa.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "folharegionalwebtv.com",
+          "ndmais.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Que a decisão já foi tomada pelo STF ou que a aplicação da lei aos condenados é automática. | A pauta generaliza o pagamento sem especificar que o STF restringiu a obrigatoriedade ao vencimento inicial e afastou o reajuste automático em cascata.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"Segundo o g1 e a Agência Brasil, o STF definiu que estados e municípios são obrigados a pagar o piso nacional do magistério, sob risco de intervenção judicial.\" → \"O STF definiu que estados e municípios são obrigados a pagar o piso nacional do magistério, sob risco de decisão judicial.\" — A fonte diz que o Judiciário poderá determinar a aplicação, não intervenção judicial.",
+    "⚠️ revisar [fato sem apoio] \"Segundo o g1, a Corte julga a Lei da Dosimetria que pode beneficiar quatrocentos e cinquenta e cinco condenados\" — sugestão: \"A Corte julga a validade da Lei da Dosimetria que pode beneficiar quatrocentos e cinquenta e cinco condenados\" — A norma pode beneficiar, o julgamento vai definir a validade da lei.",
+    "✏️ corrigido [imprecisão] \"Segundo o folharegionalwebtv ponto com, um furto de quatro desodorantes de sessenta reais terminou em absolvição na Corte.\" → \"um furto de quatro desodorantes de sessenta reais terminou em absolvição por ministro da Corte.\" — Quem absolveu foi um ministro do STF monocraticamente, não a Corte inteira.",
+    "⚠️ revisar [fato sem apoio] \"E segundo o folharegionalwebtv ponto com, um furto de quatro desodorantes de sessenta reais terminou em absolvição na Corte.\" — sugestão: \"Um furto de quatro desodorantes de sessenta reais terminou em absolvição por ministro.\" — Mencionar fonte única por extenso de forma estranha sem necessidade de atribuição estrita em todas as falas.",
+    "🪝 gancho trocado pela opção mais forte — A opção 1 é forte, curta e traz a verdade inconveniente direta sobre o poder estatal sem conter erros.",
+    "🔧 Corrigido automaticamente: duração estimada 42s (referência: 55–95s); número por extenso no texto escrito (\"quatrocentos\"): na tela, nos slides e na legenda use algarismos"
+  ],
+  "materias": [],
+  "conteudo": {
+    "linha": "minarquista",
+    "linha_motivo": "O Estado gasta e decide o que é crime ou prioridade, enquanto o cidadão paga a conta.",
+    "principio": "Tributação e regulação estatal violam a propriedade privada e impõem decisões arbitrárias.",
+    "divergencia": "Liberais divergem sobre o nível de intervenção do Judiciário nas contas e leis.",
+    "contra": "O Estado precisa decidir regras e pisos para proteger a sociedade.",
+    "rebatida": "A intervenção estatal na economia e nas leis apenas gera distorções e obrigações sem financiamento real.",
+    "evitar": "Defender regras melhores em vez de questionar a própria intervenção.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A caneta manda, você paga.",
+    "ganchos_alternativos": [
+      "O Brasil que o Supremo decide.",
+      "Tudo decidido de cima para baixo."
+    ],
+    "legenda": "O Brasil que o Supremo decide numa semana movimentada. O STF definiu que estados e municípios são obrigados a pagar o piso nacional do magistério, sob risco de decisão judicial. Enquanto isso, segundo o g1, a Corte julga a Lei da Dosimetria que pode beneficiar 455 condenados, e um ministro absolveu tentativa de furto de 4 desodorantes avaliados em R$ 60. Caneta forte para uns, conta alta para quem trabalha.",
+    "cta": "Manda pro amigo que precisa ver o resumo da semana.",
+    "story": "Você acha que o governo consegue administrar o salário de todo mundo?",
+    "enquete": [
+      "Sim, deve mandar",
+      "Deixa o mercado"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Especial semanal rigorosamente alinhado aos fatos e regras de formatação.",
+    "roteiro": [
+      {
+        "tempo": "0-6s",
+        "fala": "A caneta manda, você paga. Decisões que mudam a vida de quem trabalha e de quem comanda o país.",
+        "tela": "O Brasil decide",
+        "visual": "Gráficos de notícias passando rápido na tela com fundo preto e amarelo",
+        "destaques": [
+          "Supremo decide",
+          "Vida de quem trabalha"
+        ],
+        "busca": "news headlines scrolling"
+      },
+      {
+        "tempo": "6-14s",
+        "fala": "Segundo a Agência Brasil, estados e municípios agora são obrigados a pagar o piso nacional do magistério.",
+        "tela": "Piso obrigatório",
+        "visual": "Corte rápido para gráficos de custos e repartições públicas",
+        "destaques": [
+          "Obrigar a pagar",
+          "Piso nacional"
+        ],
+        "busca": "calculator and coins"
+      },
+      {
+        "tempo": "14-22s",
+        "fala": "Se os prefeitos não pagarem até o fim do exercício financeiro, o Judiciário vai impor a regra.",
+        "tela": "Judiciário manda",
+        "visual": "Martelo de juiz batendo com animação em amarelo",
+        "destaques": [
+          "Fim do prazo",
+          "Judiciário impõe"
+        ],
+        "busca": "judge gavel striking"
+      },
+      {
+        "tempo": "22-30s",
+        "fala": "Enquanto isso, segundo o g1, o Supremo vai julgar a Lei da Dosimetria para quatrocentos e cinquenta e cinco condenados.",
+        "tela": "455 condenados",
+        "visual": "Texto gigante com o número em destaque na tela preta",
+        "destaques": [
+          "Lei da Dosimetria",
+          "455 condenados"
+        ],
+        "busca": "courtroom rows empty"
+      },
+      {
+        "tempo": "30-38s",
+        "fala": "E um furto de quatro desodorantes de sessenta reais terminou em absolvição por ministro da Corte.",
+        "tela": "R$ 60",
+        "visual": "Ícones de farmácia e produtos com tarja amarela",
+        "destaques": [
+          "4 desodorantes",
+          "R$ 60"
+        ],
+        "busca": "supermarket shelves"
+      },
+      {
+        "tempo": "38-48s",
+        "fala": "O Supremo julga recursos sobre pisos salariais em âmbito nacional. O tribunal define a obrigação para estados e municípios.",
+        "tela": "Piso nacional",
+        "visual": "Balança da justiça estilizada e animação de documentos oficiais",
+        "destaques": [
+          "Âmbito nacional",
+          "Obrigação para estados"
+        ],
+        "busca": "official court documents"
+      },
+      {
+        "tempo": "48-58s",
+        "fala": "Decisões que ignoram a realidade econômica e criam novas obrigações sem a devida contrapartida real.",
+        "tela": "Contas públicas",
+        "visual": "Gráficos em queda com tarjas amarelas chamativas",
+        "destaques": [
+          "Realidade econômica",
+          "Novas obrigações"
+        ],
+        "busca": "economic chart decline"
+      },
+      {
+        "tempo": "58-68s",
+        "fala": "O Estado cria a obrigação, gerencia a pena e decide quem paga a conta no final.",
+        "tela": "A conta é sua",
+        "visual": "Câmera lenta focando na identidade visual com tarjas amarelas",
+        "destaques": [
+          "Cria a obrigação",
+          "Paga a conta"
+        ],
+        "busca": "person paying bills"
+      }
+    ],
+    "manchete": "O resumo da semana nas decisões do STF",
+    "nota_visual": "Fundo preto com tarjas amarelas e números gigantes em destaque na fonte Anton.",
+    "fonte_id": "J261129-2",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      632,
+      633
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-04T01:18:58.356Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "bote",
+  "fontes_pautas": [
+    "J261129-2",
+    "J261127-2",
+    "J261127-1"
+  ]
+}
