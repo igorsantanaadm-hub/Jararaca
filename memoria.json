@@ -1,14 +1,6 @@
 {
   "_temas": [
     {
-      "t": "STF arquiva In&#233;rito das Fake News (STF arquiva Inquérito das Fake News: balanço de 7 anos e polêmicas) STF arquiva Inquérito das Fake News",
-      "ts": 1795946276817
-    },
-    {
-      "t": "Decisao do STF sobre Lei da Dosimetria (Trama golpista: Decisão do STF sobre Lei da Dosimetria pode beneficiar 455 condenados por crimes graves) STF avalia lei da dosimetria para condenados",
-      "ts": 1795946611559
-    },
-    {
       "t": "Lula soma dezenas de medidas de alta de tributos (Lula soma ao menos 34 medidas de alta de tributos desde 2023) Lula soma medidas de alta tributação",
       "ts": 1796034579275
     },
@@ -43,13 +35,17 @@
     {
       "t": "PEC fiscal preve corte de emendas e Previdencia (PEC do ajuste fiscal deve prever corte de emendas e contenção na Previdência se dívida pública subir) PEC do ajuste fiscal prevve cortes",
       "ts": 1796297208849
+    },
+    {
+      "t": "Governo anuncia pacote de corte de gastos (Governo Lula apresenta nesta sexta-feira novo pacote de corte de gastos de até R$ 80 bilhões com mudanças na Previdência e no BPC) Governo anuncia pacote de corte de gastos",
+      "ts": 1796379379475
+    },
+    {
+      "t": "Medida provisória cria Ministério da Segurança Pública (Leia a íntegra da MP que cria Ministério da Segurança Pública) Governo cria Ministério da Segurança",
+      "ts": 1796379470907
     }
   ],
-  "_barradas": {
-    "moraes determina busca e apreensao a jornalista apos reportagem sobre ": 1796297123200
-  },
-  "stf arquiva inquerito das fake news balanco de 7 anos e polemicas": 1795946276817,
-  "trama golpista decisao do stf sobre lei da dosimetria pode beneficiar ": 1795946611559,
+  "_barradas": {},
   "lula soma ao menos 34 medidas de alta de tributos desde 2023": 1796034579275,
   "liberdade economica recua no pais com gastos publicos em alta estado d": 1796034669869,
   "conta de agua da sabesp tera reajuste veja valores": 1796120948187,
@@ -58,5 +54,7 @@
   "que imposto e esse governo cria programa para proteger empresas de mul": 1796242305302,
   "congresso instala comissao mista para analisar mp das aliquotas do imp": 1796242371593,
   "stf vai julgar a constitucionalidade da lei da dosimetria nesta sexta ": 1796297151452,
-  "pec do ajuste fiscal deve prever corte de emendas e contencao na previ": 1796297208849
+  "pec do ajuste fiscal deve prever corte de emendas e contencao na previ": 1796297208849,
+  "governo lula apresenta nesta sexta feira novo pacote de corte de gasto": 1796379379475,
+  "leia a integra da mp que cria ministerio da seguranca publica": 1796379470907
 }

@@ -1,0 +1,190 @@
+{
+  "id": "J261204-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-04T10:16:21.521Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Governo anuncia pacote de corte de gastos",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Governo Lula apresenta nesta sexta-feira novo pacote de corte de gastos de até R$ 80 bilhões com mudanças na Previdência e no BPC",
+      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOaTAxRHJEeWlrUG1xOUJBemRzb1hHN2ExOGxwQjRKazdac0ZsR1pqcXA3ZU4zcEdlVmVEWXdwdmlhVGNxQ3JhTl9xZHJXUk5Yby1MXzNsNlVvUVJTaVlNQzNzMGliS3ppQmR5ak1KN0YtZUNSVUswRWV5V3lvNEt3Ql8xRUZ3eEh0anY5eFdVb3lUZWZSZnk0ZDZLbTZmb0o2LWFpckZ3Nk1wa0RuV0l2YkUwSnJwVEhWZkRDbzdiS3NTS0pQT1hfdEdIZGZFZmNDUWxJemF2YUdxWVpFOFItdUdhRk1NTGVqczQ2NkhVQQ?oc=5",
+      "data": 1796343578000,
+      "veiculo": "abc+",
+      "chave": "governo lula apresenta nesta sexta feira novo pacote de corte de gasto",
+      "id": 102,
+      "nota": 9,
+      "assunto": "Governo anuncia pacote de corte de gastos"
+    },
+    "tema_manual": "Gastos públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O governo discute propor uma PEC com medidas de ajuste fiscal que preveem economia de até R$ 50 bilhões em despesas e um esforço total que pode alcançar R$ 80 bilhões, combinando cortes e aumento de receitas.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Estadão",
+          "Gazeta do Povo",
+          "iclnoticias.com.br"
+        ]
+      },
+      {
+        "texto": "A proposta em estudo inclui a criação de gatilhos de contenção de gastos, como a redução de cerca de 30% das emendas parlamentares obrigatórias e metas de contenção para despesas com Previdência Social e BPC caso a dívida pública suba.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3,
+          4
+        ],
+        "veiculos": [
+          "Estadão",
+          "Folha",
+          "iclnoticias.com.br"
+        ]
+      },
+      {
+        "texto": "O presidente Luiz Inácio Lula da Silva debate a iniciativa com a equipe econômica, incluindo o atual ministro interino Dario Durigan e o futuro titular da Fazenda, Luiz Carlos Trabuco Cappi.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "Estadão"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar se a PEC foi formalmente apresentada pelo governo e os termos definitivos divulgados oficialmente.",
+    "nao_da_para_afirmar": "Que o pacote já foi apresentado oficialmente nesta sexta-feira com todas as medidas sacramentadas.",
+    "falta": "Texto oficial da PEC ou anúncio formal pelo Palácio do Planalto.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a discussão e elaboração do pacote de ajuste fiscal pela equipe econômica e o governo está confirmado por múltiplos veículos de imprensa.",
+    "ajustes": [
+      "rebaixei \"O presidente Luiz Inácio Lula da Silva debate a in…\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 1 usa deboche direto e forte sobre o contraste entre o anúncio e a prática.",
+    "✏️ corrigido [post no ar] \"O governo discute propor uma proposta de ajuste fiscal que prevê economia de até R$ 50 bilhões em despesas e um esforço total que pode alcançar R$ 80 bilhões, segundo o Estadão.\" → \"O governo discute propor PEC de ajuste fiscal que prevê economia de até R$ 50 bilhões em despesas, segundo o Estadão.\" — Usa tempo verbal ou tratamento como post no ar inadequado para o formato de slide, mas o texto base está correto. (2ª revisão)",
+    "⚠️ revisar [fato sem apoio] \"A regra nova tenta consertar o estrago da anterior, dividindo a sociedade entre quem paga a conta e quem vive do dinheiro público.\" — sugestão: \"Mais uma regra para fingir controle enquanto o Estado continua gastando o dinheiro de quem produz.\" — A menção a regra anterior e estragos não consta nos fatos checados. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "estadao.com.br",
+      "titulo": "Ajuste fiscal: Governo prepara mecanismos em PEC para cortar gastos e mira economia de até R$ 80 bi - Estadão",
+      "url": "https://www.estadao.com.br/economia/governo-prepara-mecanismos-em-pec-para-cortar-despesas-e-mira-economia-de-ate-r-80-bi",
+      "data": "Thu, 03 Dec 2026 00:03:11 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "gazetadopovo.com.br",
+      "titulo": "Governo planeja ajuste de R$ 80 bilhões enquanto PT propõe pacote alternativo de gastos",
+      "url": "https://www.gazetadopovo.com.br/economia/equipe-de-lula-projeta-novo-corte-de-gastos-enquanto-petistas-sugerem-mais-investimentos",
+      "data": "Fri, 04 Dec 2026 00:06:22 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "iclnoticias.com.br",
+      "titulo": "PEC do ajuste fiscal deve prever corte de emendas e contenção na Previdência se dívida pública subir",
+      "url": "https://iclnoticias.com.br/pec-ajuste-fiscal-corte-emendas",
+      "data": "Thu, 03 Dec 2026 00:15:44 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "PEC do ajuste fiscal corta emendas e mira dívida - 02/12/2026 - Economia - Folha",
+      "url": "https://www1.folha.uol.com.br/mercado/2026/12/pec-do-ajuste-fiscal-deve-prever-corte-de-emendas-e-contencao-na-previdencia-se-divida-publica-subir.shtml",
+      "data": "Wed, 02 Dec 2026 18:27:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "linha": "liberal clássico",
+    "linha_motivo": "Foca na limitação do governo e na necessidade de cortar o apetite estatal por recursos.",
+    "principio": "A ação fiscal divide a sociedade entre pagadores de impostos e consumidores de impostos, alimentada por gastos compulsórios.",
+    "divergencia": "Liberais divergem sobre a eficácia de gatilhos fiscais criados pelo próprio Estado para controlar seus gastos.",
+    "contra": "O governo devolve em serviços essenciais tudo o que arrecada.",
+    "rebatida": "A ação fiscal divide a sociedade entre quem paga a conta e quem consome o privilégio.",
+    "evitar": "Propor ajuste fiscal indolor ou elogiar a criatividade de gatilhos burocráticos.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Promessa de corte, realidade de imposto.",
+    "ganchos_alternativos": [
+      "Corte de gastos ou maquiagem fiscal?",
+      "O governo gasta e você paga a conta."
+    ],
+    "legenda": "O governo discute uma proposta de ajuste fiscal que promete economia de até R$ 80 bilhões, segundo o Estadão e a Gazeta do Povo. A medida em estudo inclui gatilhos de contenção e metas para despesas com Previdência Social e BPC, conforme a Folha e o iclnoticias.com.br. Prometer contenção enquanto a máquina de gastar continua funcionando é apenas trocar o nome da fatura.",
+    "cta": "Manda pro amigo que acha que governo economiza.",
+    "story": "Você acredita que o governo vai cortar gastos de verdade?",
+    "enquete": [
+      "Vai cortar sim",
+      "Só vai subir imposto"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as diretrizes do manual e restrições factuais.",
+    "slides": [
+      {
+        "titulo": "Promessa de economia",
+        "texto": "O governo discute propor PEC de ajuste fiscal que prevê economia de até R$ 50 bilhões em despesas, segundo o Estadão.",
+        "visual": "Gráfico simples de metas fiscais"
+      },
+      {
+        "titulo": "Gatilhos e metas",
+        "texto": "A proposta em estudo inclui a redução de cerca de 30% das emendas parlamentares e metas de contenção para despesas com Previdência Social e BPC, conforme o iclnoticias.com.br.",
+        "visual": "Ícones de engrenagens e cofres"
+      },
+      {
+        "titulo": "Ajuste na marra",
+        "texto": "O pacote combina cortes de despesas e aumento de receitas, mantendo o apetite do governo sobre o dinheiro de quem produz, segundo a Gazeta do Povo.",
+        "visual": "Balança desequilibrada"
+      },
+      {
+        "titulo": "A conta não fecha",
+        "texto": "A regra nova tenta consertar o estrago da anterior, dividindo a sociedade entre quem paga a conta e quem vive do dinheiro público.",
+        "visual": "Silhueta de prédio público"
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      638,
+      639
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-04T10:16:21.521Z",
+      "acao": "criado"
+    }
+  ]
+}
