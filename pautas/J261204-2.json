@@ -1,6 +1,6 @@
 {
   "id": "J261204-2",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-12-04T10:17:52.905Z",
   "formato": "imagem",
@@ -149,6 +149,30 @@
     {
       "ts": "2026-12-04T10:17:52.905Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-04T10:21:36.657Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-12-04T10:21:36.665Z",
+      "acao": "agendado para 2026-12-05T22:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-04T10:21:40.664Z",
+      "acao": "arte gerada (frase, 1 imagem(ns))"
     }
-  ]
+  ],
+  "agendado": "2026-12-05T22:00:00.000Z",
+  "arte": {
+    "variante": "frase",
+    "arquivos": [
+      "pautas/J261204-2-arte/arte.png"
+    ],
+    "gerada": "2026-12-04T10:21:40.664Z",
+    "foto": {
+      "credito": "Foto: Pixabay/AbsolutVision",
+      "url": "https://pixabay.com/photos/signature-contract-close-up-tool-2654081/"
+    }
+  }
 }

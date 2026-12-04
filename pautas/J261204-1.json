@@ -1,6 +1,6 @@
 {
   "id": "J261204-1",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-12-04T10:16:21.521Z",
   "formato": "carrossel",
@@ -185,6 +185,36 @@
     {
       "ts": "2026-12-04T10:16:21.521Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-04T10:19:26.576Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-12-04T10:19:26.597Z",
+      "acao": "agendado para 2026-12-05T15:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-04T10:21:33.783Z",
+      "acao": "arte gerada (carrossel, 7 imagem(ns))"
     }
-  ]
+  ],
+  "agendado": "2026-12-05T15:00:00.000Z",
+  "arte": {
+    "variante": "carrossel",
+    "arquivos": [
+      "pautas/J261204-1-arte/01-capa.png",
+      "pautas/J261204-1-arte/02-fato.png",
+      "pautas/J261204-1-arte/03-fato.png",
+      "pautas/J261204-1-arte/04-fato.png",
+      "pautas/J261204-1-arte/05-fato.png",
+      "pautas/J261204-1-arte/06-principio.png",
+      "pautas/J261204-1-arte/07-cta.png"
+    ],
+    "gerada": "2026-12-04T10:21:33.783Z",
+    "foto": {
+      "credito": "Foto: Pixabay/PublicDomainPictures",
+      "url": "https://pixabay.com/photos/business-cash-coin-concept-credit-18061/"
+    }
+  }
 }
