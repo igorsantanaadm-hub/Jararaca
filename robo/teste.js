@@ -164,4 +164,19 @@ t('cartão: resumo no topo, alerta por extenso, detalhes recolhidos e escapados'
   assert.ok(b.length > 1 && b.every(x => visivel(x).length < 4096));
   assert.ok(b[0].startsWith('🐍 PAUTA J1') && b[0].includes('<blockquote expandable>linha &lt;a&gt; &amp; b'));
 });
+t('roteiro do Igor: formato pedido, texto exato, blocos pela linha em branco', () => {
+  const R = require('./roteiro'), E = require('./encomenda');
+  const pedido = E.limparPedido('roteiro youtube:\n# Abertura\nO governo gastou R$ 3 bilhões. E ninguém viu.\n\nVocê paga   a conta.\n\n# O caso\nA lei passou.');
+  const rot = R.lerRoteiro(pedido);
+  assert.strictEqual(rot.formato, 'youtube_longo');
+  const e = R.esqueleto(rot.formato, rot.texto);
+  assert.deepStrictEqual(e.roteiro.map(b => b.fala), ['O governo gastou R$ 3 bilhões. E ninguém viu.', 'Você paga a conta.', 'A lei passou.']);
+  assert.deepStrictEqual(e.roteiro.map(b => b.capitulo || ''), ['Abertura', '', 'O caso']);
+  assert.strictEqual(e.gancho, 'O governo gastou R$ 3 bilhões.');
+  assert.strictEqual(R.lerRoteiro('roteiro O governo de novo.\nOutra linha').texto, 'O governo de novo.\nOutra linha', 'sem formato = reel com o texto todo');
+  assert.strictEqual(R.lerRoteiro('roteiro carrossel: Título\ntexto').formato, 'carrossel');
+  assert.deepStrictEqual(R.esqueleto('carrossel', 'Título 1\ntexto um\n\nTítulo 2').slides, [{ titulo: 'Título 1', texto: 'texto um' }, { titulo: 'Título 2', texto: '' }]);
+  assert.strictEqual(R.lerRoteiro('Câmara aprova roteiro'), null);
+  assert.strictEqual(E.limparPedido('Câmara  aprova\n taxa'), 'Câmara aprova taxa', 'pedido comum continua numa linha só');
+});
 console.log('\n' + n + ' testes passaram.');

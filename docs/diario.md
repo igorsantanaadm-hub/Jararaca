@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-04 — Roteiro do Igor (/pauta roteiro)
+- `/pauta roteiro <reel|carrossel|imagem|youtube>: texto` vira post com o texto EXATO (`robo/roteiro.js`). Linha em branco separa blocos/slides; no youtube, `# Título` abre capítulo. Sem formato = Reel.
+- Decisões do Igor: confia no roteiro (sem pesquisa nem checagem), não mexe no texto, faz o formato pedido. A IA só preenche telas, destaques, vídeo de fundo, visuais, legenda, story e o cartão; as travas só avisam.
+- Usa o `/pauta` (não um comando novo) para não precisar republicar o Worker da Cloudflare. Pelo Telegram cabe ~4.000 caracteres; maior que isso, pelo "Run workflow" (até 20.000).
+
 ## 2026-12-04 — Pauta em cartão no Telegram
 - Decisão do Igor (versão A, testada com 5 pautas reais): no topo vão tema, o que aconteceu, o que vamos debater, nosso lado, gancho, "ainda não vale" e os alertas por extenso. A IA escreve 4 campos novos (`cartao_*`).
 - **[motor]** O resto (checagem, legenda, revisor, fontes) vai recolhido no Telegram (`<blockquote expandable>`, abre com um toque) em vez de um botão: o botão custaria uma rodada de Actions por clique. Se o Telegram recusar o HTML, a mensagem sai do jeito antigo. Vale para a rodada diária e o /pauta; especiais e reescritas continuam como antes.

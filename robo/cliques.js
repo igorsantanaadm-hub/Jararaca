@@ -842,7 +842,10 @@ async function principal() {
         if (!pedido) { await tg('sendMessage', { chat_id: dono, text: 'Escreva a notícia ou o assunto depois do comando. Ex.: /pauta Câmara aprova taxa das blusinhas (pode colar o link da matéria; se quiser um formato, diga: carrossel, reel ou imagem).' }); continue; }
         log('pauta sob encomenda: ' + pedido);
         const ok = await dispararEncomenda(pedido);
-        await tg('sendMessage', { chat_id: dono, link_preview_options: { is_disabled: true }, text: ok
+        const ehRoteiro = !!require('./roteiro').lerRoteiro(pedido);
+        await tg('sendMessage', { chat_id: dono, link_preview_options: { is_disabled: true }, text: ok && ehRoteiro
+          ? '✍️ Roteiro recebido (' + require('./roteiro').lerRoteiro(pedido).formato.replace('_', ' ') + '). Sem pesquisa e sem checagem; o texto fica exatamente como você escreveu. Chega aqui em uns 3 a 5 minutos, com os botões de sempre.'
+          : ok
           ? '📝 Pauta recebida: "' + pedido.slice(0, 200) + '".\nO robô vai pesquisar e checar agora (mesmas regras das pautas do dia); chega aqui em uns 5 a 10 minutos, com os botões de sempre. Se não passar na checagem, ele explica o motivo.'
           : '⚠️ Não consegui começar a pauta "' + pedido.slice(0, 200) + '" agora. Para fazer na hora: GitHub → aba Actions → "Pauta sob encomenda" → "Run workflow" → cole o pedido.' });
         continue;

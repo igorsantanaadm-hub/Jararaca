@@ -16,8 +16,12 @@ const path = require('path');
 const LIMITE = 1000;   // tamanho máximo do pedido (caracteres)
 
 // Limpa o texto do pedido. Devolve '' se não sobrou nada.
+// Roteiro (/pauta roteiro …) guarda as quebras de linha, que separam blocos e slides, e pode ser bem maior.
+const LIMITE_ROTEIRO = 20000;
 function limparPedido(texto) {
-  return String(texto || '').replace(/\s+/g, ' ').trim().slice(0, LIMITE);
+  const t = String(texto || '').trim();
+  if (/^roteiro\b/i.test(t)) return t.replace(/\r/g, '').replace(/[ \t]+/g, ' ').replace(/\n[ \t]*\n[\s]*/g, '\n\n').trim().slice(0, LIMITE_ROTEIRO);
+  return t.replace(/\s+/g, ' ').slice(0, LIMITE);
 }
 
 // primeiro link do pedido (se houver)
@@ -72,6 +76,24 @@ async function virarPauta(d, P, pedido, link, tituloLink) {
     segundo_formato: r.segundo_formato || '', busca: r.busca || manchete, nota: Math.max(0, Math.min(10, Number(r.nota) || 0)), noticia };
 }
 
+// mesmo id do diário, na faixa das encomendas (51, 52…): não colide com o diário nem com os especiais rodando juntos
+function novoId(d) {
+  const prefixo = 'J' + new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: '2-digit', month: '2-digit', day: '2-digit' }).format(new Date()).replace(/-/g, '');
+  return prefixo + '-' + d.proximoNumero(fs.existsSync(d.DIR_PAUTAS) ? fs.readdirSync(d.DIR_PAUTAS) : [], prefixo, true);
+}
+
+// roteiro escrito pelo Igor: sem pesquisa nem checagem, texto exato (robo/roteiro.js). Salva igual à encomenda.
+async function montarRoteiro(d, rot, pedido) {
+  const id = novoId(d);
+  const r = await require('./roteiro').produzir(d, rot, id);
+  if (!r.ok) { await d.telegram('⚠️ Roteiro: ' + r.motivo + '. Ex.: /pauta roteiro reel: primeira parte…  (linha em branco separa os blocos)'); return; }
+  d.salvarPauta(id, r.p, r, [], {
+    encomenda: { pedido, origem: process.env.ORIGEM || 'github', pedida_em: new Date().toISOString(), roteiro: true },
+    mensagem_pendente: r.msg, cartao_pendente: '✍️ ROTEIRO SEU\n\n' + r.cartao
+  });
+  console.log('roteiro ' + id + ' gravado (' + rot.formato + '); vai para o Telegram depois de salvar no GitHub');
+}
+
 // ------------------------------------------------------------------ 1º tempo: montar a pauta
 async function montar() {
   const d = require('./diario');
@@ -82,13 +104,13 @@ async function montar() {
   let passo = 'entender o pedido';
   try {
     console.log('pedido: ' + pedido);
+    const rot = require('./roteiro').lerRoteiro(pedido);
+    if (rot) { passo = 'montar o roteiro'; await montarRoteiro(d, rot, pedido); return; }
     const link = linkDoPedido(pedido);
     const p = await virarPauta(d, P, pedido, link, await tituloDoLink(link));
     console.log('→ ' + p.titulo_curto + ' [' + p.formato + '] — ' + p.noticia.titulo);
 
-    // mesmo id do diário, na faixa das encomendas (51, 52…): não colide com o diário nem com os especiais rodando juntos
-    const prefixo = 'J' + new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: '2-digit', month: '2-digit', day: '2-digit' }).format(new Date()).replace(/-/g, '');
-    const id = prefixo + '-' + d.proximoNumero(fs.existsSync(d.DIR_PAUTAS) ? fs.readdirSync(d.DIR_PAUTAS) : [], prefixo, true);
+    const id = novoId(d);
 
     passo = 'pesquisa, checagem e texto';
     const r = await d.produzir(p, '(encomenda)', id);
@@ -148,4 +170,4 @@ if (require.main === module) {
   (process.argv.includes('--enviar') ? enviar() : process.argv.includes('--falhou') ? falhou() : montar())
     .catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { limparPedido, linkDoPedido, formatoDoPedido, LIMITE, montar, enviar };
+module.exports = { LIMITE_ROTEIRO, limparPedido, linkDoPedido, formatoDoPedido, LIMITE, montar, enviar };

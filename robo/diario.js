@@ -785,7 +785,8 @@ function checklist(p, c, k, alertas, revisao) {
 // cartão (04/12/2026, versão A escolhida pelo Igor): o resumo que vai no topo da mensagem; o resto fica recolhido em "Detalhes"
 function cartao(p, c, k, alertas, pautaId) {
   const fato = k.cartao_aconteceu || ((c.afirmacoes || [])[0] || {}).texto || p.noticia.titulo;
-  const L = ['🐍 PAUTA ' + pautaId + ' · ' + (FORMATOS[p.formato] || p.formato) + ' · nota ' + p.nota + '/10', '',
+  const roteiro = !!(p.noticia && p.noticia.roteiro);
+  const L = ['🐍 PAUTA ' + pautaId + ' · ' + (FORMATOS[p.formato] || (p.formato === 'youtube_longo' ? '▶️ Vídeo longo do YouTube' : p.formato)) + (roteiro ? '' : ' · nota ' + p.nota + '/10'), '',
     '📌 TEMA: ' + (k.cartao_tema || p.titulo_curto),
     '📰 O QUE ACONTECEU: ' + String(fato).replace(/\s*\[\d+\]/g, '')];
   if (k.cartao_debate) L.push('💬 O QUE VAMOS DEBATER: ' + k.cartao_debate);
@@ -794,7 +795,7 @@ function cartao(p, c, k, alertas, pautaId) {
   if (c.status_atual === 'REVERTIDO OU SUSPENSO') L.push('🚨 Segundo as matérias, a medida foi revertida ou suspensa.');
   else if (c.status_atual && c.status_atual !== 'EM VIGOR') L.push('⚠️ ' + (c.status_atual === 'AINDA NÃO VALE' ? 'Ainda não vale' : 'Status: ' + c.status_atual) + (c.revisar_vespera ? '. Antes de publicar: ' + c.revisar_vespera.charAt(0).toLowerCase() + c.revisar_vespera.slice(1) : ''));
   for (const a of alertas || []) L.push('⚠️ ' + a);
-  L.push('✅ Checado · IA: ' + String(k.veredito || '?').toLowerCase());
+  L.push((roteiro ? '✍️ Roteiro seu, sem checagem' : '✅ Checado') + ' · IA: ' + String(k.veredito || '?').toLowerCase());
   return L.join('\n');
 }
 
@@ -1026,4 +1027,4 @@ module.exports = { emPortugues, principal, travas, checar, aplicarRegras, grupoV
   // usados pela pauta sob encomenda (robo/encomenda.js)
   produzir, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,
   // usados pelos especiais (robo/especiais.js)
-  listaFatos, gemini, telegram, cartao, blocosDetalhes, schemaConteudo, corrigirTravas, SISTEMA_TEXTO, salvarPauta, botoesPauta, revisar, fmtData, DIR_PAUTAS, numerosDe };
+  listaFatos, gemini, telegram, cartao, blocosDetalhes, schemaConteudo, corrigirTravas, SISTEMA_TEXTO, salvarPauta, botoesPauta, revisar, fmtData, DIR_PAUTAS, numerosDe, cfg };
