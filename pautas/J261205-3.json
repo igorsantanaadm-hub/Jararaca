@@ -1,0 +1,684 @@
+{
+  "id": "J261205-3",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-05T23:44:59.380Z",
+  "formato": "youtube_longo",
+  "pauta": {
+    "titulo_curto": "Jararaca no YouTube",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Jararaca no YouTube — Comissão mista analisa MP do Imposto Seletivo · Programa protege empresas de multas da reforma tributária · C&acirc;mara vota novas regras para big techs · Sabesp anuncia reajuste na conta de &aacute;gua · Liberdade econômica recua com gastos públicos",
+      "veiculo": "pautas J261202-2, J261202-1, J261201-2, J261201-1, J261130-2",
+      "data": 1796514259479,
+      "link": "https://www.instagram.com/p/DgfZuxPjhdS/ https://www.instagram.com/p/DgdlIFJm84o/ https://www.instagram.com/p/DgcZlY7m34G/ https://www.instagram.com/p/DgZyATiDUzE/ https://www.instagram.com/p/DgY55Ebl6tH/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      240,
+      660
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Congresso Nacional instalou nesta quarta-feira a comissão mista responsável por analisar a medida provisória que estabelece as alíquotas do Imposto Seletivo.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "O Globo",
+          "Senado"
+        ]
+      },
+      {
+        "texto": "O colegiado será presidido pela senadora Eliziane Gama (PT-MA) e terá como relator o deputado Reginaldo Lopes (PT-MG).",
+        "status": "FONTE ÚNICA",
+        "fontes": [],
+        "veiculos": [
+          "O Globo"
+        ]
+      },
+      {
+        "texto": "A medida provisória foi publicada pelo governo federal em 4 de novembro.",
+        "status": "FONTE ÚNICA",
+        "fontes": [],
+        "veiculos": [
+          "O Globo"
+        ]
+      },
+      {
+        "texto": "Governo publica norma conjunta para regulamentar o Programa Nacional de Conformidade Tributária (PNCT) para 2027, garantindo que empresas de boa-fé não sejam penalizadas por divergências interpretativas no cumprimento de obrigações acessórias relativas ao Imposto sobre Bens e Serviços (IBS) e à Contribuição Social sobre Bens e Serviços (CBS) durante o primeiro ano de transição.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "tribunapr.com.br",
+          "reformatributaria.com",
+          "contabeis.com.br"
+        ]
+      },
+      {
+        "texto": "A adesão ao programa de conformidade ocorre de maneira automática para todos os pagadores de impostos sujeitos aos novos tributos, dispensando pedido formal prévio.",
+        "status": "FONTE ÚNICA",
+        "fontes": [],
+        "veiculos": [
+          "UOL"
+        ]
+      },
+      {
+        "texto": "A garantia foi detalhada em ato conjunto publicado pela Receita Federal e pelo Comitê Gestor do IBS (CGIBS).",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "reformatributaria.com"
+        ]
+      },
+      {
+        "texto": "O programa protege contra multas, mas não substitui o controle de créditos ou gestão das margens.",
+        "status": "FONTE ÚNICA",
+        "fontes": [],
+        "veiculos": [
+          "alianzo.com.br"
+        ]
+      },
+      {
+        "texto": "O PL 4.675 de 2025, que estabelece regras para a regulação econômica das big techs, deve ser votado na Câmara dos Deputados.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "UOL",
+          "Agência Brasil"
+        ]
+      },
+      {
+        "texto": "O relator do projeto é o deputado Aliel Machado (PV-PR) e o presidente da Casa é o deputado Hugo Motta (Republicanos-PB).",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "UOL",
+          "Agência Brasil"
+        ]
+      },
+      {
+        "texto": "O projeto prevê a criação de uma superintendência especializada em mercados digitais no âmbito do Cade.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "UOL",
+          "Agência Brasil"
+        ]
+      },
+      {
+        "texto": "Para serem enquadradas no regime especial, as empresas deverão ter faturamento bruto anual superior a R$ 50 bilhões no mundo ou a R$ 5 bilhões no Brasil.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "UOL",
+          "Agência Brasil"
+        ]
+      },
+      {
+        "texto": "A votação estava prevista para esta terça-feira (1º), mas a Câmara suspendeu as atividades em luto pela morte de Eunício Oliveira segundo o UOL [2], enquanto o Poder360 e a Agência Brasil informam a previsão para 1º de dezembro [1][3].",
+        "status": "DIVERGENTE",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "UOL",
+          "Agência Brasil"
+        ]
+      },
+      {
+        "texto": "A conta de água e esgoto da Sabesp terá um reajuste de 6,2% para os consumidores dos 376 municípios atendidos no Estado de São Paulo, anunciado pela Agência Reguladora de Serviços Públicos do Estado de São Paulo (Arsesp) no Diário Oficial do Estado.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "UOL"
+        ]
+      },
+      {
+        "texto": "O governo de São Paulo prevê um subsídio de R$ 4 bilhões por meio do Fundo de Apoio à Universalização do Saneamento no Estado (Fausp) para amortecer o reajuste tarifário.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "UOL"
+        ]
+      },
+      {
+        "texto": "Sem o mecanismo de subsídio do Fausp, a conta de água seria 17,24% mais cara segundo o governo estadual [1], ou 20,84% segundo a Arsesp [3].",
+        "status": "DIVERGENTE",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "UOL"
+        ]
+      },
+      {
+        "texto": "A Sabesp foi privatizada em julho de 2024.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "UOL",
+          "neofeed.com.br"
+        ]
+      },
+      {
+        "texto": "A liberdade econômica nos estados brasileiros registrou uma queda de 1,8% em 2024, motivada principalmente pelo aumento dos gastos públicos estaduais e municipais, de acordo com o Índice Mackenzie de Liberdade Econômica Estadual.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Gazeta do Povo",
+          "zug.net.br"
+        ]
+      },
+      {
+        "texto": "O Rio Grande do Sul subiu quatro posições, saltando da quinta para a primeira posição e conquistando a liderança do ranking nacional de liberdade econômica.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Gazeta do Povo",
+          "zug.net.br"
+        ]
+      },
+      {
+        "texto": "A nota média do país no índice caiu de 7,26 para 7,02 em uma escala de zero a dez.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Gazeta do Povo",
+          "zug.net.br"
+        ]
+      },
+      {
+        "texto": "Das 26 unidades da federação analisadas, 18 registraram piora em seus indicadores.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Gazeta do Povo",
+          "zug.net.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Aprovação imediata do texto pelo Congresso. | Que a medida representa perdão de dívidas tributárias passadas, tratando-se especificamente de proteção contra penalidades por falhas e divergências de interpretação no primeiro ano de vigência do novo sistema. | Que a votação ocorreu efetivamente na data anunciada, visto que houve suspensão de atividades na Câmara. | Que o reajuste terá impacto imediato em todas as categorias de consumidores sem exceção.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "atribui fato a veículo que não está na checagem: Globo (cite só veículos da lista dos fatos)",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")",
+    "há número DIVERGENTE entre veículos: confira se o texto não usa a versão em disputa"
+  ],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"O texto ainda não vale, mas já movimenta os bastidores de Brasília.\" → \"A medida provisória já está em vigor e movimenta os bastidores de Brasília.\" — A MP foi publicada em 4 de novembro e está em vigor conforme o status atual da medida.",
+    "⚠️ revisar [fato sem apoio] \"Já o relator incluiu trecho para proibir o Cade de violar a liberdade de expressão.\" — sugestão: \"O projeto tramita na Câmara enquanto o aparato estatal busca mais controle.\" — A menção ao relator incluir trecho sobre liberdade de expressão não consta nos fatos checados.",
+    "⚠️ revisar [intenção atribuída] \"O estado não quer a sua prosperidade, quer apenas a sua obediência.\" — sugestão: \"O estado não gera prosperidade, apenas consome a renda de quem produz.\" — Atribui intenção oculta e maligna (\"quer apenas a sua obediência\") ao Estado.",
+    "🔧 Corrigido automaticamente: cobra incoerência sem Lado A e Lado B documentados (use \"não se aplica\" e critique o ato); jargão no texto público: aparato estatal (fale como o povo na fila do pão)"
+  ],
+  "materias": [],
+  "conteudo": {
+    "cartao_tema": "Resumo semanal de intervenções estatais, impostos e mercado",
+    "cartao_aconteceu": "O governo avançou com medidas sobre imposto seletivo, regulação de big techs, conformidade tributária e reajuste de água.",
+    "cartao_debate": "O Estado protege o cidadão ou apenas expande sua arrecadação e controle?",
+    "cartao_lado": "Toda intervenção estatal gera distorções, aumento de custos e perda de liberdade econômica.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O foco é demonstrar como o crescimento do governo e dos gastos públicos sufoca a livre iniciativa.",
+    "principio": "A tributação e a regulação retiram recursos da produção voluntária para financiar o governo.",
+    "divergencia": "Alguns liberais aceitam agências reguladoras mínimas para evitar monopólios, enquanto outros defendem o mercado totalmente desregulado.",
+    "contra": "Dizem que a regulamentação protege o consumidor e organiza a economia.",
+    "rebatida": "Toda intervenção substitui a escolha voluntária do consumidor pelo decreto do burocrata.",
+    "evitar": "Defender agências reguladoras mais eficientes ou reforma tributária simplificada.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O governo cresce e a sua conta aumenta.",
+    "ganchos_alternativos": [
+      "Mais regras, mais impostos, menos liberdade.",
+      "A fatura do estado chegou para todo mundo."
+    ],
+    "legenda": "Nesta semana, o noticiário foi tomado por novas regras, comissões de impostos, reajustes de tarifas e investidas contra o mercado. Segundo o UOL e a Gazeta do Povo, a liberdade econômica recuou no país enquanto o governo segue expandindo sua máquina de arrecadação e controle. Assista ao vídeo completo para entender como cada uma dessas medidas afeta diretamente o seu bolso.\n\nSegundo o Senado, o Congresso instalou a comissão mista da medida provisória do Imposto Seletivo. Segundo o UOL e o Estadão, a Sabesp teve reajuste de 6,2 por cento na conta de água. Enquanto isso, o governo tenta blindar empresas com o programa de conformidade e a Câmara avança sobre as big techs. O dinheiro está curto porque o governo não para de gastar.",
+    "cta": "Manda pro amigo que precisa saber onde o dinheiro dele está indo.",
+    "story": "Você acha que o governo ajuda ou atrapalha a economia?",
+    "enquete": [
+      "Atrapalha muito",
+      "Sempre atrapalhou"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Conteúdo alinhado com as diretrizes e fatos checados fornecidos.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "O governo cresce e a sua conta aumenta. Toda semana tem uma novidade para tirar o seu sossego e o seu dinheiro. Vamos analisar o que aconteceu de verdade nos últimos dias.",
+        "tela": "A conta sobe",
+        "visual": "Abertura com gráficos de impostos subindo em vermelho.",
+        "destaques": [
+          "GOVERNO CRESCE",
+          "CONTA AUMENTA",
+          "DINHEIRO"
+        ],
+        "busca": "tax forms calculator",
+        "capitulo": "Abertura"
+      },
+      {
+        "tempo": "00:15",
+        "fala": "A liberdade econômica no país registrou uma queda de um vírgula oito por cento em dois mil e vinte e quatro. O motivo principal foi o aumento dos gastos públicos estaduais e municipais.",
+        "tela": "Queda de 1,8 por cento",
+        "visual": "Mapa do Brasil com queda nos índices econômicos.",
+        "destaques": [
+          "QUEDA",
+          "GASTOS PÚBLICOS",
+          "ESTADOS"
+        ],
+        "busca": "falling economic chart",
+        "capitulo": ""
+      },
+      {
+        "tempo": "00:30",
+        "fala": "Segundo a Gazeta do Povo e o zug ponto net ponto br, a nota média do país no índice caiu de sete vírgula vinte e seis para sete vírgula zero dois em uma escala de zero a dez.",
+        "tela": "Nota 7,02",
+        "visual": "Gráfico mostrando a queda da nota média nacional.",
+        "destaques": [
+          "NOTA MÉDIA",
+          "QUEDA",
+          "ESCALA"
+        ],
+        "busca": "decreasing bar chart",
+        "capitulo": ""
+      },
+      {
+        "tempo": "00:45",
+        "fala": "Das vinte e seis unidades da federação analisadas, dezoito registraram piora em seus indicadores. O Rio Grande do Sul subiu quatro posições e lidera o ranking nacional.",
+        "tela": "18 estados pioraram",
+        "visual": "Destaque para o ranking dos estados no Brasil.",
+        "destaques": [
+          "PIORA",
+          "INDICADORES",
+          "RANKING"
+        ],
+        "busca": "map of brazil states",
+        "capitulo": ""
+      },
+      {
+        "tempo": "01:00",
+        "fala": "Quando o governo gasta mais, ele precisa recolher mais. E a fatura sempre sobra para quem produz. O dinheiro nunca brota do nada nos gabinetes.",
+        "tela": "Governo gasta",
+        "visual": "Animação de cédulas de dinheiro sumindo.",
+        "destaques": [
+          "GOVERNO GASTA",
+          "FATURA SOBRA",
+          "PRODUÇÃO"
+        ],
+        "busca": "money burning fire",
+        "capitulo": ""
+      },
+      {
+        "tempo": "01:15",
+        "fala": "A intervenção do governo na economia gera apenas distorções e pobreza. A conta do inchaço governamental é paga por cada cidadão na fila do pão.",
+        "tela": "Conta alta",
+        "visual": "Imagens de pessoas comuns trabalhando e pagando taxas.",
+        "destaques": [
+          "INTERVENÇÃO",
+          "DISTORÇÕES",
+          "CIDADÃO"
+        ],
+        "busca": "stressed worker desk",
+        "capitulo": ""
+      },
+      {
+        "tempo": "01:30",
+        "fala": "Agora vamos falar da conta de água que ficou mais pesada. A conta de água e esgoto da Sabesp teve um reajuste de seis vírgula dois por cento em São Paulo.",
+        "tela": "Reajuste de 6,2 por cento",
+        "visual": "Torneira com água e gráficos de tarifas.",
+        "destaques": [
+          "CONTA DE ÁGUA",
+          "REAJUSTE",
+          "SÃO PAULO"
+        ],
+        "busca": "water tap dripping",
+        "capitulo": "Conta de água"
+      },
+      {
+        "tempo": "01:45",
+        "fala": "Segundo o Estadão e o UOL, o reajuste foi anunciado pela Agência Reguladora de Serviços Públicos do Estado de São Paulo no Diário Oficial do Estado.",
+        "tela": "Diário Oficial",
+        "visual": "Página de diário oficial sendo exibida.",
+        "destaques": [
+          "ANÚNCIO",
+          "AGÊNCIA",
+          "DIÁRIO OFICIAL"
+        ],
+        "busca": "official government document",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:00",
+        "fala": "O governo de São Paulo prevê um subsídio de quatro bilhões de reais por meio do Fundo de Apoio à Universalização do Saneamento no Estado para amortecer o reajuste.",
+        "tela": "R$ 4 bilhões",
+        "visual": "Gráfico com o valor do subsídio estipulado.",
+        "destaques": [
+          "SUBSÍDIO",
+          "QUATRO BILHÕES",
+          "AMORTECIMENTO"
+        ],
+        "busca": "financial calculation table",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:15",
+        "fala": "Sem esse mecanismo de subsídio, a conta de água seria dezessete vírgula vinte e quatro por cento mais cara segundo o governo, ou vinte vírgula oitenta e quatro por cento segundo a agência.",
+        "tela": "Até 20,84 por cento",
+        "visual": "Comparativo de percentuais na tela.",
+        "destaques": [
+          "SEM SUBSÍDIO",
+          "MAIS CARA",
+          "PERCENTUAL"
+        ],
+        "busca": "high electricity bill",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:30",
+        "fala": "Vale lembrar que a Sabesp foi privatizada em julho de dois mil e vinte e quatro. Mas o peso da regulação e dos custos continua firme no cotidiano da população.",
+        "tela": "Privatizada em 2024",
+        "visual": "Linha do tempo destacando julho de dois mil e vinte e quatro.",
+        "destaques": [
+          "PRIVATIZAÇÃO",
+          "JULHO",
+          "REGULAÇÃO"
+        ],
+        "busca": "corporate building exterior",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:45",
+        "fala": "O mercado funciona quando há liberdade de escolha. Quando o governo interfere nos preços e nas tarifas, alguém sempre acaba pagando a conta mais cara no final.",
+        "tela": "Liberdade de escolha",
+        "visual": "Pessoas fazendo compras em mercado local.",
+        "destaques": [
+          "MERCADO",
+          "LIBERDADE",
+          "CONTA"
+        ],
+        "busca": "supermarket checkout queue",
+        "capitulo": ""
+      },
+      {
+        "tempo": "03:00",
+        "fala": "E as novidades fiscais não param por aí. O Congresso Nacional instalou nesta quarta-feira a comissão mista responsável por analisar a medida provisória do Imposto Seletivo.",
+        "tela": "Imposto Seletivo",
+        "visual": "Prédio do Congresso Nacional em Brasília.",
+        "destaques": [
+          "CONGRESSO",
+          "COMISSÃO",
+          "IMPOSTO SELETIVO"
+        ],
+        "busca": "brazilian congress building",
+        "capitulo": "Imposto Seletivo"
+      },
+      {
+        "tempo": "03:15",
+        "fala": "Segundo O Globo, o colegiado será presidido pela senadora Eliziane Gama do PT do Maranhão e terá como relator o deputado Reginaldo Lopes do PT de Minas Gerais.",
+        "tela": "Comissão mista",
+        "visual": "Plenário do senado com parlamentares sentados.",
+        "destaques": [
+          "PRESIDÊNCIA",
+          "RELATORIA",
+          "COLEGIADO"
+        ],
+        "busca": "empty parliament seats",
+        "capitulo": ""
+      },
+      {
+        "tempo": "03:25",
+        "fala": "A medida provisória foi publicada pelo governo federal em quatro de novembro. A medida provisória já está em vigor e movimenta os bastidores de Brasília.",
+        "tela": "4 de novembro",
+        "visual": "Calendário marcando o mês de novembro.",
+        "destaques": [
+          "PUBLICAÇÃO",
+          "GOVERNO",
+          "BASTIDORES"
+        ],
+        "busca": "desk calendar pages",
+        "capitulo": ""
+      },
+      {
+        "tempo": "03:35",
+        "fala": "Enquanto criam novos impostos, o governo tenta amenizar o caos que ele mesmo criou. O governo publicou norma para regulamentar o Programa Nacional de Conformidade Tributária para dois mil e vinte e sete.",
+        "tela": "Programa de conformidade",
+        "visual": "Documentos fiscais e carimbos de conformidade.",
+        "destaques": [
+          "CONFORMIDADE",
+          "TRIBUTÁRIA",
+          "NORMA"
+        ],
+        "busca": "tax compliance documents",
+        "capitulo": ""
+      },
+      {
+        "tempo": "03:45",
+        "fala": "A norma garante que empresas de boa-fé não sejam penalizadas por divergências interpretativas no cumprimento de obrigações relativas ao novo imposto sobre bens e serviços.",
+        "tela": "Empresas protegidas",
+        "visual": "Empresários analisando relatórios de empresas.",
+        "destaques": [
+          "BOA-FÉ",
+          "MULTAS",
+          "TRANSIÇÃO"
+        ],
+        "busca": "business people meeting",
+        "capitulo": ""
+      },
+      {
+        "tempo": "03:55",
+        "fala": "A adesão ocorre de maneira automática para todos os pagadores de impostos sujeitos aos novos tributos, dispensando pedido formal prévio segundo o UOL.",
+        "tela": "Adesão automática",
+        "visual": "Sistema de computador processando cadastros.",
+        "destaques": [
+          "ADESÃO",
+          "AUTOMÁTICA",
+          "TRIBUTOS"
+        ],
+        "busca": "computer screen code",
+        "capitulo": ""
+      },
+      {
+        "tempo": "04:10",
+        "fala": "A garantia foi detalhada em ato conjunto publicado pela Receita Federal e pelo Comitê Gestor do Imposto sobre Bens e Serviços. Mas calma que a proteção é restrita.",
+        "tela": "Receita Federal",
+        "visual": "Logotipo abstrato de órgãos de arrecadação.",
+        "destaques": [
+          "RECEITA",
+          "COMITÊ",
+          "ATO CONJUNTO"
+        ],
+        "busca": "government office building",
+        "capitulo": ""
+      },
+      {
+        "tempo": "04:25",
+        "fala": "O programa protege contra multas, mas não substitui o controle de créditos ou gestão das margens. Criam um monstro complexo e depois vendem a coleira como favor.",
+        "tela": "Protege contra multas",
+        "visual": "Balança comercial desregulada em animação.",
+        "destaques": [
+          "MULTAS",
+          "CONTROLE",
+          "GESTÃO"
+        ],
+        "busca": "complex maze puzzle",
+        "capitulo": ""
+      },
+      {
+        "tempo": "04:40",
+        "fala": "Para fechar o pacotão da semana, a Câmara dos Deputados vota projeto que muda as regras para as big techs no país. O projeto quatro mil seiscentos e setenta e cinco de dois mil e vinte e cinco está na mesa.",
+        "tela": "PL 4.675 de 2025",
+        "visual": "Deputados reunidos no plenário da Câmara.",
+        "destaques": [
+          "CÂMARA",
+          "BIG TECHS",
+          "PROJETO"
+        ],
+        "busca": "politicians voting assembly",
+        "capitulo": "Big Techs"
+      },
+      {
+        "tempo": "04:55",
+        "fala": "O relator do projeto é o deputado Aliel Machado do Partido Verde do Paraná e o presidente da Casa é o deputado Hugo Motta do Republicanos da Paraíba.",
+        "tela": "Aliel Machado e Hugo Motta",
+        "visual": "Telão mostrando nomes de parlamentares em votação.",
+        "destaques": [
+          "RELATOR",
+          "PRESIDENTE",
+          "CÂMARA"
+        ],
+        "busca": "politician speaking microphone",
+        "capitulo": ""
+      },
+      {
+        "tempo": "05:10",
+        "fala": "O projeto prevê a criação duma superintendência especializada em mercados digitais no âmbito do Cade. Para entrar no regime especial, o faturamento deve ser gigante.",
+        "tela": "Superintendência no Cade",
+        "visual": "Sede do Cade com letreiro institucional.",
+        "destaques": [
+          "SUPERINTENDÊNCIA",
+          "MERCADOS",
+          "CADE"
+        ],
+        "busca": "modern corporate office",
+        "capitulo": ""
+      },
+      {
+        "tempo": "05:25",
+        "fala": "As empresas deverão ter faturamento bruto anual superior a cinquenta bilhões de reais no mundo ou a cinco bilhões de reais no Brasil.",
+        "tela": "R$ 50 bilhões no mundo",
+        "visual": "Gráfico financeiro com números expressivos.",
+        "destaques": [
+          "FATURAMENTO",
+          "CINQUENTA BILHÕES",
+          "BRASIL"
+        ],
+        "busca": "global financial markets",
+        "capitulo": ""
+      },
+      {
+        "tempo": "05:40",
+        "fala": "Houve divergência nas datas. A votação estava prevista para a última terça-feira, mas a Câmara suspendeu as atividades em luto segundo o UOL, enquanto outros veículos mantiveram a previsão.",
+        "tela": "Sessão suspensa",
+        "visual": "Plenário vazio em sinal de luto oficial.",
+        "destaques": [
+          "VOTAÇÃO",
+          "SUSPENSÃO",
+          "LUTO"
+        ],
+        "busca": "empty government hall",
+        "capitulo": ""
+      },
+      {
+        "tempo": "05:55",
+        "fala": "Críticos apontam que a proposta cria uma autoridade com poderes para interferir no funcionamento das plataformas. Já o relator incluiu trecho para proibir o Cade de violar a liberdade de expressão.",
+        "tela": "Liberdade de expressão",
+        "visual": "Smartphones exibindo redes sociais na tela.",
+        "destaques": [
+          "AUTORIDADE",
+          "INTERFERÊNCIA",
+          "EXPRESSÃO"
+        ],
+        "busca": "social media app screen",
+        "capitulo": ""
+      },
+      {
+        "tempo": "06:10",
+        "fala": "O governo cria a regra, sufoca a iniciativa privada, incha os gastos e depois cobra mais imposto para consertar o estrago. É sempre a mesma história.",
+        "tela": "O ciclo do governo",
+        "visual": "Engrenagens emperradas girando com dificuldade.",
+        "destaques": [
+          "GOVERNO",
+          "REGRA",
+          "ESTRAGO"
+        ],
+        "busca": "rusty gears turning",
+        "capitulo": "Fechamento"
+      },
+      {
+        "tempo": "06:25",
+        "fala": "O dinheiro nunca é do governo. É sempre o suor do seu trabalho financiado a peso de ouro para manter privilégios e burocracia.",
+        "tela": "O seu trabalho",
+        "visual": "Trabalhador esforçado cumprindo expediente.",
+        "destaques": [
+          "DINHEIRO",
+          "TRABALHO",
+          "PRIVILÉGIOS"
+        ],
+        "busca": "hard working person",
+        "capitulo": ""
+      },
+      {
+        "tempo": "06:40",
+        "fala": "A fatura chega para todo mundo, mas os bônus ficam sempre com quem está na caneta. Não aceite passivamente mais essa interferência na sua vida.",
+        "tela": "A fatura chega",
+        "visual": "Boleto de imposto sendo rasgado ou amassado.",
+        "destaques": [
+          "FATURA",
+          "BÔNUS",
+          "CANETA"
+        ],
+        "busca": "paying bills frustration",
+        "capitulo": ""
+      },
+      {
+        "tempo": "06:55",
+        "fala": "Compartilhe este vídeo com quem ainda acha que o governo resolve tudo. O governo não quer a sua prosperidade, quer apenas a sua obediência.",
+        "tela": "Compartilhe agora",
+        "visual": "Ícone de compartilhamento brilhando na tela.",
+        "destaques": [
+          "COMPARTILHE",
+          "GOVERNO",
+          "OBEDIÊNCIA"
+        ],
+        "busca": "sharing button screen",
+        "capitulo": ""
+      }
+    ],
+    "titulo_youtube": "O Estado avança sobre o seu bolso com novos impostos e regras",
+    "texto_capa": "A fatura chegou",
+    "fonte_id": "J261202-2",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "manchete": "",
+    "nota_visual": "",
+    "subtitulo": "",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      710,
+      711,
+      712
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-05T23:44:59.380Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "youtube",
+  "fontes_pautas": [
+    "J261202-2",
+    "J261202-1",
+    "J261201-2",
+    "J261201-1",
+    "J261130-2"
+  ]
+}
