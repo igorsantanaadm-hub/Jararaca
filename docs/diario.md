@@ -287,3 +287,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Pedido do Igor (aba Métricas da Central). Novo `robo/metricas-diarias.js` + workflow **Jararaca Métricas** (todo dia 22h21, ~1 min): grava em `dados/metricas.jsonl` os números do Facebook (Meta) e do TikTok/YouTube (Buffer) dos posts dos últimos 14 dias, e em `dados/seguidores.jsonl` os seguidores de Instagram, Facebook e YouTube.
 - YouTube: chave grátis `YOUTUBE_API_KEY` (passo a passo no docs/youtube.md do giro60); sem ela, só pula. TikTok: o Buffer não dá seguidores e não há fonte grátis simples.
 - O relatório do Instagram da segunda (metricas/) não mudou. `buffer.js` passou a exportar `gql`.
+
+## 05/12/2026 — métricas completas, parte 2 (pedido da Central)
+- Facebook: a coleta pedia reações + comentários + compartilhamentos juntos e a Meta recusava tudo (erro #10, falta `pages_read_user_content` para comentários): a linha ficava só com horas_no_ar. Agora cada campo vai à parte e o que faltar vem dos insights por tipo de ação (`post_activity_by_action_type`; reel: `post_video_social_actions` e `post_video_likes_by_reaction_type`), que só precisam de `read_insights`.
+- YouTube: o Buffer recusava TODO Short desde 23/11 ("YouTube posts require a category"). `montarPost` agora manda `categoryId: '25'` (Notícias e política, igual ao vídeo longo). Com isso a coleta pelo Buffer passa a achar os vídeos.
+- Achado sem conserto aqui: desde 02/12 o Facebook não publica ("o token é da Página 1431993116671383, diferente do FB_PAGE_ID"). O Igor precisa conferir qual é a página certa.

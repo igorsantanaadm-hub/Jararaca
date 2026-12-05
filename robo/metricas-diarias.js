@@ -47,14 +47,22 @@ function postsParaMedir(pautas, agora = Date.now(), dias = DIAS) {
 }
 
 // Facebook: post comum → curtidas (reações), comentários e compartilhamentos; vídeo/reel → visualizações
-function numerosFacebook(campos, insights) {
-  const c = campos || {}, i = insights || {};
+// acoes (05/12): contagem por tipo vinda dos insights (só precisa de read_insights). Completa o que os campos do
+// post não trouxeram (os comentários exigem pages_read_user_content, que o token não tem).
+//   post comum: post_activity_by_action_type = { like, comment, share }
+//   reel: post_video_likes_by_reaction_type = { REACTION_LIKE, … } e post_video_social_actions = { SHARE, COMMENT }
+function numerosFacebook(campos, insights, acoes) {
+  const c = campos || {}, i = insights || {}, a = acoes || {};
   const n = {};
   const total = x => x && x.summary && numero(x.summary.total_count);
   if (total(c.reactions) != null) n.curtidas = total(c.reactions);
   if (total(c.comments) != null) n.comentarios = total(c.comments);
   if (c.shares && numero(c.shares.count) != null) n.compartilhamentos = numero(c.shares.count);
-  else if (c.shares === undefined && Object.keys(c).length) n.compartilhamentos = 0;   // sem o campo = ninguém compartilhou
+  const soma = (o, re) => o && typeof o === 'object' ? Object.entries(o).filter(([k]) => re.test(k)).reduce((t, [, v]) => t + (Number(v) || 0), 0) : null;
+  const porTipo = a.post_activity_by_action_type, social = a.post_video_social_actions, reacoes = a.post_video_likes_by_reaction_type;
+  if (n.curtidas == null) { const v = reacoes ? soma(reacoes, /./) : soma(porTipo, /like|reaction/i); if (v != null) n.curtidas = v; }
+  if (n.comentarios == null) { const v = soma(social || porTipo, /comment/i); if (v != null) n.comentarios = v; }
+  if (n.compartilhamentos == null) { const v = soma(social || porTipo, /share/i); if (v != null) n.compartilhamentos = v; }
   const vis = ['fb_reels_total_plays', 'blue_reels_play_count', 'post_video_views', 'post_media_view'].map(k => numero(i[k])).find(x => x != null);
   if (vis != null) n.visualizacoes = vis;
   if (numero(i.post_impressions_unique) != null) n.alcance = numero(i.post_impressions_unique);
@@ -121,15 +129,47 @@ async function insightsUmaAUma(caminho, metricas, token) {
   return out;
 }
 
+// insights que vêm como objeto ({ tipo: número }); os recusados ficam de fora
+async function insightsObjeto(caminho, metricas, token) {
+  const out = {};
+  for (const m of metricas) {
+    try {
+      for (const d of (await graph(caminho, { metric: m }, token)).data || []) {
+        const v = d.total_value && d.total_value.value != null ? d.total_value.value : (d.values && d.values[0] ? d.values[0].value : null);
+        if (v && typeof v === 'object') out[d.name] = v;
+      }
+    } catch (e) { if (e.codigo === 190) throw e; }
+  }
+  return out;
+}
+
 async function lerFacebook(p, pagina) {
-  const campos = await graph('/' + p.post, { fields: 'reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0),shares' }, pagina.access_token);
+  // 05/12: cada campo pedido à parte. Antes ia tudo junto e a Meta recusava o pacote inteiro por causa dos
+  // comentários (erro #10, pages_read_user_content): a linha ficava só com horas_no_ar.
+  const campos = {};
+  let recusa = null;
+  for (const f of ['reactions.summary(total_count).limit(0)', 'comments.summary(total_count).limit(0)', 'shares']) {
+    try {
+      const j = await graph('/' + p.post, { fields: f }, pagina.access_token);
+      if (f === 'shares' && !j.shares) j.shares = { count: 0 };   // sem o campo = ninguém compartilhou
+      Object.assign(campos, j);
+    } catch (e) { if (e.codigo === 190) throw e; recusa = e; }
+  }
+  delete campos.id;
+  const acoes = p.reel
+    ? await insightsObjeto('/' + p.post + '/video_insights', ['post_video_likes_by_reaction_type', 'post_video_social_actions'], pagina.access_token)
+    : await insightsObjeto('/' + p.post + '/insights', ['post_activity_by_action_type'], pagina.access_token);
   const insights = p.reel
     ? await insightsUmaAUma('/' + p.post + '/video_insights', ['fb_reels_total_plays', 'blue_reels_play_count', 'post_impressions_unique'], pagina.access_token)
     : await insightsUmaAUma('/' + p.post + '/insights', ['post_impressions_unique', 'post_media_view'], pagina.access_token);
   const bruto = Object.assign({}, insights);
   for (const k of ['reactions', 'comments']) if (campos[k] && campos[k].summary) bruto[k] = campos[k].summary.total_count;
   if (campos.shares) bruto.shares = campos.shares.count;
-  return { numeros: numerosFacebook(campos, insights), bruto };
+  Object.assign(bruto, acoes);
+  const numeros = numerosFacebook(campos, insights, acoes);
+  // nada veio: guarda o motivo (linha com "erro"), em vez de uma linha vazia
+  if (!Object.keys(numeros).length && recusa) throw recusa;
+  return { numeros, bruto };
 }
 
 async function lerBuffer(id) {
