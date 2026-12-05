@@ -468,6 +468,7 @@ t2('Buffer: Reel vai como vídeo; YouTube ganha título e perde < >', () => {
   assert.deepStrictEqual(yt.assets, [{ video: { url: 'https://m/reel.mp4' } }]);
   assert.ok(!/[<>]/.test(yt.text) && !/[<>]/.test(yt.metadata.youtube.title));
   assert.strictEqual(yt.metadata.youtube.madeForKids, false);
+  assert.strictEqual(yt.metadata.youtube.categoryId, '25', 'sem categoria o Buffer recusa o Short');
   assert.ok(b.montarPost({ id: 'y', service: 'youtube' }, k, ['https://m/1.jpg'], '', false).pular, 'imagem não vai para o YouTube');
   assert.strictEqual(b.montarPost({ id: 't', service: 'tiktok' }, k, ['https://m/reel.mp4'], '', true).input.assets[0].video.url, 'https://m/reel.mp4');
 });

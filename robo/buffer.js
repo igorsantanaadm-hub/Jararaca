@@ -71,7 +71,7 @@ function montarPost(canal, k, urls, permalink, video) {
     assets: video ? [{ video: { url: urls[0] } }] : lista.map(url => ({ image: { url } })) };
   const titulo = cortar((k || {}).gancho || '', 90);
   if (servico === 'tiktok') input.metadata = { tiktok: { title: titulo } };
-  if (servico === 'youtube') input.metadata = { youtube: { title: semSinais(titulo) || 'Jararaca', privacy: 'public', madeForKids: false, notifySubscribers: true } };
+  if (servico === 'youtube') input.metadata = { youtube: { title: semSinais(titulo) || 'Jararaca', privacy: 'public', madeForKids: false, notifySubscribers: true, categoryId: '25' } };   // 25 = Notícias e política (sem categoria o Buffer recusa o Short)
   if (servico === 'pinterest') {
     const quadro = String(process.env.BUFFER_PINTEREST_BOARD || '').trim();
     if (!quadro) return { pular: 'Pinterest precisa do quadro (segredo BUFFER_PINTEREST_BOARD)' };

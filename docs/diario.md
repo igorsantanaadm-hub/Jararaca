@@ -287,3 +287,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Pedido do Igor (aba Métricas da Central). Novo `robo/metricas-diarias.js` + workflow **Jararaca Métricas** (todo dia 22h21, ~1 min): grava em `dados/metricas.jsonl` os números do Facebook (Meta) e do TikTok/YouTube (Buffer) dos posts dos últimos 14 dias, e em `dados/seguidores.jsonl` os seguidores de Instagram, Facebook e YouTube.
 - YouTube: chave grátis `YOUTUBE_API_KEY` (passo a passo no docs/youtube.md do giro60); sem ela, só pula. TikTok: o Buffer não dá seguidores e não há fonte grátis simples.
 - O relatório do Instagram da segunda (metricas/) não mudou. `buffer.js` passou a exportar `gql`.
+
+## 2026-12-05 — YouTube recusava todos os Shorts (sem categoria)
+- Auditoria das 4 redes: desde 24/11 todo Reel enviado ao YouTube pelo Buffer voltou com "YouTube posts require a category" (J261124-3, J261126-3, J261127-2, J261128-2, J261129-3). O canal só tem o vídeo de 13/11.
+- O Sabia Não? já tinha corrigido isso em 25/11 ("alerta veio do Jararaca"), mas a correção nunca chegou ao Shorts do Jararaca: só o vídeo longo mandava `categoryId`.
+- `buffer.js → montarPost` agora manda `categoryId: '25'` (Notícias e política) no Short; teste novo garante a categoria.
