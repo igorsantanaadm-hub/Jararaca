@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-05 — Facebook voltou a publicar (token trocado)
+- Desde 02/12 o Facebook falhava: sem o segredo FB_TOKEN, o robô usava o IG_TOKEN, que é token da Página do VARzeiro (1431993116671383).
+- O id certo da Página "Jararaca Corporation" na Graph API é **113428610355794** (o 1838872944483378 não é Página do Igor). FB_PAGE_ID regravado com ele.
+- Criado o segredo FB_TOKEN com o token da Página do Jararaca (não vence). IG_TOKEN ficou como estava.
+- Conferido: workflow "Jararaca Instagram" → teste mostrou Instagram @jararacacorp e Facebook "Jararaca Corporation" conectados.
+
 ## 2026-12-04 — Roteiro do Igor (/pauta roteiro)
 - `/pauta roteiro <reel|carrossel|imagem|youtube>: texto` vira post com o texto EXATO (`robo/roteiro.js`). Linha em branco separa blocos/slides; no youtube, `# Título` abre capítulo. Sem formato = Reel.
 - Decisões do Igor: confia no roteiro (sem pesquisa nem checagem), não mexe no texto, faz o formato pedido. A IA só preenche telas, destaques, vídeo de fundo, visuais, legenda, story e o cartão; as travas só avisam.
