@@ -1,6 +1,6 @@
 {
   "id": "J261204-2",
-  "status": "aprovado_com_alertas",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-12-04T10:17:52.905Z",
   "formato": "imagem",
@@ -161,9 +161,16 @@
     {
       "ts": "2026-12-04T10:21:40.664Z",
       "acao": "arte gerada (frase, 1 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-05T22:00:47.304Z",
+      "acao": "publicado no Instagram (18085438190719043)"
+    },
+    {
+      "ts": "2026-12-05T22:01:02.176Z",
+      "acao": "arte do story gerada"
     }
   ],
-  "agendado": "2026-12-05T22:00:00.000Z",
   "arte": {
     "variante": "frase",
     "arquivos": [
@@ -174,5 +181,23 @@
       "credito": "Foto: Pixabay/AbsolutVision",
       "url": "https://pixabay.com/photos/signature-contract-close-up-tool-2654081/"
     }
+  },
+  "publicacao": {
+    "id": "18085438190719043",
+    "permalink": "https://www.instagram.com/p/DglTYEsj04p/",
+    "quando": "2026-12-05T22:00:39+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261204-2/arte.jpg"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "113428610355794_1864001455303860",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1864001455303860",
+      "pagina": "Jararaca Corporation"
+    }
+  },
+  "story_arte": {
+    "arquivo": "pautas/J261204-2-arte/story.png",
+    "gerada": "2026-12-05T22:01:02.176Z"
   }
 }
