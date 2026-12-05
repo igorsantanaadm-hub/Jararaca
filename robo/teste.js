@@ -199,8 +199,16 @@ t('métricas diárias: acha os posts do Facebook e do Buffer publicados nos últ
 t('métricas diárias: números do Facebook e do Buffer viram os nomes da central', () => {
   assert.deepStrictEqual(md.numerosFacebook({ id: 'x', reactions: { summary: { total_count: 12 } }, comments: { summary: { total_count: 3 } }, shares: { count: 2 } },
     { post_impressions_unique: 400 }), { curtidas: 12, comentarios: 3, compartilhamentos: 2, alcance: 400 });
-  assert.deepStrictEqual(md.numerosFacebook({ id: 'x', reactions: { summary: { total_count: 1 } } }, { fb_reels_total_plays: 90 }),
+  assert.deepStrictEqual(md.numerosFacebook({ reactions: { summary: { total_count: 1 } }, shares: { count: 0 } }, { fb_reels_total_plays: 90 }),
     { curtidas: 1, compartilhamentos: 0, visualizacoes: 90 });
+  // 05/12: comentários recusados pela Meta (#10) → vêm dos insights por tipo de ação (post comum e reel)
+  assert.deepStrictEqual(md.numerosFacebook({ reactions: { summary: { total_count: 4 } }, shares: { count: 1 } }, {},
+    { post_activity_by_action_type: { like: 4, comment: 2, share: 1 } }), { curtidas: 4, comentarios: 2, compartilhamentos: 1 });
+  assert.deepStrictEqual(md.numerosFacebook({}, { blue_reels_play_count: 30 },
+    { post_video_likes_by_reaction_type: { REACTION_LIKE: 2, REACTION_LOVE: 1 }, post_video_social_actions: { SHARE: 1, COMMENT: 3 } }),
+    { curtidas: 3, comentarios: 3, compartilhamentos: 1, visualizacoes: 30 });
+  assert.deepStrictEqual(md.numerosFacebook({}, {}, { post_activity_by_action_type: {} }), { curtidas: 0, comentarios: 0, compartilhamentos: 0 });
+  assert.deepStrictEqual(md.numerosFacebook({}, {}, {}), {}, 'sem nada, não inventa zero');
   const b = md.numerosBuffer([{ name: 'Video Views', value: 142 }, { name: 'Reactions', value: 3 }, { name: 'Comments', value: 1 }, { name: 'Eng. Rate', value: 2.8 }]);
   assert.deepStrictEqual(b.numeros, { visualizacoes: 142, curtidas: 3, comentarios: 1 });
   assert.strictEqual(b.bruto['Eng. Rate'], 2.8);
