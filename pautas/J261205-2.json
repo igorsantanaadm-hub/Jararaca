@@ -1,0 +1,194 @@
+{
+  "id": "J261205-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-05T10:02:50.650Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "OAB pede ao STF limite para sigilo",
+    "nota": 8,
+    "noticia": {
+      "titulo": "OAB pede que STF limite o sigilo de 100 anos no governo federal",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdmdrb2x1cHNjSTdZcDN1bjB1NHFhVTlZRWZnckVvMkthRmxraHU1UDBHTV8yU2pMS0JCX3hqMTdfVEUwTEVsQ0R5MF9vNnB5c1d5alpiQWRYTWxMbkFrRkMzQnIyMjdVMUVnV0pCT0RjaVQ2WjNtdmh1VklscEVnMFJQLTJVUHVMV2g3VUFvU2Nsbm1ZLXdaWWYyZXBFX09IZFRidmdCZUdhQ1pXRWN1elRVN2p6dw?oc=5",
+      "data": 1796450400000,
+      "veiculo": "Gazeta do Povo",
+      "chave": "oab pede que stf limite o sigilo de 100 anos no governo federal",
+      "id": 28,
+      "nota": 8,
+      "assunto": "OAB pede limite para sigilo de 100 anos"
+    },
+    "tema_manual": "Regulação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Conselho Federal da Ordem dos Advogados do Brasil (OAB) pediu nesta sexta-feira (4) ao Supremo Tribunal Federal (STF) a proibição do uso indiscriminado e genérico do sigilo de 100 anos pelo governo.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "Estadão"
+        ]
+      },
+      {
+        "texto": "A entidade pediu, em caráter liminar, que a Corte impeça a aplicação automática da restrição e determine que toda negativa de acessar as informações seja bem fundamentada.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "Estadão"
+        ]
+      },
+      {
+        "texto": "A petição da OAB apoia-se em um levantamento feito pela organização Transparência Brasil, analisando mais de 1,3 mil negativas iniciais de acesso à informação entre 2019 e 2022, durante o governo de Jair Bolsonaro.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "Gazeta do Povo"
+        ]
+      },
+      {
+        "texto": "Dados do Estadão mostram que a gestão de Lula apresentou maior proporção de pedidos negados com a justificativa de sigilo do que o governo de Jair Bolsonaro.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          2
+        ],
+        "veiculos": [
+          "Estadão"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Ação proposta no Supremo Tribunal Federal pela OAB em 4 de dezembro",
+    "consulta_oficial": "STF OAB sigilo de 100 anos lei de acesso à informação",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar se o STF apreciou o pedido de liminar da OAB.",
+    "nao_da_para_afirmar": "Que o STF já tenha acatado o pedido da OAB.",
+    "falta": "Cópia da petição inicial da OAB protocolada no STF.",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": []
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "⚠️ revisar [intenção atribuída] \"para esconder o que o governo faz com o seu dinheiro\" — sugestão: \"para blindar as decisões oficiais do governo.\" — Atribui intenção oculta específica ao órgão para o ato.",
+    "🪝 gancho trocado pela opção mais forte — Gera impacto imediato ao apontar a injustiça de quem paga não ter acesso à informação.",
+    "⚠️ revisar [intenção atribuída] \"esconder o que o governo faz com o seu dinheiro\" — sugestão: \"trancar a gaveta por um século e deixar o pagador de impostos sem saber de nada.\" — Atribui intenção oculta e específica ao governo para o ato do sigilo. (2ª revisão)",
+    "⚠️ revisar [intenção atribuída] \"O governo gasta o seu dinheiro, mas você não tem o direito de saber onde foi parar.\" — sugestão: \"O governo usa o sigilo de 100 anos e o pagador de impostos fica sem saber dos dados.\" — Atribui intenção ao governo de negar o direito de saber. (2ª revisão)",
+    "⚠️ revisar [intenção atribuída] \"O governo cria o sigilo, a burocracia gerencia e o pagador de impostos paga a conta sem perguntar.\" — sugestão: \"O sigilo impera na máquina e o pagador de impostos paga a conta sem perguntar.\" — Atribui intenção de criar o sigilo ao governo atual fora dos fatos. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "gazetadopovo.com.br",
+      "titulo": "OAB pede que STF limite uso do sigilo de 100 anos pelo governo",
+      "url": "https://www.gazetadopovo.com.br/republica/oab-pede-que-stf-limite-uso-do-sigilo-de-100-anos-pelo-governo",
+      "data": "Sat, 05 Dec 2026 01:59:38 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "estadao.com.br",
+      "titulo": "OAB vai ao STF contra uso indiscriminado do sigilo de 100 anos - Estadão",
+      "url": "https://www.estadao.com.br/politica/coluna-do-estadao/oab-vai-ao-stf-contra-uso-indiscriminado-do-sigilo-de-100-anos",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "migalhas.com.br",
+      "titulo": "OAB questiona no STF aumento de custas na Justiça Federal e no STJ - Migalhas",
+      "url": "https://www.migalhas.com.br/quentes/469673/oab-questiona-no-stf-aumento-de-custas-na-justica-federal-e-no-stj",
+      "data": "Wed, 02 Dec 2026 11:32:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "OAB e o sigilo de 100 anos",
+    "cartao_aconteceu": "A OAB protocolou ação no STF pedindo o fim do uso genérico do sigilo de 100 anos pelo governo federal.",
+    "cartao_debate": "Quem decide o que o cidadão pode ver: quem paga a conta ou quem está no poder?",
+    "cartao_lado": "O sigilo estatal é a ferramenta perfeita para esconder o uso do dinheiro alheio de quem realmente trabalha.",
+    "linha": "minarquista",
+    "linha_motivo": "O Estado mínimo exige total transparência do gasto público para evitar o uso da força contra o pagador.",
+    "principio": "Regulação e controle estatal substituem a escolha e a luz do dia pelo decreto do burocrata.",
+    "divergencia": "Liberais divergem sobre o grau de restrição estatal versus transparência compulsória.",
+    "contra": "A regulação pode ser pontual para proteger dados sensíveis.",
+    "rebatida": "Toda intervenção pede outra para corrigir a opacidade anterior criada pelo próprio governo.",
+    "evitar": "Propor agências reguladoras mais eficientes ou tribunais de controle.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Quem paga não pode saber.",
+    "ganchos_alternativos": [
+      "Cem anos de segredo para o seu dinheiro.",
+      "O sumiço legal da informação."
+    ],
+    "legenda": "100 anos de silêncio para esconder o que o governo faz com o seu dinheiro. Segundo a Gazeta do Povo e o Estadão, a OAB pediu ao STF para proibir o uso genérico do sigilo de 100 anos. É a velha história: o Estado gasta à vontade e depois tranca a gaveta para o pagador de impostos não ver o estrago.",
+    "cta": "Manda pro amigo que acha que o governo é transparente.",
+    "story": "Você acha certo o governo esconder dados por 100 anos?",
+    "enquete": [
+      "Absurdo total",
+      "Normal no Estado"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Pauta alinhada aos fatos checados e ao manual.",
+    "slides": [
+      {
+        "titulo": "100 anos de segredo",
+        "texto": "O governo gasta o seu dinheiro, mas você não tem o direito de saber onde foi parar.",
+        "visual": "Cofre trancado com cifrões"
+      },
+      {
+        "titulo": "O pedido da OAB",
+        "texto": "Segundo a Gazeta do Povo e o Estadão, a OAB pediu ao STF o fim do uso genérico do sigilo de 100 anos.",
+        "visual": "Documento carimbado em vermelho"
+      },
+      {
+        "titulo": "A vida real × o Estado",
+        "texto": "Se você atrasa um boleto, tem nome sujo e cobrança na hora. Se o governo gasta, o sigilo dura 100 anos.",
+        "visual": "Boleto vencido ao lado de um cofre"
+      },
+      {
+        "titulo": "A fatura é sua",
+        "texto": "O dinheiro que financia a máquina pública sai do seu bolso. O sigilo só protege quem vive do imposto alheio.",
+        "visual": "Cédulas de dinheiro sumindo"
+      },
+      {
+        "titulo": "Transparência de fachada",
+        "texto": "O governo cria o sigilo, a burocracia gerencia e o pagador de impostos paga a conta sem perguntar.",
+        "visual": "Gaveta trancada com teia de aranha"
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      678,
+      679
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-05T10:02:50.650Z",
+      "acao": "criado"
+    }
+  ]
+}

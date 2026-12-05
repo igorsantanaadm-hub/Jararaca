@@ -1,0 +1,212 @@
+{
+  "id": "J261205-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-05T09:58:55.283Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Governo libera bilhões em crédito para aéreas",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Governo Lula libera até R$ 3 bilhões em crédito para aéreas",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMWJnenBMR0NLZldwb1ktRGx1WjFtRm5NbldmQlJYd3hDZWVhTHpCSVRZTzd6Nk4wa1ZiZ0ZfTW9laVFvXzFwVUV1SWtTUTFFOFJxYVBRWFZGeko5eS1NUEM4WW5GR2VUaGJOY05vSHFMVGhzbEpKdHc1VjIyckhFWFI1cl9hOVZYMG1uc1JGVHhyUQ?oc=5",
+      "data": 1796418417000,
+      "veiculo": "Claudio Dantas",
+      "chave": "governo lula libera ate r 3 bilhoes em credito para aereas",
+      "id": 144,
+      "nota": 9,
+      "assunto": "Governo libera credito para empresas aereas"
+    },
+    "tema_manual": "Intervenção estatal"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O governo publicou a MP 1.404 autorizando até R$ 3 bilhões em financiamentos para capital de giro de companhias aéreas",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          4,
+          5
+        ],
+        "veiculos": [
+          "claudiodantas.com.br",
+          "melhoresdestinos.com.br"
+        ]
+      },
+      {
+        "texto": "Os financiamentos serão concedidos por meio do Banco do Brasil, com garantia integral da União",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "claudiodantas.com.br"
+        ]
+      },
+      {
+        "texto": "A medida provisória adia prazos para pagamento de tarifas de navegação aérea e mantém o IRRF de 3% sobre leasing até 31/12/2027",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "claudiodantas.com.br"
+        ]
+      },
+      {
+        "texto": "Governo libera até R$ 3 bilhões em crédito para aéreas",
+        "status": "OPINIÃO",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "claudiodantas.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Medida Provisória nº 1.404, de 2026",
+    "consulta_oficial": "Medida Provisória 1.404 companhias aéreas dezembro 2026",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar tramitação da MP no Congresso Nacional e publicações no Diário Oficial da União.",
+    "nao_da_para_afirmar": "Que os valores já foram efetivamente repassados às empresas.",
+    "falta": "Texto integral da Medida Provisória nº 1.404 no Diário Oficial da União.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da liberação de até R$ 3 bilhões em financiamentos via MP está confirmado por mais de uma matéria.",
+    "ajustes": []
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — Usa ironia forte e direta sobre o imposto financiando as aéreas, gerando curiosidade imediata."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "claudiodantas.com.br",
+      "titulo": "Governo Lula libera até R$ 3 bilhões em crédito para aéreas",
+      "url": "https://claudiodantas.com.br/governo-lula-libera-ate-r-3-bilhoes-em-credito-para-aereas",
+      "data": "Fri, 04 Dec 2026 21:06:57 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "claudiodantas.com.br",
+      "titulo": "Carlos Bolsonaro rejeita diálogo do PL com Lula e cobra unidade por Marinho no Senado",
+      "url": "https://claudiodantas.com.br/carlos-bolsonaro-rejeita-dialogo-do-pl-com-lula-e-cobra-unidade-por-marinho-no-senado",
+      "data": "Wed, 02 Dec 2026 18:43:13 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "claudiodantas.com.br",
+      "titulo": "Lobista preso pela PF relatou reunião com secretário de Lula no Planalto",
+      "url": "https://claudiodantas.com.br/lobista-preso-pela-pf-relatou-reuniao-com-secretario-de-lula-no-planalto",
+      "data": "Fri, 04 Dec 2026 17:01:44 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "melhoresdestinos.com.br",
+      "titulo": "Para conter pressão financeira, governo libera mais R$ 3 ...",
+      "url": "https://www.melhoresdestinos.com.br/governo-3-bilhoes-companhias-aereas.html",
+      "data": "Fri, 04 Dec 2026 13:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "MP prevê até R$ 3 bilhões em crédito para companhias aéreas — Senado Notícias",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/04/mp-preve-ate-r-3-bilhoes-em-credito-para-companhias-aereas",
+      "data": "",
+      "oficial": true
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Crédito público bilionário para companhias aéreas",
+    "cartao_aconteceu": "O governo publicou a Medida Provisória 1404 autorizando até R$ 3 bilhões em financiamentos para aéreas com garantia da União e benefícios fiscais.",
+    "cartao_debate": "O governo deve usar dinheiro público para socorrer grandes empresas?",
+    "cartao_lado": "Subsídio estatal e crédito com garantia da União usam o dinheiro do contribuinte para premiar grandes empresas enquanto o cidadão comum paga a conta.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Evidencia a distorção do mercado e o uso do aparato estatal para conceder privilégios a setores específicos.",
+    "principio": "Tributação e intervenção: a ação fiscal divide a sociedade entre pagadores de impostos e consumidores de privilégios estatais.",
+    "divergencia": "Alguns liberais aceitam medidas temporárias de liquidez, enquanto defensores do livre mercado apontam que qualquer socorro estatal gera risco moral e distorce a concorrência.",
+    "contra": "O governo devolve em serviços e mantém a economia funcionando.",
+    "rebatida": "A ação fiscal divide a sociedade entre quem paga a conta e quem recebe o privilégio.",
+    "evitar": "Propor melhorias na distribuição do crédito ou sugerir que a agência reguladora faça um trabalho mais eficiente.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O seu imposto voa alto, mas longe de você.",
+    "ganchos_alternativos": [
+      "Bilhões para as aéreas. A conta para você.",
+      "Salvation para poucos. Imposto para todos."
+    ],
+    "legenda": "Bilhões para as aéreas. A conta para você. Segundo o claudiodantas.com.br, a Medida Provisória 1404 autoriza até R$ 3 bilhões em financiamentos para capital de giro de companhias aéreas pelo Banco do Brasil com garantia da União. A norma também adia tarifas de navegação e mantém o Imposto de Renda Retido na Fonte de 3% sobre leasing até 31 de dezembro de 2027. O dinheiro do seu trabalho financia o privilégio alheio.",
+    "cta": "Manda pro amigo que acha que o governo dá alguma coisa de graça.",
+    "story": "Você concorda que o governo use o seu imposto para salvar empresa privada?",
+    "enquete": [
+      "Sim, é necessário",
+      "Absurdo total"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Pauta alinhada aos fatos checados e ao manual do Jararaca, sem extrapolações.",
+    "slides": [
+      {
+        "titulo": "Bilhões para as aéreas. A conta para você.",
+        "texto": "O governo resolveu abrir a carteira — com o seu dinheiro, claro. Arrasta para ver o tamanho da fatura.",
+        "visual": "Avião comercial voando com gráfico de queda ao fundo em tons de amarelo e preto."
+      },
+      {
+        "titulo": "Socorro de R$ 3 bilhões",
+        "texto": "Segundo o claudiodantas.com.br, o governo publicou a Medida Provisória 1404 autorizando até R$ 3 bilhões em crédito para companhias aéreas.",
+        "visual": "Texto em destaque com tarja amarela sobre fundo escuro mostrando os números da medida."
+      },
+      {
+        "titulo": "Garantia com o seu chapéu",
+        "texto": "Os financiamentos serão concedidos pelo Banco do Brasil, com garantia integral da União. Ou seja: se a empresa não pagar, quem cobre é o pagador de impostos.",
+        "visual": "Ícone de banco estilizado em linhas geométricas com tarjas de alerta."
+      },
+      {
+        "titulo": "Benefício prolongado",
+        "texto": "A norma ainda adia prazos de tarifas de navegação aérea e mantém o Imposto de Renda Retido na Fonte de 3% sobre leasing até 31 de dezembro de 2027.",
+        "visual": "Calendário estilizado com data limite em destaque."
+      },
+      {
+        "titulo": "Pagadores e consumidores",
+        "texto": "Enquanto o cidadão comum trabalha e paga cada centavo de tributo, o governo escolhe quem recebe o privilégio e a garantia.",
+        "visual": "Balança desproporcional mostrando o peso do imposto sobre o cidadão comum."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "manchete": "",
+    "nota_visual": "",
+    "subtitulo": "",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      675,
+      676,
+      677
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-05T09:58:55.283Z",
+      "acao": "criado"
+    }
+  ]
+}
