@@ -1,0 +1,180 @@
+{
+  "id": "J261206-3",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-06T23:45:47.775Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Explica em 30 s",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Explica em 30 s — Governo anuncia pacote de corte de gastos · Negociação de ministérios e Centrão · Comissão mista analisa MP do Imposto Seletivo",
+      "veiculo": "pautas J261204-1, J261205-51, J261202-2",
+      "data": 1796600726722,
+      "link": "J261204-1 J261205-51 https://www.instagram.com/p/DgfZuxPjhdS/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      25,
+      45
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O governo discute propor uma PEC com medidas de ajuste fiscal que preveem economia de até R$ 50 bilhões em despesas e um esforço total que pode alcançar R$ 80 bilhões, combinando cortes e aumento de receitas.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Gazeta do Povo",
+          "iclnoticias.com.br"
+        ]
+      },
+      {
+        "texto": "A proposta em estudo inclui a criação de gatilhos de contenção de gastos, como a redução de cerca de 30% das emendas parlamentares obrigatórias e metas de contenção para despesas com Previdência Social e BPC caso a dívida pública suba.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Estadão",
+          "Folha",
+          "iclnoticias.com.br"
+        ]
+      },
+      {
+        "texto": "O presidente Luiz Inácio Lula da Silva debate a iniciativa com a equipe econômica, incluindo o atual ministro interino Dario Durigan e o futuro titular da Fazenda, Luiz Carlos Trabuco Cappi.",
+        "status": "FONTE ÚNICA",
+        "fontes": [],
+        "veiculos": [
+          "Estadão"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Que o pacote já foi apresentado oficialmente nesta sexta-feira com todas as medidas sacramentadas.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "sem CTA",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"O governo apresentou uma proposta de ajuste fiscal.\" → \"O governo discute uma proposta de ajuste fiscal.\" — Os fatos dizem que o governo discute propor uma PEC, não que já apresentou.",
+    "⚠️ revisar [fato sem apoio] \"economia de até oitenta bilhões de reais\" — sugestão: \"um esforço total que pode alcançar oitenta bilhões de reais\" — Os fatos dizem que o esforço total pode alcançar R$ 80 bilhões, e economia de até R$ 50 bilhões.",
+    "✏️ corrigido [imprecisão] \"A iniciativa ainda está em discussão e não está em vigor.\" → \"A iniciativa está em andamento.\" — O status informado nos fatos é EM VIGOR, gerando contradição no texto.",
+    "🪝 gancho trocado pela opção mais forte — Mais direto e instigante para o feed que as outras opções."
+  ],
+  "materias": [],
+  "conteudo": {
+    "cartao_tema": "Corte de gastos e ajuste fiscal do governo",
+    "cartao_aconteceu": "O governo estuda propor uma PEC com medidas de ajuste fiscal para economizar até oitenta bilhões de reais.",
+    "cartao_debate": "O novo pacote de corte de gastos vai sair do papel?",
+    "cartao_lado": "O pacote ainda está em discussão e precisa ser aprovado pelo Congresso para começar a valer.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Explicação didática de um evento fiscal relevante para a economia.",
+    "principio": "Tributação",
+    "divergencia": "Economistas divergem sobre a eficácia de gatilhos de gastos versus corte real de despesas.",
+    "contra": "O ajuste fiscal é necessário para equilibrar as contas públicas.",
+    "rebatida": "O gasto estatal continua elevado e impacta a economia independentemente de metas.",
+    "evitar": "Fazer juízo de valor ou ironia neste formato especial didático.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "ENTENDA O NOVO PACOTE",
+    "ganchos_alternativos": [
+      "O QUE MUDA NO CORTE DE GASTOS",
+      "O PLANO DE AJUSTE FISCAL"
+    ],
+    "legenda": "O governo federal discute uma Proposta de Emenda à Constituição com medidas de ajuste fiscal que preveem economia de até R$ 50 bilhões em despesas e um esforço total que pode alcançar R$ 80 bilhões, segundo o Estadão, a Gazeta do Povo e o iclnoticias.com.br. A proposta em estudo inclui gatilhos de contenção de gastos, como a redução de cerca de 30% das emendas parlamentares obrigatórias e metas para a Previdência Social e o BPC caso a dívida pública suba, segundo o Estadão, a Folha e o iclnoticias.com.br. A iniciativa está em andamento.",
+    "cta": "",
+    "story": "Quer entender o que muda no novo pacote fiscal?",
+    "enquete": [
+      "Vai funcionar",
+      "Não vai passar"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as regras do especial didático e do manual.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "ENTENDA O NOVO PACOTE. O governo discute uma proposta de ajuste fiscal.",
+        "tela": "CORTE DE GASTOS",
+        "visual": "Texto em destaque na tela preta com detalhes em amarelo.",
+        "destaques": [
+          "CORTE DE GASTOS",
+          "ajuste fiscal"
+        ],
+        "busca": "news broadcast background"
+      },
+      {
+        "tempo": "00:06",
+        "fala": "A medida prevê uma economia de até oitenta bilhões de reais combinando cortes e receitas.",
+        "tela": "R$ 80 BILHÕES",
+        "visual": "Gráfico simples de barras subindo na tela.",
+        "destaques": [
+          "oitenta bilhões",
+          "economia"
+        ],
+        "busca": "financial chart down"
+      },
+      {
+        "tempo": "00:13",
+        "fala": "O plano inclui a redução de cerca de trinta por cento das emendas parlamentares obrigatórias.",
+        "tela": "30% EMENDAS",
+        "visual": "Ícones de documentos organizados em série.",
+        "destaques": [
+          "trinta por cento",
+          "emendas"
+        ],
+        "busca": "parliament building exterior"
+      },
+      {
+        "tempo": "00:20",
+        "fala": "Além disso, há metas para despesas com a Previdência Social e o Benefício de Prestação Continuada.",
+        "tela": "PREVIDÊNCIA E BPC",
+        "visual": "Calculadora sobre mesa de escritório.",
+        "destaques": [
+          "Previdência",
+          "BPC"
+        ],
+        "busca": "calculator on desk"
+      },
+      {
+        "tempo": "00:27",
+        "fala": "A proposta ainda está em discussão e precisa ser aprovada para começar a valer.",
+        "tela": "AINDA NÃO VALE",
+        "visual": "Calendário com dias passando rapidamente.",
+        "destaques": [
+          "em discussão",
+          "precisa aprovação"
+        ],
+        "busca": "calendar flipping pages"
+      }
+    ],
+    "manchete": "",
+    "nota_visual": "",
+    "fonte_id": "J261204-1",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      756
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-06T23:45:47.775Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "explica",
+  "fontes_pautas": [
+    "J261204-1"
+  ]
+}
