@@ -220,6 +220,10 @@
     {
       "ts": "2026-12-06T00:25:54.143Z",
       "acao": "arte gerada (carrossel, 7 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-06T00:26:52.575Z",
+      "acao": "agendamento cancelado"
     }
   ],
   "encomenda": {
@@ -227,7 +231,6 @@
     "origem": "github",
     "pedida_em": "2026-12-06T00:17:41.725Z"
   },
-  "agendado": "2026-12-06T22:00:00.000Z",
   "arte": {
     "variante": "carrossel",
     "arquivos": [
