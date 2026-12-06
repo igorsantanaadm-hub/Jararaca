@@ -1,6 +1,6 @@
 {
   "id": "J261205-51",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-12-06T00:17:41.725Z",
   "formato": "carrossel",
@@ -208,11 +208,38 @@
     {
       "ts": "2026-12-06T00:17:46.044Z",
       "acao": "enviada ao Telegram (pauta sob encomenda)"
+    },
+    {
+      "ts": "2026-12-06T00:23:41.134Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-12-06T00:23:41.148Z",
+      "acao": "agendado para 2026-12-06T22:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-06T00:25:54.143Z",
+      "acao": "arte gerada (carrossel, 7 imagem(ns))"
     }
   ],
   "encomenda": {
     "pedido": "Planalto anunciou os comandantes do Ministério da Fazenda e do Ministério da Segurança Pública. Centrão entrou na negociação por algumas das pastas restantes.",
     "origem": "github",
     "pedida_em": "2026-12-06T00:17:41.725Z"
+  },
+  "agendado": "2026-12-06T22:00:00.000Z",
+  "arte": {
+    "variante": "carrossel",
+    "arquivos": [
+      "pautas/J261205-51-arte/01-capa.png",
+      "pautas/J261205-51-arte/02-fato.png",
+      "pautas/J261205-51-arte/03-fato.png",
+      "pautas/J261205-51-arte/04-fato.png",
+      "pautas/J261205-51-arte/05-fato.png",
+      "pautas/J261205-51-arte/06-principio.png",
+      "pautas/J261205-51-arte/07-cta.png"
+    ],
+    "gerada": "2026-12-06T00:25:54.143Z",
+    "foto": null
   }
 }
