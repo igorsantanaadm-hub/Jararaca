@@ -1,6 +1,6 @@
 {
   "id": "J261206-2",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-12-06T10:04:22.236Z",
   "formato": "carrossel",
@@ -207,6 +207,36 @@
     {
       "ts": "2026-12-06T10:04:22.236Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-06T13:30:29.123Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-12-06T13:30:29.130Z",
+      "acao": "agendado para 2026-12-07T15:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-06T13:32:44.370Z",
+      "acao": "arte gerada (carrossel, 7 imagem(ns))"
     }
-  ]
+  ],
+  "agendado": "2026-12-07T15:00:00.000Z",
+  "arte": {
+    "variante": "carrossel",
+    "arquivos": [
+      "pautas/J261206-2-arte/01-capa.png",
+      "pautas/J261206-2-arte/02-fato.png",
+      "pautas/J261206-2-arte/03-fato.png",
+      "pautas/J261206-2-arte/04-fato.png",
+      "pautas/J261206-2-arte/05-fato.png",
+      "pautas/J261206-2-arte/06-principio.png",
+      "pautas/J261206-2-arte/07-cta.png"
+    ],
+    "gerada": "2026-12-06T13:32:44.370Z",
+    "foto": {
+      "credito": "Foto: Pixabay/Van3ssa_",
+      "url": "https://pixabay.com/photos/lavender-dried-lavender-9680870/"
+    }
+  }
 }
