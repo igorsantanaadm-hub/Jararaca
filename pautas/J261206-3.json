@@ -183,6 +183,10 @@
     {
       "ts": "2026-12-06T23:47:22.332Z",
       "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2026-12-06T23:52:33.635Z",
+      "acao": "vídeo gerado (36 s, 7 telas, 17.0 MB)"
     }
   ],
   "especial": "explica",
@@ -190,5 +194,23 @@
     "J261204-1"
   ],
   "agendado": "2026-12-09T15:00:00.000Z",
-  "render_pedido": "2026-12-06T23:47:22.332Z"
+  "arte": {
+    "variante": "reel",
+    "arquivos": [
+      "pautas/J261206-3-arte/reel.mp4"
+    ],
+    "segundos": 36,
+    "mb": 17,
+    "voz": "Gemini (Kore)",
+    "estilo": "hyperframes",
+    "trilha": {
+      "arquivo": "propria-pulso.mp3",
+      "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-12-06T23:52:33.635Z",
+    "foto": null
+  }
 }
