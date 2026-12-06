@@ -1,6 +1,6 @@
 {
   "id": "J261206-3",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-12-06T23:45:47.775Z",
   "formato": "reel_narrado",
@@ -171,10 +171,24 @@
     {
       "ts": "2026-12-06T23:45:47.775Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-06T23:47:20.349Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-12-06T23:47:20.371Z",
+      "acao": "agendado para 2026-12-09T15:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-06T23:47:22.332Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
     }
   ],
   "especial": "explica",
   "fontes_pautas": [
     "J261204-1"
-  ]
+  ],
+  "agendado": "2026-12-09T15:00:00.000Z",
+  "render_pedido": "2026-12-06T23:47:22.332Z"
 }
