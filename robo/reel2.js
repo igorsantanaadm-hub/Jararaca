@@ -1,5 +1,14 @@
 // 🐍 Reel dinâmico — v8.0 (estilo "segura mais")
-; A = H ? 720 : 1920; }
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+
+const log = (...a) => console.log(new Date().toISOString(), ...a);
+let L = 1080, A = 1920;            // vertical (Reel); o vídeo longo do YouTube troca para 1280×720
+let H = false;                      // horizontal?
+const FPS = 30;
+const escala = () => (H ? 0.62 : 1);
+function definirFormato(horizontal) { H = !!horizontal; L = H ? 1280 : 1080; A = H ? 720 : 1920; }
 const RESPIRO = 0.45;          // silêncio no fim de cada bloco (igual ao reel.js)
 const MIN_CORTE = 1.0;         // corte mais curto que isso emenda no anterior
 const ff = (args, s) => execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y'].concat(args),
@@ -181,7 +190,7 @@ async function renderizarCamadas(cortes, pauta, rodape, pasta) {
 // ---------------------------------------------------------------- vídeo de cada corte
 // fundo: clipe (vídeo) → foto (imagem parada com movimento) → escuro. Por cima, a camada de texto.
 function corteEmVideo(c, i, fundo, camada, destino) {
-  const dur = c.dur;
+  const dur = Math.max(0.1, Number(c.dur) || 0.1);
   const entrada = [];
   if (fundo && fundo.video) {
     const folga = Math.max(0, (fundo.duracao || 0) - dur - 0.2);
@@ -233,6 +242,7 @@ async function gerarReelDinamico(pauta, raiz, opcoes) {
   if (cf) cf.dur = +(fimFinal - cf.ini).toFixed(3);
   const lista = semFinalRepetido;
   const total = lista.reduce((s, c) => s + c.dur, 0);
+  const totalSeg = Math.max(0.1, Number(total) || 0.1);
   log('reel dinâmico: ' + lista.length + ' cortes em ' + total.toFixed(1) + ' s');
 
   // fundos: clipes de vídeo; sem eles, a foto; sem foto, escuro
@@ -284,17 +294,17 @@ async function gerarReelDinamico(pauta, raiz, opcoes) {
   const iTr = nv + 1, iFx = nv + 2;
   const filtro = fv.join(';') + ';' + vozes.map((v, i) => '[v' + i + ']').join('') + 'concat=n=' + nv + ':v=0:a=1[voz];'
     + '[voz]asplit=2[vozA][vozB];'
-    + '[' + iTr + ':a]aresample=44100,aformat=channel_layouts=stereo,' + 'atrim=0:' + total.toFixed(3) + ',afade=t=out:st=' + Math.max(0, total - 1.5).toFixed(2) + ':d=1.5,volume=0.30[mus];'
+    + '[' + iTr + ':a]aresample=44100,aformat=channel_layouts=stereo,' + 'atrim=0:' + totalSeg.toFixed(3) + ',afade=t=out:st=' + Math.max(0, totalSeg - 1.5).toFixed(2) + ':d=1.5,volume=0.30[mus];'
     + '[mus][vozB]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=400[musd];'
     + '[' + iFx + ':a]aresample=44100,aformat=channel_layouts=stereo,volume=0.55[fx];'
     + '[vozA][musd][fx]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a];'
-    + "[0:v]drawbox=x=0:y=0:w='iw*t/" + total.toFixed(3) + "':h=" + (H ? 6 : 12) + ":color=0xFEC901:t=fill[v]";
+    + "[0:v]drawbox=x=0:y=0:w='max(1,iw*t/" + totalSeg.toFixed(3) + ")':h=" + (H ? 6 : 12) + ":color=0xFEC901:t=fill[v]";
   const saidaMp4 = path.join(dir, 'reel.mp4');
   ff(['-i', soVideo].concat(entradas, ['-stream_loop', '-1', '-i', trilha, '-i', path.join(dir, 'efeitos.wav'), '-filter_complex', filtro,
     // teto de 5 Mbps: fundo de vídeo granulado estoura o tamanho (o Instagram recomenda ~5 Mbps e recomprime de todo jeito)
     // vídeo longo: 720p a até 1,2 Mbps (~50 MB em 8 min) — cabe no repositório de mídia e o YouTube recomprime
     '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', H ? '26' : '22', '-maxrate', H ? '1200k' : '5M', '-bufsize', H ? '2400k' : '10M', '-pix_fmt', 'yuv420p',
-    '-c:a', 'aac', '-b:a', H ? '128k' : '160k', '-ar', '44100', '-t', total.toFixed(3), '-movflags', '+faststart', saidaMp4]), H ? 1200 : 300);
+    '-c:a', 'aac', '-b:a', H ? '128k' : '160k', '-ar', '44100', '-t', totalSeg.toFixed(3), '-movflags', '+faststart', saidaMp4]), H ? 1200 : 300);
   const mb = fs.statSync(saidaMp4).size / 1048576;
   log('reel dinâmico pronto: ' + total.toFixed(1) + ' s, ' + lista.length + ' cortes, ' + mb.toFixed(1) + ' MB, fundo: '
     + (fundos.length ? (fundos[0].video ? fundos.length + ' vídeo(s)' : 'foto') : 'escuro'));
