@@ -1,22 +1,5 @@
 // 🐍 Reel dinâmico — v8.0 (estilo "segura mais")
-// O que muda em relação ao reel.js (estilo simples):
-//   · corte a cada FRASE da fala (não a cada bloco): a tela troca a cada 2–4 s;
-//   · fundo em VÍDEO (Pixabay/Pexels), um clipe por corte, em preto e branco e escurecido;
-//   · LEGENDA da fala, com número e palavras da tela em amarelo; texto entra com "pop";
-//   · NÚMERO da tela sobe contando de 0 até o valor, com um "tum";
-//   · TRILHA composta na hora (ferramentas/trilha.py) que abaixa sozinha quando a voz fala, e whoosh nos cortes;
-//   · barra de progresso amarela no topo no lugar do "1 / 4"; nada importante na faixa que o Instagram cobre.
-// Escolha em config.yml: reel_estilo: dinamico (o padrão continua "simples" até a prévia ser aprovada).
-const fs = require('fs');
-const path = require('path');
-const { execFileSync } = require('child_process');
-
-const log = (...a) => console.log(new Date().toISOString(), ...a);
-let L = 1080, A = 1920;            // vertical (Reel); o vídeo longo do YouTube troca para 1280×720
-let H = false;                      // horizontal?
-const FPS = 30;
-const escala = () => (H ? 0.62 : 1);
-function definirFormato(horizontal) { H = !!horizontal; L = H ? 1280 : 1080; A = H ? 720 : 1920; }
+; A = H ? 720 : 1920; }
 const RESPIRO = 0.45;          // silêncio no fim de cada bloco (igual ao reel.js)
 const MIN_CORTE = 1.0;         // corte mais curto que isso emenda no anterior
 const ff = (args, s) => execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y'].concat(args),
