@@ -1,0 +1,213 @@
+{
+  "id": "J261205-51",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-06T00:17:41.725Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Negociação de ministérios e Centrão",
+    "nota": 7,
+    "noticia": {
+      "titulo": "Planalto anuncia comandantes do Ministério da Fazenda e da Segurança Pública enquanto Centrão negocia pastas restantes",
+      "link": "sem link (pauta sob encomenda)",
+      "data": 1796516216893,
+      "chave": "planalto anuncia comandantes do ministerio da fazenda e da seguranca p",
+      "assunto": "Negociação de ministérios e Centrão",
+      "veiculo": "pedido do Igor",
+      "encomenda": true
+    },
+    "tema_manual": "Estado e Política"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O presidente Luiz Inácio Lula da Silva oficializou os nomes de Luiz Carlos Trabuco para o Ministério da Fazenda e de Geraldo Alckmin para o Ministério da Segurança Pública.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "veiculos": [
+          "Poder360",
+          "site do governo federal",
+          "Metrópoles",
+          "fatosonline.com.br"
+        ]
+      },
+      {
+        "texto": "O Centrão negocia pastas remanescentes e há disputas e resistências em torno da Secretaria de Comunicação Social (Secom) e da Secretaria de Relações Institucionais (SRI).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Poder360",
+          "fatosonline.com.br"
+        ]
+      },
+      {
+        "texto": "O presidente Lula assinou Medida Provisória criando o Ministério da Segurança Pública após a promulgação da PEC da Segurança.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          3
+        ],
+        "veiculos": [
+          "site do governo federal"
+        ]
+      },
+      {
+        "texto": "Camilo Santana foi definido para comandar a Casa Civil e Guilherme Boulos continuará à frente da Secretaria-Geral da Presidência.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Poder360",
+          "fatosonline.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Medida Provisória assinada pelo presidente Luiz Inácio Lula da Silva em 3 de dezembro de 2026, criando o Ministério da Segurança Pública.",
+    "consulta_oficial": "Medida Provisória criação Ministério da Segurança Pública dezembro 2026",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "que o anúncio formal conjunto de todos os demais comandantes ocorreu exatamente nos termos sugeridos.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "Os fatos centrais sobre os anúncios e negociações ministeriais estão sustentados por múltiplas matérias.",
+    "ajustes": [
+      "rebaixei \"O presidente Lula assinou Medida Provisória criand…\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "fatosonline.com.br",
+      "titulo": "Lula anuncia Camilo na Casa Civil e mantém PT no núcleo do Planalto  - Fatos Online",
+      "url": "https://fatosonline.com.br/lula-anuncia-camilo-na-casa-civil-e-mantem-pt-no-nucleo-do-planalto",
+      "data": "Sat, 05 Dec 2026 15:46:37 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "poder360.com.br",
+      "titulo": "Lula encaminha núcleo do Planalto, mas enfrenta disputa por Secom e SRI",
+      "url": "https://www.poder360.com.br/poder-governo/lula-encaminha-nucleo-do-planalto-mas-enfrenta-disputa-por-secom-e-sri",
+      "data": "Sat, 05 Dec 2026 15:32:47 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "gov.br",
+      "titulo": "Presidente Lula assina MP que cria o Ministério da Segurança Pública ao final da sessão que marcou promulgação da PEC da Segurança — Planalto",
+      "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/presidente-lula-assina-mp-que-cria-o-ministerio-da-seguranca-publica-ao-final-da-sessao-que-marcou-promulgacao-da-pec-da-seguranca",
+      "data": "Thu, 03 Dec 2026 16:07:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "metropoles.com",
+      "titulo": "Lula avança na montagem do governo; veja como está o mapa ministerial",
+      "url": "https://www.metropoles.com/brasil/lula-avanca-na-montagem-do-governo-veja-como-esta-o-mapa-ministerial",
+      "data": "Fri, 04 Dec 2026 07:30:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "oglobo.globo.com",
+      "titulo": "'Fora da Bolha': O que fará Alckmin na Segurança? Vale a ...",
+      "url": "https://oglobo.globo.com/politica/noticia/2026/12/04/fora-da-bolha-o-que-fara-alckmin-na-seguranca-vale-a-pena-tanto-centrao-no-lula-4.ghtml",
+      "data": "Fri, 04 Dec 2026 00:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Negociação de ministérios e Centrão",
+    "cartao_aconteceu": "O governo anunciou novos nomes para a Fazenda e Segurança Pública enquanto o Centrão negocia pastas remanescentes como a Secom e a SRI.",
+    "cartao_debate": "Quem governa de verdade: o voto ou o balcão de negócios das pastas?",
+    "cartao_lado": "A troca de cargos e ministérios revela que o governo serve para acomodar interesses políticos, não para entregar serviços ao cidadão.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Mostra como o Estado é capturado por interesses políticos em detrimento do indivíduo.",
+    "principio": "Tributação e gastos públicos financiam a máquina de privilégios e a divisão da sociedade entre pagadores de impostos e consumidores de impostos.",
+    "divergencia": "Alguns liberais aceitam barganhas institucionais temporárias, enquanto outros apontam que qualquer acomodação valida o arranjo coercitivo.",
+    "contra": "A governabilidade exige composição com a base aliada para aprovar pautas no Congresso.",
+    "rebatida": "A dita governabilidade é apenas a divisão de cargos e verbas extraídas à força de quem trabalha.",
+    "evitar": "Focar apenas na moralidade pessoal dos ministros em vez de atacar a estrutura do poder.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Ministério novo, o velho balcão de negócios.",
+    "ganchos_alternativos": [
+      "Cargos trocados, a conta na sua mesa.",
+      "A partilha do Estado não para."
+    ],
+    "legenda": "O Planalto definiu novos nomes para a Fazenda e a Segurança Pública, enquanto o Centrão segue negociando pastas remanescentes como a Secom e a SRI, segundo o Poder360. A criação de estruturas e a partilha de gabinetes mostram como o governo funciona como um balcão de acomodação política. No fim, quem paga a conta dessa engenharia de poder é sempre quem trabalha e produz.",
+    "cta": "Manda pro amigo que acha que ministério serve para o povo.",
+    "story": "Você acha que a partilha de ministérios melhora a sua vida?",
+    "enquete": [
+      "Melhora o país",
+      "Só divide o poder"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post estruturado conforme a linha editorial e fatos checados.",
+    "slides": [
+      {
+        "titulo": "O balcão de negócios",
+        "texto": "Governo anuncia novos nomes na Fazenda e Segurança Pública enquanto o Centrão fatia as pastas remanescentes.",
+        "visual": "Fundo preto com tarja amarela e texto em destaque."
+      },
+      {
+        "titulo": "A máquina não para",
+        "texto": "Disputas e negociações em torno da Secom e da SRI mostram a verdadeira prioridade de Brasília.",
+        "visual": "Gráfico em barras simulando a divisão de gabinetes."
+      },
+      {
+        "titulo": "Quem paga a conta?",
+        "texto": "A acomodação política precisa de verbas e cargos criados à custa de quem produz na economia real.",
+        "visual": "Ícone de cifrão estilizado com cores da identidade visual."
+      },
+      {
+        "titulo": "Ajuste de cadeiras",
+        "texto": "Ministérios criados ou divididos por medida provisória para saciar a sanha de sustentação no poder.",
+        "visual": "Silhuetas estilizadas representando a troca de cadeiras."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": []
+  },
+  "historico": [
+    {
+      "ts": "2026-12-06T00:17:41.725Z",
+      "acao": "criado"
+    }
+  ],
+  "encomenda": {
+    "pedido": "Planalto anunciou os comandantes do Ministério da Fazenda e do Ministério da Segurança Pública. Centrão entrou na negociação por algumas das pastas restantes.",
+    "origem": "github",
+    "pedida_em": "2026-12-06T00:17:41.725Z"
+  },
+  "mensagem_pendente": "🐍 JARARACA · 05/12 · PAUTA (encomenda) · nota 7/10\nID: J261205-51\n🗂️ Carrossel — Permite listar os ministérios anunciados e os bastidores das negociações com o Centrão de forma clara. (2ª opção: reel_narrado)\nNegociação de ministérios e Centrão\n📰 Planalto anuncia comandantes do Ministério da Fazenda e da Segurança Pública enquanto Centrão negocia pastas restantes — pedido do Igor\n\n🔎 CHECAGEM (Tavily + Gemini, regras no código)\n✅ O presidente Luiz Inácio Lula da Silva oficializou os nomes de Luiz Carlos Trabuco para o Ministério da Fazenda e de Geraldo Alckmin para o Ministério da Segurança Pública. — CONFIRMADO (Poder360, site do governo federal, Metrópoles, fatosonline.com.br) [1][2][3][4]\n✅ O Centrão negocia pastas remanescentes e há disputas e resistências em torno da Secretaria de Comunicação Social (Secom) e da Secretaria de Relações Institucionais (SRI). — CONFIRMADO (Poder360, fatosonline.com.br) [1][2]\n🟡 O presidente Lula assinou Medida Provisória criando o Ministério da Segurança Pública após a promulgação da PEC da Segurança. — FONTE ÚNICA (site do governo federal) [3]\n✅ Camilo Santana foi definido para comandar a Casa Civil e Guilherme Boulos continuará à frente da Secretaria-Geral da Presidência. — CONFIRMADO (Poder360, fatosonline.com.br) [1][2]\n🏛️ Ato: Medida Provisória assinada pelo presidente Luiz Inácio Lula da Silva em 3 de dezembro de 2026, criando o Ministério da Segurança Pública.\n📍 Status atual: EM VIGOR\n🚫 Não dá para afirmar: que o anúncio formal conjunto de todos os demais comandantes ocorreu exatamente nos termos sugeridos.\n⚠️ Falta: nada\n🛡️ Ajustes do código: rebaixei \"O presidente Lula assinou Medida Provisória criand…\" (só 1 veículo independente)\n\n🧭 Linha: liberal clássico — Mostra como o Estado é capturado por interesses políticos em detrimento do indivíduo.\n📚 Princípio: Tributação e gastos públicos financiam a máquina de privilégios e a divisão da sociedade entre pagadores de impostos e consumidores de impostos.\n   Onde liberais divergem: Alguns liberais aceitam barganhas institucionais temporárias, enquanto outros apontam que qualquer acomodação valida o arranjo coercitivo.\n   Contra: A governabilidade exige composição com a base aliada para aprovar pautas no Congresso. → A dita governabilidade é apenas a divisão de cargos e verbas extraídas à força de quem trabalha.\n   Evitar: Focar apenas na moralidade pessoal dos ministros em vez de atacar a estrutura do poder.\n\n🪝 Gancho: Ministério novo, o velho balcão de negócios.\n   Alternativas: Cargos trocados, a conta na sua mesa. / A partilha do Estado não para.\n\n🗂️ SLIDES (4:5 · 1080×1350)\n1) O BALCÃO DE NEGÓCIOS — Governo anuncia novos nomes na Fazenda e Segurança Pública enquanto o Centrão fatia as pastas remanescentes.\n   🎨 Fundo preto com tarja amarela e texto em destaque.\n2) A MÁQUINA NÃO PARA — Disputas e negociações em torno da Secom e da SRI mostram a verdadeira prioridade de Brasília.\n   🎨 Gráfico em barras simulando a divisão de gabinetes.\n3) QUEM PAGA A CONTA? — A acomodação política precisa de verbas e cargos criados à custa de quem produz na economia real.\n   🎨 Ícone de cifrão estilizado com cores da identidade visual.\n4) AJUSTE DE CADEIRAS — Ministérios criados ou divididos por medida provisória para saciar a sanha de sustentação no poder.\n   🎨 Silhuetas estilizadas representando a troca de cadeiras.\n5) COMPARTILHE — @jararacacorp\n   🎨 Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.\n\n✍️ LEGENDA (com citação e CTA):\nO Planalto definiu novos nomes para a Fazenda e a Segurança Pública, enquanto o Centrão segue negociando pastas remanescentes como a Secom e a SRI, segundo o Poder360. A criação de estruturas e a partilha de gabinetes mostram como o governo funciona como um balcão de acomodação política. No fim, quem paga a conta dessa engenharia de poder é sempre quem trabalha e produz.\n\nCompartilhe\n\n📱 STORY: Você acha que a partilha de ministérios melhora a sua vida? — Enquete: Melhora o país / Só divide o poder\n🏷️ Rodapé da arte: Fonte: Poder360, site do governo federal e Metrópoles, 05/12/2026\n\n🧐 REVISOR: ✅ nada a corrigir\n🛡️ TRAVAS: ⚠️ há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")\n🔧 Corrigido automaticamente: jargão no texto público: aparato estatal (fale como o povo na fila do pão)\n\n🧾 PARECER\n✅ formato: 🗂️ Carrossel\n⚠️ fatos e números checados com fonte\n✅ sem comparação enganosa\n✅ status atual da medida\n👤 tema e princípio certos para o caso (Estado e Política)\n✅ linha do dia: liberal clássico\n✅ sem termo de risco, imputação, intenção ou vida privada\n✅ citação (nenhuma)\n✅ CTA único\n➖ módulo incoerência: não se aplica\n👤 visual dentro da identidade (a arte ainda não foi gerada)\n\n⚖️ VEREDITO DA IA: APROVÁVEL — Post estruturado conforme a linha editorial e fatos checados. (revise os alertas)\nNada foi publicado: material para a sua aprovação.\n\n🔗 MATÉRIAS\n[0] Notícia original — sem link (pauta sob encomenda)\n[1] fatosonline.com.br — https://fatosonline.com.br/lula-anuncia-camilo-na-casa-civil-e-mantem-pt-no-nucleo-do-planalto\n[2] poder360.com.br — https://www.poder360.com.br/poder-governo/lula-encaminha-nucleo-do-planalto-mas-enfrenta-disputa-por-secom-e-sri\n[3] gov.br — https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/presidente-lula-assina-mp-que-cria-o-ministerio-da-seguranca-publica-ao-final-da-sessao-que-marcou-promulgacao-da-pec-da-seguranca\n[4] metropoles.com — https://www.metropoles.com/brasil/lula-avanca-na-montagem-do-governo-veja-como-esta-o-mapa-ministerial\n[5] oglobo.globo.com — https://oglobo.globo.com/politica/noticia/2026/12/04/fora-da-bolha-o-que-fara-alckmin-na-seguranca-vale-a-pena-tanto-centrao-no-lula-4.ghtml",
+  "cartao_pendente": "📝 PAUTA SOB ENCOMENDA — você pediu: \"Planalto anunciou os comandantes do Ministério da Fazenda e do Ministério da Segurança Pública. Centrão entrou na negociação por algumas das pastas restantes.\"\n\n🐍 PAUTA J261205-51 · 🗂️ Carrossel · nota 7/10\n\n📌 TEMA: Negociação de ministérios e Centrão\n📰 O QUE ACONTECEU: O governo anunciou novos nomes para a Fazenda e Segurança Pública enquanto o Centrão negocia pastas remanescentes como a Secom e a SRI.\n💬 O QUE VAMOS DEBATER: Quem governa de verdade: o voto ou o balcão de negócios das pastas?\n🎯 NOSSO LADO: A troca de cargos e ministérios revela que o governo serve para acomodar interesses políticos, não para entregar serviços ao cidadão.\n🪝 GANCHO: \"Ministério novo, o velho balcão de negócios.\"\n\n⚠️ há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")\n✅ Checado · IA: aprovável"
+}
