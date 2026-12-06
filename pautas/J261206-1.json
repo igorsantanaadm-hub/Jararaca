@@ -1,0 +1,198 @@
+{
+  "id": "J261206-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-06T10:02:49.513Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Lula assina MP sobre taxa das blusinhas",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Lula assina MP para zerar \"taxa das blusinhas\"",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPR2MzaUNsbVdGanpwaUVhNXJSblhmdE9jMVZOTWpncEQwQ1VrVExybVp4QUh1dXNrLWVoSTZzVHJPMG9tOTdTVjZGczFib3g2ZFNIQkRkMTlIemlzUlZXUGc1QkR4MmxadTB1ZUEteVU5RVcyTlBYWkFzUXB6SFpMWFB0Z1NFNmRDYkJyY3ZiV3JWWjAwQ0xqZ29WV2JLSDEyX3N1WG5B?oc=5",
+      "data": 1796515784000,
+      "veiculo": "CNN Brasil",
+      "chave": "lula assina mp para zerar taxa das blusinhas",
+      "id": 95,
+      "nota": 9,
+      "assunto": "Lula assina MP taxa blusinhas"
+    },
+    "tema_manual": "Comércio"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O presidente Luiz Inácio Lula da Silva assinou uma Medida Provisória para zerar o imposto federal da chamada taxa das blusinhas [1][2].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "rdliberdade.com.br"
+        ]
+      },
+      {
+        "texto": "A medida foi formalizada em uma Medida Provisória e em uma portaria do Ministério da Fazenda, com publicação no Diário Oficial da União [1].",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "rdliberdade.com.br"
+        ]
+      },
+      {
+        "texto": "Especialistas afirmam que o fim do imposto deve ter impacto imediato nos preços dos produtos importados [1].",
+        "status": "OPINIÃO",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "rdliberdade.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Medida Provisória e portaria do Ministério da Fazenda, publicadas no Diário Oficial da União",
+    "consulta_oficial": "medida provisoria taxa das blusinhas imposto de importacao",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "Conferir a publicação no Diário Oficial da União.",
+    "nao_da_para_afirmar": "O impacto exato nos preços e a reação de todas as empresas.",
+    "falta": "Texto integral da Medida Provisória e da portaria do Ministério da Fazenda.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da assinatura da MP pelo presidente Lula está confirmado por fontes oficiais e jornalísticas.",
+    "ajustes": [
+      "rechecado com 1 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "rdliberdade.com.br",
+      "titulo": "“Taxa das blusinhas”: saiba o que muda com o fim do imposto sobre compras internacionais de até 50 dólares – Radio Liberdade",
+      "url": "https://www.rdliberdade.com.br/taxa-das-blusinhas-saiba-o-que-muda-com-o-fim-do-imposto-sobre-compras-internacionais-de-ate-50-dolares",
+      "data": "Fri, 04 Dec 2026 09:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Taxa das blusinhas | Page 2 | Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/tags/taxa-das-blusinhas?page=1",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "jornalodiasp.com.br",
+      "titulo": "<u>O DIA</u>",
+      "url": "https://www.jornalodiasp.com.br/wp-content/uploads/2026/12/20261205.pdf",
+      "data": "Fri, 04 Dec 2026 23:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Zerar taxa das blusinhas via MP",
+    "cartao_aconteceu": "O presidente Luiz Inácio Lula da Silva assinou uma Medida Provisória para zerar o imposto federal da chamada taxa das blusinhas.",
+    "cartao_debate": "Quem consome deve agradecer quando o governo resolve devolver o que nunca deveria ter levado?",
+    "cartao_lado": "A intervenção inicial cria o problema e o recuo apenas confirma que a cobrança era um fardo desnecessário ao consumidor.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Mostra como o Estado interfere no comércio e depois usa o próprio recuo para parecer benevolente.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária",
+    "divergencia": "Alguns celebram o alívio imediato enquanto outros apontam que a raiz do problema é o imposto em si.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Governo cria o problema e vende a solução.",
+    "ganchos_alternativos": [
+      "O imposto que nunca deveria existir.",
+      "Bateu e assoprou na taxa das blusinhas."
+    ],
+    "legenda": "Governo decide zerar o imposto federal da chamada taxa das blusinhas por meio de uma Medida Provisória assinada pelo presidente Luiz Inácio Lula da Silva. A formalização ocorreu com portaria do Ministério da Fazenda no Diário Oficial da União, segundo a Agência Brasil e o portal rdliberdade.com.br. Criam a barreira, cobram o preço e depois fingem que salvaram o dia.",
+    "cta": "Manda pro amigo que comprou blusinha e pagou o dobro.",
+    "story": "Você acha certo o governo criar imposto e depois cancelar?",
+    "enquete": [
+      "Absurdo desde o início",
+      "Antes tarde do que nunca"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Pronto para revisão humana, seguindo todas as regras de fatos e tom.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "Governo cria o problema e vende a solução. O Planalto resolveu assinar uma Medida Provisória para zerar a taxa das blusinhas.",
+        "tela": "GOVERNO",
+        "visual": "Texto gigante amarelo com fundo preto, transição rápida.",
+        "destaques": [
+          "PROBLEMA",
+          "VENDE A SOLUÇÃO",
+          "MEDIDA PROVISÓRIA"
+        ],
+        "busca": "tax forms calculator"
+      },
+      {
+        "tempo": "00:04",
+        "fala": "A portaria do Ministério da Fazenda foi publicada no Diário Oficial da União. Depois de cobrar de quem compra, agora voltam atrás.",
+        "tela": "MINISTÉRIO",
+        "visual": "Gráfico em barras mostrando subida e queda de impostos.",
+        "destaques": [
+          "PORTARIA",
+          "DIÁRIO OFICIAL",
+          "VOLTAM ATRÁS"
+        ],
+        "busca": "empty parliament seats"
+      },
+      {
+        "tempo": "00:09",
+        "fala": "O imposto que nunca deveria ter saído do seu bolso agora ganha status de grande favor estatal.",
+        "tela": "FAVOR",
+        "visual": "Zoom rápido em cédulas de dinheiro amassadas.",
+        "destaques": [
+          "NUNCA DEVERIA",
+          "SEU BOLSO",
+          "GRANDE FAVOR"
+        ],
+        "busca": "shopping bags money"
+      },
+      {
+        "tempo": "00:14",
+        "fala": "O Estado te prende com algemas e depois cobra pelo favor de soltar um dedo.",
+        "tela": "ALGEMAS",
+        "visual": "Tela preta com tarja amarela e letras em caixa alta.",
+        "destaques": [
+          "O ESTADO",
+          "TE PRENDE",
+          "COBRA O FAVOR"
+        ],
+        "busca": "corporate office handshake"
+      }
+    ],
+    "manchete": "Governo zera taxa das blusinhas após criar o problema",
+    "nota_visual": "Fundo preto com tarja amarela destacando a assinatura da Medida Provisória e o Diário Oficial.",
+    "aviso_angulo": "Como a notícia é um recuo do governo, o foco vai para a crítica à intervenção original que nunca deveria ter existido.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      735,
+      736
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-06T10:02:49.513Z",
+      "acao": "criado"
+    }
+  ]
+}

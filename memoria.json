@@ -1,14 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Lula soma dezenas de medidas de alta de tributos (Lula soma ao menos 34 medidas de alta de tributos desde 2023) Lula soma medidas de alta tributação",
-      "ts": 1796034579275
-    },
-    {
-      "t": "Liberdade econômica recua com gastos públicos (Liberdade econômica recua no país com gastos públicos em alta. Estado do sul lidera ranking) Liberdade econômica recua com gastos públicos",
-      "ts": 1796034669869
-    },
-    {
       "t": "Sabesp anuncia reajuste na conta de &aacute;gua (Conta de água da Sabesp terá reajuste; veja valores) Sabesp aplica reajuste na conta de água",
       "ts": 1796120948187
     },
@@ -51,15 +43,21 @@
     {
       "t": "OAB pede ao STF limite para sigilo (OAB pede que STF limite o sigilo de 100 anos no governo federal) OAB pede limite para sigilo de 100 anos",
       "ts": 1796464968737
+    },
+    {
+      "t": "Negociação de ministérios e Centrão (Planalto anuncia comandantes do Ministério da Fazenda e da Segurança Pública enquanto Centrão negocia pastas restantes) Negociação de ministérios e Centrão",
+      "ts": 1796550895077
+    },
+    {
+      "t": "Lula assina MP sobre taxa das blusinhas (Lula assina MP para zerar \"taxa das blusinhas\") Lula assina MP taxa blusinhas",
+      "ts": 1796551367276
+    },
+    {
+      "t": "Rondônia aprova indenização para deputados não reeleitos (Rondônia aprova indenização para deputados que não se reelegeram) Rondônia aprova indenização para deputados derrotados",
+      "ts": 1796551458580
     }
   ],
-  "_barradas": {
-    "moraes censura para nos proteger da nossa burrice": 1796464767095,
-    "ldo de 2027 recebe 1 504 emendas no congresso e parlamentares propoem ": 1796464790017,
-    "fim da escala 6x1 veja o que muda para telemarketing motoristas e outr": 1796464860125
-  },
-  "lula soma ao menos 34 medidas de alta de tributos desde 2023": 1796034579275,
-  "liberdade economica recua no pais com gastos publicos em alta estado d": 1796034669869,
+  "_barradas": {},
   "conta de agua da sabesp tera reajuste veja valores": 1796120948187,
   "camara vota hoje projeto que muda as regras para as big techs no brasi": 1796121031094,
   "trabuco comeca transicao na fazenda em reuniao com durigan sobre conte": 1796124073877,
@@ -70,5 +68,8 @@
   "governo lula apresenta nesta sexta feira novo pacote de corte de gasto": 1796379379475,
   "leia a integra da mp que cria ministerio da seguranca publica": 1796379470907,
   "governo lula libera ate r 3 bilhoes em credito para aereas": 1796464731964,
-  "oab pede que stf limite o sigilo de 100 anos no governo federal": 1796464968737
+  "oab pede que stf limite o sigilo de 100 anos no governo federal": 1796464968737,
+  "planalto anuncia comandantes do ministerio da fazenda e da seguranca p": 1796550895077,
+  "lula assina mp para zerar taxa das blusinhas": 1796551367276,
+  "rondonia aprova indenizacao para deputados que nao se reelegeram": 1796551458580
 }

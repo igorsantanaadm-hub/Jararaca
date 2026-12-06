@@ -1,0 +1,212 @@
+{
+  "id": "J261206-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-06T10:04:22.236Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Rondônia aprova indenização para deputados não reeleitos",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Rondônia aprova indenização para deputados que não se reelegeram",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPeGozOEk5cDJLMGxwenFjeDFxZ0d3bXhLa3p4a1A1YTZfWjJGMHpfT3RmNU1GQlR6SmZaNlRTaUVsVDdmYjZLeFQzSXJWaHM1eUM3TnVZbTVncW5zaGFLOUQxcDFGMFVLRU5udl9GeElVSEtBWGZmTjhWXzJlZS1DV283SU5tV0E5NGFxZUUyWEQwRlhya1BQOXFkNTBQM0NMMFNXYXhEcXZxXy0yVUVkd3lxNS1Sb05EMkF1WVFvRDRQZEJJT3c?oc=5",
+      "data": 1796507300000,
+      "veiculo": "Carta de Notícias",
+      "chave": "rondonia aprova indenizacao para deputados que nao se reelegeram",
+      "id": 150,
+      "nota": 9,
+      "assunto": "Rondônia aprova indenização para deputados derrotados"
+    },
+    "tema_manual": "Gastos Públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A Assembleia Legislativa de Rondônia aprovou a criação de um auxílio para indenizar deputados que não se reelegeram, publicado no Diário Oficial na quinta-feira (3).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "veiculos": [
+          "g1",
+          "Metrópoles",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "A Justiça de Rondônia suspendeu em caráter liminar o pagamento da indenização para deputados não reeleitos na sexta-feira (4).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "O valor de referência da indenização equivale a um mês de vencimentos, podendo variar entre R$ 34 mil e mais de R$ 94 mil mensais.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "g1"
+        ]
+      },
+      {
+        "texto": "A votação da resolução ocorreu em cerca de 2 minutos nesta terça-feira (1º), com votos contrários apenas de Laerte Gomes e Cláudia de Jesus.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "g1"
+        ]
+      },
+      {
+        "texto": "A juíza Maxulene de Sousa Freiras fixou multa pessoal de R$ 50 mil por dia em caso de descumprimento da ordem de suspensão.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "brasil247.com"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Resolução da Assembleia Legislativa de Rondônia (ALE-RO) publicada no Diário Oficial em 03/12/2026; Liminar da 1ª Vara de Fazenda e Saúde Pública da Comarca de Porto Velho em 04/12/2026",
+    "consulta_oficial": "Resolução auxílio de encerramento de mandato parlamentar Assembleia Legislativa de Rondônia dezembro 2026",
+    "status_atual": "REVERTIDO OU SUSPENSO",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "que o pagamento chegou a ser efetuado aos parlamentares",
+    "falta": "cópia da decisão judicial na íntegra",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": [
+      "rebaixei \"O valor de referência da indenização equivale a um…\" (só 1 veículo independente)",
+      "rebaixei \"A votação da resolução ocorreu em cerca de 2 minut…\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")",
+    "a medida foi REVERTIDA OU SUSPENSA segundo as matérias: confira se o texto não a trata como se estivesse valendo"
+  ],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "g1.globo.com",
+      "titulo": "Assembleia de Rondônia cria 'indenização' para deputados não reeleitos | G1",
+      "url": "https://g1.globo.com/ro/rondonia/noticia/2026/12/04/assembleia-de-rondonia-cria-auxilio-idenizacao.ghtml",
+      "data": "Fri, 04 Dec 2026 13:44:35 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "brasil247.com",
+      "titulo": "Justiça de Rondônia suspende auxílio de R$ 34 mil para deputados não reeleitos",
+      "url": "https://www.brasil247.com/brasil/justica-de-rondonia-suspende-auxilio-de-r-34-mil-para-deputados-nao-reeleitos",
+      "data": "Sat, 05 Dec 2026 11:59:05 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "g1.globo.com",
+      "titulo": "Justiça suspende indenização para deputados não reeleitos em RO | G1",
+      "url": "https://g1.globo.com/ro/rondonia/noticia/2026/12/04/justica-de-rondonia-suspende-auxilio-para-deputados-que-nao-se-reelegeram.ghtml",
+      "data": "Fri, 04 Dec 2026 20:10:43 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "metropoles.com",
+      "titulo": "Justiça suspende auxílio aprovado para deputados não reeleitos em RO",
+      "url": "https://www.metropoles.com/colunas/grande-angular/justica-suspende-auxilio-aprovado-para-deputados-nao-reeleitos-em-ro",
+      "data": "Sat, 05 Dec 2026 11:41:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Indenização para deputados não reeleitos em Rondônia",
+    "cartao_aconteceu": "A Assembleia Legislativa de Rondônia aprovou uma resolução criando auxílio para deputados não reeleitos, suspenso depois por liminar da Justiça.",
+    "cartao_debate": "Quem paga a conta quando o político perde o emprego?",
+    "cartao_lado": "O imposto do cidadão trabalhador não deve servir de fundo de garantia para político que perde a eleição.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Mostra a divisão clara entre quem produz e paga impostos e quem consome o dinheiro público em privilégios.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o papel do Judiciário em barrar gastos, mas concordam que o privilégio nasce da coerção fiscal.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos, como no auxílio para quem perde a eleição.",
+    "evitar": "Defender reforma para simplificar o fundo público ou achar que o problema é só a falta de transparência.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Perdeu a eleição? O pagador de impostos te indeniza.",
+    "ganchos_alternativos": [
+      "O fundo de garantia exclusivo dos políticos.",
+      "Trabalhador não tem rescisão, político tem."
+    ],
+    "legenda": "Perdeu a eleição? O pagador de impostos te indeniza. A Assembleia Legislativa de Rondônia aprovou a criação de um auxílio para indenizar deputados que não se reelegeram, segundo o g1. A votação da resolução durou apenas 2 minutos, com valores que podem variar entre R$ 34 mil e mais de R$ 94 mil mensais. A Justiça suspendeu o pagamento em caráter liminar, fixando multa de R$ 50 mil por dia em caso de descumprimento, segundo o g1. O dinheiro do seu trabalho virando rescisão para quem perdeu voto.",
+    "cta": "Manda pro amigo que precisa trabalhar pra pagar boleto.",
+    "story": "Você ganha indenização quando é demitido do seu emprego?",
+    "enquete": [
+      "Claro que não",
+      "Só sendo político"
+    ],
+    "citacao_tipo": "literal",
+    "citacao": "Na linha de Murray Rothbard, a ação fiscal divide a sociedade entre os pagadores de impostos e os consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Pauta alinhada aos fatos checados e ao manual, sem jargões e com forte apelo visual e crítico.",
+    "slides": [
+      {
+        "titulo": "Perdeu a vaga? O povo paga.",
+        "texto": "A Assembleia Legislativa de Rondônia aprovou uma resolução criando um auxílio para indenizar deputados não reeleitos.",
+        "visual": "Fundo preto com texto amarelo em destaque."
+      },
+      {
+        "titulo": "Decisão relâmpago",
+        "texto": "Segundo o g1, a votação da resolução ocorreu em cerca de 2 minutos, com valores variando entre R$ 34 mil e mais de R$ 94 mil mensais.",
+        "visual": "Gráfico simples de tempo e dinheiro na tela."
+      },
+      {
+        "titulo": "A conta é sempre sua",
+        "texto": "Enquanto o trabalhador comum depende da própria reserva, o político cria um fundo de garantia custeado pela coerção dos impostos.",
+        "visual": "Contraste visual entre boleto de imposto e privilégio."
+      },
+      {
+        "titulo": "Justiça barra a mordomia",
+        "texto": "A Justiça de Rondônia suspendeu o pagamento em caráter liminar, fixando multa pessoal de R$ 50 mil por dia em caso de descumprimento.",
+        "visual": "Martelo da justiça sobre a folha de pagamento."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "citacaoExibida": "\"O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.\" — John C. Calhoun citado em Murray N. Rothbard, Governo e Mercado"
+  },
+  "telegram": {
+    "message_ids": [
+      737,
+      738,
+      739
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-06T10:04:22.236Z",
+      "acao": "criado"
+    }
+  ]
+}
