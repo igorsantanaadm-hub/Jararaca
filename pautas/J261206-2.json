@@ -1,6 +1,6 @@
 {
   "id": "J261206-2",
-  "status": "aprovado_com_alertas",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-12-06T10:04:22.236Z",
   "formato": "carrossel",
@@ -219,9 +219,16 @@
     {
       "ts": "2026-12-06T13:32:44.370Z",
       "acao": "arte gerada (carrossel, 7 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-07T15:02:07.974Z",
+      "acao": "publicado no Instagram (18099607982170156)"
+    },
+    {
+      "ts": "2026-12-07T15:02:13.371Z",
+      "acao": "arte do story gerada"
     }
   ],
-  "agendado": "2026-12-07T15:00:00.000Z",
   "arte": {
     "variante": "carrossel",
     "arquivos": [
@@ -238,5 +245,36 @@
       "credito": "Foto: Pixabay/Van3ssa_",
       "url": "https://pixabay.com/photos/lavender-dried-lavender-9680870/"
     }
+  },
+  "publicacao": {
+    "id": "18099607982170156",
+    "permalink": "https://www.instagram.com/p/DgptCDtiXwF/",
+    "quando": "2026-12-07T15:01:50+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261206-2/01-capa.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261206-2/02-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261206-2/03-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261206-2/04-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261206-2/05-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261206-2/06-principio.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261206-2/07-cta.jpg"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "113428610355794_1866169638420375",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1866169638420375",
+      "pagina": "Jararaca Corporation"
+    },
+    "buffer": [
+      {
+        "servico": "twitter",
+        "nome": "twitter",
+        "erro": "nenhum canal twitter conectado no Buffer"
+      }
+    ]
+  },
+  "story_arte": {
+    "arquivo": "pautas/J261206-2-arte/story.png",
+    "gerada": "2026-12-07T15:02:13.371Z"
   }
 }
