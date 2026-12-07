@@ -711,6 +711,10 @@
     {
       "ts": "2026-12-07T10:40:30.119Z",
       "acao": "falhas zeradas à mão: barra de progresso do vídeo longo corrigida, tentar de novo"
+    },
+    {
+      "ts": "2026-12-07T11:12:30.028Z",
+      "acao": "vídeo longo gerado (301 s, 31 MB)"
     }
   ],
   "especial": "youtube",
@@ -720,5 +724,45 @@
     "J261201-2",
     "J261201-1",
     "J261130-2"
-  ]
+  ],
+  "arte": {
+    "variante": "youtube",
+    "video_url": "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261205-3/longo.mp4",
+    "arquivos": [
+      "pautas/J261205-3-arte/capa.jpg"
+    ],
+    "segundos": 301,
+    "mb": 31,
+    "capitulos": [
+      {
+        "ini": 0,
+        "titulo": "Abertura"
+      },
+      {
+        "ini": 62.186,
+        "titulo": "Conta de água"
+      },
+      {
+        "ini": 122.665,
+        "titulo": "Imposto Seletivo"
+      },
+      {
+        "ini": 208.303,
+        "titulo": "Big Techs"
+      },
+      {
+        "ini": 272.579,
+        "titulo": "Fechamento"
+      }
+    ],
+    "voz": "Kokoro (reserva: Gemini (voz): resposta sem áudio)",
+    "trilha": {
+      "arquivo": "propria-documentario.mp3",
+      "titulo": "Documentário — piano de feltro e cordas, sem bateria forte (80 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-12-07T11:12:30.028Z"
+  }
 }
