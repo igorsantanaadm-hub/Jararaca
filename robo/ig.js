@@ -1,7 +1,7 @@
 // 🐍 Ferramentas do Instagram — v4.0
 //   node robo/ig.js teste    → diz se o token vale, que conta ele enxerga e quanta cota sobra (NÃO publica)
 //   node robo/ig.js renovar  → renova o token de 60 dias e regrava o segredo IG_TOKEN
-//   node robo/ig.js metricas → números dos posts publicados (metricas/ultimo.json + resumo no Telegram)
+//   node robo/ig.js metricas → números dos posts publicados (metricas/ultimo.json; resumo no Telegram só no Run workflow)
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 const ig = require('./instagram');
 
@@ -69,17 +69,20 @@ async function renovar() {
   if (!repo || !pat) throw new Error('sem GITHUB_REPOSITORY/JARARACA_PAT para regravar o segredo');
   require('child_process').execFileSync('gh', ['secret', 'set', 'IG_TOKEN', '--repo', repo, '--body', r.token],
     { env: Object.assign({}, process.env, { GH_TOKEN: pat }), stdio: 'inherit' });
+  // v12.5: renovação que deu certo não gera mensagem (só a falha avisa, no catch lá embaixo)
   log('token renovado por ~' + r.dias + ' dia(s) e segredo regravado');
-  await telegram('🔑 Token do Instagram renovado por ~' + r.dias + ' dia(s). Nada a fazer.');
 }
 
-// números de cada post publicado pelo robô → metricas/ (o workflow salva no repositório) + resumo no Telegram
+// números de cada post publicado pelo robô → metricas/ (o workflow salva no repositório).
+// v12.5: o relatório da segunda (cron) não vai mais ao Telegram; só o aviso de token/permissão com problema.
+// Pelo "Run workflow" (metricas), o resumo continua chegando, porque foi pedido na hora.
 async function metricas() {
   const m = require('./metricas');
   const rel = await m.coletar();
   const resumo = m.resumoTelegram(rel);
   console.log(resumo);
-  await telegram(resumo);
+  if (process.env.GITHUB_EVENT_NAME !== 'schedule') await telegram(resumo);
+  else if (rel.aviso) await telegram('⚠️ Métricas do Instagram: ' + rel.aviso);
 }
 
 const comando = process.argv[2] || 'teste';

@@ -1,7 +1,7 @@
 // 🐍 Leitor de cliques do Jararaca — v6.0
 // Com o Worker da Cloudflare (cloudflare/LEIAME.md), roda na hora do clique e lê a fila guardada lá.
 // Sem ele, acorda pelo cron do GitHub e lê os cliques pendentes direto no Telegram. Depois, atualiza as pautas.
-// Botões: ✅ Aprovar · ✏️ Ajustar (submenu) · 🗑 Descartar. Nada é publicado.
+// Botões: ✅ Aprovar (já reserva o horário) · ✏️ Ajustar (submenu) · 🗑 Descartar. Comandos: /agenda, /ajuda, /pauta.
 // Não depende de nada do diario.js nem de pacotes: só Node puro.
 const fs = require('fs');
 const path = require('path');
@@ -43,7 +43,8 @@ function lerCallback(data) {
   // v12.1: "dt|J…|AAMMDDHH" agenda num horário de um dos próximos dias (só esta ação leva o 3º pedaço)
   const d = s.match(/^dt\|(J\d{6}-\d+)\|(\d{8})$/);
   if (d) return { acao: 'dt', id: d[1], slot: d[2] };
-  const m = s.match(/^(ap|aj|de|gc|ca|ft|ct|mc|ma|of|ei|pb|ag|ah|a0|a1|a2|a3|st|vg)\|(J\d{6}-\d+)$/);
+  // v12.5: dx = confirma o descarte de pauta aprovada · dv = desiste do descarte
+  const m = s.match(/^(ap|aj|de|dx|dv|gc|ca|ft|ct|mc|ma|of|ei|pb|ag|ah|a0|a1|a2|a3|st|vg)\|(J\d{6}-\d+)$/);
   return m ? { acao: m[1], id: m[2] } : null;
 }
 // resposta escrita no Telegram: só vale se for resposta à mensagem em que o robô pediu a instrução
@@ -68,6 +69,12 @@ function lerHorarioEscrito(msg) {
 function lerComandoPauta(msg) {
   const m = String((msg && msg.text) || '').match(/^\/pauta(?:@\w+)?(?:\s+([\s\S]*))?$/i);
   return m ? require('./encomenda').limparPedido(m[1]) : null;
+}
+// v12.5: /agenda (posts marcados, com botões) e /ajuda (o que dá para fazer). Devolve 'agenda', 'ajuda' ou null.
+function lerComando(msg) {
+  const m = String((msg && msg.text) || '').trim().match(/^\/(agenda|ajuda|help|start)(?:@\w+)?$/i);
+  if (!m) return null;
+  return m[1].toLowerCase() === 'agenda' ? 'agenda' : 'ajuda';
 }
 // chama o workflow "Pauta sob encomenda" (precisa de "actions: write" no cliques.yml e do GITHUB_TOKEN no env)
 async function dispararEncomenda(pedido) {
@@ -97,12 +104,13 @@ function diagnosticoFilaVazia(info, worker) {
   return null;
 }
 const ATALHOS = { mc: 'curto', ma: 'acido', of: 'formato' };
-const DEPOIS_DE_FECHADA = ['ca', 'ft', 'ct', 'aj', 'mc', 'ma', 'of', 'ei', 'pb', 'ag', 'ah', 'a0', 'a1', 'a2', 'a3', 'dt'];
+const DEPOIS_DE_FECHADA = ['ca', 'ft', 'ct', 'aj', 'mc', 'ma', 'of', 'ei', 'pb', 'ag', 'ah', 'a0', 'a1', 'a2', 'a3', 'dt', 'de', 'dx', 'dv'];
 
 // ------------------------------------------------------------------ agenda (v4.0)
 // Horários fixos, em Brasília. "já passou hoje" vira amanhã sozinho.
 const SLOTS = { a1: { hora: 12, rotulo: '12h' }, a2: { hora: 19, rotulo: '19h' }, a3: { hora: 8, amanha: true, rotulo: 'amanhã 8h' } };
-const AGENDA = (id, agora = new Date(), lista) => ({ inline_keyboard: botoesVagas(id, agora, lista).concat([
+// v12.5: "🔁 Trocar horário" mostra 6 horários livres dos próximos dias (21h para os especiais) + ⌨️ outro dia/horário
+const AGENDA = (id, agora = new Date(), lista, horas) => ({ inline_keyboard: botoesVagas(id, agora, lista, horas, 6).concat([
   [{ text: '⌨️ Outro dia/horário', callback_data: 'ah|' + id }, { text: '📅 Ver agenda', callback_data: 'vg|' + id }],
   [{ text: '✖️ Tirar da agenda', callback_data: 'a0|' + id }],
   [{ text: '↩️ Voltar', callback_data: 'ca|' + id }]]) });
@@ -133,6 +141,15 @@ const horariosAgenda = () => {
   const h = (config().horarios_agenda || []).map(Number).filter(x => Number.isInteger(x) && x >= 0 && x <= 23);
   return h.length ? [...new Set(h)].sort((a, b) => a - b) : [12, 19];
 };
+// v12.5: especiais (Explica, Quanto custa?, Bote) saem às 21h (config.yml → horario_especiais), fora dos 12h/19h das notícias.
+// O vídeo longo do YouTube segue à parte (não entra na reserva automática).
+const horarioEspeciais = () => { const h = Number(config().horario_especiais); return Number.isInteger(h) && h >= 0 && h <= 23 ? h : 21; };
+const ehEspecialFeed = p => !!(p && p.especial && p.especial !== 'youtube' && p.formato !== 'youtube_longo');
+const horasDaPauta = p => ehEspecialFeed(p) ? [horarioEspeciais()] : horariosAgenda();
+// dois posts a menos de 1 h um do outro brigam pelo mesmo público: o horário fica ocupado
+const INTERVALO_MIN = 3600000;
+const conflito = (iso, lista, excetoId) => (lista || []).find(x => x.id !== excetoId && x.quando
+  && Math.abs(Date.parse(x.quando) - Date.parse(iso)) < INTERVALO_MIN) || null;
 // posts agendados que ainda não foram ao ar (lidos do disco; nos testes, a lista vem pronta)
 function agendadasNoDisco() {
   let nomes = [];
@@ -148,7 +165,7 @@ function agendadasNoDisco() {
 const semEntidades = t => String(t || '').replace(/&([a-z])(acute|grave|circ|tilde|cedil|uml);/gi, (m, l, a) =>
   (l + { acute: '́', grave: '̀', circ: '̂', tilde: '̃', cedil: '̧', uml: '̈' }[a.toLowerCase()]).normalize('NFC'))
   .replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&amp;/g, '&');
-const resumoAgendada = p => ({ id: p.id, quando: p.agendado, formato: p.formato || '',
+const resumoAgendada = p => ({ id: p.id, quando: p.agendado, formato: p.formato || '', arte: !!p.arte,
   titulo: semEntidades((p.pauta || {}).titulo_curto || (p.conteudo || {}).gancho || '').slice(0, 60) });
 // junta a lista com a pauta que acabou de mudar (ela ainda não foi salva quando a mensagem é montada)
 function comPauta(lista, pauta) {
@@ -177,14 +194,14 @@ function horariosProximos(agora = new Date(), lista = [], horas = horariosAgenda
   for (let d = 0; d < dias; d++) for (const h of horas) {
     const iso = new Date(Date.UTC(hoje.year, hoje.month - 1, hoje.day, h + 3, 0, 0) + d * 86400000).toISOString();
     if (Date.parse(iso) <= agora.getTime() + 10 * 60000) continue;   // já passou (ou está em cima da hora)
-    const dono = lista.find(x => x.id !== excetoId && Math.abs(Date.parse(x.quando) - Date.parse(iso)) < 3600000);
+    const dono = conflito(iso, lista, excetoId);
     saida.push({ iso, codigo: codigoSlot(iso), ocupado: dono ? dono.id : null });
   }
   return saida;
 }
 // até 4 horários livres em botões (2 por linha)
-function botoesVagas(id, agora = new Date(), lista) {
-  const livres = horariosProximos(agora, lista || agendadasNoDisco(), undefined, undefined, id).filter(x => !x.ocupado).slice(0, 4)
+function botoesVagas(id, agora = new Date(), lista, horas, quantos = 4) {
+  const livres = horariosProximos(agora, lista || agendadasNoDisco(), horas, undefined, id).filter(x => !x.ocupado).slice(0, quantos)
     .map(x => ({ text: '🗓 ' + rotuloHorario(x.iso, agora), callback_data: 'dt|' + id + '|' + x.codigo }));
   const linhas = [];
   for (let i = 0; i < livres.length; i += 2) linhas.push(livres.slice(i, i + 2));
@@ -199,8 +216,62 @@ function textoAgenda(agora = new Date(), lista = agendadasNoDisco()) {
     ordem.length ? '🕗 Agendados:' : '🕗 Nenhum post agendado.'].concat(
     ordem.map(x => '• ' + rotuloHorario(x.quando, agora) + ' — ' + x.id + (x.formato ? ' · ' + x.formato.replace('_', ' ') : '') + (x.titulo ? ' — ' + x.titulo : '')),
     ['', '🟢 Livres (' + horas.map(h => h + 'h').join(' e ') + ', próximos ' + DIAS_AGENDA + ' dias):',
-      livres.length ? livres.map(x => rotuloHorario(x.iso, agora)).join(' · ') : 'nenhum — todos os horários de costume já têm post']).join('\n');
+      livres.length ? livres.map(x => rotuloHorario(x.iso, agora)).join(' · ') : 'nenhum — todos os horários de costume já têm post',
+      '⭐ Especiais: ' + horarioEspeciais() + 'h, no dia de publicar.']).join('\n');
 }
+
+// ------------------------------------------------------------------ /agenda e /ajuda (v12.5)
+// Posts aprovados que ainda não foram ao ar: os agendados (por horário) e os que estão sem horário.
+function aprovadasNoDisco() {
+  let nomes = [];
+  try { nomes = fs.readdirSync(DIR_PAUTAS).filter(n => /^J\d{6}-\d+\.json$/.test(n)); } catch (e) { return []; }
+  const lista = [];
+  for (const n of nomes) {
+    let p; try { p = JSON.parse(fs.readFileSync(path.join(DIR_PAUTAS, n), 'utf8')); } catch (e) { continue; }
+    if (aprovada(p)) lista.push(resumoAgendada(p));
+  }
+  return lista;
+}
+// Uma ou mais mensagens: cada post ganha um número e uma linha de botões com esse número.
+// Até 8 posts (32 botões) por mensagem e no máximo ~3.500 caracteres; passou disso, divide.
+// callback_data = "ag|J261207-12" (≤ 13 bytes): longe do limite de 64 bytes do Telegram.
+const POR_MENSAGEM = 8;
+function mensagensAgenda(agora = new Date(), lista = aprovadasNoDisco()) {
+  const futuras = lista.filter(x => x.quando && Date.parse(x.quando) > agora.getTime() - 3600000)
+    .sort((a, b) => Date.parse(a.quando) - Date.parse(b.quando));
+  const sem = lista.filter(x => !x.quando).sort((a, b) => String(b.id).localeCompare(String(a.id)));
+  const itens = futuras.concat(sem);
+  if (!itens.length) return [{ texto: '📅 AGENDA\n\nNenhum post agendado nem aprovado esperando horário.\nAprove uma pauta e o robô reserva o próximo horário livre.', teclado: null }];
+  const linha = (x, i) => (i + 1) + '. ' + (x.quando ? rotuloHorario(x.quando, agora) : 'sem horário') + ' — ' + x.id
+    + (x.formato ? ' · ' + x.formato.replace(/_/g, ' ') : '') + (x.titulo ? ' — ' + x.titulo : '') + (x.arte ? '' : ' (arte ainda não pronta)');
+  const botoes = (x, i) => x.quando
+    ? [{ text: '🔁 ' + (i + 1), callback_data: 'ag|' + x.id }, { text: '📤 ' + (i + 1), callback_data: 'pb|' + x.id },
+      { text: '✖️ ' + (i + 1), callback_data: 'a0|' + x.id }, { text: '🗑 ' + (i + 1), callback_data: 'de|' + x.id }]
+    : [{ text: '🗓 ' + (i + 1), callback_data: 'ag|' + x.id }, { text: '📤 ' + (i + 1), callback_data: 'pb|' + x.id },
+      { text: '🗑 ' + (i + 1), callback_data: 'de|' + x.id }];
+  const grupos = []; let atual = null;
+  itens.forEach((x, i) => {
+    const l = linha(x, i);
+    if (!atual || atual.n >= POR_MENSAGEM || atual.linhas.join('\n').length + l.length > 3500) grupos.push(atual = { linhas: [], teclas: [], n: 0 });
+    if (!x.quando && (i === 0 || itens[i - 1].quando)) atual.linhas.push('', '⏸ Aprovadas sem horário:');
+    atual.linhas.push(l); atual.teclas.push(botoes(x, i)); atual.n++;
+  });
+  return grupos.map((g, k) => ({
+    texto: ['📅 AGENDA' + (grupos.length > 1 ? ' (' + (k + 1) + '/' + grupos.length + ')' : '')]
+      .concat(k ? [] : ['🔁 trocar horário · 🗓 agendar · 📤 publicar agora · ✖️ tirar da agenda · 🗑 descartar (o número é o do post)'], [''], g.linhas).join('\n'),
+    teclado: { inline_keyboard: g.teclas } }));
+}
+const textoAjuda = () => ['🐍 O que dá para fazer aqui', '',
+  '/agenda — posts agendados e aprovados sem horário, com botões para trocar horário, publicar agora, tirar da agenda ou descartar.',
+  '/pauta <notícia ou assunto> — o robô faz UMA pauta na hora (pode colar link e dizer o formato).',
+  '/pauta roteiro <reel|carrossel|imagem|youtube>: texto — post com o seu texto exato.',
+  '/ajuda — esta mensagem.', '',
+  'Botões das pautas:',
+  '✅ Aprovar — aprova e já reserva o próximo horário livre (' + horariosAgenda().map(h => h + 'h').join(' e ') + '; especiais às ' + horarioEspeciais() + 'h do dia de publicar). A arte chega com "vai ao ar <dia hora>".',
+  '🔁 Trocar horário — próximos horários livres ou ⌨️ outro dia/horário. Dois posts nunca ficam a menos de 1 h um do outro.',
+  '📤 Publicar agora · ✖️ Tirar da agenda · ✏️ Ajustar (reescrever, foto, CTA; a arte nova chega com o mesmo horário).',
+  '🗑 Descartar — pauta aprovada pede confirmação e sai da agenda.', '',
+  'Avisos: o robô só escreve quando algo falha (rede que recusou o post, erro no diário, token do Instagram). Post que saiu certo não gera mensagem.'].join('\n');
 
 // Horário livre (v6.0): entende "19h", "19:30", "hoje 21h", "amanhã 8h", "sex 18h30", "22/11 9h", "22/11/2026 09:00".
 // Sem dia: hoje, ou amanhã se a hora já passou. Dia da semana: a próxima vez que ele cair.
@@ -247,15 +318,28 @@ function interpretarHorario(texto, agora = new Date()) {
 }
 // grava o agendamento na pauta (usado pelos botões fixos e pelo horário escrito)
 function agendar(pauta, iso, agora = new Date(), lista) {
+  lista = lista || agendadasNoDisco();
+  // v12.5: nunca 2 posts a menos de 1 h um do outro — diz quem ocupa e oferece os próximos horários livres
+  const dono = conflito(iso, lista, pauta.id);
+  if (dono) return { resposta: 'horário ocupado por ' + dono.id, mensagem: textoConflito(pauta, iso, dono, agora),
+    teclado: AGENDA(pauta.id, agora, lista, horasDaPauta(pauta)) };
+  const antes = pauta.agendado;
   pauta.agendado = iso;
   pauta.historico.push({ ts: new Date().toISOString(), acao: 'agendado para ' + iso });
   // a confirmação já mostra a agenda inteira (v12.1)
   return { salvar: true, botoes: 'pronta',
-    mensagem: '🕗 ' + pauta.id + ' agendada para ' + diaHoraBR(iso) + '. Publica sozinha nesse horário. Para desistir: ✖️ Cancelar agendamento.\n\n'
-      + textoAgenda(agora, comPauta(lista || agendadasNoDisco(), pauta)) };
+    mensagem: '🕗 ' + pauta.id + (antes && antes !== iso ? ' mudou de ' + diaHoraBR(antes) + ' para ' : ' agendada para ') + diaHoraBR(iso)
+      + '. Publica sozinha nesse horário. Para desistir: ✖️ Tirar da agenda.\n\n'
+      + textoAgenda(agora, comPauta(lista, pauta)) };
 }
+const textoConflito = (pauta, iso, dono, agora) => '⛔ ' + pauta.id + ': ' + rotuloHorario(iso, agora) + ' está ocupado. '
+  + dono.id + (dono.titulo ? ' (' + dono.titulo + ')' : '') + ' vai ao ar ' + rotuloHorario(dono.quando, agora)
+  + ', e o intervalo mínimo entre dois posts é de 1 h.\n\nEscolha um dos próximos horários livres abaixo ou ⌨️ outro dia/horário.';
 const diaHoraBR = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 // pauta pronta para ir ao ar? (aprovada e com arte) — devolve o motivo se não estiver
+// v12.5: para agendar basta estar aprovada (a arte pode chegar depois); o Reel com trecho real fica de fora (é montado à mão)
+const naoAgendavel = p => !aprovada(p) ? 'aprove a pauta primeiro'
+  : (p.formato === 'reel_trecho' ? 'Reel com trecho real é montado à mão: não entra na agenda automática' : null);
 const naoPronta = p => !aprovada(p) ? 'aprove a pauta primeiro'
   : (!p.arte ? (ehVideo(p) ? 'o vídeo ainda não ficou pronto' : 'a arte ainda não ficou pronta') + ' — espere a próxima rodada' : null);
 const horaBRde = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
@@ -263,25 +347,38 @@ const horaBRde = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sa
 // aparece também o ✖️ para desistir. (O 🕗 Agendar das mensagens antigas continua abrindo o submenu.)
 // v12.2: pauta já agendada (o Aprovar reserva o horário sozinho) → Trocar horário / Publicar agora / Tirar da agenda.
 // Sem agendamento → os próximos horários de costume LIVRES (de vários dias), como na v12.1.
-const PRONTA = (id, agendado, agora = new Date(), lista) => agendado
+// v12.5: + 🗑 Descartar (pede confirmação) nas duas versões.
+const PRONTA = (id, agendado, agora = new Date(), lista, horas) => agendado
   ? { inline_keyboard: [
     [{ text: '🔁 Trocar horário', callback_data: 'ag|' + id }, { text: '📤 Publicar agora', callback_data: 'pb|' + id }],
-    [{ text: '✏️ Ajustar', callback_data: 'aj|' + id }, { text: '✖️ Tirar da agenda', callback_data: 'a0|' + id }],
-    [{ text: '📅 Ver agenda', callback_data: 'vg|' + id }]] }
+    [{ text: '✖️ Tirar da agenda', callback_data: 'a0|' + id }, { text: '🗑 Descartar', callback_data: 'de|' + id }],
+    [{ text: '✏️ Ajustar', callback_data: 'aj|' + id }, { text: '📅 Ver agenda', callback_data: 'vg|' + id }]] }
   : { inline_keyboard: [
-    [{ text: '📤 Publicar agora', callback_data: 'pb|' + id }]].concat(botoesVagas(id, agora, lista), [
+    [{ text: '📤 Publicar agora', callback_data: 'pb|' + id }]].concat(botoesVagas(id, agora, lista, horas), [
     [{ text: '⌨️ Outro dia/horário', callback_data: 'ah|' + id }, { text: '📅 Ver agenda', callback_data: 'vg|' + id }],
-    [{ text: '✏️ Ajustar', callback_data: 'aj|' + id }]]) };
+    [{ text: '✏️ Ajustar', callback_data: 'aj|' + id }, { text: '🗑 Descartar', callback_data: 'de|' + id }]]) };
+// v12.5: botões de uma pauta aprovada em qualquer mensagem dela (confirmação do Aprovar, reescrita, avisos)
+const GERENCIAR = (id, agendado) => ({ inline_keyboard: [
+  [{ text: agendado ? '🔁 Trocar horário' : '🗓 Agendar', callback_data: 'ag|' + id }, { text: '📤 Publicar agora', callback_data: 'pb|' + id }],
+  [{ text: '✖️ Tirar da agenda', callback_data: 'a0|' + id }, { text: '🗑 Descartar', callback_data: 'de|' + id }]] });
+const CONFIRMA_DESCARTE = id => ({ inline_keyboard: [[
+  { text: '✅ Sim, descartar', callback_data: 'dx|' + id }, { text: '↩️ Voltar', callback_data: 'dv|' + id }]] });
 // mensagem que acompanha os botões Publicar/Agendar: mostra a legenda exata que vai para o Instagram
 const textoPronta = (id, legenda, agendado) => ((agendado
-  ? '🗓 ' + id + ' agendado: ' + diaHoraBR(agendado) + ' — publica sozinho nesse horário.'
+  ? '🗓 ' + id + ' vai ao ar ' + diaHoraBR(agendado) + ' — publica sozinho nesse horário.'
   : '📤 ' + id + ' — publicar no Instagram?') + '\n\n✍️ LEGENDA (vai do jeito que está aqui):\n\n'
   + (String(legenda || '').trim() || '⚠️ legenda vazia — a publicação vai ser recusada')).slice(0, 4000);
 // v12.2: o Aprovar já reserva o próximo horário de costume livre (12h/19h), na ordem dos cliques.
 // Fica de fora o que não vai sozinho para o feed: Reel com trecho real (montado à mão) e vídeo longo do YouTube.
 const reservaSozinha = p => p.formato !== 'reel_trecho' && p.formato !== 'youtube_longo';
-function proximaVaga(agora = new Date(), lista = agendadasNoDisco(), excetoId = null) {
-  const v = horariosProximos(agora, lista, undefined, 30, excetoId).find(x => !x.ocupado);
+// v12.5: especial vai às 21h e nunca antes do dia seguinte ao que chegou (chega na véspera, às 20h, "para publicar amanhã")
+function proximaVaga(agora = new Date(), lista = agendadasNoDisco(), excetoId = null, pauta = null) {
+  let desde = 0;
+  if (ehEspecialFeed(pauta) && Date.parse(pauta.criado || '')) {
+    const c = partesBR(new Date(pauta.criado));
+    desde = Date.UTC(c.year, c.month - 1, c.day + 1, 3, 0, 0);   // 0h de Brasília do dia seguinte
+  }
+  const v = horariosProximos(agora, lista, horasDaPauta(pauta), 31, excetoId).find(x => !x.ocupado && Date.parse(x.iso) >= desde);
   return v ? v.iso : null;
 }
 // a pauta sai sem o slide de CTA? A escolha da pauta vale; sem escolha, vale o config.yml (slide_cta: false)
@@ -316,7 +413,7 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
     marca('nova tentativa de arte');
     // saiu da agenda depois das falhas? reserva de novo (v12.2)
     if (reservaSozinha(pauta) && !pauta.agendado) {
-      const vaga = proximaVaga(agora, lista || agendadasNoDisco(), pauta.id);
+      const vaga = proximaVaga(agora, lista || agendadasNoDisco(), pauta.id, pauta);
       if (vaga) { pauta.agendado = vaga; marca('agendado para ' + vaga + ' (reserva automática ao aprovar)'); }
     }
     return { salvar: true, botoes: 'nenhum', resposta: (ehVideo(pauta) ? 'gerando o vídeo' : 'gerando a arte') + ' de novo…'
@@ -332,21 +429,41 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
     // reserva o horário JÁ no clique: duas aprovações seguidas pegam 12h e 19h, nunca o mesmo horário
     let reserva = '';
     if (reservaSozinha(pauta) && !pauta.agendado) {
-      const vaga = proximaVaga(agora, lista || agendadasNoDisco(), pauta.id);
+      const vaga = proximaVaga(agora, lista || agendadasNoDisco(), pauta.id, pauta);
       if (vaga) {
         pauta.agendado = vaga;
         marca('agendado para ' + vaga + ' (reserva automática ao aprovar)');
-        reserva = '\n🗓 Reservada para ' + rotuloHorario(vaga, agora) + '. Publica sozinha nesse horário; dá para trocar quando a arte chegar.';
+        reserva = '\n🗓 Reservada para ' + rotuloHorario(vaga, agora) + (ehEspecialFeed(pauta) ? ' (horário dos especiais)' : '')
+          + '. Publica sozinha nesse horário; dá para trocar nos botões abaixo.';
       }
     }
-    return { salvar: true, botoes: 'nenhum', mensagem: '✅ ' + pauta.id + ' aprovada às ' + hora
+    return { salvar: true, botoes: 'nenhum', teclado: reservaSozinha(pauta) ? GERENCIAR(pauta.id, pauta.agendado) : null,
+      mensagem: '✅ ' + pauta.id + ' aprovada às ' + hora
       + (comAlertas ? ' — COM ALERTAS: releia os ⚠️ antes de ir ao ar.' : '.')
       + (ehVideo(pauta) ? ' O vídeo chega em alguns minutos (voz + montagem).' : ' A arte chega em seguida.') + reserva };
   }
+  // 🗑 Descartar: pauta pendente sai na hora; aprovada (ainda não publicada) pede confirmação (v12.5)
   if (acao === 'de') {
+    if (pauta.status === 'descartado') return { resposta: 'já descartado — clique sem efeito' };
+    if (aprovada(pauta)) return { resposta: 'confirme o descarte', confirmarDescarte: true,
+      mensagem: '🗑 Descartar ' + pauta.id + (resumoAgendada(pauta).titulo ? ' (' + resumoAgendada(pauta).titulo + ')' : '') + '?\n'
+        + (pauta.agendado ? 'Ela está agendada para ' + diaHoraBR(pauta.agendado) + ' e sai da agenda. ' : 'Ela não está agendada. ')
+        + 'Não dá para desfazer pelo Telegram.', teclado: CONFIRMA_DESCARTE(pauta.id) };
     pauta.status = 'descartado';
     marca('descartado');
     return { salvar: true, botoes: 'nenhum', mensagem: '🗑 ' + pauta.id + ' descartada às ' + hora + '. O assunto continua bloqueado pela memória.' };
+  }
+  if (acao === 'dv') return { botoes: 'nenhum', resposta: 'ok — nada foi descartado' };
+  if (acao === 'dx') {
+    if (pauta.status === 'descartado') return { botoes: 'nenhum', resposta: 'já estava descartada' };
+    if (!aprovada(pauta)) return { botoes: 'nenhum', resposta: 'só pauta aprovada passa pela confirmação' };
+    if (pauta.publicando) return { botoes: 'nenhum', resposta: 'a publicação está em andamento — confira o perfil antes de descartar' };
+    const era = pauta.agendado;
+    pauta.status = 'descartado';
+    delete pauta.agendado;   // o laço principal avisa o Worker (o despertador não dispara mais)
+    marca('descartado depois de aprovado' + (era ? ' (tirado da agenda de ' + era + ')' : ''));
+    return { salvar: true, botoes: 'nenhum', mensagem: '🗑 ' + pauta.id + ' descartada às ' + hora
+      + (era ? '. Saiu da agenda (' + diaHoraBR(era) + ')' : '') + '. Nada foi publicado.' };
   }
   if (acao === 'ft') {
     pauta.sem_foto = !pauta.sem_foto;
@@ -354,7 +471,7 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
     if (tinhaArte) delete pauta.arte;   // a varredura de arte pendente gera de novo, agora no outro modo
     marca(pauta.sem_foto ? 'foto de fundo desligada' : 'foto de fundo ligada');
     return { salvar: true, botoes: 'principal', resposta: (pauta.sem_foto ? 'próxima arte SEM foto de fundo' : 'próxima arte COM foto de fundo')
-      + (tinhaArte ? ' — regenerando' : '') };
+      + (tinhaArte ? ' — regenerando' : ''), regerar: tinhaArte && aprovada(pauta) };
   }
   // slide final do carrossel (CTA + logo): liga/desliga só nesta pauta. O CTA continua na legenda.
   if (acao === 'ct') {
@@ -364,13 +481,14 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
     if (tinhaArte) delete pauta.arte;   // a varredura de arte pendente gera de novo
     marca(pauta.sem_cta ? 'slide de CTA desligado' : 'slide de CTA ligado');
     return { salvar: true, botoes: 'principal', resposta: (pauta.sem_cta ? 'próxima arte SEM o slide de CTA' : 'próxima arte COM o slide de CTA')
-      + (tinhaArte ? ' — regenerando' : '') };
+      + (tinhaArte ? ' — regenerando' : ''), regerar: tinhaArte && aprovada(pauta) };
   }
   // ---- publicação (v4.0): nada vai ao ar sem este clique
   if (acao === 'pb' || acao === 'ag' || acao === 'ah' || acao === 'a0' || acao === 'dt' || SLOTS[acao]) {
-    const motivo = naoPronta(pauta);
+    // publicar precisa da arte; agendar, trocar ou tirar da agenda só precisa da pauta aprovada (v12.5)
+    const motivo = acao === 'pb' ? naoPronta(pauta) : naoAgendavel(pauta);
     if (motivo) return { resposta: motivo };
-    if (acao === 'pb') return { publicar: true, resposta: 'publicando no Instagram… o resultado chega aqui' };
+    if (acao === 'pb') return { publicar: true, resposta: 'publicando… se alguma rede falhar, chega um aviso aqui' };
     if (acao === 'ag') return { botoes: 'agenda', resposta: 'escolha o horário' };
     if (acao === 'ah') return { pedirHorario: true, resposta: 'responda a próxima mensagem com o dia e a hora' };
     if (acao === 'a0') {
@@ -470,7 +588,7 @@ async function publicarPauta(pauta, agendada) {
     if (!anterior && config().publicar_no_facebook === true && fbModulo.temCaminhoFacebook()) {
       try { fb = video ? await fbModulo.publicarVideoNaPagina(urls[0], legenda) : await fbModulo.publicarNaPagina(urls, legenda); }
       catch (e) { erroFb = e.message; log('Facebook falhou (Instagram já publicado): ' + e.message); }
-    }
+    } else if (!anterior && config().publicar_no_facebook === true) erroFb = 'não publicado: falta o caminho do Facebook (FB_TOKEN/FB_PAGE_ID)';   // sem a mensagem do "no ar", isso passaria calado
     // outras redes pelo Buffer (Threads, X, LinkedIn…): mesma regra do Facebook — opcional, nunca derruba o Instagram
     let redes = [];
     if (!anterior) {
@@ -486,14 +604,9 @@ async function publicarPauta(pauta, agendada) {
     pauta.historico.push({ ts: new Date().toISOString(), acao: anterior ? 'já estava no Instagram (' + r.id + ') — marcada como publicada' : 'publicado no Instagram (' + r.id + ')' });
     salvarPauta(pauta);
     await avisarAgenda(pauta.id, null);
-    await tg('sendMessage', { chat_id: dono, link_preview_options: { is_disabled: true },
-      text: [anterior ? '✅ ' + pauta.id + ' já estava no ar (uma tentativa anterior chegou ao Instagram) — não publiquei de novo.'
-        : '🚀 ' + pauta.id + ' no ar' + (agendada ? ' (agendada)' : '') + '!',
-        '📷 Instagram: ' + (r.permalink || '(sem link devolvido pela Meta)'),
-        fb ? '👍 Facebook: ' + (fb.permalink || '(sem link) — Página ' + fb.pagina) : '',
-        erroFb ? '⚠️ O Facebook recusou (' + erroFb.slice(0, 150) + '). O post do Instagram está no ar.' : '']
-        .concat(redes.map(x => x.id ? '🔁 ' + x.nome + ' (' + x.servico + '): enviado pelo Buffer' : '⚠️ ' + x.nome + ' (' + x.servico + '): ' + String(x.erro).slice(0, 150)))
-        .filter(Boolean).join('\n') });
+    // v12.5 (pedido do dono): post que saiu certo em todas as redes não gera mensagem. Só avisa o que falhou.
+    const aviso = avisoPublicacao(pauta.id, { anterior: !!anterior, permalink: r.permalink, erroFb, redes });
+    if (aviso) await tg('sendMessage', { chat_id: dono, link_preview_options: { is_disabled: true }, text: aviso });
     log('publicado ' + pauta.id + ' → ' + r.id);
     // story de divulgação (v9.2): só com capa em imagem; nunca derruba o post (storyDaPauta não lança erro)
     if (!video && !pauta.story_arte && !pauta.story_publicado) await storyDaPauta(pauta);
@@ -513,6 +626,16 @@ async function publicarPauta(pauta, agendada) {
       + (desiste ? '\n\nDesisti depois de 3 tentativas e tirei do agendamento. A pauta continua aprovada: use 📤 Publicar agora quando resolver.' : '\nA pauta continua aprovada — dá para tentar de novo.'),
       reply_markup: PRONTA(pauta.id, pauta.agendado) });
   }
+}
+
+// texto do aviso depois de publicar (puro): null quando tudo deu certo; "⚠️" com as redes que falharam
+function avisoPublicacao(id, { anterior, permalink, erroFb, redes }) {
+  const falhas = (erroFb ? ['Facebook: ' + String(erroFb).slice(0, 150)] : [])
+    .concat((redes || []).filter(x => !x.id).map(x => (x.nome === x.servico ? x.servico : x.nome + ' (' + x.servico + ')') + ': ' + String(x.erro).slice(0, 150)));
+  if (anterior) return 'ℹ️ ' + id + ' já estava no ar (uma tentativa anterior chegou ao Instagram) — não publiquei de novo.\n📷 ' + (permalink || '(sem link)');
+  if (!falhas.length) return null;
+  return ['⚠️ ' + id + ' foi ao ar no Instagram' + (permalink ? ' (' + permalink + ')' : '') + ', mas ' + (falhas.length === 1 ? 'uma rede falhou' : falhas.length + ' redes falharam') + ':']
+    .concat(falhas.map(f => '• ' + f)).join('\n');
 }
 
 // ------------------------------------------------------------------ story (v9.2)
@@ -599,7 +722,7 @@ async function agendadasVencidas() {
         salvarPauta(p); await avisarAgenda(p.id, null);
         await tg('sendMessage', { chat_id: dono, text: '⚠️ ' + p.id + ' saiu da agenda de ' + diaHoraBR(antigo) + ': a ' + (ehVideo(p) ? 'montagem do vídeo' : 'arte') + ' falhou 3 vezes. Clique ✅ Aprovar de novo para tentar outra vez.' });
       } else {
-        const nova = proximaVaga(new Date(), agendadasNoDisco(), p.id);
+        const nova = proximaVaga(new Date(), agendadasNoDisco(), p.id, p);
         if (nova) { p.agendado = nova; } else delete p.agendado;
         p.historico.push({ ts: new Date().toISOString(), acao: 'arte atrasada: ' + (nova ? 'remarcado para ' + nova : 'tirado da agenda') });
         salvarPauta(p); await avisarAgenda(p.id, p.agendado || null);
@@ -633,8 +756,9 @@ async function reescreverPauta(pauta, atalho, livre) {
       .concat(r.corpo || [], ['', '✍️ LEGENDA:', d.legendaFinal(r.k), '',
         '🛡️ TRAVAS: ' + ((r.alertas || []).length ? '⚠️ ' + r.alertas.join(' | ') : '✅ nenhum alerta'),
         tinhaArte ? '🖼️ A arte vai ser gerada de novo com o texto novo.' : 'Os fatos e as fontes não mudaram.']).join('\n');
-    await tg('sendMessage', { chat_id: dono, text: texto.slice(0, 3900), link_preview_options: { is_disabled: true }, reply_markup: BOTOES(pauta.id) });
-    if (tinhaArte) await arteDaPauta(pauta);
+    await tg('sendMessage', { chat_id: dono, text: texto.slice(0, 3900), link_preview_options: { is_disabled: true },
+      reply_markup: aprovada(pauta) ? GERENCIAR(pauta.id, pauta.agendado) : BOTOES(pauta.id) });
+    if (tinhaArte) await arteDaPauta(pauta);   // a arte nova chega com os mesmos botões e o horário mantido
     log('reescrita ' + atalho + ' em ' + pauta.id + ' → v' + pauta.versao);
   } catch (e) {
     log('reescrita falhou: ' + e.message);
@@ -642,6 +766,8 @@ async function reescreverPauta(pauta, atalho, livre) {
   }
 }
 
+// v12.5: a arte pronta já diz quando vai ao ar (o horário reservado no Aprovar continua depois de um ajuste)
+const quandoVai = p => p.agendado ? 'vai ao ar ' + diaHoraBR(p.agendado) : 'sem horário marcado: escolha abaixo';
 async function arteDaPauta(pauta) {
   if (pauta.formato === 'reel_trecho') {
     await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), text: '🎬 ' + pauta.id + ' é Reel com trecho real: esse você monta com o trecho da TV pública. O roteiro aprovado já está salvo.' });
@@ -655,9 +781,9 @@ async function arteDaPauta(pauta) {
     delete pauta.falhas_arte;
     pauta.historico.push({ ts: new Date().toISOString(), acao: 'arte gerada (' + variante + ', ' + arquivos.length + ' imagem(ns))' });
     salvarPauta(pauta);
-    await tgFotos(pauta.id + ' · arte pronta (' + variante + ') — confira antes de publicar', arquivos);
+    await tgFotos(pauta.id + ' · arte pronta (' + variante + ') — ' + quandoVai(pauta), arquivos);
     const { legendaFinal } = require('./diario');
-    await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), reply_markup: PRONTA(pauta.id, pauta.agendado),
+    await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), reply_markup: PRONTA(pauta.id, pauta.agendado, undefined, undefined, horasDaPauta(pauta)),
       link_preview_options: { is_disabled: true }, text: textoPronta(pauta.id, legendaFinal(pauta.conteudo || {}), pauta.agendado) });
   } catch (e) {
     log('arte falhou: ' + e.message);
@@ -715,7 +841,7 @@ async function videoDaPauta(pauta) {
   salvarPauta(pauta);
   const dono = String(segredo('TELEGRAM_CHAT_ID'));
   // a mensagem diz qual voz entrou (🎙️) — se o Gemini falhou e o Kokoro gravou, o motivo vem junto — e qual trilha (🎵)
-  const legenda = pauta.id + ' · Reel pronto (' + Math.round(r.segundos) + ' s) — assista antes de publicar'
+  const legenda = pauta.id + ' · Reel pronto (' + Math.round(r.segundos) + ' s) — ' + quandoVai(pauta)
     + '\n🎙️ ' + (r.voz || '?') + (r.trilha ? ' · 🎵 ' + r.trilha.titulo : '')
     + (r.revisao ? '\n' + require('./reel3').resumoRevisao(r) : '');
   if (mb < 49) {   // o bot do Telegram só envia até 50 MB
@@ -725,7 +851,7 @@ async function videoDaPauta(pauta) {
     await tgForm('sendVideo', form);
   } else await tg('sendMessage', { chat_id: dono, text: legenda + '\n⚠️ o vídeo tem ' + mb.toFixed(0) + ' MB, grande demais para o Telegram mostrar.' });
   const { legendaFinal } = require('./diario');
-  await tg('sendMessage', { chat_id: dono, reply_markup: PRONTA(pauta.id, pauta.agendado), link_preview_options: { is_disabled: true },
+  await tg('sendMessage', { chat_id: dono, reply_markup: PRONTA(pauta.id, pauta.agendado, undefined, undefined, horasDaPauta(pauta)), link_preview_options: { is_disabled: true },
     text: textoPronta(pauta.id, legendaFinal(pauta.conteudo || {}), pauta.agendado) });
 }
 
@@ -850,6 +976,13 @@ async function principal() {
           : '⚠️ Não consegui começar a pauta "' + pedido.slice(0, 200) + '" agora. Para fazer na hora: GitHub → aba Actions → "Pauta sob encomenda" → "Run workflow" → cole o pedido.' });
         continue;
       }
+      // /agenda e /ajuda (v12.5)
+      const cmd = lerComando(u.message);
+      if (cmd === 'agenda') {
+        for (const m of mensagensAgenda()) await tg('sendMessage', { chat_id: dono, text: m.texto, link_preview_options: { is_disabled: true }, reply_markup: m.teclado || undefined });
+        continue;
+      }
+      if (cmd === 'ajuda') { await tg('sendMessage', { chat_id: dono, text: textoAjuda() }); continue; }
       // horário escrito (v6.0): resposta ao "🕗 horário para J…"
       const hor = lerHorarioEscrito(u.message);
       if (hor) { await aplicarHorarioEscrito(hor, dono); continue; }
@@ -879,14 +1012,21 @@ async function principal() {
       await tg('sendMessage', { chat_id: dono, text: 'ℹ️ ' + (cb ? cb.id + ': ' : '') + r.resposta });
     const msgId = q.message ? q.message.message_id
       : pauta && pauta.telegram && (pauta.telegram.message_ids || []).slice(-1)[0];
+    // clique vindo da lista do /agenda (v12.5): a lista não é editada (tem botões de vários posts);
+    // o teclado novo vai numa mensagem própria
+    const daLista = !!(q.message && /^📅 AGENDA/.test(String(q.message.text || '')));
     if (msgId && r.botoes) {
+      const horas = horasDaPauta(pauta);
       const teclado = r.botoes === 'nenhum' ? { inline_keyboard: [] }
         : r.botoes === 'submenu' ? SUBMENU(cb.id)
-        : r.botoes === 'agenda' ? AGENDA(cb.id)
-        : r.botoes === 'pronta' ? PRONTA(cb.id, pauta && pauta.agendado) : BOTOES(cb.id);
-      await tg('editMessageReplyMarkup', { chat_id: dono, message_id: msgId, reply_markup: teclado });
+        : r.botoes === 'agenda' ? AGENDA(cb.id, undefined, undefined, horas)
+        : r.botoes === 'pronta' ? (pauta && pauta.arte ? PRONTA(cb.id, pauta.agendado, undefined, undefined, horas) : GERENCIAR(cb.id, pauta && pauta.agendado))
+        : BOTOES(cb.id);
+      if (!daLista) await tg('editMessageReplyMarkup', { chat_id: dono, message_id: msgId, reply_markup: teclado });
+      else if (r.botoes !== 'nenhum') await tg('sendMessage', { chat_id: dono, reply_markup: teclado,
+        text: (r.botoes === 'agenda' ? '🔁 ' + cb.id + (pauta && pauta.agendado ? ' — hoje marcada para ' + diaHoraBR(pauta.agendado) : ' — sem horário') + '. Escolha o novo horário:' : 'ℹ️ ' + cb.id + ': ' + (r.resposta || 'feito')) });
     }
-    if (r.mensagem) await tg('sendMessage', { chat_id: dono, text: r.mensagem, link_preview_options: { is_disabled: true } });
+    if (r.mensagem) await tg('sendMessage', { chat_id: dono, text: r.mensagem, link_preview_options: { is_disabled: true }, reply_markup: r.teclado || undefined });
     // pediu para escrever a instrução: o robô manda o pedido e o Telegram já abre a caixa de resposta
     if (r.pedirInstrucao) {
       await tg('sendMessage', { chat_id: dono,
@@ -908,6 +1048,8 @@ async function principal() {
     if (r.publicarStory) await publicarStoryDaPauta(pauta);
     // aprovou → gera e manda a arte (Fase 3)
     if (r.salvar && cb && cb.acao === 'ap') await arteDaPauta(pauta);
+    // trocou foto/CTA de pauta aprovada: a arte nova sai já nesta rodada, com o mesmo horário (v12.5)
+    if (r.regerar) await arteDaPauta(pauta);
     log((cb ? cb.acao + ' ' + cb.id : 'clique inválido') + ' → ' + (r.mensagem ? 'ok' : (r.resposta || 'ok')));
   }
   // NÃO confirma aqui: a confirmação apaga os cliques, e só pode acontecer depois que as pautas
@@ -972,8 +1114,8 @@ async function longoPronto(pauta, r) {
     await tgForm('sendVideo', form);
   } else await tg('sendMessage', { chat_id: dono, text: pauta.id + ' · vídeo longo pronto (' + min + '). Prévia grande demais para o Telegram: ' + url });
   const k = pauta.conteudo || {};
-  await tg('sendMessage', { chat_id: dono, reply_markup: PRONTA(pauta.id), link_preview_options: { is_disabled: true },
-    text: ('▶️ ' + pauta.id + ' — publicar no YouTube?\n\nTÍTULO: ' + (k.titulo_youtube || k.gancho) + '\n\nDESCRIÇÃO:\n' + descricaoYoutube(pauta)).slice(0, 4000) });
+  await tg('sendMessage', { chat_id: dono, reply_markup: PRONTA(pauta.id, pauta.agendado), link_preview_options: { is_disabled: true },
+    text: ('▶️ ' + pauta.id + (pauta.agendado ? ' — vai ao ar no YouTube ' + diaHoraBR(pauta.agendado) : ' — publicar no YouTube?') + '\n\nTÍTULO: ' + (k.titulo_youtube || k.gancho) + '\n\nDESCRIÇÃO:\n' + descricaoYoutube(pauta)).slice(0, 4000) });
 }
 
 async function publicarLongo(pauta, agendada) {
@@ -990,7 +1132,8 @@ async function publicarLongo(pauta, agendada) {
     pauta.historico.push({ ts: new Date().toISOString(), acao: 'enviado ao YouTube pelo Buffer (' + r.id + ')' });
     salvarPauta(pauta);
     await avisarAgenda(pauta.id, null);
-    await tg('sendMessage', { chat_id: dono, text: '▶️ ' + pauta.id + ' enviado ao YouTube (' + r.canal + ') pelo Buffer. O vídeo leva alguns minutos para aparecer no canal.' });
+    // v12.5: deu certo → sem mensagem (o dono só quer aviso de falha)
+    log(pauta.id + ' enviado ao YouTube (' + r.canal + ') pelo Buffer');
   } catch (e) {
     if (!e.manter) delete pauta.publicando;
     pauta.falhas_publicacao = (pauta.falhas_publicacao || 0) + 1;
@@ -1003,7 +1146,7 @@ async function publicarLongo(pauta, agendada) {
 // resposta ao "🕗 horário para J…": entende o texto, confere a pauta e agenda
 async function aplicarHorarioEscrito(hor, dono) {
   const pauta = lerPauta(hor.id);
-  const motivo = !pauta ? 'não achei a pauta no repositório' : (pauta.status === 'publicado' ? 'já está publicada' : naoPronta(pauta));
+  const motivo = !pauta ? 'não achei a pauta no repositório' : (pauta.status === 'publicado' ? 'já está publicada' : naoAgendavel(pauta));
   if (motivo) { await tg('sendMessage', { chat_id: dono, text: '⚠️ ' + hor.id + ': ' + motivo + '.' }); return; }
   const h = interpretarHorario(hor.texto);
   if (h.erro) {
@@ -1014,13 +1157,17 @@ async function aplicarHorarioEscrito(hor, dono) {
     return;
   }
   const r = agendar(pauta, h.iso);
+  // horário ocupado (v12.5): nada muda; a resposta diz quem ocupa e traz os próximos livres
+  if (!r.salvar) { await tg('sendMessage', { chat_id: dono, text: r.mensagem, reply_markup: r.teclado }); log('horário escrito em ' + hor.id + ' ocupado: ' + h.iso); return; }
   salvarPauta(pauta);
   await avisarAgenda(pauta.id, pauta.agendado);
-  await tg('sendMessage', { chat_id: dono, text: r.mensagem, reply_markup: PRONTA(pauta.id, pauta.agendado) });
+  await tg('sendMessage', { chat_id: dono, text: r.mensagem,
+    reply_markup: pauta.arte ? PRONTA(pauta.id, pauta.agendado, undefined, undefined, horasDaPauta(pauta)) : GERENCIAR(pauta.id, pauta.agendado) });
   log('horário escrito em ' + hor.id + ': "' + hor.texto + '" → ' + h.iso);
 }
 
 if (require.main === module) {
   (process.argv.includes('--confirmar') ? confirmar() : principal()).catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { arteDaPauta, lerPauta, salvarPauta, PRONTA, AGENDA, lerCallback, horariosProximos, textoAgenda, isoDoSlot, codigoSlot, lerInstrucaoEscrita, lerHorarioEscrito, lerComandoPauta, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };
+module.exports = { arteDaPauta, lerPauta, salvarPauta, PRONTA, AGENDA, GERENCIAR, CONFIRMA_DESCARTE, lerCallback, lerComando, mensagensAgenda, textoAjuda,
+  avisoPublicacao, proximaVaga, conflito, horasDaPauta, agendar, horariosProximos, textoAgenda, isoDoSlot, codigoSlot, lerInstrucaoEscrita, lerHorarioEscrito, lerComandoPauta, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };

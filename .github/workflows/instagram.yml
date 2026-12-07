@@ -4,6 +4,7 @@ name: Jararaca Instagram
 #   · botão "Run workflow" → teste de conexão (não publica nada)
 #   · botão "Run workflow" com "metricas" → números de cada post publicado, salvos em metricas/ (só lê)
 #   · toda segunda de manhã → renova o token de 60 dias antes de ele vencer e tira as métricas da semana
+#     (v12.5: na segunda nada vai ao Telegram se tudo der certo; só os avisos de token/permissão com problema)
 on:
   workflow_dispatch:
     inputs:

@@ -1009,10 +1009,23 @@ async function principal() {
     }
   }
   const min = Math.round((Date.now() - CONTA.inicio) / 60000);
-  await telegram('🐍 Jararaca ' + hoje() + ' — resumo: ' + entregues + ' pauta(s) entregue(s) de ' + checadas + ' checada(s).'
-    + '\n⏱ ' + min + ' min · Tavily: ~' + CONTA.tavily + ' créditos · Gemini: ' + CONTA.gemini + ' chamadas'
-    + (barradas.length ? '\n\n❌ Não entregues (• barrada na checagem · ⚠️ erro técnico):\n' + barradas.join('\n') : ''));
+  log('resumo: ' + entregues + ' entregue(s) de ' + checadas + ' checada(s) · ' + min + ' min'
+    + (barradas.length ? '\n' + barradas.join('\n') : ''));
+  // v12.5 (pedido do dono): o resumo diário saiu do Telegram. Só chega aviso quando algo deu errado.
+  const aviso = avisoDoDia(hoje(), entregues, barradas);
+  if (aviso) await telegram(aviso);
   log('pronto.', JSON.stringify(CONTA));
+}
+
+// aviso do fim da rodada (puro): erro técnico (IA/busca fora do ar) ou nenhuma pauta entregue. Dia normal: null.
+// As linhas de "barradas" começam com "⚠️ " quando foi erro técnico e com "• " quando a checagem barrou.
+function avisoDoDia(data, entregues, barradas) {
+  const todas = barradas || [];
+  const erros = todas.filter(b => b.startsWith('⚠️'));
+  if (!erros.length && entregues > 0) return null;
+  if (entregues) return '⚠️ Jararaca ' + data + ': ' + entregues + ' pauta(s) entregue(s), mas ' + erros.length + ' candidata(s) com erro técnico:\n' + erros.join('\n');
+  return '⚠️ Jararaca ' + data + ': nenhuma pauta entregue hoje.'
+    + (todas.length ? '\nNão entregues (• barrada na checagem · ⚠️ erro técnico):\n' + todas.join('\n') : '');
 }
 
 if (require.main === module) {
@@ -1022,7 +1035,7 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { emPortugues, principal, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
+module.exports = { emPortugues, principal, avisoDoDia, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
   reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero,
   // usados pela pauta sob encomenda (robo/encomenda.js)
   produzir, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,
