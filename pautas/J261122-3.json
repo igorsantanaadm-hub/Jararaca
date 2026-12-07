@@ -1,6 +1,6 @@
 {
   "id": "J261122-3",
-  "status": "aprovado",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-11-23T01:28:31.089Z",
   "formato": "reel_narrado",
@@ -157,6 +157,10 @@
     {
       "ts": "2026-11-23T01:31:55.173Z",
       "acao": "vídeo gerado (36 s, 6 telas, 11.1 MB)"
+    },
+    {
+      "ts": "2026-12-07T13:59:31.000Z",
+      "acao": "descartado (limpeza em lote pedida pelo dono em 07/12)"
     }
   ],
   "especial": "explica",

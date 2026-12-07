@@ -1,6 +1,6 @@
 {
   "id": "J261128-3",
-  "status": "aprovado_com_alertas",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-11-28T23:42:24.311Z",
   "formato": "youtube_longo",
@@ -447,6 +447,10 @@
     {
       "ts": "2026-11-28T23:50:00.608Z",
       "acao": "falha ao publicar no YouTube: Invalid post: Video thumbnailUrl is not supported: social networks do not accept custom video thumbnail images, so this value is never sent to the network. Remove thumbnailUrl from the video asset. To pick the video thumbnail, set metadata.thumbnailOffset on the video (offset into the video in milliseconds; supported for Instagram, TikTok, and Pinterest only)."
+    },
+    {
+      "ts": "2026-12-07T13:59:31.000Z",
+      "acao": "descartado (limpeza em lote pedida pelo dono em 07/12)"
     }
   ],
   "especial": "youtube",

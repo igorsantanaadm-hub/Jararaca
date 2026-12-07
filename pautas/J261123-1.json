@@ -1,6 +1,6 @@
 {
   "id": "J261123-1",
-  "status": "aprovado_com_alertas",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-11-23T10:16:48.792Z",
   "formato": "carrossel",
@@ -220,6 +220,10 @@
     {
       "ts": "2026-11-23T11:04:33.965Z",
       "acao": "arte gerada (carrossel, 7 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-07T13:59:31.000Z",
+      "acao": "descartado (limpeza em lote pedida pelo dono em 07/12)"
     }
   ],
   "arte": {

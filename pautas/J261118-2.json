@@ -1,6 +1,6 @@
 {
   "id": "J261118-2",
-  "status": "aprovado_com_alertas",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-11-18T10:06:45.404Z",
   "formato": "imagem",
@@ -220,6 +220,10 @@
     {
       "ts": "2026-11-18T18:55:51.589Z",
       "acao": "arte gerada (numero, 1 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-07T13:59:31.000Z",
+      "acao": "descartado (limpeza em lote pedida pelo dono em 07/12)"
     }
   ],
   "arte": {
