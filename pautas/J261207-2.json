@@ -1,0 +1,245 @@
+{
+  "id": "J261207-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-07T22:48:13.853Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Governo quer cobrar Imposto de Renda no agronegócio",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Governo quer cobrar Imposto de Renda no agronegócio para arrecadar R$ 6 bi",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPSUo0dmI3bzN6NUJTMF81MEdKMl9QUkN6Y2FKRUdJNjBKbDZLZ1NVMEN1MWNxODl6SXIyVWVUanRyQkhfNjd5X2hoOG5LalF6bGZGc3NCZE5CT3BxVTNJZzBJb3V6M2htQUNTbFo2MS1jbkp4Znk1QUdkR0V3aVdJRVlFRGRzTjE5a25tYnlKelo5S0dhWERTS0Rrc3NGaEx6Q2liZU8wTUViVUJG?oc=5",
+      "data": 1796682725000,
+      "veiculo": "CenárioMT",
+      "chave": "governo quer cobrar imposto de renda no agronegocio para arrecadar r 6",
+      "id": 7,
+      "nota": 9,
+      "assunto": "governo quer cobrar IR no agronegocio"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O governo incluiu a renda agrícola no Imposto de Renda mínimo cobrado de altas rendas e estima arrecadar R$ 6 bilhões.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "veiculos": [
+          "O Globo",
+          "Folha",
+          "Agência Brasil",
+          "BBC"
+        ]
+      },
+      {
+        "texto": "A proposta prevê a cobrança de uma alíquota mínima de 10% de Imposto de Renda para produtores rurais com rendimento anual superior a R$ 600 mil.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          4
+        ],
+        "veiculos": [
+          "O Globo",
+          "Folha",
+          "Agência Brasil"
+        ]
+      },
+      {
+        "texto": "A mudança foi inserida pelo relator da matéria na Câmara dos Deputados, o deputado Arthur Lira (PP-AL), eleito em outubro senador.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          5
+        ],
+        "veiculos": [
+          "BBC"
+        ]
+      },
+      {
+        "texto": "O novo pacote de medidas fiscais inclui a cobrança de IOF de títulos incentivados, como LCAs e LCIs.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          6
+        ],
+        "veiculos": [
+          "O Globo",
+          "Folha",
+          "investidor10.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Projeto de lei e medidas de ajuste fiscal apresentadas pelo Ministério da Fazenda em 07/12/2026",
+    "consulta_oficial": "pacote fiscal governo federal imposto de renda agronegócio dezembro 2026",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar tramitação do projeto de lei no Congresso Nacional.",
+    "nao_da_para_afirmar": "Que a medida já foi aprovada pelo Congresso.",
+    "falta": "Texto oficial do projeto de lei enviado ao Congresso.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da pauta está confirmado por múltiplas fontes oficiais e da imprensa.",
+    "ajustes": []
+  },
+  "alertas": [
+    "atribui fato a veículo que não está na checagem: Globo (cite só veículos da lista dos fatos)",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "⚠️ revisar [fato sem apoio] \"segundo o g1 e a Folha\" — sugestão: \"segundo a imprensa\" — O g1 não consta na lista de veículos confirmados para este dado.",
+    "✏️ corrigido [imprecisão] \"A promessa é arrecadar\" → \"A estimativa é arrecadar\" — Os fatos dizem que o governo estima arrecadar, não que é uma promessa.",
+    "🪝 gancho trocado pela opção mais forte — Cria um forte impacto visual e direto contra a taxação da produção.",
+    "⚠️ revisar [intenção atribuída] \"O governo quer meter a mão no campo!\" — sugestão: \"Mais imposto saindo do campo!\" — Atribui intenção oculta ou predatória direta ao governo no texto principal. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "oglobo.globo.com",
+      "titulo": "Governo propõe taxar big techs, elevar imposto de bancos e incluir renda do agro no IR mínimo em pacote fiscal",
+      "url": "https://oglobo.globo.com/economia/noticia/2026/12/07/governo-propoe-taxar-big-techs-elevar-imposto-de-bancos-e-incluir-renda-do-agro-no-ir-minimo-em-pacote-fiscal.ghtml",
+      "data": "Mon, 07 Dec 2026 19:34:31 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "Novo pacote do governo inclui taxação de IOF de LCA e LCI - 07/12/2026 - Economia - Folha",
+      "url": "https://www1.folha.uol.com.br/mercado/2026/12/novo-pacote-de-ajuste-do-governo-inclui-cobranca-de-iof-sobre-titulos-como-lca-e-lci.shtml",
+      "data": "Mon, 07 Dec 2026 15:24:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "sistemafaep.org.br",
+      "titulo": "Pacote de ajuste não pode arrecadar em cima do agro, ...",
+      "url": "https://www.sistemafaep.org.br/pacote-de-ajuste-nao-pode-arrecadar-em-cima-do-agro-afirma-sistema-faep",
+      "data": "Mon, 07 Dec 2026 20:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Pacote fiscal prevê aperto em limite de gastos e tributos a bancos | Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pacote-fiscal-preve-aperto-em-limite-de-gastos-e-tributos-bancos",
+      "data": "Mon, 07 Dec 2026 19:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "bbc.com",
+      "titulo": "Pacote de ajuste fiscal de Lula: produtores rurais ricos, bancos e Big Techs vão pagar mais impostos; entenda as medidas - BBC News Brasil",
+      "url": "https://www.bbc.com/portuguese/articles/cm0l3ey62408o.amp",
+      "data": "Mon, 07 Dec 2026 00:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "investidor10.com.br",
+      "titulo": "Governo vai cobrar IOF de LCI e LCA e quer arrecadar R$ 16,9 bi até 2030 - Investidor10",
+      "url": "https://investidor10.com.br/amp/noticias/governo-vai-cobrar-iof-de-lci-e-lca-e-quer-arrecadar-r-16-9-bi-ate-2030-124330",
+      "data": "",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Governo quer cobrar Imposto de Renda no agronegócio",
+    "cartao_aconteceu": "O governo incluiu a renda agrícola no Imposto de Renda mínimo de 10% para produtores rurais com rendimento anual superior a R$ 600 mil, estimando arrecadar R$ 6 bilhões.",
+    "cartao_debate": "Quem paga a conta quando o governo decide arrecadar mais?",
+    "cartao_lado": "O Estado obtém renda pela coerção, não pela troca voluntária, criando mais impostos para gastar.",
+    "linha": "minarquista",
+    "linha_motivo": "Foca na resistência à expansão da máquina estatal sobre a produção.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária, dividindo a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o impacto imediato nos preços dos alimentos versus a expansão do poder do Estado.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios pagos por quem trabalha.",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Alvo nas costas de quem produz!",
+    "ganchos_alternativos": [
+      "Mais imposto no campo!",
+      "A fome do Estado por dinheiro!"
+    ],
+    "legenda": "O governo quer meter a mão no campo! A nova proposta cobra imposto de renda de 10% para produtores rurais que ganham acima de R$ 600 mil por ano, segundo O Globo e a Folha. A estimativa é arrecadar R$ 6 bilhões, além de mexer no IOF de títulos como LCAs e LCIs. A caneta do burocrata decide quanto você pode produzir, mas a conta nunca fecha para eles.",
+    "cta": "Manda pro amigo que acha que o imposto não vai chegar no prato dele.",
+    "story": "Você acha que imposto no campo afeta o preço da sua comida?",
+    "enquete": [
+      "Com certeza",
+      "Óbvio que sim"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Tudo alinhado com os fatos checados e o manual jararaca.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "Mais imposto no campo. O governo quer arrecadar mais seis bilhões de reais.",
+        "tela": "R$ 6 BILHÕES",
+        "visual": "Gráfico grande em amarelo sobre fundo preto com números subindo.",
+        "destaques": [
+          "IMPOSTO",
+          "R$ 6 BILHÕES"
+        ],
+        "busca": "tractor in farm field"
+      },
+      {
+        "tempo": "00:04",
+        "fala": "Quem fatura mais de seiscentos mil reais por ano vai pagar dez por cento de imposto de renda.",
+        "tela": "R$ 600 MIL",
+        "visual": "Calculadora na tela com mãos cortando notas.",
+        "destaques": [
+          "R$ 600 MIL",
+          "10%"
+        ],
+        "busca": "tax forms calculator"
+      },
+      {
+        "tempo": "00:08",
+        "fala": "Até títulos incentivados como as LCAs vão sofrer cobrança de IOF.",
+        "tela": "IOF NAS LCAS",
+        "visual": "Gráfico de barras caindo rapidamente.",
+        "destaques": [
+          "TÍTULOS",
+          "IOF"
+        ],
+        "busca": "bank notes counting"
+      },
+      {
+        "tempo": "00:12",
+        "fala": "A máquina estatal não produz um grão, mas quer o lucro de quem trabalha.",
+        "tela": "LUCRO DO ESTADO",
+        "visual": "Burocratas assinando papéis em escritório vazio.",
+        "destaques": [
+          "NÃO PRODUZ",
+          "QUER O LUCRO"
+        ],
+        "busca": "empty government desk"
+      }
+    ],
+    "manchete": "Governo quer cobrar Imposto de Renda no agronegócio",
+    "nota_visual": "Texto em amarelo sobre fundo preto com número gigante: R$ 6 bilhões.",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      779,
+      780
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-07T22:48:13.853Z",
+      "acao": "criado"
+    }
+  ]
+}

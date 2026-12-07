@@ -1,0 +1,204 @@
+{
+  "id": "J261207-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-07T22:46:47.124Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Governo confirma imposto de 5% sobre LCI e LCA",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Governo confirma imposto de 5% sobre LCI, LCA e outros títulos isentos",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPbGNSMzR2TlRsdXdMV05aLVhsalNuYk5pUDFsMWJsZ1Blcy1USFF6eWFrbVkyYUFka3FPR0hFZlh2VVlSUlV3czEzLW9CMGlES0pVdHFyUy1vMnQwb3RIX0hjT3FhMU9nbEJVN2p4emlZRDBQaDdPT2JVWFBOejJPQ2YxODhzbDBQZXNqQXNfRVJ6eGpoQ1drYmdRcVZiZjh5anNhYkZVUzZHRE1NT09NczRxU1QzQ285MHpMQ0Nqc09va2kzMHc?oc=5",
+      "data": 1796682854000,
+      "veiculo": "Jornal Extra Alagoas",
+      "chave": "governo confirma imposto de 5 sobre lci lca e outros titulos isentos",
+      "id": 5,
+      "nota": 9,
+      "assunto": "governo confirma imposto sobre LCI e LCA"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O governo federal planeja editar um decreto presidencial para cobrar IOF equivalente a 5% de Imposto de Renda sobre títulos incentivados como LCI e LCA [1][2][3].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "InfoMoney",
+          "moneytimes.com.br"
+        ]
+      },
+      {
+        "texto": "A cobrança do IOF sobre os títulos isentos abrangerá o fluxo de novas aplicações e não atingirá o estoque [1][3].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "O anúncio foi feito pela equipe econômica durante a apresentação de um novo pacote fiscal em 7 de dezembro de 2026 [1][2][3].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "InfoMoney",
+          "moneytimes.com.br"
+        ]
+      },
+      {
+        "texto": "A medida visa corrigir uma distorção regulatória no mercado e na gestão da dívida pública, segundo ministros [1][2][3].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "InfoMoney",
+          "moneytimes.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "Decreto presidencial em preparação para disciplinar a cobrança de IOF sobre títulos incentivados",
+    "consulta_oficial": "decreto presidencial IOF LCI LCA debêntures incentivadas",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar a publicação efetiva do decreto presidencial no Diário Oficial da União.",
+    "nao_da_para_afirmar": "Que o imposto já está em vigor ou que a alíquota cobrada será de 5% de imposto fixo em vez de um equivalente a 5% de IR.",
+    "falta": "Texto oficial do decreto publicado no Diário Oficial da União.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre o anúncio da taxação de LCI e LCA via decreto de IOF equivalente a 5% de IR está confirmado por múltiplas fontes primárias de cobertura jornalística da coletiva oficial do governo.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — Curto, direto e gera impacto imediato sobre a taxação da poupança."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "g1.globo.com",
+      "titulo": "Pacote do governo prevê decreto presidencial para taxar títulos como LCI e LCA com IOF | G1",
+      "url": "https://g1.globo.com/economia/noticia/2026/12/07/pacote-do-governo-preve-decreto-presidencial-para-taxar-titulos-como-lci-e-lca-com-iof.ghtml",
+      "data": "Mon, 07 Dec 2026 19:09:42 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "moneytimes.com.br",
+      "titulo": "Governo quer tributar LCI, LCA e demais títulos incentivados com IOF equivalente a 5% de IR – Money Times",
+      "url": "https://www.moneytimes.com.br/governo-quer-tributar-lci-lca-e-demais-titulos-incentivados-com-iof-equivalente-a-5-de-ir-jcav",
+      "data": "Mon, 07 Dec 2026 19:46:06 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "infomoney.com.br",
+      "titulo": "Governo confirma IOF sobre títulos isentos de Imposto de Renda, como LCI e LCA",
+      "url": "https://www.infomoney.com.br/onde-investir/governo-confirma-iof-sobre-titulos-isentos-de-imposto-de-renda-como-lci-e-lca",
+      "data": "Mon, 07 Dec 2026 19:18:55 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "Novo pacote do governo inclui taxação de IOF de LCA e LCI - 07/12/2026 - Economia - Folha",
+      "url": "https://www1.folha.uol.com.br/mercado/2026/12/novo-pacote-de-ajuste-do-governo-inclui-cobranca-de-iof-sobre-titulos-como-lca-e-lci.shtml",
+      "data": "Mon, 07 Dec 2026 15:24:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Governo confirma IOF de 5% sobre LCI e LCA",
+    "cartao_aconteceu": "O governo federal anunciou em 7 de dezembro de 2026 um pacote fiscal que prevê um decreto para cobrar IOF equivalente a 5% sobre títulos incentivados como LCI e LCA.",
+    "cartao_debate": "O governo pode taxar o que antes prometeu isentar para cobrir rombo fiscal?",
+    "cartao_lado": "A promessa de isenção vira taxa por decreto enquanto o Estado busca novas formas de confiscar a renda de quem poupa.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Evidencia a quebra de promessa fiscal e o avanço do Estado sobre a poupança privada.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária.",
+    "divergencia": "Liberais divergem sobre o impacto imediato na dívida pública versus o desestímulo total à poupança.",
+    "contra": "O governo devolve em serviços e corrige uma distorção de mercado.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Poupou? O Estado leva.",
+    "ganchos_alternativos": [
+      "Prometeu isenção? Toma IOF.",
+      "A isenção durou até o governo precisar de mais."
+    ],
+    "legenda": "O governo anunciou um decreto para cobrar IOF equivalente a 5% de Imposto de Renda sobre títulos isentos como LCI e LCA, segundo o g1 e o InfoMoney. A medida faz parte do pacote fiscal apresentado pela equipe econômica. Prometeram estímulo à poupança, mas entregaram mais uma mordida na renda de quem tenta guardar dinheiro. O dinheiro tá curto porque o governo não sabe gastar menos.",
+    "cta": "Manda pro amigo que guarda dinheiro em LCI e LCA.",
+    "story": "Você confia nas isenções fiscais do governo?",
+    "enquete": [
+      "Claro que não",
+      "Já estou acostumado"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post estruturado conforme as regras, fatos checados e tom adequado.",
+    "slides": [
+      {
+        "titulo": "Promessa de isenção",
+        "texto": "Você investe em LCI e LCA acreditando na promessa de que o rendimento é isento de impostos.",
+        "visual": "Ícone de cofrinho com fundo preto e tarja amarela."
+      },
+      {
+        "titulo": "Pacote fiscal",
+        "texto": "Segundo o g1 e o InfoMoney, a equipe econômica anunciou um decreto para cobrar IOF equivalente a 5% sobre esses títulos.",
+        "visual": "Gráfico em barras mostrando o anúncio do pacote fiscal."
+      },
+      {
+        "titulo": "Correção de distorção?",
+        "texto": "Ministros dizem que a medida corrige uma distorção na gestão da dívida pública. Para quem poupa, é só mais imposto.",
+        "visual": "Texto em destaque com balança desregulada."
+      },
+      {
+        "titulo": "O ciclo do Estado",
+        "texto": "O governo gasta mais do que arrecada, cria novas cobranças por decreto e a conta sobra para o seu bolso.",
+        "visual": "Silhueta de celular com notificação de imposto."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      777,
+      778
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-07T22:46:47.124Z",
+      "acao": "criado"
+    }
+  ]
+}
