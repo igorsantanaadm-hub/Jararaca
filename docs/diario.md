@@ -309,3 +309,4 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Precisa: o X @jararacacorp conectado no Buffer do Jararaca (plano grátis = 3 canais: TikTok, YouTube e X). Sem isso, o robô avisa "nenhum canal twitter conectado no Buffer" e segue nas outras redes.
 - Shorts: nada a mudar. O Reel já vai como Short no YouTube pelo Buffer (com a categoria 25 desde 05/12); post só de imagem não vai ao YouTube, porque ele só aceita vídeo.
 - A coleta das 22h21 (`metricas-diarias.js`) já lê qualquer rede do Buffer: o X entra sozinho em `dados/metricas.jsonl` como rede `twitter`.
+- Trava no `buffer.js`: canal do Buffer com nome de outro perfil (fafito, sabia, giro, varzeiro, e você) nunca recebe post do Jararaca, para o caso de a mesma conta do Buffer ter canais de outro robô.

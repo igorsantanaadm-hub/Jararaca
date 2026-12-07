@@ -120,7 +120,9 @@ async function publicarNasRedes(k, urls, permalink, cfg, video) {
   if (!redes.length || !temBuffer()) return [];
   let lista;
   try { lista = await canais(); } catch (e) { return [{ servico: 'buffer', nome: 'Buffer', erro: e.message }]; }
-  const alvo = lista.filter(c => redes.includes(c.service));
+  // trava (07/12): se a mesma conta do Buffer tiver canais de outro perfil (ex.: Fafito), eles nunca recebem post do Jararaca
+  const deOutroPerfil = c => /fafito|sabia|giro|varzeiro|e ?voc/i.test((c.name || '') + ' ' + (c.displayName || ''));
+  const alvo = lista.filter(c => redes.includes(c.service) && !deOutroPerfil(c));
   const res = [];
   for (const s of redes.filter(s => !alvo.some(c => c.service === s))) res.push({ servico: s, nome: s, erro: 'nenhum canal ' + s + ' conectado no Buffer' });
   for (const c of alvo) {
