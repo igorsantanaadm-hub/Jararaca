@@ -38,6 +38,7 @@ Todo dia às 7h (horário de Brasília) o robô faz isto:
 
 - **Agenda pelo Telegram:** `/agenda` lista os posts agendados (e os aprovados sem horário) com botões 🔁 Trocar horário · 📤 Publicar agora · ✖️ Tirar da agenda · 🗑 Descartar. `/ajuda` mostra os comandos e os botões.
 - **Avisos:** o Telegram só recebe mensagem quando algo falha (rede que recusou o post, rodada do dia com erro técnico ou sem nenhuma pauta, token do Instagram). Post que saiu certo, resumo diário das 6h08 e relatório de métricas da segunda não chegam mais (as métricas continuam gravadas em `metricas/` e `dados/`).
+- **Foto de fundo:** vem de bancos grátis na ordem de `fotos_bancos` no `config.yml` (foto da própria matéria da Agência Brasil/Senado/Câmara, Wikimedia, Openverse, Pixabay), preferindo prédios e plenários; a IA confere se a foto bate com a pauta. Crédito automático no rodapé e, quando a licença pede, na legenda.
 - **Rodar na hora:** aba **Actions** → **Jararaca Diário** → **Run workflow**.
 - **Pauta sob encomenda:** no Telegram, `/pauta <notícia ou assunto>` (pode colar o link; se quiser, diga o formato: carrossel, reel ou imagem). O robô faz UMA pauta com as mesmas regras de checagem e manda com os botões em 5 a 10 min; se não passar, explica o motivo. Também roda em **Actions → Pauta sob encomenda → Run workflow**.
 - **O robô não roda mais sozinho quando você publica uma alteração.** Só no horário ou pelo botão acima (assim não gasta créditos nem queima pautas à toa).

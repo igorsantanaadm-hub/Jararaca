@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-07 — Foto de fundo de vários bancos grátis, com conferência da IA (v12.6)
+- Pedido do Igor, adaptado do giro60 (`robo/fotos.js`). `robo/foto.js` procura na ordem de `fotos_bancos`: foto da própria matéria (Agência Brasil, Senado, Câmara; só com crédito da agência, nunca Reuters/AFP/AP/Getty/EFE/Divulgação/Reprodução), Wikimedia Commons, Openverse (licenças de `fotos_licencas`, padrão cc0/pdm/by/by-sa; **BY-SA ainda a decidir**) e Pixabay por último. Testado ao vivo: STF, Senado e Petrobras acharam a fachada/plenário na Wikimedia.
+- Regra do Jararaca: busca LUGARES e INSTITUIÇÕES da pauta primeiro (STF, plenários, Planalto, Esplanada, estatais). Pessoa identificável só como manda `fotos_pessoas` (padrão `so_quando_sobre_ela`: o nome tem de estar na pauta, e nunca depois de 🌶️ Mais ácido). Barra pelo título/tags e pela IA.
+- A IA (Gemini que enxerga, 1 tentativa, até `fotos_conferencias_max: 4` por arte) compara a foto com a pauta e o fato principal (`SYS_CONFERE_FOTO`). Se ela cair, segue sem conferir, mas a foto da matéria (quase sempre de gente) não entra sem olhar.
+- Crédito com autor e licença no rodapé; na legenda (📷) quando a licença pede (agência, CC BY, CC BY-SA) e cabe nos 2.200 caracteres. Os vídeos de fundo do Reel seguem só do Pixabay (`fundo.js`, conferidos pelo revisor).
+
 ## 2026-12-07 — O dono só aprova, o robô agenda (v12.5)
 - Pedido do Igor. Especiais (Explica, Quanto custa?, Bote) reservam as **21h** do dia de publicar (`horario_especiais: 21`; nunca no mesmo dia em que chegam); notícias seguem 12h/19h. Dia de especial = 3 posts. O vídeo longo do YouTube continua fora da reserva.
 - Nenhum horário é gravado a menos de 1 h de outro post (reserva, `dt`, botões antigos, horário escrito, trocar): ocupado → diz qual pauta ocupa e oferece 6 livres. Agendar/trocar/tirar não exige mais arte pronta (publicar exige). 🗑 Descartar em pauta aprovada pede confirmação (`dx`/`dv`) e tira da agenda; arte pronta e ✅ Aprovar trazem 🔁 · 📤 · ✖️ · 🗑. Não há Buffer agendado a cancelar: o Buffer só recebe o post na hora de publicar (`shareNow`).
