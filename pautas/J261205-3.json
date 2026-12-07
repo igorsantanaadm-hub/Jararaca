@@ -715,6 +715,10 @@
     {
       "ts": "2026-12-07T11:12:30.028Z",
       "acao": "vídeo longo gerado (301 s, 31 MB)"
+    },
+    {
+      "ts": "2026-12-07T11:16:15.279Z",
+      "acao": "agendado para 2026-12-07T22:00:00.000Z"
     }
   ],
   "especial": "youtube",
@@ -764,5 +768,6 @@
       "fonte": "composta por código, sem amostras de terceiros"
     },
     "gerada": "2026-12-07T11:12:30.028Z"
-  }
+  },
+  "agendado": "2026-12-07T22:00:00.000Z"
 }
