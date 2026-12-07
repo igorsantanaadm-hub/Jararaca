@@ -298,7 +298,10 @@ async function gerarReelDinamico(pauta, raiz, opcoes) {
     + '[mus][vozB]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=400[musd];'
     + '[' + iFx + ':a]aresample=44100,aformat=channel_layouts=stereo,volume=0.55[fx];'
     + '[vozA][musd][fx]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a];'
-    + "[0:v]drawbox=x=0:y=0:w='max(1,iw*t/" + totalSeg.toFixed(3) + ")':h=" + (H ? 6 : 12) + ":color=0xFEC901:t=fill[v]";
+    // barra de progresso: faixa amarela que entra pela esquerda ao longo do vídeo. Não usar drawbox: lá "t" é a
+    // ESPESSURA (com t=fill vira um número enorme) e o FFmpeg estático de 02/12 recusa o valor — derrubou o vídeo longo.
+    + 'color=c=0xFEC901:s=' + L + 'x' + (H ? 6 : 12) + ':r=' + FPS + ':d=' + totalSeg.toFixed(3) + '[barra];'
+    + "[0:v][barra]overlay=x='-w+w*t/" + totalSeg.toFixed(3) + "':y=0:eof_action=pass[v]";
   const saidaMp4 = path.join(dir, 'reel.mp4');
   ff(['-i', soVideo].concat(entradas, ['-stream_loop', '-1', '-i', trilha, '-i', path.join(dir, 'efeitos.wav'), '-filter_complex', filtro,
     // teto de 5 Mbps: fundo de vídeo granulado estoura o tamanho (o Instagram recomenda ~5 Mbps e recomprime de todo jeito)

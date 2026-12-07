@@ -12,6 +12,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Criado o segredo FB_TOKEN com o token da Página do Jararaca (não vence). IG_TOKEN ficou como estava.
 - Conferido: workflow "Jararaca Instagram" → teste mostrou Instagram @jararacacorp e Facebook "Jararaca Corporation" conectados.
 
+## 2026-12-07 — Vídeo longo do YouTube voltou a falhar (J261205-3)
+- 7 tentativas no render remoto, todas no `drawbox` da barra de progresso do `reel2.js` ("Position, size or thickness out of range").
+- Causa: no `drawbox`, `t` é a ESPESSURA (com `t=fill` vira um número enorme), não o tempo: a barra nunca andou, era uma faixa fixa. O FFmpeg estático de 02/12 passou a recusar o valor; o `max(1,…)` de 05/12 não resolvia. Só o vídeo longo usa o reel2, por isso os Reels seguiram normais.
+- Agora a barra é uma faixa `color` deslizando por `overlay` (lá `t` é tempo): ela anda de verdade. Não testado com FFmpeg local; para refazer, ✅ Aprovar de novo a J261205-3 no Telegram.
+
 ## 2026-12-04 — Roteiro do Igor (/pauta roteiro)
 - `/pauta roteiro <reel|carrossel|imagem|youtube>: texto` vira post com o texto EXATO (`robo/roteiro.js`). Linha em branco separa blocos/slides; no youtube, `# Título` abre capítulo. Sem formato = Reel.
 - Decisões do Igor: confia no roteiro (sem pesquisa nem checagem), não mexe no texto, faz o formato pedido. A IA só preenche telas, destaques, vídeo de fundo, visuais, legenda, story e o cartão; as travas só avisam.
