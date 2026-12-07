@@ -64,6 +64,7 @@ uma rodada *Jararaca Cliques* com o evento `repository_dispatch`. A resposta do 
 ## Atualizar o Worker (quando o worker.js mudar)
 Na pasta `cloudflare`: `npx wrangler deploy`. Os segredos e o webhook continuam os mesmos (não precisa abrir o /instalar).
 Ex.: 03/12/2026, o Worker passou a guardar o comando `/pauta` (pauta sob encomenda); sem o deploy, o `/pauta` no Telegram é ignorado.
+Ex.: v12.5 (12/2026), o Worker passou a guardar também `/agenda` e `/ajuda`; sem o deploy, esses dois comandos são ignorados.
 
 ## Trocar o token do Telegram depois
 

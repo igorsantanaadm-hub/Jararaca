@@ -30,7 +30,7 @@ Entre o clique e a ação passam no máximo 30 minutos: o robô acorda de meia e
 
 ## O que nunca muda
 
-1. **Nada vai ao ar sem clique do dono.** Nenhuma exceção, nem em agendamento.
+1. **Nada vai ao ar sem a aprovação do dono.** O ✅ Aprovar autoriza o post e já reserva o horário (v12.2); antes de ir ao ar dá para trocar, tirar da agenda ou descartar.
 2. **Custo zero** enquanto não houver receita. Nenhum serviço que peça cartão.
 3. **Todo fato tem fonte.** Sem prova, não vira post.
 4. **Nunca imputar crime sem condenação.** Ataca-se o ato, a fala e o privilégio — nunca a família

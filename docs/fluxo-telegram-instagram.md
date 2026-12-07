@@ -9,7 +9,7 @@ Para as outras redes (Buffer), o Reel e o checklist de canal novo, veja `docs/in
 Um robô no GitHub escreve o post e manda para o Telegram com botões. O dono aprova pelo celular.
 Cada clique chega na hora a um Worker da Cloudflare, que acorda o robô no GitHub. O robô gera a arte,
 publica no Instagram e no Facebook, ou agenda, e um despertador no Worker publica no minuto marcado.
-**Nada vai ao ar sem um clique do dono.**
+**Nada vai ao ar sem a aprovação do dono** — desde a v12.2 o ✅ Aprovar é a autorização: o robô reserva o horário sozinho e publica nele, e o dono pode trocar, publicar na hora, tirar da agenda ou descartar antes.
 
 ## As peças
 
@@ -47,8 +47,12 @@ O "banco de dados" é o próprio repositório: cada pauta é um arquivo `pautas/
 - Pauta nova: ✅ Aprovar · ✏️ Ajustar · 🗑 Descartar.
 - ✏️ Ajustar abre um submenu: mais curto, mais ácido, outro formato, escrever instrução, trocar gancho e foto de fundo.
   A IA reescreve só o texto; fatos e fontes não mudam.
-- Ao aprovar, o robô gera a arte e manda as imagens com a **legenda exata** e os botões 📤 Publicar agora · 🕗 Agendar.
-- 🕗 Agendar oferece 12h, 19h, amanhã 8h ou ⌨️ Outro dia/horário.
+- Ao aprovar, o robô **reserva o próximo horário livre** (notícias: 12h/19h, `horarios_agenda`; especiais Explica/Quanto custa?/Bote: 21h do dia de publicar, `horario_especiais`; vídeo longo do YouTube e Reel com trecho real ficam sem horário) e responde com 🔁 Trocar horário · 📤 Publicar agora · ✖️ Tirar da agenda · 🗑 Descartar.
+- Quando a arte/vídeo fica pronto, chega com "vai ao ar <dia hora>", a **legenda exata** e os botões 🔁 Trocar horário · 📤 Publicar agora · ✖️ Tirar da agenda · 🗑 Descartar · ✏️ Ajustar. Ajuste que refaz a arte manda a arte nova com os mesmos botões e o mesmo horário.
+- 🔁 Trocar horário oferece os 6 próximos horários livres (botões `dt|ID|AAMMDDHH`) ou ⌨️ Outro dia/horário. Vale também para aprovada sem horário e antes de a arte ficar pronta.
+- **Conflito:** nenhum horário é gravado a menos de 1 h de outro post (reserva automática, botões, horário escrito). Se estiver ocupado, o robô diz qual pauta ocupa e oferece os livres.
+- 🗑 Descartar em pauta aprovada pede confirmação (✅ Sim, descartar / ↩️ Voltar) e tira da agenda (avisa o Worker).
+- `/agenda` lista os agendados e as aprovadas sem horário, com botões por post (até 8 por mensagem; passou disso, divide). `/ajuda` explica tudo. O Worker só guarda mensagens soltas que sejam `/pauta`, `/agenda` ou `/ajuda`.
 - Textos escritos (instrução livre, horário) usam `force_reply`: o robô manda "Responda ESTA mensagem…" com o ID no
   texto, e a resposta do dono traz `reply_to_message`, que diz a qual pauta ela se refere.
 - O horário livre aceita "19h30", "amanhã 8h", "sex 18h", "22/11 9h" e "01/12/2026 09:05", no fuso de Brasília
@@ -62,7 +66,7 @@ O "banco de dados" é o próprio repositório: cada pauta é um arquivo `pautas/
 3. Grava `publicando` na pauta, cria o container na Meta (imagem única, ou um filho por página mais o
    `CAROUSEL`), espera `status_code = FINISHED` e chama `media_publish`.
 4. Se ativado, publica também na Página do Facebook. Uma falha no Facebook nunca desfaz o Instagram.
-5. Marca `status: publicado`, guarda o link e manda "🚀 no ar" no Telegram.
+5. Marca `status: publicado` e guarda o link. Desde a v12.5 **não há mensagem quando tudo dá certo**: só um "⚠️" dizendo quais redes falharam (Facebook, TikTok/YouTube/X pelo Buffer). O 📲 story continua chegando para publicar.
 
 Token da Meta: o caminho que funciona é o **token de Página**, tirado de `me/accounts` com um token de usuário
 estendido. Ele não expira e publica nas duas redes. O Instagram só aceita **JPEG** por **URL pública**.

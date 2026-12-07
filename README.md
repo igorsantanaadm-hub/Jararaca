@@ -10,7 +10,7 @@ Todo dia às 7h (horário de Brasília) o robô faz isto:
 6. Passa pelo revisor e pelas travas; corrige e revisa de novo, se precisar.
 7. Manda tudo para o Telegram, com o parecer.
 
-**Nada é publicado automaticamente.** Tudo passa por aprovação humana.
+**Nada vai ao ar sem a aprovação do dono:** o clique em ✅ Aprovar é a autorização. Desde a v12.2 o robô reserva sozinho o próximo horário livre e publica nele (notícias às 12h/19h, especiais às 21h do dia de publicar; dois posts nunca ficam a menos de 1 h um do outro). Antes de ir ao ar dá para trocar o horário, publicar na hora, tirar da agenda ou descartar.
 
 ## Arquivos
 
@@ -36,6 +36,8 @@ Todo dia às 7h (horário de Brasília) o robô faz isto:
 
 - **Especiais da semana** (workflow *Jararaca Especiais*, chegam na véspera às 20h): domingo *Explica em 30 s*, terça *Quanto custa?*, quinta *O Bote da Semana*. Usam só fatos já checados das pautas da semana; aprovação igual às outras.
 
+- **Agenda pelo Telegram:** `/agenda` lista os posts agendados (e os aprovados sem horário) com botões 🔁 Trocar horário · 📤 Publicar agora · ✖️ Tirar da agenda · 🗑 Descartar. `/ajuda` mostra os comandos e os botões.
+- **Avisos:** o Telegram só recebe mensagem quando algo falha (rede que recusou o post, rodada do dia com erro técnico ou sem nenhuma pauta, token do Instagram). Post que saiu certo, resumo diário das 6h08 e relatório de métricas da segunda não chegam mais (as métricas continuam gravadas em `metricas/` e `dados/`).
 - **Rodar na hora:** aba **Actions** → **Jararaca Diário** → **Run workflow**.
 - **Pauta sob encomenda:** no Telegram, `/pauta <notícia ou assunto>` (pode colar o link; se quiser, diga o formato: carrossel, reel ou imagem). O robô faz UMA pauta com as mesmas regras de checagem e manda com os botões em 5 a 10 min; se não passar, explica o motivo. Também roda em **Actions → Pauta sob encomenda → Run workflow**.
 - **O robô não roda mais sozinho quando você publica uma alteração.** Só no horário ou pelo botão acima (assim não gasta créditos nem queima pautas à toa).
