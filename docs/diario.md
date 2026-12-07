@@ -303,3 +303,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Facebook: a coleta pedia reações + comentários + compartilhamentos juntos e a Meta recusava tudo (erro #10, falta `pages_read_user_content` para comentários): a linha ficava só com horas_no_ar. Agora cada campo vai à parte e o que faltar vem dos insights por tipo de ação (`post_activity_by_action_type`; reel: `post_video_social_actions` e `post_video_likes_by_reaction_type`), que só precisam de `read_insights`.
 - YouTube: o Buffer recusava TODO Short desde 23/11 ("YouTube posts require a category"). `montarPost` agora manda `categoryId: '25'` (Notícias e política, igual ao vídeo longo). Com isso a coleta pelo Buffer passa a achar os vídeos.
 - Achado sem conserto aqui: desde 02/12 o Facebook não publica ("o token é da Página 1431993116671383, diferente do FB_PAGE_ID"). O Igor precisa conferir qual é a página certa.
+
+## 07/12/2026 — X (Twitter) ligado pelo Buffer
+- Pedido do Igor: `buffer_redes` agora é `[tiktok, youtube, twitter]`. O X (@jararacacorp) recebe o mesmo post no clique do Instagram: carrossel vai com as 4 primeiras imagens e o texto cortado em 280 (gancho + 1ª frase + link do post no Instagram); Reel vai como vídeo.
+- Precisa: o X @jararacacorp conectado no Buffer do Jararaca (plano grátis = 3 canais: TikTok, YouTube e X). Sem isso, o robô avisa "nenhum canal twitter conectado no Buffer" e segue nas outras redes.
+- Shorts: nada a mudar. O Reel já vai como Short no YouTube pelo Buffer (com a categoria 25 desde 05/12); post só de imagem não vai ao YouTube, porque ele só aceita vídeo.
+- A coleta das 22h21 (`metricas-diarias.js`) já lê qualquer rede do Buffer: o X entra sozinho em `dados/metricas.jsonl` como rede `twitter`.
