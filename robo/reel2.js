@@ -250,8 +250,7 @@ async function gerarReelDinamico(pauta, raiz, opcoes) {
   let foto = null;
   if (!fundos.length && !pauta.sem_foto) {
     try {
-      const { escolherTermoFoto, buscarFoto } = require('./foto');
-      foto = await buscarFoto(escolherTermoFoto(pauta));
+      foto = await require('./foto').buscarFotoDaPauta(pauta);   // v12.6: vários bancos + conferência
       if (foto && foto.dataUri) {
         const arq = path.join(dir, 'foto.jpg');
         fs.writeFileSync(arq, Buffer.from(foto.dataUri.split(',')[1], 'base64'));
@@ -314,7 +313,7 @@ async function gerarReelDinamico(pauta, raiz, opcoes) {
   // capítulos (vídeo longo): o 1º corte de cada bloco que abre capítulo → "00:00 Abertura" na descrição
   const capitulos = capitulosDe(roteiro, lista);
   const capa = H ? await desenharCapa(k, fundos, dir) : null;
-  return { arquivo: saidaMp4, segundos: total, trechos: lista.length, capitulos, capa, foto: foto ? { credito: foto.credito, url: foto.url } : null,
+  return { arquivo: saidaMp4, segundos: total, trechos: lista.length, capitulos, capa, foto: foto ? { credito: foto.credito, url: foto.url, livre: foto.livre || '' } : null,
     fundos: fundos.map(f => ({ credito: f.credito, pagina: f.pagina || '' })), estilo: 'dinamico', voz: narr.motor,
     trilha: daBiblioteca ? daBiblioteca.info : { titulo: 'composta pelo robô', licenca: 'própria' } };
 }

@@ -148,4 +148,19 @@ Informe:
 - 'nota': de 0 a 10, com os mesmos critérios da triagem (ato concreto do poder público, tema do manual, bolso do cidadão, alcance nacional). A nota só informa: a pauta segue mesmo com nota baixa.
 LINGUAGEM: ${PROIBIDAS}`;
 
-module.exports = { SYS_TRIAGEM, SYS_REPETIDAS, SYS_PAUTA, SYS_CHECA, SYS_OFICIAL, SYS_CONTEUDO, SYS_REVISOR, SYS_ENCOMENDA };
+// Conferência da foto de fundo (v12.6, 07/12/2026): a IA olha a foto escolhida num banco grátis e compara com a PAUTA.
+// Adaptado do giro60 (CONFERE_IMAGEM), com a regra do Jararaca: lugares e instituições primeiro, pessoa só como manda o pedido.
+const SYS_CONFERE_FOTO = `Você confere a FOTO DE FUNDO de um post de política brasileira (fica em preto e branco e escurecida atrás do texto).
+Vem a PAUTA (título e fato principal), a ORIGEM e os METADADOS da foto, a regra de PESSOAS e a FOTO.
+Pergunta central: quem vê esta foto enquanto lê o post entende a mesma coisa, sem ser enganado? Reprove (aprovada = false) se:
+- mostra outro assunto, outro lugar ou outro país (ex.: Capitólio dos EUA, parlamento europeu, moeda estrangeira, bandeira de
+  outro país numa pauta do Brasil); foto genérica mas coerente (fachada do STF numa decisão do STF, plenário numa votação,
+  Esplanada numa medida do governo, prédio da estatal numa pauta sobre ela, cédulas de real numa pauta de gasto) PODE;
+- desrespeita a regra de PESSOAS do pedido;
+- é chocante (sangue, ferido), constrangedora, sensual ou tem criança em destaque;
+- é mapa, gráfico, tabela, print de tela, montagem com texto, charge ou meme;
+- tem marca d'água, logotipo comercial em destaque, ou símbolo/cores de partido em destaque.
+Estilo, cor, enquadramento e qualidade não são motivo para reprovar (a foto vira fundo escuro).
+Em "problemas", cada motivo em português, curto (ex.: "Capitólio dos EUA em pauta do Senado"). Aprovada = lista vazia.`;
+
+module.exports = { SYS_TRIAGEM, SYS_REPETIDAS, SYS_PAUTA, SYS_CHECA, SYS_OFICIAL, SYS_CONTEUDO, SYS_REVISOR, SYS_ENCOMENDA, SYS_CONFERE_FOTO };

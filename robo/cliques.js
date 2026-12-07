@@ -385,6 +385,8 @@ function proximaVaga(agora = new Date(), lista = agendadasNoDisco(), excetoId = 
 const semCta = p => p.sem_cta != null ? !!p.sem_cta : config().slide_cta === false;
 // Reel narrado vira vídeo; o Reel com trecho real depende de você encaixar o trecho, então não é montado aqui
 const ehVideo = p => p.formato === 'reel_narrado' || p.formato === 'youtube_longo';
+// legenda que vai ao ar: a do texto + o crédito da foto quando a licença pede (agência, CC BY, CC BY-SA) e cabe (v12.6)
+const legendaDoPost = p => require('./foto').legendaComCredito(require('./diario').legendaFinal(p.conteudo || {}), (p.arte || {}).foto);
 const aprovada = p => p.status === 'aprovado' || p.status === 'aprovado_com_alertas';
 const fechada = p => aprovada(p) || p.status === 'descartado' || p.status === 'publicado';
 
@@ -556,8 +558,7 @@ async function publicarPauta(pauta, agendada) {
   try {
     const { hospedarArtes } = require('./hospedar');
     const { publicar, publicarReel, jaNoAr, problemaLegenda } = require('./instagram');
-    const { legendaFinal } = require('./diario');
-    const legenda = legendaFinal(pauta.conteudo || {});
+    const legenda = legendaDoPost(pauta);
     // confere antes de subir as imagens: legenda longa demais só falhava depois do upload
     const ruim = problemaLegenda(legenda);
     // (sem marcar antesDePublicar: se uma tentativa anterior ficou pela metade, a conferência no perfil continua valendo)
@@ -782,9 +783,8 @@ async function arteDaPauta(pauta) {
     pauta.historico.push({ ts: new Date().toISOString(), acao: 'arte gerada (' + variante + ', ' + arquivos.length + ' imagem(ns))' });
     salvarPauta(pauta);
     await tgFotos(pauta.id + ' · arte pronta (' + variante + ') — ' + quandoVai(pauta), arquivos);
-    const { legendaFinal } = require('./diario');
     await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), reply_markup: PRONTA(pauta.id, pauta.agendado, undefined, undefined, horasDaPauta(pauta)),
-      link_preview_options: { is_disabled: true }, text: textoPronta(pauta.id, legendaFinal(pauta.conteudo || {}), pauta.agendado) });
+      link_preview_options: { is_disabled: true }, text: textoPronta(pauta.id, legendaDoPost(pauta), pauta.agendado) });
   } catch (e) {
     log('arte falhou: ' + e.message);
     pauta.falhas_arte = (pauta.falhas_arte || 0) + 1;
@@ -850,9 +850,8 @@ async function videoDaPauta(pauta) {
     form.append('video', new Blob([fs.readFileSync(destino)], { type: 'video/mp4' }), 'reel.mp4');
     await tgForm('sendVideo', form);
   } else await tg('sendMessage', { chat_id: dono, text: legenda + '\n⚠️ o vídeo tem ' + mb.toFixed(0) + ' MB, grande demais para o Telegram mostrar.' });
-  const { legendaFinal } = require('./diario');
   await tg('sendMessage', { chat_id: dono, reply_markup: PRONTA(pauta.id, pauta.agendado, undefined, undefined, horasDaPauta(pauta)), link_preview_options: { is_disabled: true },
-    text: textoPronta(pauta.id, legendaFinal(pauta.conteudo || {}), pauta.agendado) });
+    text: textoPronta(pauta.id, legendaDoPost(pauta), pauta.agendado) });
 }
 
 // manda 1 foto (sendPhoto) ou várias (sendMediaGroup, até 10 por grupo)

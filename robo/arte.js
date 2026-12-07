@@ -279,13 +279,13 @@ async function renderizar(paginas, dirSaida) {
 async function gerarArte(pauta, raiz, varianteForcada) {
   let foto = null;
   if (!pauta.sem_foto) {
-    const { escolherTermoFoto, buscarFoto } = require('./foto');
-    foto = await buscarFoto(escolherTermoFoto(pauta));
+    // v12.6: agências públicas, Wikimedia, Openverse e Pixabay (ordem no config.yml), com conferência da IA
+    try { foto = await require('./foto').buscarFotoDaPauta(pauta); } catch (e) { console.log('arte sem foto de fundo:', e.message); }
   }
   const { variante, paginas } = montarArtes(pauta, varianteForcada, foto);
   const dir = path.join(raiz, 'pautas', pauta.id + '-arte');
   const arquivos = await renderizar(paginas, dir);
-  return { variante, arquivos, foto: foto ? { credito: foto.credito, url: foto.url } : null };
+  return { variante, arquivos, foto: foto ? { credito: foto.credito, url: foto.url, banco: foto.banco || '', licenca: foto.licenca || '', livre: foto.livre || '', conferida: !!foto.conferida } : null };
 }
 
 module.exports = { comCtaFixo, escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor, montarStory, capaDoPost, gerarStory, abrirChrome };

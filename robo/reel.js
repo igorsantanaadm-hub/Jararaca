@@ -101,8 +101,7 @@ async function gerarReel(pauta, raiz, opcoes) {
   let foto = null;
   if (!pauta.sem_foto) {
     try {
-      const { escolherTermoFoto, buscarFoto } = require('./foto');
-      foto = await buscarFoto(escolherTermoFoto(pauta));
+      foto = await require('./foto').buscarFotoDaPauta(pauta);   // v12.6: vários bancos + conferência
     } catch (e) { log('reel sem foto de fundo:', e.message); }
   }
 
@@ -131,7 +130,7 @@ async function gerarReel(pauta, raiz, opcoes) {
   if (total < 3) throw new Error('o Reel saiu curto demais (' + total.toFixed(1) + 's)');
   // o Instagram recusa Reel acima de 15 min; o nosso vive em 20-60s, mas o aviso ajuda a achar erro
   if (total > 90) log('⚠️ reel longo (' + Math.round(total) + 's): o ideal é ficar abaixo de 60s');
-  return { arquivo: saida, segundos: total, trechos: paginas.length, voz: narr.motor, foto: foto ? { credito: foto.credito, url: foto.url } : null,
+  return { arquivo: saida, segundos: total, trechos: paginas.length, voz: narr.motor, foto: foto ? { credito: foto.credito, url: foto.url, livre: foto.livre || '' } : null,
     imagens: imagens.map(x => path.relative(raiz, x)) };
 }
 

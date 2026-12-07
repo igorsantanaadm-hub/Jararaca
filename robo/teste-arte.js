@@ -360,3 +360,130 @@ console.log('\n' + n + ' testes da Fase 3 passaram.');
   } catch (e) { console.error('❌ revisor com Gemini de mentira:', e.message); process.exitCode = 1; }
   finally { global.fetch = antes; if (chave === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = chave; }
 })();
+
+// ---- v12.6: bancos grátis de foto (agências públicas, Wikimedia, Openverse, Pixabay), licença, pessoas e conferência da IA
+const ft = require('./foto');
+const tf = (nome, f) => { f(); console.log('✅ ' + nome); };
+tf('fotos: lugares e instituições da pauta viram a busca dos bancos livres', () => {
+  const p = base({ pauta: { titulo_curto: 'STF manda soltar condenados', tema_manual: 'Justiça' }, conteudo: { gancho: 'O Supremo de novo' } });
+  assert.strictEqual(ft.lugaresDaPauta(p)[0], 'Supremo Tribunal Federal fachada');
+  assert.ok(/Senado/.test(ft.lugaresDaPauta(base({ pauta: { titulo_curto: 'Senado aprova PEC' }, conteudo: {} }))[0]));
+  assert.ok(/Banco Central/.test(ft.lugaresDaPauta(base({ pauta: { titulo_curto: 'Banco Central sobe juros' }, conteudo: {} })).join('|')));
+  assert.deepStrictEqual(ft.lugaresDaPauta(base({ pauta: { titulo_curto: 'assunto qualquer' }, conteudo: {} })), []);
+  // agências não buscam; livres buscam o lugar (ou o 1º termo do tema); Pixabay, os termos do tema em inglês
+  assert.deepStrictEqual(ft.buscasDoBanco('agencias', p), ['']);
+  assert.deepStrictEqual(ft.buscasDoBanco('wikimedia', p), ['Supremo Tribunal Federal fachada', 'plenário Supremo Tribunal Federal']);
+  assert.ok(/courthouse/.test(ft.buscasDoBanco('pixabay', p)[0]));
+  const semLugar = base({ conteudo: { manchete: 'Auxílio de R$ 6,2 mil', gancho: 'x' } });
+  assert.deepStrictEqual(ft.lugaresDaPauta(semLugar), []);
+  assert.deepStrictEqual(ft.buscasDoBanco('openverse', semLugar), [ft.escolherTermoFoto(semLugar)[0]], 'sem lugar: o 1º termo do tema');
+  assert.deepStrictEqual(ft.ordemBancos({ fotos_bancos: ['Pixabay', 'xx', 'wikimedia'] }), ['pixabay', 'wikimedia']);
+  assert.deepStrictEqual(ft.ordemBancos({}), ['agencias', 'wikimedia', 'openverse', 'pixabay']);
+});
+tf('fotos: licença — NC e ND nunca; BY-SA só se estiver na lista do config', () => {
+  assert.strictEqual(ft.classeLicenca('cc-by-sa-4.0'), 'by-sa');
+  assert.strictEqual(ft.classeLicenca('CC BY 2.0'), 'by');
+  assert.strictEqual(ft.classeLicenca('pd'), 'pdm');
+  assert.strictEqual(ft.classeLicenca('cc0'), 'cc0');
+  assert.strictEqual(ft.classeLicenca('cc-by-nc-2.0'), null);
+  assert.strictEqual(ft.classeLicenca('by-nd'), null);
+  assert.ok(ft.licencaLivre('by-sa', ['cc0', 'pdm', 'by', 'by-sa']) && !ft.licencaLivre('by-sa', ['cc0', 'pdm', 'by']));
+  assert.strictEqual(ft.nomeLicenca('cc-by-2.0'), 'CC BY 2.0');
+  assert.strictEqual(ft.nomeLicenca('by-sa', '4.0'), 'CC BY-SA 4.0');
+  assert.strictEqual(ft.nomeLicenca('pd'), 'domínio público');
+  const cr = ft.creditoLicenca('Wikimedia', '<a href="x">Marinelson Almeida - Fotógrafo Oficial</a>', 'CC BY 2.0');
+  assert.ok(!/<|-…/.test(cr) && /^Foto: Marinelson Almeida… · CC BY 2\.0 · Wikimedia$/.test(cr), cr);
+  assert.ok(!/ /.test(ft.creditoLicenca('Openverse', 'Agência Senado from Brasilia, Brazil', 'CC BY 2.0')), 'crédito inteiriço');
+  assert.ok(/Agência Senado ·/.test(ft.creditoLicenca('Openverse', 'Agência Senado from Brasilia, Brazil', 'CC BY 2.0')));
+});
+tf('fotos: foto da matéria só com crédito da própria agência (Reuters, Divulgação, Reprodução ficam de fora)', () => {
+  const ab = ft.agenciaDe('https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/x');
+  const sen = ft.agenciaDe('https://www12.senado.leg.br/noticias/materias/2026/12/07/x');
+  const cam = ft.agenciaDe('https://www.camara.leg.br/noticias/1326129-x');
+  assert.ok(ab && sen && cam && !ft.agenciaDe('https://g1.globo.com/x'));
+  const og = (img, cred) => '<meta property="og:image" content="' + img + '"/><figcaption class="credito-foto abs-position">' + cred + '</figcaption>';
+  const r = ft.fotoDaMateria(og('https://imagens.ebc.com.br/a.jpg', '© Marcelo Camargo/Agência Brasil'), ab);
+  assert.strictEqual(r.url, 'https://imagens.ebc.com.br/a.jpg');
+  assert.strictEqual(r.credito, 'Foto: Marcelo Camargo/Agência Brasil');
+  for (const ruim of ['© Reprodução vídeo/@LulaOficial', 'Reuters/Adriano Machado/Agência Brasil', 'Divulgação/Agência Brasil', 'Fulano/Getty Images'])
+    assert.strictEqual(ft.fotoDaMateria(og('https://imagens.ebc.com.br/a.jpg', ruim), ab), null, ruim);
+  assert.strictEqual(ft.fotoDaMateria(og('https://x/logo.png', 'Marcelo/Agência Brasil'), ab), null, 'logo do site não é foto');
+  const s = ft.fotoDaMateria('<meta property="og:image" content="https://www12.senado.leg.br/f.jpg"><img credito="Waldemir Barreto/Agência Senado">', sen);
+  assert.ok(/Waldemir/.test(s.credito));
+  const c = ft.fotoDaMateria('<figure class="materia__midia"><img src="https://www.camara.leg.br/midias/image/a-600x400.jpg"></figure>'
+    + '<span class="creditos-imagem">Kayo Magalhães / Câmara dos Deputados</span>', cam);
+  assert.strictEqual(c.url, 'https://www.camara.leg.br/midias/image/a.jpg');
+  assert.strictEqual(c.credito, 'Foto: Kayo Magalhães / Câmara dos Deputados (Agência Câmara)', 'a assinatura que a agência pede; longo pode quebrar');
+  const p = base({ materias: [{ url: 'https://www.camara.leg.br/noticias/1' }, { url: 'https://g1.globo.com/2' }],
+    pauta: { titulo_curto: 'x', noticia: { link: 'https://agenciabrasil.ebc.com.br/n https://www.camara.leg.br/noticias/1' } } });
+  assert.deepStrictEqual(ft.fontesDaPauta(p), ['https://www.camara.leg.br/noticias/1', 'https://g1.globo.com/2', 'https://agenciabrasil.ebc.com.br/n']);
+});
+tf('fotos: pessoa na foto só quando a pauta é sobre ela, e nunca no tom "Mais ácido"', () => {
+  const p = base({ pauta: { titulo_curto: 'Alcolumbre engaveta a PEC' }, conteudo: { gancho: 'O presidente do Senado segurou' } });
+  assert.strictEqual(ft.regraPessoas(p, {}), 'so_quando_sobre_ela');
+  assert.ok(ft.pessoaPermitida('Fachada do Supremo Tribunal Federal (STF)', p, 'nunca'), 'lugar passa sempre');
+  assert.ok(ft.pessoaPermitida('Senador Davi Alcolumbre durante sessão', p, 'so_quando_sobre_ela'), 'a pessoa da pauta pode');
+  assert.ok(!ft.pessoaPermitida('Senador Renan Calheiros durante sessão', p, 'so_quando_sobre_ela'), 'outra pessoa não');
+  assert.ok(!ft.pessoaPermitida('Senador Davi Alcolumbre durante sessão', p, 'nunca'));
+  assert.ok(ft.pessoaPermitida('portrait of a man', p, 'livre'));
+  const acida = base({ historico: [{ acao: 'reescrito (acido, v2)' }] });
+  assert.strictEqual(ft.regraPessoas(acida, { fotos_pessoas: 'so_quando_sobre_ela' }), 'nunca');
+  assert.strictEqual(ft.regraPessoas(acida, { fotos_pessoas: 'livre' }), 'livre');
+  assert.strictEqual(ft.regraPessoas(p, { fotos_pessoas: 'nunca' }), 'nunca');
+});
+tf('fotos: conferência — pedido com pauta, fato e regra; só aprova com "aprovada" explícito; WebP reconhecido', () => {
+  const ped = ft.pedidoConferencia(base(), { banco: 'wikimedia', meta: 'Fachada do STF' }, 'nunca');
+  assert.ok(/PAUTA: TJMT regulamenta/.test(ped) && /FATO PRINCIPAL: x/.test(ped) && /banco de imagens wikimedia/.test(ped) && /NENHUMA pessoa/.test(ped));
+  assert.ok(/própria matéria/.test(ft.pedidoConferencia(base(), { materia: true, banco: 'agencias' }, 'so_quando_sobre_ela')));
+  assert.deepStrictEqual(ft.lerVeredito({ aprovada: true, problemas: ['x'] }), { aprovada: true, problemas: [] });
+  assert.strictEqual(ft.lerVeredito({ aprovada: 'sim' }).aprovada, false);
+  assert.strictEqual(ft.lerVeredito(null).problemas[0], 'foto reprovada pela conferência');
+  assert.strictEqual(ft.mimeDaImagem(Buffer.from('RIFF0000WEBPVP8 ')), 'image/webp');
+  assert.strictEqual(ft.mimeDaImagem(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0])), 'image/png');
+  assert.strictEqual(ft.mimeDaImagem(Buffer.from([0xff, 0xd8, 0xff])), 'image/jpeg');
+  assert.ok(/Capitólio/.test(require('./prompts').SYS_CONFERE_FOTO) && /PESSOAS/.test(require('./prompts').SYS_CONFERE_FOTO));
+});
+tf('fotos: crédito na legenda só quando a licença pede e se couber no Instagram', () => {
+  assert.strictEqual(ft.legendaComCredito('Texto', { credito: 'Foto: Pixabay', livre: '' }), 'Texto');
+  assert.strictEqual(ft.legendaComCredito('Texto', { credito: 'Foto: X · CC0', livre: 'cc0' }), 'Texto');
+  assert.strictEqual(ft.legendaComCredito('Texto', { credito: 'Foto: Fulano · CC BY 2.0', livre: 'by' }), 'Texto\n\n📷 Foto: Fulano · CC BY 2.0');
+  assert.ok(/Agência Câmara/.test(ft.legendaComCredito('T', { credito: 'Foto: K / Câmara (Agência Câmara)', livre: 'agencia' })));
+  assert.strictEqual(ft.legendaComCredito('a'.repeat(2190), { credito: 'Foto: Fulano · CC BY 2.0', livre: 'by' }), 'a'.repeat(2190), 'não cabe: fica só no rodapé');
+  assert.strictEqual(ft.legendaComCredito('Texto', null), 'Texto');
+});
+
+// a busca inteira com bancos, download e IA de mentira (sem internet)
+(async () => {
+  const assert2 = require('assert');
+  const jpg = Buffer.from([0xff, 0xd8, 0xff, 0x00]);
+  const cfg = { fotos_bancos: ['agencias', 'wikimedia', 'pixabay'], fotos_pessoas: 'so_quando_sobre_ela', fotos_conferencias_max: 3 };
+  const p = base({ pauta: { titulo_curto: 'STF solta condenados' }, conteudo: { gancho: 'O Supremo de novo' } });
+  const chamados = [];
+  const bancos = {
+    agencias: async () => [{ id: 'agencia:1', banco: 'agencias', url: 'u0', credito: 'Foto: A/Agência Senado', materia: true, meta: '' }],
+    wikimedia: async t => { chamados.push(t); return [
+      { id: 'w:1', banco: 'wikimedia', url: 'u1', credito: 'c1', livre: 'by', meta: 'Ministro Gilmar Mendes durante sessão' },
+      { id: 'w:2', banco: 'wikimedia', url: 'u2', credito: 'c2', livre: 'by', meta: 'Parliament building Lisbon' },
+      { id: 'w:3', banco: 'wikimedia', url: 'u3', credito: 'Foto: STF', livre: 'pdm', meta: 'Fachada do STF' }]; },
+    pixabay: async () => [{ id: 'p:1', banco: 'pixabay', url: 'u4', credito: 'Foto: Pixabay', meta: 'courthouse' }] };
+  const vistos = [];
+  try {
+    // a IA reprova a foto da matéria (gente de outra pauta) e o Capitólio; o retrato de ministro sai pelo metadado, sem gastar IA
+    let r = await ft.buscarFotoDaPauta(p, { cfg, bancos, baixar: async () => jpg,
+      conferir: async (buf, cand) => { vistos.push(cand.id); return cand.id === 'w:3' ? { aprovada: true, problemas: [] } : { aprovada: false, problemas: ['outro assunto'] }; } });
+    assert2.deepStrictEqual(vistos, ['agencia:1', 'w:2', 'w:3']);
+    assert2.ok(r && r.banco === 'wikimedia' && r.credito === 'Foto: STF' && r.conferida && r.livre === 'pdm' && /^data:image\/jpeg;base64,/.test(r.dataUri));
+    assert2.strictEqual(chamados[0], 'Supremo Tribunal Federal fachada');
+    // IA fora do ar: não trava — segue sem conferir, mas a foto da matéria (quase sempre gente) fica de fora
+    r = await ft.buscarFotoDaPauta(p, { cfg, bancos, baixar: async () => jpg, conferir: async () => { throw new Error('Gemini 429'); } });
+    assert2.ok(r && r.banco === 'wikimedia' && r.conferida === false && r.credito === 'c2', 'a 1ª que sobra, sem conferência');
+    // teto de conferências: depois dele, foto de banco passa sem olhar
+    let n = 0;
+    r = await ft.buscarFotoDaPauta(p, { cfg: Object.assign({}, cfg, { fotos_conferencias_max: 1, fotos_bancos: ['wikimedia'] }), bancos, baixar: async () => jpg,
+      conferir: async () => { n++; return { aprovada: false, problemas: ['x'] }; } });
+    assert2.ok(n === 1 && r.credito === 'Foto: STF' && r.conferida === false);
+    // nada serve: null (a arte sai sem foto); download que falha pula para a próxima
+    assert2.strictEqual(await ft.buscarFotoDaPauta(p, { cfg, bancos, baixar: async () => { throw new Error('404'); }, conferir: async () => ({ aprovada: true, problemas: [] }) }), null);
+    console.log('✅ fotos: a busca confere com a IA, pula retrato de outra pessoa pelo metadado e não trava se a IA cair');
+  } catch (e) { console.error('❌ busca de fotos com bancos de mentira:', e.message); process.exitCode = 1; }
+})();

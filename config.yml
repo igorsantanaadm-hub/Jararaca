@@ -17,6 +17,17 @@ permitir_reel_trecho: false     # true = o robô pode sugerir Reel com trecho re
 horarios_agenda: [12, 19]      # horários de costume (Brasília): viram botões dos próximos dias no Telegram e aparecem no 📅 Ver agenda
 horario_especiais: 21           # especiais (Explica, Quanto custa?, Bote) reservam este horário no dia de publicar, fora do 12h/19h das notícias. Dias de especial = 3 posts
 slide_cta: true                # false = o carrossel sai sem o slide final de CTA (o CTA continua na legenda). Dá para trocar por pauta no botão 🧹
+# Foto de fundo das artes (v12.6): bancos grátis, na ordem. agencias = foto da própria matéria quando a fonte é Agência Brasil,
+# Agência Senado ou Agência Câmara (crédito da agência obrigatório; foto de Reuters/AFP/AP/Getty/EFE/Divulgação nunca entra).
+# Opções: agencias, wikimedia, openverse, pixabay (este precisa do segredo PIXABAY_API_KEY).
+fotos_bancos: [agencias, wikimedia, openverse, pixabay]
+# Licenças aceitas na Wikimedia e no Openverse: cc0, pdm (domínio público), by, by-sa. NC e ND nunca entram.
+# by-sa: o dono ainda vai decidir (tire da lista para não usar). O crédito vai no rodapé da arte e, quando a licença pede, na legenda.
+fotos_licencas: [cc0, pdm, by, by-sa]
+# Pessoa identificável na foto: nunca · so_quando_sobre_ela (só se a pauta é sobre ela e o tom não é 🌶️ Mais ácido) · livre
+fotos_pessoas: so_quando_sobre_ela
+fotos_conferir: true            # a IA (Gemini, mesma chave) olha a foto e compara com a pauta; se ela falhar, a arte segue sem conferir
+fotos_conferencias_max: 4       # no máximo X conferências por arte (cota grátis da IA)
 publicar_no_facebook: true      # true = o mesmo post vai também para a Página do Facebook (precisa do token do caminho do Facebook)
 # Outras redes pelo Buffer (precisa do segredo BUFFER_API_KEY). Sai junto com o Instagram, no mesmo clique.
 # Opções: threads, twitter, linkedin, bluesky, mastodon, tiktok, pinterest. Instagram e Facebook seguem pela Meta.
