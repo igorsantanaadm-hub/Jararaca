@@ -723,6 +723,10 @@
     {
       "ts": "2026-12-07T22:02:20.203Z",
       "acao": "falha ao publicar no YouTube: Invalid post: Video must be no longer than 3 minutes for YouTube Shorts., Video must be vertical or square for YouTube Shorts."
+    },
+    {
+      "ts": "2026-12-07T22:48:39.471Z",
+      "acao": "falha ao publicar no YouTube: Invalid post: Video must be no longer than 3 minutes for YouTube Shorts., Video must be vertical or square for YouTube Shorts."
     }
   ],
   "especial": "youtube",
@@ -774,5 +778,5 @@
     "gerada": "2026-12-07T11:12:30.028Z"
   },
   "agendado": "2026-12-07T22:00:00.000Z",
-  "falhas_publicacao": 1
+  "falhas_publicacao": 2
 }

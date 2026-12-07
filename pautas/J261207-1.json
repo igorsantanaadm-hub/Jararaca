@@ -1,6 +1,6 @@
 {
   "id": "J261207-1",
-  "status": "pendente",
+  "status": "aprovado",
   "versao": 1,
   "criado": "2026-12-07T22:46:47.124Z",
   "formato": "carrossel",
@@ -199,6 +199,40 @@
     {
       "ts": "2026-12-07T22:46:47.124Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-07T22:48:39.933Z",
+      "acao": "aprovado"
+    },
+    {
+      "ts": "2026-12-07T22:48:39.952Z",
+      "acao": "agendado para 2026-12-09T22:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-07T22:50:56.419Z",
+      "acao": "arte gerada (carrossel, 7 imagem(ns))"
     }
-  ]
+  ],
+  "agendado": "2026-12-09T22:00:00.000Z",
+  "arte": {
+    "variante": "carrossel",
+    "arquivos": [
+      "pautas/J261207-1-arte/01-capa.png",
+      "pautas/J261207-1-arte/02-fato.png",
+      "pautas/J261207-1-arte/03-fato.png",
+      "pautas/J261207-1-arte/04-fato.png",
+      "pautas/J261207-1-arte/05-fato.png",
+      "pautas/J261207-1-arte/06-principio.png",
+      "pautas/J261207-1-arte/07-cta.png"
+    ],
+    "gerada": "2026-12-07T22:50:56.419Z",
+    "foto": {
+      "credito": "Foto: Eugenio Hansen, OFS · CC BY-SA 4.0 · Wikimedia",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Pr%C3%A9dio_da_Receita_Federal_-_Chocolat%C3%A3o_-_Porto_Alegre_%28Brasil%29.jpg/1920px-Pr%C3%A9dio_da_Receita_Federal_-_Chocolat%C3%A3o_-_Porto_Alegre_%28Brasil%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "banco": "wikimedia",
+      "licenca": "CC BY-SA 4.0",
+      "livre": "by-sa",
+      "conferida": true
+    }
+  }
 }
