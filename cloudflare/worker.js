@@ -20,6 +20,25 @@ import { DurableObject } from 'cloudflare:workers';
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json; charset=utf-8' } });
 const texto = (t, status = 200) => new Response(t, { status, headers: { 'content-type': 'text/plain; charset=utf-8' } });
 
+// v12.9 (08/12/2026): página inicial e política de privacidade do "Robô Jararaca" — o Google pede as duas
+// para o app da API do YouTube ficar "Em produção" (robo/youtube.js). Páginas fixas, sem dado nenhum.
+const pagina = (titulo, corpo) => new Response('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+  + '<title>' + titulo + '</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}</style></head><body>'
+  + corpo + '</body></html>', { headers: { 'content-type': 'text/html; charset=utf-8' } });
+const INICIO = '<h1>Jararaca</h1><p>Jararaca é um perfil de notícias e análise política nas redes sociais (Instagram <a href="https://www.instagram.com/jararacacorp/">@jararacacorp</a> e canal no YouTube).</p>'
+  + '<p>O <strong>Robô Jararaca</strong> é a ferramenta interna do próprio canal que prepara os posts e publica os vídeos no canal do Jararaca no YouTube. '
+  + 'Ele não é oferecido a outras pessoas e só acessa a conta do próprio canal.</p><p><a href="/privacidade">Política de privacidade</a></p>';
+const PRIVACIDADE = '<h1>Política de privacidade — Robô Jararaca</h1><p>Última atualização: 8 de dezembro de 2026.</p>'
+  + '<p>O Robô Jararaca é uma ferramenta de uso interno do canal Jararaca. Ele usa a API de Dados do YouTube, com a autorização do próprio dono do canal, apenas para:</p>'
+  + '<ul><li>enviar ao canal do Jararaca os vídeos produzidos pelo próprio canal, com título, descrição e capa;</li>'
+  + '<li>ler a lista de vídeos recentes do mesmo canal, para não enviar o mesmo vídeo duas vezes.</li></ul>'
+  + '<p><strong>Dados de outras pessoas:</strong> o robô não coleta, guarda, vende nem compartilha dados de usuários do YouTube ou de qualquer outra pessoa.</p>'
+  + '<p><strong>Credenciais:</strong> a autorização do canal fica guardada de forma criptografada nos segredos do repositório do projeto e é usada só para as ações acima. '
+  + 'O dono do canal pode revogá-la a qualquer momento em <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>'
+  + '<p>O uso dos dados recebidos das APIs do Google segue a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de dados do usuário dos serviços de API do Google</a> '
+  + 'e os <a href="https://www.youtube.com/t/terms">Termos de Serviço do YouTube</a>. Política de privacidade do Google: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>'
+  + '<p><a href="/">Início</a></p>';
+
 // comparação sem vazar tempo (evita adivinhar o segredo letra por letra)
 function igual(a, b) {
   a = String(a || '').trim(); b = String(b || '').trim();   // segredo colado com Enter/espaço no fim não pode quebrar tudo
@@ -102,6 +121,8 @@ export default {
       return texto('Bot: ' + bot + '\n' + (r.ok ? '✅ webhook ligado: ' + url.origin + '/telegram\nCliques esperando no Telegram: ' + ((info.result || {}).pending_update_count || 0) + ' (chegam aqui em seguida).' : '⚠️ ' + r.description));
     }
 
+    if (req.method === 'GET' && url.pathname === '/privacidade') return pagina('Política de privacidade — Robô Jararaca', PRIVACIDADE);
+    if (req.method === 'GET' && url.pathname === '/') return pagina('Jararaca', INICIO);
     return texto('🐍 Jararaca: recepção no ar.');
   }
 };
