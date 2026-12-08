@@ -249,7 +249,8 @@ function mensagensAgenda(agora = new Date(), lista = aprovadasNoDisco()) {
   const linha = (x, i) => (i + 1) + '. ' + (x.manual ? 'subir no YouTube' : x.quando ? rotuloHorario(x.quando, agora) : 'sem horário') + ' — ' + x.id
     + (x.formato ? ' · ' + x.formato.replace(/_/g, ' ') : '') + (x.titulo ? ' — ' + x.titulo : '') + (x.arte ? '' : ' (arte ainda não pronta)');
   const botoes = (x, i) => x.manual
-    ? [{ text: '✅ ' + (i + 1) + ' já subi', callback_data: 'yu|' + x.id }, { text: '🗑 ' + (i + 1), callback_data: 'de|' + x.id }]
+    ? (process.env.YOUTUBE_WEBHOOK ? [{ text: '📤 ' + (i + 1) + ' YouTube', callback_data: 'pb|' + x.id }] : [])
+      .concat([{ text: '✅ ' + (i + 1) + ' já subi', callback_data: 'yu|' + x.id }, { text: '🗑 ' + (i + 1), callback_data: 'de|' + x.id }])
     : x.quando
     ? [{ text: '🔁 ' + (i + 1), callback_data: 'ag|' + x.id }, { text: '📤 ' + (i + 1), callback_data: 'pb|' + x.id },
       { text: '✖️ ' + (i + 1), callback_data: 'a0|' + x.id }, { text: '🗑 ' + (i + 1), callback_data: 'de|' + x.id }]
@@ -1138,24 +1139,73 @@ async function longoPronto(pauta, r) {
 // v12.7: o Buffer só publica Shorts (até 3 min, vertical) — o vídeo longo horizontal não passa por ele
 // (falhava e repetia o ⚠️ a cada rodada). Agora o robô manda UMA vez o pacote para subir à mão
 // (link do vídeo, título e descrição) e a pauta fica em "▶️ subir no YouTube" no /agenda até o ✅ Já subi.
-const BOTOES_YOUTUBE_MANUAL = id => ({ inline_keyboard: [[{ text: '✅ Já subi no YouTube', callback_data: 'yu|' + id }, { text: '🗑 Descartar', callback_data: 'de|' + id }]] });
-function textoYoutubeManual(pauta) {
+// v12.8 (08/12/2026): com o segredo YOUTUBE_WEBHOOK, o robô manda o vídeo a um serviço de automação (Pipedream; o Make
+// grátis só aceita arquivo até 5 MB) que sobe no YouTube PÚBLICO. Sem o segredo ou se o serviço recusar, volta ao pacote para subir à mão.
+const webhookYoutube = () => String(process.env.YOUTUBE_WEBHOOK || '').trim();
+const BOTOES_YOUTUBE_MANUAL = (id, comWebhook = !!webhookYoutube()) => ({ inline_keyboard: [
+  (comWebhook ? [{ text: '📤 Mandar ao YouTube', callback_data: 'pb|' + id }] : []).concat([{ text: '✅ Já subi no YouTube', callback_data: 'yu|' + id }, { text: '🗑 Descartar', callback_data: 'de|' + id }])] });
+function textoYoutubeManual(pauta, erroWebhook) {
   const k = pauta.conteudo || {};
-  return ('▶️ ' + pauta.id + ' — hora de subir no YouTube (vídeo longo: o Buffer só publica Shorts).\n\nVÍDEO (baixe e suba no YouTube Studio): ' + pauta.arte.video_url
+  return ('▶️ ' + pauta.id + ' — hora de subir no YouTube (vídeo longo: o Buffer só publica Shorts).'
+    + (erroWebhook ? '\n⚠️ O envio automático não foi aceito (' + String(erroWebhook).slice(0, 200) + '). Tente 📤 de novo ou suba à mão.' : '')
+    + '\n\nVÍDEO (baixe e suba no YouTube Studio): ' + pauta.arte.video_url
     + '\n\nTÍTULO: ' + (k.titulo_youtube || k.gancho) + '\n\nDESCRIÇÃO:\n' + descricaoYoutube(pauta)).slice(0, 4000);
 }
+// o que vai para o webhook: o YouTube aceita título até 100 caracteres, descrição até 5.000 e recusa "<" e ">"
+function pacoteWebhook(pauta, capaUrl) {
+  const k = pauta.conteudo || {};
+  const limpo = (t, n) => String(t || '').replace(/[<>]/g, '').trim().slice(0, n);
+  return { pauta: pauta.id, titulo: limpo(k.titulo_youtube || k.gancho, 100), descricao: limpo(descricaoYoutube(pauta), 5000),
+    video_url: pauta.arte.video_url, capa_url: capaUrl || '', privacidade: 'public', categoria: '25',   // 25 = Notícias e política
+    arquivo: pauta.id + '.mp4' };
+}
+async function mandarAoWebhook(pauta) {
+  let capaUrl = '';
+  const capa = ((pauta.arte || {}).arquivos || [])[0];
+  if (capa && fs.existsSync(path.join(RAIZ, capa))) {
+    try { capaUrl = await require('./hospedar').subir(path.join(RAIZ, capa), 'posts/' + pauta.id + '/capa-youtube.jpg'); } catch (e) { log('capa não subiu: ' + e.message); }
+  }
+  const r = await fetch(webhookYoutube(), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(pacoteWebhook(pauta, capaUrl)),
+    signal: AbortSignal.timeout(60000) });
+  const corpo = await r.text().catch(() => '');
+  if (!r.ok) throw new Error('o webhook respondeu ' + r.status + ': ' + corpo.slice(0, 150));
+  return corpo.slice(0, 200);
+}
 async function publicarLongo(pauta, agendada) {
-  // à prova de repetição: o pacote vai uma vez só (o /agenda continua mostrando a pauta)
-  if (pauta.youtube_manual) {
+  const dono = String(segredo('TELEGRAM_CHAT_ID'));
+  if (pauta.webhook_enviado) { log(pauta.id + ': já foi mandado ao webhook do YouTube em ' + pauta.webhook_enviado); return; }
+  // à prova de repetição: o pacote manual vai uma vez só pela agenda; o 📤 (agendada = false) tenta o webhook de novo
+  if (pauta.youtube_manual && (agendada || !webhookYoutube())) {
     if (pauta.agendado) { delete pauta.agendado; salvarPauta(pauta); await avisarAgenda(pauta.id, null); }
     log(pauta.id + ': vídeo longo já está esperando subida manual'); return;
   }
-  pauta.youtube_manual = new Date().toISOString();
+  let erroWebhook = null;
+  if (webhookYoutube()) {
+    try {
+      pauta.webhook_enviado = new Date().toISOString(); salvarPauta(pauta);
+      const resp = await mandarAoWebhook(pauta);
+      pauta.status = 'publicado';
+      pauta.publicacao = { youtube: { webhook: true, resposta: resp }, video: pauta.arte.video_url, quando: new Date().toISOString(), agendada: !!agendada };
+      delete pauta.agendado; delete pauta.publicando; delete pauta.falhas_publicacao; delete pauta.youtube_manual;
+      pauta.historico.push({ ts: new Date().toISOString(), acao: 'mandado ao YouTube pelo webhook (Pipedream/Make)' });
+      salvarPauta(pauta);
+      await avisarAgenda(pauta.id, null);
+      log(pauta.id + ' mandado ao YouTube pelo webhook (' + resp + ')');   // deu certo → sem mensagem
+      return;
+    } catch (e) {
+      delete pauta.webhook_enviado;
+      erroWebhook = e.message;
+      pauta.historico.push({ ts: new Date().toISOString(), acao: 'webhook do YouTube falhou: ' + e.message });
+      log('webhook do YouTube falhou em ' + pauta.id + ': ' + e.message);
+    }
+  }
+  const primeira = !pauta.youtube_manual;
+  pauta.youtube_manual = pauta.youtube_manual || new Date().toISOString();
   delete pauta.agendado; delete pauta.publicando; delete pauta.falhas_publicacao;
-  pauta.historico.push({ ts: new Date().toISOString(), acao: 'pacote para subir à mão no YouTube enviado' + (agendada ? ' (horário da agenda)' : '') });
+  if (primeira) pauta.historico.push({ ts: new Date().toISOString(), acao: 'pacote para subir à mão no YouTube enviado' + (agendada ? ' (horário da agenda)' : '') });
   salvarPauta(pauta);
   await avisarAgenda(pauta.id, null);
-  await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), text: textoYoutubeManual(pauta), reply_markup: BOTOES_YOUTUBE_MANUAL(pauta.id),
+  await tg('sendMessage', { chat_id: dono, text: textoYoutubeManual(pauta, erroWebhook), reply_markup: BOTOES_YOUTUBE_MANUAL(pauta.id),
     link_preview_options: { is_disabled: true } });
   log(pauta.id + ' pronto para subir à mão no YouTube');
 }
@@ -1186,5 +1236,5 @@ async function aplicarHorarioEscrito(hor, dono) {
 if (require.main === module) {
   (process.argv.includes('--confirmar') ? confirmar() : principal()).catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { textoYoutubeManual, BOTOES_YOUTUBE_MANUAL, arteDaPauta, lerPauta, salvarPauta, PRONTA, AGENDA, GERENCIAR, CONFIRMA_DESCARTE, lerCallback, lerComando, mensagensAgenda, textoAjuda,
+module.exports = { publicarLongo, pacoteWebhook, textoYoutubeManual, BOTOES_YOUTUBE_MANUAL, arteDaPauta, lerPauta, salvarPauta, PRONTA, AGENDA, GERENCIAR, CONFIRMA_DESCARTE, lerCallback, lerComando, mensagensAgenda, textoAjuda,
   avisoPublicacao, proximaVaga, conflito, horasDaPauta, agendar, horariosProximos, textoAgenda, isoDoSlot, codigoSlot, lerInstrucaoEscrita, lerHorarioEscrito, lerComandoPauta, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };

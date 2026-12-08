@@ -59,6 +59,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}                 # v7.0: outras redes pelo Buffer (opcional)
           BUFFER_PINTEREST_BOARD: ${{ secrets.BUFFER_PINTEREST_BOARD }}
+          YOUTUBE_WEBHOOK: ${{ secrets.YOUTUBE_WEBHOOK }}     # v12.8: vídeo longo ao YouTube por webhook (Pipedream ou Make; vazio = subir à mão)
           JARARACA_WORKER_URL: ${{ secrets.JARARACA_WORKER_URL }}       # v6.0: vazio = jeito antigo (getUpdates)
           JARARACA_WORKER_SECRET: ${{ secrets.JARARACA_WORKER_SECRET }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}                     # /pauta: chama o workflow "Pauta sob encomenda"

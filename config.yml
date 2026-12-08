@@ -22,7 +22,7 @@ slide_cta: true                # false = o carrossel sai sem o slide final de CT
 # Opções: agencias, wikimedia, openverse, pixabay (este precisa do segredo PIXABAY_API_KEY).
 fotos_bancos: [agencias, wikimedia, openverse, pixabay]
 # Licenças aceitas na Wikimedia e no Openverse: cc0, pdm (domínio público), by, by-sa. NC e ND nunca entram.
-# by-sa: o dono ainda vai decidir (tire da lista para não usar). O crédito vai no rodapé da arte e, quando a licença pede, na legenda.
+# by-sa: aceito pelo dono em 08/12/2026 (tire da lista para não usar). O crédito vai no rodapé da arte e, quando a licença pede, na legenda.
 fotos_licencas: [cc0, pdm, by, by-sa]
 # Pessoa identificável na foto: nunca · so_quando_sobre_ela (só se a pauta é sobre ela e o tom não é 🌶️ Mais ácido) · livre
 fotos_pessoas: so_quando_sobre_ela

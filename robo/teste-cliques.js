@@ -651,3 +651,15 @@ t2('vídeo longo do YouTube (v12.7): subida à mão com ✅ Já subi e seção p
   assert.ok(!aa(nova({ status: 'aprovado', formato: 'reel_narrado' }), 'yu', '10:00').salvar);
 });
 console.log('✅ testes da v12.7 (YouTube à mão) passaram.');
+t2('vídeo longo por webhook (v12.8): pacote dentro dos limites do YouTube e 📤 só com o webhook', () => {
+  const { pacoteWebhook: pm, BOTOES_YOUTUBE_MANUAL: bym } = require('./cliques');
+  const p = nova({ id: 'J261205-3', formato: 'youtube_longo', arte: { video_url: 'https://x/longo.mp4' }, fontes: [],
+    conteudo: { titulo_youtube: 'T<í>tulo ' + 'x'.repeat(200), legenda: 'a <b> c' } });
+  const k = pm(p, 'https://x/capa.jpg');
+  assert.strictEqual(k.titulo.length, 100); assert.ok(!/[<>]/.test(k.titulo + k.descricao));
+  assert.strictEqual(k.video_url, 'https://x/longo.mp4'); assert.strictEqual(k.privacidade, 'public'); assert.strictEqual(k.capa_url, 'https://x/capa.jpg');
+  assert.ok(k.descricao.length <= 5000);
+  assert.deepStrictEqual(bym('J1', true).inline_keyboard[0].map(b => b.callback_data), ['pb|J1', 'yu|J1', 'de|J1']);
+  assert.deepStrictEqual(bym('J1', false).inline_keyboard[0].map(b => b.callback_data), ['yu|J1', 'de|J1']);
+});
+console.log('✅ testes da v12.8 (YouTube por webhook) passaram.');

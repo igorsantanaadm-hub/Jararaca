@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-08 — Vídeo longo ao YouTube por webhook (v12.8); CC BY-SA aceito
+- O Igor escolheu o Make, mas o Make grátis só mexe com arquivo até 5 MB (o J261205-3 tem 31 MB). O robô ficou genérico: com o segredo `YOUTUBE_WEBHOOK`, manda título, descrição, `video_url` e capa a um webhook (recomendado: Pipedream grátis; passo a passo em `docs/youtube-automatico.md`) e marca publicado quando o webhook aceita.
+- Sem o segredo ou se o webhook recusar: pacote manual como na v12.7, agora com 📤 para tentar de novo (`pb`). `webhook_enviado` impede envio duplo.
+- Fotos: CC BY-SA aceito pelo Igor (já estava na lista padrão; só o comentário mudou).
+
 ## 2026-12-08 — Vídeo longo do YouTube sobe à mão (v12.7)
 - J261205-3 ficou em laço: o Buffer só aceita Shorts (até 3 min, vertical) e recusava o longo horizontal a cada rodada, com ⚠️ repetido. `publicarLongo` não chama mais o Buffer: na hora agendada manda UMA vez o pacote (link do vídeo, título, descrição) com ✅ Já subi no YouTube (`yu`) e 🗑, marca `youtube_manual` e tira da agenda.
 - No `/agenda` a pauta aparece em "▶️ Vídeo longo para subir à mão" (não mais "sem horário"). ✅ Já subi marca `publicado` (`publicacao.youtube.manual`). Alternativa futura: API do YouTube (OAuth do Igor; app não verificado só sobe vídeo privado).
