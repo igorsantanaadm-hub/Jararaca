@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-08 — Vídeo longo direto pela API do YouTube (v12.9)
+- O Pipedream saiu do ar (incidente de segurança) e o Make grátis só aceita 5 MB. Mas desde 02/11/2026 o Google não deixa mais privado o vídeo de app não auditado, e o upload tem cota própria (100/dia). Então `robo/youtube.js` sobe direto: OAuth com refresh token, envio resumable, público, categoria 25, `containsSyntheticMedia` (narração por IA) e capa (se o canal permitir).
+- Segredos `YOUTUBE_CLIENT_ID/SECRET/REFRESH_TOKEN`; o token sai de `ferramentas/youtube-autorizar.js` (passo a passo em `docs/youtube-automatico.md`; app tem de ficar "Em produção", senão vence em 7 dias). O caminho por webhook (v12.8) saiu.
+- Antes de subir confere os 15 últimos vídeos do canal pelo título (não duplica). Falha: ⚠️ na 1ª, tenta de novo sozinho, na 3ª sai da agenda com 📤. Sem segredos: pacote manual da v12.7; vídeo que esperava subida manual sobe sozinho quando os segredos entram.
+
 ## 2026-12-08 — Vídeo longo ao YouTube por webhook (v12.8); CC BY-SA aceito
 - O Igor escolheu o Make, mas o Make grátis só mexe com arquivo até 5 MB (o J261205-3 tem 31 MB). O robô ficou genérico: com o segredo `YOUTUBE_WEBHOOK`, manda título, descrição, `video_url` e capa a um webhook (recomendado: Pipedream grátis; passo a passo em `docs/youtube-automatico.md`) e marca publicado quando o webhook aceita.
 - Sem o segredo ou se o webhook recusar: pacote manual como na v12.7, agora com 📤 para tentar de novo (`pb`). `webhook_enviado` impede envio duplo.

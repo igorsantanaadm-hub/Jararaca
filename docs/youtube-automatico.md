@@ -1,38 +1,48 @@
-# Vídeo longo no YouTube sem você subir à mão (v12.8)
+# Vídeo longo no YouTube: o robô sobe sozinho (v12.9)
 
-O Buffer só publica **Shorts** (até 3 min, vertical). O vídeo longo horizontal do Jararaca precisa de outro caminho.
-O robô já sabe mandar o vídeo para um **webhook**: um endereço de um serviço de automação que recebe o vídeo e sobe no YouTube.
-Sem o segredo `YOUTUBE_WEBHOOK`, nada muda: chega o pacote para subir à mão, com **✅ Já subi no YouTube**.
+O Buffer só publica **Shorts** (até 3 min, vertical). O vídeo longo horizontal do Jararaca vai direto pela **API oficial do YouTube**:
+- é **grátis** (cota própria de 100 envios por dia);
+- o vídeo sai **público**: desde 02/11/2026 o Google não deixa mais privado o vídeo subido por app que não passou por auditoria;
+- sai marcado como "conteúdo alterado ou sintético" (a narração é feita por IA), na categoria Notícias e política.
 
-## Qual serviço usar
-| Serviço | Grátis? | Por quê |
-|---|---|---|
-| **Pipedream** (recomendado) | sim: 25 créditos por dia; um envio gasta poucos | aceita arquivo grande e sobe pelo app do Pipedream, que o Google já aprovou (o vídeo sai **público**) |
-| Make | **não serve no grátis** | o plano grátis só mexe com arquivo até **5 MB**; o vídeo longo tem 30 a 80 MB (o Core, ~US$ 9/mês, aceita 100 MB) |
-| API do YouTube com app próprio | sim | vídeo sobe **privado** até o Google auditar o app |
+Enquanto os 3 segredos abaixo não estiverem no GitHub, o robô manda o pacote para subir à mão (v12.7).
+Depois deles, o vídeo que estava esperando sobe sozinho na rodada seguinte.
 
-## Montar no Pipedream (uma vez só, ~15 min)
-1. Abra **pipedream.com** → **Sign up** (pode entrar com a conta Google).
-2. **New → Workflow**. Em **Add trigger**, escolha **HTTP / Webhook → New Requests** → **Save and continue**.
-   Copie o endereço que aparece (`https://….m.pipedream.net`).
-3. Clique no **+** abaixo do gatilho → procure **YouTube (Data API)** → **Upload Video**.
-   - **Connect account**: entre com a conta Google do canal do Jararaca (se o canal for de marca, escolha o canal certo).
-   - **Title**: `{{steps.trigger.event.body.titulo}}`
-   - **Description**: `{{steps.trigger.event.body.descricao}}`
-   - **File Path or URL**: `{{steps.trigger.event.body.video_url}}`
-   - **Privacy Status**: `public` · **Category ID**: `25` (Notícias e política) · **Made for kids**: não.
-4. Em **Settings** do workflow: **Timeout** 300 segundos; **Memory** 512 MB. Clique em **Deploy**.
-5. No GitHub: **Jararaca → Settings → Secrets and variables → Actions → New repository secret**
-   - Name: `YOUTUBE_WEBHOOK` · Secret: o endereço copiado no passo 2.
+## 1. Criar o app no Google Cloud (uma vez só, ~10 min)
+1. Abra **console.cloud.google.com**, com a conta Google que administra o canal do Jararaca.
+   Pode usar o projeto `robos-metricas` (o da chave de métricas) ou criar um novo.
+2. **APIs e serviços → Biblioteca** → **YouTube Data API v3** → **Ativar** (se já estiver ativada, siga).
+3. **Google Auth Platform** (ou "Tela de permissão OAuth"):
+   - **Branding**: nome do app `Robô Jararaca`, seu e-mail de suporte e o de contato → **Salvar**.
+   - **Público-alvo**: tipo **Externo**. Clique em **Publicar app** para ficar **Em produção**.
+     **Importante**: em "Teste", a autorização vence a cada 7 dias e o robô para de subir.
+   - **Acesso a dados** → **Adicionar ou remover escopos**: marque `.../auth/youtube.upload` e `.../auth/youtube.readonly` → **Salvar**.
+     O Google pode dizer que o app precisa de verificação. **Não precisa pedir**: app de uso próprio (até 100 pessoas) funciona sem ela.
+4. **Clientes → Criar cliente** → tipo **App para computador** → nome `robo-jararaca` → **Criar**.
+   Copie o **ID do cliente** e a **Chave secreta do cliente**.
 
-## Testar
-- No Telegram, mande `/agenda`. O vídeo longo aparece em "▶️ Vídeo longo para subir à mão" com **📤 YouTube**. Toque nele.
-- Em 1 a 3 minutos o vídeo deve aparecer no YouTube Studio. No Pipedream, a aba **Events** mostra cada envio (verde = deu certo).
+## 2. Autorizar o canal (no seu computador)
+Na pasta do Jararaca, depois de um `git pull`:
+```powershell
+node ferramentas/youtube-autorizar.js ID_DO_CLIENTE CHAVE_SECRETA
+```
+- O navegador abre. Escolha a conta e o **canal do Jararaca** (se tiver mais de um canal, a tela pergunta qual).
+- Vai aparecer "O Google não verificou este app": clique em **Avançado → Acessar Robô Jararaca (não seguro)** → **Continuar**. É o seu próprio app.
+- O terminal mostra o nome do canal e o **YOUTUBE_REFRESH_TOKEN**.
 
-## Bom saber
-- O robô manda: `titulo` (até 100 caracteres), `descricao` (até 5.000, sem `<` `>`), `video_url`, `capa_url` (capa, se houver),
-  `privacidade` e `categoria`. A capa pode entrar com um passo extra **YouTube → Set Thumbnail** (exige canal verificado por telefone).
-- O robô marca a pauta como publicada quando o Pipedream **recebe** o pedido. Se a subida falhar lá dentro, o Pipedream manda e-mail.
-  Nesse caso, suba à mão (o link do vídeo fica na pauta).
-- Se o Pipedream recusar o pedido, volta o pacote manual no Telegram, com o erro e o 📤 para tentar de novo.
+## 3. Gravar no GitHub
+**Jararaca → Settings → Secrets and variables → Actions → New repository secret**, três vezes:
+- `YOUTUBE_CLIENT_ID`: o ID do cliente.
+- `YOUTUBE_CLIENT_SECRET`: a chave secreta do cliente.
+- `YOUTUBE_REFRESH_TOKEN`: o que o terminal mostrou.
+
+## Como funciona
+- Na hora agendada, o robô baixa o vídeo, sobe no YouTube como público e tenta pôr a capa.
+  Trocar a capa exige canal verificado por telefone; se não der, fica a capa automática e o robô segue.
+- Deu certo: nenhuma mensagem (o link fica na pauta, em `publicacao.youtube.url`).
+- Antes de subir, o robô confere os últimos vídeos do canal. Se já existe um com o mesmo título, ele não sobe de novo.
+- Deu erro: ⚠️ no Telegram na 1ª falha, e o robô tenta de novo sozinho nas rodadas seguintes.
+  Na 3ª falha, a pauta sai da agenda e chega o **📤 Tentar de novo**.
+- Se o aviso disser `invalid_grant`, a autorização foi revogada (troca de senha, app voltou para "Teste" ou foi apagado).
+  Rode o passo 2 de novo e troque o `YOUTUBE_REFRESH_TOKEN`.
 - O YouTube só aceita vídeo de mais de 15 minutos de canal verificado. O Jararaca faz de 4 a 11 minutos.
