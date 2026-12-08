@@ -1,6 +1,6 @@
 {
   "id": "J261205-3",
-  "status": "aprovado_com_alertas",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-12-05T23:44:59.380Z",
   "formato": "youtube_longo",
@@ -739,6 +739,10 @@
     {
       "ts": "2026-12-08T04:30:18.376Z",
       "acao": "falha ao publicar no YouTube: Invalid post: Video must be no longer than 3 minutes for YouTube Shorts., Video must be vertical or square for YouTube Shorts."
+    },
+    {
+      "ts": "2026-12-08T13:56:46.885Z",
+      "acao": "publicado no YouTube pela API (https://youtu.be/EswAdSHKlvw)"
     }
   ],
   "especial": "youtube",
@@ -789,6 +793,14 @@
     },
     "gerada": "2026-12-07T11:12:30.028Z"
   },
-  "agendado": "2026-12-07T22:00:00.000Z",
-  "falhas_publicacao": 5
+  "publicacao": {
+    "youtube": {
+      "id": "EswAdSHKlvw",
+      "url": "https://youtu.be/EswAdSHKlvw",
+      "capa": true
+    },
+    "video": "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261205-3/longo.mp4",
+    "quando": "2026-12-08T13:56:46.885Z",
+    "agendada": true
+  }
 }
