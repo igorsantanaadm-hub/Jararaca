@@ -1,14 +1,6 @@
 {
   "_temas": [
     {
-      "t": "STF julga constitucionalidade da Lei da Dosimetria (STF vai julgar a constitucionalidade da Lei da Dosimetria nesta sexta-feira (4)) STF julga lei da dosimetria",
-      "ts": 1796297151452
-    },
-    {
-      "t": "PEC fiscal preve corte de emendas e Previdencia (PEC do ajuste fiscal deve prever corte de emendas e contenção na Previdência se dívida pública subir) PEC do ajuste fiscal prevve cortes",
-      "ts": 1796297208849
-    },
-    {
       "t": "Governo anuncia pacote de corte de gastos (Governo Lula apresenta nesta sexta-feira novo pacote de corte de gastos de até R$ 80 bilhões com mudanças na Previdência e no BPC) Governo anuncia pacote de corte de gastos",
       "ts": 1796379379475
     },
@@ -43,11 +35,20 @@
     {
       "t": "Governo quer cobrar Imposto de Renda no agronegócio (Governo quer cobrar Imposto de Renda no agronegócio para arrecadar R$ 6 bi) governo quer cobrar IR no agronegocio",
       "ts": 1796683691742
+    },
+    {
+      "t": "PL no Senado pune bancos por recusar políticos (Prisão e multa: PL no Senado prevê punição a bancos por recusar políticos) Senado avalia punir bancos por recusar politicos",
+      "ts": 1796764846056
+    },
+    {
+      "t": "Regra contra penduricalhos eleva salario de juizes (Regra contra penduricalhos tem efeito inverso e faz salário de juízes federais subir 27,4%) Regra contra penduricalhos aumenta salário de juízes",
+      "ts": 1796764999225
     }
   ],
-  "_barradas": {},
-  "stf vai julgar a constitucionalidade da lei da dosimetria nesta sexta ": 1796297151452,
-  "pec do ajuste fiscal deve prever corte de emendas e contencao na previ": 1796297208849,
+  "_barradas": {
+    "camara pode votar na quarta projeto do pacote fiscal que taxa big tech": 1796764871840,
+    "lider do governo nega imposto sobre o agro e descarta recuo em taxacao": 1796764896056
+  },
   "governo lula apresenta nesta sexta feira novo pacote de corte de gasto": 1796379379475,
   "leia a integra da mp que cria ministerio da seguranca publica": 1796379470907,
   "governo lula libera ate r 3 bilhoes em credito para aereas": 1796464731964,
@@ -56,5 +57,7 @@
   "lula assina mp para zerar taxa das blusinhas": 1796551367276,
   "rondonia aprova indenizacao para deputados que nao se reelegeram": 1796551458580,
   "governo confirma imposto de 5 sobre lci lca e outros titulos isentos": 1796683604961,
-  "governo quer cobrar imposto de renda no agronegocio para arrecadar r 6": 1796683691742
+  "governo quer cobrar imposto de renda no agronegocio para arrecadar r 6": 1796683691742,
+  "prisao e multa pl no senado preve punicao a bancos por recusar politic": 1796764846056,
+  "regra contra penduricalhos tem efeito inverso e faz salario de juizes ": 1796764999225
 }

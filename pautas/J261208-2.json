@@ -1,0 +1,235 @@
+{
+  "id": "J261208-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-08T21:23:21.246Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Regra contra penduricalhos eleva salario de juizes",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Regra contra penduricalhos tem efeito inverso e faz salário de juízes federais subir 27,4%",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbS1UQnFXS1BmSzI1YV8xRmJVTUd1M2RWUnpjeGRGVzh5VnBfUTBBV2FuZzI4U2JWV1dsUHNuX3RXVXR4cVZtWmt3NEsxaTFZWDdfQUp5MG84M0h2SFFxMWZ0QUx0dXNLT28wTlFmbzRGdWJ6eVZFSkVTN2JWZU5FZmlOUXphR21OdnhaVA?oc=5",
+      "data": 1796759430000,
+      "veiculo": "NSC Total",
+      "chave": "regra contra penduricalhos tem efeito inverso e faz salario de juizes ",
+      "id": 83,
+      "nota": 9,
+      "assunto": "Regra contra penduricalhos aumenta salário de juízes"
+    },
+    "tema_manual": "Gastos públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A decisão do STF de limitar os penduricalhos elevou a remuneração média de 48,6% dos juízes federais.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Folha",
+          "brasil247.com",
+          "veronoticias.com"
+        ]
+      },
+      {
+        "texto": "O valor médio dos vencimentos em cinco das seis cortes federais passou de R$ 60,9 mil para R$ 77,6 mil, um aumento de 27,4%.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Folha",
+          "brasil247.com",
+          "veronoticias.com"
+        ]
+      },
+      {
+        "texto": "Os dados do TRF-3 não foram contabilizados porque os contracheques não estão disponíveis no site do CNJ.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Folha",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "As regras estabelecidas pelo Supremo permitem pagamentos até 70% acima do teto constitucional.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Folha",
+          "brasil247.com",
+          "veronoticias.com"
+        ]
+      },
+      {
+        "texto": "A regra contra penduricalhos fez o salário de juízes federais subir.",
+        "status": "OPINIÃO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Folha",
+          "brasil247.com",
+          "veronoticias.com"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "decisão administrativa/normativa do STF sobre verbas indenizatórias e rol taxativo",
+    "consulta_oficial": "decisão STF verbas indenizatórias magistratura rol taxativo",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "que a intenção deliberada da regra era aumentar os salários",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "Os dados numéricos principais e o fato central estão amplamente confirmados por múltiplos veículos utilizando dados do CNJ.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "⚠️ revisar [fato sem apoio] \"enquanto a promessa era de economia\" — sugestão: \"com a bênção da mais alta corte.\" — A promessa de economia não consta nos fatos checados. (2ª revisão)",
+    "⚠️ revisar [fato sem apoio] \"A promessa era de economia na máquina pública.\" — sugestão: \"O plano brilhante deu um resultado surpreendente.\" — A promessa de economia não consta nos fatos checados. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "Decisão do STF elevou salário de juízes federais - 08/12/2026 - Política - Folha",
+      "url": "https://www1.folha.uol.com.br/poder/2026/12/decisao-do-stf-de-limitar-penduricalhos-elevou-salario-de-metade-dos-juizes-federais.shtml",
+      "data": "Tue, 08 Dec 2026 04:32:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "brasil247.com",
+      "titulo": "Decisão do STF que limitou penduricalhos elevou remuneração de quase metade dos juízes federais",
+      "url": "https://www.brasil247.com/poder/decisao-do-stf-que-limitou-penduricalhos-elevou-remuneracao-de-quase-metade-dos-juizes-federais",
+      "data": "Tue, 08 Dec 2026 09:52:06 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "veronoticias.com",
+      "titulo": "Decisão do STF que limita penduricalhos eleva remuneração de quase metade dos juízes federais | Vero Notícias",
+      "url": "https://veronoticias.com/politica/decisao-do-stf-que-limita-penduricalhos-eleva-remuneracao-de-quase-metade-dos-juizes-federais",
+      "data": "Tue, 08 Dec 2026 11:16:04 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Regra do STF sobre penduricalhos eleva salário de juízes",
+    "cartao_aconteceu": "Uma decisão do STF para limitar penduricalhos permitiu que a remuneração média em cinco das seis cortes federais subisse de R$ 60,9 mil para R$ 77,6 mil, alta de 27,4%.",
+    "cartao_debate": "Quem paga a conta quando a regra para cortar privilégios serve para aumentá-los?",
+    "cartao_lado": "A intervenção estatal e as regras burocráticas sempre dividem a sociedade entre pagadores de impostos e consumidores de privilégios.",
+    "linha": "minarquista",
+    "linha_motivo": "Foca no uso da máquina estatal para garantir privilégios em vez de conter o gasto.",
+    "principio": "A ação fiscal divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Alguns liberais acham que tetos funcionam, outros sabem que a burocracia sempre acha uma brecha.",
+    "contra": "O governo devolve em serviços.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores de impostos e consumidores de impostos.",
+    "evitar": "Defender reforma para simplificar como se o imposto virasse justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Corte de penduricalho que engorda o contracheque.",
+    "ganchos_alternativos": [
+      "A lei para conter privilégios aumentou o salário.",
+      "Trinta mil a mais para a casta."
+    ],
+    "legenda": "Corte de penduricalho que engorda o contracheque. Segundo a Folha, a decisão do STF para limitar penduricalhos elevou a remuneração média de juízes federais de R$ 60,9 mil para R$ 77,6 mil, um salto de 27,4%. As regras permitem pagamentos até 70% acima do teto constitucional. O dinheiro sai do seu bolso para sustentar a máquina, enquanto a promessa era de economia.",
+    "cta": "Manda pro amigo que acha que regra de político economiza dinheiro.",
+    "story": "Você sabia que a regra para cortar penduricalhos fez o salário de juízes subir 27,4%?",
+    "enquete": [
+      "Surpresa zero",
+      "Absurdo total"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Dados verificados e tom alinhado com o manual.",
+    "roteiro": [
+      {
+        "tempo": "00-03",
+        "fala": "Corte de penduricalho que engorda o contracheque. A promessa era de economia na máquina pública. Mas o efeito foi exatamente o oposto.",
+        "tela": "SALÁRIO MAIOR",
+        "visual": "Gráfico subindo rapidamente na tela preta com detalhes em amarelo.",
+        "destaques": [
+          "Corte",
+          "Engorda",
+          "Oposto"
+        ],
+        "busca": "luxury office building"
+      },
+      {
+        "tempo": "03-07",
+        "fala": "Segundo a Folha, a decisão do STF sobre penduricalhos elevou a remuneração de juízes federais. O valor médio passou de sessenta mil e novecentos reais para setenta e sete mil e seiscentos reais.",
+        "tela": "R$ 77,6 MIL",
+        "visual": "Contracheques gigantes na tela com números em destaque.",
+        "destaques": [
+          "Folha",
+          "R$ 60,9 mil",
+          "R$ 77,6 mil"
+        ],
+        "busca": "tax forms calculator"
+      },
+      {
+        "tempo": "07-11",
+        "fala": "Isso representa um aumento de vinte e sete vírgula quatro por cento. E as regras ainda permitem pagamentos até setenta por cento acima do teto.",
+        "tela": "ALTA DE 27,4%",
+        "visual": "Barras de progresso subindo em direção ao teto.",
+        "destaques": [
+          "vinte e sete vírgula quatro",
+          "setenta por cento",
+          "teto"
+        ],
+        "busca": "falling money stacks"
+      },
+      {
+        "tempo": "11-15",
+        "fala": "O Estado cria a regra para fingir que economiza. Quem paga a conta é sempre você na fila do pão.",
+        "tela": "VOCÊ PAGA",
+        "visual": "Pessoas na fila do mercado com tarja amarga de imposto.",
+        "destaques": [
+          "Cria a regra",
+          "Finge que economiza",
+          "Você paga"
+        ],
+        "busca": "crowded bus commute"
+      }
+    ],
+    "manchete": "Regra contra penduricalhos faz salário de juízes subir 27,4%",
+    "nota_visual": "Fundo preto com detalhes em amarelo #FEC901, texto em caixa alta e números gigantes na fonte Anton.",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      804,
+      805
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-08T21:23:21.246Z",
+      "acao": "criado"
+    }
+  ]
+}

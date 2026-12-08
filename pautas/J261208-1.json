@@ -1,0 +1,221 @@
+{
+  "id": "J261208-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-08T21:20:48.095Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "PL no Senado pune bancos por recusar políticos",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Prisão e multa: PL no Senado prevê punição a bancos por recusar políticos",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOdHpfVGN4eUFZbFVaTGY3YjZtQmpIbXA5YmprWUJWLU5iMTk1MDg4eU83TkZidVBsVFFUME0xLVVjajllYkJ1R2pUT0NNTHhhaXhKMkxpUVdiTVF5UlR2NnBicmNoR3hlaDVTdGZQXy1XZ1h0dF9kSVg0cGhnR3llVkRzZ1ptaGVkdlhfMlhaZWdTTV96TVBSVnl3VVhyZHZPWlBDaXc5WFotSXNhbE1NM2NsenZLRERNeVhUXzJIRE5OTllVaTBQbnRWeFQ?oc=5",
+      "data": 1796764012000,
+      "veiculo": "UOL Economia",
+      "chave": "prisao e multa pl no senado preve punicao a bancos por recusar politic",
+      "id": 5,
+      "nota": 9,
+      "assunto": "Senado avalia punir bancos por recusar politicos"
+    },
+    "tema_manual": "Regulação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Plenário do Senado incluiu na pauta de terça-feira o PL 2.720/2023, que criminaliza a recusa de serviços bancários a políticos, investigados e réus, prevendo pena de dois a quatro anos de reclusão, e multa.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Senado",
+          "Poder360",
+          "Metrópoles"
+        ]
+      },
+      {
+        "texto": "O projeto foi apresentado originalmente pela deputada Dani Cunha (União-RJ / PL-RJ).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Senado",
+          "Poder360",
+          "Metrópoles"
+        ]
+      },
+      {
+        "texto": "A proposta estabelece que as instituições financeiras só poderão recusar serviços caso apresentem uma justificativa objetiva por escrito em até 5 dias úteis, sob pena de multa de R$ 10.000 por dia de atraso.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "Metrópoles"
+        ]
+      },
+      {
+        "texto": "A Febraban e outras 5 entidades do setor financeiro divulgaram nota conjunta afirmando que o projeto enfraquece o combate à lavagem de dinheiro e ao crime organizado.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          2
+        ],
+        "veiculos": [
+          "Poder360"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Projeto de Lei 2.720/2023 incluído na pauta do Plenário do Senado para votação em 08/12/2026",
+    "consulta_oficial": "PL 2720 2023 Senado Federal",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar no site do Senado Federal se o PL 2.720/2023 foi de fato votado e aprovado pelo Plenário na sessão correspondente.",
+    "nao_da_para_afirmar": "Que a prisão e a multa já estejam valendo para os bancos.",
+    "falta": "Registro de votação nominal e aprovação definitiva em Plenário e posterior sanção presidencial.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a inclusão do projeto na pauta do Senado prevendo prisão e multa para bancos está confirmado pelas fontes.",
+    "ajustes": [
+      "rechecado com 1 matéria(s) a mais (busca por fato)",
+      "rebaixei \"A Febraban e outras 5 entidades do setor financeir…\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Plenário vota na terça projeto que pune discriminação bancária contra políticos — Senado Notícias",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/07/plenario-vota-na-terca-projeto-que-pune-discriminacao-bancaria-contra-politicos",
+      "data": "Mon, 07 Dec 2026 13:21:32 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "poder360.com.br",
+      "titulo": "Senado pauta punição a bancos que recusem políticos e investigados",
+      "url": "https://www.poder360.com.br/poder-congresso/senado-pauta-punicao-a-bancos-que-recusem-politicos-e-investigados",
+      "data": "Mon, 07 Dec 2026 15:06:39 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "metropoles.com",
+      "titulo": "Senado analisa nesta 3ª punição a bancos por discriminação contra políticos",
+      "url": "https://www.metropoles.com/brasil/senado-analisa-nesta-3a-punicao-a-bancos-por-discriminacao-contra-politicos",
+      "data": "Tue, 08 Dec 2026 10:01:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "poder360.com.br",
+      "titulo": "Bancos criticam PL que pune recusa de contas a políticos ...",
+      "url": "https://www.poder360.com.br/poder-congresso/bancos-criticam-pl-que-pune-recusa-de-contas-a-politicos-e-investigados",
+      "data": "Mon, 07 Dec 2026 21:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "PL no Senado pune bancos por recusar políticos",
+    "cartao_aconteceu": "O Senado pautou o PL 2.720/2023 para criminalizar a recusa de serviços bancários a políticos e réus, com pena de dois a quatro anos de reclusão.",
+    "cartao_debate": "O setor financeiro deve ser forçado por lei a atender políticos indesejados?",
+    "cartao_lado": "O projeto usa a força da lei para criar privilégios e obrigar empresas a assumirem riscos que o mercado recusa.",
+    "linha": "minarquista",
+    "linha_motivo": "Foca na defesa dos contratos e na crítica ao uso da força estatal para impor obrigações privadas.",
+    "principio": "Regulação: substitui a escolha do consumidor pelo decreto do burocrata, gera escassez e cartéis; intervenção gera nova intervenção",
+    "divergencia": "Liberais divergem sobre o grau de autonomia que os bancos privados devem ter para gerenciar riscos regulatórios.",
+    "contra": "a regulação pode ser pontual",
+    "rebatida": "toda intervenção pede outra para corrigir a anterior.",
+    "evitar": "propor agências reguladoras mais eficientes.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Cadeia pro banco que não bajular político.",
+    "ganchos_alternativos": [
+      "O político decide quem o banco é obrigado a aceitar.",
+      "Risco para o banco, privilégio para o político."
+    ],
+    "legenda": "Cadeia pro banco que não bajular político. O Senado pautou o PL 2.720/2023, que prevê pena de dois a quatro anos de reclusão e multa para instituições financeiras que recusarem atendimento a políticos, investigados e réus, segundo o Poder360 e o Metrópoles. Segundo o Poder360 e o Metrópoles, a proposta exige justificativa escrita em 5 dias úteis sob pena de multa de R$ 10.000 por dia. Segundo o Poder360, a Febraban alerta que a medida enfraquece o combate à lavagem de dinheiro. O Estado criando mais uma regra para forçar o mercado a aceitar o que bem entende.",
+    "cta": "Manda pro amigo que acha que banco tem que obedecer político.",
+    "story": "Você acha certo o banco ser obrigado a atender político?",
+    "enquete": [
+      "Sim, é direito",
+      "Absurdo completo"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Tudo nos conformes com os fatos checados e o manual.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "Cadeia pro banco que não bajular político. O Senado pautou o projeto de lei dois mil setecentos e vinte de dois mil e vinte e três.",
+        "tela": "Cadeia pro banco?",
+        "visual": "Alerta vermelho piscando na tela com números em destaque",
+        "destaques": [
+          "Cadeia pro banco",
+          "Senado pautou"
+        ],
+        "busca": "bank building exterior"
+      },
+      {
+        "tempo": "00:04",
+        "fala": "Quem recusar atendimento a políticos e réus vai pegar de dois a quatro anos de reclusão.",
+        "tela": "Dois a quatro anos",
+        "visual": "Texto em caixa alta amarela sobre fundo preto com textura",
+        "destaques": [
+          "recusar atendimento",
+          "reclusão"
+        ],
+        "busca": "angry politician speech"
+      },
+      {
+        "tempo": "00:08",
+        "fala": "A instituição financeira precisa justificar em cinco dias úteis ou pagar multa de dez mil reais por dia.",
+        "tela": "Dez mil por dia",
+        "visual": "Gráfico de barras subindo rapidamente com tarjas amarelas",
+        "destaques": [
+          "cinco dias",
+          "multa"
+        ],
+        "busca": "calculator tax forms"
+      },
+      {
+        "tempo": "00:13",
+        "fala": "O Estado decide quem o banco é obrigado a aturar. A intervenção mandando em tudo.",
+        "tela": "Estado mandando",
+        "visual": "Câmera lenta de prédios governamentais com cortes secos",
+        "destaques": [
+          "Estado decide",
+          "intervenção"
+        ],
+        "busca": "empty government desk"
+      }
+    ],
+    "manchete": "Cadeia para banco que recusar político",
+    "nota_visual": "Fundo preto com tarja amarela destacando a pena de reclusão e a multa diária.",
+    "aviso_angulo": "",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      802,
+      803
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-08T21:20:48.095Z",
+      "acao": "criado"
+    }
+  ]
+}
