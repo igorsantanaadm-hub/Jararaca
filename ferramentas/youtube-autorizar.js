@@ -36,7 +36,11 @@ async function principal() {
     if (clientId) console.log('⚠️  Isso não parece um ID de cliente (ele termina em .apps.googleusercontent.com).');
     clientId = await pergunta('ID do cliente: ');
   }
-  while (!clientSecret || /CHAVE|SEGREDO/i.test(clientSecret)) clientSecret = await pergunta('Chave secreta do cliente: ');
+  // a chave secreta começa com GOCSPX- (colar o ID de novo aqui foi o erro de 08/12)
+  while (!/^GOCSPX-/.test(clientSecret || '')) {
+    if (clientSecret) console.log('⚠️  Isso não é a chave secreta: ela começa com GOCSPX- (fica em "Chaves secretas do cliente", logo abaixo do ID).');
+    clientSecret = await pergunta('Chave secreta do cliente: ');
+  }
 
   let redirect = '';
   const servidor = http.createServer(async (req, res) => {
