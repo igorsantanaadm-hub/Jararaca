@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-08 — Vídeo longo do YouTube sobe à mão (v12.7)
+- J261205-3 ficou em laço: o Buffer só aceita Shorts (até 3 min, vertical) e recusava o longo horizontal a cada rodada, com ⚠️ repetido. `publicarLongo` não chama mais o Buffer: na hora agendada manda UMA vez o pacote (link do vídeo, título, descrição) com ✅ Já subi no YouTube (`yu`) e 🗑, marca `youtube_manual` e tira da agenda.
+- No `/agenda` a pauta aparece em "▶️ Vídeo longo para subir à mão" (não mais "sem horário"). ✅ Já subi marca `publicado` (`publicacao.youtube.manual`). Alternativa futura: API do YouTube (OAuth do Igor; app não verificado só sobe vídeo privado).
+- `robo/teste.js:77` (citação do Manual) já falhava antes desta mudança.
+
 ## 2026-12-07 — Foto de fundo de vários bancos grátis, com conferência da IA (v12.6)
 - Pedido do Igor, adaptado do giro60 (`robo/fotos.js`). `robo/foto.js` procura na ordem de `fotos_bancos`: foto da própria matéria (Agência Brasil, Senado, Câmara; só com crédito da agência, nunca Reuters/AFP/AP/Getty/EFE/Divulgação/Reprodução), Wikimedia Commons, Openverse (licenças de `fotos_licencas`, padrão cc0/pdm/by/by-sa; **BY-SA ainda a decidir**) e Pixabay por último. Testado ao vivo: STF, Senado e Petrobras acharam a fachada/plenário na Wikimedia.
 - Regra do Jararaca: busca LUGARES e INSTITUIÇÕES da pauta primeiro (STF, plenários, Planalto, Esplanada, estatais). Pessoa identificável só como manda `fotos_pessoas` (padrão `so_quando_sobre_ela`: o nome tem de estar na pauta, e nunca depois de 🌶️ Mais ácido). Barra pelo título/tags e pela IA.

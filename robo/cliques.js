@@ -44,7 +44,8 @@ function lerCallback(data) {
   const d = s.match(/^dt\|(J\d{6}-\d+)\|(\d{8})$/);
   if (d) return { acao: 'dt', id: d[1], slot: d[2] };
   // v12.5: dx = confirma o descarte de pauta aprovada · dv = desiste do descarte
-  const m = s.match(/^(ap|aj|de|dx|dv|gc|ca|ft|ct|mc|ma|of|ei|pb|ag|ah|a0|a1|a2|a3|st|vg)\|(J\d{6}-\d+)$/);
+  // v12.7: yu = "✅ Já subi no YouTube" (vídeo longo, que o Buffer não publica)
+  const m = s.match(/^(ap|aj|de|dx|dv|gc|ca|ft|ct|mc|ma|of|ei|pb|ag|ah|a0|a1|a2|a3|st|vg|yu)\|(J\d{6}-\d+)$/);
   return m ? { acao: m[1], id: m[2] } : null;
 }
 // resposta escrita no Telegram: só vale se for resposta à mensagem em que o robô pediu a instrução
@@ -104,7 +105,7 @@ function diagnosticoFilaVazia(info, worker) {
   return null;
 }
 const ATALHOS = { mc: 'curto', ma: 'acido', of: 'formato' };
-const DEPOIS_DE_FECHADA = ['ca', 'ft', 'ct', 'aj', 'mc', 'ma', 'of', 'ei', 'pb', 'ag', 'ah', 'a0', 'a1', 'a2', 'a3', 'dt', 'de', 'dx', 'dv'];
+const DEPOIS_DE_FECHADA = ['ca', 'ft', 'ct', 'aj', 'mc', 'ma', 'of', 'ei', 'pb', 'ag', 'ah', 'a0', 'a1', 'a2', 'a3', 'dt', 'de', 'dx', 'dv', 'yu'];
 
 // ------------------------------------------------------------------ agenda (v4.0)
 // Horários fixos, em Brasília. "já passou hoje" vira amanhã sozinho.
@@ -165,7 +166,7 @@ function agendadasNoDisco() {
 const semEntidades = t => String(t || '').replace(/&([a-z])(acute|grave|circ|tilde|cedil|uml);/gi, (m, l, a) =>
   (l + { acute: '́', grave: '̀', circ: '̂', tilde: '̃', cedil: '̧', uml: '̈' }[a.toLowerCase()]).normalize('NFC'))
   .replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&amp;/g, '&');
-const resumoAgendada = p => ({ id: p.id, quando: p.agendado, formato: p.formato || '', arte: !!p.arte,
+const resumoAgendada = p => ({ id: p.id, quando: p.agendado, formato: p.formato || '', arte: !!p.arte, manual: !!p.youtube_manual,
   titulo: semEntidades((p.pauta || {}).titulo_curto || (p.conteudo || {}).gancho || '').slice(0, 60) });
 // junta a lista com a pauta que acabou de mudar (ela ainda não foi salva quando a mensagem é montada)
 function comPauta(lista, pauta) {
@@ -237,14 +238,19 @@ function aprovadasNoDisco() {
 // callback_data = "ag|J261207-12" (≤ 13 bytes): longe do limite de 64 bytes do Telegram.
 const POR_MENSAGEM = 8;
 function mensagensAgenda(agora = new Date(), lista = aprovadasNoDisco()) {
-  const futuras = lista.filter(x => x.quando && Date.parse(x.quando) > agora.getTime() - 3600000)
+  // v12.7: vídeo longo esperando você subir no YouTube fica numa seção própria (não é "sem horário")
+  const manuais = lista.filter(x => x.manual).map(x => Object.assign({}, x, { quando: null }));
+  const resto = lista.filter(x => !x.manual);
+  const futuras = resto.filter(x => x.quando && Date.parse(x.quando) > agora.getTime() - 3600000)
     .sort((a, b) => Date.parse(a.quando) - Date.parse(b.quando));
-  const sem = lista.filter(x => !x.quando).sort((a, b) => String(b.id).localeCompare(String(a.id)));
-  const itens = futuras.concat(sem);
+  const sem = resto.filter(x => !x.quando).sort((a, b) => String(b.id).localeCompare(String(a.id)));
+  const itens = futuras.concat(sem, manuais);
   if (!itens.length) return [{ texto: '📅 AGENDA\n\nNenhum post agendado nem aprovado esperando horário.\nAprove uma pauta e o robô reserva o próximo horário livre.', teclado: null }];
-  const linha = (x, i) => (i + 1) + '. ' + (x.quando ? rotuloHorario(x.quando, agora) : 'sem horário') + ' — ' + x.id
+  const linha = (x, i) => (i + 1) + '. ' + (x.manual ? 'subir no YouTube' : x.quando ? rotuloHorario(x.quando, agora) : 'sem horário') + ' — ' + x.id
     + (x.formato ? ' · ' + x.formato.replace(/_/g, ' ') : '') + (x.titulo ? ' — ' + x.titulo : '') + (x.arte ? '' : ' (arte ainda não pronta)');
-  const botoes = (x, i) => x.quando
+  const botoes = (x, i) => x.manual
+    ? [{ text: '✅ ' + (i + 1) + ' já subi', callback_data: 'yu|' + x.id }, { text: '🗑 ' + (i + 1), callback_data: 'de|' + x.id }]
+    : x.quando
     ? [{ text: '🔁 ' + (i + 1), callback_data: 'ag|' + x.id }, { text: '📤 ' + (i + 1), callback_data: 'pb|' + x.id },
       { text: '✖️ ' + (i + 1), callback_data: 'a0|' + x.id }, { text: '🗑 ' + (i + 1), callback_data: 'de|' + x.id }]
     : [{ text: '🗓 ' + (i + 1), callback_data: 'ag|' + x.id }, { text: '📤 ' + (i + 1), callback_data: 'pb|' + x.id },
@@ -253,7 +259,8 @@ function mensagensAgenda(agora = new Date(), lista = aprovadasNoDisco()) {
   itens.forEach((x, i) => {
     const l = linha(x, i);
     if (!atual || atual.n >= POR_MENSAGEM || atual.linhas.join('\n').length + l.length > 3500) grupos.push(atual = { linhas: [], teclas: [], n: 0 });
-    if (!x.quando && (i === 0 || itens[i - 1].quando)) atual.linhas.push('', '⏸ Aprovadas sem horário:');
+    if (x.manual && (i === 0 || !itens[i - 1].manual)) atual.linhas.push('', '▶️ Vídeo longo para subir à mão no YouTube (o Buffer só publica Shorts):');
+    else if (!x.manual && !x.quando && (i === 0 || itens[i - 1].quando)) atual.linhas.push('', '⏸ Aprovadas sem horário:');
     atual.linhas.push(l); atual.teclas.push(botoes(x, i)); atual.n++;
   });
   return grupos.map((g, k) => ({
@@ -456,6 +463,17 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
     return { salvar: true, botoes: 'nenhum', mensagem: '🗑 ' + pauta.id + ' descartada às ' + hora + '. O assunto continua bloqueado pela memória.' };
   }
   if (acao === 'dv') return { botoes: 'nenhum', resposta: 'ok — nada foi descartado' };
+  // v12.7: vídeo longo subido à mão no YouTube (o Buffer só publica Shorts) → marca como publicado
+  if (acao === 'yu') {
+    if (pauta.formato !== 'youtube_longo') return { resposta: 'só o vídeo longo do YouTube usa este botão' };
+    if (pauta.status === 'descartado') return { botoes: 'nenhum', resposta: 'pauta descartada' };
+    if (pauta.status === 'publicado') return { botoes: 'nenhum', resposta: 'já estava anotado como publicado' };
+    pauta.status = 'publicado';
+    pauta.publicacao = { youtube: { manual: true }, video: (pauta.arte || {}).video_url, quando: new Date().toISOString() };
+    delete pauta.agendado; delete pauta.publicando; delete pauta.falhas_publicacao;
+    marca('subido à mão no YouTube');
+    return { salvar: true, botoes: 'nenhum', resposta: 'anotado: ' + pauta.id + ' está no YouTube' };
+  }
   if (acao === 'dx') {
     if (pauta.status === 'descartado') return { botoes: 'nenhum', resposta: 'já estava descartada' };
     if (!aprovada(pauta)) return { botoes: 'nenhum', resposta: 'só pauta aprovada passa pela confirmação' };
@@ -1117,29 +1135,29 @@ async function longoPronto(pauta, r) {
     text: ('▶️ ' + pauta.id + (pauta.agendado ? ' — vai ao ar no YouTube ' + diaHoraBR(pauta.agendado) : ' — publicar no YouTube?') + '\n\nTÍTULO: ' + (k.titulo_youtube || k.gancho) + '\n\nDESCRIÇÃO:\n' + descricaoYoutube(pauta)).slice(0, 4000) });
 }
 
+// v12.7: o Buffer só publica Shorts (até 3 min, vertical) — o vídeo longo horizontal não passa por ele
+// (falhava e repetia o ⚠️ a cada rodada). Agora o robô manda UMA vez o pacote para subir à mão
+// (link do vídeo, título e descrição) e a pauta fica em "▶️ subir no YouTube" no /agenda até o ✅ Já subi.
+const BOTOES_YOUTUBE_MANUAL = id => ({ inline_keyboard: [[{ text: '✅ Já subi no YouTube', callback_data: 'yu|' + id }, { text: '🗑 Descartar', callback_data: 'de|' + id }]] });
+function textoYoutubeManual(pauta) {
+  const k = pauta.conteudo || {};
+  return ('▶️ ' + pauta.id + ' — hora de subir no YouTube (vídeo longo: o Buffer só publica Shorts).\n\nVÍDEO (baixe e suba no YouTube Studio): ' + pauta.arte.video_url
+    + '\n\nTÍTULO: ' + (k.titulo_youtube || k.gancho) + '\n\nDESCRIÇÃO:\n' + descricaoYoutube(pauta)).slice(0, 4000);
+}
 async function publicarLongo(pauta, agendada) {
-  const dono = String(segredo('TELEGRAM_CHAT_ID'));
-  try {
-    // à prova de repetição: se uma tentativa anterior chegou a mandar para o Buffer, não manda de novo sozinho
-    if (pauta.publicando) throw Object.assign(new Error('uma tentativa anterior pode ter chegado ao YouTube — confira o canal; se não estiver lá, apague o campo "publicando" da pauta e tente de novo'), { manter: true });
-    const k = pauta.conteudo || {};
-    pauta.publicando = new Date().toISOString(); salvarPauta(pauta);
-    const r = await require('./buffer').publicarNoYoutube({ url: pauta.arte.video_url, titulo: k.titulo_youtube || k.gancho, descricao: descricaoYoutube(pauta) });
-    pauta.status = 'publicado';
-    pauta.publicacao = { youtube: r, video: pauta.arte.video_url, quando: new Date().toISOString(), agendada: !!agendada };
-    delete pauta.agendado; delete pauta.publicando; delete pauta.falhas_publicacao;
-    pauta.historico.push({ ts: new Date().toISOString(), acao: 'enviado ao YouTube pelo Buffer (' + r.id + ')' });
-    salvarPauta(pauta);
-    await avisarAgenda(pauta.id, null);
-    // v12.5: deu certo → sem mensagem (o dono só quer aviso de falha)
-    log(pauta.id + ' enviado ao YouTube (' + r.canal + ') pelo Buffer');
-  } catch (e) {
-    if (!e.manter) delete pauta.publicando;
-    pauta.falhas_publicacao = (pauta.falhas_publicacao || 0) + 1;
-    pauta.historico.push({ ts: new Date().toISOString(), acao: 'falha ao publicar no YouTube: ' + e.message });
-    salvarPauta(pauta);
-    await tg('sendMessage', { chat_id: dono, text: '⚠️ ' + pauta.id + ': não consegui mandar ao YouTube (' + String(e.message).slice(0, 250) + ').', reply_markup: PRONTA(pauta.id) });
+  // à prova de repetição: o pacote vai uma vez só (o /agenda continua mostrando a pauta)
+  if (pauta.youtube_manual) {
+    if (pauta.agendado) { delete pauta.agendado; salvarPauta(pauta); await avisarAgenda(pauta.id, null); }
+    log(pauta.id + ': vídeo longo já está esperando subida manual'); return;
   }
+  pauta.youtube_manual = new Date().toISOString();
+  delete pauta.agendado; delete pauta.publicando; delete pauta.falhas_publicacao;
+  pauta.historico.push({ ts: new Date().toISOString(), acao: 'pacote para subir à mão no YouTube enviado' + (agendada ? ' (horário da agenda)' : '') });
+  salvarPauta(pauta);
+  await avisarAgenda(pauta.id, null);
+  await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), text: textoYoutubeManual(pauta), reply_markup: BOTOES_YOUTUBE_MANUAL(pauta.id),
+    link_preview_options: { is_disabled: true } });
+  log(pauta.id + ' pronto para subir à mão no YouTube');
 }
 
 // resposta ao "🕗 horário para J…": entende o texto, confere a pauta e agenda
@@ -1168,5 +1186,5 @@ async function aplicarHorarioEscrito(hor, dono) {
 if (require.main === module) {
   (process.argv.includes('--confirmar') ? confirmar() : principal()).catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { arteDaPauta, lerPauta, salvarPauta, PRONTA, AGENDA, GERENCIAR, CONFIRMA_DESCARTE, lerCallback, lerComando, mensagensAgenda, textoAjuda,
+module.exports = { textoYoutubeManual, BOTOES_YOUTUBE_MANUAL, arteDaPauta, lerPauta, salvarPauta, PRONTA, AGENDA, GERENCIAR, CONFIRMA_DESCARTE, lerCallback, lerComando, mensagensAgenda, textoAjuda,
   avisoPublicacao, proximaVaga, conflito, horasDaPauta, agendar, horariosProximos, textoAgenda, isoDoSlot, codigoSlot, lerInstrucaoEscrita, lerHorarioEscrito, lerComandoPauta, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };

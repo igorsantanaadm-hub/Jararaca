@@ -635,3 +635,19 @@ t2('avisos: post que saiu certo não gera mensagem; rede que falhou vira ⚠️ 
   assert.ok(/nenhuma pauta entregue[\s\S]*• y/.test(avisoDoDia('07/12', 0, ['• y'])));
 });
 console.log('✅ testes da v12.5 (agenda, especiais 21h, conflito, descarte, avisos) passaram.');
+t2('vídeo longo do YouTube (v12.7): subida à mão com ✅ Já subi e seção própria no /agenda', () => {
+  const { lerCallback: lc, aplicarAcao: aa, mensagensAgenda: ma, textoYoutubeManual: ty, BOTOES_YOUTUBE_MANUAL: bym } = require('./cliques');
+  assert.deepStrictEqual([lc('yu|J261205-3').acao, lc('yu|J261205-3').id], ['yu', 'J261205-3']);
+  const longo = nova({ id: 'J261205-3', status: 'aprovado', formato: 'youtube_longo', youtube_manual: '2026-12-08T10:00:00Z',
+    arte: { video_url: 'https://x/longo.mp4' }, conteudo: { titulo_youtube: 'Título', gancho: 'g', legenda: 'leg' }, fontes: [] });
+  assert.ok(/longo\.mp4[\s\S]*TÍTULO: Título/.test(ty(longo)));
+  assert.strictEqual(bym('J1').inline_keyboard[0][0].callback_data, 'yu|J1');
+  const [m] = ma(new Date('2026-12-08T12:00:00Z'), [{ id: 'J261205-3', quando: null, formato: 'youtube_longo', arte: true, manual: true, titulo: 'x' }]);
+  assert.ok(/subir à mão no YouTube[\s\S]*1\. subir no YouTube — J261205-3/.test(m.texto));
+  assert.deepStrictEqual(m.teclado.inline_keyboard[0].map(b => b.callback_data), ['yu|J261205-3', 'de|J261205-3']);
+  const r = aa(longo, 'yu', '10:00');
+  assert.ok(r.salvar); assert.strictEqual(longo.status, 'publicado'); assert.ok(longo.publicacao.youtube.manual);
+  assert.ok(!aa(longo, 'yu', '10:01').salvar, 'segundo clique não muda nada');
+  assert.ok(!aa(nova({ status: 'aprovado', formato: 'reel_narrado' }), 'yu', '10:00').salvar);
+});
+console.log('✅ testes da v12.7 (YouTube à mão) passaram.');
