@@ -24,11 +24,11 @@ Depois deles, o vídeo que estava esperando sobe sozinho na rodada seguinte.
 ## 2. Autorizar o canal (no seu computador)
 Na pasta do Jararaca, depois de um `git pull`:
 ```powershell
-node ferramentas/youtube-autorizar.js ID_DO_CLIENTE CHAVE_SECRETA
+node ferramentas/youtube-autorizar.js
 ```
-- O navegador abre. Escolha a conta e o **canal do Jararaca** (se tiver mais de um canal, a tela pergunta qual).
+- Ele pergunta o **ID do cliente** e a **chave secreta** (cole com o botão direito do mouse). Depois o navegador abre. Escolha a conta e o **canal do Jararaca** (se tiver mais de um canal, a tela pergunta qual).
 - Vai aparecer "O Google não verificou este app": clique em **Avançado → Acessar Robô Jararaca (não seguro)** → **Continuar**. É o seu próprio app.
-- O terminal mostra o nome do canal e o **YOUTUBE_REFRESH_TOKEN**.
+- O terminal mostra o nome do canal e já **copia o YOUTUBE_REFRESH_TOKEN**: no GitHub é só colar (Ctrl+V).
 
 ## 3. Gravar no GitHub
 **Jararaca → Settings → Secrets and variables → Actions → New repository secret**, três vezes:
