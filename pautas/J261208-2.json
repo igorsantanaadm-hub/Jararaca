@@ -1,6 +1,6 @@
 {
   "id": "J261208-2",
-  "status": "pendente",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-12-08T21:23:21.246Z",
   "formato": "reel_narrado",
@@ -230,6 +230,10 @@
     {
       "ts": "2026-12-08T21:23:21.246Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-09T09:49:20.887Z",
+      "acao": "descartado"
     }
   ]
 }
