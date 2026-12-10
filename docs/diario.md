@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-10 — Análise dos últimos posts (só diagnóstico, nada mudou no código)
+- Pedido do Igor: formatos, fotos/vídeos, slide de princípio e de Compartilhe. Base: `metricas/ultimo.json` (07/12), `dados/metricas.jsonl` e as artes de 03 a 09/12.
+- Achados: alcance de 6 a 27 por post (861 seguidores), **zero compartilhamentos** em todos os posts do Instagram, TikTok e Facebook com 0 visualizações, Shorts do YouTube com 245 no J261206-1. Ganchos repetem a fórmula "X decide/cria, você paga".
+- Artes: capas iguais (foto quase invisível), foto errada no J261203-1 (Parlamento de Budapeste, anterior à v12.6), "O" sozinho no fim da linha do gancho, legenda do Reel em pedaços sem sentido ("MIL E").
+- Sugestões: princípio vira conclusão concreta ou citação do Manual; CTA direcionado no lugar de "Compartilhe"; 3 ou 4 modelos de capa; fotos de agência e documentos oficiais; conferir TikTok e Facebook.
+
 ## 2026-12-08 — Vídeo longo direto pela API do YouTube (v12.9)
 - O Pipedream saiu do ar (incidente de segurança) e o Make grátis só aceita 5 MB. Mas desde 02/11/2026 o Google não deixa mais privado o vídeo de app não auditado, e o upload tem cota própria (100/dia). Então `robo/youtube.js` sobe direto: OAuth com refresh token, envio resumable, público, categoria 25, `containsSyntheticMedia` (narração por IA) e capa (se o canal permitir).
 - Segredos `YOUTUBE_CLIENT_ID/SECRET/REFRESH_TOKEN`; o token sai de `ferramentas/youtube-autorizar.js` (passo a passo em `docs/youtube-automatico.md`; app tem de ficar "Em produção", senão vence em 7 dias). O caminho por webhook (v12.8) saiu.
