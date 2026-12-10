@@ -1,0 +1,187 @@
+{
+  "id": "J261209-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-10T00:05:16.160Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Acordo reduz corte em emendas",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Novo acordo entre Congresso e governo reduz corte em emendas a um terço da proposta original",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNdld2NHVod1lodUY0RGdnR1R4VG1rLXFhS3Zta0VDVlQxcVdCZ21CMDR5OVpmS1E0RFR5UGFMbnpKZ0cwVmNCVm9TOGt3dWd1Rng2Uno4VEdIUnduMTFkbHl5WS1KV1NNMFhlWmRuQThheXdrNzJPamF2b2FyYjNHVDVENDB6dkNDNnpZQ1duamZObTdIS0ZSMDFuT3hCaHBsRFF3d2xpTEpjLVM1azdrQUM0NnN1OGNqR3E2b0tJUFM5c0NjaFcyclpFTHZYWFU5NzFJOHRpaUVUVW5B?oc=5",
+      "data": 1796858520000,
+      "veiculo": "Folha de S.Paulo",
+      "chave": "novo acordo entre congresso e governo reduz corte em emendas a um terc",
+      "id": 25,
+      "nota": 8,
+      "assunto": "Congresso reduz corte em emendas"
+    },
+    "tema_manual": "Orçamento e gasto público"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Congresso e governo fecharam acordo para limitar a R$ 10,8 bilhões o corte nas emendas de bancada estadual, recuando da proposta original de reduzir repasses em R$ 17,2 bilhões.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "Folha",
+          "Gazeta do Povo"
+        ]
+      },
+      {
+        "texto": "As emendas individuais de deputados e senadores, que somam R$ 28,5 bilhões no Orçamento de 2027, serão preservadas.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "Folha",
+          "Gazeta do Povo"
+        ]
+      },
+      {
+        "texto": "As emendas de comissão do Congresso ficarão fora do corte direto, embora possam ser contingenciadas pelo governo para cumprir a meta fiscal.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "Folha",
+          "Gazeta do Povo"
+        ]
+      },
+      {
+        "texto": "A proposta inicial do governo previa uma redução de 30% em todas as emendas, somando R$ 17,2 bilhões.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "Folha",
+          "Gazeta do Povo"
+        ]
+      },
+      {
+        "texto": "O acordo foi feito em um almoço nesta terça-feira (8.dez) com os presidentes da Câmara, Hugo Motta, e do Senado, Davi Alcolumbre, o ministro da Fazenda, Dario Durigan, e o futuro titular da pasta, Luiz Carlos Trabuco.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "Folha",
+          "Gazeta do Povo"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar votação da PEC e do projeto de lei de ajuste fiscal no Congresso.",
+    "nao_da_para_afirmar": "A pauta menciona 'reduz corte em emendas a um terço', mas as fontes mostram que o corte foi fixado em R$ 10,8 bilhões frente aos R$ 17,2 bilhões originais, o que representa cerca de 62,7% do valor inicial, e não um terço.",
+    "falta": "Texto final aprovado e promulgado da PEC e do projeto de lei.",
+    "veredito": "PASSA",
+    "motivo": "O fato central está plenamente confirmado pelas matérias.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 2 traz uma verdade inconveniente e forte sobre a dinâmica fiscal sem usar nenhum problema apontado."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "poder360.com.br",
+      "titulo": "Congresso e governo fecham acordo por corte de R$ 10,8 bi em emendas",
+      "url": "https://www.poder360.com.br/poder-congresso/congresso-e-governo-fecham-acordo-por-corte-de-r-108-bi-em-emendas",
+      "data": "Wed, 09 Dec 2026 03:06:49 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "Congresso vai reduzir corte em emendas a R$ 11 bilhões - 08/12/2026 - Economia - Folha",
+      "url": "https://www1.folha.uol.com.br/mercado/2026/12/congresso-fecha-acordo-com-governo-para-reduzir-corte-em-emendas-de-r-17-bi-para-r-11-bi.shtml",
+      "data": "Tue, 08 Dec 2026 18:52:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "gazetadopovo.com.br",
+      "titulo": "Congresso e governo fecham acordo para reduzir corte das emendas no ajuste fiscal",
+      "url": "https://www.gazetadopovo.com.br/republica/congresso-governo-acordo-reduzir-corte-emendas-ajuste-fiscal",
+      "data": "Wed, 09 Dec 2026 13:42:22 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Acordo entre governo e Congresso sobre cortes em emendas",
+    "cartao_aconteceu": "Congresso e governo firmaram acordo para limitar o corte em emendas de bancada a R$ 10,8 bilhões, preservando R$ 28,5 bilhões em emendas individuais para 2027.",
+    "cartao_debate": "Quem ganha e quem paga a conta na negociação do orçamento público?",
+    "cartao_lado": "O acordo apenas rearranja o uso político de recursos obtidos via coerção fiscal, dividindo a sociedade entre pagadores e consumidores de impostos.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Evidencia como o orçamento público serve a interesses políticos com dinheiro compulsório.",
+    "principio": "O Estado obtém renda pela coerção, não pela troca voluntária, dividindo a sociedade entre pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o grau de tolerância com ajustes fiscais negociados.",
+    "contra": "O governo devolve em serviços essenciais para a população.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios pagos por quem trabalha.",
+    "evitar": "Defender reforma tributária ou ajustes fiscais negociados como se tornassem o gasto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Negociaram o corte, mantiveram a conta.",
+    "ganchos_alternativos": [
+      "Corte negociado, privilégio garantido.",
+      "A fatia do bolo continua garantida."
+    ],
+    "legenda": "Governo e Congresso fecharam acordo para limitar a R$ 10,8 bilhões o corte nas emendas de bancada, segundo o Poder360 e a Folha. As emendas individuais de deputados e senadores, que somam R$ 28,5 bilhões no Orçamento de 2027, serão preservadas. Quando a caneta decide o destino do seu imposto, a única coisa que diminui é a sua liberdade.",
+    "cta": "Manda pro amigo que acha que o orçamento é negociado com o dinheiro deles.",
+    "story": "Você acha que acordo entre governo e Congresso reduz o seu imposto?",
+    "enquete": [
+      "Sim, alivia o país",
+      "Não, só protege privilégio"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post estruturado conforme as diretrizes do manual e restrito aos fatos confirmados.",
+    "manchete": "Cortaram o corte para salvar as emendas.",
+    "nota_visual": "Fundo preto com textura, tarjas em amarelo #FEC901 com texto em preto, fonte Anton. Destaque para R$ 10,8 bilhões e R$ 28,5 bilhões.",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "subtitulo": "R$ 28,5 bilhões em emendas preservadas para 2027.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      820,
+      821
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-10T00:05:16.160Z",
+      "acao": "criado"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "id": "J261209-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-10T00:03:03.947Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Senado discute PEC de corte de gastos",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Senado discute PEC que prevê corte de emendas parlamentares e redução de gastos públicos",
+      "link": "https://g1.globo.com/politica/ao-vivo/senado-pec-ajuste-fical.ghtml",
+      "data": 1796860414000,
+      "veiculo": "g1 Economia",
+      "chave": "senado discute pec que preve corte de emendas parlamentares e reducao ",
+      "id": 2,
+      "nota": 8,
+      "assunto": "Senado discute PEC de corte de gastos"
+    },
+    "tema_manual": "Orçamento e dívida"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Senado deve iniciar a discussão de uma Proposta de Emenda à Constituição (PEC) para o ajuste das contas públicas com medidas que incluem a limitação do crescimento real das despesas a 1,8%, a proibição de novas vinculações de receitas e a redução de gastos com emendas parlamentares.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          4,
+          6,
+          7
+        ],
+        "veiculos": [
+          "Senado",
+          "tribunadearapiraca.com",
+          "grupogen.com.br"
+        ]
+      },
+      {
+        "texto": "A PEC do ajuste fiscal será relatada pelo senador Camilo Santana (PT-CE) no Senado e apresentada pelo senador Jaques Wagner (PT-BA).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3,
+          5
+        ],
+        "veiculos": [
+          "Metrópoles",
+          "faroldabahia.com.br",
+          "cartacapital.com.br"
+        ]
+      },
+      {
+        "texto": "A proposta prevê uma redução de até 30% ou de 30% nas emendas parlamentares individuais, de bancada e de comissão.",
+        "status": "DIVERGENTE",
+        "fontes": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "veiculos": [
+          "Metrópoles",
+          "Senado",
+          "faroldabahia.com.br",
+          "metrovalenoticias.com.br"
+        ]
+      },
+      {
+        "texto": "O corte de até 30% nas emendas parlamentares e nos fundos partidário e eleitoral, previsto na PEC, enfrenta resistência no Congresso, segundo lideranças ouvidas pela CNN Brasil.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          2
+        ],
+        "veiculos": [
+          "metrovalenoticias.com.br"
+        ]
+      },
+      {
+        "texto": "O Palácio do Planalto negou qualquer recuo sobre limites à saúde e à educação e garantiu que não haverá corte de direitos ou benefícios sociais.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "Metrópoles",
+          "faroldabahia.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar se a PEC foi formalmente apresentada no Senado e o andamento da tramitação.",
+    "nao_da_para_afirmar": "Que a PEC já foi aprovada pelo Congresso.",
+    "falta": "Texto oficial da PEC protocolada no Senado.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a discussão e apresentação da PEC de ajuste fiscal no Senado está confirmado por várias fontes.",
+    "ajustes": []
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")",
+    "há número DIVERGENTE entre veículos: confira se o texto não usa a versão em disputa"
+  ],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "faroldabahia.com.br",
+      "titulo": "Camilo Santana será relator da PEC do ajuste fiscal no Senado - Farol da Bahia",
+      "url": "https://www.faroldabahia.com.br/noticia/camilo-santana-sera-relator-da-pec-do-ajuste-fiscal-no-senado",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "metrovalenoticias.com.br",
+      "titulo": "Ajuste fiscal: Congresso resiste a corte de 30% nas emendas",
+      "url": "https://metrovalenoticias.com.br/noticias/ajuste-fiscal-congresso-resiste-corte-30-emendas-fundo-eleitoral",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "metropoles.com",
+      "titulo": "Camilo Santana será o relator da PEC do ajuste fiscal no Senado",
+      "url": "https://www.metropoles.com/brasil/camilo-santana-sera-o-relator-da-pec-do-ajuste-fiscal-no-senado",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "tribunadearapiraca.com",
+      "titulo": "Senado vai analisar PEC com novas medidas de ajuste fiscal",
+      "url": "https://tribunadearapiraca.com/noticia/25484/senado-vai-analisar-pec-com-novas-medidas-de-ajuste-fiscal",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "cartacapital.com.br",
+      "titulo": "Com cortes em emendas e gastos públicos, governo Lula apresenta novo pacote fiscal",
+      "url": "https://www.cartacapital.com.br/economia/com-cortes-em-emendas-e-gastos-publicos-governo-lula-apresenta-novo-pacote-fiscal",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Senado vai analisar PEC com novas medidas de ajuste fiscal — Senado Notícias",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/07/senado-vai-analisar-pec-com-novas-medidas-de-ajuste-fiscal",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "blog.grupogen.com.br",
+      "titulo": "PEC da redução da maioridade penal está na pauta de hoje – 8.12.2026 - GEN Jurídico",
+      "url": "https://blog.grupogen.com.br/juridico/tipo/informativo/pec-da-reducao-da-maioridade-penal-esta-na-pauta-de-hoje",
+      "data": "",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Senado discute PEC de corte de gastos públicos",
+    "cartao_aconteceu": "O Senado iniciou a discussão de uma Proposta de Emenda à Constituição para ajustar as contas públicas, prevendo limitação de despesas e redução de emendas parlamentares.",
+    "cartao_debate": "O Estado consegue gastar menos sem criar novos impostos ou apenas reorganiza o próprio privilégio?",
+    "cartao_lado": "Enquanto o governo discute limitar o próprio crescimento de gastos, o dinheiro que financia a máquina continua saindo do bolso do cidadão sob coerção.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Foca na limitação do governo e na crítica ao uso compulsório da renda pela máquina estatal.",
+    "principio": "O Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre a eficácia de reformas fiscais legisladas versus a abolição imediata de gastos estatais.",
+    "contra": "O governo devolve em serviços para a sociedade.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios com o esforço de quem trabalha.",
+    "evitar": "Defender ajuste fiscal como solução definitiva sem questionar a legitimidade da arrecadação.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Corte de gastos no papel, imposto na veia.",
+    "ganchos_alternativos": [
+      "Promessa de economia com o seu dinheiro.",
+      "O governo decide gastar um pouco menos."
+    ],
+    "legenda": "O Senado discute uma Proposta de Emenda à Constituição para tentar ajustar as contas públicas, limitando despesas e reduzindo emendas parlamentares. Segundo o Metrópoles, a medida prevê cortes nas emendas, enquanto o Planalto garante que não haverá redução de benefícios sociais. Segundo o metrovalenoticias.com.br, a proposta enfrenta resistência de lideranças no Congresso. O dinheiro gasto pela máquina pública nunca brotou de árvore: é o fruto do trabalho de quem produz, confiscado compulsoriamente.",
+    "cta": "Manda pro amigo que acha que governo economiza.",
+    "story": "Você acredita que o governo realmente vai cortar gastos?",
+    "enquete": [
+      "Vai cortar sim",
+      "Só fachada"
+    ],
+    "citacao_tipo": "parafrase",
+    "citacao": "Na linha de Murray Rothbard, o Estado obtém seu rendimento através da coerção, dividindo a sociedade entre quem paga e quem consome impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Conteúdo alinhado às regras, fatos checados e tom correto.",
+    "slides": [
+      {
+        "titulo": "Ajuste fiscal no papel",
+        "texto": "O Senado começou a discutir uma Proposta de Emenda à Constituição para tentar controlar as contas públicas e limitar despesas.",
+        "visual": "Texto centralizado com destaque na palavra AJUSTE em fundo preto e detalhes em amarelo."
+      },
+      {
+        "titulo": "Corte nas emendas",
+        "texto": "A proposta discutida prevê redução nos gastos com emendas parlamentares, gerando debate e resistência entre os próprios congressistas.",
+        "visual": "Gráfico de barras simples representando a discussão de cortes."
+      },
+      {
+        "titulo": "A promessa oficial",
+        "texto": "O Palácio do Planalto garantiu que os gastos gerais continuam protegidos e que não haverá corte de direitos sociais.",
+        "visual": "Silhueta estilizada de prédio público com interrogação."
+      },
+      {
+        "titulo": "A vida real",
+        "texto": "Enquanto o Congresso discute como administrar o orçamento, a fatura de toda essa máquina continua pesando no bolso de quem trabalha.",
+        "visual": "Ícone de cédula de dinheiro com barras verticais."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "manchete": "Senado debate PEC de corte de gastos",
+    "nota_visual": "Fundo preto com tarjas amarelas em destaque para os números e termos principais, seguindo a identidade visual corporativa.",
+    "citacaoExibida": "Na linha de Murray Rothbard, o Estado obtém seu rendimento através da coerção, dividindo a sociedade entre quem paga e quem consome impostos."
+  },
+  "telegram": {
+    "message_ids": [
+      814,
+      815,
+      816
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-10T00:03:03.947Z",
+      "acao": "criado"
+    }
+  ]
+}
