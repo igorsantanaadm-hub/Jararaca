@@ -205,7 +205,8 @@ async function gemini(sistema, pedido, schema, temperatura, rotulo, modelo) {
 }
 
 // ------------------------------------------------------------------ Tavily
-async function pesquisar(consulta, modo) {
+async function pesquisar(consulta, modo, dias) {
+  // dias: janela da busca de notícias (padrão cfg.dias_busca); 0 = sem limite de data (especiais de história e de impostos, v13.2)
   // modo: 'avancada' (imprensa, 2 créditos), 'basica' (imprensa, 1 crédito), 'oficial' (sites oficiais, 1 crédito)
   const q = String(consulta || '').slice(0, 380);
   if (!q.trim()) return [];
@@ -213,7 +214,8 @@ async function pesquisar(consulta, modo) {
     ? { query: q, topic: 'general', time_range: 'month', max_results: 5, search_depth: 'basic', include_answer: false, include_raw_content: true, include_domains: OFICIAIS }
     // v12.4: 'days' sumiu da documentação da Tavily; a janela vai por start_date (AAAA-MM-DD).
     // 'geral' = reserva sem o filtro de notícias (topic news às vezes volta vazio)
-    : { query: q, topic: modo === 'geral' ? 'general' : 'news', start_date: new Date(Date.now() - (cfg.dias_busca || 4) * 86400000).toISOString().slice(0, 10),
+    : { query: q, topic: modo === 'geral' || dias === 0 ? 'general' : 'news',
+        ...(dias === 0 ? {} : { start_date: new Date(Date.now() - (dias || cfg.dias_busca || 4) * 86400000).toISOString().slice(0, 10) }),
         max_results: 8, search_depth: modo === 'avancada' ? 'advanced' : 'basic', include_answer: false, include_raw_content: true, exclude_domains: FORA_DA_BUSCA,
         ...(modo === 'geral' ? { country: 'brazil' } : {}) };
   CONTA.tavily += modo === 'avancada' ? 2 : 1;
@@ -294,7 +296,25 @@ async function coletar(memoria) {
 }
 
 // ------------------------------------------------------------------ 2. triagem + escolha das candidatas
+// v13.2: calendário fixo (datas que se repetem todo ano). Na semana da data, a triagem dá prioridade às manchetes sobre ela.
+const CALENDARIO = [
+  { de: '01-01', ate: '01-10', texto: 'novo salário mínimo passa a valer; IPVA e IPTU do ano chegam' },
+  { de: '03-01', ate: '03-20', texto: 'começa a entrega da declaração do Imposto de Renda' },
+  { de: '04-08', ate: '04-15', texto: 'governo envia a LDO (Lei de Diretrizes Orçamentárias) ao Congresso até 15/04' },
+  { de: '05-15', ate: '05-31', texto: 'fim do prazo da declaração do Imposto de Renda' },
+  { de: '05-20', ate: '06-05', texto: 'Dia da Liberdade de Impostos (dia do ano em que o brasileiro para de trabalhar só para pagar imposto) e Feirão do Imposto' },
+  { de: '07-10', ate: '07-17', texto: 'Congresso precisa votar a LDO antes do recesso de julho' },
+  { de: '08-24', ate: '08-31', texto: 'governo envia o Orçamento do ano seguinte (PLOA), com a proposta do salário mínimo, até 31/08' },
+  { de: '12-01', ate: '12-23', texto: 'votação do Orçamento do ano seguinte e decreto do novo salário mínimo' }
+];
+function datasDoCalendario(agora = new Date(), dias = 7) {
+  const md = t => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', month: '2-digit', day: '2-digit' }).format(new Date(t));
+  const janela = Array.from({ length: dias + 1 }, (_, i) => md(agora.getTime() + i * 86400000));
+  return CALENDARIO.filter(c => janela.some(d => d >= c.de && d <= c.ate)).map(c => c.texto);
+}
 async function triagem(candidatos, memoria) {
+  const datas = datasDoCalendario();
+  const calendario = datas.length ? 'DATAS DO CALENDÁRIO DESTA SEMANA (prioridade): ' + datas.join('; ') + '\n\n' : '';
   const usados = ((memoria && memoria._temas) || []).map(t => chaves(t.t));
   const schema = { type: 'OBJECT', properties: { itens: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
     id: { type: 'INTEGER' }, nota: { type: 'INTEGER' }, assunto: { type: 'STRING' } }, required: ['id', 'nota', 'assunto'] } } }, required: ['itens'] };
@@ -305,7 +325,7 @@ async function triagem(candidatos, memoria) {
     const lista = parte.map(c => '[' + c.id + '] (' + c.veiculo + ') ' + c.titulo).join('\n');
     try {
       const jaUsados = ((memoria && memoria._temas) || []).map(t => '- ' + t.t).join('\n');
-      const r = await gemini(P.SYS_TRIAGEM, (jaUsados ? 'ASSUNTOS JÁ PUBLICADOS NOS ÚLTIMOS DIAS (dê nota 0 a qualquer manchete sobre o mesmo fato, mesmo com outras palavras):\n' + jaUsados + '\n\n' : '') + 'MANCHETES:\n' + lista, schema, 0.2, 'Triagem ' + (i / lote + 1));
+      const r = await gemini(P.SYS_TRIAGEM, calendario + (jaUsados ? 'ASSUNTOS JÁ PUBLICADOS NOS ÚLTIMOS DIAS (dê nota 0 a qualquer manchete sobre o mesmo fato, mesmo com outras palavras):\n' + jaUsados + '\n\n' : '') + 'MANCHETES:\n' + lista, schema, 0.2, 'Triagem ' + (i / lote + 1));
       for (const x of (r.itens || [])) if (parte.some(c => c.id === Number(x.id))) notas.set(Number(x.id), { nota: Number(x.nota) || 0, assunto: x.assunto || '' });
     } catch (e) { falhas++; log('triagem do lote', i / lote + 1, 'falhou:', e.message); }
   }
@@ -371,14 +391,15 @@ async function prepararPautas(lista) {
 // ------------------------------------------------------------------ 3. pesquisa da pauta
 async function pesquisarPauta(p) {
   const manchete = p.noticia.titulo;
-  let lista = relevantes(await pesquisar(p.busca || manchete, cfg.busca_avancada !== false ? 'avancada' : 'basica'), manchete);
+  const dias = p.dias_busca;
+  let lista = relevantes(await pesquisar(p.busca || manchete, cfg.busca_avancada !== false ? 'avancada' : 'basica', dias), manchete);
   if (new Set(lista.map(m => m.dominio)).size < 2) {
     log('  busca fraca (' + lista.length + ' relevantes) — tentando com a manchete');
-    lista = juntar(lista, relevantes(await pesquisar(manchete, 'basica').catch(() => []), manchete));
+    lista = juntar(lista, relevantes(await pesquisar(manchete, 'basica', dias).catch(() => []), manchete));
   }
   if (!lista.length) {
     log('  nada nas notícias — tentando a busca geral');
-    lista = relevantes(await pesquisar(p.busca || manchete, 'geral').catch(e => { log('  busca geral falhou:', e.message); return []; }), manchete);
+    lista = relevantes(await pesquisar(p.busca || manchete, 'geral', dias).catch(e => { log('  busca geral falhou:', e.message); return []; }), manchete);
   }
   return lista.slice(0, 7);
 }
@@ -460,7 +481,7 @@ async function reforcarChecagem(p, c, materias) {
   let novas = [];
   for (const a of fracas) {
     try {
-      const achadas = relevantes(await pesquisar(a.texto.replace(/\[\d+\]/g, ''), 'basica'), a.texto + ' ' + p.noticia.titulo)
+      const achadas = relevantes(await pesquisar(a.texto.replace(/\[\d+\]/g, ''), 'basica', p.dias_busca), a.texto + ' ' + p.noticia.titulo)
         .filter(m => emComum(chaves(p.noticia.titulo), chaves(m.titulo + ' ' + m.trecho)) >= 1);
       novas = juntar(novas, achadas);
     } catch (e) { log('  busca do fato falhou:', e.message); }
@@ -568,7 +589,8 @@ async function escrever(p, c) {
     + (tema ? '\n\nTEMA DO MANUAL MAIS PRÓXIMO (use o princípio, a objeção e o erro DESTE tema, escolhendo a objeção que mais combina com o caso; só troque de tema se outro for claramente melhor):\n' + tema : '')
     + '\n\nFATOS CHECADOS:\n' + listaFatos(c)
     + '\nLado A e Lado B documentados: ' + (temLadoAB(c) ? 'SIM' : 'NÃO (incoerencia_tipo = "não se aplica")')
-    + '\nFalta confirmar: ' + (c.falta || 'nada') + '\nNão dá para afirmar: ' + (c.nao_da_para_afirmar || 'nada');
+    + '\nFalta confirmar: ' + (c.falta || 'nada') + '\nNão dá para afirmar: ' + (c.nao_da_para_afirmar || 'nada')
+    + (p.instrucao_especial ? '\n\nESTE É UM ESPECIAL FIXO — esta instrução vale acima das outras sobre estrutura e tom (as regras de fatos continuam):\n' + p.instrucao_especial : '');
   const completo = k => ehReel(p) ? (k.roteiro || []).length >= 3 : p.formato === 'carrossel' ? (k.slides || []).length >= 3 : !!String(k.manchete || '').trim();
   let k = await gemini(SISTEMA_TEXTO(), pedido, schema, 0.7, 'Texto', cfg.modelo_texto);
   if (!completo(k)) {
@@ -1073,7 +1095,7 @@ if (require.main === module) {
   });
 }
 module.exports = { emPortugues, principal, avisoDoDia, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
-  reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero, resumoDoDia, ehRodadaDaTarde,
+  reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero, resumoDoDia, ehRodadaDaTarde, datasDoCalendario,
   // usados pela pauta sob encomenda (robo/encomenda.js)
   produzir, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,
   // usados pelos especiais (robo/especiais.js)

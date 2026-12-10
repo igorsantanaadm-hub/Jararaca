@@ -3,16 +3,18 @@ name: Jararaca Especiais
 # Especiais fixos da semana, preparados na VÉSPERA às 20h de Brasília (23h UTC) e enviados ao Telegram para aprovação:
 #   domingo → "Explica em 30 s" (publicar segunda) · terça → "Quanto custa?" (quarta) · quinta → "O Bote da Semana" (sexta)
 #   sábado → vídeo longo do YouTube (domingo, só no YouTube)
-# Usa só fatos já checados das pautas aprovadas/publicadas na semana. Nada é publicado sem o seu clique.
+#   v13.2: segunda → "Na conta de quem?" (terça 19h) · sexta → "Aconteceu nesse dia" ou "Mito × Fato" (sábado 19h)
+# Os quatro primeiros usam só fatos já checados das pautas da semana; os dois da v13.2 pesquisam e checam como a pauta do dia.
+# Nada é publicado sem o seu clique.
 on:
   schedule:
-    - cron: '7 23 * * 0,2,4,6'
+    - cron: '7 23 * * 0,1,2,4,5,6'
   workflow_dispatch:
     inputs:
       tipo:
         description: 'Qual especial (hoje = o do dia da semana)'
         type: choice
-        options: [hoje, explica, quanto_custa, bote, youtube]
+        options: [hoje, explica, quanto_custa, bote, youtube, na_conta, aconteceu]
         default: hoje
       forcar:
         description: 'Fazer de novo mesmo se já saiu nas últimas 20 h'
@@ -29,7 +31,7 @@ concurrency:
 jobs:
   especial:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40   # v13.2: os especiais com pesquisa podem tentar até 5 temas
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,6 +46,7 @@ jobs:
       - name: Preparar o especial
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}   # v13.2: Na conta de quem? e Aconteceu nesse dia pesquisam
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TIPO: ${{ github.event.inputs.tipo || 'hoje' }}

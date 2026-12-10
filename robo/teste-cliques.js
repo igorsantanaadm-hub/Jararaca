@@ -505,8 +505,33 @@ t2('especiais: escolhe só o que foi aprovado/publicado na semana, sem repetir t
   assert.strictEqual(e.tipoDeHoje(new Date('2026-11-22T23:07:00Z')), 'explica', 'domingo 20h07 em Brasília');
   assert.strictEqual(e.tipoDeHoje(new Date('2026-11-24T23:07:00Z')), 'quanto_custa');
   assert.strictEqual(e.tipoDeHoje(new Date('2026-11-26T23:07:00Z')), 'bote');
-  assert.strictEqual(e.tipoDeHoje(new Date('2026-11-23T23:07:00Z')), null);
+  assert.strictEqual(e.tipoDeHoje(new Date('2026-11-25T23:07:00Z')), null, 'quarta não prepara especial');
   assert.strictEqual(e.tipoDeHoje(new Date('2026-11-28T23:07:00Z')), 'youtube', 'sábado 20h07: vídeo longo do domingo');
+});
+
+t2('especiais com pesquisa (v13.2): segunda → Na conta de quem? (terça 19h), sexta → Aconteceu nesse dia (sábado 19h)', () => {
+  const e = require('./especiais');
+  const { vagaGuardadaDoEspecial } = require('./cliques');
+  assert.strictEqual(e.tipoDeHoje(new Date('2026-11-23T23:07:00Z')), 'na_conta', 'segunda 20h07');
+  assert.strictEqual(e.tipoDeHoje(new Date('2026-11-27T23:07:00Z')), 'aconteceu', 'sexta 20h07');
+  assert.ok(e.TIPOS.na_conta.pesquisa && e.TIPOS.aconteceu.pesquisa && e.TIPOS.mito.pesquisa);
+  // rodízio dos produtos: o que saiu nas últimas 10 semanas fica de fora; descartado não conta
+  const agora = Date.parse('2026-12-14T23:07:00Z');
+  const usado = (item, dias, status) => ({ especial: 'na_conta', tema_especial: item, status: status || 'publicado', criado: new Date(agora - dias * 86400000).toISOString() });
+  assert.strictEqual(e.escolherItem([], agora).item, 'gasolina');
+  assert.strictEqual(e.escolherItem([usado('gasolina', 7)], agora).item, 'conta de luz');
+  assert.strictEqual(e.escolherItem([usado('gasolina', 7, 'descartado')], agora).item, 'gasolina');
+  assert.strictEqual(e.escolherItem([usado('gasolina', 80)], agora).item, 'gasolina', 'depois de 10 semanas volta');
+  const todos = e.ITENS_CONTA.map((i, n) => usado(i.item, 60 - n));
+  assert.strictEqual(e.escolherItem(todos, agora).item, 'gasolina', 'todos usados: o mais antigo');
+  // o dia do calendário é o da publicação (amanhã, em Brasília), mesmo virando o mês
+  assert.strictEqual(e.diaDaPublicacao(new Date('2026-12-11T23:07:00Z')).texto, '12/12');
+  assert.strictEqual(e.diaDaPublicacao(new Date('2027-01-01T01:30:00Z')).texto, '01/01', '31/12 22h30 em Brasília → 01/01');
+  // vão ao ar às 19h do dia seguinte, como os outros especiais (Mito × Fato também)
+  for (const especial of ['na_conta', 'aconteceu', 'mito']) {
+    const iso = vagaGuardadaDoEspecial({ id: 'J261214-3', status: 'pendente', formato: 'reel_narrado', especial, criado: '2026-12-14T23:07:00Z' }, new Date(agora));
+    assert.strictEqual(iso, '2026-12-15T22:00:00.000Z', especial + ': terça 19h');
+  }
 });
 
 // ---- v12.5: o dono só aprova, o robô agenda

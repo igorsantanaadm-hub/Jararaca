@@ -34,7 +34,7 @@ Todo dia às 7h (horário de Brasília) o robô faz isto:
 
 ## Uso
 
-- **Especiais da semana** (workflow *Jararaca Especiais*, chegam na véspera às 20h): domingo *Explica em 30 s*, terça *Quanto custa?*, quinta *O Bote da Semana*. Usam só fatos já checados das pautas da semana; aprovação igual às outras.
+- **Especiais da semana** (workflow *Jararaca Especiais*, chegam na véspera às 20h): domingo *Explica em 30 s*, terça *Quanto custa?*, quinta *O Bote da Semana*. Usam só fatos já checados das pautas da semana; aprovação igual às outras. Desde a v13.2 há mais dois, com pesquisa e checagem novas (como a pauta do dia): segunda prepara *Na conta de quem?* (quanto do preço de um produto é imposto, publica terça 19h) e sexta prepara *Aconteceu nesse dia* (ou *Mito × Fato* se nenhum fato da data passar na checagem; publica sábado 19h).
 
 - **Agenda pelo Telegram:** `/agenda` lista os posts agendados (e os aprovados sem horário) com botões 🔁 Trocar horário · 📤 Publicar agora · ✖️ Tirar da agenda · 🗑 Descartar. `/ajuda` mostra os comandos e os botões.
 - **Avisos:** o Telegram só recebe mensagem quando algo falha (rede que recusou o post, rodada do dia com erro técnico ou sem nenhuma pauta, token do Instagram). Post que saiu certo, resumo diário das 6h08 e relatório de métricas da segunda não chegam mais (as métricas continuam gravadas em `metricas/` e `dados/`).

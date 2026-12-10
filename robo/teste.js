@@ -292,6 +292,14 @@ t('métricas diárias: seguidores 1 vez por dia (data de Brasília) e canal do Y
     } finally { Object.assign(q.CONFIG, antes); fs.rmSync(pasta, { recursive: true, force: true }); }
   });
 }
+t('calendário fixo (v13.2): datas da semana entram na triagem como prioridade', () => {
+  assert.ok(r.datasDoCalendario(new Date('2026-05-25T12:00:00Z')).some(x => /Imposto de Renda/.test(x)));
+  assert.ok(r.datasDoCalendario(new Date('2026-05-25T12:00:00Z')).some(x => /Liberdade de Impostos/.test(x)));
+  assert.ok(r.datasDoCalendario(new Date('2026-12-28T12:00:00Z')).some(x => /salário mínimo passa a valer/.test(x)), 'a semana olha para frente e vira o ano');
+  assert.deepStrictEqual(r.datasDoCalendario(new Date('2026-10-10T12:00:00Z')), [], 'semana sem data: nada');
+  const P = require('./prompts');
+  assert.ok(/Diário Oficial/.test(P.SYS_TRIAGEM) && /Prometeu × Fez/.test(P.SYS_TRIAGEM));
+});
 t('rodadas (v13.1): tarde depois do meio-dia; dia de especial e Reels do dia contam certo', () => {
   assert.ok(!r.ehRodadaDaTarde(new Date('2026-12-10T09:08:00Z')) && r.ehRodadaDaTarde(new Date('2026-12-10T17:07:00Z')));
   const agora = new Date('2026-12-10T17:07:00Z');   // quinta 14h07 em Brasília

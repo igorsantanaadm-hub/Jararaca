@@ -12,6 +12,10 @@ NOTA ALTA (7–10) quando:
 3. Há contraste com o bolso do cidadão ou privilégio do poder, ou incoerência documentável.
 4. Alcance nacional (governo federal, Congresso, STF, agências). Fato municipal/estadual só se for emblemático.
 O alvo é a hipocrisia do poder, de qualquer lado: governo, oposição, STF, centrão. Não favoreça nenhum partido.
+PRIORIDADE (some 1 ou 2 pontos, sem passar de 10):
+- achado no Diário Oficial ou no Portal da Transparência: ato publicado, nomeação, contrato, gasto, cartão corporativo, diária, reajuste de salário de autoridade;
+- "Prometeu × Fez": promessa documentada (campanha, discurso, programa) contrariada por um ato concreto;
+- a manchete trata de uma DATA DO CALENDÁRIO desta semana (se a lista vier no pedido): prazo do IR, reajuste do mínimo, Orçamento, Dia da Liberdade de Impostos etc.
 NOTA BAIXA (0–4): crime/polícia/tragédia, fofoca, esporte, celebridade, vida privada, boato, opinião sem fato, assunto fora do manual, notícia internacional sem efeito no Brasil.
 
 Devolva SOMENTE as manchetes com nota 5 ou mais. 'assunto': 3 a 7 palavras que identifiquem o FATO (quem + o quê), para agrupar manchetes iguais de veículos diferentes.`;
