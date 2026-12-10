@@ -44,7 +44,7 @@ const c0 = { afirmacoes: [{ texto: 'Prefeito autorizou show por R$ 320 mil', sta
 const base = () => ({ linha: 'libertário', gancho: 'Corte de gastos? Só pra você.', legenda: 'O show saiu caro. Segundo o g1, custou R$ 320 mil.\n\nOs dois lados fazem igual.', cta: 'Manda pro amigo que paga imposto.',
   story: 'Você pagaria esse show?', enquete: ['Pagaria', 'Jamais'], citacao_tipo: 'nenhuma', citacao: '', incoerencia_tipo: 'não se aplica' });
 const reel = { formato: 'reel_narrado', titulo_curto: 'x', tema_manual: 'Tributação', noticia: { titulo: 'Prefeito autoriza show por R$ 320 mil' } };
-const fala = 'O prefeito mandou cortar gastos e na mesma semana autorizou o show pago com o seu imposto enquanto falta remédio no posto e a fila só cresce na cidade inteira sem previsão de melhora para ninguém. E quem paga essa conta é você, que trabalha, paga imposto e ainda ouve que não tem dinheiro para o básico.';
+const fala = 'O prefeito mandou cortar gastos e na mesma semana autorizou o show pago com o seu imposto enquanto falta remédio no posto. E quem paga essa conta é você, que trabalha, paga imposto e ainda ouve que não tem dinheiro para o básico.';
 t('números: "R$ 320 mil" na tela e número por extenso na FALA não geram alerta', () => {
   const k = Object.assign(base(), { roteiro: [{ tempo: '0-5', fala: 'Trezentos e vinte mil reais num show.', tela: 'R$ 320 MIL', visual: '' }, { tempo: '5-25', fala, tela: 'CORTE PRA QUEM?', visual: '' }] });
   assert.deepStrictEqual(r.travas(reel, k, c0).alertas, []);
@@ -54,7 +54,7 @@ t('números: algarismo na fala, extenso na tela e número inventado geram alerta
   const a = r.travas(reel, k, c0).alertas.join(' | ');
   assert.ok(/fala com algarismo/.test(a)); assert.ok(/por extenso no texto escrito/.test(a)); assert.ok(/não está nos fatos checados: 500/.test(a));
 });
-t('formatos: Reel até 60s; carrossel de 5 a 10 slides', () => {
+t('formatos: Reel de 15 a 25 s (v13.0); carrossel de 5 a 10 slides', () => {
   const longo = Array.from({ length: 4 }, (_, i) => ({ tempo: '', fala: fala, tela: 'TELA ' + (i + 1), visual: '' }));
   assert.ok(/duração estimada/.test(r.travas(reel, Object.assign(base(), { roteiro: longo }), c0).alertas.join()));
   const car = Object.assign({}, reel, { formato: 'carrossel' });

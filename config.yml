@@ -16,6 +16,10 @@ barradas_horas: 20              # pauta barrada na checagem só fica de fora por
 permitir_reel_trecho: false     # true = o robô pode sugerir Reel com trecho real de fala de autoridade (TV Câmara/Senado)
 horarios_agenda: [12, 19]      # horários de costume (Brasília): viram botões dos próximos dias no Telegram e aparecem no 📅 Ver agenda
 horario_especiais: 21           # especiais (Explica, Quanto custa?, Bote) reservam este horário no dia de publicar, fora do 12h/19h das notícias. Dias de especial = 3 posts
+# Reel (v13.0, 10/12/2026: teste de retenção — assistiam 2,5 a 10 s de ~33 s)
+reel_duracao: [15, 25]          # segundos (fala de ~40 a 60 palavras). Os especiais têm a duração deles
+reel_cartao_final: false        # false = o Reel termina na punchline, sem o cartão amarelo "Compartilhe" (o vídeo longo do YouTube mantém)
+reels_por_dia: 1                # na rodada diária, pelo menos X pauta(s) sai(em) em Reel (0 = a IA escolhe livre)
 slide_cta: true                # false = o carrossel sai sem o slide final de CTA (o CTA continua na legenda). Dá para trocar por pauta no botão 🧹
 # Foto de fundo das artes (v12.6): bancos grátis, na ordem. agencias = foto da própria matéria quando a fonte é Agência Brasil,
 # Agência Senado ou Agência Câmara (crédito da agência obrigatório; foto de Reuters/AFP/AP/Getty/EFE/Divulgação nunca entra).

@@ -514,7 +514,7 @@ function schemaConteudo(p) {
     cartao_tema: { type: 'STRING' }, cartao_aconteceu: { type: 'STRING' }, cartao_debate: { type: 'STRING' }, cartao_lado: { type: 'STRING' }
   }, required: ['cartao_tema', 'cartao_aconteceu', 'cartao_debate', 'cartao_lado', 'linha', 'linha_motivo', 'principio', 'divergencia', 'contra', 'rebatida', 'evitar', 'incoerencia_tipo', 'gancho', 'ganchos_alternativos',
     'legenda', 'cta', 'story', 'enquete', 'citacao_tipo', 'citacao', 'veredito', 'veredito_motivo'] };
-  if (ehReel(p)) { schema.required.push('roteiro'); schema.properties.roteiro.minItems = 4; }
+  if (ehReel(p)) { schema.required.push('roteiro'); schema.properties.roteiro.minItems = 3; }
   if (p.formato === 'youtube_longo') {
     // capítulo: só no 1º bloco de cada capítulo (vira o marcador de tempo da descrição); título e texto da capa do YouTube
     schema.properties.roteiro.items.properties.capitulo = { type: 'STRING' };
@@ -555,7 +555,7 @@ function fecharCarrossel(k) {
   const cta = require('./cta').ctaDe(k);
   if (cta) k.slides.push({ titulo: cta, texto: '@jararacacorp', visual: 'Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.', final: true });
 }
-const pedeFormato = p => ehReel(p) ? "o 'roteiro' (4 a 10 blocos)" : p.formato === 'carrossel' ? "os 'slides' (4 a 7 telas, sem o slide de CTA)" : "a 'manchete' e a 'nota_visual'";
+const pedeFormato = p => ehReel(p) ? "o 'roteiro' (3 a 5 blocos)" : p.formato === 'carrossel' ? "os 'slides' (4 a 7 telas, sem o slide de CTA)" : "a 'manchete' e a 'nota_visual'";
 async function escrever(p, c) {
   const schema = schemaConteudo(p);
   const tema = temaDaPauta(p);
@@ -696,7 +696,8 @@ function travas(p, k, c) {
     if (!rot.length) alertas.push('roteiro vazio');
     else {
       // especiais têm outra duração (Bote 60–90 s, Quanto custa? 10–20 s…): vem em p.duracao
-      const [dmin, dmax] = (p.duracao && p.duracao.length === 2) ? p.duracao : [20, 60];
+      const [dmin, dmax] = (p.duracao && p.duracao.length === 2) ? p.duracao
+        : p.formato === 'youtube_longo' ? [20, 9e9] : (Array.isArray(cfg.reel_duracao) && cfg.reel_duracao.length === 2 ? cfg.reel_duracao : [15, 25]);
       if (seg < dmin || seg > dmax) alertas.push('duração estimada ' + seg + 's (referência: ' + dmin + '–' + dmax + 's)');
     }
     rot.forEach(b => { if (palavras(b.tela) > 6) alertas.push('texto na tela longo: "' + b.tela + '"'); });
@@ -985,7 +986,8 @@ async function principal() {
   const jaNoDia = proximoNumero(fs.existsSync(DIR_PAUTAS) ? fs.readdirSync(DIR_PAUTAS) : [], prefixo) - 1;
   const meta = cfg.pautas_por_dia || 2;
   const maxChecar = cfg.pautas_candidatas || 8;
-  let entregues = 0, checadas = 0; const barradas = [];
+  let entregues = 0, checadas = 0, reels = 0; const barradas = [];
+  const reelsMin = Math.min(meta, Number(cfg.reels_por_dia) || 0);   // v13.0: pelo menos X Reel(s) por rodada
   // prepara as candidatas em blocos de 4 (só gasta IA com as que forem necessárias)
   for (let i = 0; i < Math.min(triadas.length, maxChecar) && entregues < meta; i += 4) {
     const bloco = await prepararPautas(triadas.slice(i, Math.min(i + 4, maxChecar))).catch(e => { log('preparar pautas falhou:', e.message); return []; });
@@ -994,11 +996,16 @@ async function principal() {
       if ((memoria._temas || []).some(t => mesmoAssunto(p.titulo_curto + ' ' + p.noticia.titulo, t.t))) { log('pulei (mesmo assunto de pauta já entregue): ' + p.titulo_curto); continue; }
       checadas++;
       log('candidata ' + checadas + ' (nota ' + p.nota + '): ' + p.titulo_curto + ' [' + p.formato + ']');
+      // faltam tantas vagas quantos Reels: esta sai em Reel (o vídeo vai a Instagram, Facebook, TikTok e Shorts)
+      if (reelsMin - reels >= meta - entregues && !ehReel(p) && formatosPermitidos().includes('reel_narrado')) {
+        log('  formato trocado para reel_narrado (reels_por_dia: ' + reelsMin + ')');
+        p.formato_motivo = 'Reel do dia (reels_por_dia) — a IA tinha sugerido ' + p.formato; p.segundo_formato = p.formato; p.formato = 'reel_narrado';
+      }
       const pautaId = prefixo + '-' + (jaNoDia + entregues + 1);
       let r;
       try { r = await produzir(p, entregues + 1, pautaId); }
       catch (e) { r = { ok: false, erro: true, motivo: 'erro inesperado: ' + e.message }; }
-      if (r.ok) { entregues++; lembrar(memoria, p); const ids = await telegram(r.msg, botoesPauta(pautaId), r.cartao); salvarPauta(pautaId, p, r, ids); }
+      if (r.ok) { entregues++; if (ehReel(p)) reels++; lembrar(memoria, p); const ids = await telegram(r.msg, botoesPauta(pautaId), r.cartao); salvarPauta(pautaId, p, r, ids); }
       else {
         // barrada na checagem: fica de fora só por algumas horas. Erro de IA/busca: não guarda nada (pode voltar na próxima rodada).
         if (!r.erro) lembrarBarrada(memoria, p);

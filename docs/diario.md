@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-10 — Reel curto, sem cartão final, 1 por dia, pergunta na legenda (v13.0)
+- Pedido do Igor, em teste por um tempo: Reel de 15 a 25 s (`reel_duracao`, fala de 40 a 60 palavras em 3 a 5 blocos) que abre com conflito ou número no 1º segundo. A trava de duração passou a usar o config; os especiais seguem com a deles.
+- **[motor]** `reel_cartao_final: false`: o Reel vertical termina na punchline. `comCtaFixo(roteiro, { cartao })` tira o bloco de CTA da IA e não põe o cartão; o reel2 e o reel3 só marcam `final` com cartão. O vídeo longo do YouTube mantém o cartão.
+- `reels_por_dia: 1`: na rodada diária, se nenhuma pauta saiu em Reel, a última vaga vira `reel_narrado` (o formato que a IA queria fica como 2ª opção).
+- A legenda termina com uma pergunta ao leitor (prompt). O CTA "Compartilhe" continua no fim da legenda e no carrossel; a mudança dele fica para a etapa 2.
+
 ## 2026-12-10 — Análise, parte 2: TikTok, Shorts, atraso e retenção
 - TikTok: os vídeos estão públicos (o Igor viu de outra conta); o "0" vem dos números do Buffer, não dá para confiar neles. Carrossel não vai ao TikTok de propósito desde 27/11 (`buffer.js`).
 - Shorts: até 05/12 o Buffer recusava todo Short (faltava categoria); desde então vão (J261203-3, J261206-1, J261206-3). Os Reels anteriores nunca foram ao YouTube.

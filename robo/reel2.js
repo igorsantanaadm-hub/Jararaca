@@ -19,7 +19,8 @@ const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ
 // ---------------------------------------------------------------- linha do tempo (pura, testável)
 // roteiro: [{fala, tela}] · vozes: [{segundos, frases: [{texto, ini, fim}]}]
 // devolve cortes [{bloco, ini (no vídeo), dur, legenda, primeiro (1º corte do bloco), final (último bloco)}]
-function linhaDoTempo(roteiro, vozes) {
+function linhaDoTempo(roteiro, vozes, comFinal) {
+  const comCartao = comFinal !== false;   // false: sem cartão final (o último bloco é a punchline, v13.0)
   const cortes = []; let t0 = 0;
   roteiro.forEach((b, i) => {
     const v = vozes[i];
@@ -37,7 +38,7 @@ function linhaDoTempo(roteiro, vozes) {
     juntos.forEach((c, j) => {
       const fim = j + 1 < juntos.length ? juntos[j + 1].ini : total;
       cortes.push({ bloco: i, ini: +(t0 + c.ini).toFixed(3), dur: +(fim - c.ini).toFixed(3), legenda: c.legenda,
-        tela: b.tela || '', primeiro: j === 0, final: i === roteiro.length - 1 });
+        tela: b.tela || '', primeiro: j === 0, final: comCartao && i === roteiro.length - 1 });
     });
     t0 += total;
   });
@@ -221,7 +222,8 @@ async function gerarReelDinamico(pauta, raiz, opcoes) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const k = pauta.conteudo || {};
-  const roteiro = arte.comCtaFixo(k.roteiro || []).filter(b => String(b.fala || '').trim());
+  const cartao = H ? true : arte.cartaoNoReel();   // vídeo longo do YouTube mantém o cartão final
+  const roteiro = arte.comCtaFixo(k.roteiro || [], { cartao }).filter(b => String(b.fala || '').trim());
   if (H && roteiro.length && !String(roteiro[0].capitulo || '').trim()) roteiro[0] = Object.assign({}, roteiro[0], { capitulo: 'Abertura' });   // o YouTube exige capítulo em 00:00
   if (!roteiro.length) throw new Error('a pauta não tem roteiro para virar Reel');
   // o último bloco é o CTA: na tela final entra o CTA da pauta (ou a tela do bloco)
@@ -231,7 +233,7 @@ async function gerarReelDinamico(pauta, raiz, opcoes) {
   const narr = await narrarRoteiro(roteiro.map(b => String(b.fala).trim()), dir, o.cfg || {});
   const vozes = narr.audios;
   log('reel dinâmico: voz ' + narr.motor);
-  const cortes = linhaDoTempo(roteiro, vozes);
+  const cortes = linhaDoTempo(roteiro, vozes, cartao);
   // cartão final: com CTA fixo, só ele (sem frase embaixo); sem, a tela do bloco e o CTA da IA
   const fixo = require('./cta').ctaFixo();
   cortes.filter(c => c.final).forEach(c => { c.tela = fixo || ultimo.tela || 'Compartilhe'; c.legenda = fixo ? '' : (k.cta || c.legenda); c.primeiro = true; });

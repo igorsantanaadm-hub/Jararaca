@@ -95,15 +95,26 @@ function destacarValor(texto) {
 // ---- Reel 9:16 (v5.0): uma tela por trecho do roteiro, na mesma identidade.
 // A IA já escreve, por trecho, a FALA (para a voz) e a TELA (o texto grande).
 // Reel: o último bloco é o CTA. Com CTA fixo, a tela e a fala dele viram o CTA fixo ("Compartilhe.")
-function comCtaFixo(roteiro) {
+// v13.0 (10/12/2026): config reel_cartao_final: false = o Reel vertical termina na punchline, sem cartão de CTA
+function cartaoNoReel() {
+  try { return (require('js-yaml').load(fs.readFileSync(path.join(__dirname, '..', 'config.yml'), 'utf8')) || {}).reel_cartao_final !== false; }
+  catch (e) { return true; }
+}
+const ehBlocoCta = b => /\b(manda (pro|pra|para|no|na|pros|pras)\b|compartilh|salva (pra|para|esse|este|o post)|marca (um|o|a|aquele|quem)\b|segue o perfil|me segue)/i
+  .test(String(b.tela || '') + ' ' + String(b.fala || ''));
+// opcoes.cartao: true/false força; sem ela, vale o config (o vídeo longo do YouTube passa true)
+function comCtaFixo(roteiro, opcoes) {
   const { ctaFixo, ctaFalado } = require('./cta');
+  const cartao = opcoes && opcoes.cartao != null ? !!opcoes.cartao : cartaoNoReel();
+  if (!cartao && roteiro.length) {
+    const r = roteiro.filter(b => !ehBlocoCta(b)).map(b => Object.assign({}, b));
+    return r.length ? r : roteiro;
+  }
   if (!ctaFixo() || !roteiro.length) return roteiro;
   // Antes trocava o ÚLTIMO bloco pelo CTA fixo. Mas a IA costuma pôr o CTA dela no penúltimo e a punchline no
   // último: o robô apagava a punchline e mantinha o CTA da IA — dois CTAs seguidos e sem soco final (J261124-3).
   // Agora: tira todo bloco que já é CTA e acrescenta o CTA fixo no fim; a punchline fica.
-  const ehCta = b => /\b(manda (pro|pra|para|no|na|pros|pras)\b|compartilh|salva (pra|para|esse|este|o post)|marca (um|o|a|aquele|quem)\b|segue o perfil|me segue)/i
-    .test(String(b.tela || '') + ' ' + String(b.fala || ''));
-  const r = roteiro.filter(b => !ehCta(b)).map(b => Object.assign({}, b));
+  const r = roteiro.filter(b => !ehBlocoCta(b)).map(b => Object.assign({}, b));
   if (!r.length) return [{ fala: ctaFalado({}), tela: ctaFixo() }];
   r.push({ fala: ctaFalado({}), tela: ctaFixo() });
   return r;
@@ -123,7 +134,7 @@ function montarReel(pauta, foto) {
       passo: (i + 1) + ' / ' + trechos.length,
       html_tela: destacarValor(t.tela || ''),
       // no último trecho a chamada entra no lugar do texto de apoio
-      legenda_fala: i === trechos.length - 1 && !require('./cta').ctaFixo() ? (k.cta || '') : '',
+      legenda_fala: i === trechos.length - 1 && cartaoNoReel() && !require('./cta').ctaFixo() ? (k.cta || '') : '',
       tela_px: tamanho(String(t.tela || ''), [[16, 184], [24, 156], [34, 128], [48, 104], [9e9, 86]]) })
   }));
   return { paginas, trechos };
@@ -288,4 +299,4 @@ async function gerarArte(pauta, raiz, varianteForcada) {
   return { variante, arquivos, foto: foto ? { credito: foto.credito, url: foto.url, banco: foto.banco || '', licenca: foto.licenca || '', livre: foto.livre || '', conferida: !!foto.conferida } : null };
 }
 
-module.exports = { comCtaFixo, escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor, montarStory, capaDoPost, gerarStory, abrirChrome };
+module.exports = { comCtaFixo, cartaoNoReel, escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor, montarStory, capaDoPost, gerarStory, abrirChrome };

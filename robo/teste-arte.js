@@ -219,6 +219,7 @@ t('reel dinâmico: um corte por frase, corte curto emenda, número conta no form
   assert.strictEqual(c[0].legenda, 'A. B.');
   assert.ok(c[0].primeiro && !c[1].primeiro && c[2].final);
   assert.strictEqual(+(c[2].ini + c[2].dur).toFixed(2), 6.45 + 2.45, 'a duração soma voz + respiro de cada bloco');
+  assert.ok(!r2.linhaDoTempo(roteiro, vozes, false).some(x => x.final), 'sem cartão final (v13.0), nenhum corte é o cartão');
   const n = r2.numeroDaTela('R$ 6,2 MIL POR MÊS');
   assert.deepStrictEqual([n.prefixo, n.valor, n.casas], ['R$ ', 6.2, 1]);
   assert.strictEqual(r2.formatarContagem(n, { valor: n.valor, fracao: 0.5 }), 'R$ 3,1');
@@ -240,10 +241,13 @@ t('CTA fixo: legenda, slide final e fim do Reel viram "Compartilhe"', () => {
   try {
     const { legendaFinal } = require('./diario');
     assert.strictEqual(legendaFinal({ legenda: 'Texto.', cta: 'Manda no grupo da família que odeia imposto.' }), 'Texto.\n\nCompartilhe');
-    const r = a.comCtaFixo([{ fala: 'A.', tela: 'X' }, { fala: 'Manda no grupo da família.', tela: 'COMPARTILHE AGORA' }]);
+    const r = a.comCtaFixo([{ fala: 'A.', tela: 'X' }, { fala: 'Manda no grupo da família.', tela: 'COMPARTILHE AGORA' }], { cartao: true });
     assert.deepStrictEqual(r[1], { fala: 'Compartilhe.', tela: 'Compartilhe' });
     // CTA da IA no penúltimo e punchline no último (J261124-3): a punchline fica, o CTA da IA sai
-    const r2 = a.comCtaFixo([{ fala: 'Fato.', tela: '3%' }, { fala: 'Manda pro amigo que paga imposto.', tela: 'MANDA PRO AMIGO' }, { fala: 'Quem paga é você.', tela: 'VOCÊ PAGA' }]);
+    const r2 = a.comCtaFixo([{ fala: 'Fato.', tela: '3%' }, { fala: 'Manda pro amigo que paga imposto.', tela: 'MANDA PRO AMIGO' }, { fala: 'Quem paga é você.', tela: 'VOCÊ PAGA' }], { cartao: true });
+    // v13.0: sem cartão final, o CTA da IA sai e o Reel termina na punchline
+    const r3 = a.comCtaFixo([{ fala: 'Fato.', tela: '3%' }, { fala: 'Manda pro amigo que paga imposto.', tela: 'MANDA PRO AMIGO' }, { fala: 'Quem paga é você.', tela: 'VOCÊ PAGA' }], { cartao: false });
+    assert.deepStrictEqual(r3.map(b => b.tela), ['3%', 'VOCÊ PAGA']);
     assert.deepStrictEqual(r2.map(b => b.tela), ['3%', 'VOCÊ PAGA', 'Compartilhe']);
     const p = base({ formato: 'carrossel' });
     p.conteudo.slides = [1, 2, 3, 4].map(i => ({ titulo: 'Fato ' + i, texto: 'T', visual: 'x' }));

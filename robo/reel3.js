@@ -384,7 +384,8 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   const proj = path.join(dir, 'hf');
   fs.mkdirSync(path.join(proj, 'assets'), { recursive: true });
   const k = pauta.conteudo || {};
-  const roteiro = arte.comCtaFixo(k.roteiro || []).filter(b => String(b.fala || '').trim());
+  const cartao = arte.cartaoNoReel();   // v13.0: sem cartão, o Reel termina na punchline
+  const roteiro = arte.comCtaFixo(k.roteiro || [], { cartao }).filter(b => String(b.fala || '').trim());
   if (!roteiro.length) throw new Error('a pauta não tem roteiro para virar Reel');
 
   log('reel hyperframes: narrando ' + roteiro.length + ' bloco(s)');
@@ -392,7 +393,7 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   const vozes = narr.audios;
   let t0 = 0;
   const blocos = roteiro.map((b, i) => { const ini = t0; t0 += vozes[i].segundos + RESPIRO;
-    return { ini, fim: t0, tela: b.tela || '', fala: String(b.fala).trim(), frases: vozes[i].frases, segundos: vozes[i].segundos, final: i === roteiro.length - 1,
+    return { ini, fim: t0, tela: b.tela || '', fala: String(b.fala).trim(), frases: vozes[i].frases, segundos: vozes[i].segundos, final: cartao && i === roteiro.length - 1,
       destaques: Array.isArray(b.destaques) ? b.destaques.map(x => String(x || '').trim()).filter(Boolean) : [], busca: String(b.busca || '').trim() }; });
   const total = t0;
   // ---- revisor (v12.0): conserta antes de montar; nada aqui derruba o vídeo
@@ -403,7 +404,8 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   catch (e) { log('revisor: texto da tela sem revisão (' + e.message + ')'); }
   const cortes = reel2.linhaDoTempo(roteiro, vozes).map(c => ({ ini: c.ini, dur: c.dur, bloco: c.bloco, legenda: c.legenda, primeiro: c.primeiro }));
   const medidas = medirPalavras(vozes, blocos.map(b => b.fala), dir);
-  const palavras = palavrasNoTempo(blocos.filter(b => !b.final), medidas && medidas.slice(0, blocos.length - 1));
+  const semCartao = blocos.filter(b => !b.final);
+  const palavras = palavrasNoTempo(semCartao, medidas && medidas.slice(0, semCartao.length));
 
   // fundo de cada bloco pela busca que a IA escreveu para ele (o 3% de imposto saía com um sofá); bloco sem busca,
   // ou cuja busca não achou nada, usa os clipes gerais da pauta
