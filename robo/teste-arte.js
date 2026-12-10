@@ -1,5 +1,6 @@
 // Testes da Fase 3 (montagem das artes) — não usa internet nem Chrome. Rodar: npm test
 const assert = require('assert');
+require('./cotas').CONFIG.ligado = false;   // os testes nunca mexem no dados/cotas.json de verdade
 require('./cta').definir('');   // os testes antigos usam o CTA da IA; o CTA fixo tem teste próprio
 const a = require('./arte');
 let n = 0; const t = (nome, f) => { f(); n++; console.log('✅ ' + nome); };

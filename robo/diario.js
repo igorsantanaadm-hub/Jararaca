@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const yaml = require('js-yaml');
 const P = require('./prompts');
+const cotas = require('./cotas');   // anota o gasto das cotas grátis em dados/cotas.json (a Central lê; 10/12/2026)
 
 const RAIZ = path.join(__dirname, '..');
 const cfg = yaml.load(fs.readFileSync(path.join(RAIZ, 'config.yml'), 'utf8'));
@@ -185,6 +186,7 @@ async function gemini(sistema, pedido, schema, temperatura, rotulo, modelo) {
       }, 300000);
     } catch (e) { ultimo = 'sem conexão/tempo esgotado (' + e.message + ')'; await dormir(20000 * t); continue; }
     if (r.ok) {
+      cotas.contar('gemini', 1, cotas.apelido('gemini', process.env.GEMINI_API_KEY));
       const j = await r.json();
       const cand = (j.candidates || [])[0];
       const texto = cand && cand.content ? (cand.content.parts || []).map(p => p.text || '').join('') : '';
@@ -195,6 +197,7 @@ async function gemini(sistema, pedido, schema, temperatura, rotulo, modelo) {
       }
     }
     ultimo = 'HTTP ' + r.status + ' ' + (await r.text()).slice(0, 300);
+    if (r.status === 429 && cotas.ehCotaDiariaGoogle(ultimo)) cotas.esgotou('gemini', cotas.apelido('gemini', process.env.GEMINI_API_KEY));   // acabou a cota do dia
     if ([429, 500, 502, 503, 504].includes(r.status) && t < 5) { log(rotulo, 'tentativa', t, 'falhou:', r.status, '— esperando'); await dormir(30000 * t); continue; }
     break;
   }
@@ -217,6 +220,8 @@ async function pesquisar(consulta, modo) {
   const r = await buscar('https://api.tavily.com/search', {
     method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + segredo('TAVILY_API_KEY') }, body: JSON.stringify(corpo)
   }, 90000);
+  cotas.contar('tavily', modo === 'avancada' ? 2 : 1, cotas.apelido('tavily', process.env.TAVILY_API_KEY));
+  if (r.status === 432) cotas.esgotou('tavily', cotas.apelido('tavily', process.env.TAVILY_API_KEY));   // 432 = acabou o plano do mês
   if (!r.ok) throw new Error('Tavily: HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
   const j = await r.json();
   const brutos = j.results || [];

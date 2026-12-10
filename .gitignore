@@ -16,3 +16,6 @@ cloudflare/.wrangler/
 # experimento HyperFrames: a cena é gerada pelo gerar.js; artefatos do CLI ficam fora
 experimentos/hyperframes/amostra/index.html
 experimentos/hyperframes/amostra/.hyperframes/
+
+# uso das cotas grátis de uma rodada (vive só até o passo "Salvar cotas" do workflow)
+.cotas-rodada.json

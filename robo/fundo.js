@@ -24,6 +24,7 @@ function escolherArquivo(arquivos) {
 }
 
 async function pixabay(termo) {
+  require('./cotas').contar('pixabay', 1, require('./cotas').apelido('pixabay', process.env.PIXABAY_API_KEY));   // vigia de riscos (10/12)
   const r = await fetch('https://pixabay.com/api/videos/?key=' + process.env.PIXABAY_API_KEY + '&q=' + encodeURIComponent(termo)
     + '&video_type=film&safesearch=true&per_page=20', { signal: AbortSignal.timeout(30000) });
   if (!r.ok) throw new Error('Pixabay vídeos HTTP ' + r.status);

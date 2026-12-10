@@ -8,6 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync, spawnSync } = require('child_process');
+const cotas = require('./cotas');   // anota o gasto da cota grátis em dados/cotas.json (a Central lê; 10/12/2026)
 
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 const VOZES_EDGE = { antonio: 'pt-BR-AntonioNeural', francisca: 'pt-BR-FranciscaNeural', thalita: 'pt-BR-ThalitaMultilingualNeural' };
@@ -40,6 +41,8 @@ async function falarGemini(texto, saida, voz) {
     })
   });
   const j = await r.json().catch(() => ({}));
+  if (r.ok && !j.error) cotas.contar('voz', 1, cotas.apelido('gemini', chave));
+  if (r.status === 429 && cotas.ehCotaDiariaGoogle(JSON.stringify(j))) cotas.esgotou('voz', cotas.apelido('gemini', chave));
   if (!r.ok || j.error) throw new Error('Gemini TTS: ' + ((j.error && j.error.message) || 'HTTP ' + r.status));
   const dados = (((j.candidates || [])[0] || {}).content || {}).parts || [];
   const audio = dados.map(p => p.inlineData).filter(Boolean)[0];
@@ -185,8 +188,10 @@ async function gerarGemini(textos, cfg, pasta) {
   for (let t = 1; t <= 2 && !j; t++) {
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + modelo + ':generateContent', {
       method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': chave }, body: JSON.stringify(corpo), signal: AbortSignal.timeout(240000) });
-    if (r.ok) { j = await r.json(); break; }
+    if (r.ok) { cotas.contar('voz', 1, cotas.apelido('gemini', chave)); j = await r.json(); break; }
     ultimo = 'HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200);
+    // só a cota do DIA conta como esgotada (o limite por minuto passa sozinho)
+    if (r.status === 429 && cotas.ehCotaDiariaGoogle(ultimo)) cotas.esgotou('voz', cotas.apelido('gemini', chave));
     if (r.status === 429) throw new Error('acabou a cota grátis de voz do Gemini de hoje');
     if (r.status === 404) throw new Error('o modelo de voz "' + modelo + '" do config.yml não existe mais');
     if (t < 2 && r.status >= 500) await new Promise(x => setTimeout(x, 20000)); else if (r.status < 500) break;

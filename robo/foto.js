@@ -261,6 +261,7 @@ async function bancoOpenverse(termo, _p, cfg) {
 }
 // sem filtro de orientação (com "vertical" quase nada voltava; a arte recorta)
 async function bancoPixabay(termo) {
+  require('./cotas').contar('pixabay', 1, require('./cotas').apelido('pixabay', process.env.PIXABAY_API_KEY));   // vigia de riscos (10/12)
   const j = await getJson('https://pixabay.com/api/?key=' + process.env.PIXABAY_API_KEY + '&q=' + encodeURIComponent(termo) + '&image_type=photo&safesearch=true&per_page=20');
   return (j.hits || []).filter(h => fotoServe(h.tags, termo)).map(h => ({ id: 'pixabay:' + h.id, banco: 'pixabay', url: h.largeImageURL || h.webformatURL,
     licenca: 'Pixabay', credito: creditoDe('Pixabay', h.user), meta: h.tags || '', pagina: h.pageURL || '' }));
@@ -317,7 +318,9 @@ async function conferirComGemini(buf, pauta, cand, regra, cfg) {
     body: JSON.stringify({ systemInstruction: { parts: [{ text: require('./prompts').SYS_CONFERE_FOTO }] },
       contents: [{ role: 'user', parts: [{ text: pedidoConferencia(pauta, cand, regra) }, { inline_data: { mime_type: mimeDaImagem(buf), data: buf.toString('base64') } }] }],
       generationConfig: { temperature: 0.1, responseMimeType: 'application/json', responseSchema: SCHEMA_CONFERE } }) });
+  if (r.status === 429 && require('./cotas').ehCotaDiariaGoogle(await r.clone().text())) require('./cotas').esgotou('gemini', require('./cotas').apelido('gemini', chave));
   if (!r.ok) throw new Error('Gemini ' + r.status);
+  require('./cotas').contar('gemini', 1, require('./cotas').apelido('gemini', chave));   // vigia de riscos (10/12)
   const j = await r.json();
   const txt = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(p => p.text || '').join('');
   return lerVeredito(JSON.parse(txt || '{}'));

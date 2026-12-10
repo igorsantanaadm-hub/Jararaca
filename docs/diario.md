@@ -337,3 +337,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Shorts: nada a mudar. O Reel já vai como Short no YouTube pelo Buffer (com a categoria 25 desde 05/12); post só de imagem não vai ao YouTube, porque ele só aceita vídeo.
 - A coleta das 22h21 (`metricas-diarias.js`) já lê qualquer rede do Buffer: o X entra sozinho em `dados/metricas.jsonl` como rede `twitter`.
 - Trava no `buffer.js`: canal do Buffer com nome de outro perfil (fafito, sabia, giro, varzeiro, e você) nunca recebe post do Jararaca, para o caso de a mesma conta do Buffer ter canais de outro robô.
+
+## 10/12/2026 — vigia de riscos: o robô anota as próprias cotas em `dados/cotas.json`
+- A Central (só lê) passa a avisar antes de faltar post. Novo `robo/cotas.js`: conta Gemini texto e voz (pedidos), Tavily (créditos/mês) e Pixabay; anota `esgotada_em` quando o Google diz "PerDay" ou a Tavily responde 432. Formato: `central/docs/formatos.md` → "Vigia de riscos".
+- Diferente dos outros robôs: o vídeo é montado no `jararaca-midia`, que só devolve `pautas/`. Por isso a `producao` (última pronta, falhas seguidas) é lida no histórico das pautas ("arte/vídeo gerado" × "arte falhou"), e o gasto de voz/fotos feito lá NÃO entra na conta (só o daqui: diário, cliques, especiais, encomenda).
+- Workflows diário, cliques, especiais e encomenda ganharam o passo "Salvar cotas", depois do salvamento normal e com `continue-on-error`: se falhar, as pautas já estão salvas. O uso da rodada passa por `.cotas-rodada.json` (fora do git). "conta" é apelido (serviço + 6 letras embaralhadas da chave), nunca a chave.
