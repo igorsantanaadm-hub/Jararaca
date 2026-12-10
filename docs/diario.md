@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-10 — Análise, parte 2: TikTok, Shorts, atraso e retenção
+- TikTok: os vídeos estão públicos (o Igor viu de outra conta); o "0" vem dos números do Buffer, não dá para confiar neles. Carrossel não vai ao TikTok de propósito desde 27/11 (`buffer.js`).
+- Shorts: até 05/12 o Buffer recusava todo Short (faltava categoria); desde então vão (J261203-3, J261206-1, J261206-3). Os Reels anteriores nunca foram ao YouTube.
+- Achado maior: entre a pauta ficar pronta e ir ao ar passam de 25 a 77 h (J261205-2: 77 h). Fila de 2 horários por dia + especiais às 21h; a notícia chega velha.
+- Reel diário renderizado tem ~33 s (75 palavras de fala + cartão final); retenção média de 2,5 a 10 s.
+
 ## 2026-12-10 — Análise dos últimos posts (só diagnóstico, nada mudou no código)
 - Pedido do Igor: formatos, fotos/vídeos, slide de princípio e de Compartilhe. Base: `metricas/ultimo.json` (07/12), `dados/metricas.jsonl` e as artes de 03 a 09/12.
 - Achados: alcance de 6 a 27 por post (861 seguidores), **zero compartilhamentos** em todos os posts do Instagram, TikTok e Facebook com 0 visualizações, Shorts do YouTube com 245 no J261206-1. Ganchos repetem a fórmula "X decide/cria, você paga".
