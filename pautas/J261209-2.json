@@ -1,6 +1,6 @@
 {
   "id": "J261209-2",
-  "status": "pendente",
+  "status": "aprovado",
   "versao": 1,
   "criado": "2026-12-10T00:05:16.160Z",
   "formato": "imagem",
@@ -182,6 +182,34 @@
     {
       "ts": "2026-12-10T00:05:16.160Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-10T00:20:44.048Z",
+      "acao": "aprovado"
+    },
+    {
+      "ts": "2026-12-10T00:20:44.066Z",
+      "acao": "agendado para 2026-12-10T22:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-10T00:20:51.433Z",
+      "acao": "arte gerada (numero, 1 imagem(ns))"
     }
-  ]
+  ],
+  "agendado": "2026-12-10T22:00:00.000Z",
+  "arte": {
+    "variante": "numero",
+    "arquivos": [
+      "pautas/J261209-2-arte/arte.png"
+    ],
+    "gerada": "2026-12-10T00:20:51.433Z",
+    "foto": {
+      "credito": "Foto: Eurico Zimbres · CC BY-SA 2.5 · Wikimedia",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Brazilian_National_Congress.jpg/1920px-Brazilian_National_Congress.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "banco": "wikimedia",
+      "licenca": "CC BY-SA 2.5",
+      "livre": "by-sa",
+      "conferida": true
+    }
+  }
 }
