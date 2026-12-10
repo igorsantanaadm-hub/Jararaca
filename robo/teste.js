@@ -292,6 +292,16 @@ t('métricas diárias: seguidores 1 vez por dia (data de Brasília) e canal do Y
     } finally { Object.assign(q.CONFIG, antes); fs.rmSync(pasta, { recursive: true, force: true }); }
   });
 }
+t('slides variados (v13.3): número do destaque e da capa passa pela trava de números checados', () => {
+  const p = { formato: 'carrossel', titulo_curto: 'x', nota: 9, noticia: { titulo: 'Governo cria IOF', veiculo: 'g1', data: Date.now() } };
+  const c = { afirmacoes: [{ texto: 'IOF de 5% sobre LCI', status: 'CONFIRMADO', fontes: [1], veiculos: ['g1'] }] };
+  const slides = [1, 2, 3, 4, 5].map(i => ({ tipo: 'fato', titulo: 'Título ' + i, texto: 'Texto curto', visual: '' }));
+  slides[0] = { tipo: 'numero', titulo: 'O número', texto: 'de IOF', destaque: '17%', visual: '' };
+  const k = { gancho: 'Poupou?', legenda: 'Poupou? O Estado leva. Você concorda?', cta: 'Manda pra quem tem LCI', story: '', enquete: [], citacao_tipo: 'nenhuma', citacao: '', slides,
+    capa: 'numero', capa_numero: 'R$ 90 bi', capa_numero_apoio: 'de arrecadação' };
+  const al = r.travas(p, k, c).alertas.join(' | ');
+  assert.ok(/17/.test(al) && /90/.test(al), 'número inventado no destaque e na capa vira alerta: ' + al);
+});
 t('calendário fixo (v13.2): datas da semana entram na triagem como prioridade', () => {
   assert.ok(r.datasDoCalendario(new Date('2026-05-25T12:00:00Z')).some(x => /Imposto de Renda/.test(x)));
   assert.ok(r.datasDoCalendario(new Date('2026-05-25T12:00:00Z')).some(x => /Liberdade de Impostos/.test(x)));

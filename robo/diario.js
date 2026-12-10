@@ -531,7 +531,11 @@ function schemaConteudo(p) {
     gancho: { type: 'STRING' }, ganchos_alternativos: { type: 'ARRAY', items: { type: 'STRING' } },
     roteiro: { type: 'ARRAY', items: { type: 'OBJECT', properties: { tempo: { type: 'STRING' }, fala: { type: 'STRING' }, tela: { type: 'STRING' }, visual: { type: 'STRING' },
       destaques: { type: 'ARRAY', items: { type: 'STRING' } }, busca: { type: 'STRING' } }, required: ['tempo', 'fala', 'tela', 'visual', 'destaques', 'busca'] } },
-    slides: { type: 'ARRAY', items: { type: 'OBJECT', properties: { titulo: { type: 'STRING' }, texto: { type: 'STRING' }, visual: { type: 'STRING' } }, required: ['titulo', 'texto', 'visual'] } },
+    // v13.3: cada slide tem um tipo (fato, numero, promessa, linha, pra_voce) com campos próprios; o robô volta para "fato" se faltar campo
+    slides: { type: 'ARRAY', items: { type: 'OBJECT', properties: { tipo: { type: 'STRING', enum: ['fato', 'numero', 'promessa', 'linha', 'pra_voce'] },
+      titulo: { type: 'STRING' }, texto: { type: 'STRING' }, visual: { type: 'STRING' }, destaque: { type: 'STRING' }, antes: { type: 'STRING' }, depois: { type: 'STRING' },
+      etapas: { type: 'ARRAY', items: { type: 'OBJECT', properties: { quando: { type: 'STRING' }, o_que: { type: 'STRING' } }, required: ['quando', 'o_que'] } } },
+      required: ['tipo', 'titulo', 'texto', 'visual'] } },
     manchete: { type: 'STRING' }, subtitulo: { type: 'STRING' }, nota_visual: { type: 'STRING' },
     legenda: { type: 'STRING' }, cta: { type: 'STRING' },
     story: { type: 'STRING' }, enquete: { type: 'ARRAY', items: { type: 'STRING' } },
@@ -548,10 +552,16 @@ function schemaConteudo(p) {
     schema.properties.titulo_youtube = { type: 'STRING' }; schema.properties.texto_capa = { type: 'STRING' };
     schema.required.push('titulo_youtube', 'texto_capa');
   }
-  else if (p.formato === 'carrossel') { schema.required.push('slides'); schema.properties.slides.minItems = 4; schema.properties.slides.maxItems = 7; }   // 7 + capa + princípio + CTA = 10, o máximo do Instagram
+  else if (p.formato === 'carrossel') {
+    Object.assign(schema.properties, { capa: { type: 'STRING', enum: ['foto', 'numero', 'documento'] }, capa_numero: { type: 'STRING' }, capa_numero_apoio: { type: 'STRING' },
+      capa_doc_orgao: { type: 'STRING' }, capa_doc_titulo: { type: 'STRING' }, capa_doc_trecho: { type: 'STRING' } });
+    schema.required.push('capa', 'slides'); schema.properties.slides.minItems = 4; schema.properties.slides.maxItems = 7; }   // 7 + capa + princípio + CTA = 10, o máximo do Instagram
   else schema.required.push('manchete', 'nota_visual');
   return schema;
 }
+// v13.3: textos escritos fora de titulo/texto (slides variados e capa) — passam pelas mesmas travas
+const extrasDoSlide = s => [s.destaque, s.antes, s.depois].concat((s.etapas || []).flatMap(e => [e && e.quando, e && e.o_que])).filter(Boolean);
+const extrasDaCapa = k => [k.capa_numero, k.capa_numero_apoio, k.capa_doc_orgao, k.capa_doc_titulo, k.capa_doc_trecho].filter(Boolean);
 const SISTEMA_TEXTO = () => P.SYS_CONTEUDO + '\n\n=== MANUAL JARARACA ===\n' + MANUAL;
 // acha no manual o tema que mais combina com a pauta (palavras-chave), para a IA não cair sempre em "Tributação"
 const TEMAS_MANUAL = (MANUAL.split('TEMAS (')[1] || '').split('\n').filter(l => /^\d+ /.test(l));
@@ -608,7 +618,11 @@ function trocar(k, trecho, nova) {
   const t = s => { if (typeof s === 'string' && re.test(s)) { achou = true; re.lastIndex = 0; return s.replace(re, () => nova); } return s; };
   for (const c of ['gancho', 'legenda', 'cta', 'story', 'manchete', 'subtitulo', 'flagrante_ironico']) k[c] = t(k[c]);
   for (const b of (k.roteiro || [])) { b.fala = t(b.fala); b.tela = t(b.tela); }
-  for (const x of (k.slides || [])) { x.titulo = t(x.titulo); x.texto = t(x.texto); }
+  for (const x of (k.slides || [])) {
+    x.titulo = t(x.titulo); x.texto = t(x.texto); x.destaque = t(x.destaque); x.antes = t(x.antes); x.depois = t(x.depois);
+    for (const e of (x.etapas || [])) { e.quando = t(e.quando); e.o_que = t(e.o_que); }
+  }
+  for (const c of ['capa_numero', 'capa_numero_apoio', 'capa_doc_orgao', 'capa_doc_titulo', 'capa_doc_trecho']) k[c] = t(k[c]);
   return achou;
 }
 // escolherGancho = false na 2ª revisão (depois da correção automática): só confere o texto
@@ -616,7 +630,10 @@ async function revisar(p, c, k, escolherGancho) {
   const publicado = { gancho: k.gancho, legenda: k.legenda, cta: k.cta, story: k.story, enquete: k.enquete };
   if (k.flagrante_ironico) publicado.flagrante_ironico = k.flagrante_ironico;
   if (ehReel(p)) publicado.roteiro = (k.roteiro || []).map(b => ({ fala: b.fala, tela: b.tela }));
-  else if (p.formato === 'carrossel') publicado.slides = (k.slides || []).map(x => ({ titulo: x.titulo, texto: x.texto }));
+  else if (p.formato === 'carrossel') {
+    publicado.slides = (k.slides || []).map(x => Object.assign({ titulo: x.titulo, texto: x.texto }, extrasDoSlide(x).length ? { extras: extrasDoSlide(x) } : {}));
+    if (extrasDaCapa(k).length) publicado.capa = extrasDaCapa(k);
+  }
   else { publicado.manchete = k.manchete; publicado.subtitulo = k.subtitulo; }
   const opcoes = [k.gancho].concat((k.ganchos_alternativos || []).slice(0, 2));
   const schema = { type: 'OBJECT', properties: {
@@ -659,7 +676,7 @@ function contemCitacao(texto) {
 function textosDoPost(p, k) {
   const escritos = [k.gancho, k.legenda, k.cta, k.story].concat(k.enquete || []); const falas = [];
   if (ehReel(p)) (k.roteiro || []).forEach(b => { falas.push(b.fala); escritos.push(b.tela); });
-  else if (p.formato === 'carrossel') (k.slides || []).forEach(s => escritos.push(s.titulo, s.texto));
+  else if (p.formato === 'carrossel') { (k.slides || []).forEach(s => escritos.push(s.titulo, s.texto, ...extrasDoSlide(s))); escritos.push(...extrasDaCapa(k)); }
   else escritos.push(k.manchete, k.subtitulo);
   if (ehReel(p)) escritos.shift();   // no Reel, o gancho é falado (já está na fala do 1º bloco)
   return { escritos: escritos.filter(Boolean), falas: falas.filter(Boolean) };
@@ -684,7 +701,10 @@ function travas(p, k, c) {
   const proibidas = (cfg.palavras_proibidas || []).map(norm).filter(Boolean);
   const campos = { gancho: k.gancho, legenda: k.legenda, CTA: k.cta, story: k.story + ' ' + (k.enquete || []).join(' '), citação: k.citacao_tipo === 'literal' ? '' : k.citacao, flagrante: k.flagrante_ironico };
   if (ehReel(p)) (k.roteiro || []).forEach((b, i) => { campos['bloco ' + (i + 1)] = b.fala + ' ' + b.tela; });
-  else if (p.formato === 'carrossel') (k.slides || []).forEach((s, i) => { campos['slide ' + (i + 1)] = s.titulo + ' ' + s.texto; });
+  else if (p.formato === 'carrossel') {
+    (k.slides || []).forEach((s, i) => { campos['slide ' + (i + 1)] = [s.titulo, s.texto].concat(extrasDoSlide(s)).join(' '); });
+    campos.capa = extrasDaCapa(k).join(' ');
+  }
   else { campos.manchete = k.manchete; campos.subtítulo = k.subtitulo; }
   const achadas = [];
   for (const [onde, t] of Object.entries(campos)) for (const w of norm(t).split(' ')) if (proibidas.includes(w)) achadas.push('"' + w + '" (' + onde + ')');
@@ -738,7 +758,11 @@ function travas(p, k, c) {
       if (palavras(x.titulo) > 10) alertas.push('título do slide ' + (i + 1) + ' longo (' + palavras(x.titulo) + ' palavras; até ~8)');
       if (palavras(x.texto) > 36) alertas.push('texto do slide ' + (i + 1) + ' longo (' + palavras(x.texto) + ' palavras; até ~30)');
     });
-    corpo = ['🗂️ SLIDES (4:5 · 1080×1350)'].concat(s.map((x, i) => (i + 1) + ') ' + String(x.titulo).toUpperCase() + ' — ' + x.texto + (x.visual ? '\n   🎨 ' + x.visual : '')));
+    const capaTxt = k.capa === 'numero' ? '🔢 capa de número: ' + (k.capa_numero || '—') + ' — ' + (k.capa_numero_apoio || '')
+      : k.capa === 'documento' ? '📄 capa de documento: ' + [k.capa_doc_orgao, k.capa_doc_titulo].filter(Boolean).join(' · ') + ' — "' + (k.capa_doc_trecho || '') + '"' : '📷 capa com foto';
+    const tipoTxt = x => x.tipo === 'numero' ? ' [número: ' + (x.destaque || '—') + ']' : x.tipo === 'promessa' ? ' [prometeram: ' + (x.antes || '—') + ' × fizeram: ' + (x.depois || '—') + ']'
+      : x.tipo === 'linha' ? ' [linha do tempo: ' + (x.etapas || []).map(e => e.quando + ' — ' + e.o_que).join(' → ') + ']' : x.tipo === 'pra_voce' ? ' [pra você: ' + (x.destaque || '—') + ']' : '';
+    corpo = ['🗂️ SLIDES (4:5 · 1080×1350) · ' + capaTxt].concat(s.map((x, i) => (i + 1) + ') ' + String(x.titulo).toUpperCase() + ' — ' + x.texto + (x.final ? '' : tipoTxt(x)) + (x.visual ? '\n   🎨 ' + x.visual : '')));
   } else {
     if (!k.manchete) alertas.push('imagem sem título');
     else if (palavras(k.manchete) > 10) alertas.push('título da imagem longo (' + palavras(k.manchete) + ' palavras; até ~8)');

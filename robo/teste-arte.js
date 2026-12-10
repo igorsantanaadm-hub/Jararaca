@@ -271,6 +271,41 @@ t('v13.1: CTA direcionado numa faixa no último fato; princípio só com encaixe
     assert.ok(!a.decidirPrincipio({ formato: 'imagem', conteudo: { principio_encaixe: 10 } }, [], agora));
   } finally { cta.definir(null); cta.definirModo(null); a.definirConfigTeste({ slide_cta: true }); }
 });
+
+t('v13.3: 3 capas (foto, número, documento) e slides variados, sempre com volta segura para o padrão', () => {
+  a.definirConfigTeste({ cta_no_ultimo_slide: true });
+  try {
+    const p = base({ formato: 'carrossel', com_principio: false });
+    p.conteudo.slides = [
+      { tipo: 'numero', titulo: 'O imposto', texto: 'de IOF sobre LCI', destaque: '5%' },
+      { tipo: 'promessa', titulo: 'Discurso × decreto', texto: '', antes: 'Isento para quem poupa', depois: 'IOF de 5%' },
+      { tipo: 'linha', titulo: 'Em 2 passos', texto: '', etapas: [{ quando: 'Antes', o_que: 'Isento' }, { quando: 'Agora', o_que: 'IOF' }] },
+      { tipo: 'pra_voce', titulo: 'Parte vai pro governo', texto: '', destaque: 'Você tem LCI?' },
+      { tipo: 'numero', titulo: 'Sem número', texto: 'IA esqueceu o destaque' },
+      { tipo: 'numero', titulo: 'Punchline', texto: 'fim', destaque: '5%' }];
+    const pg = a.montarArtes(p).paginas;
+    assert.deepStrictEqual(pg.map(x => x.nome), ['01-capa', '02-numero', '03-promessa', '04-linha', '05-pra_voce', '06-fato', '07-fato']);
+    assert.ok(pg[1].html.includes('O número') && pg[2].html.includes('Prometeram') && pg[3].html.includes('Como chegou aqui') && pg[4].html.includes('Você tem LCI?'));
+    assert.ok(pg[5].html.includes('Fato 1') && pg[6].html.includes('Resumo'), 'sem destaque vira fato; o último é sempre a punchline simples');
+    assert.ok(pg.every(x => !/\{\{/.test(x.html)));
+    assert.strictEqual(a.tipoDoSlide({ tipo: 'linha', etapas: [{ quando: 'x', o_que: 'y' }] }), 'fato', 'linha do tempo pede 2 etapas');
+    assert.strictEqual(a.tipoDoSlide({ tipo: 'promessa', antes: 'x' }), 'fato');
+    // capas
+    const k = { capa: 'numero', capa_numero: 'R$ 4,9 bi', capa_numero_apoio: 'para o fundo eleitoral' };
+    const comCapa = (conteudo, checagem, materias) => Object.assign(base({ formato: 'carrossel' }), { conteudo, checagem: checagem || {}, materias: materias || [] });
+    assert.strictEqual(a.escolherCapa(comCapa(k)), 'numero');
+    assert.strictEqual(a.escolherCapa(comCapa(Object.assign({}, k, { capa_numero: 'muito' }))), 'foto', 'sem valor: foto');
+    const doc = { capa: 'documento', capa_doc_orgao: 'Senado', capa_doc_titulo: 'PL 2.720/2023', capa_doc_trecho: 'Pena de 2 a 4 anos' };
+    assert.strictEqual(a.escolherCapa(comCapa(doc)), 'foto', 'documento sem ato oficial na checagem: foto');
+    assert.strictEqual(a.escolherCapa(comCapa(doc, { ato_oficial: 'projeto de lei PL 2.720/2023' })), 'documento');
+    assert.strictEqual(a.escolherCapa(comCapa(doc, {}, [{ oficial: true }])), 'documento');
+    assert.strictEqual(a.escolherCapa(comCapa({ capa: 'qualquer' })), 'foto');
+    const q = comCapa(Object.assign({ gancho: 'Poupou? O Estado leva', slides: p.conteudo.slides }, doc), { ato_oficial: 'PL' });
+    const capaDoc = a.montarArtes(q, null, { dataUri: 'data:image/png;base64,AA', credito: 'Foto: Fulano' }).paginas[0];
+    assert.ok(capaDoc.capa === 'documento' && capaDoc.html.includes('Pena de 2 a 4 anos') && capaDoc.html.includes('Documento redesenhado'));
+    assert.ok(!capaDoc.html.includes('Foto: Fulano'), 'capa sem foto não leva crédito de foto');
+  } finally { a.definirConfigTeste({ slide_cta: true }); }
+});
 t('CTA fixo: legenda, slide final e fim do Reel viram "Compartilhe"', () => {
   const cta = require('./cta'); cta.definir('Compartilhe');
   try {

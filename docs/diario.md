@@ -372,3 +372,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Decisão do dono: 2 dias fixos; notícia das 19h continua em domingo e quinta. Cron de especiais virou `0,1,2,4,5,6`, timeout 40 min, ganhou `TAVILY_API_KEY`.
 - Triagem diária: +1/+2 para achado do Diário Oficial/Transparência, Prometeu × Fez e datas do calendário fixo (`CALENDARIO` em diario.js: IR, mínimo, LDO, Orçamento, Dia da Liberdade de Impostos).
 - Não testado com IA/busca de verdade (só simulado): o 1º *Na conta de quem?* sai na segunda 14/12; vale olhar se a checagem acha o estudo do IBPT. **[motor]** busca sem janela de data e instrução de especial em `escrever`.
+
+## 10/12/2026 — v13.3 (Etapa 3): 3 capas e slides internos variados no carrossel
+- Capa: `foto` (padrão), `numero` (valor gigante + o que é) ou `documento` (papel redesenhado com o trecho grifado; só aceita com ato oficial na checagem e avisa no rodapé "Documento redesenhado"). Capa sem foto não gasta busca de foto.
+- Slides do meio com `tipo`: fato, numero ("O número"), promessa ("Prometeram × Fizeram"), linha ("Como chegou aqui"), pra_voce ("Na prática, pra você"). Faltou campo → volta para fato; o último é sempre a punchline com a faixa de CTA. Máx. 2 especiais por carrossel (no prompt).
+- Campos novos passam pelas travas (números checados, palavras proibidas), pelo revisor e aparecem no Telegram. Render conferido em Chromium (bug: classe `.marca` do base.css escondia o grifo → virou `.grifo`).
+- Pendente: fundo animado de números/gráfico no Reel.
