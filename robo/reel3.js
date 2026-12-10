@@ -72,6 +72,40 @@ function numeroDe(tela) {
   if (!m) return null;
   return { token: m[0], valor: Number(m[1].replace(/\./g, '') + (m[2] ? '.' + m[2].slice(1) : '')), casas: m[2] ? m[2].length - 1 : 0, milhar: /\./.test(m[1]) };
 }
+// v13.3: fundo animado de números e gráfico no lugar do vídeo genérico.
+// Só usa números que JÁ estão nas telas do roteiro (passaram pelas travas): nenhuma conta nova aparece no vídeo.
+// · "barras": 2 a 4 valores da mesma unidade (R$ com R$, % com %) crescem como barras, cada um quando o bloco dele entra;
+// · "numeros": os números da tela flutuam no fundo, contornados, em câmera lenta;
+// · null: sem número na tela → vídeo de sempre (no modo "auto").
+const ESCALA = [[/^tri/i, 1e12], [/^bi/i, 1e9], [/^mil\b/i, 1e3], [/^mi/i, 1e6]];   // "mil" antes de "mi(lhões)"
+function valorComUnidade(tela) {
+  const n = numeroDe(tela);
+  if (!n) return null;
+  const t = String(tela);
+  const i = t.indexOf(n.token);
+  const depois = t.slice(i + n.token.length).trim();
+  const unidade = /R\$\s*$/.test(t.slice(0, i)) ? 'R$' : /^%/.test(depois) ? '%' : 'n';
+  const esc1 = (ESCALA.find(([re]) => re.test(depois)) || [null, 1])[1];
+  return { token: unidade === '%' ? n.token + '%' : n.token, valor: n.valor * esc1, unidade,
+    rotulo: (unidade === 'R$' ? 'R$ ' : '') + n.token + (unidade === '%' ? '%' : '') + (esc1 > 1 ? ' ' + depois.split(/\s+/)[0].toUpperCase().replace(/[.,;:!?]+$/, '') : '') };
+}
+function planoGrafico(blocos) {
+  const itens = (blocos || []).map((b, bloco) => b.final ? null : Object.assign({ bloco }, valorComUnidade(b.tela))).filter(x => x && x.token);
+  if (!itens.length) return null;
+  const grupos = {};
+  for (const x of itens) if (x.unidade !== 'n' && !(grupos[x.unidade] || []).some(y => y.valor === x.valor)) (grupos[x.unidade] = grupos[x.unidade] || []).push(x);
+  const melhor = Object.values(grupos).sort((a, b) => b.length - a.length)[0] || [];
+  if (melhor.length >= 2) return { modo: 'barras', itens: melhor.slice(0, 4), numeros: itens };
+  return { modo: 'numeros', itens, numeros: itens };
+}
+// config reel_fundo: auto (gráfico quando há número na tela; senão vídeo) · grafico (sempre; sem número, só a grade) · video
+function escolherFundo(blocos, modo) {
+  if (modo === 'video') return null;
+  const p = planoGrafico(blocos);
+  if (p) return p;
+  return modo === 'grafico' ? { modo: 'grade', itens: [], numeros: [] } : null;
+}
+
 // palavra-chave de uma frase (2 palavras de conteúdo, as do fim: em português o peso fica no fim da frase)
 const VAZIAS = new Set('a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo pelas pelos para pra pro com sem que se e ou mas mais menos muito muita sua seu suas seus dele dela isso esse essa este esta aquele aquela ao aos à às é são foi ser ter tem vai vão já não sim também quando como onde quem qual cada toda todo todos todas sobre entre até depois antes agora sempre nunca ainda só lá aqui você vocês ele ela eles elas nós eu me te lhe nossa nosso'.split(' '));
 function palavraChave(frase) {
@@ -124,6 +158,37 @@ function montarComposicao(d) {
       at(c.ini, `tl.fromTo('#${id}', {scale:1.04, x:${-30 * sentido}}, {scale:1.16, x:${30 * sentido}, duration:${f2(c.dur + 0.05)}, ease:'none'}, @);`);
     }
   });
+
+  // ---- v13.3: fundo animado (grade que corre + números flutuando + barras), no lugar do vídeo
+  let graficoHtml = '';
+  if (d.grafico) {
+    const g = d.grafico;
+    graficoHtml += '<div id="grade"></div>';
+    at(0, `tl.fromTo('#grade', {y:0}, {y:-540, duration:${f2(T)}, ease:'none'}, @);`);
+    let sem = 11; const rnd = () => { sem = (sem * 16807) % 2147483647; return sem / 2147483647; };
+    const tokens = g.numeros.map(x => x.rotulo || x.token);
+    if (tokens.length) for (let j = 0; j < 7; j++) {
+      const tk = tokens[j % tokens.length];
+      const px = Math.round(150 + rnd() * 170);
+      graficoHtml += `<div class="nf" id="nf${j}" style="left:${Math.round(-80 + rnd() * 760)}px; top:${Math.round(140 + j * 250 + rnd() * 60)}px; font-size:${px}px">${esc(tk)}</div>`;
+      at(0, `tl.fromTo('#nf${j}', {y:${Math.round(rnd() * 120)}, rotation:${(-4 + rnd() * 8).toFixed(1)}}, {y:${-Math.round(220 + rnd() * 200)}, rotation:${(-4 + rnd() * 8).toFixed(1)}, duration:${f2(T)}, ease:'none'}, @);`);
+    }
+    if (g.modo === 'barras') {
+      const max = Math.max(...g.itens.map(x => x.valor)) || 1;
+      const larg = Math.round((L - 180 - (g.itens.length - 1) * 60) / g.itens.length);
+      graficoHtml += '<div id="graf">' + g.itens.map((x, j) => `<div class="col" style="width:${larg}px"><div class="vl" id="gv${j}">${esc(x.rotulo)}</div>`
+        + `<div class="bar" id="gb${j}" style="height:${Math.max(24, Math.round(520 * x.valor / max))}px"></div></div>`).join('') + '</div>';
+      g.itens.forEach((x, j) => {
+        const b = blocos[x.bloco];
+        const t = Math.max(0.2, (x.bloco === 0 ? Math.max(b.ini, FIM_GANCHO) : b.ini) + 0.35);
+        at(t, `tl.fromTo('#gb${j}', {scaleY:0}, {scaleY:1, duration:.7, ease:'power3.out'}, @);`);
+        at(t + 0.3, `tl.fromTo('#gv${j}', {opacity:0, y:30}, {opacity:1, y:0, duration:.3}, @);`);
+        at(t, `tl.to('#gb${j}', {backgroundColor:'#FEC901', duration:.2}, @);`);
+        at(t, `tl.to('#gv${j}', {color:'#FEC901', duration:.2}, @);`);
+        g.itens.slice(0, j).forEach((_, k) => { at(t, `tl.to('#gb${k}', {backgroundColor:'#5A5A5A', duration:.3}, @);`); at(t, `tl.to('#gv${k}', {color:'#9A9A9A', duration:.3}, @);`); });
+      });
+    }
+  }
 
   // ---- telas (texto grande de cada bloco)
   let telasHtml = '';
@@ -271,6 +336,14 @@ html, body { width:${L}px; height:${A}px; overflow:hidden; background:var(--pr);
 .fundo { position:absolute; left:0; top:0; width:${L}px; height:${A}px; object-fit:cover; background-size:cover; background-position:center;
   filter:grayscale(1) contrast(1.1) brightness(.8) blur(1px); }
 .veu { position:absolute; inset:0; background:radial-gradient(circle at 50% 48%, rgba(12,12,12,.2) 0%, rgba(12,12,12,.6) 62%, rgba(12,12,12,.93) 100%); }
+#grade { position:absolute; left:0; top:0; width:${L}px; height:${A + 540}px;
+  background-image:linear-gradient(rgba(255,255,255,.06) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.06) 2px, transparent 2px);
+  background-size:135px 135px; }
+.nf { position:absolute; font-family:'Anton'; white-space:nowrap; line-height:1; color:transparent; -webkit-text-stroke:3px rgba(254,201,1,.11); text-transform:uppercase; }
+#graf { position:absolute; left:90px; right:90px; top:1080px; height:700px; display:flex; align-items:flex-end; justify-content:center; gap:60px; opacity:.78; }
+#graf .col { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+#graf .vl { font-family:'Anton'; font-size:58px; color:#9A9A9A; margin-bottom:16px; opacity:0; white-space:nowrap; }
+#graf .bar { width:100%; background:#5A5A5A; transform-origin:50% 100%; transform:scaleY(0); }
 #grao { position:absolute; left:-200px; top:-200px; width:${L + 400}px; height:${A + 400}px; background:url("${GRAO}"); opacity:.13; mix-blend-mode:screen; }
 .topo { position:absolute; left:80px; right:80px; top:150px; display:flex; justify-content:space-between; align-items:center; }
 .tarja { background:var(--am); color:var(--pr); font-family:'Anton'; font-size:42px; letter-spacing:2px; padding:12px 28px 8px; text-transform:uppercase; }
@@ -304,6 +377,7 @@ html, body { width:${L}px; height:${A}px; overflow:hidden; background:var(--pr);
 <div id="root" data-composition-id="main" data-start="0" data-duration="${f2(T)}" data-width="${L}" data-height="${A}">
   <audio id="audio" src="${d.audio}" data-start="0" data-duration="${f2(T)}" data-track-index="1"></audio>
   ${fundosHtml}
+  ${graficoHtml}
   <div class="veu"></div>
   <div id="grao"></div>
   ${ganchoHtml}
@@ -407,13 +481,16 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   const semCartao = blocos.filter(b => !b.final);
   const palavras = palavrasNoTempo(semCartao, medidas && medidas.slice(0, semCartao.length));
 
+  // v13.3: com número na tela, o fundo é a animação de números/gráfico (sem vídeo do Pixabay)
+  const grafico = escolherFundo(blocos, o.fundo || (o.cfg || {}).reel_fundo || require('./arte').lerConfig().reel_fundo || 'auto');
+  if (grafico) log('reel hyperframes: fundo animado (' + grafico.modo + ': ' + grafico.numeros.map(x => x.rotulo).join(', ') + ')');
   // fundo de cada bloco pela busca que a IA escreveu para ele (o 3% de imposto saía com um sofá); bloco sem busca,
   // ou cuja busca não achou nada, usa os clipes gerais da pauta
-  const gerais = await buscarVideos(pauta, path.join(dir, 'fundos'), Math.min(4, cortes.length), {});
+  const gerais = grafico ? [] : await buscarVideos(pauta, path.join(dir, 'fundos'), Math.min(4, cortes.length), {});
   const usados = new Set(gerais.map(f => f.url));
   const doBloco = [];
   for (const [i, b] of blocos.entries()) {
-    if (b.final || !b.busca) { doBloco.push([]); continue; }
+    if (grafico || b.final || !b.busca) { doBloco.push([]); continue; }
     const n = Math.min(2, cortes.filter(c => c.bloco === i).length);
     const achados = await buscarVideos(pauta, path.join(dir, 'fundos-b' + (i + 1)), n, { termos: [b.busca], evitar: usados }).catch(() => []);
     achados.forEach(f => usados.add(f.url));
@@ -421,7 +498,7 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   }
   let nTroca = 0;
   const buscarOutro = (b, evitar) => buscarVideos(pauta, path.join(dir, 'fundos-r' + (++nTroca)), 1, { termos: [b.busca || ''].filter(Boolean), evitar });
-  try {
+  if (!grafico) try {
     revisao.push(...await revisor.revisarFundos(blocos, doBloco, buscarOutro, dir, usados));
     // os gerais (bloco sem busca própria) também passam pela IA, contra o título da pauta; reprovado sai do rodízio
     const titulo = { fala: ((pauta.pauta || {}).titulo_curto || '') + '. ' + ((pauta.pauta || {}).noticia || {}).titulo, tela: '' };
@@ -443,7 +520,7 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   const creditos = [...new Set(fundos.map(f => f.credito).filter(Boolean))];
   const rodape = arte.rodapeDe(pauta) + (creditos.length ? ' · Vídeos: ' + creditos.slice(0, 2).join(', ') : '');
 
-  const { html, sons } = montarComposicao({ total, blocos, cortes, palavras, fundos: nomes, rodape, ganchoFim: fimDoGancho(gancho, palavras),
+  const { html, sons } = montarComposicao({ total, blocos, cortes, palavras, fundos: nomes, rodape, grafico, ganchoFim: fimDoGancho(gancho, palavras),
     tarja: (pauta.pauta && pauta.pauta.tema_manual) || (pauta.especial ? 'Quanto custa?' : 'Jararaca'),
     gancho, fontesCss: require('./fontes').fontesCss(),
     logo: 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'templates', 'img', 'icone-amarelo.png')).toString('base64'),
@@ -480,7 +557,7 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   const mb = fs.statSync(saida).size / 1048576;
   log('reel hyperframes pronto: ' + total.toFixed(1) + ' s, ' + mb.toFixed(1) + ' MB');
   return { arquivo: saida, segundos: total, trechos: cortes.length, estilo: 'hyperframes', voz: narr.motor, revisao,
-    fundos: fundos.map(f => ({ credito: f.credito, pagina: f.pagina || '' })),
+    fundos: fundos.map(f => ({ credito: f.credito, pagina: f.pagina || '' })), fundo_animado: grafico ? grafico.modo : '',
     trilha: daBiblioteca ? daBiblioteca.info : { titulo: 'composta pelo robô', licenca: 'própria' } };
 }
 
@@ -520,4 +597,4 @@ async function previa(id) {
 }
 
 if (require.main === module) previa(process.argv[2]).catch(e => { console.error(e); process.exit(1); });
-module.exports = { gerarReelHyperframes, resumoRevisao, montarComposicao, palavrasNoTempo, trechosDeLegenda, numeroDe, palavraChave, fimDoGancho };
+module.exports = { planoGrafico, escolherFundo, valorComUnidade, gerarReelHyperframes, resumoRevisao, montarComposicao, palavrasNoTempo, trechosDeLegenda, numeroDe, palavraChave, fimDoGancho };

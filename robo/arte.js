@@ -418,4 +418,4 @@ async function gerarArte(pauta, raiz, varianteForcada) {
   return { variante, arquivos, foto: foto ? { credito: foto.credito, url: foto.url, banco: foto.banco || '', licenca: foto.licenca || '', livre: foto.livre || '', conferida: !!foto.conferida } : null };
 }
 
-module.exports = { escolherCapa, tipoDoSlide, CAPAS, comCtaFixo, cartaoNoReel, decidirPrincipio, definirConfigTeste, escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor, montarStory, capaDoPost, gerarStory, abrirChrome };
+module.exports = { lerConfig, escolherCapa, tipoDoSlide, CAPAS, comCtaFixo, cartaoNoReel, decidirPrincipio, definirConfigTeste, escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor, montarStory, capaDoPost, gerarStory, abrirChrome };

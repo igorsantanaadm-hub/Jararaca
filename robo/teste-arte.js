@@ -272,6 +272,27 @@ t('v13.1: CTA direcionado numa faixa no último fato; princípio só com encaixe
   } finally { cta.definir(null); cta.definirModo(null); a.definirConfigTeste({ slide_cta: true }); }
 });
 
+t('v13.3: fundo animado do Reel — barras com números da mesma unidade, números flutuando ou vídeo', () => {
+  const r3 = require('./reel3');
+  const bl = [{ tela: 'R$ 28,5 BI PRAS EMENDAS' }, { tela: 'CORTE: R$ 10,8 BI' }, { tela: 'QUEM PAGA?' }, { tela: '45% É IMPOSTO' }];
+  const p = r3.planoGrafico(bl);
+  assert.strictEqual(p.modo, 'barras');
+  assert.deepStrictEqual(p.itens.map(x => x.rotulo), ['R$ 28,5 BI', 'R$ 10,8 BI'], 'R$ com R$; o % fica fora das barras');
+  assert.ok(p.itens[0].valor > p.itens[1].valor);
+  assert.strictEqual(r3.valorComUnidade('R$ 500 MIL').valor, 500000);
+  assert.strictEqual(r3.valorComUnidade('3,5%').rotulo, '3,5%');
+  assert.strictEqual(r3.planoGrafico([{ tela: '3%' }, { tela: 'NADA' }]).modo, 'numeros', 'um número só: flutua');
+  assert.strictEqual(r3.planoGrafico([{ tela: 'R$ 10 BI' }, { tela: 'DE NOVO R$ 10 BI' }]).modo, 'numeros', 'mesmo valor repetido não vira gráfico');
+  assert.strictEqual(r3.escolherFundo([{ tela: 'SEM NÚMERO' }], 'auto'), null, 'auto sem número: vídeo');
+  assert.strictEqual(r3.escolherFundo([{ tela: 'SEM NÚMERO' }], 'grafico').modo, 'grade');
+  assert.strictEqual(r3.escolherFundo(bl, 'video'), null);
+  const blocos = bl.map((b, i) => Object.assign({ ini: i * 5, fim: i * 5 + 5, fala: 'a', segundos: 4.5, destaques: [] }, b));
+  const { html } = r3.montarComposicao({ total: 20, blocos, cortes: blocos.map((b, i) => ({ ini: b.ini, dur: 5, bloco: i })), palavras: [], fundos: [],
+    grafico: p, rodape: 'Fonte', tarja: 'Orçamento', gancho: '', fontesCss: '', logo: '', audio: '' });
+  assert.ok(html.includes('id="graf"') && html.includes('id="gb1"') && html.includes('R$ 10,8 BI') && !html.includes('<video'));
+  assert.ok(/tl\.fromTo\('#gb1', \{scaleY:0\}/.test(html), 'a 2ª barra cresce quando o bloco dela entra');
+});
+
 t('v13.3: 3 capas (foto, número, documento) e slides variados, sempre com volta segura para o padrão', () => {
   a.definirConfigTeste({ cta_no_ultimo_slide: true });
   try {

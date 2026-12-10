@@ -378,3 +378,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Slides do meio com `tipo`: fato, numero ("O número"), promessa ("Prometeram × Fizeram"), linha ("Como chegou aqui"), pra_voce ("Na prática, pra você"). Faltou campo → volta para fato; o último é sempre a punchline com a faixa de CTA. Máx. 2 especiais por carrossel (no prompt).
 - Campos novos passam pelas travas (números checados, palavras proibidas), pelo revisor e aparecem no Telegram. Render conferido em Chromium (bug: classe `.marca` do base.css escondia o grifo → virou `.grifo`).
 - Pendente: fundo animado de números/gráfico no Reel.
+
+## 10/12/2026 — v13.3: fundo animado de números e gráfico no Reel (fim da Etapa 3)
+- `reel_fundo: auto` (config): Reel com número na tela troca o vídeo do Pixabay por animação — grade que corre, os números da tela flutuando contornados e, com 2 a 4 valores da mesma unidade (R$ com R$, % com %), barras que crescem quando o bloco de cada valor entra. Sem número: vídeo como antes. `grafico` = sempre; `video` = desliga.
+- Decisão: só números que já estão nas telas (já passaram pelas travas); nada de conta nova ("2,6× mais") para não precisar de trava nova. Com fundo animado o robô não busca vídeo (economiza Pixabay e o revisor de fundos).
+- Prévia em Chromium com GSAP local (jsdelivr bloqueado na sessão). Bug achado no teste: "MIL" casava com "mi(lhões)" — ordem da escala corrigida. Não renderizado no HyperFrames de verdade ainda.
