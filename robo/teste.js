@@ -292,4 +292,18 @@ t('métricas diárias: seguidores 1 vez por dia (data de Brasília) e canal do Y
     } finally { Object.assign(q.CONFIG, antes); fs.rmSync(pasta, { recursive: true, force: true }); }
   });
 }
+t('rodadas (v13.1): tarde depois do meio-dia; dia de especial e Reels do dia contam certo', () => {
+  assert.ok(!r.ehRodadaDaTarde(new Date('2026-12-10T09:08:00Z')) && r.ehRodadaDaTarde(new Date('2026-12-10T17:07:00Z')));
+  const agora = new Date('2026-12-10T17:07:00Z');   // quinta 14h07 em Brasília
+  const pautas = [
+    { id: 'J261210-1', criado: '2026-12-10T09:20:00Z', formato: 'carrossel', status: 'aprovado' },
+    { id: 'J261210-2', criado: '2026-12-10T09:30:00Z', formato: 'reel_narrado', status: 'descartado' },
+    { id: 'J261209-1', criado: '2026-12-09T17:20:00Z', formato: 'reel_narrado', status: 'publicado' }];
+  assert.deepStrictEqual(r.resumoDoDia(pautas, agora), { especial: false, reels: 0 });
+  // especial que chegou ontem 20h07 e ainda espera o ✅: hoje é dia de especial (e ele é o Reel do dia)
+  const esp = { id: 'J261209-3', especial: 'bote', formato: 'reel_narrado', criado: '2026-12-09T23:07:00Z', status: 'pendente' };
+  assert.deepStrictEqual(r.resumoDoDia(pautas.concat(esp), agora), { especial: true, reels: 1 });
+  assert.deepStrictEqual(r.resumoDoDia(pautas.concat(Object.assign({}, esp, { status: 'descartado' })), agora), { especial: false, reels: 0 });
+  assert.strictEqual(r.resumoDoDia(pautas.concat(Object.assign({}, esp, { agendado: '2026-12-10T22:00:00.000Z', status: 'aprovado' })), agora).especial, true);
+});
 console.log('\n' + n + ' testes passaram.');

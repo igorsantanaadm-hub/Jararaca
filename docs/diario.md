@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-10 — Duas rodadas, especial às 19h, notícia sem remarcar, CTA direcionado, princípio moderado, fotos oficiais (v13.1)
+- Pedido do Igor. Rodadas às 6h08 e 14h07 (`pautas_por_rodada: 1`, cron novo no diario.yml); a da tarde não roda em dia de especial. O especial vai às **19h no lugar da notícia da noite** (`horario_especiais: 19`): dia de especial = 2 posts. Especial que espera o ✅ guarda a vaga dele (`vagaGuardadaDoEspecial`). O Reel do dia é garantido pela última rodada (o especial conta).
+- Notícia não vai para outro dia: a reserva automática só pega horário até `noticia_validade_horas: 14` depois de pronta; sem vaga, avisa e não agenda. Horário escolhido à mão vale, com aviso. /pauta, roteiro e especiais ficam de fora.
+- CTA: `cta_modo: direcionado` usa o "Manda pra quem …" da IA (4 a 9 palavras, sem número; fora do molde volta o "Compartilhe"); `cta_no_ultimo_slide: true` põe uma faixa amarela embaixo da punchline em vez do slide amarelo. Princípio: só com `principio_encaixe` ≥ 8 (nota nova da IA) e até 2 em 7 dias; com citação literal do Manual, vira cartão de citação.
+- Fotos: banco `oficiais` (Openverse filtrado ao Flickr das contas oficiais, `fotos_oficiais`), logo depois da foto da matéria. A API do Flickr exige conta PRO desde 2026; Pexels está sem API.
+
 ## 2026-12-10 — Reel curto, sem cartão final, 1 por dia, pergunta na legenda (v13.0)
 - Pedido do Igor, em teste por um tempo: Reel de 15 a 25 s (`reel_duracao`, fala de 40 a 60 palavras em 3 a 5 blocos) que abre com conflito ou número no 1º segundo. A trava de duração passou a usar o config; os especiais seguem com a deles.
 - **[motor]** `reel_cartao_final: false`: o Reel vertical termina na punchline. `comCtaFixo(roteiro, { cartao })` tira o bloco de CTA da IA e não põe o cartão; o reel2 e o reel3 só marcam `final` com cartão. O vídeo longo do YouTube mantém o cartão.

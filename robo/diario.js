@@ -504,7 +504,7 @@ const INCOERENCIA = ['não se aplica', 'discurso x prática', 'meios x fins', 'c
 function schemaConteudo(p) {
   const schema = { type: 'OBJECT', properties: {
     linha: { type: 'STRING', enum: LINHAS }, linha_motivo: { type: 'STRING' },
-    principio: { type: 'STRING' }, divergencia: { type: 'STRING' }, contra: { type: 'STRING' }, rebatida: { type: 'STRING' }, evitar: { type: 'STRING' },
+    principio: { type: 'STRING' }, principio_encaixe: { type: 'INTEGER' }, divergencia: { type: 'STRING' }, contra: { type: 'STRING' }, rebatida: { type: 'STRING' }, evitar: { type: 'STRING' },
     aviso_angulo: { type: 'STRING' },
     incoerencia_tipo: { type: 'STRING', enum: INCOERENCIA }, flagrante_factual: { type: 'STRING' }, flagrante_ironico: { type: 'STRING' },
     gancho: { type: 'STRING' }, ganchos_alternativos: { type: 'ARRAY', items: { type: 'STRING' } },
@@ -976,9 +976,31 @@ function salvarPauta(id, p, r, ids, extra) {
   fs.writeFileSync(path.join(DIR_PAUTAS, id + '.json'), JSON.stringify(dados, null, 2) + '\n');
 }
 
+// ------------------------------------------------------------------ rodadas (v13.1)
+// Duas rodadas por dia (6h08 → notícia das 12h; 14h07 → notícia das 19h), 1 pauta cada (config pautas_por_rodada).
+// A da tarde não roda em dia de especial: o especial ocupa as 19h. Puro, testável: recebe as pautas lidas do disco.
+const diaBR = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+function resumoDoDia(pautas, agora = new Date()) {
+  const { vagaGuardadaDoEspecial } = require('./cliques');
+  const dia = diaBR(agora);
+  const vivas = (pautas || []).filter(p => p && p.status !== 'descartado');
+  const especial = vivas.some(p => p.especial && p.especial !== 'youtube' && p.formato !== 'youtube_longo'
+    && [p.agendado, vagaGuardadaDoEspecial(p, new Date(Date.parse(diaBR(agora) + 'T00:00:00-03:00')))].some(q => q && diaBR(new Date(q)) === dia));
+  const deHoje = vivas.filter(p => !p.especial && !p.encomenda && p.criado && diaBR(new Date(p.criado)) === dia);
+  return { especial, reels: deHoje.filter(ehReel).length + (especial ? 1 : 0) };
+}
+const ehRodadaDaTarde = (agora = new Date()) => Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', hour: 'numeric', hourCycle: 'h23' }).format(agora)) >= 12;
+function pautasNoDisco() {
+  try { return fs.readdirSync(DIR_PAUTAS).filter(n => /^J\d{6}-\d+\.json$/.test(n)).map(n => { try { return JSON.parse(fs.readFileSync(path.join(DIR_PAUTAS, n), 'utf8')); } catch (e) { return null; } }).filter(Boolean); }
+  catch (e) { return []; }
+}
+
 // ------------------------------------------------------------------ principal
 async function principal() {
   if (CITACOES.length < 20) throw new Error('manual.txt sem a lista de citações');
+  const tarde = ehRodadaDaTarde();
+  const dia = resumoDoDia(pautasNoDisco());
+  if (tarde && dia.especial && cfg.pautas_por_rodada) { log('rodada da tarde pulada: hoje o especial ocupa as ' + (cfg.horario_especiais || 19) + 'h'); return; }
   const memoria = lerMemoria();
   lembrarEncomendas(memoria);   // assunto pedido pelo /pauta não volta na rodada do dia
   const { candidatos } = await coletar(memoria);
@@ -989,10 +1011,13 @@ async function principal() {
   // IDs continuam do que o dia já tem (rodada manual + automática no mesmo dia não podem colidir)
   // o MAIOR número já usado, não a contagem: com um buraco (ex.: -1 e -3) a contagem repetiria o -3
   const jaNoDia = proximoNumero(fs.existsSync(DIR_PAUTAS) ? fs.readdirSync(DIR_PAUTAS) : [], prefixo) - 1;
-  const meta = cfg.pautas_por_dia || 2;
+  const meta = cfg.pautas_por_rodada || cfg.pautas_por_dia || 2;
   const maxChecar = cfg.pautas_candidatas || 8;
   let entregues = 0, checadas = 0, reels = 0; const barradas = [];
-  const reelsMin = Math.min(meta, Number(cfg.reels_por_dia) || 0);   // v13.0: pelo menos X Reel(s) por rodada
+  // v13.0/13.1: pelo menos X Reel(s) por dia. Com rodadas, quem garante é a última do dia (a da tarde; em dia de especial,
+  // o especial já é o Reel). Sem rodadas (pautas_por_rodada vazio), vale para a rodada única.
+  const ultimaDoDia = !cfg.pautas_por_rodada || tarde;
+  const reelsMin = ultimaDoDia ? Math.max(0, Math.min(meta, (Number(cfg.reels_por_dia) || 0) - (cfg.pautas_por_rodada ? dia.reels : 0))) : 0;
   // prepara as candidatas em blocos de 4 (só gasta IA com as que forem necessárias)
   for (let i = 0; i < Math.min(triadas.length, maxChecar) && entregues < meta; i += 4) {
     const bloco = await prepararPautas(triadas.slice(i, Math.min(i + 4, maxChecar))).catch(e => { log('preparar pautas falhou:', e.message); return []; });
@@ -1048,7 +1073,7 @@ if (require.main === module) {
   });
 }
 module.exports = { emPortugues, principal, avisoDoDia, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
-  reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero,
+  reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero, resumoDoDia, ehRodadaDaTarde,
   // usados pela pauta sob encomenda (robo/encomenda.js)
   produzir, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,
   // usados pelos especiais (robo/especiais.js)

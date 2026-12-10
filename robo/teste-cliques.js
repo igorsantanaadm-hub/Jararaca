@@ -510,24 +510,32 @@ t2('especiais: escolhe só o que foi aprovado/publicado na semana, sem repetir t
 });
 
 // ---- v12.5: o dono só aprova, o robô agenda
-t2('especiais: reservam as 21h do dia de publicar; notícias seguem 12h/19h; vídeo longo fica fora', () => {
-  const { aplicarAcao: aa, proximaVaga } = require('./cliques');
+t2('especiais (v13.1): 19h do dia de publicar, no lugar da notícia da noite; notícia não vai para outro dia; vídeo longo fica fora', () => {
+  const { aplicarAcao: aa, proximaVaga, vagaGuardadaDoEspecial } = require('./cliques');
   const sab2030 = new Date('2026-12-05T23:30:00Z');   // sábado 05/12/2026 20h30 em Brasília
   const esp = { id: 'J261205-3', status: 'pendente', formato: 'reel_narrado', especial: 'explica', criado: '2026-12-05T23:07:00Z', alertas: [], historico: [] };
+  // antes do ✅, a vaga do especial (domingo 19h) fica guardada
+  assert.strictEqual(vagaGuardadaDoEspecial(esp, sab2030), '2026-12-06T22:00:00.000Z');
   const r = aa(esp, 'ap', '20:30', sab2030, null, []);
-  assert.strictEqual(esp.agendado, '2026-12-07T00:00:00.000Z', 'domingo 21h (o especial chega na véspera: nunca no mesmo dia)');
+  assert.strictEqual(esp.agendado, '2026-12-06T22:00:00.000Z', 'domingo 19h (o especial chega na véspera: nunca no mesmo dia)');
   assert.ok(/especiais/.test(r.mensagem));
-  // 21h de domingo ocupado → segunda 21h; as 12h/19h livres não servem para especial
-  assert.strictEqual(proximaVaga(sab2030, [{ id: 'X', quando: '2026-12-07T00:00:00.000Z' }], esp.id, esp), '2026-12-08T00:00:00.000Z');
-  const noticia = { id: 'J261205-1', status: 'pendente', formato: 'carrossel', alertas: [], historico: [] };
-  aa(noticia, 'ap', '20:30', sab2030, null, [{ id: esp.id, quando: esp.agendado }]);
-  assert.strictEqual(noticia.agendado, '2026-12-06T15:00:00.000Z', 'notícia: domingo 12h');
+  assert.strictEqual(vagaGuardadaDoEspecial(esp, sab2030), null, 'agendado não guarda vaga');
+  // 19h de domingo ocupado → segunda 19h; as 12h livres não servem para especial
+  assert.strictEqual(proximaVaga(sab2030, [{ id: 'X', quando: '2026-12-06T22:00:00.000Z' }], esp.id, esp), '2026-12-07T22:00:00.000Z');
+  // notícia pronta sábado 20h: domingo 12h (16 h depois) passa do prazo de 14 h → não é agendada para outro dia
+  const velha = { id: 'J261205-1', status: 'pendente', formato: 'carrossel', criado: '2026-12-05T23:00:00Z', alertas: [], historico: [] };
+  const rv = aa(velha, 'ap', '20:30', sab2030, null, []);
+  assert.ok(!velha.agendado && /NÃO foi agendada para outro dia/.test(rv.mensagem));
+  // notícia da rodada das 6h08 de domingo: 12h; se já houver post às 12h, 19h é do especial → fica sem horário
+  const dom7h = new Date('2026-12-06T10:00:00Z');
+  const manha = { id: 'J261206-1', status: 'pendente', formato: 'carrossel', criado: '2026-12-06T09:20:00Z', alertas: [], historico: [] };
+  assert.strictEqual(proximaVaga(dom7h, [{ id: esp.id, quando: esp.agendado }], manha.id, manha), '2026-12-06T15:00:00.000Z');
+  assert.strictEqual(proximaVaga(dom7h, [{ id: esp.id, quando: esp.agendado }, { id: 'Y', quando: '2026-12-06T15:00:00.000Z' }], manha.id, manha), null);
+  // notícia sem data de criação (antiga) e /pauta seguem sem prazo
+  const enc = { id: 'J261205-51', status: 'pendente', formato: 'carrossel', encomenda: {}, criado: '2026-12-01T10:00:00Z', alertas: [], historico: [] };
+  aa(enc, 'ap', '20:30', sab2030, null, []); assert.strictEqual(enc.agendado, '2026-12-06T15:00:00.000Z');
   const longo = { id: 'J261205-4', status: 'pendente', formato: 'youtube_longo', especial: 'youtube', alertas: [], historico: [] };
   aa(longo, 'ap', '20:30', sab2030, null, []); assert.ok(!longo.agendado);
-  // num dia de especial saem 3 posts: 12h, 19h e 21h (19h e 21h não brigam: 2 h de distância)
-  const dia = [{ id: 'A', quando: '2026-12-07T15:00:00.000Z' }, { id: 'B', quando: '2026-12-07T22:00:00.000Z' }];
-  const esp2 = Object.assign({}, esp, { id: 'J261206-3', criado: '2026-12-06T23:07:00Z', agendado: undefined });
-  assert.strictEqual(proximaVaga(new Date('2026-12-06T23:30:00Z'), dia, esp2.id, esp2), '2026-12-08T00:00:00.000Z');
 });
 t2('conflito: nenhum horário gravado a menos de 1 h de outro post; mostra quem ocupa e os livres', () => {
   const { aplicarAcao: aa, agendar, lerCallback: lc } = require('./cliques');
@@ -610,16 +618,16 @@ t2('/agenda: lê o comando, lista em ordem com botões por post e divide em vár
   assert.deepStrictEqual(ms[0].teclado.inline_keyboard[0].map(b => b.text), ['🔁 1', '📤 1', '✖️ 1', '🗑 1']);
   assert.deepStrictEqual(ms[1].teclado.inline_keyboard.slice(-1)[0].map(b => b.callback_data.split('|')[0]), ['ag', 'pb', 'de']);
   assert.ok(/Nenhum post/.test(ma(ter15h, [])[0].texto));
-  assert.ok(/\/agenda/.test(textoAjuda()) && /\/pauta/.test(textoAjuda()) && /21h/.test(textoAjuda()));
+  assert.ok(/\/agenda/.test(textoAjuda()) && /\/pauta/.test(textoAjuda()) && /19h/.test(textoAjuda()));
 });
-t2('trocar horário de especial oferece as 21h; arte pronta diz quando vai ao ar', () => {
+t2('trocar horário de especial oferece as 19h; arte pronta diz quando vai ao ar', () => {
   const { AGENDA, horasDaPauta, textoPronta, lerCallback: lc } = require('./cliques');
   const ter15h = new Date('2026-12-01T18:00:00Z');
   const horas = horasDaPauta({ especial: 'bote', formato: 'reel_narrado' });
-  assert.deepStrictEqual(horas, [21]);
+  assert.deepStrictEqual(horas, [19]);
   assert.deepStrictEqual(horasDaPauta({ especial: 'youtube', formato: 'youtube_longo' }), [12, 19]);
   const slots = AGENDA('J261201-3', ter15h, [], horas).inline_keyboard.flat().filter(b => b.callback_data.startsWith('dt|')).map(b => lc(b.callback_data).slot);
-  assert.deepStrictEqual(slots, ['26120121', '26120221', '26120321', '26120421', '26120521', '26120621']);
+  assert.deepStrictEqual(slots, ['26120119', '26120219', '26120319', '26120419', '26120519', '26120619']);
   assert.ok(/vai ao ar .*publica sozinho/.test(textoPronta('J261201-3', 'leg', '2026-12-02T00:00:00.000Z')));
 });
 t2('avisos: post que saiu certo não gera mensagem; rede que falhou vira ⚠️ com o nome', () => {
@@ -635,7 +643,7 @@ t2('avisos: post que saiu certo não gera mensagem; rede que falhou vira ⚠️ 
   assert.ok(/nenhuma pauta entregue/.test(avisoDoDia('07/12', 0, [])));
   assert.ok(/nenhuma pauta entregue[\s\S]*• y/.test(avisoDoDia('07/12', 0, ['• y'])));
 });
-console.log('✅ testes da v12.5 (agenda, especiais 21h, conflito, descarte, avisos) passaram.');
+console.log('✅ testes da v12.5/13.1 (agenda, especiais 19h, conflito, descarte, avisos) passaram.');
 t2('vídeo longo do YouTube (v12.7): subida à mão com ✅ Já subi e seção própria no /agenda', () => {
   const { lerCallback: lc, aplicarAcao: aa, mensagensAgenda: ma, textoYoutubeManual: ty, BOTOES_YOUTUBE_MANUAL: bym } = require('./cliques');
   assert.deepStrictEqual([lc('yu|J261205-3').acao, lc('yu|J261205-3').id], ['yu', 'J261205-3']);
