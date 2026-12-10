@@ -268,7 +268,7 @@ const ehOficial = (autor, lista) => { const a = semAcento(autor); return !!a && 
 async function bancoOficiais(termo, _p, cfg) {
   const lic = licencasPermitidas(cfg);
   const lista = Array.isArray((cfg || {}).fotos_oficiais) && cfg.fotos_oficiais.length ? cfg.fotos_oficiais : OFICIAIS_PADRAO;
-  const j = await getJson('https://api.openverse.org/v1/images/?q=' + encodeURIComponent(termo) + '&source=flickr&license=' + lic.join(',') + '&mature=false&page_size=40');
+  const j = await getJson('https://api.openverse.org/v1/images/?q=' + encodeURIComponent(termo) + '&source=flickr&license=' + lic.join(',') + '&mature=false&page_size=20');
   return (j.results || []).filter(x => x.url && ehOficial(x.creator, lista) && licencaLivre(x.license, lic) && (!x.width || Math.max(x.width, x.height || 0) >= 900))
     .map(x => ({ id: 'oficiais:' + x.id, banco: 'oficiais', url: x.url, licenca: nomeLicenca(x.license, x.license_version), livre: classeLicenca(x.license),
       credito: creditoLicenca('Flickr', x.creator, nomeLicenca(x.license, x.license_version)),
