@@ -1,5 +1,6 @@
 // Testes das regras do robô (não usa internet nem gasta créditos). Rodar: npm test
 const assert = require('assert');
+require('./cotas').CONFIG.ligado = false;   // os testes nunca mexem no dados/cotas.json de verdade
 require('./cta').definir('');   // os testes antigos usam o CTA da IA; o CTA fixo tem teste próprio
 const r = require('./diario');
 const rr = r;
@@ -223,4 +224,72 @@ t('métricas diárias: seguidores 1 vez por dia (data de Brasília) e canal do Y
   assert.strictEqual(md.canalYoutube(canais, 'Jararaca Corporation'), 'UCj');
   assert.strictEqual(md.canalYoutube(canais, ''), '', 'com 2 canais e sem nome, não chuta');
 });
+// ------------------------------------------------------------------ vigia de riscos (10/12/2026): dados/cotas.json
+{
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const q = require('./cotas');
+  t('cotas: soma o uso do dia, zera na hora certa e guarda quando acabou', () => {
+    const agora = new Date('2026-12-10T15:00:00Z');
+    const a = q.mesclar({}, { gemini: { usado: 3, esgotada_em: '2026-12-10T14:00:00.000Z', conta: 'gemini-def456' }, tavily: { usado: 2, conta: 'tavily-abc123' } }, null, agora);
+    assert.strictEqual(a.atualizado_em, '2026-12-10T15:00:00.000Z');
+    assert.deepStrictEqual(a.cotas.find(x => x.nome === 'Texto (Gemini)'), { nome: 'Texto (Gemini)', usado: 3, limite: null, unidade: 'pedidos',
+      zera_em: '2026-12-11T08:00:00.000Z', esgotada_em: '2026-12-10T14:00:00.000Z', conta: 'gemini-def456' });
+    assert.strictEqual(a.cotas.find(x => x.nome === 'Busca (Tavily)').zera_em, '2027-01-01T00:00:00.000Z');
+    assert.ok(!a.cotas.find(x => x.nome === 'Voz (Gemini TTS)'), 'cota nunca usada não aparece');
+    assert.deepStrictEqual(a.producao, { ultima_ok: null, falhas_seguidas: 0, ultimo_erro: '' });
+    const b = q.mesclar(a, { gemini: { usado: 1 } }, null, new Date('2026-12-11T07:00:00Z'));
+    assert.strictEqual(b.cotas.find(x => x.nome === 'Texto (Gemini)').usado, 4, 'antes da meia-noite da Califórnia soma');
+    const d = q.mesclar(b, { gemini: { usado: 1 } }, null, new Date('2026-12-11T09:00:00Z'));
+    assert.strictEqual(d.cotas.find(x => x.nome === 'Texto (Gemini)').usado, 1, 'depois zera');
+    assert.strictEqual(d.cotas.find(x => x.nome === 'Busca (Tavily)').usado, 2, 'a Tavily só zera no dia 1º');
+    assert.deepStrictEqual(q.somarUso({ gemini: { usado: 2, esgotada_em: null, conta: 'g-1' } }, { gemini: { usado: 3, esgotada_em: '2026-12-10T01:00:00Z' } }),
+      { gemini: { usado: 5, esgotada_em: '2026-12-10T01:00:00Z', conta: 'g-1' } });
+  });
+  t('cotas: produção lida nas pautas (vale também o que o render remoto devolveu)', () => {
+    const pautas = [
+      { id: 'J261208-1', historico: [{ ts: '2026-12-08T10:00:00Z', acao: 'vídeo gerado (40 s, 6 telas, 14.7 MB)' }] },
+      { id: 'J261209-1', historico: [{ ts: '2026-12-09T10:00:00Z', acao: 'arte falhou (1): Gemini TTS: HTTP 429' },
+        { ts: '2026-12-09T12:00:00Z', acao: 'arte falhou (2): ffmpeg saiu com erro' }] },
+      { id: 'J261207-1', historico: [{ ts: '2026-12-07T10:00:00Z', acao: 'arte falhou (1): x' }, { ts: '2026-12-07T09:00:00Z', acao: 'criado' }] },
+    ];
+    assert.deepStrictEqual(q.producaoDasPautas(pautas), { ultima_ok: '2026-12-08T10:00:00Z', falhas_seguidas: 2, ultimo_erro: 'J261209-1: ffmpeg saiu com erro' });
+    pautas.push({ id: 'J261210-1', historico: [{ ts: '2026-12-10T08:00:00Z', acao: 'arte gerada (carrossel, 3 imagem(ns))' }] });
+    assert.deepStrictEqual(q.producaoDasPautas(pautas), { ultima_ok: '2026-12-10T08:00:00Z', falhas_seguidas: 0, ultimo_erro: '' });
+    assert.strictEqual(q.producaoDasPautas([{ historico: [{ acao: 'criado' }] }]), null);
+    // só grava quando mudou algo (senão cada rodada dos cliques faria um commit)
+    const ant = { producao: { ultima_ok: '2026-12-10T08:00:00Z', falhas_seguidas: 0, ultimo_erro: '' } };
+    assert.strictEqual(q.mudou(ant, {}, q.producaoDasPautas(pautas)), false);
+    assert.strictEqual(q.mudou(ant, { gemini: { usado: 1 } }, null), true);
+    assert.strictEqual(q.mudou(ant, {}, { ultima_ok: '2026-12-10T08:00:00Z', falhas_seguidas: 1, ultimo_erro: 'x' }), true);
+  });
+  t('cotas: nunca grava chave (apelido da conta e erro limpo)', () => {
+    const chave = 'AIzaSyD-exemploDeChaveFalsa1234567890abc';
+    assert.match(q.apelido('gemini', chave), /^gemini-[0-9a-f]{6}$/);
+    assert.strictEqual(q.apelido('gemini', chave), q.apelido('gemini', chave));
+    assert.strictEqual(q.apelido('pixabay', ''), 'pixabay-sem-chave');
+    const sujo = q.limparErro('falhou https://pixabay.com/api/?key=12345-abcdef&q=bode com ' + chave);
+    assert.ok(!sujo.includes(chave) && !sujo.includes('12345-abcdef'), sujo);
+    assert.ok(q.ehCotaDiariaGoogle('{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}'));
+    assert.ok(!q.ehCotaDiariaGoogle('GenerateRequestsPerMinutePerProjectPerModel-FreeTier'));
+  });
+  t('cotas: a rodada guarda o uso no temporário e o --gravar monta dados/cotas.json (pasta de teste)', () => {
+    const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'cotas-'));
+    const antes = Object.assign({}, q.CONFIG);
+    try {
+      Object.assign(q.CONFIG, { arquivo: path.join(pasta, 'dados', 'cotas.json'), rodada: path.join(pasta, '.cotas-rodada.json'), pautas: path.join(pasta, 'pautas'), ligado: true });
+      fs.mkdirSync(q.CONFIG.pautas);
+      assert.strictEqual(q.gravar(), null, 'nada usado e nenhuma pauta: não grava');
+      q.contar('gemini', 2, 'gemini-abc123'); q.guardarRodada();
+      q.contar('gemini', 1, 'gemini-abc123'); q.esgotou('voz', 'gemini-abc123', new Date('2026-12-10T12:00:00Z')); q.guardarRodada();
+      fs.writeFileSync(path.join(q.CONFIG.pautas, 'J261210-1.json'), JSON.stringify({ id: 'J261210-1', historico: [{ ts: '2026-12-10T11:00:00Z', acao: 'arte falhou (1): sem foto' }] }));
+      const novo = q.gravar(new Date('2026-12-10T12:00:01Z'));
+      assert.strictEqual(novo.cotas.find(x => x.nome === 'Texto (Gemini)').usado, 3);
+      assert.strictEqual(novo.cotas.find(x => x.nome === 'Voz (Gemini TTS)').esgotada_em, '2026-12-10T12:00:00.000Z');
+      assert.strictEqual(novo.producao.falhas_seguidas, 1);
+      assert.ok(!fs.existsSync(q.CONFIG.rodada), 'o temporário some depois de gravar');
+      assert.deepStrictEqual(JSON.parse(fs.readFileSync(q.CONFIG.arquivo, 'utf8')), novo);
+      assert.strictEqual(q.gravar(new Date('2026-12-10T12:05:00Z')), null, 'rodada seguinte sem novidade: não grava');
+    } finally { Object.assign(q.CONFIG, antes); fs.rmSync(pasta, { recursive: true, force: true }); }
+  });
+}
 console.log('\n' + n + ' testes passaram.');

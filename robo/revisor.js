@@ -32,10 +32,12 @@ async function perguntar(instrucao, partes, schema) {
       method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': chave }, body: JSON.stringify(corpo),
       signal: AbortSignal.timeout(90000) });
     if (r.ok) {
+      require('./cotas').contar('gemini', 1, require('./cotas').apelido('gemini', chave));   // vigia de riscos (10/12)
       const j = await r.json();
       const txt = (((j.candidates || [])[0] || {}).content || {}).parts ? j.candidates[0].content.parts.map(p => p.text || '').join('') : '';
       return JSON.parse(txt);
     }
+    if (r.status === 429 && require('./cotas').ehCotaDiariaGoogle(await r.text())) require('./cotas').esgotou('gemini', require('./cotas').apelido('gemini', chave));
     if (![429, 500, 502, 503, 504].includes(r.status) || t === 3) throw new Error('Gemini ' + r.status);
     await new Promise(x => setTimeout(x, 8000 * t));
   }
