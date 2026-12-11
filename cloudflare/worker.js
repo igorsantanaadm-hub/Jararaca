@@ -78,7 +78,7 @@ const autor = u => String(((u.callback_query || u.message || {}).from || {}).id 
 const RODADAS = {
   '8 9 * * *': ['diario', { rodada: 'manha' }],
   '7 17 * * *': ['diario', { rodada: 'tarde' }],
-  '7 23 * * 0,1,2,4,5,6': ['especial', { origem: 'worker' }]
+  '7 23 * * *': ['especial', { origem: 'worker' }]   // todo dia; na quarta o robô não tem especial e para
 };
 
 export default {

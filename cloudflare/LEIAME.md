@@ -107,7 +107,7 @@ O robô volta a buscar os cliques sozinho a cada rodada do cron. Nada se perde.
 
 O cron do GitHub estava chegando 9 a 17 h atrasado (a rodada das 6h08 rodava de noite) e chegou a pular um especial.
 Agora o Worker tem três horários (Cron Triggers, plano grátis) e chama o GitHub na hora:
-6h08 e 14h07 (rodada diária) e 20h07 (especiais), horário de Brasília. O cron do GitHub continua como reserva:
+6h08 e 14h07 (rodada diária) e 20h07 (especiais, todo dia; na quarta o robô vê que não há especial e para), horário de Brasília. O cron do GitHub continua como reserva:
 se chegar mais de 3 h atrasado ele não roda, e nenhuma rodada automática roda duas vezes.
 
 **Para ligar (uma vez):** no PowerShell, dentro da pasta do repositório atualizado (depois do merge):
