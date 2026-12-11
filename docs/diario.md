@@ -395,3 +395,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - O cron do GitHub virou reserva: chegando > 3 h atrasado não roda (só depois que o Worker disparou alguma rodada nas últimas 48 h, `memoria._worker`; antes do deploy, roda mesmo atrasado); rodada automática não repete (`memoria._rodadas`); manual roda sempre. O especial usa o dia do horário marcado (o de terça rodando na quarta preparava o tipo errado).
 - Depende do dono rodar `npx wrangler deploy` em `cloudflare/` depois do merge (passo no LEIAME). Worker testado só com fetch simulado.
 - Deploy do Worker (11/12): a Cloudflare recusou `7 23 * * 0,1,2,4,5,6` ("invalid cron string" — lá domingo não é 0). Virou `7 23 * * *` (todo dia; quarta sem especial, o robô para). Os dois primeiros horários foram aceitos.
+
+## 11/12/2026 — análise de 2 Reels de referência (Legisverso e O Sócio)
+- Rede do ambiente "Jararaca" passou a acesso livre (pedido do dono) para baixar Reels do Instagram com yt-dlp; quadros analisados com ffmpeg (as skills sugeridas não foram necessárias).
+- Legisverso (61 s, 6,7 mil curtidas): animação 3D estilo blocos, legenda palavra a palavra no centro, título de cena no topo, ~17 cortes (1 a cada 3,5 s), números viram objeto (anos em blocos vermelho/azul, barras −10%/−30%). Gancho: pergunta "Lula sem salário?" já no 1º quadro.
+- O Sócio (168 s, 36 mil curtidas): apresentador na metade de baixo + colagem em papel (recortes, grifo amarelo-limão, print de manchete grifado, linha do tempo). Gancho: frase-choque com foto do presidente nos 2 primeiros segundos; CTA "comenta LAMBARI" e "manda pra quem vende pela internet".
+- Aproveitável sem quebrar travas: título de cena + legenda palavra a palavra, número virando objeto, print de manchete grifado (já temos a capa `documento`), CTA de comentário com palavra-chave. Foto de político (O Sócio) e caricatura de político (Legisverso) esbarram na regra "sem foto de político": decisão do dono.
