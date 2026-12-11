@@ -302,6 +302,34 @@ t('slides variados (v13.3): número do destaque e da capa passa pela trava de n�
   const al = r.travas(p, k, c).alertas.join(' | ');
   assert.ok(/17/.test(al) && /90/.test(al), 'número inventado no destaque e na capa vira alerta: ' + al);
 });
+t('rodadas na hora (v13.4): Worker dispara; cron atrasado do GitHub não roda; rodada não repete', () => {
+  const ag = (o, r, iso, f) => r_ag(o, r, new Date(iso), f);
+  const r_ag = r.rodadaAgendada;
+  // Worker às 9h08 UTC (6h08 de Brasília): rodada da manhã do dia
+  let a = ag('repository_dispatch', 'manha', '2026-12-11T09:08:20Z');
+  assert.strictEqual(a.chave, '2026-12-11-manha'); assert.ok(!a.pular);
+  // a reserva do GitHub chegando 13 h depois: não roda (era o que acontecia: notícia das 6h só à noite)
+  a = ag('schedule', 'manha', '2026-12-11T22:44:00Z');
+  assert.ok(/atrasado/.test(a.pular), 'reserva muito atrasada não roda');
+  assert.ok(!r_ag('schedule', 'manha', new Date('2026-12-11T22:44:00Z'), {}, false).pular, 'Worker ainda não ligado: a reserva roda mesmo atrasada');
+  // reserva com pouco atraso, mas o Worker já fez: não repete
+  a = ag('schedule', 'manha', '2026-12-11T09:40:00Z', { '2026-12-11-manha': '2026-12-11T09:08:30Z' });
+  assert.ok(/já foi feita/.test(a.pular));
+  a = ag('schedule', 'manha', '2026-12-11T09:40:00Z', {});
+  assert.ok(!a.pular, 'Worker falhou: a reserva no horário roda');
+  // tarde (17h07 UTC) e manual (sempre roda, rodada pela hora)
+  assert.strictEqual(ag('repository_dispatch', 'tarde', '2026-12-11T17:07:05Z').chave, '2026-12-11-tarde');
+  a = ag('manual', '', '2026-12-11T19:00:00Z', { '2026-12-11-tarde': 'x' });
+  assert.ok(!a.pular && a.rodada === 'tarde', 'manual roda mesmo com a rodada feita');
+  // pouco depois da meia-noite UTC (21h de Brasília): a rodada da tarde é a do mesmo dia em Brasília
+  assert.strictEqual(ag('schedule', 'tarde', '2026-12-12T00:30:00Z').chave, '2026-12-11-tarde');
+  // especiais: o dia é o do horário marcado (23h07 UTC), não o da hora em que rodou
+  const e = require('./especiais');
+  const m = e.horarioMarcado(new Date('2026-12-09T07:37:00Z'));   // o especial de terça rodou quarta 4h37
+  assert.ok(m.atrasoH > 8 && m.alvo.toISOString() === '2026-12-08T23:07:00.000Z');
+  assert.strictEqual(e.tipoDeHoje(m.alvo), 'quanto_custa', 'terça');
+  assert.ok(e.horarioMarcado(new Date('2026-12-10T23:07:40Z')).atrasoH < 0.1);
+});
 t('calendário fixo (v13.2): datas da semana entram na triagem como prioridade', () => {
   assert.ok(r.datasDoCalendario(new Date('2026-05-25T12:00:00Z')).some(x => /Imposto de Renda/.test(x)));
   assert.ok(r.datasDoCalendario(new Date('2026-05-25T12:00:00Z')).some(x => /Liberdade de Impostos/.test(x)));

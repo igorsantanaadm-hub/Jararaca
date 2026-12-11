@@ -283,9 +283,23 @@ function tipoDeHoje(agora = new Date()) {
   return DIA_PREPARO[['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(dia)] || null;
 }
 
+// v13.4: o cron do GitHub chegava horas atrasado (o de terça 08/12 rodou na quarta 4h37 e preparava o especial errado).
+// Quem dispara agora é o Worker da Cloudflare às 23h07 UTC; o cron do GitHub é reserva e não roda se chegar > 3 h atrasado.
+// O dia do especial é o do horário marcado (20h07 de Brasília), não o da hora em que a rodada começou.
+function horarioMarcado(agora = new Date()) {
+  let alvo = Date.UTC(agora.getUTCFullYear(), agora.getUTCMonth(), agora.getUTCDate(), 23, 7);
+  if (alvo > agora.getTime() + 30 * 60000) alvo -= DIA_MS;
+  return { alvo: new Date(alvo), atrasoH: (agora.getTime() - alvo) / 3600000 };
+}
+
 if (require.main === module) {
   const arg = process.argv[2] || 'hoje';
-  const tipo = arg === 'hoje' ? tipoDeHoje() : arg;
+  const marcado = horarioMarcado();
+  // só barra o atraso quando o Worker já está disparando (o diário anota em memoria.json → _worker)
+  const memoria = lerJson(path.join(RAIZ, 'memoria.json')) || {};
+  const workerAtivo = Date.parse(memoria._worker || '') > Date.now() - 48 * 3600000;
+  if (process.env.ORIGEM === 'schedule' && marcado.atrasoH > 3 && workerAtivo) { log('especial pulado: o agendamento do GitHub chegou ' + marcado.atrasoH.toFixed(1) + ' h atrasado'); return; }
+  const tipo = arg === 'hoje' ? tipoDeHoje(['schedule', 'repository_dispatch'].includes(process.env.ORIGEM) ? marcado.alvo : new Date()) : arg;
   const forcar = process.argv.includes('--forcar');
   (async () => {
     if (!tipo) { log('hoje não tem especial'); return; }
@@ -297,4 +311,4 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { TIPOS, DIA_PREPARO, ITENS_CONTA, escolherItem, diaDaPublicacao, temasPesquisados, escolherPautas, jaFeito, juntarChecagens, tipoDeHoje, prepararEspecial };
+module.exports = { horarioMarcado, TIPOS, DIA_PREPARO, ITENS_CONTA, escolherItem, diaDaPublicacao, temasPesquisados, escolherPautas, jaFeito, juntarChecagens, tipoDeHoje, prepararEspecial };

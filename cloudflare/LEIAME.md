@@ -102,3 +102,19 @@ O robô volta a buscar os cliques sozinho a cada rodada do cron. Nada se perde.
 - Se o GitHub não atender, o clique fica na fila e o despertador tenta de novo em 2 min.
 - O cron do GitHub continua como rede de segurança e não busca mais cliques no Telegram: lê a fila do Worker.
 - Logs: painel da Cloudflare → Workers → jararaca → Logs, ou `npx wrangler tail` dentro de `cloudflare/`.
+
+## v13.4 — o Worker também dispara as rodadas (11/12/2026)
+
+O cron do GitHub estava chegando 9 a 17 h atrasado (a rodada das 6h08 rodava de noite) e chegou a pular um especial.
+Agora o Worker tem três horários (Cron Triggers, plano grátis) e chama o GitHub na hora:
+6h08 e 14h07 (rodada diária) e 20h07 (especiais), horário de Brasília. O cron do GitHub continua como reserva:
+se chegar mais de 3 h atrasado ele não roda, e nenhuma rodada automática roda duas vezes.
+
+**Para ligar (uma vez):** no PowerShell, dentro da pasta do repositório atualizado (depois do merge):
+```powershell
+cd cloudflare
+npx wrangler deploy
+```
+O `deploy` deve listar os três horários em "schedules". Não precisa de segredo novo: o `GITHUB_TOKEN` que o Worker
+já usa para os cliques serve para disparar o Diário e os Especiais. Para conferir: Cloudflare → Workers → jararaca →
+Settings → Triggers (Cron Triggers), e nos logs do Worker aparece "rodada disparada" no horário.

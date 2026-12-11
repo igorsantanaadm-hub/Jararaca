@@ -2,6 +2,7 @@
 // O Telegram entrega cada clique aqui (webhook). O Worker responde "recebido" na hora, guarda o clique
 // numa fila e manda o GitHub rodar o robô AGORA. O trabalho pesado (arte, IA, publicação) continua no GitHub.
 // Também é o despertador dos agendamentos: no minuto marcado, chama o GitHub para publicar.
+// v13.4: e das rodadas (diário 6h08 e 14h07, especiais 20h07 de Brasília), pelos Cron Triggers do wrangler.toml.
 //
 // Rotas:
 //   POST /telegram                 ← o Telegram (confere o cabeçalho secreto do webhook)
@@ -54,13 +55,14 @@ async function tg(env, metodo, corpo) {
   return r.json().catch(() => ({ ok: false, description: 'HTTP ' + r.status }));
 }
 
-// manda o GitHub rodar o workflow "Jararaca Cliques" (evento repository_dispatch)
-async function disparar(env, tipo) {
+// manda o GitHub rodar um workflow (evento repository_dispatch): "telegram"/"agendada" → Cliques,
+// "diario" → Diário (com a rodada), "especial" → Especiais
+async function disparar(env, tipo, dados) {
   const r = await fetch('https://api.github.com/repos/' + env.GITHUB_REPO + '/dispatches', {
     method: 'POST',
     headers: { authorization: 'Bearer ' + String(env.GITHUB_TOKEN || '').trim(), accept: 'application/vnd.github+json',
       'x-github-api-version': '2022-11-28', 'user-agent': 'jararaca-worker', 'content-type': 'application/json' },
-    body: JSON.stringify({ event_type: tipo }) });
+    body: JSON.stringify(dados ? { event_type: tipo, client_payload: dados } : { event_type: tipo }) });
   if (r.status !== 204) throw new Error('GitHub respondeu ' + r.status + ': ' + (await r.text()).slice(0, 200));
 }
 
@@ -72,7 +74,24 @@ const ehComando = t => ehPauta(t) || /^\/(agenda|ajuda|help|start)(?:@\w+)?$/i.t
 // quem mandou o update (clique ou mensagem)
 const autor = u => String(((u.callback_query || u.message || {}).from || {}).id || '');
 
+// v13.4: o que cada horário do [triggers] (wrangler.toml) dispara. O cron do GitHub chegava horas atrasado.
+const RODADAS = {
+  '8 9 * * *': ['diario', { rodada: 'manha' }],
+  '7 17 * * *': ['diario', { rodada: 'tarde' }],
+  '7 23 * * 0,1,2,4,5,6': ['especial', { origem: 'worker' }]
+};
+
 export default {
+  // despertador das rodadas: chama o GitHub na hora; se ele não atender, tenta de novo em 1 min (3 vezes)
+  async scheduled(event, env, ctx) {
+    const r = RODADAS[event.cron];
+    if (!r) { console.log('horário sem rodada: ' + event.cron); return; }
+    for (let i = 1; i <= 3; i++) {
+      try { await disparar(env, r[0], r[1]); console.log('rodada disparada: ' + r[0] + ' ' + JSON.stringify(r[1])); return; }
+      catch (e) { console.log('disparo da rodada falhou (' + i + '/3): ' + e.message); if (i < 3) await new Promise(ok => setTimeout(ok, 60000)); }
+    }
+  },
+
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const central = env.JARARACA.get(env.JARARACA.idFromName('jararaca'));

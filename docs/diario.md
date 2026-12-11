@@ -383,3 +383,14 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - `reel_fundo: auto` (config): Reel com número na tela troca o vídeo do Pixabay por animação — grade que corre, os números da tela flutuando contornados e, com 2 a 4 valores da mesma unidade (R$ com R$, % com %), barras que crescem quando o bloco de cada valor entra. Sem número: vídeo como antes. `grafico` = sempre; `video` = desliga.
 - Decisão: só números que já estão nas telas (já passaram pelas travas); nada de conta nova ("2,6× mais") para não precisar de trava nova. Com fundo animado o robô não busca vídeo (economiza Pixabay e o revisor de fundos).
 - Prévia em Chromium com GSAP local (jsdelivr bloqueado na sessão). Bug achado no teste: "MIL" casava com "mi(lhões)" — ordem da escala corrigida. Não renderizado no HyperFrames de verdade ainda.
+
+## 11/12/2026 — análise dos posts de 10 e 11/12
+- O cron do GitHub está atrasando muito: a rodada das 6h08 (9h08 UTC) rodou às 18h17, 19h44, 20h59 e 23h31 de Brasília (07 a 10/12); o especial de terça (08/12) rodou na quarta 4h37 e o de quinta (10/12) não rodou. As notícias chegam à noite e só vão ao ar no dia seguinte (J261208-1 saiu 2 dias depois). Publicação agendada (Worker da Cloudflare) é pontual.
+- Hoje até 7h40 nenhuma rodada; o único post do dia é a encomenda J261211-51 (12h), feita 3 min antes do merge da v13 → ainda no layout antigo (slide Compartilhe, princípio genérico, "Fato 4/5" em slide de opinião).
+- 10/12: as 2 pautas da rodada (J261210-1/2) foram descartadas; a big tech voltou como encomenda. Métricas de 07 a 09/12: Reels com alcance 4–6 e 50–75% pulando nos 3 primeiros segundos; carrosséis com alcance 10–16; zero compartilhamentos.
+- Proposta: o Worker da Cloudflare (cron trigger, plano grátis) dispara diário e especiais na hora certa; o cron do GitHub fica só de reserva com trava para não rodar duas vezes.
+
+## 11/12/2026 — v13.4: Worker da Cloudflare dispara as rodadas na hora
+- `cloudflare/wrangler.toml` ganhou Cron Triggers (9h08, 17h07 e 23h07 UTC) e o `worker.js` um `scheduled` que chama `repository_dispatch` "diario" (com a rodada manha/tarde) e "especial". Diário e Especiais aceitam esses eventos.
+- O cron do GitHub virou reserva: chegando > 3 h atrasado não roda (só depois que o Worker disparou alguma rodada nas últimas 48 h, `memoria._worker`; antes do deploy, roda mesmo atrasado); rodada automática não repete (`memoria._rodadas`); manual roda sempre. O especial usa o dia do horário marcado (o de terça rodando na quarta preparava o tipo errado).
+- Depende do dono rodar `npx wrangler deploy` em `cloudflare/` depois do merge (passo no LEIAME). Worker testado só com fetch simulado.

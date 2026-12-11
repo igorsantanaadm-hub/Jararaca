@@ -9,6 +9,8 @@ name: Jararaca Especiais
 on:
   schedule:
     - cron: '7 23 * * 0,1,2,4,5,6'
+  repository_dispatch:      # v13.4: o Worker da Cloudflare dispara às 20h07 de Brasília; o cron acima é reserva
+    types: [especial]
   workflow_dispatch:
     inputs:
       tipo:
@@ -51,6 +53,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TIPO: ${{ github.event.inputs.tipo || 'hoje' }}
           FORCAR: ${{ github.event.inputs.forcar }}
+          ORIGEM: ${{ github.event_name == 'workflow_dispatch' && 'manual' || github.event_name }}
         run: node robo/especiais.js "$TIPO" $([ "$FORCAR" = "true" ] && echo --forcar)
       - name: Salvar a pauta do especial
         if: always()
