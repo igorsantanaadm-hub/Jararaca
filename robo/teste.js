@@ -352,4 +352,20 @@ t('rodadas (v13.1): tarde depois do meio-dia; dia de especial e Reels do dia con
   assert.deepStrictEqual(r.resumoDoDia(pautas.concat(Object.assign({}, esp, { status: 'descartado' })), agora), { especial: false, reels: 0 });
   assert.strictEqual(r.resumoDoDia(pautas.concat(Object.assign({}, esp, { agendado: '2026-12-10T22:00:00.000Z', status: 'aprovado' })), agora).especial, true);
 });
+t('reel 3D (v14.0): cena fora do kit vira padrão; número fora dos fatos tira o objeto', () => {
+  const r3 = require('./reel3d');
+  const fatos = ['A alíquota é de 5% sobre a receita de quem fatura R$ 100 milhões.'];
+  let x = r3.conferirCena({ cenario: 'praia', personagens: [{ cargo: 'presidente', acao: 'dançar' }], objeto: { tipo: 'numero', texto: '5%' } }, fatos);
+  assert.strictEqual(x.cena.cenario, 'congresso'); assert.strictEqual(x.cena.personagens[0].cargo, 'contribuinte'); assert.strictEqual(x.cena.personagens[0].acao, 'parado');
+  assert.deepStrictEqual(x.cena.objeto, { tipo: 'numero', texto: '5%' });
+  x = r3.conferirCena({ cenario: 'rua', personagens: [{ cargo: 'deputado', acao: 'apontar' }], objeto: { tipo: 'pilha', texto: 'R$ 200 MILHÕES' } }, fatos);
+  assert.strictEqual(x.cena.objeto, null); assert.ok(x.avisos.some(a => /200/.test(a)));
+  x = r3.conferirCena({ cenario: 'rua', personagens: [{ cargo: 'deputado' }], objeto: { tipo: 'repasse', texto: '5%' } }, fatos);
+  assert.strictEqual(x.cena.objeto, null, 'repasse precisa de 2 personagens');
+  x = r3.conferirCena({ objeto: { tipo: 'barras', itens: [{ rotulo: 'A', valor: 5, texto: '5%' }, { rotulo: 'B', valor: 100, texto: 'R$ 100 MI' }] } }, fatos);
+  assert.strictEqual(x.cena.objeto.itens.length, 2);
+  x = r3.conferirCena({}, fatos);
+  assert.strictEqual(x.cena.personagens.length, 1, 'cena vazia ganha um contribuinte');
+  assert.ok(/window.CENAS/.test(r3.montarHtml({ cenas: [], fala: [], duracao: 5 })));
+});
 console.log('\n' + n + ' testes passaram.');

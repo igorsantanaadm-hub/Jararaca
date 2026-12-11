@@ -413,3 +413,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Render: ~38 s para 10,4 s (mais leve que o 3D, ~45 s para 9,4 s).
 - Bugs do 1º render: `fromTo` do clarão sem `immediateRender: false` deixava a cena 1 lavada; risco com `scaleX(0) rotate()` no CSS não animava no GSAP (passou para `gsap.set`).
 - Só protótipo; nada ligado ao robô.
+
+## 11/12/2026 — v14.0 (etapa 1): kit do Reel 3D e decisão de estilo por pauta
+- Decisão do dono: o estilo do Reel (atual, colagem, 3D) será escolhido pela pauta; colagem fica para depois do 3D.
+- **[motor]** `robo/templates/reel3d-kit.js`: 4 cenários (congresso, plenário, rua, escritório), 8 bonecos por cargo (genéricos, nunca gente real), 7 ações, 6 objetos (blocos, barras, pilha de dinheiro, número, documento com carimbo, repasse de saco). `robo/reel3d.js`: `conferirCena` (fora do kit → padrão; número fora dos fatos checados → objeto sai) + `montarHtml`; teste novo em teste.js.
+- Prévia com a pauta real J261210-2 (cenas escritas à mão, sem voz): 32,6 s renderizados em ~3 min 45 s (1 worker, GPU por software). Cena longa ganhou passeio de câmera.
+- Pendente: IA escrever `cena3d` por bloco (prompt), voz + faster-whisper, Three.js no package.json/bundle, ligar ao `reel.js` e regra de escolha do estilo por pauta.
