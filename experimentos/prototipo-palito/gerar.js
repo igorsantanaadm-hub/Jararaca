@@ -11,6 +11,7 @@ const [saida, gsapJs] = process.argv.slice(2);
 if (!saida || !gsapJs) { console.error('uso: node gerar.js <saida> <gsap.min.js>'); process.exit(1); }
 const T = 11, L = 1080, A = 1920;
 
+// cenas (uma por frase). Pernas: ângulo positivo = para fora, nos dois lados (com sinais trocados elas se sobrepunham e o boneco parecia ter uma perna só)
 // cenas (uma por frase): título, bonecos com quadros-chave de pose e objetos. Pose: x, y (quadril), lean (inclinação),
 // la1/la2 e ra1/ra2 (braço e antebraço, graus; 0 = para baixo), ll1/ll2 e rl1/rl2 (pernas), cara: neutra|susto|feliz|bravo
 const CENAS = [
@@ -18,9 +19,9 @@ const CENAS = [
     bonecos: [{ id: 'cid', cargo: 'VOCÊ', keys: [
       { t: 0, p: { x: -150, y: 1240, la1: 20, ra1: 20, ll1: 25, rl1: -25, cara: 'neutra' } },
       { t: 1.0, p: { x: 380, ll1: -25, rl1: 25 } }, { t: 0.5, p: { ll1: 25, rl1: -25 } },   // passos (a ordem de t é acertada no código)
-      { t: 1.3, p: { x: 380, ll1: 8, rl1: -8, la1: 20, ra1: 20 } },
-      { t: 1.55, p: { y: 1150, la1: 160, la2: 10, ra1: 160, ra2: -10, ll1: 30, ll2: -40, rl1: -30, rl2: 40, cara: 'susto', lean: -10 } },
-      { t: 1.85, p: { y: 1240, ll1: 12, ll2: 0, rl1: -12, rl2: 0, lean: -6 } }] }],
+      { t: 1.3, p: { x: 380, ll1: 8, rl1: 8, la1: 20, ra1: 20 } },
+      { t: 1.55, p: { y: 1150, la1: 160, la2: 10, ra1: 160, ra2: -10, ll1: 30, ll2: -40, rl1: 30, rl2: -40, cara: 'susto', lean: -10 } },
+      { t: 1.85, p: { y: 1240, ll1: 12, ll2: 0, rl1: 12, rl2: 0, lean: -6 } }] }],
     objetos: [{ tipo: 'placa', texto: '5%', x: 700, y: 820, cai: 1.2 }] },
   { ini: 2.7, fim: 5.4, titulo: 'R$ 100 MILHÕES',
     bonecos: [{ id: 'dep', cargo: 'DEPUTADO', gravata: true, keys: [
@@ -31,13 +32,13 @@ const CENAS = [
   { ini: 5.4, fim: 8.2, titulo: 'VOCÊ PAGA',
     bonecos: [
       { id: 'exe', cargo: 'BIG TECH', gravata: true, keys: [
-        { t: 0, p: { x: 230, y: 1240, la1: 15, ra1: 60, ra2: 40, cara: 'feliz' } },
+        { t: 0, p: { x: 270, y: 1240, la1: 15, ra1: 60, ra2: 40, cara: 'feliz' } },
         { t: 0.7, p: { ra1: 150, ra2: -30, lean: 10 } }, { t: 1.0, p: { ra1: 30, ra2: 0, lean: 0 } }] },
       { id: 'cid', cargo: 'VOCÊ', keys: [
         { t: 0, p: { x: 800, y: 1240, la1: 20, ra1: 20, cara: 'neutra' } },
         { t: 1.4, p: { la1: 150, la2: 30, ra1: 150, ra2: -30, cara: 'susto' } },
         { t: 1.75, p: { y: 1330, lean: -70, la1: 120, ra1: 170, ll1: 80, ll2: -60, rl1: 50, rl2: -30, cara: 'susto' } }] }],
-    objetos: [{ tipo: 'saco', de: [300, 1080], para: [800, 1180], ini: 0.8, dur: 0.6, texto: '5%' }] },
+    objetos: [{ tipo: 'saco', de: [340, 1080], para: [800, 1180], ini: 0.8, dur: 0.6, texto: '5%' }] },
   { ini: 8.2, fim: T + 1, titulo: 'QUEM PAGA? VOCÊ',
     bonecos: [
       { id: 'dep', cargo: 'DEPUTADO', gravata: true, keys: [
@@ -46,7 +47,7 @@ const CENAS = [
       { id: 'cid', cargo: 'VOCÊ', keys: [
         { t: 0, p: { x: 800, y: 1240, la1: 20, ra1: 20, cara: 'bravo' } },
         { t: 0.5, p: { la1: 70, la2: 110, ra1: 70, ra2: -110 } }] }],
-    objetos: [{ tipo: 'documento', titulo: 'FATURA', carimbo: 'SEU BOLSO', x: 790, y: 860, ini: 0.6 }] },
+    objetos: [{ tipo: 'documento', titulo: 'FATURA', carimbo: 'SEU BOLSO', x: 760, y: 860, ini: 0.6 }] },
 ];
 const FALA = [['a', 0.05], ['fatura', 0.2, 1], ['é', 0.65], ['sua.', 0.8, 1], ['cinco', 1.3], ['por', 1.6], ['cento', 1.75, 1], ['nas', 2.15], ['big', 2.3], ['techs.', 2.45],
   ['quem', 2.8], ['fatura', 3.05], ['cem', 3.5, 1], ['milhões', 3.75, 1], ['no', 4.3], ['país.', 4.45],
@@ -98,7 +99,7 @@ const rad = g => g * Math.PI / 180;
 let d = 'M -20 1340'; for (let x = 0; x <= 1100; x += 60) d += ' L ' + x + ' ' + (1340 + Math.sin(x * .05) * 4); document.getElementById('chao').setAttribute('d', d);
 
 // pose no instante t: quadros-chave cumulativos (cada chave muda só o que traz), interpolados com suavidade
-const BASE = { x: 540, y: 1240, lean: 0, head: 0, la1: 15, la2: 0, ra1: 15, ra2: 0, ll1: 10, ll2: 0, rl1: -10, rl2: 0 };
+const BASE = { x: 540, y: 1240, lean: 0, head: 0, la1: 15, la2: 0, ra1: 15, ra2: 0, ll1: 12, ll2: 0, rl1: 12, rl2: 0 };
 function poseEm(keys, t) {
   const ks = keys.slice().sort((a, b) => a.t - b.t);
   let atual = Object.assign({}, BASE, { cara: 'neutra' }), anterior = atual, tA = 0;
@@ -174,7 +175,7 @@ function draw(t) {
   c.objetos.forEach((o, i) => desenharObjeto(grupos[i], o, lt));
   c.bonecos.forEach((b, i) => desenharBoneco(grupos[c.objetos.length + i], b, poseEm(b.keys, lt)));
   // câmera: entra com zoom a cada corte, treme nos impactos
-  const z = 1.5 * (1.12 - .12 * suave(fase(lt, 0, .5)))   // 1,5: bonecos grandes no celular, impactos = c.objetos.map(o => o.tipo === 'placa' ? o.cai + .45 : o.tipo === 'saco' ? o.ini + o.dur : null).filter(x => x != null);
+  const z = 1.25 * (1.12 - .12 * suave(fase(lt, 0, .5))) /* 1,25: bonecos grandes no celular */, impactos = c.objetos.map(o => o.tipo === 'placa' ? o.cai + .45 : o.tipo === 'saco' ? o.ini + o.dur : null).filter(x => x != null);
   let tx = 0, ty = 0; impactos.forEach(i => { const k = fase(lt, i, .35); if (k > 0 && k < 1) { tx += Math.sin(k * 40) * 18 * (1 - k); ty += Math.cos(k * 33) * 14 * (1 - k); } });
   cam.setAttribute('transform', 'translate(' + (540 + tx) + ',' + (1100 + ty) + ') scale(' + z + ') translate(-540,-1100)');
   const kt = fase(lt, 0, .25); tit.style.transform = 'translateX(-50%) scale(' + (.6 + .4 * outBounce(kt)) + ') rotate(' + ((iC % 2 ? 2 : -2)) + 'deg)';

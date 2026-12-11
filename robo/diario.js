@@ -526,7 +526,8 @@ const INCOERENCIA = ['não se aplica', 'discurso x prática', 'meios x fins', 'c
 const R3D = require('./reel3d');
 const CENA3D = { type: 'OBJECT', properties: {
   cenario: { type: 'STRING', enum: R3D.CENARIOS },
-  personagens: { type: 'ARRAY', items: { type: 'OBJECT', properties: { cargo: { type: 'STRING', enum: R3D.CARGOS }, acao: { type: 'STRING', enum: R3D.ACOES }, lado: { type: 'STRING', enum: R3D.LADOS } }, required: ['cargo', 'acao'] } },
+  personagens: { type: 'ARRAY', items: { type: 'OBJECT', properties: { cargo: { type: 'STRING', enum: R3D.CARGOS }, acao: { type: 'STRING', enum: R3D.ACOES }, lado: { type: 'STRING', enum: R3D.LADOS },
+    pessoa: { type: 'STRING' } }, required: ['cargo', 'acao'] } },
   objeto: { type: 'OBJECT', properties: { tipo: { type: 'STRING', enum: R3D.OBJETOS }, texto: { type: 'STRING' }, titulo: { type: 'STRING' }, carimbo: { type: 'STRING' },
     rotulos: { type: 'ARRAY', items: { type: 'STRING' } }, cores: { type: 'ARRAY', items: { type: 'STRING', enum: R3D.CORES_BLOCO } },
     itens: { type: 'ARRAY', items: { type: 'OBJECT', properties: { rotulo: { type: 'STRING' }, valor: { type: 'NUMBER' }, texto: { type: 'STRING' } }, required: ['rotulo', 'valor', 'texto'] } },
@@ -768,7 +769,7 @@ function travas(p, k, c) {
     corpo = ['🎙️ ROTEIRO (~' + seg + 's) — vídeo entregue SEM áudio; a voz é gerada a partir da fala'].concat(rot.map(b => b.tempo + ' | 🗣 ' + b.fala + ' | 📺 ' + b.tela + (b.visual ? ' | 🎨 ' + b.visual : '')));
     // v14.0: Reel 3D — o dono vê as cenas antes de aprovar (as mesmas que o vídeo vai usar, já conferidas)
     const pautaFake = { formato: p.formato, conteudo: k };
-    if (R3D.usar3d(pautaFake, cfg)) corpo.push('🧊 REEL 3D (bonecos de blocos):', ...R3D.resumoCenas(rot, numerosDe(listaFatos(c) + ' ' + (p.noticia.encomenda ? '' : p.noticia.titulo)).concat(String(new Date().getFullYear()))));
+    if (R3D.usar3d(pautaFake, cfg)) { const ctx3d = R3D.contextoDaPauta({ checagem: c, pauta: p }, cfg); corpo.push('🧊 REEL 3D (bonecos de blocos):', ...R3D.resumoCenas(rot, ctx3d.numeros, ctx3d)); }
   } else if (p.formato === 'carrossel') {
     const s = k.slides || [];
     if (s.length < 5 || s.length > 10) alertas.push('carrossel com ' + s.length + ' slides (o certo é de 5 a 10)');

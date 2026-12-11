@@ -431,3 +431,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Render: ~23 s para 11 s (o mais leve: 3D ~7 s por segundo de vídeo, colagem ~3,6, palito ~2,1).
 - Pergunta do dono: bonecos parecidos com políticos, sem dizer quem são. Respondido com riscos (é caricatura do mesmo jeito; insinuar sem nomear é pior) e opções; decisão pendente.
 - Teste da rodada normal com 3D: proposto rodar aqui antes do merge (chaves Gemini/Tavily pelo formulário seguro); aguardando o dono.
+
+## 2026-12-11 — v14.1: caricaturas com nome e regras fixas **[motor]** + palito com duas pernas
+- Reel 3D: pessoa real só se estiver nos fatos checados; sempre com etiqueta de nome; gesto forçado a "parado/apontar/segurar"; sem fala, sem emoção, sem repasse de dinheiro envolvendo a pessoa.
+- Aparência (pele, cabelo, barba, terno, gravata sem cor de partido) só com `aprovado: true` em `config.yml → caricaturas`; sem aprovação o boneco sai em tom neutro (manequim) com o nome.
+- Chaves `reel_caricaturas` e `caricaturas_pausadas`; pausa automática 16/08–31/10 em anos pares. Lula, Bolsonaro e Moraes cadastrados como rascunho (aprovado: false).
+- Palito: perna direita sobrepunha a esquerda (sinal do ângulo); zoom 1,5→1,25 para não cortar as bordas.

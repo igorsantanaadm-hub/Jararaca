@@ -11,7 +11,9 @@ const { execFileSync } = require('child_process');
 
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 const CENARIOS = ['congresso', 'plenario', 'rua', 'escritorio'];
-const CARGOS = ['deputado', 'senador', 'ministro', 'juiz', 'executivo', 'contribuinte', 'comerciante', 'trabalhador'];
+const CARGOS = ['presidente', 'deputado', 'senador', 'ministro', 'juiz', 'executivo', 'contribuinte', 'comerciante', 'trabalhador'];
+// v14.1: pessoa real (caricatura com o nome) só faz gesto neutro — nada de emoção, comemoração ou fala que não está nos fatos
+const ACOES_PESSOA = ['parado', 'apontar', 'segurar'];
 const ACOES = ['parado', 'apontar', 'comemorar', 'susto', 'negar', 'falar', 'segurar'];
 const LADOS = ['esq', 'dir', 'centro'];
 const OBJETOS = ['blocos', 'barras', 'pilha', 'numero', 'documento', 'repasse'];
@@ -28,21 +30,70 @@ function numerosDaPauta(pauta) {
   return (c.afirmacoes || []).map(a => a.texto).concat(c.ato_oficial || [], n.encomenda ? [] : (n.titulo || []), String(new Date().getFullYear()));
 }
 
+// ---------------------------------------------------------------- caricaturas (v14.1, decisão do dono em 11/12/2026)
+// Regras fixas: (1) a pessoa tem de estar nos fatos checados da pauta; (2) só gesto neutro (ACOES_PESSOA), sem fala,
+// sem emoção e sem repasse de dinheiro envolvendo ela; (3) a etiqueta com o nome aparece sempre; (4) o desenho
+// reconhecível só sai se o dono aprovou a aparência no config (caricaturas: … aprovado: true) e fora do período
+// eleitoral; senão, boneco genérico do cargo com a etiqueta do nome.
+const semAcento = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+// período de campanha: de 16/08 a 31/10 dos anos pares (eleições gerais e municipais); o config pode pausar à mão
+function periodoEleitoral(agora, cfg) {
+  if (cfg && cfg.caricaturas_pausadas) return true;
+  const d = agora || new Date(), ano = d.getUTCFullYear();
+  if (ano % 2) return false;
+  return d >= new Date(Date.UTC(ano, 7, 16, 3)) && d < new Date(Date.UTC(ano, 10, 1, 3));
+}
+// acha a pessoa no cadastro do config por qualquer um dos nomes (o nome completo ou os apelidos)
+function acharCaricatura(nome, cadastro) {
+  const n = semAcento(nome);
+  return (cadastro || []).find(c => [c.nome].concat(c.apelidos || []).map(semAcento).filter(Boolean).some(a => a === n || n.includes(a) || a.includes(n))) || null;
+}
+// contexto das regras de uma pauta: números e textos dos fatos, cadastro e data
+function contextoDaPauta(pauta, cfg, agora) {
+  const textos = numerosDaPauta(pauta);
+  return { numeros: textos, fatos: semAcento(textos.join(' ')), caricaturas: (cfg && cfg.reel_caricaturas === false) ? [] : ((cfg && cfg.caricaturas) || []),
+    eleitoral: periodoEleitoral(agora, cfg), desligadas: !!(cfg && cfg.reel_caricaturas === false) };
+}
+// a pessoa pedida pela IA: devolve { etiqueta, aparencia|null, cargo } ou null (com o motivo em avisos)
+function pessoaDaCena(nome, ctx, avisos) {
+  const n = curto(nome, 60);
+  if (!n) return null;
+  if (ctx.desligadas) { avisos.push('caricaturas desligadas no config: ' + n + ' saiu como boneco genérico'); return null; }
+  const c = acharCaricatura(n, ctx.caricaturas);
+  const nomes = c ? [c.nome].concat(c.apelidos || []) : [n];
+  if (!nomes.map(semAcento).some(a => a.length >= 4 && ctx.fatos.includes(a))) { avisos.push(n + ' não está nos fatos checados: saiu como boneco genérico, sem nome'); return null; }
+  const etiqueta = curto((c && c.etiqueta) || n.split(' ').slice(-1)[0], 18).toUpperCase();
+  if (!c || !c.aprovado) { if (c && !c.aprovado) avisos.push(n + ': aparência ainda não aprovada no config — boneco genérico com o nome'); return { etiqueta, aparencia: null, cargo: c && c.cargo }; }
+  if (ctx.eleitoral) { avisos.push('período eleitoral: ' + n + ' sem caricatura, só com o nome'); return { etiqueta, aparencia: null, cargo: c.cargo }; }
+  return { etiqueta, aparencia: c.aparencia || {}, cargo: c.cargo };
+}
+
 // confere a cena que a IA montou: troca o que está fora do kit pelo padrão e tira o objeto que traz número que
 // não esteja nos fatos checados (números até 10 passam, como na trava do texto).
 // Devolve { cena, avisos } — nunca lança: cena estranha vira cena simples, não derruba o Reel.
-function conferirCena(bruta, numerosChecados) {
+function conferirCena(bruta, numerosChecados, ctx) {
   const ok = new Set((numerosChecados || []).flatMap(numeros));
+  const contexto = ctx || { fatos: semAcento((numerosChecados || []).join(' ')), caricaturas: [], eleitoral: false };
   const avisos = [];
   const b = bruta || {};
   const numOk = txt => { const fora = numeros(txt).filter(n => parseFloat(n) > 10 && !ok.has(n)); if (fora.length) avisos.push('número fora dos fatos no objeto: ' + fora.join(', ')); return !fora.length; };
   const cena = {
     cenario: CENARIOS.includes(b.cenario) ? b.cenario : (b.cenario && avisos.push('cenário desconhecido: ' + b.cenario), 'congresso'),
-    personagens: (Array.isArray(b.personagens) ? b.personagens : []).slice(0, 3).map(p => ({
-      cargo: CARGOS.includes(p && p.cargo) ? p.cargo : (avisos.push('cargo desconhecido: ' + (p && p.cargo)), 'contribuinte'),
-      acao: ACOES.includes(p && p.acao) ? p.acao : 'parado',
-      lado: LADOS.includes(p && p.lado) ? p.lado : undefined,
-    })),
+    personagens: (Array.isArray(b.personagens) ? b.personagens : []).slice(0, 3).map(p => {
+      const x = {
+        cargo: CARGOS.includes(p && p.cargo) ? p.cargo : (avisos.push('cargo desconhecido: ' + (p && p.cargo)), 'contribuinte'),
+        acao: ACOES.includes(p && p.acao) ? p.acao : 'parado',
+        lado: LADOS.includes(p && p.lado) ? p.lado : undefined,
+      };
+      const pessoa = p && p.pessoa ? pessoaDaCena(p.pessoa, contexto, avisos) : null;
+      if (pessoa) {
+        x.pessoa = curto(p.pessoa, 60); x.etiqueta = pessoa.etiqueta;
+        if (pessoa.aparencia) x.aparencia = pessoa.aparencia;
+        if (pessoa.cargo && CARGOS.includes(pessoa.cargo)) x.cargo = pessoa.cargo;
+        if (!ACOES_PESSOA.includes(x.acao)) { avisos.push(x.pessoa + ': gesto "' + x.acao + '" trocado por "parado" (pessoa real só faz gesto neutro)'); x.acao = 'parado'; }
+      }
+      return x;
+    }),
     objeto: null,
   };
   const o = b.objeto || {};
@@ -59,7 +110,10 @@ function conferirCena(bruta, numerosChecados) {
     const t = curto(o.titulo, 18), c = curto(o.carimbo, 12); if (t && numOk(t) && numOk(c)) cena.objeto = { tipo: 'documento', titulo: t, carimbo: c };
   } else if (o.tipo === 'repasse') {
     const t = curto(o.texto, 10), n = cena.personagens.length;
-    if (n >= 2 && numOk(t)) cena.objeto = { tipo: 'repasse', de: Math.min(n - 1, +o.de || 0), para: Math.min(n - 1, o.para == null ? 1 : +o.para), texto: t };
+    const de = Math.min(n - 1, +o.de || 0), para = Math.min(n - 1, o.para == null ? 1 : +o.para);
+    // dinheiro passando de mão com pessoa real sugere crime que os fatos não dizem: não entra
+    if (n >= 2 && [de, para].some(i => cena.personagens[i] && cena.personagens[i].pessoa)) avisos.push('repasse de dinheiro com pessoa real não entra (insinua o que os fatos não dizem)');
+    else if (n >= 2 && numOk(t)) cena.objeto = { tipo: 'repasse', de, para, texto: t };
   } else if (o.tipo) avisos.push('objeto desconhecido: ' + o.tipo);
   if (o.tipo && !cena.objeto && avisos.length === n0) avisos.push('objeto ' + o.tipo + ' incompleto: a cena saiu sem ele');
   if (!cena.personagens.length && !cena.objeto) cena.personagens.push({ cargo: 'contribuinte', acao: 'parado' });
@@ -79,13 +133,14 @@ function usar3d(pauta, cfg) {
 }
 
 // uma linha por bloco para o Telegram (o dono vê o que vai aparecer antes de aprovar)
-function resumoCenas(roteiro, numerosChecados) {
+function resumoCenas(roteiro, numerosChecados, ctx) {
   return (roteiro || []).map((b, i) => {
-    const { cena, avisos } = conferirCena(b.cena3d, numerosChecados);
+    const { cena, avisos } = conferirCena(b.cena3d, numerosChecados, ctx);
     const o = cena.objeto;
     const obj = !o ? 'sem objeto' : o.tipo === 'blocos' ? 'blocos ' + o.rotulos.join('/') : o.tipo === 'barras' ? 'barras ' + o.itens.map(x => x.rotulo + ' ' + x.texto).join(' × ')
       : o.tipo === 'documento' ? 'documento "' + o.titulo + '" carimbo "' + o.carimbo + '"' : o.tipo + ' "' + o.texto + '"';
-    return (i + 1) + ') ' + cena.cenario + ' · ' + (cena.personagens.map(p => p.cargo + ' ' + p.acao).join(' + ') || 'ninguém') + ' · ' + obj + (avisos.length ? ' ⚠️ ' + avisos.join('; ') : '');
+    const quem = p => (p.pessoa ? '👤 ' + p.etiqueta + (p.aparencia ? ' (caricatura)' : ' (genérico com nome)') : p.cargo) + ' ' + p.acao;
+    return (i + 1) + ') ' + cena.cenario + ' · ' + (cena.personagens.map(quem).join(' + ') || 'ninguém') + ' · ' + obj + (avisos.length ? ' ⚠️ ' + avisos.join('; ') : '');
   });
 }
 
@@ -179,10 +234,10 @@ async function gerarReel3d(pauta, raiz, opcoes) {
   catch (e) { log('revisor: texto da tela sem revisão (' + e.message + ')'); }
 
   // cenas: a de cada bloco, conferida de novo aqui (última barreira antes do vídeo)
-  const checados = numerosDaPauta(pauta);
+  const ctx = contextoDaPauta(pauta, o.cfg || {});
   const cenas = blocos.map((b, i) => {
     if (b.final) return { ini: +b.ini.toFixed(3), fim: +b.fim.toFixed(3), final: true, titulo: b.tela, cenario: 'congresso', personagens: [], objeto: null };
-    const { cena, avisos } = conferirCena(b.cena3d, checados);
+    const { cena, avisos } = conferirCena(b.cena3d, ctx.numeros, ctx);
     avisos.forEach(a => revisao.push('cena ' + (i + 1) + ': ' + a));
     return Object.assign(cena, { ini: +b.ini.toFixed(3), fim: +b.fim.toFixed(3), titulo: b.tela, sub: '' });
   });
@@ -233,4 +288,4 @@ async function previa(id) {
 }
 
 if (require.main === module) previa(process.argv[2]).catch(e => { console.error(e); process.exit(1); });
-module.exports = { CENARIOS, CARGOS, ACOES, LADOS, OBJETOS, CORES_BLOCO, numeros, numerosDaPauta, conferirCena, usar3d, resumoCenas, montarHtml, prepararProjeto, threeNoNavegador, gerarReel3d };
+module.exports = { CENARIOS, CARGOS, ACOES, ACOES_PESSOA, LADOS, OBJETOS, CORES_BLOCO, numeros, numerosDaPauta, periodoEleitoral, acharCaricatura, contextoDaPauta, conferirCena, usar3d, resumoCenas, montarHtml, prepararProjeto, threeNoNavegador, gerarReel3d };

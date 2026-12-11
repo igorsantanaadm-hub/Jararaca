@@ -145,6 +145,7 @@
   // ---------------------------------------------------------------- bonecos por cargo (genéricos: nunca a cara de alguém real)
   const PELES = ['#F0C29B', '#C68B5E', '#8D5A3B', '#E8B48A'];
   const CARGOS = {
+    presidente: { terno: '#1B1E24', gravata: '#2C3E66' },
     deputado: { terno: '#23262B', gravata: AM, oculos: true },
     senador: { terno: '#1D2A44', gravata: VERM, cabelo: '#9A9A9A' },
     ministro: { terno: '#5A6069', gravata: AZUL },
@@ -154,9 +155,20 @@
     comerciante: { camiseta: '#F4F4F4', avental: '#C0392B', calca: '#2C3E50', cabelo: '#1D1D1F' },
     trabalhador: { camiseta: '#E67E22', calca: '#E67E22', capacete: '#F1C40F', cabelo: '#1D1D1F' },
   };
-  function boneco(cargo, n) {
-    const c = CARGOS[cargo] || CARGOS.contribuinte;
-    const pele = PELES[(n + Object.keys(CARGOS).indexOf(cargo)) % PELES.length];
+  // v14.1: aparência de pessoa real aprovada pelo dono (config caricaturas). Só traços neutros: pele, cabelo, barba,
+  // óculos e cores de roupa de uma lista fechada (sem cor de partido)
+  const AP = {
+    pele: { clara: '#F0C29B', morena: '#D9A27A', parda: '#C68B5E', negra: '#8D5A3B', neutra: '#D8D2C4' },   // neutra = manequim (pessoa real sem aparência aprovada)
+    cabelo: { branco: '#EDEDED', grisalho: '#A8A8A8', preto: '#1D1D1F', castanho: '#5A3A22', loiro: '#D8B45A', ruivo: '#A6542B' },
+    terno: { escuro: '#1B1E24', cinza: '#5A6069', azul: '#1D2A44', claro: '#B8B2A6' },
+    gravata: { azul: '#2C3E66', vinho: '#5E1F2A', cinza: '#7F8C8D', preta: '#111111', prata: '#BDC3C7' },
+  };
+  function boneco(cargo, n, ap) {
+    const base = CARGOS[cargo] || CARGOS.contribuinte;
+    const a = ap || {};
+    const c = Object.assign({}, base, a.cabelo ? { cabelo: AP.cabelo[a.cabelo] } : {}, a.terno && !base.toga ? { terno: AP.terno[a.terno] } : {},
+      a.gravata && base.gravata ? { gravata: AP.gravata[a.gravata] } : {}, a.oculos != null ? { oculos: !!a.oculos } : {});
+    const pele = AP.pele[a.pele] || PELES[(n + Object.keys(CARGOS).indexOf(cargo)) % PELES.length];
     const roupa = c.terno || c.camiseta, calca = c.calca || '#16181B', cabelo = c.cabelo || '#1D1D1F';
     const g = new THREE.Group(), corpo = new THREE.Group(); g.add(corpo);
     const pernaE = new THREE.Group(), pernaD = new THREE.Group();
@@ -172,12 +184,27 @@
     const cabeca = new THREE.Group(); cabeca.position.y = 1.78; corpo.add(cabeca);
     const rosto = caixa(0.62, 0.62, 0.58, pele); rosto.position.y = 0.32; cabeca.add(rosto);
     if (c.capacete) { const cap = caixa(0.72, 0.24, 0.7, c.capacete); cap.position.y = 0.7; cabeca.add(cap); const aba = caixa(0.74, 0.05, 0.85, c.capacete); aba.position.set(0, 0.6, 0.06); cabeca.add(aba); }
-    else { const cab = caixa(0.66, 0.18, 0.62, cabelo); cab.position.y = 0.66; cabeca.add(cab); const nuca = caixa(0.66, 0.4, 0.14, cabelo); nuca.position.set(0, 0.5, -0.26); cabeca.add(nuca); }
+    else if (a.forma === 'calvo') { [-1, 1].forEach(l => { const ld = caixa(0.06, 0.22, 0.4, cabelo); ld.position.set(l * 0.33, 0.42, -0.06); cabeca.add(ld); }); const nuca = caixa(0.66, 0.26, 0.12, cabelo); nuca.position.set(0, 0.42, -0.27); cabeca.add(nuca); }
+    else {
+      const alto = a.forma === 'topete' ? 0.3 : 0.18;
+      const cab = caixa(0.66, alto, a.forma === 'entradas' ? 0.42 : 0.62, cabelo); cab.position.set(0, 0.6 + alto / 2, a.forma === 'entradas' ? -0.1 : 0); cabeca.add(cab);
+      const nuca = caixa(0.66, 0.4, 0.14, cabelo); nuca.position.set(0, 0.5, -0.26); cabeca.add(nuca);
+    }
+    const corBarba = AP.cabelo[a.barba_cor] || cabelo;
+    if (a.barba === 'cheia') { const bb = caixa(0.66, 0.34, 0.2, corBarba); bb.position.set(0, 0.12, 0.22); cabeca.add(bb); [-1, 1].forEach(l => { const lado = caixa(0.05, 0.4, 0.4, corBarba); lado.position.set(l * 0.32, 0.22, 0.05); cabeca.add(lado); }); }
+    if (a.barba === 'curta') { const bb = caixa(0.6, 0.2, 0.06, corBarba); bb.position.set(0, 0.08, 0.29); cabeca.add(bb); }
+    if (a.barba === 'cavanhaque') { const bb = caixa(0.22, 0.18, 0.06, corBarba); bb.position.set(0, 0.06, 0.3); cabeca.add(bb); }
+    if (a.barba === 'bigode' || a.barba === 'cheia' || a.barba === 'cavanhaque') { const bg = caixa(0.3, 0.06, 0.04, corBarba, false); bg.position.set(0, 0.24, 0.31); cabeca.add(bg); }
     [-0.13, 0.13].forEach(x => { const o = caixa(0.09, 0.11, 0.02, '#141414', false); o.position.set(x, 0.38, 0.295); cabeca.add(o); });
-    const boca = caixa(0.2, 0.05, 0.02, '#7A3B2E', false); boca.position.set(0, 0.17, 0.295); cabeca.add(boca);
+    const boca = caixa(0.2, 0.05, 0.02, '#7A3B2E', false); boca.position.set(0, 0.17, a.barba === 'cheia' ? 0.33 : 0.295); cabeca.add(boca);
     if (c.oculos) { const arm = caixa(0.5, 0.04, 0.02, '#2A2A2A', false); arm.position.set(0, 0.43, 0.305); cabeca.add(arm); }
     g.userData = { corpo, pernaE, pernaD, bracoE, bracoD, cabeca, boca };
     return g;
+  }
+  // etiqueta com o nome da pessoa real, flutuando acima da cabeça (sempre de frente para a câmera)
+  function etiquetaNome(b, texto) {
+    const p = placa(texto, { largura: Math.min(2.6, 0.5 + texto.length * 0.16), altura: 0.42, fundo: '#0C0C0C', cor: AM, borda: AM });
+    p.position.set(0, 3.05, 0); p.castShadow = false; b.add(p); b.userData.etiqueta = p;
   }
 
   // ações: pose do boneco no instante lt (segundos desde o início da cena). alvoX = para onde apontar/olhar.
@@ -304,7 +331,10 @@
     const cen = (CENARIOS[c.cenario] || CENARIOS.congresso)(g);
     const pers = (c.personagens || []).slice(0, 3);
     const pos = pers.map((p, j) => LADOS[p.lado] != null ? LADOS[p.lado] : (pers.length === 1 ? -1.75 : [-1.75, 1.75, 0][j]));
-    const bonecos = pers.map((p, j) => { const b = boneco(p.cargo, i + j); b.position.set(pos[j], 0, 1.6); g.add(b); return b; });
+    // pessoa real sem aparência aprovada: boneco de tom neutro (manequim), para não retratar a pessoa errado
+    const bonecos = pers.map((p, j) => { const b = boneco(p.cargo, i + j, p.aparencia || (p.etiqueta ? { pele: 'neutra', cabelo: 'grisalho' } : null)); b.position.set(pos[j], 0, 1.6);
+      if (p.etiqueta) { etiquetaNome(b, p.etiqueta); b.userData.etiqueta.position.x = pos[j] < 0 ? 0.4 : pos[j] > 0 ? -0.4 : 0; }   // etiqueta puxada para dentro da tela
+      g.add(b); return b; });
     // objeto fica do lado livre: um personagem à esquerda → objeto à direita; dois → no meio, atrás
     let ax = 0.9; if (pers.length === 1 && pos[0] > 0) ax = -0.9; if (pers.length !== 1) ax = 0;
     const o = c.objeto || {}; const anima = OBJETOS[o.tipo] ? OBJETOS[o.tipo](g, o, ax, pos) : null;
@@ -347,7 +377,8 @@
     }
     // personagens: entram pelo lado de fora, olham para o objeto
     m.bonecos.forEach((b, j) => { const x1 = m.pos[j], x0 = x1 + (x1 <= 0 ? -4.5 : 4.5);
-      const olhar = x1 < m.ax ? 0.35 : x1 > m.ax ? -0.35 : 0; posar(b, m.pers[j].acao, lt, x0, x1, olhar); });
+      const olhar = x1 < m.ax ? 0.35 : x1 > m.ax ? -0.35 : 0; posar(b, m.pers[j].acao, lt, x0, x1, olhar);
+      if (b.userData.etiqueta) b.userData.etiqueta.rotation.y = -b.rotation.y; });
     if (m.anima) m.anima(lt);
     m.extras.forEach(f => f(t));
     // título de cena
