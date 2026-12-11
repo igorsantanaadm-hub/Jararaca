@@ -1,0 +1,214 @@
+{
+  "id": "J261210-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-11T02:35:48.667Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Hugo Motta abre discussão da PEC fiscal",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Hugo Motta abre discussão da PEC do ajuste fiscal na Câmara",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPLTVWbWRCc3lweW1wc0ptQjR2NmkyYl9NQ0xuQTdlLUQxdmNPZDEtc0lLVEU3dHd3cHZwSk1mZ0JlblFQOFNfa21nTTdHWHRVODgyZXluT1V0dkdpeEhZbTR4cEhzLUhaclNlZTVhQktEeGRrQWZtTEVQSUdWaV9obWFqNFIxNnlXVzN0ME5BUjQ5RWRJWlE2TmhPMEIxUVJZOVIwa1F3alp2Q2lZZjNyZ0dYMVl4QdIBxAFBVV95cUxPUzN2MFN1ZEdFdzQwX3R1RFhVWU9ZSTZfNmhLQ2ppR3FMV3Y2dTF5N1dCZ3Fsb0ttcVFZSGhwTHNnWWstQ2d5ZlFvWlRybGg3X2VLdzBFaTJCb0xDazNyUkcyNk9yV3pTTi1PMXRRejZoRC1LUkRYaEY4eFlYVjdnM1BYcEh2SGxSb0RkVFhKV1pDSzdVZ3daWTgtMGdNaWs1ZUZqY0haUEo0UTBBd1A3WC1KUS1jREU5MXFzdnUzMFVoU2Jk?oc=5",
+      "data": 1796947479000,
+      "veiculo": "Valor Econômico",
+      "chave": "hugo motta abre discussao da pec do ajuste fiscal na camara",
+      "id": 55,
+      "nota": 9,
+      "assunto": "Câmara debate PEC do ajuste fiscal"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O presidente da Câmara dos Deputados, Hugo Motta (Republicanos-PB), anunciou um acordo entre líderes de diferentes partidos para retirar parte do texto da Proposta de Emenda à Constituição do ajuste fiscal (PEC 26/26) vinda do Senado [1][4].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          4
+        ],
+        "veiculos": [
+          "Câmara",
+          "jkdopovaoonline.com.br"
+        ]
+      },
+      {
+        "texto": "O trecho a ser retirado prevê que, até 2030, as transferências do Fundo de Participação dos Estados (FPE) e do Fundo de Participação dos Municípios (FPM) não poderão passar do valor aprovado na Lei Orçamentária Anual (LOA) [1].",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "Câmara"
+        ]
+      },
+      {
+        "texto": "A mesma regra de limitação ao valor previsto no Orçamento vale para a complementação da União ao Fundo de Manutenção e Desenvolvimento da Educação Básica (Fundeb), conforme apontam as matérias [1][6].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          6
+        ],
+        "veiculos": [
+          "Câmara",
+          "bahianoticias.com.br"
+        ]
+      },
+      {
+        "texto": "Motta avisou, em conversa com o ministro do Planejamento, Bruno Moretti, e com o líder do governo na Câmara, deputado Paulo Pimenta (PT-RS), que o texto deve ser retirado pelos deputados [1].",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "Câmara"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Conferir a votação da PEC no Plenário da Câmara.",
+    "nao_da_para_afirmar": "Que a alteração na PEC já foi formalmente votada e aprovada pelo plenário.",
+    "falta": "Texto oficial da emenda ou votação nominal em plenário.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre Hugo Motta abrir a discussão e anunciar acordo sobre a PEC do ajuste fiscal está confirmado pelas fontes.",
+    "ajustes": [
+      "rechecado com 3 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 1 é direto, irônico e ataca o cerne do uso da verba pública pelos políticos."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "camara.leg.br",
+      "titulo": "PEC do ajuste fiscal: Motta anuncia acordo para retirar limite a repasses aos estados",
+      "url": "https://www.camara.leg.br/noticias/1328515-pec-do-ajuste-fiscal-motta-anuncia-acordo-para-retirar-limite-a-repasses-aos-estados",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "valor.globo.com",
+      "titulo": "Hugo Motta abre discussão da PEC do ajuste fiscal na Câmara",
+      "url": "https://valor.globo.com/politica/noticia/2026/12/10/hugo-motta-abre-discusso-da-pec-do-ajuste-fiscal-na-cmara.ghtml",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "brasil247.com",
+      "titulo": "Planalto projeta Hugo Motta em ministério após deixar o comando da Câmara – Brasil 247",
+      "url": "https://www.brasil247.com/poder/planalto-projeta-hugo-motta-em-ministerio-apos-deixar-o-comando-da-camara",
+      "data": "Thu, 10 Dec 2026 09:54:06 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "jkdopovaoonline.com.br",
+      "titulo": "Motta anuncia acordo para retirar limite a repasses aos ...",
+      "url": "https://www.jkdopovaoonline.com.br/noticia/pec-do-ajuste-fiscal-motta-anuncia-acordo-para-retirar-limite-a-repasses-aos-estados",
+      "data": "Fri, 11 Dec 2026 00:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "www25.senado.leg.br",
+      "titulo": "Notas Taquigráficas - Senado Federal",
+      "url": "https://www25.senado.leg.br/web/atividade/notas-taquigraficas/-/notas/s/608446",
+      "data": "Thu, 10 Dec 2026 19:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "bahianoticias.com.br",
+      "titulo": "Motta acelera PEC do ajuste fiscal e faz acordo para retirar ...",
+      "url": "https://www.bahianoticias.com.br/noticia/324546-motta-acelera-pec-do-ajuste-fiscal-e-anuncia-acordo-para-retirar-do-texto-os-limites-a-repasses-aos-estados",
+      "data": "Fri, 11 Dec 2026 01:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "PEC fiscal e Fundos de Participação na Câmara",
+    "cartao_aconteceu": "Hugo Motta anunciou acordo para retirar da PEC do ajuste fiscal a regra que limitava transferências do FPE, FPM e complementação ao Fundeb até 2030.",
+    "cartao_debate": "Ajustar contas públicas cortando privilégios ou mantendo repasses automáticos?",
+    "cartao_lado": "A intervenção estatal via gastos e tributos permanece intacta enquanto o arranjo político decide quem gasta o dinheiro confiscado do pagador.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Evidencia a divisão da sociedade entre pagadores de impostos e consumidores de recursos estatais.",
+    "principio": "O Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o impacto imediato de travas de gastos versus corte real na arrecadação compulsória.",
+    "contra": "O governo devolve em serviços essenciais para a população.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios pagos por quem trabalha.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O acordo dos políticos é sempre com o seu dinheiro.",
+    "ganchos_alternativos": [
+      "A conta do Estado nunca fecha pra eles.",
+      "Ajuste fiscal feito com a verba alheia."
+    ],
+    "legenda": "A comilança continua na mesa do Estado enquanto o contribuinte paga a conta. Segundo a Câmara, lideranças costuram acordos para mexer na PEC do ajuste fiscal e nos repasses. No fim, a máquina não para e o imposto continua pesando no bolso de quem produz. O dinheiro nunca falta para eles, falta é vergonha na cara.",
+    "cta": "Manda pro amigo que acha que político economiza.",
+    "story": "Você acha que o governo algum dia vai cortar o próprio gasto?",
+    "enquete": [
+      "Claro que não",
+      "Nunca"
+    ],
+    "citacao_tipo": "parafrase",
+    "citacao": "Na linha de Rothbard, a ação fiscal divide a sociedade entre pagadores e consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post alinhado com os fatos checados e o manual jararaca.",
+    "slides": [
+      {
+        "titulo": "Ajuste fiscal só no papel",
+        "texto": "O acordo entre líderes na Câmara mexe nos limites de repasses e fundos na PEC do ajuste.",
+        "visual": "Brasília em tons escuros com gráficos de fundo."
+      },
+      {
+        "titulo": "O jogo dos fundos",
+        "texto": "A discussão envolve travas para o FPE, o FPM e a complementação da União ao Fundeb.",
+        "visual": "Dinheiro saindo de um cofre."
+      },
+      {
+        "titulo": "Quem paga a conta?",
+        "texto": "Enquanto negociam os repasses, o imposto continua pesando no bolso de quem trabalha e produz.",
+        "visual": "Cidadão comum olhando o extrato."
+      },
+      {
+        "titulo": "A fatia do bolo",
+        "texto": "O governo rearranja o dinheiro confiscado para garantir a máquina funcionando a todo vapor.",
+        "visual": "Políticos ao fundo e cifrões."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": "Na linha de Rothbard, a ação fiscal divide a sociedade entre pagadores e consumidores de impostos."
+  },
+  "telegram": {
+    "message_ids": [
+      827,
+      828
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-11T02:35:48.667Z",
+      "acao": "criado"
+    }
+  ]
+}

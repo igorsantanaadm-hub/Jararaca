@@ -1,14 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Governo libera bilhões em crédito para aéreas (Governo Lula libera até R$ 3 bilhões em crédito para aéreas) Governo libera credito para empresas aereas",
-      "ts": 1796464731964
-    },
-    {
-      "t": "OAB pede ao STF limite para sigilo (OAB pede que STF limite o sigilo de 100 anos no governo federal) OAB pede limite para sigilo de 100 anos",
-      "ts": 1796464968737
-    },
-    {
       "t": "Negociação de ministérios e Centrão (Planalto anuncia comandantes do Ministério da Fazenda e da Segurança Pública enquanto Centrão negocia pastas restantes) Negociação de ministérios e Centrão",
       "ts": 1796550895077
     },
@@ -43,17 +35,17 @@
     {
       "t": "Acordo reduz corte em emendas (Novo acordo entre Congresso e governo reduz corte em emendas a um terço da proposta original) Congresso reduz corte em emendas",
       "ts": 1796861114141
+    },
+    {
+      "t": "Hugo Motta abre discussão da PEC fiscal (Hugo Motta abre discussão da PEC do ajuste fiscal na Câmara) Câmara debate PEC do ajuste fiscal",
+      "ts": 1796956546742
+    },
+    {
+      "t": "Nova taxa sobre big techs formulada pela Secom (Nova taxa sobre big techs proposta pelo governo foi formulada pela Secom e tem digital de Pimenta) Governo propõe nova taxa sobre big techs",
+      "ts": 1796956713808
     }
   ],
-  "_barradas": {
-    "reforma tributaria senado aprova aliquota de 10 5 da cbs": 1796860847785,
-    "vereadores de sp aprovam em 1 turno auxilio e bonus para procuradores ": 1796860887108,
-    "relator da pec do ajuste fiscal reduz corte em emendas de 30 para 10": 1796861018881,
-    "pec do ajuste trava gasto com servidores na inflacao quando a divida s": 1796861051959,
-    "senado aprova regulamentacao do streaming no brasil": 1796861088490
-  },
-  "governo lula libera ate r 3 bilhoes em credito para aereas": 1796464731964,
-  "oab pede que stf limite o sigilo de 100 anos no governo federal": 1796464968737,
+  "_barradas": {},
   "planalto anuncia comandantes do ministerio da fazenda e da seguranca p": 1796550895077,
   "lula assina mp para zerar taxa das blusinhas": 1796551367276,
   "rondonia aprova indenizacao para deputados que nao se reelegeram": 1796551458580,
@@ -62,5 +54,7 @@
   "prisao e multa pl no senado preve punicao a bancos por recusar politic": 1796764846056,
   "regra contra penduricalhos tem efeito inverso e faz salario de juizes ": 1796764999225,
   "senado discute pec que preve corte de emendas parlamentares e reducao ": 1796860980600,
-  "novo acordo entre congresso e governo reduz corte em emendas a um terc": 1796861114141
+  "novo acordo entre congresso e governo reduz corte em emendas a um terc": 1796861114141,
+  "hugo motta abre discussao da pec do ajuste fiscal na camara": 1796956546742,
+  "nova taxa sobre big techs proposta pelo governo foi formulada pela sec": 1796956713808
 }

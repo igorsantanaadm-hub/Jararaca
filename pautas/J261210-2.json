@@ -1,0 +1,236 @@
+{
+  "id": "J261210-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-11T02:38:37.194Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Nova taxa sobre big techs formulada pela Secom",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Nova taxa sobre big techs proposta pelo governo foi formulada pela Secom e tem digital de Pimenta",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOb0dxbV9VOGF3VXhQbE1NUjJDU2RPeTBHbEVGcURPUWt0LVJsaGwtbUhVMzlCSDQ5NXNFY1pidEE3SDZGWGNZLVEtdHdEbldwcFFvVm1PMldyb3ZJbkRfRzQ4X1VJRERXRjl3MTBqbVlmVUZFbm5IRGxOYnhZLWVfb2I4RUUyMTF3OXpyZEtya2JzNmZEc1hzZlUyTXhlbG9scVRqMnFWUDNCRFotVi1hOXg2Z3hlTllMTG1UcTVaX1JCWC1WUjVLS25Zei1EMFltZm5SVWE2amx0dw?oc=5",
+      "data": 1796954479000,
+      "veiculo": "Estadão",
+      "chave": "nova taxa sobre big techs proposta pelo governo foi formulada pela sec",
+      "id": 7,
+      "nota": 8,
+      "assunto": "Governo propõe nova taxa sobre big techs"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O governo do presidente Luiz Inácio Lula da Silva propôs taxar em 5% a receita bruta das big techs que prestam serviços digitais no país através do projeto de lei 6.155/2026, apresentado pelo líder do governo na Câmara, deputado Paulo Pimenta (PT-RS).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          4
+        ],
+        "veiculos": [
+          "tnh1.com.br",
+          "moneytimes.com.br"
+        ]
+      },
+      {
+        "texto": "A proposta cria a Contribuição de Intervenção no Domínio Econômico sobre Serviços Digitais (Cide-Digital), com alíquota de 5% sobre a receita bruta obtida em determinadas atividades digitais.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Senado",
+          "tnh1.com.br",
+          "moneytimes.com.br"
+        ]
+      },
+      {
+        "texto": "O projeto prevê que a tributação valerá para grupos econômicos com receita bruta global de pelo menos 750 milhões de euros ou receita bruta igual ou superior a R$ 100 milhões por serviços prestados ou explorados no Brasil.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3
+        ],
+        "veiculos": [
+          "Senado",
+          "moneytimes.com.br"
+        ]
+      },
+      {
+        "texto": "O Conselho Digital divulgou carta aberta manifestando preocupação com a criação da Cide-Digital e defendendo que o Congresso examine a constitucionalidade do projeto.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          2
+        ],
+        "veiculos": [
+          "moneytimes.com.br"
+        ]
+      },
+      {
+        "texto": "Nova taxa sobre big techs formulada pela Secom e com digital de Pimenta.",
+        "status": "OPINIÃO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "tnh1.com.br",
+          "moneytimes.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "Projeto apresentado pelo líder do governo na Câmara, deputado Paulo Pimenta (PT-RS), prevê a instituição da Cide-Digital (Matéria [2]).",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "projeto de lei 6155/2026 Cide-Digital",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar a tramitação do PL 6.155/2026 na Câmara dos Deputados após retorno do Senado.",
+    "nao_da_para_afirmar": "Que a formulação específica tenha partido da Secom, conforme sugerido na pauta.",
+    "falta": "Texto oficial de justificativa detalhando a autoria da Secom.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a proposta do governo de taxar big techs via PL apresentado por Paulo Pimenta está confirmado por múltiplas fontes.",
+    "ajustes": [
+      "rechecado com 1 matéria(s) a mais (busca por fato)",
+      "rebaixei \"O Conselho Digital divulgou carta aberta manifesta…\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "número por extenso no texto escrito (\"setecentos\"): na tela, nos slides e na legenda use algarismos",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"O governo quer taxar em cinco por cento os serviços digitais.\" → \"O governo propôs taxar em cinco por cento a receita das big techs.\" — O projeto taxa a receita bruta de big techs que prestam serviços digitais, não os serviços digitais diretamente de forma ampla.",
+    "🪝 gancho trocado pela opção mais forte — Causa impacto imediato e alerta o pagador de impostos sobre quem realmente arca com a conta."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "tnh1.com.br",
+      "titulo": "Pacote fiscal: Câmara aprova urgência para PL que taxa big techs",
+      "url": "https://www.tnh1.com.br/noticia/nid/pacote-fiscal-camara-aprova-urgencia-para-pl-que-taxa-big-techs",
+      "data": "Wed, 09 Dec 2026 11:33:31 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "moneytimes.com.br",
+      "titulo": "Governo propõe taxar em 5% receitas de big techs – Money Times",
+      "url": "https://www.moneytimes.com.br/governo-propoe-taxar-em-5-receitas-de-big-techs-2",
+      "data": "Tue, 08 Dec 2026 19:50:34 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Ajuste fiscal: projeto que taxa big techs e aumenta tributo de bancos volta à Câmara — Senado Notícias",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/10/ajuste-fiscal-projeto-que-taxa-big-techs-e-aumenta-tributo-de-bancos-volta-a-camara",
+      "data": "Thu, 10 Dec 2026 21:24:24 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "camara.leg.br",
+      "titulo": "Deputados analisam pedidos de urgência para projetos de lei; acompanhe - Portal da Câmara dos Deputados",
+      "url": "https://www.camara.leg.br/noticias/1322540-deputados-analisam-pedidos-de-urgencia-para-projetos-de-lei-acompanhe",
+      "data": "",
+      "oficial": true
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Nova taxa sobre big techs via projeto de lei",
+    "cartao_aconteceu": "O governo propôs taxar em cinco por cento a receita bruta de serviços digitais pelo projeto de lei 6.155/2026, apresentado pelo deputado Paulo Pimenta.",
+    "cartao_debate": "Quem paga a nova taxa criada pelo governo?",
+    "cartao_lado": "O imposto nunca é pago pela empresa, mas repassado no preço final para quem consome o serviço.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Mostra que o imposto sobre empresas é, no fim, uma cobrança disfarçada sobre o consumidor final.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
+    "divergencia": "Liberais divergem sobre o impacto imediato no preço versus a redução da margem de lucro, mas concordam que toda carga fiscal reduz a atividade econômica.",
+    "contra": "O governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A fatura é sua.",
+    "ganchos_alternativos": [
+      "Conta nova chegando.",
+      "Mais imposto na mesa."
+    ],
+    "legenda": "Conta nova chegando. O governo apresentou o projeto de lei 6.155/2026 criando uma taxa de cinco por cento sobre a receita bruta de serviços digitais. A cobrança atinge grupos com faturamento global de setecentos e cinquenta milhões de euros ou cem milhões de reais no Brasil, segundo o moneytimes.com.br e o Senado. O burocrata inventa a taxa, mas quem paga o boleto no fim do mês é sempre você.",
+    "cta": "Manda pro amigo que acha que imposto em empresa grande não sobra pro bolso dele.",
+    "story": "Você acha que essa taxa vai sair do bolso da empresa ou do seu?",
+    "enquete": [
+      "Do meu bolso",
+      "Da empresa"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Dentro das regras e fatos checados.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "A fatura é sua. O governo propôs taxar em cinco por cento a receita das big techs.",
+        "tela": "CONTA NOVA",
+        "visual": "Gráfico de imposto subindo na tela preta.",
+        "destaques": [
+          "CONTA NOVA",
+          "CINCO POR CENTO"
+        ],
+        "busca": "tax forms calculator"
+      },
+      {
+        "tempo": "00:04",
+        "fala": "A proposta do projeto de lei seis mil cento e cinquenta e cinco de dois mil e vinte e seis atinge quem fatura cem milhões de reais no país.",
+        "tela": "R$ 100 MILHÕES",
+        "visual": "Calculadora sendo usada rapidamente.",
+        "destaques": [
+          "PROJETO DE LEI",
+          "CEM MILHÕES"
+        ],
+        "busca": "digital bills smartphone screen"
+      },
+      {
+        "tempo": "00:09",
+        "fala": "O governo chama de taxa nas gigantes. Mas quem usa o serviço é que paga a conta no final.",
+        "tela": "VOCÊ PAGA",
+        "visual": "Pessoa olhando o celular com expressão de espanto.",
+        "destaques": [
+          "AS GIGANTES",
+          "VOCÊ PAGA"
+        ],
+        "busca": "person looking at phone sad"
+      },
+      {
+        "tempo": "00:14",
+        "fala": "O imposto nunca é cobrado de quem assina a lei. Sai direto do seu bolso.",
+        "tela": "BOLETO SEU",
+        "visual": "Corte rápido para tela com tarja amarela.",
+        "destaques": [
+          "NUNCA É COBRADO",
+          "SEU BOLSO"
+        ],
+        "busca": "empty wallet cash shortage"
+      }
+    ],
+    "manchete": "Nova taxa sobre serviços digitais vai encarecer sua vida",
+    "nota_visual": "Fundo preto com tarja amarela e números grandes destacando a nova alíquota.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      829,
+      830,
+      831
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-11T02:38:37.194Z",
+      "acao": "criado"
+    }
+  ]
+}
