@@ -39,6 +39,10 @@
     {
       "t": "Senado aprova nova taxação e eleva impostos (Senado aprova pacote que taxa big techs e eleva imposto de bancos — Senado Notícias) Senado taxa big techs e bancos",
       "ts": 1796989892072
+    },
+    {
+      "t": "Congressistas aprovam ajuste fiscal e doações empresariais (Congresso aprova arrocho fiscal e aproveita para voltar com o financiamento privado das campanhas) Congresso aprova ajuste fiscal e campanhas",
+      "ts": 1797009683374
     }
   ],
   "_barradas": {},
@@ -51,5 +55,10 @@
   "hugo motta abre discussao da pec do ajuste fiscal na camara": 1796956546742,
   "nova taxa sobre big techs proposta pelo governo foi formulada pela sec": 1796956713808,
   "projeto de lei propoe nova taxa sobre big techs no brasil": 1796989837165,
-  "senado aprova pacote que taxa big techs e eleva imposto de bancos sena": 1796989892072
+  "senado aprova pacote que taxa big techs e eleva imposto de bancos sena": 1796989892072,
+  "_rodadas": {
+    "2026-12-11-tarde": "2026-12-11T17:07:59.565Z"
+  },
+  "_worker": "2026-12-11T17:07:59.565Z",
+  "congresso aprova arrocho fiscal e aproveita para voltar com o financia": 1797009683374
 }

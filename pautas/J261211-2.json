@@ -1,0 +1,252 @@
+{
+  "id": "J261211-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-11T17:21:26.824Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Congressistas aprovam ajuste fiscal e doações empresariais",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Congresso aprova arrocho fiscal e aproveita para voltar com o financiamento privado das campanhas",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNYlVtSG1Yd2lpMm9QMGdaMU9qTlFOZjNxMmgyQ0kzR2ZGeXBYeXQ3QlFuajlPVGQ2bGxyalI2ejFWREJXNEp5aVV5X2phRTFqQnc4N2tLLWVuWG5TQzlTOWlqM2lEaEdYdHNjUGtEb05rNFVVR01hUHM2YkgwVUd3Vi1nREs3NFR6S0dTaHU3S1RxQ3pnLU1yNHRQSjBldGU1Q0JWeldjUDB6VGZhZi15LTFzcDBfTFBNNzBrRGxzWQ?oc=5",
+      "data": 1797006573000,
+      "veiculo": "sindsprev/rj",
+      "chave": "congresso aprova arrocho fiscal e aproveita para voltar com o financia",
+      "id": 17,
+      "nota": 10,
+      "assunto": "Congresso aprova ajuste fiscal e campanhas"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A Câmara dos Deputados aprovou nesta sexta-feira (11) a volta do financiamento empresarial de campanhas sem limites, ao retirar restrições da PEC do ajuste fiscal após votação com 212 votos pela manutenção e 174 contra, abaixo dos 308 necessários.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          4,
+          5
+        ],
+        "veiculos": [
+          "g1",
+          "Câmara",
+          "congressoemfoco.com.br"
+        ]
+      },
+      {
+        "texto": "O Senado aprovou na quinta-feira (10) a retomada do financiamento privado de campanhas quando houver crescimento da dívida pública e corte no fundo eleitoral, texto inserido pelo relator Camilo Santana (PT-CE) na PEC do ajuste fiscal.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3
+        ],
+        "veiculos": [
+          "Folha",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "As doações de empresas para campanhas eleitorais estão proibidas desde 2015, após decisão do STF.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "Folha",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "O Fundo Eleitoral somou R$ 4,9 bilhões em 2026.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "migalhas.com.br"
+        ]
+      },
+      {
+        "texto": "A Transparência Internacional criticou a liberação da doação empresarial para campanhas.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "g1"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "PEC do ajuste fiscal (Proposta de Emenda à Constituição)",
+    "consulta_oficial": "PEC ajuste fiscal Câmara dos Deputados financiamento empresarial 2026",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar a promulgação da PEC pelo Congresso Nacional.",
+    "nao_da_para_afirmar": "Que a medida já está em vigor sem passar por etapas finais de promulgação.",
+    "falta": "Texto final promulgado no Diário Oficial da União.",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": [
+      "rechecado com 2 matéria(s) a mais (busca por fato)",
+      "rebaixei \"A Transparência Internacional criticou a liberação…\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "duração estimada 31s (referência: 15–25s)",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"parlamentares aprovaram a volta das doações de empresas para campanhas\" → \"parlamentares avançaram a PEC que prevê a volta das doações de empresas\" — A medida ainda não vale pois é uma PEC e o status atual é que ainda não vale.",
+    "✏️ corrigido [imprecisão] \"O Congresso aprovou o ajuste fiscal e resgatou a doação de empresas\" → \"O Congresso avançou a PEC do ajuste fiscal que resgata a doação de empresas\" — A PEC do ajuste fiscal ainda não virou lei promulgada (não vale).",
+    "🪝 gancho trocado pela opção mais forte — Cria forte contraste entre o sacrifício do contribuinte e o privilégio político."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "g1.globo.com",
+      "titulo": "Financiamento privado de campanha sem limites é aprovado, em vitória para o Centrão | G1",
+      "url": "https://g1.globo.com/politica/noticia/2026/12/11/financiamento-privado-de-campanha-sem-limites-e-aprovado-em-vitoria-para-o-centrao.ghtml",
+      "data": "Fri, 11 Dec 2026 14:31:37 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "Senado aprova retomar financiamento privado de campanha - 10/12/2026 - Política - Folha",
+      "url": "https://www1.folha.uol.com.br/poder/2026/12/senado-aprova-retomada-de-financiamento-privado-de-campanha-em-pec-do-ajuste-fiscal.shtml",
+      "data": "Thu, 10 Dec 2026 13:21:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "migalhas.com.br",
+      "titulo": "PEC do ajuste fiscal prevê retorno de doações empresariais a campanhas - Migalhas",
+      "url": "https://www.migalhas.com.br/quentes/470271/pec-do-ajuste-fiscal-preve-retorno-de-doacoes-empresariais-a-campanhas",
+      "data": "Thu, 10 Dec 2026 18:11:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "congressoemfoco.com.br",
+      "titulo": "AO VIVO: Câmara retoma discussão da PEC do ajuste fiscal",
+      "url": "https://www.congressoemfoco.com.br/noticia/132392/ao-vivo-camara-retoma-discussao-da-pec-do-ajuste-fiscal",
+      "data": "Thu, 10 Dec 2026 17:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "camara.leg.br",
+      "titulo": "Limite para doações de empresas em campanhas sai da ...",
+      "url": "https://www.camara.leg.br/noticias/1328691-limite-para-doacoes-de-empresas-em-campanhas-sai-da-pec-do-ajuste-fiscal-acompanhe",
+      "data": "Fri, 11 Dec 2026 15:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Financiamento empresarial de campanhas na PEC do ajuste",
+    "cartao_aconteceu": "Congresso aprovou a retomada do financiamento empresarial de campanhas dentro da PEC do ajuste fiscal.",
+    "cartao_debate": "Quem paga a conta das campanhas políticas: o imposto do cidadão ou o caixa das empresas?",
+    "cartao_lado": "A ação fiscal divide a sociedade entre pagadores de impostos e consumidores de recursos públicos.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Mostra a aliança entre o poder político e os recursos corporativos, típica da intervenção estatal na economia.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem se o financiamento privado é livre mercado ou se perpetua o cartel político com incentivos estatais.",
+    "contra": "O governo devolve em serviços.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, num privilégio pago por quem trabalha.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Aperta o cinto você, abre o caixa para eles.",
+    "ganchos_alternativos": [
+      "O arrocho é para você. A doação é para eles.",
+      "O ajuste fiscal tem volta garantida."
+    ],
+    "legenda": "O arrocho fiscal veio para o seu bolso, mas a porta giratória do dinheiro empresarial abriu com força no Congresso. Enquanto o Fundo Eleitoral somou R$ 4,9 bilhões em 2026, parlamentares avançaram a PEC que prevê a volta das doações de empresas. O contribuinte paga a conta da máquina e ainda assiste ao retorno do caixa privado na política. Você ainda confia em corte de gastos sem privilégios?",
+    "cta": "Manda pra quem paga imposto todo dia",
+    "story": "Você acha justo o retorno do dinheiro de empresas nas eleições?",
+    "enquete": [
+      "Justo",
+      "Absurdo"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados corretamente, tom alinhado com o manual e restrições respeitadas.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "Aperta o cinto você, abre o caixa para eles. O Congresso avançou a PEC do ajuste fiscal que resgata a doação de empresas para eleições.",
+        "tela": "AJUSTE E DOAÇÃO",
+        "visual": "Gráficos de dinheiro subindo e mãos trocando cédulas",
+        "destaques": [
+          "O ARROCHO",
+          "É PARA VOCÊ",
+          "DOAÇÃO"
+        ],
+        "busca": "money exchange close up"
+      },
+      {
+        "tempo": "00:05",
+        "fala": "Depois de somar quatro bilhões e novecentos milhões de reais no fundo eleitoral, os políticos decidiram reabrir os cofres privados.",
+        "tela": "R$ 4,9 BILHÕES",
+        "visual": "Cédulas de dinheiro amontoadas com contagem rápida",
+        "destaques": [
+          "QUATRO BILHÕES",
+          "NOVENTA MILHÕES",
+          "COFRES ABERTOS"
+        ],
+        "busca": "counting cash machine"
+      },
+      {
+        "tempo": "00:12",
+        "fala": "A conta do Estado nunca fecha para quem trabalha, mas sempre sobra espaço para a jogada dos donos do poder.",
+        "tela": "CONTA NÃO FECHA",
+        "visual": "Trabalhador olhando pilhas de documentos e contas",
+        "destaques": [
+          "NUNCA FECHA",
+          "DONOS DO PODER"
+        ],
+        "busca": "stressed worker bills"
+      },
+      {
+        "tempo": "00:18",
+        "fala": "O ajuste é no seu bolso. A festa é no caixa deles.",
+        "tela": "FESTA NO CAIXA",
+        "visual": "Salas vazias de parlamento com dinheiro caindo",
+        "destaques": [
+          "SEU BOLSO",
+          "FESTA DELES"
+        ],
+        "busca": "empty government office"
+      }
+    ],
+    "manchete": "Arrocho fiscal com doação empresarial liberada",
+    "nota_visual": "Texto em amarelo sobre fundo preto, destacando o contraste entre a cobrança ao cidadão e o retorno do financiamento privado.",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "principio_encaixe": 9,
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      858,
+      859,
+      860
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-11T17:21:26.824Z",
+      "acao": "criado"
+    }
+  ]
+}
