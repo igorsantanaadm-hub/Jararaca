@@ -142,9 +142,24 @@ const horariosAgenda = () => {
   const h = (config().horarios_agenda || []).map(Number).filter(x => Number.isInteger(x) && x >= 0 && x <= 23);
   return h.length ? [...new Set(h)].sort((a, b) => a - b) : [12, 19];
 };
-// v12.5: especiais (Explica, Quanto custa?, Bote) saem às 21h (config.yml → horario_especiais), fora dos 12h/19h das notícias.
+// v12.5: especiais (Explica, Quanto custa?, Bote) saem no horário dos especiais (config.yml → horario_especiais).
+// v13.1 (10/12/2026): 19h, NO LUGAR da notícia da noite — dia de especial tem 2 posts (12h notícia, 19h especial).
 // O vídeo longo do YouTube segue à parte (não entra na reserva automática).
-const horarioEspeciais = () => { const h = Number(config().horario_especiais); return Number.isInteger(h) && h >= 0 && h <= 23 ? h : 21; };
+const horarioEspeciais = () => { const h = Number(config().horario_especiais); return Number.isInteger(h) && h >= 0 && h <= 23 ? h : 19; };
+// v13.1: notícia não vai para outro dia. A reserva automática só pega horário até X h depois de a pauta ficar pronta
+// (config noticia_validade_horas; 0 = sem limite). Especial, /pauta e roteiro ficam de fora.
+const ehNoticia = p => !!p && !p.especial && !p.encomenda && p.formato !== 'youtube_longo';
+const validadeNoticia = () => { const h = Number(config().noticia_validade_horas); return Number.isFinite(h) && h >= 0 ? h : 14; };
+const limiteDaNoticia = p => { const c = Date.parse((p && p.criado) || ''); const h = validadeNoticia();
+  return ehNoticia(p) && c && h > 0 ? c + h * 3600000 : Infinity; };
+// especial que chegou e ainda não foi aprovado: o horário dele no dia de publicar (o dia seguinte ao que chegou) fica guardado,
+// para uma notícia não ocupar a vaga (puro, testável). A pauta precisa de especial, criado e status.
+function vagaGuardadaDoEspecial(p, agora = new Date()) {
+  if (!ehEspecialFeed(p) || p.agendado || ['descartado', 'publicado'].includes(p.status) || !Date.parse(p.criado || '')) return null;
+  const c = partesBR(new Date(p.criado));
+  const iso = new Date(Date.UTC(c.year, c.month - 1, c.day + 1, horarioEspeciais() + 3, 0, 0)).toISOString();
+  return Date.parse(iso) > agora.getTime() ? iso : null;
+}
 const ehEspecialFeed = p => !!(p && p.especial && p.especial !== 'youtube' && p.formato !== 'youtube_longo');
 const horasDaPauta = p => ehEspecialFeed(p) ? [horarioEspeciais()] : horariosAgenda();
 // dois posts a menos de 1 h um do outro brigam pelo mesmo público: o horário fica ocupado
@@ -159,6 +174,7 @@ function agendadasNoDisco() {
   for (const n of nomes) {
     let p; try { p = JSON.parse(fs.readFileSync(path.join(DIR_PAUTAS, n), 'utf8')); } catch (e) { continue; }
     if (p.agendado && p.status !== 'publicado' && p.status !== 'descartado') lista.push(resumoAgendada(p));
+    else { const g = vagaGuardadaDoEspecial(p); if (g) lista.push(Object.assign(resumoAgendada(p), { quando: g, guardada: true })); }
   }
   return lista;
 }
@@ -215,7 +231,7 @@ function textoAgenda(agora = new Date(), lista = agendadasNoDisco()) {
   const livres = horariosProximos(agora, ordem, horas).filter(x => !x.ocupado);
   return ['📅 AGENDA', '',
     ordem.length ? '🕗 Agendados:' : '🕗 Nenhum post agendado.'].concat(
-    ordem.map(x => '• ' + rotuloHorario(x.quando, agora) + ' — ' + x.id + (x.formato ? ' · ' + x.formato.replace('_', ' ') : '') + (x.titulo ? ' — ' + x.titulo : '')),
+    ordem.map(x => '• ' + rotuloHorario(x.quando, agora) + ' — ' + x.id + (x.formato ? ' · ' + x.formato.replace('_', ' ') : '') + (x.titulo ? ' — ' + x.titulo : '') + (x.guardada ? ' (especial esperando o ✅)' : '')),
     ['', '🟢 Livres (' + horas.map(h => h + 'h').join(' e ') + ', próximos ' + DIAS_AGENDA + ' dias):',
       livres.length ? livres.map(x => rotuloHorario(x.iso, agora)).join(' · ') : 'nenhum — todos os horários de costume já têm post',
       '⭐ Especiais: ' + horarioEspeciais() + 'h, no dia de publicar.']).join('\n');
@@ -334,9 +350,12 @@ function agendar(pauta, iso, agora = new Date(), lista) {
   const antes = pauta.agendado;
   pauta.agendado = iso;
   pauta.historico.push({ ts: new Date().toISOString(), acao: 'agendado para ' + iso });
+  // v13.1: horário escolhido à mão vale, mas a notícia que vai sair velha ganha um aviso
+  const velha = Date.parse(iso) > limiteDaNoticia(pauta)
+    ? '⚠️ A notícia vai ao ar ' + Math.round((Date.parse(iso) - Date.parse(pauta.criado)) / 3600000) + ' h depois de pronta.\n' : '';
   // a confirmação já mostra a agenda inteira (v12.1)
   return { salvar: true, botoes: 'pronta',
-    mensagem: '🕗 ' + pauta.id + (antes && antes !== iso ? ' mudou de ' + diaHoraBR(antes) + ' para ' : ' agendada para ') + diaHoraBR(iso)
+    mensagem: velha + '🕗 ' + pauta.id + (antes && antes !== iso ? ' mudou de ' + diaHoraBR(antes) + ' para ' : ' agendada para ') + diaHoraBR(iso)
       + '. Publica sozinha nesse horário. Para desistir: ✖️ Tirar da agenda.\n\n'
       + textoAgenda(agora, comPauta(lista, pauta)) };
 }
@@ -386,7 +405,8 @@ function proximaVaga(agora = new Date(), lista = agendadasNoDisco(), excetoId = 
     const c = partesBR(new Date(pauta.criado));
     desde = Date.UTC(c.year, c.month - 1, c.day + 1, 3, 0, 0);   // 0h de Brasília do dia seguinte
   }
-  const v = horariosProximos(agora, lista, horasDaPauta(pauta), 31, excetoId).find(x => !x.ocupado && Date.parse(x.iso) >= desde);
+  const limite = limiteDaNoticia(pauta);
+  const v = horariosProximos(agora, lista, horasDaPauta(pauta), 31, excetoId).find(x => !x.ocupado && Date.parse(x.iso) >= desde && Date.parse(x.iso) <= limite);
   return v ? v.iso : null;
 }
 // a pauta sai sem o slide de CTA? A escolha da pauta vale; sem escolha, vale o config.yml (slide_cta: false)
@@ -445,6 +465,9 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
         marca('agendado para ' + vaga + ' (reserva automática ao aprovar)');
         reserva = '\n🗓 Reservada para ' + rotuloHorario(vaga, agora) + (ehEspecialFeed(pauta) ? ' (horário dos especiais)' : '')
           + '. Publica sozinha nesse horário; dá para trocar nos botões abaixo.';
+      } else if (limiteDaNoticia(pauta) !== Infinity) {
+        reserva = '\n⏰ Nenhum horário livre nas ' + validadeNoticia() + ' h depois da notícia: ela NÃO foi agendada para outro dia (sairia velha). '
+          + '📤 Publicar agora, escolher um horário abaixo ou 🗑 descartar.';
       }
     }
     return { salvar: true, botoes: 'nenhum', teclado: reservaSozinha(pauta) ? GERENCIAR(pauta.id, pauta.agendado) : null,
@@ -1235,4 +1258,4 @@ if (require.main === module) {
   (process.argv.includes('--confirmar') ? confirmar() : principal()).catch(e => { console.error(e); process.exit(1); });
 }
 module.exports = { publicarLongo, textoYoutubeManual, BOTOES_YOUTUBE_MANUAL, arteDaPauta, lerPauta, salvarPauta, PRONTA, AGENDA, GERENCIAR, CONFIRMA_DESCARTE, lerCallback, lerComando, mensagensAgenda, textoAjuda,
-  avisoPublicacao, proximaVaga, conflito, horasDaPauta, agendar, horariosProximos, textoAgenda, isoDoSlot, codigoSlot, lerInstrucaoEscrita, lerHorarioEscrito, lerComandoPauta, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };
+  avisoPublicacao, proximaVaga, vagaGuardadaDoEspecial, limiteDaNoticia, conflito, horasDaPauta, agendar, horariosProximos, textoAgenda, isoDoSlot, codigoSlot, lerInstrucaoEscrita, lerHorarioEscrito, lerComandoPauta, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };

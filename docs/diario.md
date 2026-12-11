@@ -6,6 +6,30 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-10 — Duas rodadas, especial às 19h, notícia sem remarcar, CTA direcionado, princípio moderado, fotos oficiais (v13.1)
+- Pedido do Igor. Rodadas às 6h08 e 14h07 (`pautas_por_rodada: 1`, cron novo no diario.yml); a da tarde não roda em dia de especial. O especial vai às **19h no lugar da notícia da noite** (`horario_especiais: 19`): dia de especial = 2 posts. Especial que espera o ✅ guarda a vaga dele (`vagaGuardadaDoEspecial`). O Reel do dia é garantido pela última rodada (o especial conta).
+- Notícia não vai para outro dia: a reserva automática só pega horário até `noticia_validade_horas: 14` depois de pronta; sem vaga, avisa e não agenda. Horário escolhido à mão vale, com aviso. /pauta, roteiro e especiais ficam de fora.
+- CTA: `cta_modo: direcionado` usa o "Manda pra quem …" da IA (4 a 9 palavras, sem número; fora do molde volta o "Compartilhe"); `cta_no_ultimo_slide: true` põe uma faixa amarela embaixo da punchline em vez do slide amarelo. Princípio: só com `principio_encaixe` ≥ 8 (nota nova da IA) e até 2 em 7 dias; com citação literal do Manual, vira cartão de citação.
+- Fotos: banco `oficiais` (Openverse filtrado ao Flickr das contas oficiais, `fotos_oficiais`), logo depois da foto da matéria. A API do Flickr exige conta PRO desde 2026; Pexels está sem API. Openverse sem chave aceita no máximo 20 resultados por busca (page_size=40 era recusado). Não deu para testar ao vivo: o Openverse bloqueou o IP desta sessão por excesso de consultas.
+
+## 2026-12-10 — Reel curto, sem cartão final, 1 por dia, pergunta na legenda (v13.0)
+- Pedido do Igor, em teste por um tempo: Reel de 15 a 25 s (`reel_duracao`, fala de 40 a 60 palavras em 3 a 5 blocos) que abre com conflito ou número no 1º segundo. A trava de duração passou a usar o config; os especiais seguem com a deles.
+- **[motor]** `reel_cartao_final: false`: o Reel vertical termina na punchline. `comCtaFixo(roteiro, { cartao })` tira o bloco de CTA da IA e não põe o cartão; o reel2 e o reel3 só marcam `final` com cartão. O vídeo longo do YouTube mantém o cartão.
+- `reels_por_dia: 1`: na rodada diária, se nenhuma pauta saiu em Reel, a última vaga vira `reel_narrado` (o formato que a IA queria fica como 2ª opção).
+- A legenda termina com uma pergunta ao leitor (prompt). O CTA "Compartilhe" continua no fim da legenda e no carrossel; a mudança dele fica para a etapa 2.
+
+## 2026-12-10 — Análise, parte 2: TikTok, Shorts, atraso e retenção
+- TikTok: os vídeos estão públicos (o Igor viu de outra conta); o "0" vem dos números do Buffer, não dá para confiar neles. Carrossel não vai ao TikTok de propósito desde 27/11 (`buffer.js`).
+- Shorts: até 05/12 o Buffer recusava todo Short (faltava categoria); desde então vão (J261203-3, J261206-1, J261206-3). Os Reels anteriores nunca foram ao YouTube.
+- Achado maior: entre a pauta ficar pronta e ir ao ar passam de 25 a 77 h (J261205-2: 77 h). Fila de 2 horários por dia + especiais às 21h; a notícia chega velha.
+- Reel diário renderizado tem ~33 s (75 palavras de fala + cartão final); retenção média de 2,5 a 10 s.
+
+## 2026-12-10 — Análise dos últimos posts (só diagnóstico, nada mudou no código)
+- Pedido do Igor: formatos, fotos/vídeos, slide de princípio e de Compartilhe. Base: `metricas/ultimo.json` (07/12), `dados/metricas.jsonl` e as artes de 03 a 09/12.
+- Achados: alcance de 6 a 27 por post (861 seguidores), **zero compartilhamentos** em todos os posts do Instagram, TikTok e Facebook com 0 visualizações, Shorts do YouTube com 245 no J261206-1. Ganchos repetem a fórmula "X decide/cria, você paga".
+- Artes: capas iguais (foto quase invisível), foto errada no J261203-1 (Parlamento de Budapeste, anterior à v12.6), "O" sozinho no fim da linha do gancho, legenda do Reel em pedaços sem sentido ("MIL E").
+- Sugestões: princípio vira conclusão concreta ou citação do Manual; CTA direcionado no lugar de "Compartilhe"; 3 ou 4 modelos de capa; fotos de agência e documentos oficiais; conferir TikTok e Facebook.
+
 ## 2026-12-08 — Vídeo longo direto pela API do YouTube (v12.9)
 - O Pipedream saiu do ar (incidente de segurança) e o Make grátis só aceita 5 MB. Mas desde 02/11/2026 o Google não deixa mais privado o vídeo de app não auditado, e o upload tem cota própria (100/dia). Então `robo/youtube.js` sobe direto: OAuth com refresh token, envio resumable, público, categoria 25, `containsSyntheticMedia` (narração por IA) e capa (se o canal permitir).
 - Segredos `YOUTUBE_CLIENT_ID/SECRET/REFRESH_TOKEN`; o token sai de `ferramentas/youtube-autorizar.js` (passo a passo em `docs/youtube-automatico.md`; app tem de ficar "Em produção", senão vence em 7 dias). O caminho por webhook (v12.8) saiu.
@@ -342,3 +366,20 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - A Central (só lê) passa a avisar antes de faltar post. Novo `robo/cotas.js`: conta Gemini texto e voz (pedidos), Tavily (créditos/mês) e Pixabay; anota `esgotada_em` quando o Google diz "PerDay" ou a Tavily responde 432. Formato: `central/docs/formatos.md` → "Vigia de riscos".
 - Diferente dos outros robôs: o vídeo é montado no `jararaca-midia`, que só devolve `pautas/`. Por isso a `producao` (última pronta, falhas seguidas) é lida no histórico das pautas ("arte/vídeo gerado" × "arte falhou"), e o gasto de voz/fotos feito lá NÃO entra na conta (só o daqui: diário, cliques, especiais, encomenda).
 - Workflows diário, cliques, especiais e encomenda ganharam o passo "Salvar cotas", depois do salvamento normal e com `continue-on-error`: se falhar, as pautas já estão salvas. O uso da rodada passa por `.cotas-rodada.json` (fora do git). "conta" é apelido (serviço + 6 letras embaralhadas da chave), nunca a chave.
+
+## 10/12/2026 — v13.2: dois especiais novos e prioridades na rodada diária
+- Novos especiais com pesquisa + checagem completas (`diario.produzir`, busca sem limite de data via `dias_busca: 0`): segunda 20h07 → *Na conta de quem?* (rodízio de 12 produtos, 10 semanas sem repetir; publica terça 19h); sexta 20h07 → *Aconteceu nesse dia* (IA sugere fatos da data, checagem confirma) ou *Mito × Fato* se nenhum passar (sábado 19h).
+- Decisão do dono: 2 dias fixos; notícia das 19h continua em domingo e quinta. Cron de especiais virou `0,1,2,4,5,6`, timeout 40 min, ganhou `TAVILY_API_KEY`.
+- Triagem diária: +1/+2 para achado do Diário Oficial/Transparência, Prometeu × Fez e datas do calendário fixo (`CALENDARIO` em diario.js: IR, mínimo, LDO, Orçamento, Dia da Liberdade de Impostos).
+- Não testado com IA/busca de verdade (só simulado): o 1º *Na conta de quem?* sai na segunda 14/12; vale olhar se a checagem acha o estudo do IBPT. **[motor]** busca sem janela de data e instrução de especial em `escrever`.
+
+## 10/12/2026 — v13.3 (Etapa 3): 3 capas e slides internos variados no carrossel
+- Capa: `foto` (padrão), `numero` (valor gigante + o que é) ou `documento` (papel redesenhado com o trecho grifado; só aceita com ato oficial na checagem e avisa no rodapé "Documento redesenhado"). Capa sem foto não gasta busca de foto.
+- Slides do meio com `tipo`: fato, numero ("O número"), promessa ("Prometeram × Fizeram"), linha ("Como chegou aqui"), pra_voce ("Na prática, pra você"). Faltou campo → volta para fato; o último é sempre a punchline com a faixa de CTA. Máx. 2 especiais por carrossel (no prompt).
+- Campos novos passam pelas travas (números checados, palavras proibidas), pelo revisor e aparecem no Telegram. Render conferido em Chromium (bug: classe `.marca` do base.css escondia o grifo → virou `.grifo`).
+- Pendente: fundo animado de números/gráfico no Reel.
+
+## 10/12/2026 — v13.3: fundo animado de números e gráfico no Reel (fim da Etapa 3)
+- `reel_fundo: auto` (config): Reel com número na tela troca o vídeo do Pixabay por animação — grade que corre, os números da tela flutuando contornados e, com 2 a 4 valores da mesma unidade (R$ com R$, % com %), barras que crescem quando o bloco de cada valor entra. Sem número: vídeo como antes. `grafico` = sempre; `video` = desliga.
+- Decisão: só números que já estão nas telas (já passaram pelas travas); nada de conta nova ("2,6× mais") para não precisar de trava nova. Com fundo animado o robô não busca vídeo (economiza Pixabay e o revisor de fundos).
+- Prévia em Chromium com GSAP local (jsdelivr bloqueado na sessão). Bug achado no teste: "MIL" casava com "mi(lhões)" — ordem da escala corrigida. Não renderizado no HyperFrames de verdade ainda.

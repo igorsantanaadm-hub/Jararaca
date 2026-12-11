@@ -95,15 +95,26 @@ function destacarValor(texto) {
 // ---- Reel 9:16 (v5.0): uma tela por trecho do roteiro, na mesma identidade.
 // A IA já escreve, por trecho, a FALA (para a voz) e a TELA (o texto grande).
 // Reel: o último bloco é o CTA. Com CTA fixo, a tela e a fala dele viram o CTA fixo ("Compartilhe.")
-function comCtaFixo(roteiro) {
+// v13.0 (10/12/2026): config reel_cartao_final: false = o Reel vertical termina na punchline, sem cartão de CTA
+function cartaoNoReel() {
+  try { return (require('js-yaml').load(fs.readFileSync(path.join(__dirname, '..', 'config.yml'), 'utf8')) || {}).reel_cartao_final !== false; }
+  catch (e) { return true; }
+}
+const ehBlocoCta = b => /\b(manda (pro|pra|para|no|na|pros|pras)\b|compartilh|salva (pra|para|esse|este|o post)|marca (um|o|a|aquele|quem)\b|segue o perfil|me segue)/i
+  .test(String(b.tela || '') + ' ' + String(b.fala || ''));
+// opcoes.cartao: true/false força; sem ela, vale o config (o vídeo longo do YouTube passa true)
+function comCtaFixo(roteiro, opcoes) {
   const { ctaFixo, ctaFalado } = require('./cta');
+  const cartao = opcoes && opcoes.cartao != null ? !!opcoes.cartao : cartaoNoReel();
+  if (!cartao && roteiro.length) {
+    const r = roteiro.filter(b => !ehBlocoCta(b)).map(b => Object.assign({}, b));
+    return r.length ? r : roteiro;
+  }
   if (!ctaFixo() || !roteiro.length) return roteiro;
   // Antes trocava o ÚLTIMO bloco pelo CTA fixo. Mas a IA costuma pôr o CTA dela no penúltimo e a punchline no
   // último: o robô apagava a punchline e mantinha o CTA da IA — dois CTAs seguidos e sem soco final (J261124-3).
   // Agora: tira todo bloco que já é CTA e acrescenta o CTA fixo no fim; a punchline fica.
-  const ehCta = b => /\b(manda (pro|pra|para|no|na|pros|pras)\b|compartilh|salva (pra|para|esse|este|o post)|marca (um|o|a|aquele|quem)\b|segue o perfil|me segue)/i
-    .test(String(b.tela || '') + ' ' + String(b.fala || ''));
-  const r = roteiro.filter(b => !ehCta(b)).map(b => Object.assign({}, b));
+  const r = roteiro.filter(b => !ehBlocoCta(b)).map(b => Object.assign({}, b));
   if (!r.length) return [{ fala: ctaFalado({}), tela: ctaFixo() }];
   r.push({ fala: ctaFalado({}), tela: ctaFixo() });
   return r;
@@ -123,7 +134,7 @@ function montarReel(pauta, foto) {
       passo: (i + 1) + ' / ' + trechos.length,
       html_tela: destacarValor(t.tela || ''),
       // no último trecho a chamada entra no lugar do texto de apoio
-      legenda_fala: i === trechos.length - 1 && !require('./cta').ctaFixo() ? (k.cta || '') : '',
+      legenda_fala: i === trechos.length - 1 && cartaoNoReel() && !require('./cta').ctaFixo() ? (k.cta || '') : '',
       tela_px: tamanho(String(t.tela || ''), [[16, 184], [24, 156], [34, 128], [48, 104], [9e9, 86]]) })
   }));
   return { paginas, trechos };
@@ -156,6 +167,58 @@ async function gerarStory(pauta, raiz) {
   return arquivo;
 }
 
+// ------------------------------------------------------------------ v13.3: capas e slides variados (Etapa 3)
+// A IA sugere o modelo (k.capa e o 'tipo' de cada slide); o código só aceita quando os campos estão preenchidos
+// e, no documento, quando há ato oficial na checagem. Na dúvida, volta para a capa com foto e o slide de fato.
+const CAPAS = ['foto', 'numero', 'documento'];
+function escolherCapa(pauta) {
+  const k = pauta.conteudo || {}, c = pauta.checagem || {};
+  const pedida = CAPAS.includes(k.capa) ? k.capa : 'foto';
+  const temAto = !!String(c.ato_oficial || '').trim() || (pauta.materias || []).some(m => m.oficial);
+  if (pedida === 'documento' && temAto && k.capa_doc_orgao && k.capa_doc_titulo && k.capa_doc_trecho) return 'documento';
+  if (pedida === 'numero' && extrairValor([k.capa_numero]) && k.capa_numero_apoio) return 'numero';
+  return 'foto';
+}
+const ROTULOS = { numero: 'O número', promessa: 'Prometeram × Fizeram', linha: 'Como chegou aqui', pra_voce: 'Na prática, pra você' };
+// o tipo que dá para desenhar com o que a IA preencheu (senão, slide de fato comum)
+function tipoDoSlide(s) {
+  const t = s && s.tipo;
+  if (t === 'numero' && extrairValor([s.destaque])) return 'numero';
+  if (t === 'promessa' && s.antes && s.depois) return 'promessa';
+  if (t === 'linha' && (s.etapas || []).filter(e => e && e.quando && e.o_que).length >= 2) return 'linha';
+  if (t === 'pra_voce' && s.destaque) return 'pra_voce';
+  return 'fato';
+}
+function mioloDoSlide(s, tipo) {
+  const big = (txt, px, cor) => '<div class="anton' + (cor ? ' amarelo' : '') + '" style="font-size:' + px + 'px; line-height:1.04; text-transform:uppercase">' + txt + '</div>';
+  const corpo = (txt, px, cor) => '<div style="font-size:' + px + 'px; line-height:1.35; font-weight:700; color:' + (cor || '#F2F2F2') + '">' + txt + '</div>';
+  const titulo = s.titulo ? '<div class="anton amarelo" style="font-size:56px; line-height:1.1; text-transform:uppercase; margin-bottom:40px">' + esc(s.titulo) + '</div>' : '';
+  if (tipo === 'numero') {
+    const v = extrairValor([s.destaque]);
+    return big(esc(v), v.length <= 5 ? 360 : v.length <= 9 ? 250 : v.length <= 14 ? 180 : 130, true)
+      + '<div style="margin-top:34px">' + corpo(esc(s.texto || s.titulo), tamanho(s.texto || s.titulo, [[90, 54], [160, 46], [9e9, 40]])) + '</div>';
+  }
+  if (tipo === 'promessa') {
+    const lado = (rot, txt, cor) => '<div style="border-left:10px solid ' + (cor ? '#FEC901' : '#555') + '; padding:10px 0 10px 40px; margin-bottom:44px">'
+      + big(rot, 44, cor).replace('font-size:44px', 'font-size:44px; color:' + (cor ? '#FEC901' : '#8F8F8F'))
+      + '<div style="margin-top:12px">' + corpo(esc(txt), tamanho(txt, [[80, 50], [140, 44], [9e9, 38]]), cor ? '' : '#BDBDBD') + '</div></div>';
+    return titulo + lado('Prometeram', s.antes) + lado('Fizeram', s.depois, true);
+  }
+  if (tipo === 'linha') {
+    const etapas = s.etapas.filter(e => e && e.quando && e.o_que).slice(0, 4);
+    return titulo + '<div style="position:relative; padding-left:70px"><div style="position:absolute; left:18px; top:20px; bottom:20px; width:6px; background:#FEC901"></div>'
+      + etapas.map((e, i) => '<div style="position:relative; margin:0 0 ' + (etapas.length > 3 ? 40 : 60) + 'px"><div style="position:absolute; left:-70px; top:8px; width:42px; height:42px; border-radius:50%; box-sizing:border-box; background:'
+        + (i === etapas.length - 1 ? '#FEC901' : '#0C0C0C') + '; border:6px solid #FEC901"></div>' + big(esc(e.quando), 48, true)
+        + corpo(esc(e.o_que), etapas.length > 3 ? 38 : 44) + '</div>').join('') + '</div>';
+  }
+  if (tipo === 'pra_voce') {
+    return '<div style="background:#1b1b1b; border:3px solid #FEC901; padding:56px 60px">' + corpo(esc(s.destaque), 40, '#BDBDBD')
+      + '<div style="margin-top:20px">' + big(esc(s.titulo), tamanho(s.titulo, [[40, 88], [70, 72], [9e9, 60]])) + '</div>'
+      + (s.texto ? '<div style="margin-top:28px">' + corpo(esc(s.texto), 38, '#BDBDBD') + '</div>' : '') + '</div>';
+  }
+  return null;
+}
+
 function montarArtes(pauta, varianteForcada, foto) {
   const k = pauta.conteudo || {}, c = pauta.checagem || {};
   const rodape = rodapeDe(pauta) + (foto && foto.credito ? ' · ' + foto.credito : '');
@@ -174,17 +237,56 @@ function montarArtes(pauta, varianteForcada, foto) {
     // o Instagram aceita 10 páginas: capa + fatos + princípio + CTA. Sobrando fato, cortam-se os do meio
     // e o último fica (é a punchline) — cortar o fim perderia justamente o princípio e o CTA.
     // sem o slide de CTA (botão 🧹 ou slide_cta: false no config), sobra uma página para mais um fato
-    const comCta = !semCtaArte(pauta);
-    const maxFatos = comCta ? MAX_FATOS : MAX_FATOS + 1;
+    // v13.1: o CTA vai numa faixa no último fato (cta_no_ultimo_slide: true) em vez de um slide só dele;
+    // o princípio só entra quando a pauta foi escolhida para isso (com_principio, decidido em gerarArte)
+    const ctaNaFaixa = ctaNoUltimoSlide() && !semCtaArte(pauta);
+    const comCta = !ctaNaFaixa && !semCtaArte(pauta);
+    const comPrincipio = pauta.com_principio !== false;
+    const extras = (comCta ? 1 : 0) + (comPrincipio ? 1 : 0);
+    const maxFatos = MAX_FATOS + 2 - extras;
     if (slides.length > maxFatos) slides = slides.slice(0, maxFatos - 1).concat(slides.slice(-1));
-    paginas.push({ nome: '01-capa', html: preencher('capa', { html_foto, tarja, frase_inicio: f.inicio, frase_fim: f.fim, rodape,
-      apoio: k.subtitulo || k.manchete || (pauta.pauta && pauta.pauta.noticia && pauta.pauta.noticia.titulo) || '',
-      frase_px: tamanho(gancho, [[40, 132], [70, 112], [110, 94], [9e9, 78]]) }) });
-    slides.forEach((s, i) => paginas.push({ nome: String(i + 2).padStart(2, '0') + '-fato', html: preencher('slide', {
-      num: 'Fato ' + (i + 1), titulo: s.titulo, texto: s.texto, rodape, pagina: (i + 2) + '/' + (slides.length + (comCta ? 3 : 2)) }) }));
-    const principio = (String(k.principio || '').split(/(?<=[.;])\s/)[0] || k.principio || '').trim().replace(/[;,]$/, '.');
-    paginas.push({ nome: String(slides.length + 2).padStart(2, '0') + '-principio', html: preencher('principio', { texto: principio }) });
-    if (comCta) paginas.push({ nome: String(slides.length + 3).padStart(2, '0') + '-cta', html: preencher('cta', { cta: require('./cta').ctaDe(k) || 'Manda pro amigo.', rodape }) });
+    const capa = escolherCapa(pauta);
+    const rodapeSemFoto = rodapeDe(pauta);   // capa sem foto: o crédito da foto não entra
+    if (capa === 'numero') {
+      const valor = extrairValor([k.capa_numero]);
+      paginas.push({ nome: '01-capa', capa, html: preencher('capa-numero', { tarja, valor, apoio: k.capa_numero_apoio, gancho, rodape: rodapeSemFoto,
+        valor_px: valor.length <= 4 ? 440 : valor.length <= 7 ? 330 : valor.length <= 12 ? 220 : 150,
+        apoio_px: tamanho(k.capa_numero_apoio, [[40, 76], [70, 62], [9e9, 52]]) }) });
+    } else if (capa === 'documento') {
+      paginas.push({ nome: '01-capa', capa, html: preencher('capa-documento', { tarja, orgao: k.capa_doc_orgao, doc_titulo: k.capa_doc_titulo, trecho: k.capa_doc_trecho,
+        frase_inicio: f.inicio, frase_fim: f.fim, rodape: rodapeSemFoto + ' · Documento redesenhado; texto destacado conforme as fontes',
+        doc_titulo_px: tamanho(k.capa_doc_titulo, [[40, 40], [70, 34], [9e9, 28]]), trecho_px: tamanho(k.capa_doc_trecho, [[90, 36], [150, 30], [9e9, 26]]),
+        frase_px: tamanho(gancho, [[40, 108], [70, 92], [110, 78], [9e9, 66]]) }) });
+    } else {
+      paginas.push({ nome: '01-capa', capa, html: preencher('capa', { html_foto, tarja, frase_inicio: f.inicio, frase_fim: f.fim, rodape,
+        apoio: k.subtitulo || k.manchete || (pauta.pauta && pauta.pauta.noticia && pauta.pauta.noticia.titulo) || '',
+        frase_px: tamanho(gancho, [[40, 132], [70, 112], [110, 94], [9e9, 78]]) }) });
+    }
+    const total = slides.length + 1 + extras;
+    const faixa = ctaNaFaixa ? faixaCta(require('./cta').ctaDe(k) || 'Manda pra quem precisa saber') : '';
+    let nFato = 0;
+    slides.forEach((s, i) => {
+      const ultimo = i === slides.length - 1;
+      const tipo = ultimo ? 'fato' : tipoDoSlide(s);   // o último é a punchline: sempre o slide simples
+      const comum = { rodape, pagina: (i + 2) + '/' + total, html_cta: ultimo ? faixa : '' };
+      if (tipo !== 'fato') {
+        paginas.push({ nome: String(i + 2).padStart(2, '0') + '-' + tipo, tipo, html: preencher('slide-livre', Object.assign({ num: ROTULOS[tipo], html_miolo: mioloDoSlide(s, tipo) }, comum)) });
+        return;
+      }
+      nFato++;
+      paginas.push({ nome: String(i + 2).padStart(2, '0') + '-fato', tipo: 'fato', html: preencher('slide', Object.assign({
+        num: ultimo && ctaNaFaixa ? 'Resumo' : 'Fato ' + nFato, titulo: s.titulo, texto: s.texto }, comum)) });
+    });
+    let n = slides.length + 2;
+    if (comPrincipio) {
+      // com citação literal do Manual, o princípio vira cartão de citação (autor e obra); sem ela, a frase do princípio
+      const q = k.citacao_tipo === 'literal' ? partirCitacao(k.citacaoExibida || k.citacao) : null;
+      const principio = (String(k.principio || '').split(/(?<=[.;])\s/)[0] || k.principio || '').trim().replace(/[;,]$/, '.');
+      paginas.push({ nome: String(n++).padStart(2, '0') + '-principio', html: q && q.autor
+        ? preencher('citacao', { texto: q.texto, autor: q.autor, obra: q.obra, frase_px: tamanho(q.texto, [[80, 88], [140, 72], [200, 60], [9e9, 50]]) })
+        : preencher('principio', { texto: principio }) });
+    }
+    if (comCta) paginas.push({ nome: String(n).padStart(2, '0') + '-cta', html: preencher('cta', { cta: require('./cta').ctaDe(k) || 'Manda pro amigo.', rodape }) });
     return { variante: 'carrossel', paginas };
   }
 
@@ -213,11 +315,36 @@ function montarArtes(pauta, varianteForcada, foto) {
   return { variante, paginas };
 }
 
+let configTeste = null;   // testes: fixam o config sem depender do config.yml
+const definirConfigTeste = c => { configTeste = c; };
+const lerConfig = () => { if (configTeste) return configTeste; try { return require('js-yaml').load(fs.readFileSync(path.join(__dirname, '..', 'config.yml'), 'utf8')) || {}; } catch (e) { return {}; } };
+// v13.1: CTA direcionado numa faixa amarela embaixo da punchline (último fato), em vez de um slide só para ele
+const ctaNoUltimoSlide = () => lerConfig().cta_no_ultimo_slide === true;
+const faixaCta = t => '<div style="background:#FEC901;color:#0C0C0C;margin:0 -80px 40px -80px;padding:40px 80px;font-family:Anton,sans-serif;'
+  + 'font-size:' + (String(t).length <= 26 ? 64 : String(t).length <= 38 ? 54 : 46) + 'px;line-height:1.1;text-transform:uppercase">' + esc(t) + ' &#8599;</div>';
+// v13.1: slide de princípio com moderação. Entra só quando o caso encaixa muito (principio_encaixe ≥ principio_nota_min)
+// e no máximo principio_por_semana vezes em 7 dias (contando as artes já geradas). Puro, testável: recebe as pautas.
+function decidirPrincipio(pauta, outras, agora = new Date(), cfg = lerConfig()) {
+  if (pauta.formato !== 'carrossel') return false;
+  const porSemana = cfg.principio_por_semana == null ? Infinity : Number(cfg.principio_por_semana);
+  const notaMin = cfg.principio_nota_min == null ? 0 : Number(cfg.principio_nota_min);
+  const nota = Number((pauta.conteudo || {}).principio_encaixe);
+  if (notaMin > 0 && !(nota >= notaMin)) return false;
+  const usados = (outras || []).filter(p => p && p.id !== pauta.id && p.status !== 'descartado' && p.arte
+    && Date.parse(p.arte.gerada || '') > agora.getTime() - 7 * 86400000
+    && (p.arte.arquivos || []).some(a => /-principio\.png$/i.test(a))).length;
+  return usados < porSemana;
+}
+function pautasDoDisco(raiz) {
+  const dir = path.join(raiz, 'pautas');
+  try { return fs.readdirSync(dir).filter(n => /^J\d{6}-\d+\.json$/.test(n)).map(n => { try { return JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8')); } catch (e) { return null; } }).filter(Boolean); }
+  catch (e) { return []; }
+}
+
 // mesma regra do cliques.js: a escolha da pauta vale; sem escolha, vale o config.yml (slide_cta: false)
 function semCtaArte(pauta) {
   if (pauta.sem_cta != null) return !!pauta.sem_cta;
-  try { return (require('js-yaml').load(fs.readFileSync(path.join(__dirname, '..', 'config.yml'), 'utf8')) || {}).slide_cta === false; }
-  catch (e) { return false; }
+  return lerConfig().slide_cta === false;
 }
 
 const CORTE = { x: 0, y: 0, width: 1080, height: 1350 };
@@ -278,14 +405,17 @@ async function renderizar(paginas, dirSaida) {
 // gera tudo de uma pauta: PNGs em pautas/<id>-arte/ (commitados pelo workflow)
 async function gerarArte(pauta, raiz, varianteForcada) {
   let foto = null;
-  if (!pauta.sem_foto) {
+  const semFotoNaCapa = pauta.formato === 'carrossel' && escolherCapa(pauta) !== 'foto';   // v13.3: capa de número/documento não usa foto
+  if (!pauta.sem_foto && !semFotoNaCapa) {
     // v12.6: agências públicas, Wikimedia, Openverse e Pixabay (ordem no config.yml), com conferência da IA
     try { foto = await require('./foto').buscarFotoDaPauta(pauta); } catch (e) { console.log('arte sem foto de fundo:', e.message); }
   }
+  // v13.1: decide uma vez por pauta (ajuste e nova foto mantêm a escolha)
+  if (pauta.formato === 'carrossel' && pauta.com_principio == null) pauta.com_principio = decidirPrincipio(pauta, pautasDoDisco(raiz));
   const { variante, paginas } = montarArtes(pauta, varianteForcada, foto);
   const dir = path.join(raiz, 'pautas', pauta.id + '-arte');
   const arquivos = await renderizar(paginas, dir);
   return { variante, arquivos, foto: foto ? { credito: foto.credito, url: foto.url, banco: foto.banco || '', licenca: foto.licenca || '', livre: foto.livre || '', conferida: !!foto.conferida } : null };
 }
 
-module.exports = { comCtaFixo, escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor, montarStory, capaDoPost, gerarStory, abrirChrome };
+module.exports = { lerConfig, escolherCapa, tipoDoSlide, CAPAS, comCtaFixo, cartaoNoReel, decidirPrincipio, definirConfigTeste, escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor, montarStory, capaDoPost, gerarStory, abrirChrome };

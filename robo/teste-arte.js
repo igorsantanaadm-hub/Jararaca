@@ -66,6 +66,7 @@ t('html: texto da pauta não vira tag (segurança)', () => {
   assert.ok(!html.includes('<script>alert'), 'html injetado sem escapar');
   assert.ok(html.includes('&lt;script&gt;'));
 });
+a.definirConfigTeste({ slide_cta: true });   // testes do carrossel antes da v13.1: slide de CTA à parte
 t('carrossel: capa + fatos + princípio + CTA, numerados', () => {
   const p = base({ formato: 'carrossel' });
   p.conteudo.slides = [
@@ -220,6 +221,7 @@ t('reel dinâmico: um corte por frase, corte curto emenda, número conta no form
   assert.strictEqual(c[0].legenda, 'A. B.');
   assert.ok(c[0].primeiro && !c[1].primeiro && c[2].final);
   assert.strictEqual(+(c[2].ini + c[2].dur).toFixed(2), 6.45 + 2.45, 'a duração soma voz + respiro de cada bloco');
+  assert.ok(!r2.linhaDoTempo(roteiro, vozes, false).some(x => x.final), 'sem cartão final (v13.0), nenhum corte é o cartão');
   const n = r2.numeroDaTela('R$ 6,2 MIL POR MÊS');
   assert.deepStrictEqual([n.prefixo, n.valor, n.casas], ['R$ ', 6.2, 1]);
   assert.strictEqual(r2.formatarContagem(n, { valor: n.valor, fracao: 0.5 }), 'R$ 3,1');
@@ -236,15 +238,107 @@ t('fundo em vídeo: termos da pauta mais a reserva, arquivo nítido e leve', () 
   assert.strictEqual(f.escolherArquivo([{ url: 'a', altura: 360 }, { url: 'b', altura: 2160 }, { url: 'c', altura: 1080 }]).url, 'c');
   assert.strictEqual(f.escolherArquivo([{ url: 'a', altura: 1080, bytes: 90 * 1048576 }]), null, 'arquivo de 90 MB fica de fora');
 });
+t('v13.1: CTA direcionado numa faixa no último fato; princípio só com encaixe alto e até 2 por semana', () => {
+  const cta = require('./cta'); cta.definir('Compartilhe'); cta.definirModo('direcionado');
+  a.definirConfigTeste({ cta_no_ultimo_slide: true, principio_por_semana: 2, principio_nota_min: 8 });
+  try {
+    assert.strictEqual(cta.ctaDirecionado('Manda pra quem tem LCI.'), 'Manda pra quem tem LCI');
+    assert.strictEqual(cta.ctaDirecionado('Manda pra quem tem 2 LCIs'), '', 'sem número');
+    assert.strictEqual(cta.ctaDirecionado('Manda pro amigo que paga imposto'), '', 'fora do molde');
+    assert.strictEqual(cta.ctaDe({ cta: 'Manda pro amigo que paga imposto' }), 'Compartilhe', 'fora do molde volta o fixo');
+    const p = base({ formato: 'carrossel', com_principio: false });
+    p.conteudo.slides = [1, 2, 3, 4].map(i => ({ titulo: 'Fato ' + i, texto: 'Texto ' + i, visual: 'x' }));
+    p.conteudo.cta = 'Manda pra quem tem LCI';
+    const pg = a.montarArtes(p).paginas;
+    assert.strictEqual(pg.length, 5, 'capa + 4 fatos, sem princípio e sem slide de CTA');
+    assert.ok(pg[4].html.includes('Manda pra quem tem LCI') && pg[4].html.includes('Resumo') && pg[4].html.includes('5/5'));
+    assert.ok(!pg[3].html.includes('Manda pra quem'), 'a faixa só no último');
+    assert.ok(pg.every(x => !/\{\{/.test(x.html)));
+    // princípio com citação literal vira cartão de citação
+    const q = base({ formato: 'carrossel', com_principio: true });
+    q.conteudo.slides = p.conteudo.slides; q.conteudo.citacao_tipo = 'literal';
+    q.conteudo.citacaoExibida = 'A única definição viável de monopólio é uma concessão de privilégios pelo governo. — Murray N. Rothbard, Governo e Mercado';
+    const pq = a.montarArtes(q).paginas;
+    assert.ok(/-principio$/.test(pq[5].nome) && pq[5].html.includes('Murray N. Rothbard') && pq[1].html.includes('2/6'));
+    // decisão do princípio
+    const agora = new Date('2026-12-10T12:00:00Z');
+    const car = n => ({ id: 'X', formato: 'carrossel', conteudo: { principio_encaixe: n } });
+    const usado = id => ({ id, status: 'publicado', arte: { gerada: '2026-12-08T12:00:00Z', arquivos: ['pautas/' + id + '-arte/06-principio.png'] } });
+    assert.ok(a.decidirPrincipio(car(9), [], agora));
+    assert.ok(!a.decidirPrincipio(car(7), [], agora), 'encaixe baixo');
+    assert.ok(!a.decidirPrincipio(car(9), [usado('A'), usado('B')], agora), 'já foram 2 na semana');
+    assert.ok(a.decidirPrincipio(car(9), [usado('A'), Object.assign(usado('B'), { status: 'descartado' })], agora));
+    assert.ok(!a.decidirPrincipio({ formato: 'imagem', conteudo: { principio_encaixe: 10 } }, [], agora));
+  } finally { cta.definir(null); cta.definirModo(null); a.definirConfigTeste({ slide_cta: true }); }
+});
+
+t('v13.3: fundo animado do Reel — barras com números da mesma unidade, números flutuando ou vídeo', () => {
+  const r3 = require('./reel3');
+  const bl = [{ tela: 'R$ 28,5 BI PRAS EMENDAS' }, { tela: 'CORTE: R$ 10,8 BI' }, { tela: 'QUEM PAGA?' }, { tela: '45% É IMPOSTO' }];
+  const p = r3.planoGrafico(bl);
+  assert.strictEqual(p.modo, 'barras');
+  assert.deepStrictEqual(p.itens.map(x => x.rotulo), ['R$ 28,5 BI', 'R$ 10,8 BI'], 'R$ com R$; o % fica fora das barras');
+  assert.ok(p.itens[0].valor > p.itens[1].valor);
+  assert.strictEqual(r3.valorComUnidade('R$ 500 MIL').valor, 500000);
+  assert.strictEqual(r3.valorComUnidade('3,5%').rotulo, '3,5%');
+  assert.strictEqual(r3.planoGrafico([{ tela: '3%' }, { tela: 'NADA' }]).modo, 'numeros', 'um número só: flutua');
+  assert.strictEqual(r3.planoGrafico([{ tela: 'R$ 10 BI' }, { tela: 'DE NOVO R$ 10 BI' }]).modo, 'numeros', 'mesmo valor repetido não vira gráfico');
+  assert.strictEqual(r3.escolherFundo([{ tela: 'SEM NÚMERO' }], 'auto'), null, 'auto sem número: vídeo');
+  assert.strictEqual(r3.escolherFundo([{ tela: 'SEM NÚMERO' }], 'grafico').modo, 'grade');
+  assert.strictEqual(r3.escolherFundo(bl, 'video'), null);
+  const blocos = bl.map((b, i) => Object.assign({ ini: i * 5, fim: i * 5 + 5, fala: 'a', segundos: 4.5, destaques: [] }, b));
+  const { html } = r3.montarComposicao({ total: 20, blocos, cortes: blocos.map((b, i) => ({ ini: b.ini, dur: 5, bloco: i })), palavras: [], fundos: [],
+    grafico: p, rodape: 'Fonte', tarja: 'Orçamento', gancho: '', fontesCss: '', logo: '', audio: '' });
+  assert.ok(html.includes('id="graf"') && html.includes('id="gb1"') && html.includes('R$ 10,8 BI') && !html.includes('<video'));
+  assert.ok(/tl\.fromTo\('#gb1', \{scaleY:0\}/.test(html), 'a 2ª barra cresce quando o bloco dela entra');
+});
+
+t('v13.3: 3 capas (foto, número, documento) e slides variados, sempre com volta segura para o padrão', () => {
+  a.definirConfigTeste({ cta_no_ultimo_slide: true });
+  try {
+    const p = base({ formato: 'carrossel', com_principio: false });
+    p.conteudo.slides = [
+      { tipo: 'numero', titulo: 'O imposto', texto: 'de IOF sobre LCI', destaque: '5%' },
+      { tipo: 'promessa', titulo: 'Discurso × decreto', texto: '', antes: 'Isento para quem poupa', depois: 'IOF de 5%' },
+      { tipo: 'linha', titulo: 'Em 2 passos', texto: '', etapas: [{ quando: 'Antes', o_que: 'Isento' }, { quando: 'Agora', o_que: 'IOF' }] },
+      { tipo: 'pra_voce', titulo: 'Parte vai pro governo', texto: '', destaque: 'Você tem LCI?' },
+      { tipo: 'numero', titulo: 'Sem número', texto: 'IA esqueceu o destaque' },
+      { tipo: 'numero', titulo: 'Punchline', texto: 'fim', destaque: '5%' }];
+    const pg = a.montarArtes(p).paginas;
+    assert.deepStrictEqual(pg.map(x => x.nome), ['01-capa', '02-numero', '03-promessa', '04-linha', '05-pra_voce', '06-fato', '07-fato']);
+    assert.ok(pg[1].html.includes('O número') && pg[2].html.includes('Prometeram') && pg[3].html.includes('Como chegou aqui') && pg[4].html.includes('Você tem LCI?'));
+    assert.ok(pg[5].html.includes('Fato 1') && pg[6].html.includes('Resumo'), 'sem destaque vira fato; o último é sempre a punchline simples');
+    assert.ok(pg.every(x => !/\{\{/.test(x.html)));
+    assert.strictEqual(a.tipoDoSlide({ tipo: 'linha', etapas: [{ quando: 'x', o_que: 'y' }] }), 'fato', 'linha do tempo pede 2 etapas');
+    assert.strictEqual(a.tipoDoSlide({ tipo: 'promessa', antes: 'x' }), 'fato');
+    // capas
+    const k = { capa: 'numero', capa_numero: 'R$ 4,9 bi', capa_numero_apoio: 'para o fundo eleitoral' };
+    const comCapa = (conteudo, checagem, materias) => Object.assign(base({ formato: 'carrossel' }), { conteudo, checagem: checagem || {}, materias: materias || [] });
+    assert.strictEqual(a.escolherCapa(comCapa(k)), 'numero');
+    assert.strictEqual(a.escolherCapa(comCapa(Object.assign({}, k, { capa_numero: 'muito' }))), 'foto', 'sem valor: foto');
+    const doc = { capa: 'documento', capa_doc_orgao: 'Senado', capa_doc_titulo: 'PL 2.720/2023', capa_doc_trecho: 'Pena de 2 a 4 anos' };
+    assert.strictEqual(a.escolherCapa(comCapa(doc)), 'foto', 'documento sem ato oficial na checagem: foto');
+    assert.strictEqual(a.escolherCapa(comCapa(doc, { ato_oficial: 'projeto de lei PL 2.720/2023' })), 'documento');
+    assert.strictEqual(a.escolherCapa(comCapa(doc, {}, [{ oficial: true }])), 'documento');
+    assert.strictEqual(a.escolherCapa(comCapa({ capa: 'qualquer' })), 'foto');
+    const q = comCapa(Object.assign({ gancho: 'Poupou? O Estado leva', slides: p.conteudo.slides }, doc), { ato_oficial: 'PL' });
+    const capaDoc = a.montarArtes(q, null, { dataUri: 'data:image/png;base64,AA', credito: 'Foto: Fulano' }).paginas[0];
+    assert.ok(capaDoc.capa === 'documento' && capaDoc.html.includes('Pena de 2 a 4 anos') && capaDoc.html.includes('Documento redesenhado'));
+    assert.ok(!capaDoc.html.includes('Foto: Fulano'), 'capa sem foto não leva crédito de foto');
+  } finally { a.definirConfigTeste({ slide_cta: true }); }
+});
 t('CTA fixo: legenda, slide final e fim do Reel viram "Compartilhe"', () => {
   const cta = require('./cta'); cta.definir('Compartilhe');
   try {
     const { legendaFinal } = require('./diario');
     assert.strictEqual(legendaFinal({ legenda: 'Texto.', cta: 'Manda no grupo da família que odeia imposto.' }), 'Texto.\n\nCompartilhe');
-    const r = a.comCtaFixo([{ fala: 'A.', tela: 'X' }, { fala: 'Manda no grupo da família.', tela: 'COMPARTILHE AGORA' }]);
+    const r = a.comCtaFixo([{ fala: 'A.', tela: 'X' }, { fala: 'Manda no grupo da família.', tela: 'COMPARTILHE AGORA' }], { cartao: true });
     assert.deepStrictEqual(r[1], { fala: 'Compartilhe.', tela: 'Compartilhe' });
     // CTA da IA no penúltimo e punchline no último (J261124-3): a punchline fica, o CTA da IA sai
-    const r2 = a.comCtaFixo([{ fala: 'Fato.', tela: '3%' }, { fala: 'Manda pro amigo que paga imposto.', tela: 'MANDA PRO AMIGO' }, { fala: 'Quem paga é você.', tela: 'VOCÊ PAGA' }]);
+    const r2 = a.comCtaFixo([{ fala: 'Fato.', tela: '3%' }, { fala: 'Manda pro amigo que paga imposto.', tela: 'MANDA PRO AMIGO' }, { fala: 'Quem paga é você.', tela: 'VOCÊ PAGA' }], { cartao: true });
+    // v13.0: sem cartão final, o CTA da IA sai e o Reel termina na punchline
+    const r3 = a.comCtaFixo([{ fala: 'Fato.', tela: '3%' }, { fala: 'Manda pro amigo que paga imposto.', tela: 'MANDA PRO AMIGO' }, { fala: 'Quem paga é você.', tela: 'VOCÊ PAGA' }], { cartao: false });
+    assert.deepStrictEqual(r3.map(b => b.tela), ['3%', 'VOCÊ PAGA']);
     assert.deepStrictEqual(r2.map(b => b.tela), ['3%', 'VOCÊ PAGA', 'Compartilhe']);
     const p = base({ formato: 'carrossel' });
     p.conteudo.slides = [1, 2, 3, 4].map(i => ({ titulo: 'Fato ' + i, texto: 'T', visual: 'x' }));
@@ -379,7 +473,7 @@ tf('fotos: lugares e instituições da pauta viram a busca dos bancos livres', (
   assert.deepStrictEqual(ft.lugaresDaPauta(semLugar), []);
   assert.deepStrictEqual(ft.buscasDoBanco('openverse', semLugar), [ft.escolherTermoFoto(semLugar)[0]], 'sem lugar: o 1º termo do tema');
   assert.deepStrictEqual(ft.ordemBancos({ fotos_bancos: ['Pixabay', 'xx', 'wikimedia'] }), ['pixabay', 'wikimedia']);
-  assert.deepStrictEqual(ft.ordemBancos({}), ['agencias', 'wikimedia', 'openverse', 'pixabay']);
+  assert.deepStrictEqual(ft.ordemBancos({}), ['agencias', 'oficiais', 'wikimedia', 'openverse', 'pixabay']);
 });
 tf('fotos: licença — NC e ND nunca; BY-SA só se estiver na lista do config', () => {
   assert.strictEqual(ft.classeLicenca('cc-by-sa-4.0'), 'by-sa');
@@ -454,6 +548,13 @@ tf('fotos: crédito na legenda só quando a licença pede e se couber no Instagr
 });
 
 // a busca inteira com bancos, download e IA de mentira (sem internet)
+t('fotos (v13.1): banco "oficiais" só aceita autor de conta oficial, sem ligar para acento e caixa', () => {
+  const ft = require('./foto');
+  assert.ok(ft.BANCOS.oficiais && ft.ordemBancos({}).indexOf('oficiais') === 1);
+  assert.ok(ft.ehOficial('Agencia Senado') && ft.ehOficial('SENADO FEDERAL / Flickr') && ft.ehOficial('Palácio do Planalto'));
+  assert.ok(!ft.ehOficial('João Fotógrafo') && !ft.ehOficial('') && !ft.ehOficial('Ministro X', ['STF']));
+  assert.deepStrictEqual(ft.buscasDoBanco('oficiais', base({ pauta: { titulo_curto: 'STF solta condenados' }, conteudo: { gancho: 'x' } })), ft.buscasDoBanco('wikimedia', base({ pauta: { titulo_curto: 'STF solta condenados' }, conteudo: { gancho: 'x' } })));
+});
 (async () => {
   const assert2 = require('assert');
   const jpg = Buffer.from([0xff, 0xd8, 0xff, 0x00]);

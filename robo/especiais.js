@@ -5,7 +5,9 @@
 //   · terça 20h    → "Quanto custa?"   (publicar na quarta)
 //   · quinta 20h   → "O Bote da Semana" (publicar na sexta)
 //   · sábado 20h   → vídeo longo do YouTube, horizontal, 5–10 min com capítulos (publicar no domingo, só no YouTube)
-// NÃO há pesquisa nova: o roteiro usa só os FATOS JÁ CHECADOS das pautas da semana que você aprovou ou publicou,
+//   · segunda 20h  → "Na conta de quem?" (publicar na terça, 19h) — v13.2, COM pesquisa nova
+//   · sexta 20h    → "Aconteceu nesse dia" ou, sem data boa, "Mito × Fato" (publicar no sábado, 19h) — v13.2, COM pesquisa nova
+// Nos quatro primeiros NÃO há pesquisa nova: o roteiro usa só os FATOS JÁ CHECADOS das pautas da semana que você aprovou ou publicou,
 // com as mesmas fontes. As travas de sempre conferem números, citações e palavras proibidas.
 const fs = require('fs');
 const path = require('path');
@@ -50,10 +52,62 @@ const TIPOS = {
       + 'abaixo, NA ORDEM dada. 1º bloco: o gancho da semana (o que une os temas, ex.: quem pagou a conta). Depois, 1 ou 2 blocos por '
       + 'tema, cada um abrindo com o fato ou número mais forte na tela. Penúltimo bloco: uma frase que costure a semana com o '
       + 'princípio liberal (sem jargão), que é o último bloco. NÃO escreva bloco de CTA (o robô acrescenta o cartão final). Use fonte_id = o ID do 1º tema.'
+  },
+  // v13.2 (pedido do dono, 10/12): temas fixos além da notícia do dia. Estes PESQUISAM (busca + checagem completas,
+  // como a pauta do dia): o assunto não sai das pautas da semana. Se a checagem barrar, nada vai ao ar.
+  na_conta: {
+    nome: 'Na conta de quem?', emoji: '🧾', publicar: 'terça, 19h', pesquisa: true, duracao: [15, 30],
+    instrucao: 'ESPECIAL "NA CONTA DE QUEM?" — quanto do preço de UM produto do dia a dia é imposto. 3 a 5 blocos, 40 a 70 palavras de fala. '
+      + '(1) tela = a fatia de imposto em algarismos, exatamente como nos fatos (ex.: "45% É IMPOSTO"), fala = o produto e a fatia; '
+      + '(2) o que isso significa em reais ou no dia a dia, SÓ com números dos fatos; (3) quais tributos compõem a conta, se estiverem nos fatos; '
+      + '(4) punchline: quem paga a conta é você, com a ironia de sempre. Diga de quem é o cálculo (ex.: "segundo o IBPT"). '
+      + 'Se os fatos trouxerem números diferentes, use o da fonte mais citada e atribua. NÃO escreva bloco de CTA.'
+  },
+  aconteceu: {
+    nome: 'Aconteceu nesse dia', emoji: '📅', publicar: 'sábado, 19h', pesquisa: true, duracao: [15, 30],
+    instrucao: 'ESPECIAL "ACONTECEU NESSE DIA" — um fato da história política ou econômica do Brasil que aconteceu NESTE DIA do calendário, '
+      + 'contado em 3 a 5 blocos, 40 a 70 palavras de fala. (1) tela = "DD/MM/AAAA" ou o ano e o fato em poucas palavras, fala = "Neste dia, em [ano], …"; '
+      + '(2) e (3) o que aconteceu e o que custou ou mudou para o cidadão, só com os fatos; (4) punchline: a ligação com hoje ou a lição liberal, '
+      + 'sem jargão. Tom: irônico com o poder, didático com o leitor. NÃO escreva bloco de CTA.'
+  },
+  mito: {
+    nome: 'Mito × Fato', emoji: '🧐', publicar: 'sábado, 19h', pesquisa: true, duracao: [15, 30], interno: true,
+    instrucao: 'ESPECIAL "MITO × FATO" — desmonte UMA crença comum sobre economia ou Estado. 3 a 5 blocos, 40 a 70 palavras de fala. '
+      + '(1) tela = "MITO:" + a crença em até 6 palavras, fala = a crença como as pessoas dizem; (2) tela = "FATO:" + o dado que derruba, '
+      + 'fala = o dado com a fonte; (3) o que isso significa no bolso; (4) punchline. Só números dos fatos. NÃO escreva bloco de CTA.'
   }
 };
 // dia da semana (Brasília) em que cada especial é preparado: domingo=0 … sábado=6
-const DIA_PREPARO = { 0: 'explica', 2: 'quanto_custa', 4: 'bote', 6: 'youtube' };
+// v13.2: segunda prepara o "Na conta de quem?" (terça) e sexta o "Aconteceu nesse dia" (sábado)
+const DIA_PREPARO = { 0: 'explica', 1: 'na_conta', 2: 'quanto_custa', 4: 'bote', 5: 'aconteceu', 6: 'youtube' };
+
+// produtos do "Na conta de quem?", em rodízio (o primeiro que não saiu nas últimas 10 semanas)
+const ITENS_CONTA = [
+  { item: 'gasolina', busca: 'quanto do preço da gasolina é imposto ICMS PIS Cofins Cide' },
+  { item: 'conta de luz', busca: 'quanto da conta de luz é imposto e encargos tributos' },
+  { item: 'cesta básica', busca: 'carga tributária cesta básica percentual de impostos no preço' },
+  { item: 'celular', busca: 'quanto do preço do celular smartphone é imposto no Brasil' },
+  { item: 'remédio', busca: 'carga tributária medicamentos percentual de impostos no preço remédio' },
+  { item: 'carro novo', busca: 'quanto do preço do carro novo é imposto IPI ICMS' },
+  { item: 'cerveja', busca: 'carga tributária cerveja percentual de imposto no preço' },
+  { item: 'conta de internet', busca: 'impostos na conta de internet e telefone percentual ICMS telecomunicações' },
+  { item: 'roupa', busca: 'quanto do preço da roupa é imposto carga tributária vestuário' },
+  { item: 'passagem aérea', busca: 'impostos e taxas na passagem aérea percentual do preço' },
+  { item: 'gás de cozinha', busca: 'quanto do preço do botijão de gás é imposto GLP' },
+  { item: 'café', busca: 'carga tributária café percentual de impostos no preço' }
+];
+function escolherItem(pautas, agora = Date.now()) {
+  const usados = pautas.filter(p => p.especial === 'na_conta' && p.status !== 'descartado' && criada(p) > agora - 70 * DIA_MS).map(p => p.tema_especial);
+  return ITENS_CONTA.find(i => !usados.includes(i.item))
+    || ITENS_CONTA.slice().sort((a, b) => ultimaVez(pautas, a.item) - ultimaVez(pautas, b.item))[0];
+}
+const ultimaVez = (pautas, item) => Math.max(0, ...pautas.filter(p => p.tema_especial === item).map(criada));
+// dia e mês (Brasília) em que o especial vai ao ar: o dia seguinte ao preparo
+function diaDaPublicacao(agora = new Date()) {
+  const [a, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(agora).split('-').map(Number);
+  const amanha = new Date(Date.UTC(a, m - 1, d + 1, 12));
+  return { dia: amanha.getUTCDate(), mes: amanha.getUTCMonth() + 1, texto: String(amanha.getUTCDate()).padStart(2, '0') + '/' + String(amanha.getUTCMonth() + 1).padStart(2, '0') };
+}
 
 const lerJson = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return null; } };
 function todasPautas() {
@@ -103,12 +157,71 @@ function juntarChecagens(fontes) {
     nao_da_para_afirmar: fontes.map(p => (p.checagem || {}).nao_da_para_afirmar).filter(Boolean).join(' | '), falta: '', veredito: 'PASSA', ajustes: [] };
 }
 
+// v13.2: os temas a tentar num especial com pesquisa, na ordem (o 1º que passar na checagem vira o especial)
+async function temasPesquisados(tipo, pautas, d, agora = new Date()) {
+  if (tipo === 'na_conta') {
+    const i = escolherItem(pautas, agora.getTime());
+    return [{ tipo, tema: i.item, titulo_curto: 'Na conta de quem? ' + i.item, titulo: 'Quanto do preço de ' + i.item + ' é imposto', busca: i.busca }];
+  }
+  // aconteceu: a IA sugere fatos DESTE dia do calendário; a busca + checagem confirmam (ou barram). Sem data boa: Mito × Fato.
+  const data = diaDaPublicacao(agora);
+  const recentes = pautas.filter(p => ['aconteceu', 'mito'].includes(p.especial) && criada(p) > agora.getTime() - 365 * DIA_MS).map(p => p.tema_especial).filter(Boolean);
+  const schema = { type: 'OBJECT', properties: {
+    fatos: { type: 'ARRAY', items: { type: 'OBJECT', properties: { ano: { type: 'INTEGER' }, titulo: { type: 'STRING' }, busca: { type: 'STRING' } }, required: ['ano', 'titulo', 'busca'] } },
+    mitos: { type: 'ARRAY', items: { type: 'OBJECT', properties: { mito: { type: 'STRING' }, busca: { type: 'STRING' } }, required: ['mito', 'busca'] } }
+  }, required: ['fatos', 'mitos'] };
+  const r = await d.gemini('Você sugere pautas para o Jararaca, perfil pró-liberdade econômica. Responda só com o JSON pedido.',
+    'DIA DO CALENDÁRIO: ' + data.texto + '\n\n1) "fatos": até 3 acontecimentos da história política ou econômica do BRASIL ocorridos EXATAMENTE em ' + data.texto
+    + ' (qualquer ano), de preferência ligados a impostos, inflação, planos econômicos, estatais, gasto público, liberdade de expressão ou poder do Estado. '
+    + 'Só sugira se tiver certeza do dia e do mês; na dúvida, deixe a lista vazia. "titulo": o fato numa frase; "busca": consulta para achar matérias sobre ele.\n'
+    + '2) "mitos": 2 crenças comuns sobre economia ou Estado no Brasil que dados públicos derrubam (ex.: "rico não paga imposto no Brasil"), com "busca" para achar os dados.'
+    + (recentes.length ? '\n\nJÁ USADOS no último ano (não repita): ' + recentes.join('; ') : ''), schema, 0.5, 'Especial (temas)');
+  const fatos = (r.fatos || []).filter(f => f.titulo && !recentes.includes(f.titulo)).slice(0, 3)
+    .map(f => ({ tipo: 'aconteceu', tema: f.titulo, titulo_curto: 'Aconteceu nesse dia: ' + f.titulo, titulo: f.titulo + ' (' + data.texto + '/' + f.ano + ')', busca: f.busca || f.titulo,
+      instrucao: 'O FATO É DE ' + data.texto + '/' + f.ano + '. Se os FATOS CHECADOS mostrarem outra data, não diga "neste dia": conte como "em ' + f.ano + '".' }));
+  const mitos = (r.mitos || []).filter(m => m.mito && !recentes.includes(m.mito)).slice(0, 2)
+    .map(m => ({ tipo: 'mito', tema: m.mito, titulo_curto: 'Mito × Fato: ' + m.mito, titulo: m.mito, busca: m.busca || m.mito }));
+  return fatos.concat(mitos);
+}
+
+async function prepararPesquisado(tipo, opcoes, d, pautas) {
+  const t = TIPOS[tipo];
+  const temas = await temasPesquisados(tipo, pautas, d);
+  const prefixo = 'J' + new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: '2-digit', month: '2-digit', day: '2-digit' }).format(new Date()).replace(/-/g, '');
+  const barrados = [];
+  for (const tm of temas) {
+    const tt = TIPOS[tm.tipo];
+    const p = { formato: 'reel_narrado', duracao: tt.duracao, titulo_curto: tm.titulo_curto, tema_manual: '', nota: 10, busca: tm.busca,
+      dias_busca: 0,   // sem limite de data: história e estudos de carga tributária não são notícia desta semana
+      instrucao_especial: tt.instrucao + (tm.instrucao ? '\n' + tm.instrucao : ''),
+      noticia: { titulo: tm.titulo, link: 'especial ' + tt.nome, veiculo: tt.nome, data: Date.now(), chave: d.chave(tm.titulo), assunto: tm.titulo_curto,
+        encomenda: true } };   // números do título não valem como "checados": só os dos fatos
+    const id = prefixo + '-' + d.proximoNumero(fs.existsSync(DIR) ? fs.readdirSync(DIR) : [], prefixo);
+    log(tt.nome + ': tentando "' + tm.tema + '"');
+    let r;
+    try { r = await d.produzir(p, '(especial)', id); } catch (e) { r = { ok: false, erro: true, motivo: e.message }; }
+    if (!r.ok) { barrados.push('• ' + tm.titulo + ' — ' + String(r.motivo || '?').slice(0, 200)); log('  barrado: ' + r.motivo); continue; }
+    const cab = tt.emoji + ' ' + tt.nome.toUpperCase() + ' · especial para publicar ' + t.publicar + (tm.tipo !== tipo ? ' (no lugar do ' + t.nome + ': nenhum fato do dia passou na checagem)' : '') + '\n\n';
+    const ids = await d.telegram(cab + r.msg, d.botoesPauta(id), cab + r.cartao);
+    d.salvarPauta(id, p, r, ids, { especial: tm.tipo, tema_especial: tm.tema, fontes_pautas: [] });
+    const arq = path.join(DIR, id + '.json');
+    const salva = lerJson(arq);
+    if (salva) { salva.pauta.duracao = tt.duracao; fs.writeFileSync(arq, JSON.stringify(salva, null, 2) + '\n'); }
+    log(tt.nome + ': ' + id + ' enviado (' + tm.tema + ')');
+    return id;
+  }
+  await d.telegram(t.emoji + ' ' + t.nome + ': não preparei desta vez — nenhum tema passou na checagem.' + (barrados.length ? '\n' + barrados.join('\n') : ''));
+  return null;
+}
+
 async function prepararEspecial(tipo, opcoes = {}) {
   const d = require('./diario');
   const t = TIPOS[tipo];
   if (!t) throw new Error('especial desconhecido: ' + tipo);
   const pautas = todasPautas();
-  if (!opcoes.forcar && jaFeito(pautas, tipo)) { log(t.nome + ': já preparado nas últimas 20 h — nada a fazer'); return null; }
+  const feito = tipo === 'aconteceu' ? jaFeito(pautas, 'aconteceu') || jaFeito(pautas, 'mito') : jaFeito(pautas, tipo);
+  if (!opcoes.forcar && feito) { log(t.nome + ': já preparado nas últimas 20 h — nada a fazer'); return null; }
+  if (t.pesquisa) return prepararPesquisado(tipo, opcoes, d, pautas);
   const candidatas = escolherPautas(pautas, tipo);
   if (candidatas.length < (t.temas > 1 ? 2 : 1)) {
     await d.telegram(t.emoji + ' ' + t.nome + ': não preparei desta vez — a semana não tem pautas aprovadas ou publicadas suficientes'
@@ -184,4 +297,4 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { TIPOS, DIA_PREPARO, escolherPautas, jaFeito, juntarChecagens, tipoDeHoje, prepararEspecial };
+module.exports = { TIPOS, DIA_PREPARO, ITENS_CONTA, escolherItem, diaDaPublicacao, temasPesquisados, escolherPautas, jaFeito, juntarChecagens, tipoDeHoje, prepararEspecial };

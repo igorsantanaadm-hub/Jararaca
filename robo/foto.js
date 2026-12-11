@@ -87,6 +87,8 @@ function escolherTermoFoto(pauta) {
 //               autorizada mediante citação") ou Agência Câmara ("desde que contenha a assinatura"). Só foto com crédito
 //               da própria agência; Reuters, AFP, AP, Getty, EFE, "Divulgação", "Reprodução" etc. NÃO podem ser reproduzidas.
 //   wikimedia = Wikimedia Commons (sem chave), só as licenças de fotos_licencas, crédito com autor e licença
+//   oficiais  = v13.1: Openverse só no Flickr e só das contas oficiais (fotos_oficiais: Agência Senado, Câmara, STF, Planalto,
+//               Agência Brasil…). A API do Flickr exige conta paga desde 2026; o Openverse traz as fotos de licença livre delas.
 //   openverse = Openverse (sem chave), mesmo filtro de licença
 //   pixabay   = Pixabay (chave PIXABAY_API_KEY), licença própria (crédito não obrigatório; o robô põe mesmo assim)
 // Regra do Jararaca (canal crítico): LUGARES e INSTITUIÇÕES (fachada do STF, plenário, Esplanada, Planalto, estatais)
@@ -96,7 +98,8 @@ function escolherTermoFoto(pauta) {
 const UA = { 'user-agent': 'robo-noticias/1.0 (+https://github.com)' };
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 const configFoto = () => { try { return require('js-yaml').load(require('fs').readFileSync(require('path').join(__dirname, '..', 'config.yml'), 'utf8')) || {}; } catch (e) { return {}; } };
-const BANCOS_PADRAO = ['agencias', 'wikimedia', 'openverse', 'pixabay'];
+const BANCOS_PADRAO = ['agencias', 'oficiais', 'wikimedia', 'openverse', 'pixabay'];
+const OFICIAIS_PADRAO = ['Agência Senado', 'Senado Federal', 'Câmara dos Deputados', 'Agência Câmara', 'STF', 'Supremo Tribunal Federal', 'Palácio do Planalto', 'Agência Brasil', 'Ministério'];
 const LICENCAS_PADRAO = ['cc0', 'pdm', 'by', 'by-sa'];
 
 // ---- lugares e instituições: a pauta fala de X → busca a foto do prédio/plenário de X (em português, para os bancos livres)
@@ -259,6 +262,18 @@ async function bancoOpenverse(termo, _p, cfg) {
       credito: creditoLicenca('Openverse', x.creator || x.source, nomeLicenca(x.license, x.license_version)),
       meta: (x.title || '') + ' ' + (x.tags || []).map(t => t.name).join(' ') }));
 }
+// v13.1: autor é conta oficial? Compara sem acento e sem caixa (puro, testável)
+const semAcento = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const ehOficial = (autor, lista) => { const a = semAcento(autor); return !!a && (lista || OFICIAIS_PADRAO).some(o => a.includes(semAcento(o))); };
+async function bancoOficiais(termo, _p, cfg) {
+  const lic = licencasPermitidas(cfg);
+  const lista = Array.isArray((cfg || {}).fotos_oficiais) && cfg.fotos_oficiais.length ? cfg.fotos_oficiais : OFICIAIS_PADRAO;
+  const j = await getJson('https://api.openverse.org/v1/images/?q=' + encodeURIComponent(termo) + '&source=flickr&license=' + lic.join(',') + '&mature=false&page_size=20');
+  return (j.results || []).filter(x => x.url && ehOficial(x.creator, lista) && licencaLivre(x.license, lic) && (!x.width || Math.max(x.width, x.height || 0) >= 900))
+    .map(x => ({ id: 'oficiais:' + x.id, banco: 'oficiais', url: x.url, licenca: nomeLicenca(x.license, x.license_version), livre: classeLicenca(x.license),
+      credito: creditoLicenca('Flickr', x.creator, nomeLicenca(x.license, x.license_version)),
+      meta: (x.title || '') + ' ' + (x.tags || []).map(t => t.name).join(' ') }));
+}
 // sem filtro de orientação (com "vertical" quase nada voltava; a arte recorta)
 async function bancoPixabay(termo) {
   require('./cotas').contar('pixabay', 1, require('./cotas').apelido('pixabay', process.env.PIXABAY_API_KEY));   // vigia de riscos (10/12)
@@ -266,7 +281,7 @@ async function bancoPixabay(termo) {
   return (j.hits || []).filter(h => fotoServe(h.tags, termo)).map(h => ({ id: 'pixabay:' + h.id, banco: 'pixabay', url: h.largeImageURL || h.webformatURL,
     licenca: 'Pixabay', credito: creditoDe('Pixabay', h.user), meta: h.tags || '', pagina: h.pageURL || '' }));
 }
-const BANCOS = { agencias: bancoAgencias, wikimedia: bancoWikimedia, openverse: bancoOpenverse, pixabay: bancoPixabay };
+const BANCOS = { agencias: bancoAgencias, oficiais: bancoOficiais, wikimedia: bancoWikimedia, openverse: bancoOpenverse, pixabay: bancoPixabay };
 const bancoDisponivel = nome => !!BANCOS[nome] && (nome !== 'pixabay' || !!process.env.PIXABAY_API_KEY);
 const ordemBancos = cfg => { const o = ((cfg || {}).fotos_bancos || BANCOS_PADRAO).map(x => String(x).toLowerCase().trim()).filter(x => BANCOS[x]); return o.length ? o : BANCOS_PADRAO; };
 
@@ -389,4 +404,4 @@ function legendaComCredito(legenda, foto, limite = 2200) {
 
 module.exports = { escolherTermoFoto, buscarFotoDaPauta, fotoServe, creditoDe, creditoLicenca, TERMOS, VETO, LUGARES, lugaresDaPauta,
   classeLicenca, licencaLivre, nomeLicenca, fotoDaMateria, agenciaDe, fontesDaPauta, pessoaPermitida, regraPessoas, buscasDoBanco,
-  pedidoConferencia, lerVeredito, mimeDaImagem, legendaComCredito, ordemBancos, BANCOS };
+  pedidoConferencia, lerVeredito, mimeDaImagem, legendaComCredito, ordemBancos, BANCOS, ehOficial };

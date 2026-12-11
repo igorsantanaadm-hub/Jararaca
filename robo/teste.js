@@ -45,7 +45,7 @@ const c0 = { afirmacoes: [{ texto: 'Prefeito autorizou show por R$ 320 mil', sta
 const base = () => ({ linha: 'libertário', gancho: 'Corte de gastos? Só pra você.', legenda: 'O show saiu caro. Segundo o g1, custou R$ 320 mil.\n\nOs dois lados fazem igual.', cta: 'Manda pro amigo que paga imposto.',
   story: 'Você pagaria esse show?', enquete: ['Pagaria', 'Jamais'], citacao_tipo: 'nenhuma', citacao: '', incoerencia_tipo: 'não se aplica' });
 const reel = { formato: 'reel_narrado', titulo_curto: 'x', tema_manual: 'Tributação', noticia: { titulo: 'Prefeito autoriza show por R$ 320 mil' } };
-const fala = 'O prefeito mandou cortar gastos e na mesma semana autorizou o show pago com o seu imposto enquanto falta remédio no posto e a fila só cresce na cidade inteira sem previsão de melhora para ninguém. E quem paga essa conta é você, que trabalha, paga imposto e ainda ouve que não tem dinheiro para o básico.';
+const fala = 'O prefeito mandou cortar gastos e na mesma semana autorizou o show pago com o seu imposto enquanto falta remédio no posto. E quem paga essa conta é você, que trabalha, paga imposto e ainda ouve que não tem dinheiro para o básico.';
 t('números: "R$ 320 mil" na tela e número por extenso na FALA não geram alerta', () => {
   const k = Object.assign(base(), { roteiro: [{ tempo: '0-5', fala: 'Trezentos e vinte mil reais num show.', tela: 'R$ 320 MIL', visual: '' }, { tempo: '5-25', fala, tela: 'CORTE PRA QUEM?', visual: '' }] });
   assert.deepStrictEqual(r.travas(reel, k, c0).alertas, []);
@@ -55,7 +55,7 @@ t('números: algarismo na fala, extenso na tela e número inventado geram alerta
   const a = r.travas(reel, k, c0).alertas.join(' | ');
   assert.ok(/fala com algarismo/.test(a)); assert.ok(/por extenso no texto escrito/.test(a)); assert.ok(/não está nos fatos checados: 500/.test(a));
 });
-t('formatos: Reel até 60s; carrossel de 5 a 10 slides', () => {
+t('formatos: Reel de 15 a 25 s (v13.0); carrossel de 5 a 10 slides', () => {
   const longo = Array.from({ length: 4 }, (_, i) => ({ tempo: '', fala: fala, tela: 'TELA ' + (i + 1), visual: '' }));
   assert.ok(/duração estimada/.test(r.travas(reel, Object.assign(base(), { roteiro: longo }), c0).alertas.join()));
   const car = Object.assign({}, reel, { formato: 'carrossel' });
@@ -292,4 +292,36 @@ t('métricas diárias: seguidores 1 vez por dia (data de Brasília) e canal do Y
     } finally { Object.assign(q.CONFIG, antes); fs.rmSync(pasta, { recursive: true, force: true }); }
   });
 }
+t('slides variados (v13.3): número do destaque e da capa passa pela trava de números checados', () => {
+  const p = { formato: 'carrossel', titulo_curto: 'x', nota: 9, noticia: { titulo: 'Governo cria IOF', veiculo: 'g1', data: Date.now() } };
+  const c = { afirmacoes: [{ texto: 'IOF de 5% sobre LCI', status: 'CONFIRMADO', fontes: [1], veiculos: ['g1'] }] };
+  const slides = [1, 2, 3, 4, 5].map(i => ({ tipo: 'fato', titulo: 'Título ' + i, texto: 'Texto curto', visual: '' }));
+  slides[0] = { tipo: 'numero', titulo: 'O número', texto: 'de IOF', destaque: '17%', visual: '' };
+  const k = { gancho: 'Poupou?', legenda: 'Poupou? O Estado leva. Você concorda?', cta: 'Manda pra quem tem LCI', story: '', enquete: [], citacao_tipo: 'nenhuma', citacao: '', slides,
+    capa: 'numero', capa_numero: 'R$ 90 bi', capa_numero_apoio: 'de arrecadação' };
+  const al = r.travas(p, k, c).alertas.join(' | ');
+  assert.ok(/17/.test(al) && /90/.test(al), 'número inventado no destaque e na capa vira alerta: ' + al);
+});
+t('calendário fixo (v13.2): datas da semana entram na triagem como prioridade', () => {
+  assert.ok(r.datasDoCalendario(new Date('2026-05-25T12:00:00Z')).some(x => /Imposto de Renda/.test(x)));
+  assert.ok(r.datasDoCalendario(new Date('2026-05-25T12:00:00Z')).some(x => /Liberdade de Impostos/.test(x)));
+  assert.ok(r.datasDoCalendario(new Date('2026-12-28T12:00:00Z')).some(x => /salário mínimo passa a valer/.test(x)), 'a semana olha para frente e vira o ano');
+  assert.deepStrictEqual(r.datasDoCalendario(new Date('2026-10-10T12:00:00Z')), [], 'semana sem data: nada');
+  const P = require('./prompts');
+  assert.ok(/Diário Oficial/.test(P.SYS_TRIAGEM) && /Prometeu × Fez/.test(P.SYS_TRIAGEM));
+});
+t('rodadas (v13.1): tarde depois do meio-dia; dia de especial e Reels do dia contam certo', () => {
+  assert.ok(!r.ehRodadaDaTarde(new Date('2026-12-10T09:08:00Z')) && r.ehRodadaDaTarde(new Date('2026-12-10T17:07:00Z')));
+  const agora = new Date('2026-12-10T17:07:00Z');   // quinta 14h07 em Brasília
+  const pautas = [
+    { id: 'J261210-1', criado: '2026-12-10T09:20:00Z', formato: 'carrossel', status: 'aprovado' },
+    { id: 'J261210-2', criado: '2026-12-10T09:30:00Z', formato: 'reel_narrado', status: 'descartado' },
+    { id: 'J261209-1', criado: '2026-12-09T17:20:00Z', formato: 'reel_narrado', status: 'publicado' }];
+  assert.deepStrictEqual(r.resumoDoDia(pautas, agora), { especial: false, reels: 0 });
+  // especial que chegou ontem 20h07 e ainda espera o ✅: hoje é dia de especial (e ele é o Reel do dia)
+  const esp = { id: 'J261209-3', especial: 'bote', formato: 'reel_narrado', criado: '2026-12-09T23:07:00Z', status: 'pendente' };
+  assert.deepStrictEqual(r.resumoDoDia(pautas.concat(esp), agora), { especial: true, reels: 1 });
+  assert.deepStrictEqual(r.resumoDoDia(pautas.concat(Object.assign({}, esp, { status: 'descartado' })), agora), { especial: false, reels: 0 });
+  assert.strictEqual(r.resumoDoDia(pautas.concat(Object.assign({}, esp, { agendado: '2026-12-10T22:00:00.000Z', status: 'aprovado' })), agora).especial, true);
+});
 console.log('\n' + n + ' testes passaram.');

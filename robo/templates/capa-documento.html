@@ -1,0 +1,20 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>{{base}}
+.papel{position:absolute;inset:0;background:#F3F0E8;transform:rotate(-2deg);box-shadow:0 30px 60px rgba(0,0,0,.6);padding:52px 62px;color:#222;font-family:Archivo}
+.linha-cinza{height:16px;background:#cfcac0;margin:16px 0}
+.grifo{background:#FEC901;box-shadow:0 0 0 6px #FEC901;color:#111;font-weight:600}
+</style></head><body>
+<div class="arte">
+  <div class="tarja-linha"><div class="tarja">{{tarja}}</div></div>
+  <div style="position:relative;margin:52px 10px 0 10px;height:560px">
+    <div class="papel">
+      <div style="font-size:24px;letter-spacing:3px;color:#666;text-transform:uppercase">{{orgao}}</div>
+      <div style="font-size:{{doc_titulo_px}}px;font-weight:700;margin:10px 0 22px;text-transform:uppercase">{{doc_titulo}}</div>
+      <div class="linha-cinza" style="width:90%"></div><div class="linha-cinza" style="width:72%"></div>
+      <div style="font-size:{{trecho_px}}px;line-height:1.45;margin:22px 0"><span class="grifo">{{trecho}}</span></div>
+      <div class="linha-cinza" style="width:94%"></div><div class="linha-cinza" style="width:80%"></div><div class="linha-cinza" style="width:60%"></div>
+    </div>
+  </div>
+  <div class="miolo"><div class="anton" style="font-size:{{frase_px}}px; line-height:1.06; text-transform:uppercase">{{frase_inicio}} <span class="amarelo">{{frase_fim}}</span></div></div>
+  <div class="rodape"><div class="fontes">{{rodape}}</div><div class="assinatura"><img class="assin-logo" src="{{logo_icone}}" alt=""><div class="arroba">@jararacacorp</div></div></div>
+</div>
+</body></html>
