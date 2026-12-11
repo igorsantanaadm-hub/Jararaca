@@ -1,6 +1,6 @@
 {
   "id": "J261211-51",
-  "status": "aprovado_com_alertas",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-12-11T10:33:51.220Z",
   "formato": "carrossel",
@@ -223,6 +223,10 @@
     {
       "ts": "2026-12-11T10:37:28.161Z",
       "acao": "arte gerada (carrossel, 8 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-11T12:06:39.691Z",
+      "acao": "descartado depois de aprovado (tirado da agenda de 2026-12-11T15:00:00.000Z)"
     }
   ],
   "encomenda": {
@@ -230,7 +234,6 @@
     "origem": "github",
     "pedida_em": "2026-12-11T10:33:51.220Z"
   },
-  "agendado": "2026-12-11T15:00:00.000Z",
   "arte": {
     "variante": "carrossel",
     "arquivos": [
