@@ -392,5 +392,5 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ## 11/12/2026 — v13.4: Worker da Cloudflare dispara as rodadas na hora
 - `cloudflare/wrangler.toml` ganhou Cron Triggers (9h08, 17h07 e 23h07 UTC) e o `worker.js` um `scheduled` que chama `repository_dispatch` "diario" (com a rodada manha/tarde) e "especial". Diário e Especiais aceitam esses eventos.
-- O cron do GitHub virou reserva: chegando > 3 h atrasado não roda; rodada automática não repete (`memoria._rodadas`); manual roda sempre. O especial usa o dia do horário marcado (o de terça rodando na quarta preparava o tipo errado).
+- O cron do GitHub virou reserva: chegando > 3 h atrasado não roda (só depois que o Worker disparou alguma rodada nas últimas 48 h, `memoria._worker`; antes do deploy, roda mesmo atrasado); rodada automática não repete (`memoria._rodadas`); manual roda sempre. O especial usa o dia do horário marcado (o de terça rodando na quarta preparava o tipo errado).
 - Depende do dono rodar `npx wrangler deploy` em `cloudflare/` depois do merge (passo no LEIAME). Worker testado só com fetch simulado.

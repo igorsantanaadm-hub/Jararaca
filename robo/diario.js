@@ -1047,7 +1047,9 @@ function pautasNoDisco() {
 // Rodada de reserva (schedule) que chega mais de 3 h atrasada não roda, e nenhuma rodada automática roda duas vezes.
 // O manual (botão Run workflow) roda sempre.
 const HORA_RODADA = { manha: [9, 8], tarde: [17, 7] };   // UTC, igual aos crons do Worker e do workflow
-function rodadaAgendada(origem, rodada, agora = new Date(), feitas = {}) {
+// workerAtivo: o Worker já disparou alguma rodada nas últimas 48 h. Enquanto ele não estiver ligado (wrangler deploy),
+// a reserva do GitHub roda mesmo atrasada — melhor tarde do que nunca.
+function rodadaAgendada(origem, rodada, agora = new Date(), feitas = {}, workerAtivo = true) {
   const r = HORA_RODADA[rodada] ? rodada : (ehRodadaDaTarde(agora) ? 'tarde' : 'manha');
   const [h, m] = HORA_RODADA[r];
   let alvo = Date.UTC(agora.getUTCFullYear(), agora.getUTCMonth(), agora.getUTCDate(), h, m);
@@ -1055,7 +1057,7 @@ function rodadaAgendada(origem, rodada, agora = new Date(), feitas = {}) {
   const atrasoH = (agora.getTime() - alvo) / 3600000;
   const chave = diaBR(new Date(alvo)) + '-' + r;
   const auto = origem === 'schedule' || origem === 'repository_dispatch';
-  const pular = origem === 'schedule' && atrasoH > 3 ? 'o agendamento do GitHub chegou ' + atrasoH.toFixed(1) + ' h atrasado'
+  const pular = origem === 'schedule' && atrasoH > 3 && workerAtivo ? 'o agendamento do GitHub chegou ' + atrasoH.toFixed(1) + ' h atrasado'
     : auto && feitas[chave] ? 'a rodada ' + chave + ' já foi feita (' + String(feitas[chave]).slice(11, 16) + ' UTC)' : null;
   return { rodada: r, chave, atrasoH, pular };
 }
@@ -1063,10 +1065,12 @@ async function principal() {
   if (CITACOES.length < 20) throw new Error('manual.txt sem a lista de citações');
   const memoria = lerMemoria();
   const origem = process.env.ORIGEM || 'manual';
-  const ag = rodadaAgendada(origem, process.env.RODADA, new Date(), memoria._rodadas || {});
+  const workerAtivo = Date.parse(memoria._worker || '') > Date.now() - 48 * 3600000;
+  const ag = rodadaAgendada(origem, process.env.RODADA, new Date(), memoria._rodadas || {}, workerAtivo);
   if (ag.pular) { log('rodada pulada: ' + ag.pular); return; }
   memoria._rodadas = Object.fromEntries(Object.entries(memoria._rodadas || {}).filter(([k]) => k >= diaBR(new Date(Date.now() - 7 * 86400000))));
   memoria._rodadas[ag.chave] = new Date().toISOString();
+  if (origem === 'repository_dispatch') memoria._worker = new Date().toISOString();
   salvarMemoria(memoria);
   log('rodada ' + ag.chave + ' (' + origem + (ag.atrasoH > 0.2 ? ', ' + ag.atrasoH.toFixed(1) + ' h depois do horário' : '') + ')');
   const tarde = ag.rodada === 'tarde';

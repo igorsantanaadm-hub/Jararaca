@@ -311,6 +311,7 @@ t('rodadas na hora (v13.4): Worker dispara; cron atrasado do GitHub não roda; r
   // a reserva do GitHub chegando 13 h depois: não roda (era o que acontecia: notícia das 6h só à noite)
   a = ag('schedule', 'manha', '2026-12-11T22:44:00Z');
   assert.ok(/atrasado/.test(a.pular), 'reserva muito atrasada não roda');
+  assert.ok(!r_ag('schedule', 'manha', new Date('2026-12-11T22:44:00Z'), {}, false).pular, 'Worker ainda não ligado: a reserva roda mesmo atrasada');
   // reserva com pouco atraso, mas o Worker já fez: não repete
   a = ag('schedule', 'manha', '2026-12-11T09:40:00Z', { '2026-12-11-manha': '2026-12-11T09:08:30Z' });
   assert.ok(/já foi feita/.test(a.pular));

@@ -295,7 +295,10 @@ function horarioMarcado(agora = new Date()) {
 if (require.main === module) {
   const arg = process.argv[2] || 'hoje';
   const marcado = horarioMarcado();
-  if (process.env.ORIGEM === 'schedule' && marcado.atrasoH > 3) { log('especial pulado: o agendamento do GitHub chegou ' + marcado.atrasoH.toFixed(1) + ' h atrasado'); return; }
+  // só barra o atraso quando o Worker já está disparando (o diário anota em memoria.json → _worker)
+  const memoria = lerJson(path.join(RAIZ, 'memoria.json')) || {};
+  const workerAtivo = Date.parse(memoria._worker || '') > Date.now() - 48 * 3600000;
+  if (process.env.ORIGEM === 'schedule' && marcado.atrasoH > 3 && workerAtivo) { log('especial pulado: o agendamento do GitHub chegou ' + marcado.atrasoH.toFixed(1) + ' h atrasado'); return; }
   const tipo = arg === 'hoje' ? tipoDeHoje(['schedule', 'repository_dispatch'].includes(process.env.ORIGEM) ? marcado.alvo : new Date()) : arg;
   const forcar = process.argv.includes('--forcar');
   (async () => {
