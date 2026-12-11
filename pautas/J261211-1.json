@@ -1,0 +1,234 @@
+{
+  "id": "J261211-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-11T11:51:34.046Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Senado aprova nova taxação e eleva impostos",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Senado aprova pacote que taxa big techs e eleva imposto de bancos — Senado Notícias",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQUlRCLTlIWU5tUGhYVU5oay1mN3U0LWtrZzE4SmhJN3RrZmRkQzJ3MmZCcEFERVM5M3lZdWJ2QWR4aE5IRENORnB4aU4wa2JRM0xDakZlbHhVTUdIdk9kLXU2QWdEU0xWZGpwR2xEc3k3Q3RtMXdFWDJzSmZaUWNRZklfbnNRLVVuczhvN0tBY0loZExqZm5oaVo2SkVLajVjTzBBSkppOUl2OEl4SHF4Vklhc215ZUtN?oc=5",
+      "data": 1796988706000,
+      "veiculo": "Senado Federal",
+      "chave": "senado aprova pacote que taxa big techs e eleva imposto de bancos sena",
+      "id": 18,
+      "nota": 9,
+      "assunto": "Senado taxa big techs e bancos"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Senado Federal aprovou em 10 de dezembro de 2026 o projeto de lei que taxa big techs e eleva impostos de bancos, por 47 votos a favor e 25 votos contra.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "Senado",
+          "timesbrasil.com.br"
+        ]
+      },
+      {
+        "texto": "Como foi modificado no Senado, o texto retorna para nova análise da Câmara dos Deputados.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "Senado",
+          "timesbrasil.com.br"
+        ]
+      },
+      {
+        "texto": "A proposta cria a Cide-Digital, com alíquota de 5% sobre a receita bruta das grandes empresas de tecnologia da informação.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "Senado",
+          "timesbrasil.com.br"
+        ]
+      },
+      {
+        "texto": "O projeto aumenta a Contribuição Social sobre o Lucro Líquido (CSLL) de bancos de 20% para 25% a partir de abril de 2027.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "Senado",
+          "timesbrasil.com.br"
+        ]
+      },
+      {
+        "texto": "O relator do projeto no Senado foi o senador Renan Filho (MDB-AL).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "Senado",
+          "timesbrasil.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Projeto de Lei nº 6.155/2026 aprovado pelo Senado Federal em 10/12/2026",
+    "consulta_oficial": "PL 6.155/2026 Senado Federal votação ajuste fiscal",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar tramitação e votação dos destaques ou retorno à Câmara dos Deputados.",
+    "nao_da_para_afirmar": "Que a medida já esteja em vigor ou com sanção presidencial concluída.",
+    "falta": "Texto final revisado pela Câmara dos Deputados e sanção presidencial publicada no Diário Oficial.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da aprovação pelo Senado está amplamente confirmado por múltiplas fontes oficiais e jornalísticas.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 2 usa deboche forte e verdade inconveniente sobre o Estado com excelente ritmo."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "g1.globo.com",
+      "titulo": "Ajuste fiscal: Senado aprova taxação de big techs e bancos | G1",
+      "url": "https://g1.globo.com/politica/votacoes-no-congresso/noticia/2026/12/10/ajuste-fiscal-projeto-taxa-big-techs-aumenta-imposto-sobre-bancos-aprovado-como-votaram-senadores.ghtml",
+      "data": "Thu, 10 Dec 2026 19:44:09 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Ajuste fiscal: projeto que taxa big techs e aumenta tributo de bancos volta à Câmara — Senado Notícias",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/10/ajuste-fiscal-projeto-que-taxa-big-techs-e-aumenta-tributo-de-bancos-volta-a-camara",
+      "data": "Thu, 10 Dec 2026 21:24:24 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "timesbrasil.com.br",
+      "titulo": "Senado aprova texto-base de PL das big techs - Times Brasil | CNBC",
+      "url": "https://timesbrasil.com.br/brasil/ajuste-fiscal-senado-aprova-texto-base-de-projeto-de-lei-que-aumenta-impostos-sobre-bancos-e-taxa-big-techs",
+      "data": "Thu, 10 Dec 2026 19:51:30 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Aumento de impostos sobre bancos e big techs no Senado",
+    "cartao_aconteceu": "O Senado aprovou o projeto que cria a taxa de 5% sobre big techs e eleva a CSLL dos bancos de 20% para 25%.",
+    "cartao_debate": "Quem realmente paga a conta quando o governo decide elevar impostos?",
+    "cartao_lado": "O imposto é sempre repassado ao consumidor, gerando mais escassez e carestia.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O foco é a defesa da propriedade privada contra a sanha arrecadatória do Estado.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
+    "divergencia": "Liberais divergem sobre o impacto imediato no consumidor versus a asfixia do investimento.",
+    "contra": "o imposto pode ser repassado ao consumidor",
+    "rebatida": "nenhum imposto é repassado de graça; ele reduz a renda de quem produz",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O banquete do Estado tem o seu preço.",
+    "ganchos_alternativos": [
+      "Mais imposto pra conta, menos dinheiro no bolso.",
+      "A caneta pesou, o seu bolso encolheu."
+    ],
+    "legenda": "O Senado resolveu que a solução para tudo é mais cobrança. Aprovou o projeto que inventa a Cide-Digital de 5% e empurra a CSLL dos bancos para 25%. Segundo o g1, a conta agora volta para a Câmara. Adivinha quem vai pagar essa fatura no final das contas? Você, que consome o serviço e trabalha todo dia. Segundo o g1, a medida ainda precisa passar por nova análise. Você ainda acredita que imposto é cobrado só de empresa?",
+    "cta": "Manda pra quem paga imposto todo dia",
+    "story": "Você acha que a conta da nova taxa fica com a empresa ou com você?",
+    "enquete": [
+      "Com a empresa",
+      "Com o consumidor"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Pauta alinhada aos fatos confirmados e doutrina jararaca.",
+    "capa": "foto",
+    "slides": [
+      {
+        "tipo": "fato",
+        "titulo": "Mais imposto na mesa",
+        "texto": "O Senado aprovou o projeto que cria novas cobranças e mexe com o bolso de todo mundo.",
+        "visual": "Fundo preto com detalhes em amarelo e fontes gigantes."
+      },
+      {
+        "tipo": "numero",
+        "titulo": "A taxa digital",
+        "texto": "A proposta cria a Cide-Digital com alíquota de 5% sobre a receita bruta das grandes empresas.",
+        "visual": "Número 5% em destaque na tarja amarela.",
+        "destaque": "5%"
+      },
+      {
+        "tipo": "numero",
+        "titulo": "O salto do tributo",
+        "texto": "O projeto aumenta a CSLL dos bancos de 20% para 25% a partir de abril de 2027.",
+        "visual": "Comparativo visual do aumento do imposto bancário.",
+        "destaque": "25%"
+      },
+      {
+        "tipo": "fato",
+        "titulo": "O caminho da caneta",
+        "texto": "Como o texto foi modificado no Senado, a proposta retorna para nova análise na Câmara dos Deputados.",
+        "visual": "Ícones de tramitação em fundo texturizado."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "A fatura chega sempre na ponta",
+        "texto": "O governo inventa o imposto, mas quem paga o pato na fila do pão é o cidadão comum.",
+        "visual": "Punchline final com destaque amarelo no rodapé."
+      },
+      {
+        "titulo": "Manda pra quem paga imposto todo dia",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "capa_doc_orgao": "",
+    "capa_doc_titulo": "",
+    "capa_doc_trecho": "",
+    "capa_numero": "",
+    "capa_numero_apoio": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "manchete": "Senado aprova nova taxação",
+    "nota_visual": "Texto grande em amarelo e preto destacando o aumento de impostos.",
+    "principio_encaixe": 9,
+    "subtitulo": "Impostos mais altos para bancos e tecnologia",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      846,
+      847
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-11T11:51:34.046Z",
+      "acao": "criado"
+    }
+  ]
+}

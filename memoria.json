@@ -1,18 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Negociação de ministérios e Centrão (Planalto anuncia comandantes do Ministério da Fazenda e da Segurança Pública enquanto Centrão negocia pastas restantes) Negociação de ministérios e Centrão",
-      "ts": 1796550895077
-    },
-    {
-      "t": "Lula assina MP sobre taxa das blusinhas (Lula assina MP para zerar \"taxa das blusinhas\") Lula assina MP taxa blusinhas",
-      "ts": 1796551367276
-    },
-    {
-      "t": "Rondônia aprova indenização para deputados não reeleitos (Rondônia aprova indenização para deputados que não se reelegeram) Rondônia aprova indenização para deputados derrotados",
-      "ts": 1796551458580
-    },
-    {
       "t": "Governo confirma imposto de 5% sobre LCI e LCA (Governo confirma imposto de 5% sobre LCI, LCA e outros títulos isentos) governo confirma imposto sobre LCI e LCA",
       "ts": 1796683604961
     },
@@ -43,12 +31,17 @@
     {
       "t": "Nova taxa sobre big techs formulada pela Secom (Nova taxa sobre big techs proposta pelo governo foi formulada pela Secom e tem digital de Pimenta) Governo propõe nova taxa sobre big techs",
       "ts": 1796956713808
+    },
+    {
+      "t": "Nova taxa sobre big techs (Projeto de lei propõe nova taxa sobre big techs no Brasil.) Nova taxa sobre big techs",
+      "ts": 1796989837165
+    },
+    {
+      "t": "Senado aprova nova taxação e eleva impostos (Senado aprova pacote que taxa big techs e eleva imposto de bancos — Senado Notícias) Senado taxa big techs e bancos",
+      "ts": 1796989892072
     }
   ],
   "_barradas": {},
-  "planalto anuncia comandantes do ministerio da fazenda e da seguranca p": 1796550895077,
-  "lula assina mp para zerar taxa das blusinhas": 1796551367276,
-  "rondonia aprova indenizacao para deputados que nao se reelegeram": 1796551458580,
   "governo confirma imposto de 5 sobre lci lca e outros titulos isentos": 1796683604961,
   "governo quer cobrar imposto de renda no agronegocio para arrecadar r 6": 1796683691742,
   "prisao e multa pl no senado preve punicao a bancos por recusar politic": 1796764846056,
@@ -56,5 +49,7 @@
   "senado discute pec que preve corte de emendas parlamentares e reducao ": 1796860980600,
   "novo acordo entre congresso e governo reduz corte em emendas a um terc": 1796861114141,
   "hugo motta abre discussao da pec do ajuste fiscal na camara": 1796956546742,
-  "nova taxa sobre big techs proposta pelo governo foi formulada pela sec": 1796956713808
+  "nova taxa sobre big techs proposta pelo governo foi formulada pela sec": 1796956713808,
+  "projeto de lei propoe nova taxa sobre big techs no brasil": 1796989837165,
+  "senado aprova pacote que taxa big techs e eleva imposto de bancos sena": 1796989892072
 }
