@@ -425,3 +425,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - `reel.js`: Reel narrado vira 3D quando `reel_3d: auto` (novo no config) + a IA pediu 3D + 2/3 dos blocos têm cena; `sempre`/`nunca` forçam. Se o 3D falhar, sai o Reel HyperFrames de sempre.
 - `reel3d.gerarReel3d`: mesma voz, faster-whisper, trilha e render do reel3 (exportados de lá); Three.js virou dependência (`three@0.170.0`, o build CJS é embrulhado como `window.THREE`); prévia: `node robo/reel3d.js <id>`.
 - Testado de ponta a ponta aqui com Kokoro (sem chave do Gemini): 25 s em 3 min. Achado no teste: `three/build/three.cjs` não é exportado pelo pacote → `require.resolve('three')`. Não testado: a IA escrevendo `cena3d` de verdade (precisa do Gemini).
+
+## 11/12/2026 — protótipo do formato bonecos de palito (ideia do stickman-video)
+- Decisão do dono: palito vira mais um formato. `experimentos/prototipo-palito/gerar.js`: esqueleto em SVG com poses por quadros-chave cumulativos (x, y, lean, braços/pernas em graus, cara neutra/susto/feliz/bravo), corte seco a cada frase, impacto com estrela e tremor de câmera, rastro no objeto voando, etiqueta de cargo na cabeça. Feito no nosso HyperFrames (não no Remotion do original).
+- Render: ~23 s para 11 s (o mais leve: 3D ~7 s por segundo de vídeo, colagem ~3,6, palito ~2,1).
+- Pergunta do dono: bonecos parecidos com políticos, sem dizer quem são. Respondido com riscos (é caricatura do mesmo jeito; insinuar sem nomear é pior) e opções; decisão pendente.
+- Teste da rodada normal com 3D: proposto rodar aqui antes do merge (chaves Gemini/Tavily pelo formulário seguro); aguardando o dono.
