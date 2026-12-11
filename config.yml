@@ -113,6 +113,7 @@ fontes:
 render_remoto: true
 reel_estilo: hyperframes   # hyperframes (v11.0, animação contínua — aprovado em 30/11) · dinamico (reel2) · simples (uma tela por bloco)
 reel_fundo: auto             # v13.3: auto = animação de números/gráfico quando a tela tem número (sem vídeo do Pixabay); senão vídeo · grafico (sempre) · video (como antes)
+reel_3d: auto               # v14.0: auto = Reel 3D (bonecos de blocos) quando a pauta pede e as cenas vieram · nunca · sempre (todo Reel narrado)
 # Narração do Reel (igual ao Sabia Não?): o Gemini grava o vídeo inteiro num pedido só (a cota grátis de voz é pequena);
 # se ele falhar ou a cota acabar, o Kokoro (roda no servidor) grava sozinho e o vídeo sai do mesmo jeito.
 voz_motor: gemini               # gemini (mais natural) · kokoro (só o servidor)

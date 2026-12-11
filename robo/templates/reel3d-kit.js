@@ -323,7 +323,10 @@
     if (iC !== cenaAtual) {
       montadas.forEach((x, j) => { x.g.visible = j === iC; });
       scene.background = new THREE.Color(m.cen.ceu); scene.fog = new THREE.Fog(m.cen.ceu, 45, 120);
-      tit.innerHTML = m.c.titulo || ''; sub.innerHTML = m.c.sub || ''; sub.style.display = m.c.sub ? '' : 'none'; topo.style.display = m.c.titulo ? '' : 'none';
+      // textos entram por textContent (vêm da IA): nada de HTML vindo de fora
+      tit.textContent = m.c.titulo || ''; sub.textContent = m.c.sub || ''; sub.style.display = m.c.sub ? '' : 'none'; topo.style.display = m.c.titulo && !m.c.final ? '' : 'none';
+      const cartao = document.getElementById('cartao');
+      if (cartao) { cartao.style.display = m.c.final ? 'block' : 'none'; cartao.querySelector('.cta').textContent = m.c.final ? (m.c.titulo || '') : ''; }
       cenaAtual = iC;
     }
     const lt = t - m.c.ini;

@@ -522,6 +522,21 @@ const listaFatos = c => c.afirmacoes.map(a => '- [' + a.status + '] ' + String(a
 // youtube_longo (v9.1): o vídeo longo horizontal do domingo segue as mesmas regras de roteiro do Reel
 const ehReel = p => p.formato === 'reel_trecho' || p.formato === 'reel_narrado' || p.formato === 'youtube_longo';
 const INCOERENCIA = ['não se aplica', 'discurso x prática', 'meios x fins', 'contradição doutrinária'];
+// v14.0: cena do Reel 3D por bloco (vocabulário fechado do kit; o robô confere de novo em reel3d.conferirCena)
+const R3D = require('./reel3d');
+const CENA3D = { type: 'OBJECT', properties: {
+  cenario: { type: 'STRING', enum: R3D.CENARIOS },
+  personagens: { type: 'ARRAY', items: { type: 'OBJECT', properties: { cargo: { type: 'STRING', enum: R3D.CARGOS }, acao: { type: 'STRING', enum: R3D.ACOES }, lado: { type: 'STRING', enum: R3D.LADOS } }, required: ['cargo', 'acao'] } },
+  objeto: { type: 'OBJECT', properties: { tipo: { type: 'STRING', enum: R3D.OBJETOS }, texto: { type: 'STRING' }, titulo: { type: 'STRING' }, carimbo: { type: 'STRING' },
+    rotulos: { type: 'ARRAY', items: { type: 'STRING' } }, cores: { type: 'ARRAY', items: { type: 'STRING', enum: R3D.CORES_BLOCO } },
+    itens: { type: 'ARRAY', items: { type: 'OBJECT', properties: { rotulo: { type: 'STRING' }, valor: { type: 'NUMBER' }, texto: { type: 'STRING' } }, required: ['rotulo', 'valor', 'texto'] } },
+    de: { type: 'INTEGER' }, para: { type: 'INTEGER' } }, required: ['tipo'] } },
+  required: ['cenario', 'personagens'] };
+// textos ESCRITOS dentro das cenas 3D (placas, rótulos, documento): passam pelas mesmas travas da tela
+function textosDaCena(c) {
+  const o = (c && c.objeto) || {};
+  return [o.texto, o.titulo, o.carimbo].concat(o.rotulos || [], (o.itens || []).flatMap(x => [x && x.rotulo, x && x.texto])).filter(Boolean).map(String);
+}
 function schemaConteudo(p) {
   const schema = { type: 'OBJECT', properties: {
     linha: { type: 'STRING', enum: LINHAS }, linha_motivo: { type: 'STRING' },
@@ -530,7 +545,8 @@ function schemaConteudo(p) {
     incoerencia_tipo: { type: 'STRING', enum: INCOERENCIA }, flagrante_factual: { type: 'STRING' }, flagrante_ironico: { type: 'STRING' },
     gancho: { type: 'STRING' }, ganchos_alternativos: { type: 'ARRAY', items: { type: 'STRING' } },
     roteiro: { type: 'ARRAY', items: { type: 'OBJECT', properties: { tempo: { type: 'STRING' }, fala: { type: 'STRING' }, tela: { type: 'STRING' }, visual: { type: 'STRING' },
-      destaques: { type: 'ARRAY', items: { type: 'STRING' } }, busca: { type: 'STRING' } }, required: ['tempo', 'fala', 'tela', 'visual', 'destaques', 'busca'] } },
+      destaques: { type: 'ARRAY', items: { type: 'STRING' } }, busca: { type: 'STRING' }, cena3d: CENA3D }, required: ['tempo', 'fala', 'tela', 'visual', 'destaques', 'busca'] } },
+    estilo_visual: { type: 'STRING', enum: ['padrao', '3d'] },
     // v13.3: cada slide tem um tipo (fato, numero, promessa, linha, pra_voce) com campos próprios; o robô volta para "fato" se faltar campo
     slides: { type: 'ARRAY', items: { type: 'OBJECT', properties: { tipo: { type: 'STRING', enum: ['fato', 'numero', 'promessa', 'linha', 'pra_voce'] },
       titulo: { type: 'STRING' }, texto: { type: 'STRING' }, visual: { type: 'STRING' }, destaque: { type: 'STRING' }, antes: { type: 'STRING' }, depois: { type: 'STRING' },
@@ -675,7 +691,7 @@ function contemCitacao(texto) {
 // textos que o público LÊ (tela, slides, legenda…) e textos que o público OUVE (fala do Reel)
 function textosDoPost(p, k) {
   const escritos = [k.gancho, k.legenda, k.cta, k.story].concat(k.enquete || []); const falas = [];
-  if (ehReel(p)) (k.roteiro || []).forEach(b => { falas.push(b.fala); escritos.push(b.tela); });
+  if (ehReel(p)) (k.roteiro || []).forEach(b => { falas.push(b.fala); escritos.push(b.tela, ...textosDaCena(b.cena3d)); });
   else if (p.formato === 'carrossel') { (k.slides || []).forEach(s => escritos.push(s.titulo, s.texto, ...extrasDoSlide(s))); escritos.push(...extrasDaCapa(k)); }
   else escritos.push(k.manchete, k.subtitulo);
   if (ehReel(p)) escritos.shift();   // no Reel, o gancho é falado (já está na fala do 1º bloco)
@@ -700,7 +716,7 @@ function travas(p, k, c) {
   if (p.formato === 'carrossel') fecharCarrossel(k);
   const proibidas = (cfg.palavras_proibidas || []).map(norm).filter(Boolean);
   const campos = { gancho: k.gancho, legenda: k.legenda, CTA: k.cta, story: k.story + ' ' + (k.enquete || []).join(' '), citação: k.citacao_tipo === 'literal' ? '' : k.citacao, flagrante: k.flagrante_ironico };
-  if (ehReel(p)) (k.roteiro || []).forEach((b, i) => { campos['bloco ' + (i + 1)] = b.fala + ' ' + b.tela; });
+  if (ehReel(p)) (k.roteiro || []).forEach((b, i) => { campos['bloco ' + (i + 1)] = [b.fala, b.tela].concat(textosDaCena(b.cena3d)).join(' '); });
   else if (p.formato === 'carrossel') {
     (k.slides || []).forEach((s, i) => { campos['slide ' + (i + 1)] = [s.titulo, s.texto].concat(extrasDoSlide(s)).join(' '); });
     campos.capa = extrasDaCapa(k).join(' ');
@@ -750,6 +766,9 @@ function travas(p, k, c) {
     rot.forEach(b => { if (palavras(b.tela) > 6) alertas.push('texto na tela longo: "' + b.tela + '"'); });
     if (falas.some(f => /\d/.test(String(f).replace(/\[TRECHO REAL[^\]]*\]/gi, '')))) alertas.push('fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)');
     corpo = ['🎙️ ROTEIRO (~' + seg + 's) — vídeo entregue SEM áudio; a voz é gerada a partir da fala'].concat(rot.map(b => b.tempo + ' | 🗣 ' + b.fala + ' | 📺 ' + b.tela + (b.visual ? ' | 🎨 ' + b.visual : '')));
+    // v14.0: Reel 3D — o dono vê as cenas antes de aprovar (as mesmas que o vídeo vai usar, já conferidas)
+    const pautaFake = { formato: p.formato, conteudo: k };
+    if (R3D.usar3d(pautaFake, cfg)) corpo.push('🧊 REEL 3D (bonecos de blocos):', ...R3D.resumoCenas(rot, numerosDe(listaFatos(c) + ' ' + (p.noticia.encomenda ? '' : p.noticia.titulo)).concat(String(new Date().getFullYear()))));
   } else if (p.formato === 'carrossel') {
     const s = k.slides || [];
     if (s.length < 5 || s.length > 10) alertas.push('carrossel com ' + s.length + ' slides (o certo é de 5 a 10)');
@@ -1146,7 +1165,7 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { emPortugues, principal, avisoDoDia, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
+module.exports = { emPortugues, textosDoPost, principal, avisoDoDia, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
   reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero, resumoDoDia, ehRodadaDaTarde, datasDoCalendario, rodadaAgendada,
   // usados pela pauta sob encomenda (robo/encomenda.js)
   produzir, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,

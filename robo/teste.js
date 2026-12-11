@@ -367,5 +367,24 @@ t('reel 3D (v14.0): cena fora do kit vira padrão; número fora dos fatos tira o
   x = r3.conferirCena({}, fatos);
   assert.strictEqual(x.cena.personagens.length, 1, 'cena vazia ganha um contribuinte');
   assert.ok(/window.CENAS/.test(r3.montarHtml({ cenas: [], fala: [], duracao: 5 })));
+  assert.ok(!/<\/script><b>/.test(r3.montarHtml({ cenas: [{ titulo: '</script><b>' }], fala: [], duracao: 5 })), 'texto da IA não fecha o <script>');
+  assert.strictEqual(r3.conferirCena({ objeto: { tipo: 'pilha', texto: 'R$ 6.155' } }, ['projeto de lei 6.155/2026']).cena.objeto.texto, 'R$ 6.155', 'mesma leitura de número da trava');
+  assert.ok(r3.conferirCena({ objeto: { tipo: 'numero', texto: '3x' } }, []).cena.objeto, 'número até 10 passa, como na trava do texto');
+});
+t('reel 3D (v14.0): a pauta decide (reel_3d auto/nunca/sempre) e as cenas passam pelas travas do texto', () => {
+  const r3 = require('./reel3d');
+  const cena = { cenario: 'rua', personagens: [{ cargo: 'contribuinte', acao: 'susto' }], objeto: { tipo: 'numero', texto: '5%' } };
+  const p = { formato: 'reel_narrado', conteudo: { estilo_visual: '3d', roteiro: [{ fala: 'a', cena3d: cena }, { fala: 'b', cena3d: cena }, { fala: 'c' }] } };
+  assert.strictEqual(r3.usar3d(p, { reel_3d: 'auto' }), true, '2 de 3 blocos com cena');
+  assert.strictEqual(r3.usar3d(p, { reel_3d: 'nunca' }), false);
+  assert.strictEqual(r3.usar3d(p, {}), false, 'sem config: desligado');
+  assert.strictEqual(r3.usar3d(Object.assign({}, p, { formato: 'reel_trecho' }), { reel_3d: 'sempre' }), false, 'trecho real nunca vira 3D');
+  assert.strictEqual(r3.usar3d({ formato: 'reel_narrado', conteudo: { estilo_visual: 'padrao', roteiro: p.conteudo.roteiro } }, { reel_3d: 'auto' }), false);
+  assert.strictEqual(r3.usar3d({ formato: 'reel_narrado', conteudo: { estilo_visual: '3d', roteiro: [{ fala: 'a', cena3d: cena }, { fala: 'b' }, { fala: 'c' }] } }, { reel_3d: 'auto' }), false, 'poucas cenas');
+  assert.ok(/rua · contribuinte susto · numero "5%"/.test(r3.resumoCenas([{ cena3d: cena }], [])[0]));
+  // o número escrito numa placa 3D passa pela trava "número que não está nos fatos" do texto
+  const k = { roteiro: [{ fala: 'x', tela: 'OI', cena3d: { cenario: 'rua', personagens: [], objeto: { tipo: 'pilha', texto: 'R$ 999 MILHÕES' } } }] };
+  const esc = r.textosDoPost({ formato: 'reel_narrado' }, k).escritos;
+  assert.ok(esc.includes('R$ 999 MILHÕES'));
 });
 console.log('\n' + n + ' testes passaram.');

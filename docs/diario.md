@@ -419,3 +419,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - **[motor]** `robo/templates/reel3d-kit.js`: 4 cenários (congresso, plenário, rua, escritório), 8 bonecos por cargo (genéricos, nunca gente real), 7 ações, 6 objetos (blocos, barras, pilha de dinheiro, número, documento com carimbo, repasse de saco). `robo/reel3d.js`: `conferirCena` (fora do kit → padrão; número fora dos fatos checados → objeto sai) + `montarHtml`; teste novo em teste.js.
 - Prévia com a pauta real J261210-2 (cenas escritas à mão, sem voz): 32,6 s renderizados em ~3 min 45 s (1 worker, GPU por software). Cena longa ganhou passeio de câmera.
 - Pendente: IA escrever `cena3d` por bloco (prompt), voz + faster-whisper, Three.js no package.json/bundle, ligar ao `reel.js` e regra de escolha do estilo por pauta.
+
+## 11/12/2026 — v14.0: Reel 3D ligado ao robô (escolha pela pauta)
+- **[motor]** A IA preenche `estilo_visual` (padrao/3d) e, no 3D, `cena3d` por bloco (vocabulário fechado no schema e no prompt). Os textos das cenas passam pelas travas do texto (número fora dos fatos, palavra proibida); o parecer do Telegram mostra as cenas (🧊 REEL 3D).
+- `reel.js`: Reel narrado vira 3D quando `reel_3d: auto` (novo no config) + a IA pediu 3D + 2/3 dos blocos têm cena; `sempre`/`nunca` forçam. Se o 3D falhar, sai o Reel HyperFrames de sempre.
+- `reel3d.gerarReel3d`: mesma voz, faster-whisper, trilha e render do reel3 (exportados de lá); Three.js virou dependência (`three@0.170.0`, o build CJS é embrulhado como `window.THREE`); prévia: `node robo/reel3d.js <id>`.
+- Testado de ponta a ponta aqui com Kokoro (sem chave do Gemini): 25 s em 3 min. Achado no teste: `three/build/three.cjs` não é exportado pelo pacote → `require.resolve('three')`. Não testado: a IA escrevendo `cena3d` de verdade (precisa do Gemini).

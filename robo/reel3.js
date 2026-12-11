@@ -597,4 +597,5 @@ async function previa(id) {
 }
 
 if (require.main === module) previa(process.argv[2]).catch(e => { console.error(e); process.exit(1); });
-module.exports = { planoGrafico, escolherFundo, valorComUnidade, gerarReelHyperframes, resumoRevisao, montarComposicao, palavrasNoTempo, trechosDeLegenda, numeroDe, palavraChave, fimDoGancho };
+module.exports = { planoGrafico, escolherFundo, valorComUnidade, gerarReelHyperframes, resumoRevisao, montarComposicao, palavrasNoTempo, trechosDeLegenda, numeroDe, palavraChave, fimDoGancho,
+  medirPalavras, mixarAudio, renderizarProjeto, GSAP, RESPIRO };   // os cinco últimos também servem ao Reel 3D (reel3d.js)
