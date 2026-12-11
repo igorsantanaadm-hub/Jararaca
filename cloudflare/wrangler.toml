@@ -17,9 +17,10 @@ new_sqlite_classes = ["Central"]
 
 # v13.4 (11/12/2026): despertador das rodadas. O cron do GitHub chegava 9 a 17 h atrasado (e pulou um especial);
 # a Cloudflare dispara no minuto certo e chama o GitHub (repository_dispatch). Horários em UTC (Brasília + 3 h):
-#   9h08 = 6h08 (rodada da manhã) · 17h07 = 14h07 (rodada da tarde) · 23h07 = 20h07 (especiais: dom, seg, ter, qui, sex, sáb)
+#   9h08 = 6h08 (rodada da manhã) · 17h07 = 14h07 (rodada da tarde) · 23h07 = 20h07 (especiais; todo dia: na quarta o robô
+#   vê que não há especial e para. A Cloudflare não aceita dia da semana 0 = domingo, "0,1,2,4,5,6" deu "invalid cron string")
 [triggers]
-crons = ["8 9 * * *", "7 17 * * *", "7 23 * * 0,1,2,4,5,6"]
+crons = ["8 9 * * *", "7 17 * * *", "7 23 * * *"]
 
 [observability]
 enabled = true
