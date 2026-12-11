@@ -1,0 +1,216 @@
+{
+  "id": "J261211-51",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-11T10:33:51.220Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Nova taxa sobre big techs",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Projeto de lei propõe nova taxa sobre big techs no Brasil.",
+      "link": "sem link (pauta sob encomenda)",
+      "data": 1796985104386,
+      "chave": "projeto de lei propoe nova taxa sobre big techs no brasil",
+      "assunto": "Nova taxa sobre big techs",
+      "veiculo": "pedido do Igor",
+      "encomenda": true
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O projeto de lei que taxa as big techs e faz parte do pacote de ajuste fiscal tramita no Congresso Nacional, tendo sido aprovado pela Câmara dos Deputados e pelo Senado em momentos diferentes do processo legislativo.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "veiculos": [
+          "Senado",
+          "Câmara",
+          "CNN Brasil",
+          "g1"
+        ]
+      },
+      {
+        "texto": "A proposta cria a Cide-Digital, com alíquota de 5% sobre a receita bruta das grandes empresas de tecnologia da informação no Brasil.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Senado",
+          "Câmara",
+          "CNN Brasil"
+        ]
+      },
+      {
+        "texto": "Para serem tributadas pela Cide-Digital, as empresas devem ter obtido cumulativamente receita bruta global igual ou superior a 750 milhões de euros e receita bruta igual ou superior a R$ 100 milhões por prestar serviços digitais tributáveis no Brasil.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Senado",
+          "Câmara",
+          "CNN Brasil"
+        ]
+      },
+      {
+        "texto": "O projeto também aumenta a Contribuição Social sobre o Lucro Líquido (CSLL) de bancos, com divergência entre as fontes quanto à alíquota anterior: de 20% para 25% segundo o Senado [1], e de 0% para 25% segundo a Câmara [2].",
+        "status": "DIVERGENTE",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Senado",
+          "Câmara"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Projeto de Lei nº 6.155/2026",
+    "consulta_oficial": "PL 6155/2026 Congresso Nacional",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Conferir o andamento da tramitação e votações finais no Congresso Nacional.",
+    "nao_da_para_afirmar": "Que a proposta já se transformou em lei em vigor.",
+    "falta": "Texto final sancionado e publicado no Diário Oficial da União.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a proposta de tributação das big techs por meio de projeto de lei está confirmado pelas fontes.",
+    "ajustes": []
+  },
+  "alertas": [
+    "há número DIVERGENTE entre veículos: confira se o texto não usa a versão em disputa"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 2 é forte, direto e atrai o leitor debatendo uma falácia econômica comum com ironia."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Ajuste fiscal: projeto que taxa big techs e aumenta tributo de bancos volta à Câmara — Senado Notícias",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/10/ajuste-fiscal-projeto-que-taxa-big-techs-e-aumenta-tributo-de-bancos-volta-a-camara",
+      "data": "Thu, 10 Dec 2026 21:24:24 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "camara.leg.br",
+      "titulo": "Câmara aprova projeto do ajuste fiscal que taxa big techs e rejeita liberação de cigarros eletrônicos - Portal da Câmara dos Deputados",
+      "url": "https://www.camara.leg.br/noticias/1328054-camara-aprova-projeto-do-ajuste-fiscal-que-taxa-big-techs-e-rejeita-liberacao-de-cigarros-eletronicos",
+      "data": "Thu, 10 Dec 2026 02:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "cnnbrasil.com.br",
+      "titulo": "Taxação sobre big techs deve atingir de 15 a 20 plataformas | Blogs | CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/blogs/daniel-rittner/politica/taxacao-sobre-big-techs-deve-atingir-de-15-a-20-plataformas",
+      "data": "Thu, 10 Dec 2026 15:22:26 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "g1.globo.com",
+      "titulo": "Câmara aprova projeto que taxa big techs e aumenta imposto sobre bancos: como votaram os deputados | G1",
+      "url": "https://g1.globo.com/politica/votacoes-no-congresso/noticia/2026/12/09/camara-aprova-texto-base-de-projeto-que-taxa-big-techs-aumenta-imposto-sobre-bancos-e-legaliza-vapes-como-votaram-os-deputados.ghtml",
+      "data": "Thu, 10 Dec 2026 01:40:07 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Nova Cide-Digital taxa receita bruta de big techs",
+    "cartao_aconteceu": "O projeto de lei cria a Cide-Digital com alíquota de 5% sobre a receita bruta de empresas de tecnologia com faturamento global superior a 750 milhões de euros e receita no Brasil de pelo menos R$ 100 milhões.",
+    "cartao_debate": "Quem realmente paga a nova taxa cobrada das grandes empresas de tecnologia?",
+    "cartao_lado": "O imposto nunca é pago apenas pela empresa; ele é embutido no preço e cobrado do consumidor final.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Mostra como a intervenção fiscal afeta o mercado e recai sobre o consumidor final.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Alguns liberais aceitam impostos sobre consumo neutros, enquanto outros rejeitam qualquer tributação coercitiva.",
+    "contra": "O imposto pode ser repassado ao consumidor.",
+    "rebatida": "Nenhum imposto é repassado de graça; ele reduz a renda de quem produz e encarece o serviço.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A ilusão de que empresa paga imposto.",
+    "ganchos_alternativos": [
+      "A conta da nova taxa chega no seu bolso.",
+      "O governo inventou mais um imposto para você pagar."
+    ],
+    "legenda": "A conta da nova taxa chega no seu bolso. O projeto de lei propõe a criação da Cide-Digital com alíquota de 5% sobre a receita bruta de empresas de tecnologia, segundo o g1. Para serem tributadas, as empresas devem ter receita global igual ou superior a 750 milhões de euros e receita no Brasil de R$ 100 milhões, segundo o g1. Achou que a empresa ia arcar com o custo sozinha? O imposto sempre sobra para quem consome.",
+    "cta": "Manda pro amigo que acha que imposto em empresa sai de graça.",
+    "story": "Você acha que a nova taxa nas big techs afeta só os bilionários?",
+    "enquete": [
+      "Paga a empresa",
+      "Paga o usuário"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post alinhado com as regras de fatos, tom e formatação exigidos.",
+    "slides": [
+      {
+        "titulo": "A conta da nova taxa chega no seu bolso.",
+        "texto": "O Congresso avança com um projeto de lei criando mais um imposto sobre a tecnologia.",
+        "visual": "Fundo preto, texto grande em amarelo e branco."
+      },
+      {
+        "titulo": "Nasce a Cide-Digital",
+        "texto": "A proposta cria a Cide-Digital, com alíquota de 5% sobre a receita bruta das grandes empresas de tecnologia no Brasil.",
+        "visual": "Destaque para o percentual de 5% em amarelo brilhante."
+      },
+      {
+        "titulo": "Quem entra na mira?",
+        "texto": "Empresas com receita global igual ou superior a 750 milhões de euros e receita no Brasil de R$ 100 milhões.",
+        "visual": "Gráfico simples com os números 750 milhões de euros e R$ 100 milhões."
+      },
+      {
+        "titulo": "A ilusão do imposto grátis",
+        "texto": "Nenhum imposto é absorvido magicamente pela empresa. Ele entra no custo e sobra para o consumidor.",
+        "visual": "Ilustração simples de uma etiqueta de preço subindo."
+      },
+      {
+        "titulo": "O governo gasta, você paga.",
+        "texto": "O governo inventa novas fontes de arrecadação e quem banca a fatura no fim do mês é sempre você.",
+        "visual": "Texto centralizado com tarja amarela."
+      },
+      {
+        "titulo": "Compartilhe",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": []
+  },
+  "historico": [
+    {
+      "ts": "2026-12-11T10:33:51.220Z",
+      "acao": "criado"
+    }
+  ],
+  "encomenda": {
+    "pedido": "Nova taxa sobre big techs via projeto de lei",
+    "origem": "github",
+    "pedida_em": "2026-12-11T10:33:51.220Z"
+  },
+  "mensagem_pendente": "🐍 JARARACA · 11/12 · PAUTA (encomenda) · nota 8/10\nID: J261211-51\n🗂️ Carrossel — Permite explicar os impactos da nova taxa de forma clara e detalhada. (2ª opção: reel_narrado)\nNova taxa sobre big techs\n📰 Projeto de lei propõe nova taxa sobre big techs no Brasil. — pedido do Igor\n\n🔎 CHECAGEM (Tavily + Gemini, regras no código)\n✅ O projeto de lei que taxa as big techs e faz parte do pacote de ajuste fiscal tramita no Congresso Nacional, tendo sido aprovado pela Câmara dos Deputados e pelo Senado em momentos diferentes do processo legislativo. — CONFIRMADO (Senado, Câmara, CNN Brasil, g1) [1][2][3][4]\n✅ A proposta cria a Cide-Digital, com alíquota de 5% sobre a receita bruta das grandes empresas de tecnologia da informação no Brasil. — CONFIRMADO (Senado, Câmara, CNN Brasil) [1][2][3]\n✅ Para serem tributadas pela Cide-Digital, as empresas devem ter obtido cumulativamente receita bruta global igual ou superior a 750 milhões de euros e receita bruta igual ou superior a R$ 100 milhões por prestar serviços digitais tributáveis no Brasil. — CONFIRMADO (Senado, Câmara, CNN Brasil) [1][2][3]\n⚠️ O projeto também aumenta a Contribuição Social sobre o Lucro Líquido (CSLL) de bancos, com divergência entre as fontes quanto à alíquota anterior: de 20% para 25% segundo o Senado [1], e de 0% para 25% segundo a Câmara [2]. — DIVERGENTE (Senado, Câmara) [1][2]\n🏛️ Ato: Projeto de Lei nº 6.155/2026\n📍 Status atual: AINDA NÃO VALE — REVISAR NA VÉSPERA: Conferir o andamento da tramitação e votações finais no Congresso Nacional.\n🚫 Não dá para afirmar: Que a proposta já se transformou em lei em vigor.\n⚠️ Falta: Texto final sancionado e publicado no Diário Oficial da União.\n\n🧭 Linha: liberal clássico — Mostra como a intervenção fiscal afeta o mercado e recai sobre o consumidor final.\n📚 Princípio: Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.\n   Onde liberais divergem: Alguns liberais aceitam impostos sobre consumo neutros, enquanto outros rejeitam qualquer tributação coercitiva.\n   Contra: O imposto pode ser repassado ao consumidor. → Nenhum imposto é repassado de graça; ele reduz a renda de quem produz e encarece o serviço.\n   Evitar: Defender reforma tributária para simplificar como se tornasse o imposto justo.\n\n🪝 Gancho: A ilusão de que empresa paga imposto.\n   Alternativas: A conta da nova taxa chega no seu bolso. / O governo inventou mais um imposto para você pagar.\n\n🗂️ SLIDES (4:5 · 1080×1350)\n1) A CONTA DA NOVA TAXA CHEGA NO SEU BOLSO. — O Congresso avança com um projeto de lei criando mais um imposto sobre a tecnologia.\n   🎨 Fundo preto, texto grande em amarelo e branco.\n2) NASCE A CIDE-DIGITAL — A proposta cria a Cide-Digital, com alíquota de 5% sobre a receita bruta das grandes empresas de tecnologia no Brasil.\n   🎨 Destaque para o percentual de 5% em amarelo brilhante.\n3) QUEM ENTRA NA MIRA? — Empresas com receita global igual ou superior a 750 milhões de euros e receita no Brasil de R$ 100 milhões.\n   🎨 Gráfico simples com os números 750 milhões de euros e R$ 100 milhões.\n4) A ILUSÃO DO IMPOSTO GRÁTIS — Nenhum imposto é absorvido magicamente pela empresa. Ele entra no custo e sobra para o consumidor.\n   🎨 Ilustração simples de uma etiqueta de preço subindo.\n5) O GOVERNO GASTA, VOCÊ PAGA. — O governo inventa novas fontes de arrecadação e quem banca a fatura no fim do mês é sempre você.\n   🎨 Texto centralizado com tarja amarela.\n6) COMPARTILHE — @jararacacorp\n   🎨 Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.\n\n✍️ LEGENDA (com citação e CTA):\nA conta da nova taxa chega no seu bolso. O projeto de lei propõe a criação da Cide-Digital com alíquota de 5% sobre a receita bruta de empresas de tecnologia, segundo o g1. Para serem tributadas, as empresas devem ter receita global igual ou superior a 750 milhões de euros e receita no Brasil de R$ 100 milhões, segundo o g1. Achou que a empresa ia arcar com o custo sozinha? O imposto sempre sobra para quem consome.\n\nCompartilhe\n\n📱 STORY: Você acha que a nova taxa nas big techs afeta só os bilionários? — Enquete: Paga a empresa / Paga o usuário\n🏷️ Rodapé da arte: Fonte: Senado, Câmara e CNN Brasil, 11/12/2026\n\n🧐 REVISOR:\n🪝 gancho trocado pela opção mais forte — O gancho 2 é forte, direto e atrai o leitor debatendo uma falácia econômica comum com ironia.\n🛡️ TRAVAS: ⚠️ há número DIVERGENTE entre veículos: confira se o texto não usa a versão em disputa\n🔧 Corrigido automaticamente: jargão no texto público: aparato estatal (fale como o povo na fila do pão)\n\n🧾 PARECER\n✅ formato: 🗂️ Carrossel\n⚠️ fatos e números checados com fonte\n✅ sem comparação enganosa\n⚠️ status atual da medida — AINDA NÃO VALE; revisar na véspera\n👤 tema e princípio certos para o caso (Tributação)\n✅ linha do dia: liberal clássico\n✅ sem termo de risco, imputação, intenção ou vida privada\n✅ citação (nenhuma)\n✅ CTA único\n➖ módulo incoerência: não se aplica\n👤 visual dentro da identidade (a arte ainda não foi gerada)\n\n⚖️ VEREDITO DA IA: APROVÁVEL — Post alinhado com as regras de fatos, tom e formatação exigidos. (revise os alertas)\nNada foi publicado: material para a sua aprovação.\n\n🔗 MATÉRIAS\n[0] Notícia original — sem link (pauta sob encomenda)\n[1] www12.senado.leg.br — https://www12.senado.leg.br/noticias/materias/2026/12/10/ajuste-fiscal-projeto-que-taxa-big-techs-e-aumenta-tributo-de-bancos-volta-a-camara\n[2] camara.leg.br — https://www.camara.leg.br/noticias/1328054-camara-aprova-projeto-do-ajuste-fiscal-que-taxa-big-techs-e-rejeita-liberacao-de-cigarros-eletronicos\n[3] cnnbrasil.com.br — https://www.cnnbrasil.com.br/blogs/daniel-rittner/politica/taxacao-sobre-big-techs-deve-atingir-de-15-a-20-plataformas\n[4] g1.globo.com — https://g1.globo.com/politica/votacoes-no-congresso/noticia/2026/12/09/camara-aprova-texto-base-de-projeto-que-taxa-big-techs-aumenta-imposto-sobre-bancos-e-legaliza-vapes-como-votaram-os-deputados.ghtml",
+  "cartao_pendente": "📝 PAUTA SOB ENCOMENDA — você pediu: \"Nova taxa sobre big techs via projeto de lei\"\n⚠️ assunto parecido com uma pauta entregue nos últimos dias\n\n🐍 PAUTA J261211-51 · 🗂️ Carrossel · nota 8/10\n\n📌 TEMA: Nova Cide-Digital taxa receita bruta de big techs\n📰 O QUE ACONTECEU: O projeto de lei cria a Cide-Digital com alíquota de 5% sobre a receita bruta de empresas de tecnologia com faturamento global superior a 750 milhões de euros e receita no Brasil de pelo menos R$ 100 milhões.\n💬 O QUE VAMOS DEBATER: Quem realmente paga a nova taxa cobrada das grandes empresas de tecnologia?\n🎯 NOSSO LADO: O imposto nunca é pago apenas pela empresa; ele é embutido no preço e cobrado do consumidor final.\n🪝 GANCHO: \"A ilusão de que empresa paga imposto.\"\n\n⚠️ Ainda não vale. Antes de publicar: conferir o andamento da tramitação e votações finais no Congresso Nacional.\n⚠️ há número DIVERGENTE entre veículos: confira se o texto não usa a versão em disputa\n✅ Checado · IA: aprovável"
+}
