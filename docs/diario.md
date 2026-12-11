@@ -407,3 +407,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Render: ~45 s para 9,4 s em 4 núcleos com GPU por software (um Reel de 40 s daria uns 3 min). Three.js e GSAP vão locais (bundle do Three em IIFE com esbuild).
 - Bug achado: no render do HyperFrames o canvas WebGL saía com retângulos vazados; resolvido copiando cada quadro para um canvas 2D.
 - Só protótipo: fala e números de exemplo, sem voz e sem checagem; nada ligado ao robô.
+
+## 11/12/2026 — protótipo de Reel em colagem de papel
+- `experimentos/prototipo-colagem/gerar.js`: HTML + GSAP no HyperFrames, 10,4 s, mesmo tema do 3D. Papel com textura por filtro SVG (sem imagem), recortes com borda rasgada (polígono com semente fixa), fita adesiva, grifo amarelo-limão, manchete redesenhada (veículo fictício, rodapé "Manchete redesenhada"), número gigante, anos riscados com 2022 circulado, CTA "comenta CONTA" + "manda pra quem paga imposto".
+- Render: ~38 s para 10,4 s (mais leve que o 3D, ~45 s para 9,4 s).
+- Bugs do 1º render: `fromTo` do clarão sem `immediateRender: false` deixava a cena 1 lavada; risco com `scaleX(0) rotate()` no CSS não animava no GSAP (passou para `gsap.set`).
+- Só protótipo; nada ligado ao robô.
