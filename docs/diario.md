@@ -401,3 +401,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Legisverso (61 s, 6,7 mil curtidas): animação 3D estilo blocos, legenda palavra a palavra no centro, título de cena no topo, ~17 cortes (1 a cada 3,5 s), números viram objeto (anos em blocos vermelho/azul, barras −10%/−30%). Gancho: pergunta "Lula sem salário?" já no 1º quadro.
 - O Sócio (168 s, 36 mil curtidas): apresentador na metade de baixo + colagem em papel (recortes, grifo amarelo-limão, print de manchete grifado, linha do tempo). Gancho: frase-choque com foto do presidente nos 2 primeiros segundos; CTA "comenta LAMBARI" e "manda pra quem vende pela internet".
 - Aproveitável sem quebrar travas: título de cena + legenda palavra a palavra, número virando objeto, print de manchete grifado (já temos a capa `documento`), CTA de comentário com palavra-chave. Foto de político (O Sócio) e caricatura de político (Legisverso) esbarram na regra "sem foto de político": decisão do dono.
+
+## 11/12/2026 — protótipo de Reel 3D com bonecos de blocos
+- `experimentos/prototipo-3d/` (cena.js + gerar.js): Three.js dentro do HyperFrames 0.9.104, cena de 9,4 s (Congresso genérico, boneco "deputado", 12 blocos de ano caindo e ficando vermelhos, 2022 azul), título de cena + legenda palavra por palavra. Tudo é função do tempo, o HyperFrames controla o relógio pelo GSAP.
+- Render: ~45 s para 9,4 s em 4 núcleos com GPU por software (um Reel de 40 s daria uns 3 min). Three.js e GSAP vão locais (bundle do Three em IIFE com esbuild).
+- Bug achado: no render do HyperFrames o canvas WebGL saía com retângulos vazados; resolvido copiando cada quadro para um canvas 2D.
+- Só protótipo: fala e números de exemplo, sem voz e sem checagem; nada ligado ao robô.
