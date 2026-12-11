@@ -1,6 +1,6 @@
 {
   "id": "J261211-1",
-  "status": "pendente",
+  "status": "aprovado",
   "versao": 1,
   "criado": "2026-12-11T11:51:34.046Z",
   "formato": "carrossel",
@@ -229,6 +229,40 @@
     {
       "ts": "2026-12-11T11:51:34.046Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-11T11:52:19.316Z",
+      "acao": "aprovado"
+    },
+    {
+      "ts": "2026-12-11T11:52:19.351Z",
+      "acao": "agendado para 2026-12-11T22:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-11T11:54:12.359Z",
+      "acao": "arte gerada (carrossel, 6 imagem(ns))"
     }
-  ]
+  ],
+  "agendado": "2026-12-11T22:00:00.000Z",
+  "com_principio": false,
+  "arte": {
+    "variante": "carrossel",
+    "arquivos": [
+      "pautas/J261211-1-arte/01-capa.png",
+      "pautas/J261211-1-arte/02-fato.png",
+      "pautas/J261211-1-arte/03-numero.png",
+      "pautas/J261211-1-arte/04-numero.png",
+      "pautas/J261211-1-arte/05-fato.png",
+      "pautas/J261211-1-arte/06-fato.png"
+    ],
+    "gerada": "2026-12-11T11:54:12.359Z",
+    "foto": {
+      "credito": "Foto: Waldemir Barreto/Agência Senado",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/10/ajuste-fiscal-projeto-que-taxa-big-techs-e-aumenta-tributo-de-bancos-volta-a-camara/20261210_01759w.jpg",
+      "banco": "agencias",
+      "licenca": "Agência Senado",
+      "livre": "agencia",
+      "conferida": true
+    }
+  }
 }
