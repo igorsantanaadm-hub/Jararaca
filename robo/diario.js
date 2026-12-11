@@ -1042,12 +1042,36 @@ function pautasNoDisco() {
 }
 
 // ------------------------------------------------------------------ principal
+// v13.4 (11/12/2026): o cron do GitHub chegava 9 a 17 h atrasado. Quem dispara agora é o Worker da Cloudflare
+// (repository_dispatch "diario", com a rodada), na hora certa; o cron do GitHub fica de reserva.
+// Rodada de reserva (schedule) que chega mais de 3 h atrasada não roda, e nenhuma rodada automática roda duas vezes.
+// O manual (botão Run workflow) roda sempre.
+const HORA_RODADA = { manha: [9, 8], tarde: [17, 7] };   // UTC, igual aos crons do Worker e do workflow
+function rodadaAgendada(origem, rodada, agora = new Date(), feitas = {}) {
+  const r = HORA_RODADA[rodada] ? rodada : (ehRodadaDaTarde(agora) ? 'tarde' : 'manha');
+  const [h, m] = HORA_RODADA[r];
+  let alvo = Date.UTC(agora.getUTCFullYear(), agora.getUTCMonth(), agora.getUTCDate(), h, m);
+  if (alvo > agora.getTime() + 30 * 60000) alvo -= 86400000;   // a hora da rodada ainda não chegou hoje: é a de ontem
+  const atrasoH = (agora.getTime() - alvo) / 3600000;
+  const chave = diaBR(new Date(alvo)) + '-' + r;
+  const auto = origem === 'schedule' || origem === 'repository_dispatch';
+  const pular = origem === 'schedule' && atrasoH > 3 ? 'o agendamento do GitHub chegou ' + atrasoH.toFixed(1) + ' h atrasado'
+    : auto && feitas[chave] ? 'a rodada ' + chave + ' já foi feita (' + String(feitas[chave]).slice(11, 16) + ' UTC)' : null;
+  return { rodada: r, chave, atrasoH, pular };
+}
 async function principal() {
   if (CITACOES.length < 20) throw new Error('manual.txt sem a lista de citações');
-  const tarde = ehRodadaDaTarde();
+  const memoria = lerMemoria();
+  const origem = process.env.ORIGEM || 'manual';
+  const ag = rodadaAgendada(origem, process.env.RODADA, new Date(), memoria._rodadas || {});
+  if (ag.pular) { log('rodada pulada: ' + ag.pular); return; }
+  memoria._rodadas = Object.fromEntries(Object.entries(memoria._rodadas || {}).filter(([k]) => k >= diaBR(new Date(Date.now() - 7 * 86400000))));
+  memoria._rodadas[ag.chave] = new Date().toISOString();
+  salvarMemoria(memoria);
+  log('rodada ' + ag.chave + ' (' + origem + (ag.atrasoH > 0.2 ? ', ' + ag.atrasoH.toFixed(1) + ' h depois do horário' : '') + ')');
+  const tarde = ag.rodada === 'tarde';
   const dia = resumoDoDia(pautasNoDisco());
   if (tarde && dia.especial && cfg.pautas_por_rodada) { log('rodada da tarde pulada: hoje o especial ocupa as ' + (cfg.horario_especiais || 19) + 'h'); return; }
-  const memoria = lerMemoria();
   lembrarEncomendas(memoria);   // assunto pedido pelo /pauta não volta na rodada do dia
   const { candidatos } = await coletar(memoria);
   if (!candidatos.length) { await telegram('🐍 Jararaca ' + hoje() + ': nenhuma notícia nova nas fontes hoje.'); return; }
@@ -1119,7 +1143,7 @@ if (require.main === module) {
   });
 }
 module.exports = { emPortugues, principal, avisoDoDia, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
-  reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero, resumoDoDia, ehRodadaDaTarde, datasDoCalendario,
+  reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero, resumoDoDia, ehRodadaDaTarde, datasDoCalendario, rodadaAgendada,
   // usados pela pauta sob encomenda (robo/encomenda.js)
   produzir, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,
   // usados pelos especiais (robo/especiais.js)

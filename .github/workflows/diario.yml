@@ -5,6 +5,8 @@ on:
     - cron: '8 9 * * *'    # todo dia às 6h08 de Brasília (9h08 UTC; fora da hora cheia e antes do pico, o GitHub atrasa menos)
     - cron: '7 17 * * *'   # v13.1: 2ª rodada às 14h07 de Brasília (notícia das 19h). Não roda em dia de especial
   workflow_dispatch:        # botão "Run workflow" para rodar na hora
+  repository_dispatch:      # v13.4: o Worker da Cloudflare dispara na hora certa (o cron do GitHub chegava 9 a 17 h atrasado)
+    types: [diario]         # e manda a rodada (manha/tarde); o cron acima fica de reserva e não repete rodada já feita
 
 permissions:
   contents: write           # para salvar a memória e as pautas
@@ -41,6 +43,8 @@ jobs:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ORIGEM: ${{ github.event_name == 'workflow_dispatch' && 'manual' || github.event_name }}
+          RODADA: ${{ github.event.client_payload.rodada || (github.event.schedule == '7 17 * * *' && 'tarde') || (github.event.schedule == '8 9 * * *' && 'manha') || '' }}
         run: node robo/diario.js
 
       - name: Salvar memória e pautas

@@ -389,3 +389,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Hoje até 7h40 nenhuma rodada; o único post do dia é a encomenda J261211-51 (12h), feita 3 min antes do merge da v13 → ainda no layout antigo (slide Compartilhe, princípio genérico, "Fato 4/5" em slide de opinião).
 - 10/12: as 2 pautas da rodada (J261210-1/2) foram descartadas; a big tech voltou como encomenda. Métricas de 07 a 09/12: Reels com alcance 4–6 e 50–75% pulando nos 3 primeiros segundos; carrosséis com alcance 10–16; zero compartilhamentos.
 - Proposta: o Worker da Cloudflare (cron trigger, plano grátis) dispara diário e especiais na hora certa; o cron do GitHub fica só de reserva com trava para não rodar duas vezes.
+
+## 11/12/2026 — v13.4: Worker da Cloudflare dispara as rodadas na hora
+- `cloudflare/wrangler.toml` ganhou Cron Triggers (9h08, 17h07 e 23h07 UTC) e o `worker.js` um `scheduled` que chama `repository_dispatch` "diario" (com a rodada manha/tarde) e "especial". Diário e Especiais aceitam esses eventos.
+- O cron do GitHub virou reserva: chegando > 3 h atrasado não roda; rodada automática não repete (`memoria._rodadas`); manual roda sempre. O especial usa o dia do horário marcado (o de terça rodando na quarta preparava o tipo errado).
+- Depende do dono rodar `npx wrangler deploy` em `cloudflare/` depois do merge (passo no LEIAME). Worker testado só com fetch simulado.
