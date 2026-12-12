@@ -437,3 +437,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Aparência (pele, cabelo, barba, terno, gravata sem cor de partido) só com `aprovado: true` em `config.yml → caricaturas`; sem aprovação o boneco sai em tom neutro (manequim) com o nome.
 - Chaves `reel_caricaturas` e `caricaturas_pausadas`; pausa automática 16/08–31/10 em anos pares. Lula, Bolsonaro e Moraes cadastrados como rascunho (aprovado: false).
 - Palito: perna direita sobrepunha a esquerda (sinal do ângulo); zoom 1,5→1,25 para não cortar as bordas.
+
+## 2026-12-12 — v14.1: cadastro das caricaturas e galeria **[motor]**
+- Lula aprovado pelo dono; outros 26 nomes frequentes cadastrados como rascunho (aprovado: false), incluindo Alckmin, Haddad, Motta, Alcolumbre, ministros do STF e governadores.
+- Nova galeria (`experimentos/galeria-caricaturas/gerar.js`) mostra todos, 3 por quadro, para conferir antes de aprovar.
+- Placas de nome limitadas a 1,6 de largura: com 3 pessoas lado a lado elas se sobrepunham.
+- Mulheres ficam de fora por enquanto, porque o boneco do kit só tem cabelo curto. Os traços do kit são poucos, então quem identifica a pessoa é a etiqueta.

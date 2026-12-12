@@ -202,8 +202,9 @@
     return g;
   }
   // etiqueta com o nome da pessoa real, flutuando acima da cabeça (sempre de frente para a câmera)
+  // placa do nome: até 1,6 de largura — com 3 pessoas lado a lado (1,75 entre elas) as placas não se tocam; nome comprido encolhe a letra
   function etiquetaNome(b, texto) {
-    const p = placa(texto, { largura: Math.min(2.6, 0.5 + texto.length * 0.16), altura: 0.42, fundo: '#0C0C0C', cor: AM, borda: AM });
+    const p = placa(texto, { largura: Math.min(1.6, 0.5 + texto.length * 0.16), altura: 0.42, fundo: '#0C0C0C', cor: AM, borda: AM });
     p.position.set(0, 3.05, 0); p.castShadow = false; b.add(p); b.userData.etiqueta = p;
   }
 
@@ -333,7 +334,7 @@
     const pos = pers.map((p, j) => LADOS[p.lado] != null ? LADOS[p.lado] : (pers.length === 1 ? -1.75 : [-1.75, 1.75, 0][j]));
     // pessoa real sem aparência aprovada: boneco de tom neutro (manequim), para não retratar a pessoa errado
     const bonecos = pers.map((p, j) => { const b = boneco(p.cargo, i + j, p.aparencia || (p.etiqueta ? { pele: 'neutra', cabelo: 'grisalho' } : null)); b.position.set(pos[j], 0, 1.6);
-      if (p.etiqueta) { etiquetaNome(b, p.etiqueta); b.userData.etiqueta.position.x = pos[j] < 0 ? 0.4 : pos[j] > 0 ? -0.4 : 0; }   // etiqueta puxada para dentro da tela
+      if (p.etiqueta) { etiquetaNome(b, p.etiqueta); b.userData.etiqueta.position.x = pers.length < 3 ? (pos[j] < 0 ? 0.3 : pos[j] > 0 ? -0.3 : 0) : 0; }   // etiqueta puxada para dentro da tela (com 3, fica sobre a cabeça)
       g.add(b); return b; });
     // objeto fica do lado livre: um personagem à esquerda → objeto à direita; dois → no meio, atrás
     let ax = 0.9; if (pers.length === 1 && pos[0] > 0) ax = -0.9; if (pers.length !== 1) ax = 0;
