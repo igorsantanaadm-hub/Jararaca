@@ -446,3 +446,6 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ## 2026-12-12 — cadastro: Ratinho Jr e Zanin **[motor]**
 - Mais 2 nomes em rascunho (29 no total, só Lula aprovado). Galeria refeita com todos. A rodada 3D real continua parada: o app do celular não salva as chaves (o formulário só mostra "Negar").
+
+## 2026-12-12 — todas as caricaturas aprovadas **[motor]**
+- O dono aprovou as 29 caricaturas da galeria (`aprovado: true`). Continuam valendo as regras fixas e a pausa eleitoral. A rodada 3D real segue sem as chaves do Gemini e do Tavily: rede liberada não basta.
