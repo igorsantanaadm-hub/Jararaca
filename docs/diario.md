@@ -443,3 +443,6 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Nova galeria (`experimentos/galeria-caricaturas/gerar.js`) mostra todos, 3 por quadro, para conferir antes de aprovar.
 - Placas de nome limitadas a 1,6 de largura: com 3 pessoas lado a lado elas se sobrepunham.
 - Mulheres ficam de fora por enquanto, porque o boneco do kit só tem cabelo curto. Os traços do kit são poucos, então quem identifica a pessoa é a etiqueta.
+
+## 2026-12-12 — cadastro: Ratinho Jr e Zanin **[motor]**
+- Mais 2 nomes em rascunho (29 no total, só Lula aprovado). Galeria refeita com todos. A rodada 3D real continua parada: o app do celular não salva as chaves (o formulário só mostra "Negar").
