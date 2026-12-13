@@ -1,6 +1,6 @@
 {
   "id": "J261211-1",
-  "status": "aprovado",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-12-11T11:51:34.046Z",
   "formato": "carrossel",
@@ -241,9 +241,16 @@
     {
       "ts": "2026-12-11T11:54:12.359Z",
       "acao": "arte gerada (carrossel, 6 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-13T17:13:05.520Z",
+      "acao": "publicado no Instagram (18380332165215002)"
+    },
+    {
+      "ts": "2026-12-13T17:13:09.185Z",
+      "acao": "arte do story gerada"
     }
   ],
-  "agendado": "2026-12-11T22:00:00.000Z",
   "com_principio": false,
   "arte": {
     "variante": "carrossel",
@@ -264,5 +271,35 @@
       "livre": "agencia",
       "conferida": true
     }
+  },
+  "publicacao": {
+    "id": "18380332165215002",
+    "permalink": "https://www.instagram.com/p/Dg5Yy34jQtv/",
+    "quando": "2026-12-13T17:12:47+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261211-1/01-capa.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261211-1/02-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261211-1/03-numero.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261211-1/04-numero.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261211-1/05-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261211-1/06-fato.jpg"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "113428610355794_1873892567648082",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1873892567648082",
+      "pagina": "Jararaca Corporation"
+    },
+    "buffer": [
+      {
+        "servico": "twitter",
+        "nome": "jararacacorp",
+        "id": "6b1ed21f57640054288e4491"
+      }
+    ]
+  },
+  "story_arte": {
+    "arquivo": "pautas/J261211-1-arte/story.png",
+    "gerada": "2026-12-13T17:13:09.185Z"
   }
 }
