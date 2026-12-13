@@ -216,8 +216,15 @@
     {
       "ts": "2026-12-13T17:13:12.302Z",
       "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2026-12-13T22:00:23.000Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2026-12-13T22:00:23.285Z",
+      "acao": "arte atrasada: tirado da agenda"
     }
   ],
-  "agendado": "2026-12-13T22:00:00.000Z",
-  "render_pedido": "2026-12-13T17:13:12.302Z"
+  "render_pedido": "2026-12-13T22:00:23.000Z"
 }
