@@ -1,6 +1,6 @@
 {
   "id": "J261213-51",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-12-13T23:14:00.126Z",
   "formato": "imagem",
@@ -158,11 +158,39 @@
     {
       "ts": "2026-12-13T23:14:03.984Z",
       "acao": "enviada ao Telegram (pauta sob encomenda)"
+    },
+    {
+      "ts": "2026-12-13T23:14:39.781Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-12-13T23:14:39.801Z",
+      "acao": "agendado para 2026-12-14T15:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-13T23:14:54.647Z",
+      "acao": "arte gerada (numero, 1 imagem(ns))"
     }
   ],
   "encomenda": {
     "pedido": "água mineral perde alíquota zero",
     "origem": "github",
     "pedida_em": "2026-12-13T23:14:00.126Z"
+  },
+  "agendado": "2026-12-14T15:00:00.000Z",
+  "arte": {
+    "variante": "numero",
+    "arquivos": [
+      "pautas/J261213-51-arte/arte.png"
+    ],
+    "gerada": "2026-12-13T23:14:54.647Z",
+    "foto": {
+      "credito": "Foto: Senado Federal · CC BY 2.0 · Flickr",
+      "url": "https://live.staticflickr.com/1560/26499146366_eb97e9ebb6_b.jpg",
+      "banco": "oficiais",
+      "licenca": "CC BY 2.0",
+      "livre": "by",
+      "conferida": true
+    }
   }
 }
