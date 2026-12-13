@@ -1,14 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Governo confirma imposto de 5% sobre LCI e LCA (Governo confirma imposto de 5% sobre LCI, LCA e outros títulos isentos) governo confirma imposto sobre LCI e LCA",
-      "ts": 1796683604961
-    },
-    {
-      "t": "Governo quer cobrar Imposto de Renda no agronegócio (Governo quer cobrar Imposto de Renda no agronegócio para arrecadar R$ 6 bi) governo quer cobrar IR no agronegocio",
-      "ts": 1796683691742
-    },
-    {
       "t": "PL no Senado pune bancos por recusar políticos (Prisão e multa: PL no Senado prevê punição a bancos por recusar políticos) Senado avalia punir bancos por recusar politicos",
       "ts": 1796764846056
     },
@@ -43,11 +35,18 @@
     {
       "t": "Congressistas aprovam ajuste fiscal e doações empresariais (Congresso aprova arrocho fiscal e aproveita para voltar com o financiamento privado das campanhas) Congresso aprova ajuste fiscal e campanhas",
       "ts": 1797009683374
+    },
+    {
+      "t": "Pochmann defende big tech pública no Brasil (Pochmann defende criação de big tech pública brasileira no governo Lula) Pochmann defende big tech pública brasileira",
+      "ts": 1797181855013
     }
   ],
-  "_barradas": {},
-  "governo confirma imposto de 5 sobre lci lca e outros titulos isentos": 1796683604961,
-  "governo quer cobrar imposto de renda no agronegocio para arrecadar r 6": 1796683691742,
+  "_barradas": {
+    "governo inclui agua mineral na regra geral de tributacao da reforma tr": 1797181718935,
+    "passagem para a europa dispara com novo imposto da reforma de lula nao": 1797181753237,
+    "reforma tributaria eleva em 350 a aliquota federal sobre o papel higie": 1797181770109,
+    "camara do rio de janeiro aprova taxa de ate r 20 por dia para turistas": 1797181807149
+  },
   "prisao e multa pl no senado preve punicao a bancos por recusar politic": 1796764846056,
   "regra contra penduricalhos tem efeito inverso e faz salario de juizes ": 1796764999225,
   "senado discute pec que preve corte de emendas parlamentares e reducao ": 1796860980600,
@@ -57,8 +56,10 @@
   "projeto de lei propoe nova taxa sobre big techs no brasil": 1796989837165,
   "senado aprova pacote que taxa big techs e eleva imposto de bancos sena": 1796989892072,
   "_rodadas": {
-    "2026-12-11-tarde": "2026-12-11T17:07:59.565Z"
+    "2026-12-11-tarde": "2026-12-11T17:07:59.565Z",
+    "2026-12-13-tarde": "2026-12-13T17:07:44.908Z"
   },
-  "_worker": "2026-12-11T17:07:59.565Z",
-  "congresso aprova arrocho fiscal e aproveita para voltar com o financia": 1797009683374
+  "_worker": "2026-12-13T17:07:44.908Z",
+  "congresso aprova arrocho fiscal e aproveita para voltar com o financia": 1797009683374,
+  "pochmann defende criacao de big tech publica brasileira no governo lul": 1797181855013
 }

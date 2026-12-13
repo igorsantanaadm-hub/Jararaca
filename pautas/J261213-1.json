@@ -1,0 +1,209 @@
+{
+  "id": "J261213-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-13T17:10:57.125Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Pochmann defende big tech pública no Brasil",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Pochmann defende criação de big tech pública brasileira no governo Lula",
+      "link": "https://www.poder360.com.br/poder-tech/pochmann-defende-criacao-de-big-tech-publica-brasileira-no-governo-lula/",
+      "data": 1797179129000,
+      "veiculo": "Poder360",
+      "chave": "pochmann defende criacao de big tech publica brasileira no governo lul",
+      "id": 12,
+      "nota": 8,
+      "assunto": "Pochmann defende big tech pública brasileira"
+    },
+    "tema_manual": "Regulação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Marcio Pochmann defendeu a criação de uma big tech pública brasileira articulando Correios, Telebras, Serpro e Dataprev.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "oantagonista.com.br",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "A proposta foi apresentada em artigo e em postagem no perfil de Pochmann no X em dezembro de 2026.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "oantagonista.com.br",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "A Câmara dos Deputados concluiu a votação do Projeto de Lei 6155/26, que cria a Cide-Digital de 5% sobre big techs.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          3,
+          4,
+          5
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "Valor"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Que a criação da big tech pública tenha sido adotada formalmente como medida ou projeto oficial do governo Lula.",
+    "falta": "Documento oficial do governo ou ato executivo determinando a criação da big tech pública.",
+    "veredito": "PASSA",
+    "motivo": "O fato central de que Marcio Pochmann defendeu a criação de uma big tech pública está confirmado pelas matérias.",
+    "ajustes": [
+      "rechecado com 3 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [],
+  "revisao": [
+    "⚠️ revisar [intenção atribuída] \"O burocrata quer mandar na rede.\" — sugestão: \"O plano é mandar na rede.\" — Atribui motivo íntimo a uma pessoa nomeada (o burocrata).",
+    "🪝 gancho trocado pela opção mais forte — Usa deboche direto e impacto forte para prender a atenção no feed."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "oantagonista.com.br",
+      "titulo": "Vem aí a Bigtechbras?",
+      "url": "https://oantagonista.com.br/economia/vem-ai-a-bigtechbras",
+      "data": "Sun, 13 Dec 2026 15:29:41 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "brasil247.com",
+      "titulo": "A reinvenção do Estado brasileiro na era digital – Marcio Pochmann – Brasil 247",
+      "url": "https://www.brasil247.com/blog/a-reinvencao-do-estado-brasileiro-na-era-digital",
+      "data": "Sun, 13 Dec 2026 11:03:50 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Ajuste Fiscal: Câmara conclui votação de projeto que taxa big techs | Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/ajuste-fiscal-camara-conclui-votacao-de-projeto-que-taxa-big-techs",
+      "data": "Fri, 11 Dec 2026 16:22:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Entenda o que muda com o pacote de ajuste fiscal | Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/entenda-o-que-muda-com-o-pacote-de-ajuste-fiscal",
+      "data": "Sat, 12 Dec 2026 16:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "valor.globo.com",
+      "titulo": "Câmara aprova Cide de 5% sobre big techs e IR para títulos antes isentos | Política | Valor Econômico",
+      "url": "https://valor.globo.com/politica/noticia/2026/12/09/cmara-aprova-cide-de-5-pontos-percentuais-sobre-big-techs-e-ir-para-ttulos-antes-isentos.ghtml",
+      "data": "Thu, 10 Dec 2026 01:38:36 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Big tech pública no Brasil",
+    "cartao_aconteceu": "Marcio Pochmann defendeu a criação de uma big tech pública articulando Correios, Telebras, Serpro e Dataprev.",
+    "cartao_debate": "Quem decide a tecnologia: o consumidor no mercado ou o burocrata com o dinheiro alheio?",
+    "cartao_lado": "O aparato estatal quer criar monopólios tecnológicos para controlar a economia com o imposto alheio.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O livre mercado de tecnologia é sufocado pelo apetite monopolista do Estado.",
+    "principio": "Regulação: substitui a escolha do consumidor pelo decreto do burocrata, gera escassez e cartéis; intervenção gera nova intervenção",
+    "divergencia": "Liberais divergem sobre o nível de tolerância a estatais remanescentes de infraestrutura versus a privatização total.",
+    "contra": "a regulação pode ser pontual",
+    "rebatida": "toda intervenção pede outra para corrigir a anterior.",
+    "evitar": "propor agências reguladoras mais eficientes.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Monopólio digital com o seu dinheiro.",
+    "ganchos_alternativos": [
+      "Big tech estatal para quê?",
+      "O Estado quer virar dono da internet."
+    ],
+    "legenda": "A ideia fixa de controlar a economia ganha mais um capítulo. Marcio Pochmann defendeu a criação de uma big tech pública brasileira articulando Correios, Telebras, Serpro e Dataprev, segundo o oantagonista.com.br e o brasil247.com. Enquanto isso, a Câmara dos Deputados concluiu a votação do Projeto de Lei 6155/26, que cria a Cide-Digital de 5% sobre big techs, segundo a Agência Brasil e o Valor. Querem criar concorrentes com carimbo oficial usando o dinheiro de quem trabalha. Você confiaria seus dados a uma big tech gerida pelos mesmos criadores das filas e dos monopólios estatais?",
+    "cta": "Manda pra quem usa internet",
+    "story": "Você confiaria seus dados a uma big tech do governo?",
+    "enquete": [
+      "Com certeza",
+      "Nem de graça"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as diretrizes de tom, fatos e formato.",
+    "roteiro": [
+      {
+        "tempo": "00-05",
+        "fala": "Big tech estatal para quê. O plano é juntar Correios e Telebras. Tudo com o seu dinheiro.",
+        "tela": "BIG TECH ESTATAL",
+        "visual": "Texto gigante em amarelo sobre fundo preto com zoom agressivo.",
+        "destaques": [
+          "BIG TECH",
+          "CORREIOS",
+          "SEU DINHEIRO"
+        ],
+        "busca": "government servers servers rack"
+      },
+      {
+        "tempo": "05-12",
+        "fala": "O burocrata quer mandar na rede. Em vez de escolha livre. Entra em cena o imposto.",
+        "tela": "O BUROCRATA MANDA",
+        "visual": "Barras amarelas subindo e descendo como gráficos de controle.",
+        "destaques": [
+          "BUROCRATA",
+          "ESCOLHA LIVRE",
+          "IMPOSTO"
+        ],
+        "busca": "matrix code monitor screen"
+      },
+      {
+        "tempo": "12-20",
+        "fala": "Monopólio nunca gerou inovação. Intervenção só gera mais controle. Quem paga a conta é você.",
+        "tela": "A CONTA É SUA",
+        "visual": "Texto final em destaque total com moldura amarga.",
+        "destaques": [
+          "MONOPÓLIO",
+          "CONTROLE",
+          "VOCÊ"
+        ],
+        "busca": "empty government desk"
+      }
+    ],
+    "manchete": "Big tech estatal para controlar a sua rede",
+    "nota_visual": "Fundo preto, letras amarelas gigantes e traços marcando o contraste entre o plano estatal e a vida real.",
+    "principio_encaixe": 9,
+    "subtitulo": "O plano do governo para criar um monopólio digital com recursos públicos.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      861,
+      862
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-13T17:10:57.125Z",
+      "acao": "criado"
+    }
+  ]
+}
