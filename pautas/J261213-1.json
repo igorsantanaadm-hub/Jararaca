@@ -224,7 +224,29 @@
     {
       "ts": "2026-12-13T22:00:23.285Z",
       "acao": "arte atrasada: tirado da agenda"
+    },
+    {
+      "ts": "2026-12-13T22:05:49.529Z",
+      "acao": "vídeo gerado (23 s, 9 telas, 11.6 MB)"
     }
   ],
-  "render_pedido": "2026-12-13T22:00:23.000Z"
+  "arte": {
+    "variante": "reel",
+    "arquivos": [
+      "pautas/J261213-1-arte/reel.mp4"
+    ],
+    "segundos": 23,
+    "mb": 11.6,
+    "voz": "Gemini (Kore)",
+    "estilo": "hyperframes",
+    "trilha": {
+      "arquivo": "propria-tensao.mp3",
+      "titulo": "Tensão — batida média, baixo grave, arpejo (92 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-12-13T22:05:49.529Z",
+    "foto": null
+  }
 }
