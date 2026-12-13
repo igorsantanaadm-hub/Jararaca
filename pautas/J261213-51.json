@@ -1,0 +1,163 @@
+{
+  "id": "J261213-51",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-13T23:14:00.126Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Fim da alíquota zero para água mineral",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Água mineral perde alíquota zero de tributos",
+      "link": "sem link (pauta sob encomenda)",
+      "data": 1797203554232,
+      "chave": "agua mineral perde aliquota zero de tributos",
+      "assunto": "Fim da alíquota zero para água mineral",
+      "veiculo": "pedido do Igor",
+      "encomenda": true
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A água mineral natural ficou fora da cesta básica nacional e terá tributação de 10,5% a partir de janeiro de 2027.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "UOL",
+          "Veja",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "Atualmente, a água mineral natural tem alíquota zero de PIS e Cofins e não recolhe IPI.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "UOL",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "O deputado federal Nikolas Ferreira apresentou um projeto de lei complementar para incluir a água mineral natural na Cesta Básica Nacional.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          3
+        ],
+        "veiculos": [
+          "Veja"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar tramitação do projeto de lei na Câmara dos Deputados.",
+    "nao_da_para_afirmar": "Que a alteração tributária já está em vigor.",
+    "falta": "Texto oficial do projeto de lei apresentado.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a tributação da água mineral a partir de 2027 está confirmado por múltiplas fontes.",
+    "ajustes": []
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "⚠️ revisar [intenção atribuída] \"O governo consegue transformar até a sede em fonte de receita.\" — sugestão: \"O Estado consegue transformar até a sede em imposto.\" — Atribui intenção específica ao governo para o ato."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "ndmais.com.br",
+      "titulo": "Água mineral fica fora da cesta básica e terá imposto de 10,5% a partir de janeiro de 2027",
+      "url": "https://ndmais.com.br/economia/agua-mineral-imposto-reforma-tributaria-governo-lula",
+      "data": "Sat, 12 Dec 2026 19:52:01 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "bandnewstv.uol.com.br",
+      "titulo": "Água mineral fica fora da cesta básica e terá CBS de 10,5% em 2027 | BandNews",
+      "url": "https://bandnewstv.uol.com.br/geral/agua-mineral-fica-fora-da-cesta-basica-e-tera-cbs-de-105-em-2027",
+      "data": "Fri, 11 Dec 2026 12:12:43 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "veja.abril.com.br",
+      "titulo": "Nikolas apresenta projeto para evitar imposto sobre água mineral | VEJA",
+      "url": "https://veja.abril.com.br/politica/nikolas-apresenta-projeto-para-evitar-imposto-sobre-agua-mineral",
+      "data": "Sun, 13 Dec 2026 15:42:52 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "maps.google.com",
+      "titulo": "Gruta dos Anões – Google Maps",
+      "url": "https://maps.google.com/maps/search/cave+of+dwarves/data=!4m2!3m1!1s0x94c7aff60d86484f:0xc21cefec20d77912?hl=pt_pt&gl=pt",
+      "data": "Sat, 12 Dec 2026 23:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Fim da alíquota zero para água mineral",
+    "cartao_aconteceu": "A água mineral natural ficou fora da cesta básica nacional e terá tributação de 10,5% a partir de janeiro de 2027.",
+    "cartao_debate": "Quem decide o que é essencial para o cidadão: o mercado ou a caneta do burocrata?",
+    "cartao_lado": "Tributar a água essencial mostra como a máquina estatal expande a cobrança sobre o consumo básico.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Aborda a intervenção estatal direta sobre o consumo essencial por meio da tributação.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
+    "divergencia": "Liberais divergem sobre a extinção total versus a redução linear de alíquotas.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Até a água vai pagar imposto",
+    "ganchos_alternativos": [
+      "Sede tributada",
+      "Água fora da cesta básica"
+    ],
+    "legenda": "A água mineral natural ficou fora da cesta básica nacional e terá tributação de 10,5% a partir de janeiro de 2027, segundo UOL e Veja. Atualmente, o produto tem alíquota zero de PIS e Cofins e não recolhe IPI, conforme o UOL. O governo consegue transformar até a sede em fonte de receita. Você ainda acredita que imposto sobre o consumo é justiça social?",
+    "cta": "Manda pra quem bebe água",
+    "story": "Você sabia que a água mineral vai ter tributação de 10,5%?",
+    "enquete": [
+      "Absurdo",
+      "Normal"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Todos os campos preenchidos conforme as regras e fatos checados.",
+    "manchete": "Água mineral com 10,5% de imposto",
+    "nota_visual": "Fundo preto com textura, fonte Anton em amarelo #FEC901 destacando o número 10,5% e o texto sobre a tributação da água mineral.",
+    "subtitulo": "A partir de janeiro de 2027, o item essencial ganha nova carga tributária.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": []
+  },
+  "historico": [
+    {
+      "ts": "2026-12-13T23:14:00.126Z",
+      "acao": "criado"
+    }
+  ],
+  "encomenda": {
+    "pedido": "água mineral perde alíquota zero",
+    "origem": "github",
+    "pedida_em": "2026-12-13T23:14:00.126Z"
+  },
+  "mensagem_pendente": "🐍 JARARACA · 13/12 · PAUTA (encomenda) · nota 9/10\nID: J261213-51\n🖼️ Imagem única — Recado rápido sobre o impacto direto no bolso do consumidor. (2ª opção: carrossel)\nFim da alíquota zero para água mineral\n📰 Água mineral perde alíquota zero de tributos — pedido do Igor\n\n🔎 CHECAGEM (Tavily + Gemini, regras no código)\n✅ A água mineral natural ficou fora da cesta básica nacional e terá tributação de 10,5% a partir de janeiro de 2027. — CONFIRMADO (UOL, Veja, ndmais.com.br) [1][2][3]\n✅ Atualmente, a água mineral natural tem alíquota zero de PIS e Cofins e não recolhe IPI. — CONFIRMADO (UOL, ndmais.com.br) [1][2]\n🟡 O deputado federal Nikolas Ferreira apresentou um projeto de lei complementar para incluir a água mineral natural na Cesta Básica Nacional. — FONTE ÚNICA (Veja) [3]\n📍 Status atual: AINDA NÃO VALE — REVISAR NA VÉSPERA: Verificar tramitação do projeto de lei na Câmara dos Deputados.\n🚫 Não dá para afirmar: Que a alteração tributária já está em vigor.\n⚠️ Falta: Texto oficial do projeto de lei apresentado.\n\n🧭 Linha: liberal clássico — Aborda a intervenção estatal direta sobre o consumo essencial por meio da tributação.\n📚 Princípio: Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos\n   Onde liberais divergem: Liberais divergem sobre a extinção total versus a redução linear de alíquotas.\n   Contra: o governo devolve em serviços → a ação fiscal divide a sociedade entre pagadores e consumidores de impostos\n   Evitar: defender reforma tributária para simplificar como se tornasse o imposto justo\n\n🪝 Gancho: Até a água vai pagar imposto\n   Alternativas: Sede tributada / Água fora da cesta básica\n\n🖼️ IMAGEM (4:5 · 1080×1350)\nTítulo: Água mineral com 10,5% de imposto\nApoio: A partir de janeiro de 2027, o item essencial ganha nova carga tributária.\n🎨 Fundo preto com textura, fonte Anton em amarelo #FEC901 destacando o número 10,5% e o texto sobre a tributação da água mineral.\n\n✍️ LEGENDA (com citação e CTA):\nA água mineral natural ficou fora da cesta básica nacional e terá tributação de 10,5% a partir de janeiro de 2027, segundo UOL e Veja. Atualmente, o produto tem alíquota zero de PIS e Cofins e não recolhe IPI, conforme o UOL. O governo consegue transformar até a sede em fonte de receita. Você ainda acredita que imposto sobre o consumo é justiça social?\n\nManda pra quem bebe água\n\n📱 STORY: Você sabia que a água mineral vai ter tributação de 10,5%? — Enquete: Absurdo / Normal\n🏷️ Rodapé da arte: Fonte: UOL, Veja e ndmais.com.br, 13/12/2026\n\n🧐 REVISOR:\n⚠️ revisar [intenção atribuída] \"O governo consegue transformar até a sede em fonte de receita.\" — sugestão: \"O Estado consegue transformar até a sede em imposto.\" — Atribui intenção específica ao governo para o ato.\n🛡️ TRAVAS: ⚠️ há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")\n🔧 Corrigido automaticamente: título da imagem longo (11 palavras; até ~8)\n\n🧾 PARECER\n✅ formato: 🖼️ Imagem única\n⚠️ fatos e números checados com fonte\n✅ sem comparação enganosa\n⚠️ status atual da medida — AINDA NÃO VALE; revisar na véspera\n👤 tema e princípio certos para o caso (Tributação)\n✅ linha do dia: liberal clássico\n⚠️ sem termo de risco, imputação, intenção ou vida privada\n✅ citação (nenhuma)\n✅ CTA único\n➖ módulo incoerência: não se aplica\n👤 visual dentro da identidade (a arte ainda não foi gerada)\n\n⚖️ VEREDITO DA IA: APROVÁVEL — Todos os campos preenchidos conforme as regras e fatos checados. (revise os alertas)\nNada foi publicado: material para a sua aprovação.\n\n🔗 MATÉRIAS\n[0] Notícia original — sem link (pauta sob encomenda)\n[1] ndmais.com.br — https://ndmais.com.br/economia/agua-mineral-imposto-reforma-tributaria-governo-lula\n[2] bandnewstv.uol.com.br — https://bandnewstv.uol.com.br/geral/agua-mineral-fica-fora-da-cesta-basica-e-tera-cbs-de-105-em-2027\n[3] veja.abril.com.br — https://veja.abril.com.br/politica/nikolas-apresenta-projeto-para-evitar-imposto-sobre-agua-mineral\n[4] maps.google.com — https://maps.google.com/maps/search/cave+of+dwarves/data=!4m2!3m1!1s0x94c7aff60d86484f:0xc21cefec20d77912?hl=pt_pt&gl=pt",
+  "cartao_pendente": "📝 PAUTA SOB ENCOMENDA — você pediu: \"água mineral perde alíquota zero\"\n\n🐍 PAUTA J261213-51 · 🖼️ Imagem única · nota 9/10\n\n📌 TEMA: Fim da alíquota zero para água mineral\n📰 O QUE ACONTECEU: A água mineral natural ficou fora da cesta básica nacional e terá tributação de 10,5% a partir de janeiro de 2027.\n💬 O QUE VAMOS DEBATER: Quem decide o que é essencial para o cidadão: o mercado ou a caneta do burocrata?\n🎯 NOSSO LADO: Tributar a água essencial mostra como a máquina estatal expande a cobrança sobre o consumo básico.\n🪝 GANCHO: \"Até a água vai pagar imposto\"\n\n⚠️ Ainda não vale. Antes de publicar: verificar tramitação do projeto de lei na Câmara dos Deputados.\n⚠️ há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")\n✅ Checado · IA: aprovável"
+}
