@@ -53,9 +53,22 @@ t('rodapé: veículos do fato central + data', () => {
 t('imagem única: monta 1 página com o valor e sem {{sobras}}', () => {
   const r = a.montarArtes(base());
   assert.strictEqual(r.variante, 'numero'); assert.strictEqual(r.paginas.length, 1);
-  assert.ok(r.paginas[0].html.includes('R$ 6,2 MIL'));
+  assert.ok(/R\$ 6,2 MIL/i.test(r.paginas[0].html));
   assert.ok(r.paginas[0].html.includes('Gastos publicos'));
   assert.ok(!/\{\{/.test(r.paginas[0].html), 'sobrou lacuna sem preencher');
+});
+t('imagem única: número que já está no título não se repete', () => {
+  const p = base(); p.conteudo.manchete = 'Água mineral com 10,5% de imposto'; p.conteudo.subtitulo = 'A partir de janeiro de 2027.';
+  const html = a.montarArtes(p).paginas[0].html;
+  assert.strictEqual(html.split('10,5%').length - 1, 1, 'o 10,5% saiu duas vezes');
+  assert.ok(html.includes('<span class="amarelo">10,5%</span>'), 'o número no título fica em amarelo');
+  assert.ok(!/\{\{/.test(html));
+  assert.deepStrictEqual(a.valorNoTexto('Auxílio de R$ 6,2 mil', 'R$ 6,2 MIL'), { ini: 11, fim: 21 });
+  assert.strictEqual(a.valorNoTexto('alta de 110,5%', '10,5%'), null, 'pedaço de outro número não conta');
+  // título sem o número: continua o número gigante embaixo
+  const p2 = base(); p2.conteudo.manchete = 'Juízes ganham auxílio-saúde'; p2.conteudo.subtitulo = 'Até R$ 6,2 mil por mês.';
+  const h2 = a.montarArtes(p2).paginas[0].html;
+  assert.ok(h2.includes('>R$ 6,2 MIL</div>') && h2.includes('JUÍZES') === false && h2.includes('Juízes ganham'));
 });
 t('imagem única: variante forçada vence a automática', () => {
   assert.strictEqual(a.montarArtes(base(), 'frase').variante, 'frase');

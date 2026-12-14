@@ -395,3 +395,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - O cron do GitHub virou reserva: chegando > 3 h atrasado não roda (só depois que o Worker disparou alguma rodada nas últimas 48 h, `memoria._worker`; antes do deploy, roda mesmo atrasado); rodada automática não repete (`memoria._rodadas`); manual roda sempre. O especial usa o dia do horário marcado (o de terça rodando na quarta preparava o tipo errado).
 - Depende do dono rodar `npx wrangler deploy` em `cloudflare/` depois do merge (passo no LEIAME). Worker testado só com fetch simulado.
 - Deploy do Worker (11/12): a Cloudflare recusou `7 23 * * 0,1,2,4,5,6` ("invalid cron string" — lá domingo não é 0). Virou `7 23 * * *` (todo dia; quarta sem especial, o robô para). Os dois primeiros horários foram aceitos.
+
+## 14/12/2026 — arte "número": não repete o valor que já está no título
+- Na imagem única variante NÚMERO, se a manchete já traz o valor (ex.: "Água mineral com 10,5% de imposto"), o número gigante sai e a manchete desce para o meio, grande, com o valor em amarelo (`valorNoTexto` em `robo/arte.js`; `templates/numero.html` virou blocos `html_topo`/`html_miolo`).
+- Manchete sem o valor: igual a antes (título em cima + número gigante). "10,5%" dentro de "110,5%" não conta como repetido.
+- Testes novos em `teste-arte.js`; `npm test` passa. Carrossel (capa número) não mudou.

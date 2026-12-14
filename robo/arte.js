@@ -63,6 +63,17 @@ function extrairValor(textos) {
   return null;
 }
 
+// onde o valor aparece no texto (sem ligar para maiúsculas e espaços): {ini, fim} ou null
+function valorNoTexto(texto, valor) {
+  if (!texto || !valor) return null;
+  const re = new RegExp(String(valor).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*'), 'i');
+  const m = String(texto).match(re);
+  if (!m) return null;
+  // "10,5%" não vale dentro de "110,5%": o número tem que começar fora de outro número
+  if (m.index > 0 && /[\d.,]/.test(texto[m.index - 1])) return null;
+  return { ini: m.index, fim: m.index + m[0].length };
+}
+
 // frase destacada: as últimas 1–2 palavras ficam em amarelo
 function partirFrase(frase) {
   const palavras = String(frase || '').trim().replace(/[.!]$/, '').split(/\s+/);
@@ -298,9 +309,22 @@ function montarArtes(pauta, varianteForcada, foto) {
   } else if (variante === 'numero') {
     const valor = extrairValor([k.manchete, k.subtitulo, k.gancho]);
     const titulo = k.manchete || (pauta.pauta || {}).titulo_curto || '';
-    paginas.push({ nome: 'arte', html: preencher('numero', { html_foto, tarja, titulo, valor, apoio: k.subtitulo || '', rodape,
-      titulo_px: tamanho(titulo, [[45, 80], [75, 66], [9e9, 54]]),
-      valor_px: valor && valor.length <= 10 ? 236 : valor && valor.length <= 16 ? 180 : 130 }) });
+    const ttl = 'class="anton" style="margin:0; font-size:';
+    const noTitulo = valorNoTexto(titulo, valor);
+    let html_topo, html_miolo;
+    if (noTitulo) {
+      // 14/12/2026: o título já diz o número — não repete. O título desce para o meio, grande, com o número em amarelo
+      html_topo = '';
+      html_miolo = '<h1 ' + ttl + tamanho(titulo, [[40, 132], [70, 112], [110, 94], [9e9, 78]])
+        + 'px; line-height:1.08; letter-spacing:1px; text-transform:uppercase">' + esc(titulo.slice(0, noTitulo.ini))
+        + '<span class="amarelo">' + esc(titulo.slice(noTitulo.ini, noTitulo.fim)) + '</span>' + esc(titulo.slice(noTitulo.fim)) + '</h1>';
+    } else {
+      html_topo = '<h1 ' + ttl.replace('margin:0', 'margin:44px 0 0 0') + tamanho(titulo, [[45, 80], [75, 66], [9e9, 54]])
+        + 'px; line-height:1.06; letter-spacing:1px; text-transform:uppercase">' + esc(titulo) + '</h1>';
+      html_miolo = '<div class="anton amarelo" style="font-size:' + (valor && valor.length <= 10 ? 236 : valor && valor.length <= 16 ? 180 : 130)
+        + 'px; line-height:0.95; letter-spacing:1px">' + esc(valor) + '</div>';
+    }
+    paginas.push({ nome: 'arte', html: preencher('numero', { html_foto, tarja, html_topo, html_miolo, apoio: k.subtitulo || '', rodape }) });
   } else if (variante === 'citacao') {
     const q = partirCitacao(k.citacao) || { texto: k.citacao, autor: '', obra: '' };
     paginas.push({ nome: 'arte', html: preencher('citacao', { texto: q.texto, autor: q.autor, obra: q.obra,
@@ -418,4 +442,4 @@ async function gerarArte(pauta, raiz, varianteForcada) {
   return { variante, arquivos, foto: foto ? { credito: foto.credito, url: foto.url, banco: foto.banco || '', licenca: foto.licenca || '', livre: foto.livre || '', conferida: !!foto.conferida } : null };
 }
 
-module.exports = { lerConfig, escolherCapa, tipoDoSlide, CAPAS, comCtaFixo, cartaoNoReel, decidirPrincipio, definirConfigTeste, escolherVariante, montarArtes, extrairValor, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor, montarStory, capaDoPost, gerarStory, abrirChrome };
+module.exports = { lerConfig, escolherCapa, tipoDoSlide, CAPAS, comCtaFixo, cartaoNoReel, decidirPrincipio, definirConfigTeste, escolherVariante, montarArtes, extrairValor, valorNoTexto, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor, montarStory, capaDoPost, gerarStory, abrirChrome };
