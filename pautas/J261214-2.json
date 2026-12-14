@@ -273,11 +273,33 @@
     {
       "ts": "2026-12-14T23:22:40.534Z",
       "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2026-12-14T23:27:11.298Z",
+      "acao": "vídeo gerado (34 s, 7 telas, 21.1 MB)"
     }
   ],
   "especial": "na_conta",
   "tema_especial": "gasolina",
   "fontes_pautas": [],
   "agendado": "2026-12-15T22:00:00.000Z",
-  "render_pedido": "2026-12-14T23:22:40.534Z"
+  "arte": {
+    "variante": "reel",
+    "arquivos": [
+      "pautas/J261214-2-arte/reel.mp4"
+    ],
+    "segundos": 34,
+    "mb": 21.1,
+    "voz": "Gemini (Kore)",
+    "estilo": "hyperframes",
+    "trilha": {
+      "arquivo": "propria-documentario.mp3",
+      "titulo": "Documentário — piano de feltro e cordas, sem bateria forte (80 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-12-14T23:27:11.298Z",
+    "foto": null
+  }
 }
