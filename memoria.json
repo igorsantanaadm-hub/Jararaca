@@ -1,14 +1,6 @@
 {
   "_temas": [
     {
-      "t": "PL no Senado pune bancos por recusar políticos (Prisão e multa: PL no Senado prevê punição a bancos por recusar políticos) Senado avalia punir bancos por recusar politicos",
-      "ts": 1796764846056
-    },
-    {
-      "t": "Regra contra penduricalhos eleva salario de juizes (Regra contra penduricalhos tem efeito inverso e faz salário de juízes federais subir 27,4%) Regra contra penduricalhos aumenta salário de juízes",
-      "ts": 1796764999225
-    },
-    {
       "t": "Senado discute PEC de corte de gastos (Senado discute PEC que prevê corte de emendas parlamentares e redução de gastos públicos) Senado discute PEC de corte de gastos",
       "ts": 1796860980600
     },
@@ -39,16 +31,25 @@
     {
       "t": "Pochmann defende big tech pública no Brasil (Pochmann defende criação de big tech pública brasileira no governo Lula) Pochmann defende big tech pública brasileira",
       "ts": 1797181855013
+    },
+    {
+      "t": "Fim da alíquota zero para água mineral (Água mineral perde alíquota zero de tributos) Fim da alíquota zero para água mineral",
+      "ts": 1797239333297
+    },
+    {
+      "t": "Esforço concentrado no Congresso para o Orçamento (Congresso terá semana de esforço para aprovar Orçamento de 2027) Congresso acelera votação do Orçamento",
+      "ts": 1797240055630
     }
   ],
   "_barradas": {
     "governo inclui agua mineral na regra geral de tributacao da reforma tr": 1797181718935,
     "passagem para a europa dispara com novo imposto da reforma de lula nao": 1797181753237,
     "reforma tributaria eleva em 350 a aliquota federal sobre o papel higie": 1797181770109,
-    "camara do rio de janeiro aprova taxa de ate r 20 por dia para turistas": 1797181807149
+    "camara do rio de janeiro aprova taxa de ate r 20 por dia para turistas": 1797181807149,
+    "orcamento 2027 congresso vota ldo e loa": 1797239600870,
+    "lula envia ao congresso projeto contra supersalarios de r 78 8 mil": 1797239672065,
+    "lula quer usar dinheiro de big techs com jornalismo mas nao explica": 1797239709018
   },
-  "prisao e multa pl no senado preve punicao a bancos por recusar politic": 1796764846056,
-  "regra contra penduricalhos tem efeito inverso e faz salario de juizes ": 1796764999225,
   "senado discute pec que preve corte de emendas parlamentares e reducao ": 1796860980600,
   "novo acordo entre congresso e governo reduz corte em emendas a um terc": 1796861114141,
   "hugo motta abre discussao da pec do ajuste fiscal na camara": 1796956546742,
@@ -57,9 +58,12 @@
   "senado aprova pacote que taxa big techs e eleva imposto de bancos sena": 1796989892072,
   "_rodadas": {
     "2026-12-11-tarde": "2026-12-11T17:07:59.565Z",
-    "2026-12-13-tarde": "2026-12-13T17:07:44.908Z"
+    "2026-12-13-tarde": "2026-12-13T17:07:44.908Z",
+    "2026-12-14-manha": "2026-12-14T09:08:53.283Z"
   },
-  "_worker": "2026-12-13T17:07:44.908Z",
+  "_worker": "2026-12-14T09:08:53.283Z",
   "congresso aprova arrocho fiscal e aproveita para voltar com o financia": 1797009683374,
-  "pochmann defende criacao de big tech publica brasileira no governo lul": 1797181855013
+  "pochmann defende criacao de big tech publica brasileira no governo lul": 1797181855013,
+  "agua mineral perde aliquota zero de tributos": 1797239333297,
+  "congresso tera semana de esforco para aprovar orcamento de 2027": 1797240055630
 }
