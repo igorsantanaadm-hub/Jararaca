@@ -1,0 +1,269 @@
+{
+  "id": "J261214-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-14T23:08:16.460Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Na conta de quem? gasolina",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Quanto do preço de gasolina é imposto",
+      "link": "especial Na conta de quem?",
+      "veiculo": "Na conta de quem?",
+      "data": 1797289653557,
+      "chave": "quanto do preco de gasolina e imposto",
+      "assunto": "Na conta de quem? gasolina",
+      "encomenda": true
+    },
+    "tema_manual": "",
+    "duracao": [
+      15,
+      30
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O preço final da gasolina é composto por fatores como o valor na refinaria ou importado, tributos federais e estaduais, custo do etanol anidro e despesas de distribuição e revenda.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "wattbras.com.br",
+          "minaspetro.com.br",
+          "clmcontroller.com.br"
+        ]
+      },
+      {
+        "texto": "A alíquota do ICMS aplicável à gasolina e ao etanol anidro combustível está fixada em R$ 1,57 por litro em todo o Brasil.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "veiculos": [
+          "InfoMoney",
+          "minaspetro.com.br",
+          "clmcontroller.com.br",
+          "petrobras.com.br"
+        ]
+      },
+      {
+        "texto": "A tributação federal sobre a gasolina é formada por CIDE, PIS/PASEP e COFINS.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "veiculos": [
+          "InfoMoney",
+          "wattbras.com.br",
+          "clmcontroller.com.br",
+          "petrobras.com.br"
+        ]
+      },
+      {
+        "texto": "A composição do preço e o peso dos impostos variam conforme a região, a margem de revenda e as condições de mercado.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "wattbras.com.br",
+          "minaspetro.com.br",
+          "clmcontroller.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "O valor exato cobrado em impostos em cada litro de combustível específico na bomba sem verificar a tabela atualizada da ANP para a região.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a composição do preço e dos impostos da gasolina está amplamente documentado pelas fontes oficiais e especializadas.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — Direto, instiga a curiosidade do leitor e expõe a carga tributária de forma forte."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "wattbras.com.br",
+      "titulo": "Preço da gasolina: como é calculado?WATT Brasil",
+      "url": "https://wattbras.com.br/blog/como-e-calculado-o-preco-da-gasolina",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "minaspetro.com.br",
+      "titulo": "Como os preços de gasolina, etanol e diesel são definidos no Brasil? - Minaspetro",
+      "url": "https://minaspetro.com.br/como-os-precos-de-gasolina-etanol-e-diesel-sao-definidos-no-brasil",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "clmcontroller.com.br",
+      "titulo": "Composição do preço da Gasolina",
+      "url": "https://clmcontroller.com.br/financeiro/impostos-da-gasolina",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "precos.petrobras.com.br",
+      "titulo": "SP - Storytelling Gasolina",
+      "url": "https://precos.petrobras.com.br/w/preco-gasolina-sp",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "precos.petrobras.com.br",
+      "titulo": "SC - Storytelling Gasolina",
+      "url": "https://precos.petrobras.com.br/w/gasolina/sc",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "precos.petrobras.com.br",
+      "titulo": "RS - Storytelling Gasolina",
+      "url": "https://precos.petrobras.com.br/w/gasolina/rs",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "infomoney.com.br",
+      "titulo": "ICMS sobre o diesel acumula alta de 735,7% desde 2002, acima da inflação acumulada",
+      "url": "https://www.infomoney.com.br/economia/icms-sobre-o-diesel-acumula-alta-de-7357-desde-2002-acima-da-inflacao-acumulada",
+      "data": "",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Carga tributária no preço da gasolina",
+    "cartao_aconteceu": "O preço da gasolina na bomba é composto por tributos federais como CIDE, PIS/PASEP e COFINS, além do imposto estadual ICMS fixado em R$ 1,57 por litro em todo o país.",
+    "cartao_debate": "O imposto embutido no combustível financia serviços essenciais ou penaliza o trabalhador na bomba?",
+    "cartao_lado": "A tributação sobre o combustível funciona como coerção estatal, encarecendo o custo de vida e dividindo a sociedade entre pagadores e consumidores de impostos.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O imposto sobre o consumo é a expropriação direta da renda do cidadão para sustentar o aparato estatal.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
+    "divergencia": "Liberais divergem sobre o peso aceitável dos impostos para financiar o estado mínimo versus a ilegitimidade de qualquer tributo compulsório.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos (privilégio pago por quem trabalha)",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Quanto da sua gasolina vai para o Estado?",
+    "ganchos_alternativos": [
+      "Gasolina cara ou imposto disfarçado?",
+      "Abastece o tanque e paga o governo."
+    ],
+    "legenda": "Abastecer o carro virou um exercício de pagar imposto disfarçado de combustível. Segundo a Petrobras e o InfoMoney, a composição do preço na bomba leva em conta o ICMS fixado em R$ 1,57 por litro em todo o Brasil, além dos tributos federais CIDE, PIS/PASEP e COFINS. O motorista trabalha parte do mês só para alimentar a máquina estatal enquanto roda com o tanque na reserva. Quem mais paga a conta de tanto imposto?",
+    "cta": "Manda pra quem paga gasolina",
+    "story": "Quanto do preço da gasolina você acha que vai para imposto?",
+    "enquete": [
+      "Mais da metade",
+      "Quase tudo"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as regras do especial Na Conta de Quem e do manual Jararaca.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "Gasolina cara ou imposto embutido. Abastecer o tanque exige pagar tributos federais e estaduais.",
+        "tela": "IMPOSTO NA BOMBA",
+        "visual": "Carro abastecendo em posto com bomba de combustível em plano fechado.",
+        "destaques": [
+          "GASOLINA CARA",
+          "TRIBUTOS",
+          "ESTADUAIS"
+        ],
+        "busca": "gasoline pump fuel station"
+      },
+      {
+        "tempo": "00:05",
+        "fala": "Segundo o InfoMoney e a Petrobras, o ICMS está fixado em um real e cinquenta e sete centavos por litro em todo o país.",
+        "tela": "R$ 1,57 POR LITRO",
+        "visual": "Gráfico na tela com o valor fixado do ICMS.",
+        "destaques": [
+          "INFOMONEY",
+          "ICMS",
+          "TODO O PAÍS"
+        ],
+        "busca": "fuel price calculator screen"
+      },
+      {
+        "tempo": "00:11",
+        "fala": "A conta ainda soma CIDE, PIS/PASEP e COFINS. O preço final varia conforme a região e a revenda.",
+        "tela": "CIDE PIS COFINS",
+        "visual": "Visão rápida do painel do carro indicando tanque na reserva.",
+        "destaques": [
+          "CIDE",
+          "PIS COFINS",
+          "PREÇO FINAL"
+        ],
+        "busca": "car dashboard empty fuel"
+      },
+      {
+        "tempo": "00:17",
+        "fala": "O Estado decide quanto custa rodar. Quem banca o privilégio é sempre o motorista.",
+        "tela": "VOCÊ PAGA A CONTA",
+        "visual": "Motorista olhando para o visor da bomba de combustível com expressão cansada.",
+        "destaques": [
+          "O ESTADO",
+          "PRIVILÉGIO",
+          "VOCÊ PAGA"
+        ],
+        "busca": "frustrated driver gas station"
+      }
+    ],
+    "manchete": "Quanto do preço da gasolina é imposto?",
+    "nota_visual": "Fundo preto com detalhes em amarelo #FEC901 destacando o valor fixo do imposto e os tributos federais.",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "principio_encaixe": 10,
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      884,
+      885
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-14T23:08:16.460Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "na_conta",
+  "tema_especial": "gasolina",
+  "fontes_pautas": []
+}
