@@ -1,6 +1,6 @@
 {
   "id": "J261213-2",
-  "status": "aprovado_com_alertas",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-12-13T23:08:06.617Z",
   "formato": "reel_narrado",
@@ -184,13 +184,16 @@
     {
       "ts": "2026-12-13T23:14:15.511Z",
       "acao": "vídeo gerado (40 s, 7 telas, 16.1 MB)"
+    },
+    {
+      "ts": "2026-12-14T22:01:33.173Z",
+      "acao": "publicado no Instagram (17946665676391003)"
     }
   ],
   "especial": "explica",
   "fontes_pautas": [
     "J261207-1"
   ],
-  "agendado": "2026-12-14T22:00:00.000Z",
   "arte": {
     "variante": "reel",
     "arquivos": [
@@ -209,5 +212,36 @@
     },
     "gerada": "2026-12-13T23:14:15.511Z",
     "foto": null
+  },
+  "publicacao": {
+    "id": "17946665676391003",
+    "permalink": "https://www.instagram.com/reel/Dg8eh8pBHtG/",
+    "quando": "2026-12-14T22:00:58+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261213-2/reel.mp4"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "1184409970628892",
+      "permalink": "https://www.facebook.com/reel/1184409970628892/",
+      "pagina": "Jararaca Corporation"
+    },
+    "buffer": [
+      {
+        "servico": "twitter",
+        "nome": "jararacacorp",
+        "id": "6b2067288f61f5c2da36f261"
+      },
+      {
+        "servico": "youtube",
+        "nome": "Jararaca Corporation",
+        "id": "6b206730f00666398b8d70d8"
+      },
+      {
+        "servico": "tiktok",
+        "nome": "jararacacorp",
+        "id": "6b206732f00666398b8d70f1"
+      }
+    ]
   }
 }
