@@ -1,6 +1,6 @@
 {
   "id": "J261214-2",
-  "status": "pendente",
+  "status": "aprovado",
   "versao": 1,
   "criado": "2026-12-14T23:08:16.460Z",
   "formato": "reel_narrado",
@@ -261,9 +261,23 @@
     {
       "ts": "2026-12-14T23:08:16.460Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-14T23:22:38.542Z",
+      "acao": "aprovado"
+    },
+    {
+      "ts": "2026-12-14T23:22:38.571Z",
+      "acao": "agendado para 2026-12-15T22:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-14T23:22:40.534Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
     }
   ],
   "especial": "na_conta",
   "tema_especial": "gasolina",
-  "fontes_pautas": []
+  "fontes_pautas": [],
+  "agendado": "2026-12-15T22:00:00.000Z",
+  "render_pedido": "2026-12-14T23:22:40.534Z"
 }
