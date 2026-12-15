@@ -1,6 +1,6 @@
 {
   "id": "J261214-2",
-  "status": "aprovado",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-12-14T23:08:16.460Z",
   "formato": "reel_narrado",
@@ -277,12 +277,15 @@
     {
       "ts": "2026-12-14T23:27:11.298Z",
       "acao": "vídeo gerado (34 s, 7 telas, 21.1 MB)"
+    },
+    {
+      "ts": "2026-12-15T22:02:08.524Z",
+      "acao": "publicado no Instagram (17942584965408876)"
     }
   ],
   "especial": "na_conta",
   "tema_especial": "gasolina",
   "fontes_pautas": [],
-  "agendado": "2026-12-15T22:00:00.000Z",
   "arte": {
     "variante": "reel",
     "arquivos": [
@@ -301,5 +304,36 @@
     },
     "gerada": "2026-12-14T23:27:11.298Z",
     "foto": null
+  },
+  "publicacao": {
+    "id": "17942584965408876",
+    "permalink": "https://www.instagram.com/reel/Dg_DY64uUVC/",
+    "quando": "2026-12-15T22:01:31+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261214-2/reel.mp4"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "2211484776424107",
+      "permalink": "https://www.facebook.com/reel/2211484776424107/",
+      "pagina": "Jararaca Corporation"
+    },
+    "buffer": [
+      {
+        "servico": "twitter",
+        "nome": "jararacacorp",
+        "id": "6b21b8caebcb59f2d8798043"
+      },
+      {
+        "servico": "youtube",
+        "nome": "Jararaca Corporation",
+        "id": "6b21b8d183f536de61f46b41"
+      },
+      {
+        "servico": "tiktok",
+        "nome": "jararacacorp",
+        "id": "6b21b8d6c41b29785c59dd20"
+      }
+    ]
   }
 }
