@@ -533,6 +533,15 @@ const CENA3D = { type: 'OBJECT', properties: {
     itens: { type: 'ARRAY', items: { type: 'OBJECT', properties: { rotulo: { type: 'STRING' }, valor: { type: 'NUMBER' }, texto: { type: 'STRING' } }, required: ['rotulo', 'valor', 'texto'] } },
     de: { type: 'INTEGER' }, para: { type: 'INTEGER' } }, required: ['tipo'] } },
   required: ['cenario', 'personagens'] };
+// v15.0: peça da colagem de papel por bloco (vocabulário fechado; o robô confere de novo em reel-colagem.conferirColagem)
+const RCOL = require('./reel-colagem');
+const COLAGEM = { type: 'OBJECT', properties: {
+  tipo: { type: 'STRING', enum: RCOL.TIPOS }, linha: { type: 'STRING' }, grande: { type: 'STRING' }, grifo: { type: 'STRING' }, sub: { type: 'STRING' },
+  fonte: { type: 'INTEGER' }, valor: { type: 'STRING' },
+  itens: { type: 'ARRAY', items: { type: 'OBJECT', properties: { texto: { type: 'STRING' }, marca: { type: 'STRING', enum: RCOL.MARCAS } }, required: ['texto'] } } },
+  required: ['tipo'] };
+// manchetes que a peça 'manchete' pode usar: só as matérias da pauta, pelo número
+const listaManchetes = materias => (materias || []).filter(m => !m.oficial && m.titulo).map(m => '[' + m.n + '] ' + nomeVeiculo(m.dominio) + ' — ' + RCOL.semSite(m.titulo)).join('\n');
 // textos ESCRITOS dentro das cenas 3D (placas, rótulos, documento): passam pelas mesmas travas da tela
 function textosDaCena(c) {
   const o = (c && c.objeto) || {};
@@ -546,8 +555,8 @@ function schemaConteudo(p) {
     incoerencia_tipo: { type: 'STRING', enum: INCOERENCIA }, flagrante_factual: { type: 'STRING' }, flagrante_ironico: { type: 'STRING' },
     gancho: { type: 'STRING' }, ganchos_alternativos: { type: 'ARRAY', items: { type: 'STRING' } },
     roteiro: { type: 'ARRAY', items: { type: 'OBJECT', properties: { tempo: { type: 'STRING' }, fala: { type: 'STRING' }, tela: { type: 'STRING' }, visual: { type: 'STRING' },
-      destaques: { type: 'ARRAY', items: { type: 'STRING' } }, busca: { type: 'STRING' }, cena3d: CENA3D }, required: ['tempo', 'fala', 'tela', 'visual', 'destaques', 'busca'] } },
-    estilo_visual: { type: 'STRING', enum: ['padrao', '3d'] },
+      destaques: { type: 'ARRAY', items: { type: 'STRING' } }, busca: { type: 'STRING' }, cena3d: CENA3D, colagem: COLAGEM }, required: ['tempo', 'fala', 'tela', 'visual', 'destaques', 'busca'] } },
+    estilo_visual: { type: 'STRING', enum: ['padrao', '3d', 'colagem'] },
     // v13.3: cada slide tem um tipo (fato, numero, promessa, linha, pra_voce) com campos próprios; o robô volta para "fato" se faltar campo
     slides: { type: 'ARRAY', items: { type: 'OBJECT', properties: { tipo: { type: 'STRING', enum: ['fato', 'numero', 'promessa', 'linha', 'pra_voce'] },
       titulo: { type: 'STRING' }, texto: { type: 'STRING' }, visual: { type: 'STRING' }, destaque: { type: 'STRING' }, antes: { type: 'STRING' }, depois: { type: 'STRING' },
@@ -609,12 +618,13 @@ function fecharCarrossel(k) {
   if (cta) k.slides.push({ titulo: cta, texto: '@jararacacorp', visual: 'Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.', final: true });
 }
 const pedeFormato = p => ehReel(p) ? "o 'roteiro' (3 a 5 blocos)" : p.formato === 'carrossel' ? "os 'slides' (4 a 7 telas, sem o slide de CTA)" : "a 'manchete' e a 'nota_visual'";
-async function escrever(p, c) {
+async function escrever(p, c, materias) {
   const schema = schemaConteudo(p);
   const tema = temaDaPauta(p);
   const pedido = 'HOJE: ' + fmtData(new Date(), { day: '2-digit', month: '2-digit', year: 'numeric' }) + '\nFORMATO: ' + p.formato + '\nPAUTA: ' + p.titulo_curto + ' — ' + p.noticia.titulo + '\nTema do manual sugerido: ' + p.tema_manual
     + (tema ? '\n\nTEMA DO MANUAL MAIS PRÓXIMO (use o princípio, a objeção e o erro DESTE tema, escolhendo a objeção que mais combina com o caso; só troque de tema se outro for claramente melhor):\n' + tema : '')
     + '\n\nFATOS CHECADOS:\n' + listaFatos(c)
+    + (p.formato === 'reel_narrado' && listaManchetes(materias) ? '\n\nMANCHETES DAS MATÉRIAS (só para a peça "manchete" da colagem, pelo número):\n' + listaManchetes(materias) : '')
     + '\nLado A e Lado B documentados: ' + (temLadoAB(c) ? 'SIM' : 'NÃO (incoerencia_tipo = "não se aplica")')
     + '\nFalta confirmar: ' + (c.falta || 'nada') + '\nNão dá para afirmar: ' + (c.nao_da_para_afirmar || 'nada')
     + (p.instrucao_especial ? '\n\nESTE É UM ESPECIAL FIXO — esta instrução vale acima das outras sobre estrutura e tom (as regras de fatos continuam):\n' + p.instrucao_especial : '');
@@ -692,7 +702,7 @@ function contemCitacao(texto) {
 // textos que o público LÊ (tela, slides, legenda…) e textos que o público OUVE (fala do Reel)
 function textosDoPost(p, k) {
   const escritos = [k.gancho, k.legenda, k.cta, k.story].concat(k.enquete || []); const falas = [];
-  if (ehReel(p)) (k.roteiro || []).forEach(b => { falas.push(b.fala); escritos.push(b.tela, ...textosDaCena(b.cena3d)); });
+  if (ehReel(p)) (k.roteiro || []).forEach(b => { falas.push(b.fala); escritos.push(b.tela, ...textosDaCena(b.cena3d), ...RCOL.textosDaColagem(b.colagem)); });
   else if (p.formato === 'carrossel') { (k.slides || []).forEach(s => escritos.push(s.titulo, s.texto, ...extrasDoSlide(s))); escritos.push(...extrasDaCapa(k)); }
   else escritos.push(k.manchete, k.subtitulo);
   if (ehReel(p)) escritos.shift();   // no Reel, o gancho é falado (já está na fala do 1º bloco)
@@ -710,14 +720,14 @@ function abrirComGancho(k) {
   k.legenda = (/[.!?…]$/.test(g) ? g : g + '.') + '\n\n' + resto;
   return true;
 }
-function travas(p, k, c) {
+function travas(p, k, c, materias) {
   const alertas = [];
   if (!String(k.citacao || '').trim()) k.citacao_tipo = 'nenhuma';   // citação vazia = sem citação
   if (ehReel(p)) k.citacao_tipo = 'nenhuma';                            // Reel: legenda curta, sem citação (análise de 27/11)
   if (p.formato === 'carrossel') fecharCarrossel(k);
   const proibidas = (cfg.palavras_proibidas || []).map(norm).filter(Boolean);
   const campos = { gancho: k.gancho, legenda: k.legenda, CTA: k.cta, story: k.story + ' ' + (k.enquete || []).join(' '), citação: k.citacao_tipo === 'literal' ? '' : k.citacao, flagrante: k.flagrante_ironico };
-  if (ehReel(p)) (k.roteiro || []).forEach((b, i) => { campos['bloco ' + (i + 1)] = [b.fala, b.tela].concat(textosDaCena(b.cena3d)).join(' '); });
+  if (ehReel(p)) (k.roteiro || []).forEach((b, i) => { campos['bloco ' + (i + 1)] = [b.fala, b.tela].concat(textosDaCena(b.cena3d), RCOL.textosDaColagem(b.colagem)).join(' '); });
   else if (p.formato === 'carrossel') {
     (k.slides || []).forEach((s, i) => { campos['slide ' + (i + 1)] = [s.titulo, s.texto].concat(extrasDoSlide(s)).join(' '); });
     campos.capa = extrasDaCapa(k).join(' ');
@@ -770,6 +780,7 @@ function travas(p, k, c) {
     // v14.0: Reel 3D — o dono vê as cenas antes de aprovar (as mesmas que o vídeo vai usar, já conferidas)
     const pautaFake = { formato: p.formato, conteudo: k };
     if (R3D.usar3d(pautaFake, cfg)) { const ctx3d = R3D.contextoDaPauta({ checagem: c, pauta: p }, cfg); corpo.push('🧊 REEL 3D (bonecos de blocos):', ...R3D.resumoCenas(rot, ctx3d.numeros, ctx3d)); }
+    else if (RCOL.usarColagem(pautaFake, cfg)) corpo.push('📰 REEL COLAGEM (recortes de papel):', ...RCOL.resumoColagem(rot, R3D.numerosDaPauta({ checagem: c, pauta: p }), materias || []));
   } else if (p.formato === 'carrossel') {
     const s = k.slides || [];
     if (s.length < 5 || s.length > 10) alertas.push('carrossel com ' + s.length + ' slides (o certo é de 5 a 10)');
@@ -891,11 +902,11 @@ async function produzir(p, ordem, pautaId) {
   if (c.status_atual === 'REVERTIDO OU SUSPENSO') cab.push('🚨 ATENÇÃO: segundo as matérias, a medida foi revertida ou suspensa.', '');
   if (oficial) cab.push('📜 Fonte oficial conferida: ' + oficial.dominio + ' — ' + oficial.titulo, '');
   let k;
-  try { k = await escrever(p, c); }
+  try { k = await escrever(p, c, materias); }
   catch (e) { return { ok: false, erro: true, motivo: 'a checagem passou, mas a IA falhou ao escrever (' + e.message + ')' }; }
   let revisao = [];
   try { revisao = await revisar(p, c, k); } catch (e) { revisao = ['⚠️ revisor falhou: ' + e.message]; }
-  let { alertas, corpo } = travas(p, k, c);
+  let { alertas, corpo } = travas(p, k, c, materias);
   let notaCorrecao = '';
   const corrigiveis = alertas.filter(a => !naoCorrigivel(a));
   if (corrigiveis.length) {
@@ -906,13 +917,13 @@ async function produzir(p, ordem, pautaId) {
         '\n\nCORRIJA SOMENTE estes problemas e mantenha todo o resto igual:\n- ' + corrigiveis.join('\n- '),
         schemaConteudo(p), 0.4, 'Correção', cfg.modelo_texto);
       const k2 = Object.assign({}, k, novo, { ganchos_alternativos: k.ganchos_alternativos });
-      const r2 = travas(p, k2, c);
+      const r2 = travas(p, k2, c, materias);
       const depois = r2.alertas.filter(a => !naoCorrigivel(a)).length;
       if (depois < corrigiveis.length) {
         k = k2; notaCorrecao = '🔧 Corrigido automaticamente: ' + corrigiveis.filter(a => !r2.alertas.includes(a)).join('; ');
         // o texto mudou: passa de novo pelo revisor (sem trocar o gancho) e pelas travas
         try { revisao = revisao.concat((await revisar(p, c, k, false)).map(l => l + ' (2ª revisão)')); } catch (e) { revisao.push('⚠️ 2ª revisão falhou: ' + e.message); }
-        ({ alertas, corpo } = travas(p, k, c));
+        ({ alertas, corpo } = travas(p, k, c, materias));
       }
     } catch (e) { log('  correção automática falhou:', e.message); }
   }
@@ -983,6 +994,7 @@ async function reescrever(salva, instrucao, novoFormato) {
     + '\nPAUTA: ' + p.titulo_curto + ' — ' + (p.noticia.titulo || '')
     + '\n\nFATOS CHECADOS (não mude nenhum, não acrescente outro):\n' + listaFatos(c)
     + '\nNão dá para afirmar: ' + (c.nao_da_para_afirmar || 'nada')
+    + (p.formato === 'reel_narrado' && listaManchetes(salva.materias) ? '\n\nMANCHETES DAS MATÉRIAS (só para a peça "manchete" da colagem, pelo número):\n' + listaManchetes(salva.materias) : '')
     + '\n\nTEXTO ATUAL (JSON):\n' + JSON.stringify(semFinal(k0))
     + '\n\nINSTRUÇÃO DO EDITOR — reescreva o texto obedecendo a ela e mantendo tudo o mais igual:\n' + instrucao
     + '\n\nRegras que a instrução não revoga: nenhum número, data, nome, autor ou citação fora dos fatos acima e do manual; '
@@ -991,7 +1003,7 @@ async function reescrever(salva, instrucao, novoFormato) {
   // o que a IA não devolver fica como estava (ex.: ganchos alternativos, citação)
   k = Object.assign({}, k0, k);
   delete k.citacaoExibida;   // travas remonta a partir do manual
-  const { alertas, corpo } = travas(p, k, c);
+  const { alertas, corpo } = travas(p, k, c, salva.materias);
   return { k, alertas, corpo, formato: p.formato };
 }
 

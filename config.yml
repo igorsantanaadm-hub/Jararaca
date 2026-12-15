@@ -114,6 +114,8 @@ render_remoto: true
 reel_estilo: hyperframes   # hyperframes (v11.0, animação contínua — aprovado em 30/11) · dinamico (reel2) · simples (uma tela por bloco)
 reel_fundo: auto             # v13.3: auto = animação de números/gráfico quando a tela tem número (sem vídeo do Pixabay); senão vídeo · grafico (sempre) · video (como antes)
 reel_3d: auto               # v14.0: auto = Reel 3D (bonecos de blocos) quando a pauta pede e as cenas vieram · nunca · sempre (todo Reel narrado)
+reel_colagem: auto          # v15.0: auto = Reel em colagem de papel (recortes, grifo, manchete) quando a pauta pede e as peças vieram · nunca · sempre
+colagem_grifo: '#FEC901'    # cor do marca-texto da colagem: amarelo da marca. Limão do protótipo: '#E4FF3A'
 reel_caricaturas: true      # v14.1: pessoa real no Reel 3D = boneco com o nome (e com a caricatura, se a aparência estiver aprovada abaixo). false = só bonecos genéricos
 caricaturas_pausadas: false # true = sem caricatura (só nome) também fora do período eleitoral; de 16/08 a 31/10 dos anos pares o robô já pausa sozinho
 # Cadastro das caricaturas. Regras no código (reel3d.js): a pessoa tem de estar nos fatos checados; só faz gesto neutro
