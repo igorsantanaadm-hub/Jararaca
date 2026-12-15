@@ -457,3 +457,4 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 ## 2026-12-15 — botão de teste do Reel com a opção "3d" **[motor]**
 - `reel.yml`: estilo agora aceita `3d` (força o `gerarReel3d`, que já voltava para o HyperFrames se falhasse). Serve para testar o 3D numa pauta sem esperar a IA escolher.
 - Primeiro teste: pauta nova por encomenda (as anteriores ao merge não têm `cena3d`) e Reel com estilo 3d disparado desta branch.
+- Bug achado no teste: a IA escrevia `cena3d` em todos os blocos mas não preenchia `estilo_visual` (campo opcional), e o `auto` nunca escolhia o 3D. Agora o campo é obrigatório no Reel; teste novo.
