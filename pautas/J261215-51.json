@@ -1,0 +1,277 @@
+{
+  "id": "J261215-51",
+  "status": "aprovado_com_alertas",
+  "versao": 1,
+  "criado": "2026-12-15T18:04:25.487Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Novo imposto sobre big techs e bancos",
+    "nota": 10,
+    "noticia": {
+      "titulo": "C&#226;mara aprova imposto de 5% sobre receitas de big techs - Di&#225;rio do Grande ABC",
+      "link": "https://www.dgabc.com.br/Noticia/4373494/camara-aprova-imposto-de-5-sobre-receitas-de-big-techs",
+      "data": 1797357527414,
+      "chave": "c 226 mara aprova imposto de 5 sobre receitas de big techs di 225 rio ",
+      "assunto": "Novo imposto sobre big techs e bancos",
+      "veiculo": "dgabc.com.br",
+      "encomenda": true
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A Câmara dos Deputados concluiu a votação do Projeto de Lei 6155/26, que cria a Cide-Digital com alíquota de 5% sobre a receita bruta mensal de grandes empresas de tecnologia.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "Senado",
+          "dw.com"
+        ]
+      },
+      {
+        "texto": "A proposta integra o pacote de ajuste fiscal do governo e prevê a cobrança a partir de abril de 2027.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "dw.com"
+        ]
+      },
+      {
+        "texto": "O projeto aprovado segue para a sanção presidencial.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "Senado",
+          "dw.com"
+        ]
+      },
+      {
+        "texto": "A cobrança da Cide-Digital atingirá empresas com receita bruta global de pelo menos 750 milhões de euros e receita mínima de R$ 100 milhões com serviços digitais tributáveis no Brasil ou exploração econômica de dados.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "dw.com"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "Projeto de Lei 6155/26, aprovado pela Câmara dos Deputados e pelo Senado Federal, aguardando sanção presidencial",
+    "consulta_oficial": "Projeto de Lei 6155/2026",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar se o projeto foi sancionado pelo Presidente da República no Diário Oficial da União.",
+    "nao_da_para_afirmar": "Que o imposto já está em vigor, pois a medida aguarda sanção e tem previsão de início de cobrança para abril de 2027.",
+    "falta": "Texto final sancionado publicado no Diário Oficial da União.",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": []
+  },
+  "alertas": [
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 1 é direto, irônico e usa verdade inconveniente sobre a sanha arrecadatória."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Ajuste Fiscal: Câmara conclui votação de projeto que taxa big techs | Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/ajuste-fiscal-camara-conclui-votacao-de-projeto-que-taxa-big-techs",
+      "data": "Fri, 11 Dec 2026 16:22:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Câmara conclui votação de pacote fiscal que taxa big techs | Radioagência Nacional",
+      "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-12/camara-conclui-votacao-de-pacote-fiscal-que-taxa-big-techs",
+      "data": "Fri, 11 Dec 2026 15:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "dw.com",
+      "titulo": "Entenda como vai funcionar o novo imposto sobre big techs",
+      "url": "https://www.dw.com/pt-br/entenda-como-vai-funcionar-o-novo-imposto-sobre-big-techs/a-80199415",
+      "data": "Fri, 11 Dec 2026 12:17:45 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Ajuste fiscal que taxa big techs vai à sanção — Senado Notícias",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/11/ajuste-fiscal-que-taxa-big-techs-vai-a-sancao",
+      "data": "Fri, 11 Dec 2026 14:45:59 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Novo imposto de 5 por cento sobre big techs",
+    "cartao_aconteceu": "A Câmara aprovou o Projeto de Lei 6155/26 que cria a Cide-Digital de 5 por cento sobre receita de big techs.",
+    "cartao_debate": "Quem realmente paga a conta do novo imposto sobre grandes empresas?",
+    "cartao_lado": "O imposto estatal não atinge empresas, mas sim o consumidor que paga mais caro pelo serviço.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O imposto é intervenção estatal na economia e agressão à propriedade privada.",
+    "principio": "Tributação",
+    "divergencia": "Alguns liberais aceitam tributos mínimos para defesa, outros defendem imposto zero.",
+    "contra": "Imposto pode ser repassado ao consumidor",
+    "rebatida": "Nenhum imposto é repassado de graça; ele reduz a renda de quem produz.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O governo achou um novo pagador.",
+    "ganchos_alternativos": [
+      "Quem vai pagar esse imposto?",
+      "Mais cinco por cento de imposto."
+    ],
+    "legenda": "A Câmara aprovou o Projeto de Lei 6155/26 criando a Cide-Digital de 5% sobre a receita de grandes empresas de tecnologia, segundo a Agência Brasil e o portal dw.com. A fatura vai chegar ao seu bolso. Você ainda acredita que imposto não afeta o consumidor?",
+    "cta": "Manda pra quem paga assinatura digital",
+    "story": "Você acha que big tech vai absorver o imposto de 5 por cento?",
+    "enquete": [
+      "Vai sobrar pro usuário",
+      "Empresa que pague"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Dentro das regras e fatos checados.",
+    "roteiro": [
+      {
+        "tempo": "00-05",
+        "fala": "Quem vai pagar esse imposto. A Câmara aprovou a nova taxa de cinco por cento.",
+        "tela": "5% DE IMPOSTO",
+        "visual": "Zoom rápido em gráfico na tela escura.",
+        "destaques": [
+          "NOVO IMPOSTO",
+          "CÂMARA APROVOU",
+          "CINCO POR CENTO"
+        ],
+        "busca": "tax forms calculator",
+        "cena3d": {
+          "cenario": "plenario",
+          "personagens": [
+            {
+              "cargo": "deputado",
+              "acao": "apontar",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "5%"
+          }
+        }
+      },
+      {
+        "tempo": "05-12",
+        "fala": "O Projeto de Lei 6155/26 cria a Cide-Digital. A cobrança atinge quem fatura cem milhões de reais.",
+        "tela": "R$ 100 MILHÕES",
+        "visual": "Pilha de documentos surgindo na tela.",
+        "destaques": [
+          "PROJETO DE LEI",
+          "CIDE DIGITAL",
+          "CEM MILHÕES"
+        ],
+        "busca": "digital bill bills",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "executivo",
+              "acao": "susto",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "R$ 100 MILHÕES"
+          }
+        }
+      },
+      {
+        "tempo": "12-20",
+        "fala": "O governo gasta e o cidadão paga a conta. O imposto nunca sai do bolso do político.",
+        "tela": "VOCÊ PAGA",
+        "visual": "Cidadão comum olhando a fatura assustado.",
+        "destaques": [
+          "GOVERNO GASTA",
+          "CIDADÃO PAGA",
+          "CONTA SALGADA"
+        ],
+        "busca": "stressed consumer bills",
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "negar",
+              "lado": "centro"
+            }
+          ]
+        }
+      }
+    ],
+    "manchete": "Mais um imposto para a conta do usuário",
+    "nota_visual": "Fundo preto, texto grande em amarelo e destaque em negrito.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      894,
+      895
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-15T18:04:25.487Z",
+      "acao": "criado"
+    },
+    {
+      "ts": "2026-12-15T18:04:29.666Z",
+      "acao": "enviada ao Telegram (pauta sob encomenda)"
+    },
+    {
+      "ts": "2026-12-15T18:05:26.248Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-12-15T18:05:26.283Z",
+      "acao": "agendado para 2026-12-16T15:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-15T18:05:30.115Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    }
+  ],
+  "encomenda": {
+    "pedido": "Câmara aprova imposto de 5% sobre receitas de big techs e alta de impostos sobre bancos e investimentos (PL 6155/26, do líder Paulo Pimenta), texto vai à sanção https://www.dgabc.com.br/Noticia/4373494/camara-aprova-imposto-de-5-sobre-receitas-de-big-techs reel",
+    "origem": "github",
+    "pedida_em": "2026-12-15T18:04:25.487Z"
+  },
+  "agendado": "2026-12-16T15:00:00.000Z",
+  "render_pedido": "2026-12-15T18:05:30.115Z"
+}
