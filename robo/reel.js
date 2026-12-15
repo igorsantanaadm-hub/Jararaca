@@ -161,7 +161,7 @@ if (require.main === module) {
     if (!j.ok) log('Telegram ' + metodo + ' falhou:', j.description || r.status);
   };
   (async () => {
-    if (!id) throw new Error('uso: node robo/reel.js <idDaPauta> [gemini|kokoro] [voz] [dinamico|simples]');
+    if (!id) throw new Error('uso: node robo/reel.js <idDaPauta> [gemini|kokoro] [voz] [dinamico|simples|3d]');
     if (!/^J\d{6}-\d+$/.test(id)) throw new Error('id de pauta inválido: ' + id.slice(0, 40) + ' (o formato é J261115-1)');
     const pauta = JSON.parse(fs.readFileSync(path.join(RAIZ, 'pautas', id + '.json'), 'utf8'));
     const r = await gerarReel(pauta, RAIZ, opcoes);

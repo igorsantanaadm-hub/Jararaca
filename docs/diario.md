@@ -453,3 +453,7 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Na imagem única variante NÚMERO, se a manchete já traz o valor (ex.: "Água mineral com 10,5% de imposto"), o número gigante sai e a manchete desce para o meio, grande, com o valor em amarelo (`valorNoTexto` em `robo/arte.js`; `templates/numero.html` virou blocos `html_topo`/`html_miolo`).
 - Manchete sem o valor: igual a antes (título em cima + número gigante). "10,5%" dentro de "110,5%" não conta como repetido.
 - Testes novos em `teste-arte.js`; `npm test` passa. Carrossel (capa número) não mudou.
+
+## 2026-12-15 — botão de teste do Reel com a opção "3d" **[motor]**
+- `reel.yml`: estilo agora aceita `3d` (força o `gerarReel3d`, que já voltava para o HyperFrames se falhasse). Serve para testar o 3D numa pauta sem esperar a IA escolher.
+- Primeiro teste: pauta nova por encomenda (as anteriores ao merge não têm `cena3d`) e Reel com estilo 3d disparado desta branch.
