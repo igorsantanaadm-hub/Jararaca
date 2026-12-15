@@ -265,6 +265,10 @@
     {
       "ts": "2026-12-15T18:05:30.115Z",
       "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2026-12-15T18:09:15.530Z",
+      "acao": "vídeo gerado (25 s, 6 telas, 15.3 MB)"
     }
   ],
   "encomenda": {
@@ -273,5 +277,23 @@
     "pedida_em": "2026-12-15T18:04:25.487Z"
   },
   "agendado": "2026-12-16T15:00:00.000Z",
-  "render_pedido": "2026-12-15T18:05:30.115Z"
+  "arte": {
+    "variante": "reel",
+    "arquivos": [
+      "pautas/J261215-51-arte/reel.mp4"
+    ],
+    "segundos": 25,
+    "mb": 15.3,
+    "voz": "Gemini (Kore)",
+    "estilo": "hyperframes",
+    "trilha": {
+      "arquivo": "propria-trap.mp3",
+      "titulo": "Trap — 808 deslizando, chimbal rápido, sino em tom menor (70/140 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-12-15T18:09:15.530Z",
+    "foto": null
+  }
 }
