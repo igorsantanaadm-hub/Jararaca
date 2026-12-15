@@ -1,6 +1,6 @@
 {
   "id": "J261215-51",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-12-15T18:04:25.487Z",
   "formato": "reel_narrado",
@@ -253,11 +253,25 @@
     {
       "ts": "2026-12-15T18:04:29.666Z",
       "acao": "enviada ao Telegram (pauta sob encomenda)"
+    },
+    {
+      "ts": "2026-12-15T18:05:26.248Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-12-15T18:05:26.283Z",
+      "acao": "agendado para 2026-12-16T15:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-15T18:05:30.115Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
     }
   ],
   "encomenda": {
     "pedido": "Câmara aprova imposto de 5% sobre receitas de big techs e alta de impostos sobre bancos e investimentos (PL 6155/26, do líder Paulo Pimenta), texto vai à sanção https://www.dgabc.com.br/Noticia/4373494/camara-aprova-imposto-de-5-sobre-receitas-de-big-techs reel",
     "origem": "github",
     "pedida_em": "2026-12-15T18:04:25.487Z"
-  }
+  },
+  "agendado": "2026-12-16T15:00:00.000Z",
+  "render_pedido": "2026-12-15T18:05:30.115Z"
 }
