@@ -561,7 +561,7 @@ function schemaConteudo(p) {
     cartao_tema: { type: 'STRING' }, cartao_aconteceu: { type: 'STRING' }, cartao_debate: { type: 'STRING' }, cartao_lado: { type: 'STRING' }
   }, required: ['cartao_tema', 'cartao_aconteceu', 'cartao_debate', 'cartao_lado', 'linha', 'linha_motivo', 'principio', 'divergencia', 'contra', 'rebatida', 'evitar', 'incoerencia_tipo', 'gancho', 'ganchos_alternativos',
     'legenda', 'cta', 'story', 'enquete', 'citacao_tipo', 'citacao', 'veredito', 'veredito_motivo'] };
-  if (ehReel(p)) { schema.required.push('roteiro'); schema.properties.roteiro.minItems = 3; }
+  if (ehReel(p)) { schema.required.push('roteiro', 'estilo_visual'); schema.properties.roteiro.minItems = 3; }
   if (p.formato === 'youtube_longo') {
     // capítulo: só no 1º bloco de cada capítulo (vira o marcador de tempo da descrição); título e texto da capa do YouTube
     schema.properties.roteiro.items.properties.capitulo = { type: 'STRING' };
@@ -1166,7 +1166,7 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { emPortugues, textosDoPost, principal, avisoDoDia, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
+module.exports = { schemaConteudo, emPortugues, textosDoPost, principal, avisoDoDia, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
   reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero, resumoDoDia, ehRodadaDaTarde, datasDoCalendario, rodadaAgendada,
   // usados pela pauta sob encomenda (robo/encomenda.js)
   produzir, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,

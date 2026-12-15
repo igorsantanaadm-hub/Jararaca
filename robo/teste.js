@@ -381,6 +381,9 @@ t('reel 3D (v14.0): a pauta decide (reel_3d auto/nunca/sempre) e as cenas passam
   assert.strictEqual(r3.usar3d(Object.assign({}, p, { formato: 'reel_trecho' }), { reel_3d: 'sempre' }), false, 'trecho real nunca vira 3D');
   assert.strictEqual(r3.usar3d({ formato: 'reel_narrado', conteudo: { estilo_visual: 'padrao', roteiro: p.conteudo.roteiro } }, { reel_3d: 'auto' }), false);
   assert.strictEqual(r3.usar3d({ formato: 'reel_narrado', conteudo: { estilo_visual: '3d', roteiro: [{ fala: 'a', cena3d: cena }, { fala: 'b' }, { fala: 'c' }] } }, { reel_3d: 'auto' }), false, 'poucas cenas');
+  // 15/12/2026: sem o campo obrigatório a IA deixava 'estilo_visual' de fora e o auto nunca escolhia o 3D
+  const sch = require('./diario').schemaConteudo({ formato: 'reel_narrado' });
+  assert.ok(sch.required.includes('estilo_visual'), 'reel exige estilo_visual');
   assert.ok(/rua · contribuinte susto · numero "5%"/.test(r3.resumoCenas([{ cena3d: cena }], [])[0]));
   // o número escrito numa placa 3D passa pela trava "número que não está nos fatos" do texto
   const k = { roteiro: [{ fala: 'x', tela: 'OI', cena3d: { cenario: 'rua', personagens: [], objeto: { tipo: 'pilha', texto: 'R$ 999 MILHÕES' } } }] };

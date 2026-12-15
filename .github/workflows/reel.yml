@@ -18,9 +18,9 @@ on:
         required: false
         default: ''
       estilo:
-        description: 'Estilo (simples: uma tela por bloco · dinamico: cortes, fundo em vídeo, legenda, trilha)'
+        description: 'Estilo (simples: uma tela por bloco · dinamico: cortes, fundo em vídeo, legenda, trilha · 3d: bonecos de blocos)'
         type: choice
-        options: [dinamico, simples]
+        options: [dinamico, simples, 3d]
         default: dinamico
 
 permissions:
