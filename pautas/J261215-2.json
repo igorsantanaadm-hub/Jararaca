@@ -1,0 +1,219 @@
+{
+  "id": "J261215-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-15T23:08:02.721Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Quanto custa?",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Quanto custa? — Pochmann defende big tech pública no Brasil · PL no Senado pune bancos por recusar políticos · Acordo reduz corte em emendas",
+      "veiculo": "pautas J261213-1, J261208-1, J261209-2",
+      "data": 1797376058464,
+      "link": "J261213-1 https://www.instagram.com/reel/DgxbUy8sB23/ https://www.instagram.com/p/DgyLWlpDybl/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      10,
+      22
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Congresso e governo fecharam acordo para limitar a R$ 10,8 bilhões o corte nas emendas de bancada estadual, recuando da proposta original de reduzir repasses em R$ 17,2 bilhões.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "Folha",
+          "Gazeta do Povo"
+        ]
+      },
+      {
+        "texto": "As emendas individuais de deputados e senadores, que somam R$ 28,5 bilhões no Orçamento de 2027, serão preservadas.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "Folha",
+          "Gazeta do Povo"
+        ]
+      },
+      {
+        "texto": "As emendas de comissão do Congresso ficarão fora do corte direto, embora possam ser contingenciadas pelo governo para cumprir a meta fiscal.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "Folha",
+          "Gazeta do Povo"
+        ]
+      },
+      {
+        "texto": "A proposta inicial do governo previa uma redução de 30% em todas as emendas, somando R$ 17,2 bilhões.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "Folha",
+          "Gazeta do Povo"
+        ]
+      },
+      {
+        "texto": "O acordo foi feito em um almoço nesta terça-feira (8.dez) com os presidentes da Câmara, Hugo Motta, e do Senado, Davi Alcolumbre, o ministro da Fazenda, Dario Durigan, e o futuro titular da pasta, Luiz Carlos Trabuco.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "Folha",
+          "Gazeta do Povo"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "A pauta menciona 'reduz corte em emendas a um terço', mas as fontes mostram que o corte foi fixado em R$ 10,8 bilhões frente aos R$ 17,2 bilhões originais, o que representa cerca de 62,7% do valor inicial, e não um terço.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "duração estimada 26s (referência: 10–22s)",
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 2 é direto, forte e vai direto ao ponto sem enrolação."
+  ],
+  "materias": [],
+  "conteudo": {
+    "cartao_tema": "Preservação de emendas parlamentares em R$ 28,5 bilhões",
+    "cartao_aconteceu": "Congresso e governo fecharam acordo para limitar em R$ 10,8 bilhões o corte em emendas de bancada, preservando as emendas individuais em R$ 28,5 bilhões para 2027.",
+    "cartao_debate": "Quem paga a conta da preservação das emendas no Orçamento?",
+    "cartao_lado": "O acordo preserva as emendas individuais enquanto o pagador de impostos arca com o custo da máquina estatal.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O imposto financia gastos políticos em detrimento da sociedade produtiva.",
+    "principio": "Tributação",
+    "divergencia": "Alguns liberais aceitam reajuste fiscal negociado, enquanto outros rejeitam qualquer expansão do gasto público.",
+    "contra": "O governo devolve em serviços essenciais para a população.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos.",
+    "evitar": "Defender ajuste fiscal da previdência ou fundo privado.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "R$ 28,5 bilhões intocados no Orçamento.",
+    "ganchos_alternativos": [
+      "Quanto custa manter R$ 28,5 bilhões em emendas?",
+      "Sua conta pagando R$ 28,5 bilhões."
+    ],
+    "legenda": "Quanto custa manter R$ 28,5 bilhões em emendas individuais no Orçamento de 2027? Segundo o Poder360 e a Folha, Congresso e governo fecharam acordo para limitar em R$ 10,8 bilhões o corte nas emendas de bancada estadual, garantindo que as emendas individuais sigam intactas. Enquanto isso, o pagador de impostos segue arcando com a fatura. Você ainda confia em corte de gastos?",
+    "cta": "Manda pra quem paga imposto",
+    "story": "Você sabia que as emendas individuais somam R$ 28,5 bilhões no Orçamento?",
+    "enquete": [
+      "Sim, absurdo",
+      "Já esperava"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "O resultado inevitável da desigual ação fiscal do governo é dividir a comunidade em duas grandes classes: a daqueles que, na realidade, pagam impostos... e a outra daqueles que recebem... os pagadores de impostos e os consumidores de impostos.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as regras do formato e do manual.",
+    "roteiro": [
+      {
+        "tempo": "00-06",
+        "fala": "Quanto custa manter vinte e oito bilhões e quinhentos milhões de reais em emendas individuais? É o valor preservado no Orçamento para 2027.",
+        "tela": "R$ 28,5 BI",
+        "visual": "Gráfico com o valor total em destaque na tela preta com tarja amarela.",
+        "destaques": [
+          "QUANTO CUSTA",
+          "R$ 28,5 BI",
+          "ORÇAMENTO"
+        ],
+        "busca": "money bills counter",
+        "cena3d": {
+          "cenario": "congresso",
+          "personagens": [
+            {
+              "cargo": "deputado",
+              "acao": "comemorar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "R$ 28,5 BILHÕES"
+          }
+        }
+      },
+      {
+        "tempo": "06-13",
+        "fala": "Segundo a Folha e o Poder360, o corte nas emendas de bancada caiu para dez bilhões e oitocentos milhões de reais após acordo entre governo e parlamentares.",
+        "tela": "R$ 10,8 BILHÕES",
+        "visual": "Barras mostrando a redução do corte negociada em almoço oficial.",
+        "destaques": [
+          "FOLHA",
+          "CORTE",
+          "ACORDO"
+        ],
+        "busca": "politicians meeting table",
+        "cena3d": {
+          "cenario": "plenario",
+          "personagens": [
+            {
+              "cargo": "senador",
+              "acao": "apontar",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "10,8 BI"
+          }
+        }
+      },
+      {
+        "tempo": "13-20",
+        "fala": "O acordo protege os privilégios da política enquanto a conta sobra inteira para quem trabalha.",
+        "tela": "QUEM PAGA",
+        "visual": "Cidadão comum na rua com expressão de espanto.",
+        "destaques": [
+          "PROTEGE",
+          "PRIVILÉGIOS",
+          "QUEM TRABALHA"
+        ],
+        "busca": "crowded bus commute",
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "trabalhador",
+              "acao": "susto",
+              "lado": "esq"
+            }
+          ]
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "Emendas preservadas em R$ 28,5 bilhões",
+    "nota_visual": "Fundo preto com tarja amarela destacando o valor bilionário das emendas e um trabalhador assustado.",
+    "fonte_id": "J261209-2",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      903
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-15T23:08:02.721Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "quanto_custa",
+  "fontes_pautas": [
+    "J261209-2"
+  ]
+}
