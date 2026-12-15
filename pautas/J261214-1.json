@@ -1,0 +1,145 @@
+{
+  "id": "J261214-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-14T09:20:57.695Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Esforço concentrado no Congresso para o Orçamento",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Congresso terá semana de esforço para aprovar Orçamento de 2027",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNVhKSE8taF9SemdXNFE5V0h0eVpDZHN3bGN5WXlWZHFCbXVFdUdXdV9QRjNDTUp0SHFnU19LZ05tV2VNMi1OVkN5UmJoMVYtUmlZdjF4MmphVy00SUFzNjB2RVlYNG5ObWRzaEp0NTMtQkZxRjIzTU5pOEVzbFV6YUVzQkxkcG8wMFJtM0ZpUU5td3JSRmpsbkJsSElnY0wtdFhNTA?oc=5",
+      "data": 1797229836000,
+      "veiculo": "CNN Brasil",
+      "chave": "congresso tera semana de esforco para aprovar orcamento de 2027",
+      "id": 32,
+      "nota": 8,
+      "assunto": "Congresso acelera votação do Orçamento"
+    },
+    "tema_manual": "Orçamento e gastos públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Congresso Nacional fará um esforço nesta semana para votar e aprovar o Orçamento de 2027.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "CNN Brasil",
+          "brasil61.com"
+        ]
+      },
+      {
+        "texto": "O recesso parlamentar se inicia no dia 23 de dezembro, mas deputados e senadores querem concluir os trabalhos na próxima sexta-feira (18).",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "CNN Brasil"
+        ]
+      },
+      {
+        "texto": "Para o Orçamento ser votado, os parlamentares precisam analisar primeiro o PLDO (Projeto de Lei de Diretrizes Orçamentárias) de 2027.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "CNN Brasil"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Conferir se o Orçamento de 2027 foi votado até o fim da semana nas sessões do Congresso.",
+    "nao_da_para_afirmar": "Que a aprovação do Orçamento já ocorreu.",
+    "falta": "Pauta de votações do plenário do Congresso divulgada oficialmente.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a tentativa de votação do Orçamento está confirmado pelas fontes.",
+    "ajustes": []
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "⚠️ revisar [fato sem apoio] \"Orçamento de 2027\" — sugestão: \"Orçamento de 2027\" — O ano correto do Orçamento nos fatos checados é 2027, mas não há indicação do ano nos fatos além disso, porem o ano confere. Vamos conferir outro ponto. O texto diz 'Orçamento de 2027' que está nos fatos. O problema real é que o recesso é 23 de dezembro e votam antes.",
+    "🪝 gancho trocado pela opção mais forte — Usa deboche direto sobre o uso do dinheiro alheio, ideal para parar o feed."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "cnnbrasil.com.br",
+      "titulo": "Congresso terá semana de esforço para aprovar Orçamento de 2027 | CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/politica/congresso-tera-semana-de-esforco-para-aprovar-orcamento-de-2027",
+      "data": "Mon, 14 Dec 2026 06:30:36 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "brasil61.com",
+      "titulo": "Na última semana de trabalhos do ano, Congresso foca ...",
+      "url": "https://brasil61.com/n/na-ultima-semana-de-trabalhos-do-ano-congresso-foca-em-aprovar-orcamento-de-2027-bras2617609",
+      "data": "Mon, 14 Dec 2026 04:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Esforço do Congresso para aprovar o Orçamento de 2027",
+    "cartao_aconteceu": "O Congresso Nacional realiza esforço concentrado nesta semana para aprovar o Orçamento de 2027 antes do recesso de fim de ano.",
+    "cartao_debate": "Quem realmente decide como o dinheiro confiscado do contribuinte será distribuído?",
+    "cartao_lado": "O aparato estatal gasta o fruto do trabalho alheio sem pedir permissão, dividindo a sociedade entre quem paga e quem consome impostos.",
+    "linha": "minarquista",
+    "linha_motivo": "O orçamento estatal concentra a coerção fiscal que financia o gigantismo do governo.",
+    "principio": "Tributação",
+    "divergencia": "Liberais divergem sobre o nível aceitável de gasto público e a prioridade entre cortar impostos ou zerar o déficit.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender ajuste fiscal como se tornasse o gasto estatal justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Festa com o seu dinheiro.",
+    "ganchos_alternativos": [
+      "Corre pra gastar o seu!",
+      "Prazo apertado para gastar mais."
+    ],
+    "legenda": "Enquanto o relógio corre para o recesso de fim de ano, o Congresso corre para fechar o Orçamento de 2027. É a maratona anual para decidir como gastar o fruto do trabalho de quem produz. Segundo a CNN Brasil, a pressa é para garantir a votação antes das férias. A ação fiscal divide a sociedade entre quem paga a conta e quem consome o imposto. Você já foi consultado sobre o destino desse dinheiro?",
+    "cta": "Manda pra quem paga imposto todo dia",
+    "story": "Você acha que o Congresso economiza o seu dinheiro?",
+    "enquete": [
+      "Com certeza",
+      "Impossível"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Fatos checados e alinhados às diretrizes do manual e tom da marca.",
+    "manchete": "CORRE QUE O ORÇAMENTO PRECISA SER GASTO",
+    "nota_visual": "Fundo preto com textura, tarjas em amarelo #FEC901 e letras grandes em caixa alta destacando a pressa do Congresso para aprovar o Orçamento.",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "principio_encaixe": 9,
+    "subtitulo": "Congresso acelera a votação do Orçamento de 2027 antes das férias.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      881,
+      882
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-14T09:20:57.695Z",
+      "acao": "criado"
+    }
+  ]
+}

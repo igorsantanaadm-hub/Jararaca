@@ -449,3 +449,7 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ## 2026-12-12 — todas as caricaturas aprovadas **[motor]**
 - O dono aprovou as 29 caricaturas da galeria (`aprovado: true`). Continuam valendo as regras fixas e a pausa eleitoral. A rodada 3D real segue sem as chaves do Gemini e do Tavily: rede liberada não basta.
+## 14/12/2026 — arte "número": não repete o valor que já está no título
+- Na imagem única variante NÚMERO, se a manchete já traz o valor (ex.: "Água mineral com 10,5% de imposto"), o número gigante sai e a manchete desce para o meio, grande, com o valor em amarelo (`valorNoTexto` em `robo/arte.js`; `templates/numero.html` virou blocos `html_topo`/`html_miolo`).
+- Manchete sem o valor: igual a antes (título em cima + número gigante). "10,5%" dentro de "110,5%" não conta como repetido.
+- Testes novos em `teste-arte.js`; `npm test` passa. Carrossel (capa número) não mudou.

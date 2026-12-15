@@ -1,30 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Governo confirma imposto de 5% sobre LCI e LCA (Governo confirma imposto de 5% sobre LCI, LCA e outros títulos isentos) governo confirma imposto sobre LCI e LCA",
-      "ts": 1796683604961
-    },
-    {
-      "t": "Governo quer cobrar Imposto de Renda no agronegócio (Governo quer cobrar Imposto de Renda no agronegócio para arrecadar R$ 6 bi) governo quer cobrar IR no agronegocio",
-      "ts": 1796683691742
-    },
-    {
-      "t": "PL no Senado pune bancos por recusar políticos (Prisão e multa: PL no Senado prevê punição a bancos por recusar políticos) Senado avalia punir bancos por recusar politicos",
-      "ts": 1796764846056
-    },
-    {
-      "t": "Regra contra penduricalhos eleva salario de juizes (Regra contra penduricalhos tem efeito inverso e faz salário de juízes federais subir 27,4%) Regra contra penduricalhos aumenta salário de juízes",
-      "ts": 1796764999225
-    },
-    {
-      "t": "Senado discute PEC de corte de gastos (Senado discute PEC que prevê corte de emendas parlamentares e redução de gastos públicos) Senado discute PEC de corte de gastos",
-      "ts": 1796860980600
-    },
-    {
-      "t": "Acordo reduz corte em emendas (Novo acordo entre Congresso e governo reduz corte em emendas a um terço da proposta original) Congresso reduz corte em emendas",
-      "ts": 1796861114141
-    },
-    {
       "t": "Hugo Motta abre discussão da PEC fiscal (Hugo Motta abre discussão da PEC do ajuste fiscal na Câmara) Câmara debate PEC do ajuste fiscal",
       "ts": 1796956546742
     },
@@ -39,17 +15,47 @@
     {
       "t": "Senado aprova nova taxação e eleva impostos (Senado aprova pacote que taxa big techs e eleva imposto de bancos — Senado Notícias) Senado taxa big techs e bancos",
       "ts": 1796989892072
+    },
+    {
+      "t": "Congressistas aprovam ajuste fiscal e doações empresariais (Congresso aprova arrocho fiscal e aproveita para voltar com o financiamento privado das campanhas) Congresso aprova ajuste fiscal e campanhas",
+      "ts": 1797009683374
+    },
+    {
+      "t": "Pochmann defende big tech pública no Brasil (Pochmann defende criação de big tech pública brasileira no governo Lula) Pochmann defende big tech pública brasileira",
+      "ts": 1797181855013
+    },
+    {
+      "t": "Fim da alíquota zero para água mineral (Água mineral perde alíquota zero de tributos) Fim da alíquota zero para água mineral",
+      "ts": 1797239333297
+    },
+    {
+      "t": "Esforço concentrado no Congresso para o Orçamento (Congresso terá semana de esforço para aprovar Orçamento de 2027) Congresso acelera votação do Orçamento",
+      "ts": 1797240055630
+    },
+    {
+      "t": "Quase cem por cento dos juízes acima do teto (96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF) Juízes ganham acima do teto constitucional",
+      "ts": 1797325848057
     }
   ],
-  "_barradas": {},
-  "governo confirma imposto de 5 sobre lci lca e outros titulos isentos": 1796683604961,
-  "governo quer cobrar imposto de renda no agronegocio para arrecadar r 6": 1796683691742,
-  "prisao e multa pl no senado preve punicao a bancos por recusar politic": 1796764846056,
-  "regra contra penduricalhos tem efeito inverso e faz salario de juizes ": 1796764999225,
-  "senado discute pec que preve corte de emendas parlamentares e reducao ": 1796860980600,
-  "novo acordo entre congresso e governo reduz corte em emendas a um terc": 1796861114141,
+  "_barradas": {
+    "camara pauta urgencia de projeto que abre caminho para o aumento do fu": 1797325817760
+  },
   "hugo motta abre discussao da pec do ajuste fiscal na camara": 1796956546742,
   "nova taxa sobre big techs proposta pelo governo foi formulada pela sec": 1796956713808,
   "projeto de lei propoe nova taxa sobre big techs no brasil": 1796989837165,
-  "senado aprova pacote que taxa big techs e eleva imposto de bancos sena": 1796989892072
+  "senado aprova pacote que taxa big techs e eleva imposto de bancos sena": 1796989892072,
+  "_rodadas": {
+    "2026-12-11-tarde": "2026-12-11T17:07:59.565Z",
+    "2026-12-13-tarde": "2026-12-13T17:07:44.908Z",
+    "2026-12-14-manha": "2026-12-14T09:08:53.283Z",
+    "2026-12-14-tarde": "2026-12-14T17:07:50.281Z",
+    "2026-12-15-manha": "2026-12-15T09:09:20.507Z",
+    "2026-12-15-tarde": "2026-12-15T17:07:46.775Z"
+  },
+  "_worker": "2026-12-15T17:07:46.776Z",
+  "congresso aprova arrocho fiscal e aproveita para voltar com o financia": 1797009683374,
+  "pochmann defende criacao de big tech publica brasileira no governo lul": 1797181855013,
+  "agua mineral perde aliquota zero de tributos": 1797239333297,
+  "congresso tera semana de esforco para aprovar orcamento de 2027": 1797240055630,
+  "96 7 dos juizes ganham acima do teto de r 46 mil mesmo apos regra do s": 1797325848057
 }

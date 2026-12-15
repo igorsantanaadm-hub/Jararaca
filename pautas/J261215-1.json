@@ -1,0 +1,222 @@
+{
+  "id": "J261215-1",
+  "status": "descartado",
+  "versao": 1,
+  "criado": "2026-12-15T09:10:50.374Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Quase cem por cento dos juízes acima do teto",
+    "nota": 9,
+    "noticia": {
+      "titulo": "96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQX3M0b2c2VWdRcEdLc2d4bG9jNGRHSjhjcUlqYUlDRnBZbVRwbFFhRkNnUGlIZ19iRS0yNUZPa2JZNHlySjZTbWxzSFM3M3pGZkdPWW5wZnItcHdqYmpBNnYxUDkyQTdhVU90NXd5OHl6clMyengydG8xemt2M0JwM0NIR2xxRXVxdnFoWkJYdXR3UFg3eUFFR0RzQ3phMU9ITDE1cmVtOA?oc=5",
+      "data": 1797299702000,
+      "veiculo": "18 Horas | Rádio Mix Manaus",
+      "chave": "96 7 dos juizes ganham acima do teto de r 46 mil mesmo apos regra do s",
+      "id": 77,
+      "nota": 9,
+      "assunto": "Juízes ganham acima do teto constitucional"
+    },
+    "tema_manual": "Gastos públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Um estudo divulgado em 14 de dezembro de 2026 aponta que 96,7% dos juízes e desembargadores receberam remuneração bruta acima do teto constitucional de R$ 46.366,19 em setembro de 2026.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "ndmais.com.br",
+          "18horas.com.br"
+        ]
+      },
+      {
+        "texto": "O levantamento foi realizado pelo Movimento Pessoas à Frente, pela Transparência Brasil e pela República.org com base em dados do CNJ.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "ndmais.com.br",
+          "18horas.com.br"
+        ]
+      },
+      {
+        "texto": "Novas gratificações e parcelas de antiguidade acrescentaram R$ 723 milhões aos contracheques no terceiro trimestre de 2026 em 40 tribunais analisados.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "ndmais.com.br",
+          "18horas.com.br"
+        ]
+      },
+      {
+        "texto": "Dos 17.805 magistrados com subsídio integral em setembro de 2026, apenas 592 receberam remuneração bruta igual ou inferior ao limite constitucional.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "ndmais.com.br",
+          "18horas.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "que a regra do STF foi anulada ou que todos os tribunais ignoraram totalmente o teto sem justificativa legal.",
+    "falta": "íntegra do estudo das organizações para detalhamento metodológico complementar.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da pauta sobre o estudo de supersalários está amplamente confirmado por múltiplas fontes jornalísticas e dados do CNJ citados.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — Mais forte e direto para gerar revolta no leitor."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "ndmais.com.br",
+      "titulo": "96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF; no TCE-RJ, procuradores receberam R$ 4,2 milhões em um mês",
+      "url": "https://ndmais.com.br/justica/juizes-desembargadores-acima-teto-stf-estudo",
+      "data": "Mon, 14 Dec 2026 21:48:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "18horas.com.br",
+      "titulo": "96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF",
+      "url": "https://18horas.com.br/noticias/967-dos-juizes-ganham-acima-do-teto-de-r-46-mil-mesmo-apos-regra-do-stf",
+      "data": "Tue, 15 Dec 2026 01:51:14 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "poder360.com.br",
+      "titulo": "96,7% dos juízes ainda recebem acima do teto, diz estudo",
+      "url": "https://www.poder360.com.br/poder-justica/967-dos-juizes-ainda-recebem-acima-do-teto-diz-estudo",
+      "data": "Mon, 14 Dec 2026 19:00:25 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "noticias.stf.jus.br",
+      "titulo": "Supremo Tribunal Federal",
+      "url": "https://noticias.stf.jus.br",
+      "data": "Sun, 13 Dec 2026 10:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Juízes acima do teto constitucional",
+    "cartao_aconteceu": "Em setembro de 2026, 96,7% dos juízes e desembargadores receberam remuneração bruta acima do teto constitucional de R$ 46.366,19, totalizando R$ 723 milhões em novas gratificações no trimestre.",
+    "cartao_debate": "O teto do funcionalismo público serve para conter gastos ou é apenas uma ficção para quem tem a caneta?",
+    "cartao_lado": "Enquanto o pagador de impostos arca com o peso da máquina estatal, os consumidores de impostos criam penduricalhos para furar o teto constitucional.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O governo limitado exige o fim de privilégios bancados por impostos compulsórios.",
+    "principio": "A ação fiscal divide a sociedade entre pagadores de impostos e consumidores de impostos, financiando privilégios com o dinheiro de quem produz.",
+    "divergencia": "Liberais divergem se a solução é apenas enxugar contracheques ou abolir o regime estatutário de privilégios.",
+    "contra": "O governo devolve em serviços essenciais e a remuneração alta atrai os melhores talentos para a justiça.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, garantindo privilégios pagos por quem trabalha.",
+    "evitar": "Defender apenas uma reforma administrativa técnica sem questionar a legitimidade do privilégio estatal.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O teto que só existe para o trabalhador.",
+    "ganchos_alternativos": [
+      "Noventa e seis por cento acima do teto.",
+      "Setecentos e vinte e três milhões em penduricalhos."
+    ],
+    "legenda": "96,7% dos juízes e desembargadores receberam remuneração bruta acima do teto constitucional de R$ 46.366,19 em setembro de 2026, segundo o Poder360. O levantamento feito pelo Movimento Pessoas à Frente, Transparência Brasil e República.org com dados do CNJ mostra que novas gratificações injetaram R$ 723 milhões extras nos contracheques de 40 tribunais no terceiro trimestre. Dos 17.805 magistrados analisados, apenas 592 ficaram dentro do limite. O teto do funcionalismo serve de enfeite enquanto a conta sobra para quem acorda cedo. Você ainda confia nas regras criadas pelo próprio governo para conter gastos?",
+    "cta": "Manda pra quem paga imposto todo dia",
+    "story": "Você sabia que quase todos os juízes ganham acima do teto constitucional?",
+    "enquete": [
+      "Absurdo total",
+      "Normal no Brasil"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Pauta alinhada aos fatos confirmados, tom correto e sem jargões proibidos.",
+    "capa": "numero",
+    "slides": [
+      {
+        "tipo": "fato",
+        "titulo": "O teto que não cola",
+        "texto": "Enquanto o cidadão comum espreme o orçamento, a elite da máquina pública opera em outra realidade.",
+        "visual": "Fundo preto com detalhes em amarelo e texto gigante."
+      },
+      {
+        "tipo": "numero",
+        "titulo": "Acima do limite",
+        "texto": "Percentual de juízes e desembargadores que receberam acima do teto constitucional em setembro de 2026.",
+        "visual": "Número gigante em destaque na tela.",
+        "destaque": "96,7%"
+      },
+      {
+        "tipo": "fato",
+        "titulo": "O tamanho do buraco",
+        "texto": "Novas gratificações e parcelas de antiguidade acrescentaram R$ 723 milhões aos contracheques no terceiro trimestre em 40 tribunais analisados.",
+        "visual": "Gráfico de barras estilizado mostrando o volume de recursos."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Exceção que virou regra",
+        "texto": "Dos 17.805 magistrados com subsídio integral, apenas 592 receberam remuneração bruta igual ou inferior ao limite constitucional.",
+        "visual": "Texto em destaque com tarjas amarelas."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "A lei para eles",
+        "texto": "O teto existe no papel, mas a criatividade dos penduricalhos garante que o privilégio vença a regra.",
+        "visual": "Último slide com frase de impacto e tarja amarela."
+      },
+      {
+        "titulo": "Manda pra quem paga imposto todo dia",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "capa_numero": "96,7%",
+    "capa_numero_apoio": "dos juízes ganham acima do teto constitucional.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      890,
+      891
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-15T09:10:50.374Z",
+      "acao": "criado"
+    },
+    {
+      "ts": "2026-12-15T10:28:59.054Z",
+      "acao": "descartado"
+    }
+  ]
+}

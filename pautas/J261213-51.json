@@ -1,0 +1,228 @@
+{
+  "id": "J261213-51",
+  "status": "publicado",
+  "versao": 1,
+  "criado": "2026-12-13T23:14:00.126Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Fim da alíquota zero para água mineral",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Água mineral perde alíquota zero de tributos",
+      "link": "sem link (pauta sob encomenda)",
+      "data": 1797203554232,
+      "chave": "agua mineral perde aliquota zero de tributos",
+      "assunto": "Fim da alíquota zero para água mineral",
+      "veiculo": "pedido do Igor",
+      "encomenda": true
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A água mineral natural ficou fora da cesta básica nacional e terá tributação de 10,5% a partir de janeiro de 2027.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "UOL",
+          "Veja",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "Atualmente, a água mineral natural tem alíquota zero de PIS e Cofins e não recolhe IPI.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "UOL",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "O deputado federal Nikolas Ferreira apresentou um projeto de lei complementar para incluir a água mineral natural na Cesta Básica Nacional.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          3
+        ],
+        "veiculos": [
+          "Veja"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar tramitação do projeto de lei na Câmara dos Deputados.",
+    "nao_da_para_afirmar": "Que a alteração tributária já está em vigor.",
+    "falta": "Texto oficial do projeto de lei apresentado.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a tributação da água mineral a partir de 2027 está confirmado por múltiplas fontes.",
+    "ajustes": []
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "⚠️ revisar [intenção atribuída] \"O governo consegue transformar até a sede em fonte de receita.\" — sugestão: \"O Estado consegue transformar até a sede em imposto.\" — Atribui intenção específica ao governo para o ato."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "ndmais.com.br",
+      "titulo": "Água mineral fica fora da cesta básica e terá imposto de 10,5% a partir de janeiro de 2027",
+      "url": "https://ndmais.com.br/economia/agua-mineral-imposto-reforma-tributaria-governo-lula",
+      "data": "Sat, 12 Dec 2026 19:52:01 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "bandnewstv.uol.com.br",
+      "titulo": "Água mineral fica fora da cesta básica e terá CBS de 10,5% em 2027 | BandNews",
+      "url": "https://bandnewstv.uol.com.br/geral/agua-mineral-fica-fora-da-cesta-basica-e-tera-cbs-de-105-em-2027",
+      "data": "Fri, 11 Dec 2026 12:12:43 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "veja.abril.com.br",
+      "titulo": "Nikolas apresenta projeto para evitar imposto sobre água mineral | VEJA",
+      "url": "https://veja.abril.com.br/politica/nikolas-apresenta-projeto-para-evitar-imposto-sobre-agua-mineral",
+      "data": "Sun, 13 Dec 2026 15:42:52 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "maps.google.com",
+      "titulo": "Gruta dos Anões – Google Maps",
+      "url": "https://maps.google.com/maps/search/cave+of+dwarves/data=!4m2!3m1!1s0x94c7aff60d86484f:0xc21cefec20d77912?hl=pt_pt&gl=pt",
+      "data": "Sat, 12 Dec 2026 23:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Fim da alíquota zero para água mineral",
+    "cartao_aconteceu": "A água mineral natural ficou fora da cesta básica nacional e terá tributação de 10,5% a partir de janeiro de 2027.",
+    "cartao_debate": "Quem decide o que é essencial para o cidadão: o mercado ou a caneta do burocrata?",
+    "cartao_lado": "Tributar a água essencial mostra como a máquina estatal expande a cobrança sobre o consumo básico.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Aborda a intervenção estatal direta sobre o consumo essencial por meio da tributação.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
+    "divergencia": "Liberais divergem sobre a extinção total versus a redução linear de alíquotas.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Até a água vai pagar imposto",
+    "ganchos_alternativos": [
+      "Sede tributada",
+      "Água fora da cesta básica"
+    ],
+    "legenda": "A água mineral natural ficou fora da cesta básica nacional e terá tributação de 10,5% a partir de janeiro de 2027, segundo UOL e Veja. Atualmente, o produto tem alíquota zero de PIS e Cofins e não recolhe IPI, conforme o UOL. O governo consegue transformar até a sede em fonte de receita. Você ainda acredita que imposto sobre o consumo é justiça social?",
+    "cta": "Manda pra quem bebe água",
+    "story": "Você sabia que a água mineral vai ter tributação de 10,5%?",
+    "enquete": [
+      "Absurdo",
+      "Normal"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Todos os campos preenchidos conforme as regras e fatos checados.",
+    "manchete": "Água mineral com 10,5% de imposto",
+    "nota_visual": "Fundo preto com textura, fonte Anton em amarelo #FEC901 destacando o número 10,5% e o texto sobre a tributação da água mineral.",
+    "subtitulo": "A partir de janeiro de 2027, o item essencial ganha nova carga tributária.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      874,
+      875
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-13T23:14:00.126Z",
+      "acao": "criado"
+    },
+    {
+      "ts": "2026-12-13T23:14:03.984Z",
+      "acao": "enviada ao Telegram (pauta sob encomenda)"
+    },
+    {
+      "ts": "2026-12-13T23:14:39.781Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-12-13T23:14:39.801Z",
+      "acao": "agendado para 2026-12-14T15:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-13T23:14:54.647Z",
+      "acao": "arte gerada (numero, 1 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-14T15:01:13.856Z",
+      "acao": "publicado no Instagram (18047289431835248)"
+    },
+    {
+      "ts": "2026-12-14T15:01:24.859Z",
+      "acao": "arte do story gerada"
+    }
+  ],
+  "encomenda": {
+    "pedido": "água mineral perde alíquota zero",
+    "origem": "github",
+    "pedida_em": "2026-12-13T23:14:00.126Z"
+  },
+  "arte": {
+    "variante": "numero",
+    "arquivos": [
+      "pautas/J261213-51-arte/arte.png"
+    ],
+    "gerada": "2026-12-13T23:14:54.647Z",
+    "foto": {
+      "credito": "Foto: Senado Federal · CC BY 2.0 · Flickr",
+      "url": "https://live.staticflickr.com/1560/26499146366_eb97e9ebb6_b.jpg",
+      "banco": "oficiais",
+      "licenca": "CC BY 2.0",
+      "livre": "by",
+      "conferida": true
+    }
+  },
+  "publicacao": {
+    "id": "18047289431835248",
+    "permalink": "https://www.instagram.com/p/Dg7ueXlpZnc/",
+    "quando": "2026-12-14T15:00:41+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261213-51/arte.jpg"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "113428610355794_1874956027541736",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1874956027541736",
+      "pagina": "Jararaca Corporation"
+    },
+    "buffer": [
+      {
+        "servico": "twitter",
+        "nome": "jararacacorp",
+        "id": "6b2004b74448265586940dbc"
+      }
+    ]
+  },
+  "story_arte": {
+    "arquivo": "pautas/J261213-51-arte/story.png",
+    "gerada": "2026-12-14T15:01:24.859Z"
+  }
+}

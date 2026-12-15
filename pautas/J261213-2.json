@@ -1,0 +1,247 @@
+{
+  "id": "J261213-2",
+  "status": "publicado",
+  "versao": 1,
+  "criado": "2026-12-13T23:08:06.617Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Explica em 30 s",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Explica em 30 s — Pochmann defende big tech pública no Brasil · PL no Senado pune bancos por recusar políticos · Governo confirma imposto de 5% sobre LCI e LCA",
+      "veiculo": "pautas J261213-1, J261208-1, J261207-1",
+      "data": 1797203266316,
+      "link": "J261213-1 https://www.instagram.com/reel/DgxbUy8sB23/ https://www.instagram.com/p/DgvmrdHDL6b/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      25,
+      45
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O governo federal planeja editar um decreto presidencial para cobrar IOF equivalente a 5% de Imposto de Renda sobre títulos incentivados como LCI e LCA [1][2][3].",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "g1",
+          "InfoMoney",
+          "moneytimes.com.br"
+        ]
+      },
+      {
+        "texto": "A cobrança do IOF sobre os títulos isentos abrangerá o fluxo de novas aplicações e não atingirá o estoque [1][3].",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "g1",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "O anúncio foi feito pela equipe econômica durante a apresentação de um novo pacote fiscal em 7 de dezembro de 2026 [1][2][3].",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "g1",
+          "InfoMoney",
+          "moneytimes.com.br"
+        ]
+      },
+      {
+        "texto": "A medida visa corrigir uma distorção regulatória no mercado e na gestão da dívida pública, segundo ministros [1][2][3].",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "g1",
+          "InfoMoney",
+          "moneytimes.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Que o imposto já está em vigor ou que a alíquota cobrada será de 5% de imposto fixo em vez de um equivalente a 5% de IR.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)"
+  ],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"para entrar em vigor no mercado.\" → \"ja esta valendo para as novas aplicacoes.\" — os fatos dizem que o status atual da medida e em vigor e nao que ainda precisa ser publicado",
+    "🪝 gancho trocado pela opção mais forte — Aponta diretamente para o alvo da taxacao com forte apelo para investidores."
+  ],
+  "materias": [],
+  "conteudo": {
+    "cartao_tema": "O imposto de cinco por cento sobre LCI e LCA",
+    "cartao_aconteceu": "O governo federal planeja editar um decreto presidencial para cobrar IOF equivalente a cinco por cento de Imposto de Renda sobre LCI, LCA e outros títulos isentos, conforme anunciado pela equipe econômica em sete de dezembro de 2026.",
+    "cartao_debate": "O que muda nos investimentos com o novo imposto sobre títulos isentos?",
+    "cartao_lado": "A medida altera a tributação sobre aplicações de renda fixa tradicionalmente isentas para novas aplicações.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Análise focada em explicações didáticas de mudanças tributárias sobre a renda dos cidadãos.",
+    "principio": "Tributação e distorções regulatórias na economia.",
+    "divergencia": "Economistas divergem sobre o impacto na captação de crédito imobiliário e do agronegócio.",
+    "contra": "A medida corrige distorções no mercado financeiro.",
+    "rebatida": "Novos tributos alteram as regras para o poupador de forma retroativa ou imediata no fluxo.",
+    "evitar": "Fazer juízo de valor político ou usar tom irônico neste especial explicativo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "IMPOSTO NA LCI E LCA",
+    "ganchos_alternativos": [
+      "O QUE MUDA NA LCI?",
+      "NOVA TRIBUTAÇÃO DE TÍTULOS"
+    ],
+    "legenda": "IMPOSTO NA LCI E LCA.\n\nSegundo o g1 e o InfoMoney, o governo federal planeja editar um decreto presidencial para cobrar IOF equivalente a 5% de Imposto de Renda sobre títulos incentivados como LCI e LCA. A cobrança abrangerá o fluxo de novas aplicações e não atingirá o estoque, segundo o anúncio da equipe econômica em 7 de dezembro de 2026. O que você acha da nova tributação sobre esses investimentos?",
+    "cta": "Manda pra quem investe em renda fixa",
+    "story": "Você já sabe o que muda nas suas aplicações de LCI e LCA?",
+    "enquete": [
+      "Já estou sabendo",
+      "Quero entender mais"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as regras do especial didático e fatos checados.",
+    "roteiro": [
+      {
+        "tempo": "00-05",
+        "fala": "O que muda na LCI e na LCA? O governo federal anunciou novos planos para os títulos isentos.",
+        "tela": "O QUE MUDA NA LCI?",
+        "visual": "Texto centralizado em fundo preto com letras em amarelo.",
+        "destaques": [
+          "LCI E LCA",
+          "NOVOS PLANOS"
+        ],
+        "busca": "financial market graphs"
+      },
+      {
+        "tempo": "05-12",
+        "fala": "Segundo o g1 e o InfoMoney, a equipe econômica apresentou um pacote fiscal prevendo um decreto presidencial. A medida planeja cobrar IOF equivalente a cinco por cento de Imposto de Renda.",
+        "tela": "DECRETO DE CINCO POR CENTO",
+        "visual": "Gráficos de barras subindo na tela.",
+        "destaques": [
+          "EQUIPE ECONÔMICA",
+          "CINCO POR CENTO"
+        ],
+        "busca": "calculating taxes currency"
+      },
+      {
+        "tempo": "12-20",
+        "fala": "A cobrança vai abranger o fluxo de novas aplicações. O estoque atual não será atingido pela nova regra anunciada em sete de dezembro de dois mil e vinte e seis.",
+        "tela": "NOVAS APLICAÇÕES",
+        "visual": "Linha do tempo destacando a data.",
+        "destaques": [
+          "NOVAS APLICAÇÕES",
+          "SETEMBRO DE DOIS MIL E VINTE E SEIS"
+        ],
+        "busca": "banking app screen"
+      },
+      {
+        "tempo": "20-25",
+        "fala": "O texto ainda precisa ser publicado oficialmente pelo governo ja esta valendo para as novas aplicacoes.",
+        "tela": "AINDA NÃO VALE",
+        "visual": "Ícone de documento com relógio.",
+        "destaques": [
+          "NÃO VALE",
+          "AGUARDA DECRETO"
+        ],
+        "busca": "legal document signing"
+      }
+    ],
+    "manchete": "Governo confirma imposto sobre LCI e LCA",
+    "nota_visual": "Exibição dos dados do decreto presidencial planejado para títulos isentos.",
+    "fonte_id": "J261207-1",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      870
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-13T23:08:06.617Z",
+      "acao": "criado"
+    },
+    {
+      "ts": "2026-12-13T23:09:13.469Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-12-13T23:09:13.505Z",
+      "acao": "agendado para 2026-12-14T22:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-13T23:09:14.944Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2026-12-13T23:14:15.511Z",
+      "acao": "vídeo gerado (40 s, 7 telas, 16.1 MB)"
+    },
+    {
+      "ts": "2026-12-14T22:01:33.173Z",
+      "acao": "publicado no Instagram (17946665676391003)"
+    }
+  ],
+  "especial": "explica",
+  "fontes_pautas": [
+    "J261207-1"
+  ],
+  "arte": {
+    "variante": "reel",
+    "arquivos": [
+      "pautas/J261213-2-arte/reel.mp4"
+    ],
+    "segundos": 40,
+    "mb": 16.1,
+    "voz": "Gemini (Kore)",
+    "estilo": "hyperframes",
+    "trilha": {
+      "arquivo": "propria-suspense.mp3",
+      "titulo": "Suspense — tímpano, relógio e piano em meio-tom (70 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-12-13T23:14:15.511Z",
+    "foto": null
+  },
+  "publicacao": {
+    "id": "17946665676391003",
+    "permalink": "https://www.instagram.com/reel/Dg8eh8pBHtG/",
+    "quando": "2026-12-14T22:00:58+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261213-2/reel.mp4"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "1184409970628892",
+      "permalink": "https://www.facebook.com/reel/1184409970628892/",
+      "pagina": "Jararaca Corporation"
+    },
+    "buffer": [
+      {
+        "servico": "twitter",
+        "nome": "jararacacorp",
+        "id": "6b2067288f61f5c2da36f261"
+      },
+      {
+        "servico": "youtube",
+        "nome": "Jararaca Corporation",
+        "id": "6b206730f00666398b8d70d8"
+      },
+      {
+        "servico": "tiktok",
+        "nome": "jararacacorp",
+        "id": "6b206732f00666398b8d70f1"
+      }
+    ]
+  }
+}
