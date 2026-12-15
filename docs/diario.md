@@ -396,6 +396,59 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Depende do dono rodar `npx wrangler deploy` em `cloudflare/` depois do merge (passo no LEIAME). Worker testado só com fetch simulado.
 - Deploy do Worker (11/12): a Cloudflare recusou `7 23 * * 0,1,2,4,5,6` ("invalid cron string" — lá domingo não é 0). Virou `7 23 * * *` (todo dia; quarta sem especial, o robô para). Os dois primeiros horários foram aceitos.
 
+## 11/12/2026 — análise de 2 Reels de referência (Legisverso e O Sócio)
+- Rede do ambiente "Jararaca" passou a acesso livre (pedido do dono) para baixar Reels do Instagram com yt-dlp; quadros analisados com ffmpeg (as skills sugeridas não foram necessárias).
+- Legisverso (61 s, 6,7 mil curtidas): animação 3D estilo blocos, legenda palavra a palavra no centro, título de cena no topo, ~17 cortes (1 a cada 3,5 s), números viram objeto (anos em blocos vermelho/azul, barras −10%/−30%). Gancho: pergunta "Lula sem salário?" já no 1º quadro.
+- O Sócio (168 s, 36 mil curtidas): apresentador na metade de baixo + colagem em papel (recortes, grifo amarelo-limão, print de manchete grifado, linha do tempo). Gancho: frase-choque com foto do presidente nos 2 primeiros segundos; CTA "comenta LAMBARI" e "manda pra quem vende pela internet".
+- Aproveitável sem quebrar travas: título de cena + legenda palavra a palavra, número virando objeto, print de manchete grifado (já temos a capa `documento`), CTA de comentário com palavra-chave. Foto de político (O Sócio) e caricatura de político (Legisverso) esbarram na regra "sem foto de político": decisão do dono.
+
+## 11/12/2026 — protótipo de Reel 3D com bonecos de blocos
+- `experimentos/prototipo-3d/` (cena.js + gerar.js): Three.js dentro do HyperFrames 0.9.104, cena de 9,4 s (Congresso genérico, boneco "deputado", 12 blocos de ano caindo e ficando vermelhos, 2022 azul), título de cena + legenda palavra por palavra. Tudo é função do tempo, o HyperFrames controla o relógio pelo GSAP.
+- Render: ~45 s para 9,4 s em 4 núcleos com GPU por software (um Reel de 40 s daria uns 3 min). Three.js e GSAP vão locais (bundle do Three em IIFE com esbuild).
+- Bug achado: no render do HyperFrames o canvas WebGL saía com retângulos vazados; resolvido copiando cada quadro para um canvas 2D.
+- Só protótipo: fala e números de exemplo, sem voz e sem checagem; nada ligado ao robô.
+
+## 11/12/2026 — protótipo de Reel em colagem de papel
+- `experimentos/prototipo-colagem/gerar.js`: HTML + GSAP no HyperFrames, 10,4 s, mesmo tema do 3D. Papel com textura por filtro SVG (sem imagem), recortes com borda rasgada (polígono com semente fixa), fita adesiva, grifo amarelo-limão, manchete redesenhada (veículo fictício, rodapé "Manchete redesenhada"), número gigante, anos riscados com 2022 circulado, CTA "comenta CONTA" + "manda pra quem paga imposto".
+- Render: ~38 s para 10,4 s (mais leve que o 3D, ~45 s para 9,4 s).
+- Bugs do 1º render: `fromTo` do clarão sem `immediateRender: false` deixava a cena 1 lavada; risco com `scaleX(0) rotate()` no CSS não animava no GSAP (passou para `gsap.set`).
+- Só protótipo; nada ligado ao robô.
+
+## 11/12/2026 — v14.0 (etapa 1): kit do Reel 3D e decisão de estilo por pauta
+- Decisão do dono: o estilo do Reel (atual, colagem, 3D) será escolhido pela pauta; colagem fica para depois do 3D.
+- **[motor]** `robo/templates/reel3d-kit.js`: 4 cenários (congresso, plenário, rua, escritório), 8 bonecos por cargo (genéricos, nunca gente real), 7 ações, 6 objetos (blocos, barras, pilha de dinheiro, número, documento com carimbo, repasse de saco). `robo/reel3d.js`: `conferirCena` (fora do kit → padrão; número fora dos fatos checados → objeto sai) + `montarHtml`; teste novo em teste.js.
+- Prévia com a pauta real J261210-2 (cenas escritas à mão, sem voz): 32,6 s renderizados em ~3 min 45 s (1 worker, GPU por software). Cena longa ganhou passeio de câmera.
+- Pendente: IA escrever `cena3d` por bloco (prompt), voz + faster-whisper, Three.js no package.json/bundle, ligar ao `reel.js` e regra de escolha do estilo por pauta.
+
+## 11/12/2026 — v14.0: Reel 3D ligado ao robô (escolha pela pauta)
+- **[motor]** A IA preenche `estilo_visual` (padrao/3d) e, no 3D, `cena3d` por bloco (vocabulário fechado no schema e no prompt). Os textos das cenas passam pelas travas do texto (número fora dos fatos, palavra proibida); o parecer do Telegram mostra as cenas (🧊 REEL 3D).
+- `reel.js`: Reel narrado vira 3D quando `reel_3d: auto` (novo no config) + a IA pediu 3D + 2/3 dos blocos têm cena; `sempre`/`nunca` forçam. Se o 3D falhar, sai o Reel HyperFrames de sempre.
+- `reel3d.gerarReel3d`: mesma voz, faster-whisper, trilha e render do reel3 (exportados de lá); Three.js virou dependência (`three@0.170.0`, o build CJS é embrulhado como `window.THREE`); prévia: `node robo/reel3d.js <id>`.
+- Testado de ponta a ponta aqui com Kokoro (sem chave do Gemini): 25 s em 3 min. Achado no teste: `three/build/three.cjs` não é exportado pelo pacote → `require.resolve('three')`. Não testado: a IA escrevendo `cena3d` de verdade (precisa do Gemini).
+
+## 11/12/2026 — protótipo do formato bonecos de palito (ideia do stickman-video)
+- Decisão do dono: palito vira mais um formato. `experimentos/prototipo-palito/gerar.js`: esqueleto em SVG com poses por quadros-chave cumulativos (x, y, lean, braços/pernas em graus, cara neutra/susto/feliz/bravo), corte seco a cada frase, impacto com estrela e tremor de câmera, rastro no objeto voando, etiqueta de cargo na cabeça. Feito no nosso HyperFrames (não no Remotion do original).
+- Render: ~23 s para 11 s (o mais leve: 3D ~7 s por segundo de vídeo, colagem ~3,6, palito ~2,1).
+- Pergunta do dono: bonecos parecidos com políticos, sem dizer quem são. Respondido com riscos (é caricatura do mesmo jeito; insinuar sem nomear é pior) e opções; decisão pendente.
+- Teste da rodada normal com 3D: proposto rodar aqui antes do merge (chaves Gemini/Tavily pelo formulário seguro); aguardando o dono.
+
+## 2026-12-11 — v14.1: caricaturas com nome e regras fixas **[motor]** + palito com duas pernas
+- Reel 3D: pessoa real só se estiver nos fatos checados; sempre com etiqueta de nome; gesto forçado a "parado/apontar/segurar"; sem fala, sem emoção, sem repasse de dinheiro envolvendo a pessoa.
+- Aparência (pele, cabelo, barba, terno, gravata sem cor de partido) só com `aprovado: true` em `config.yml → caricaturas`; sem aprovação o boneco sai em tom neutro (manequim) com o nome.
+- Chaves `reel_caricaturas` e `caricaturas_pausadas`; pausa automática 16/08–31/10 em anos pares. Lula, Bolsonaro e Moraes cadastrados como rascunho (aprovado: false).
+- Palito: perna direita sobrepunha a esquerda (sinal do ângulo); zoom 1,5→1,25 para não cortar as bordas.
+
+## 2026-12-12 — v14.1: cadastro das caricaturas e galeria **[motor]**
+- Lula aprovado pelo dono; outros 26 nomes frequentes cadastrados como rascunho (aprovado: false), incluindo Alckmin, Haddad, Motta, Alcolumbre, ministros do STF e governadores.
+- Nova galeria (`experimentos/galeria-caricaturas/gerar.js`) mostra todos, 3 por quadro, para conferir antes de aprovar.
+- Placas de nome limitadas a 1,6 de largura: com 3 pessoas lado a lado elas se sobrepunham.
+- Mulheres ficam de fora por enquanto, porque o boneco do kit só tem cabelo curto. Os traços do kit são poucos, então quem identifica a pessoa é a etiqueta.
+
+## 2026-12-12 — cadastro: Ratinho Jr e Zanin **[motor]**
+- Mais 2 nomes em rascunho (29 no total, só Lula aprovado). Galeria refeita com todos. A rodada 3D real continua parada: o app do celular não salva as chaves (o formulário só mostra "Negar").
+
+## 2026-12-12 — todas as caricaturas aprovadas **[motor]**
+- O dono aprovou as 29 caricaturas da galeria (`aprovado: true`). Continuam valendo as regras fixas e a pausa eleitoral. A rodada 3D real segue sem as chaves do Gemini e do Tavily: rede liberada não basta.
 ## 14/12/2026 — arte "número": não repete o valor que já está no título
 - Na imagem única variante NÚMERO, se a manchete já traz o valor (ex.: "Água mineral com 10,5% de imposto"), o número gigante sai e a manchete desce para o meio, grande, com o valor em amarelo (`valorNoTexto` em `robo/arte.js`; `templates/numero.html` virou blocos `html_topo`/`html_miolo`).
 - Manchete sem o valor: igual a antes (título em cima + número gigante). "10,5%" dentro de "110,5%" não conta como repetido.

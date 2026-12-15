@@ -352,4 +352,67 @@ t('rodadas (v13.1): tarde depois do meio-dia; dia de especial e Reels do dia con
   assert.deepStrictEqual(r.resumoDoDia(pautas.concat(Object.assign({}, esp, { status: 'descartado' })), agora), { especial: false, reels: 0 });
   assert.strictEqual(r.resumoDoDia(pautas.concat(Object.assign({}, esp, { agendado: '2026-12-10T22:00:00.000Z', status: 'aprovado' })), agora).especial, true);
 });
+t('reel 3D (v14.0): cena fora do kit vira padrão; número fora dos fatos tira o objeto', () => {
+  const r3 = require('./reel3d');
+  const fatos = ['A alíquota é de 5% sobre a receita de quem fatura R$ 100 milhões.'];
+  let x = r3.conferirCena({ cenario: 'praia', personagens: [{ cargo: 'rei', acao: 'dançar' }], objeto: { tipo: 'numero', texto: '5%' } }, fatos);
+  assert.strictEqual(x.cena.cenario, 'congresso'); assert.strictEqual(x.cena.personagens[0].cargo, 'contribuinte'); assert.strictEqual(x.cena.personagens[0].acao, 'parado');
+  assert.deepStrictEqual(x.cena.objeto, { tipo: 'numero', texto: '5%' });
+  x = r3.conferirCena({ cenario: 'rua', personagens: [{ cargo: 'deputado', acao: 'apontar' }], objeto: { tipo: 'pilha', texto: 'R$ 200 MILHÕES' } }, fatos);
+  assert.strictEqual(x.cena.objeto, null); assert.ok(x.avisos.some(a => /200/.test(a)));
+  x = r3.conferirCena({ cenario: 'rua', personagens: [{ cargo: 'deputado' }], objeto: { tipo: 'repasse', texto: '5%' } }, fatos);
+  assert.strictEqual(x.cena.objeto, null, 'repasse precisa de 2 personagens');
+  x = r3.conferirCena({ objeto: { tipo: 'barras', itens: [{ rotulo: 'A', valor: 5, texto: '5%' }, { rotulo: 'B', valor: 100, texto: 'R$ 100 MI' }] } }, fatos);
+  assert.strictEqual(x.cena.objeto.itens.length, 2);
+  x = r3.conferirCena({}, fatos);
+  assert.strictEqual(x.cena.personagens.length, 1, 'cena vazia ganha um contribuinte');
+  assert.ok(/window.CENAS/.test(r3.montarHtml({ cenas: [], fala: [], duracao: 5 })));
+  assert.ok(!/<\/script><b>/.test(r3.montarHtml({ cenas: [{ titulo: '</script><b>' }], fala: [], duracao: 5 })), 'texto da IA não fecha o <script>');
+  assert.strictEqual(r3.conferirCena({ objeto: { tipo: 'pilha', texto: 'R$ 6.155' } }, ['projeto de lei 6.155/2026']).cena.objeto.texto, 'R$ 6.155', 'mesma leitura de número da trava');
+  assert.ok(r3.conferirCena({ objeto: { tipo: 'numero', texto: '3x' } }, []).cena.objeto, 'número até 10 passa, como na trava do texto');
+});
+t('reel 3D (v14.0): a pauta decide (reel_3d auto/nunca/sempre) e as cenas passam pelas travas do texto', () => {
+  const r3 = require('./reel3d');
+  const cena = { cenario: 'rua', personagens: [{ cargo: 'contribuinte', acao: 'susto' }], objeto: { tipo: 'numero', texto: '5%' } };
+  const p = { formato: 'reel_narrado', conteudo: { estilo_visual: '3d', roteiro: [{ fala: 'a', cena3d: cena }, { fala: 'b', cena3d: cena }, { fala: 'c' }] } };
+  assert.strictEqual(r3.usar3d(p, { reel_3d: 'auto' }), true, '2 de 3 blocos com cena');
+  assert.strictEqual(r3.usar3d(p, { reel_3d: 'nunca' }), false);
+  assert.strictEqual(r3.usar3d(p, {}), false, 'sem config: desligado');
+  assert.strictEqual(r3.usar3d(Object.assign({}, p, { formato: 'reel_trecho' }), { reel_3d: 'sempre' }), false, 'trecho real nunca vira 3D');
+  assert.strictEqual(r3.usar3d({ formato: 'reel_narrado', conteudo: { estilo_visual: 'padrao', roteiro: p.conteudo.roteiro } }, { reel_3d: 'auto' }), false);
+  assert.strictEqual(r3.usar3d({ formato: 'reel_narrado', conteudo: { estilo_visual: '3d', roteiro: [{ fala: 'a', cena3d: cena }, { fala: 'b' }, { fala: 'c' }] } }, { reel_3d: 'auto' }), false, 'poucas cenas');
+  assert.ok(/rua · contribuinte susto · numero "5%"/.test(r3.resumoCenas([{ cena3d: cena }], [])[0]));
+  // o número escrito numa placa 3D passa pela trava "número que não está nos fatos" do texto
+  const k = { roteiro: [{ fala: 'x', tela: 'OI', cena3d: { cenario: 'rua', personagens: [], objeto: { tipo: 'pilha', texto: 'R$ 999 MILHÕES' } } }] };
+  const esc = r.textosDoPost({ formato: 'reel_narrado' }, k).escritos;
+  assert.ok(esc.includes('R$ 999 MILHÕES'));
+});
+t('caricaturas (v14.1): só quem está nos fatos, gesto neutro, sem repasse, nome sempre, aparência só aprovada e fora da eleição', () => {
+  const r3 = require('./reel3d');
+  const cad = [{ nome: 'Luiz Inácio Lula da Silva', apelidos: ['Lula'], etiqueta: 'LULA', cargo: 'presidente', aprovado: true, aparencia: { barba: 'cheia' } },
+    { nome: 'Fulano de Tal', etiqueta: 'FULANO', aprovado: false, aparencia: { forma: 'calvo' } }];
+  const pauta = { checagem: { afirmacoes: [{ texto: 'O governo do presidente Luiz Inácio Lula da Silva propôs taxa de 5%; o deputado Paulo Pimenta e Fulano de Tal assinaram.' }] }, pauta: { noticia: { titulo: '' } } };
+  const fora = new Date('2026-12-11T12:00:00Z'), campanha = new Date('2028-09-10T12:00:00Z');
+  const ctx = r3.contextoDaPauta(pauta, { caricaturas: cad }, fora);
+  let x = r3.conferirCena({ cenario: 'plenario', personagens: [{ cargo: 'deputado', acao: 'comemorar', pessoa: 'Lula' }] }, ctx.numeros, ctx);
+  assert.deepStrictEqual([x.cena.personagens[0].etiqueta, x.cena.personagens[0].acao, x.cena.personagens[0].cargo], ['LULA', 'parado', 'presidente']);
+  assert.ok(x.cena.personagens[0].aparencia, 'aprovado e fora da eleição: caricatura');
+  x = r3.conferirCena({ personagens: [{ cargo: 'deputado', acao: 'apontar', pessoa: 'Paulo Pimenta' }] }, ctx.numeros, ctx);
+  assert.deepStrictEqual([x.cena.personagens[0].etiqueta, !!x.cena.personagens[0].aparencia, x.cena.personagens[0].acao], ['PIMENTA', false, 'apontar'], 'fora do cadastro: genérico com nome');
+  x = r3.conferirCena({ personagens: [{ cargo: 'deputado', acao: 'parado', pessoa: 'Beltrano Silva' }] }, ctx.numeros, ctx);
+  assert.ok(!x.cena.personagens[0].etiqueta && !x.cena.personagens[0].pessoa && x.avisos.some(a => /não está nos fatos/.test(a)), 'quem não está nos fatos não ganha nome');
+  x = r3.conferirCena({ personagens: [{ cargo: 'deputado', acao: 'parado', pessoa: 'Fulano de Tal' }] }, ctx.numeros, ctx);
+  assert.ok(x.cena.personagens[0].etiqueta === 'FULANO' && !x.cena.personagens[0].aparencia, 'aparência não aprovada: só o nome');
+  x = r3.conferirCena({ personagens: [{ cargo: 'executivo', acao: 'segurar' }, { cargo: 'deputado', acao: 'parado', pessoa: 'Lula' }], objeto: { tipo: 'repasse', de: 0, para: 1, texto: '5%' } }, ctx.numeros, ctx);
+  assert.strictEqual(x.cena.objeto, null, 'sem repasse com pessoa real');
+  const ctxE = r3.contextoDaPauta(pauta, { caricaturas: cad }, campanha);
+  x = r3.conferirCena({ personagens: [{ cargo: 'deputado', acao: 'parado', pessoa: 'Lula' }] }, ctxE.numeros, ctxE);
+  assert.ok(x.cena.personagens[0].etiqueta === 'LULA' && !x.cena.personagens[0].aparencia, 'período eleitoral: só o nome');
+  assert.strictEqual(r3.periodoEleitoral(new Date('2027-09-10T12:00:00Z')), false, 'ano ímpar não tem eleição');
+  assert.strictEqual(r3.periodoEleitoral(fora, { caricaturas_pausadas: true }), true);
+  const ctxD = r3.contextoDaPauta(pauta, { caricaturas: cad, reel_caricaturas: false }, fora);
+  x = r3.conferirCena({ personagens: [{ cargo: 'deputado', acao: 'parado', pessoa: 'Lula' }] }, ctxD.numeros, ctxD);
+  assert.ok(!x.cena.personagens[0].etiqueta, 'desligadas no config: genérico');
+  assert.ok(/👤 LULA \(caricatura\) parado/.test(r3.resumoCenas([{ cena3d: { cenario: 'rua', personagens: [{ cargo: 'presidente', acao: 'falar', pessoa: 'Lula' }] } }], ctx.numeros, ctx)[0]));
+});
 console.log('\n' + n + ' testes passaram.');

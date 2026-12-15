@@ -113,6 +113,187 @@ fontes:
 render_remoto: true
 reel_estilo: hyperframes   # hyperframes (v11.0, animação contínua — aprovado em 30/11) · dinamico (reel2) · simples (uma tela por bloco)
 reel_fundo: auto             # v13.3: auto = animação de números/gráfico quando a tela tem número (sem vídeo do Pixabay); senão vídeo · grafico (sempre) · video (como antes)
+reel_3d: auto               # v14.0: auto = Reel 3D (bonecos de blocos) quando a pauta pede e as cenas vieram · nunca · sempre (todo Reel narrado)
+reel_caricaturas: true      # v14.1: pessoa real no Reel 3D = boneco com o nome (e com a caricatura, se a aparência estiver aprovada abaixo). false = só bonecos genéricos
+caricaturas_pausadas: false # true = sem caricatura (só nome) também fora do período eleitoral; de 16/08 a 31/10 dos anos pares o robô já pausa sozinho
+# Cadastro das caricaturas. Regras no código (reel3d.js): a pessoa tem de estar nos fatos checados; só faz gesto neutro
+# (parado, apontar, segurar); nunca fala, comemora ou passa dinheiro; o nome aparece sempre.
+# A aparência só é usada com "aprovado: true" — confira a prévia antes de aprovar. Traços: pele (clara, morena, parda, negra),
+# cabelo (branco, grisalho, preto, castanho, loiro, ruivo), forma (normal, calvo, entradas, topete), barba (nenhuma, cheia,
+# curta, bigode, cavanhaque), barba_cor, oculos (true/false), terno (escuro, cinza, azul, claro), gravata (azul, vinho, cinza, preta, prata).
+caricaturas:
+  - nome: Luiz Inácio Lula da Silva
+    apelidos: [Lula]
+    etiqueta: LULA
+    cargo: presidente
+    aprovado: true    # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: grisalho, forma: entradas, barba: cheia, barba_cor: branco, terno: escuro, gravata: azul }
+  - nome: Jair Bolsonaro
+    apelidos: [Bolsonaro]
+    etiqueta: BOLSONARO
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: grisalho, forma: normal, barba: nenhuma, terno: escuro, gravata: azul }
+  - nome: Alexandre de Moraes
+    apelidos: [Moraes]
+    etiqueta: MORAES
+    cargo: juiz
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: grisalho, forma: calvo, barba: nenhuma }
+  # 12/12/2026: cadastro inicial dos nomes frequentes — rascunho, conferir na galeria (experimentos/galeria-caricaturas) antes de aprovar.
+  # Mulheres (Gleisi, Tebet, Cármen Lúcia, Michelle…) ainda não: o boneco do kit só tem corpo e cabelo curtos.
+  - nome: Geraldo Alckmin
+    apelidos: [Alckmin]
+    etiqueta: ALCKMIN
+    cargo: ministro
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: grisalho, forma: calvo, barba: nenhuma, terno: escuro, gravata: azul }
+  - nome: Fernando Haddad
+    apelidos: [Haddad]
+    etiqueta: HADDAD
+    cargo: ministro
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: grisalho, forma: normal, barba: nenhuma, terno: escuro, gravata: cinza }
+  - nome: Hugo Motta
+    apelidos: [Motta]
+    etiqueta: MOTTA
+    cargo: deputado
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: morena, cabelo: preto, forma: normal, barba: curta, barba_cor: preto, oculos: false, terno: azul, gravata: azul }
+  - nome: Davi Alcolumbre
+    apelidos: [Alcolumbre]
+    etiqueta: ALCOLUMBRE
+    cargo: senador
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: morena, cabelo: preto, forma: calvo, barba: curta, barba_cor: grisalho, terno: escuro, gravata: azul }
+  - nome: Arthur Lira
+    apelidos: [Lira]
+    etiqueta: LIRA
+    cargo: deputado
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: preto, forma: entradas, barba: nenhuma, oculos: false, terno: escuro, gravata: azul }
+  - nome: Rodrigo Pacheco
+    apelidos: [Pacheco]
+    etiqueta: PACHECO
+    cargo: senador
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: preto, forma: normal, barba: nenhuma, terno: escuro, gravata: azul }
+  - nome: Flávio Dino
+    apelidos: [Dino]
+    etiqueta: DINO
+    cargo: juiz
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: grisalho, forma: entradas, barba: curta, barba_cor: grisalho, oculos: false }
+  - nome: Gilmar Mendes
+    apelidos: [Gilmar]
+    etiqueta: GILMAR
+    cargo: juiz
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: grisalho, forma: calvo, barba: nenhuma, oculos: true }
+  - nome: Edson Fachin
+    apelidos: [Fachin]
+    etiqueta: FACHIN
+    cargo: juiz
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: branco, forma: entradas, barba: cheia, barba_cor: branco, oculos: true }
+  - nome: Kassio Nunes Marques
+    apelidos: [Nunes Marques]
+    etiqueta: NUNES MARQUES
+    cargo: juiz
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: preto, forma: normal, barba: nenhuma, oculos: false }
+  - nome: André Mendonça
+    apelidos: [Mendonça]
+    etiqueta: MENDONÇA
+    cargo: juiz
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: castanho, forma: entradas, barba: nenhuma, oculos: false }
+  - nome: Paulo Gonet
+    apelidos: [Gonet]
+    etiqueta: GONET
+    cargo: juiz
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: grisalho, forma: calvo, barba: nenhuma, oculos: true }
+  - nome: Tarcísio de Freitas
+    apelidos: [Tarcísio]
+    etiqueta: TARCÍSIO
+    cargo: executivo
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: castanho, forma: calvo, barba: nenhuma, terno: azul, gravata: azul }
+  - nome: Romeu Zema
+    apelidos: [Zema]
+    etiqueta: ZEMA
+    cargo: executivo
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: grisalho, forma: entradas, barba: nenhuma, oculos: true, terno: escuro, gravata: azul }
+  - nome: Ronaldo Caiado
+    apelidos: [Caiado]
+    etiqueta: CAIADO
+    cargo: executivo
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: branco, forma: normal, barba: nenhuma, terno: escuro, gravata: azul }
+  - nome: Flávio Bolsonaro
+    etiqueta: FLÁVIO B.
+    cargo: senador
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: preto, forma: entradas, barba: nenhuma, terno: escuro, gravata: azul }
+  - nome: Eduardo Bolsonaro
+    etiqueta: EDUARDO B.
+    cargo: deputado
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: castanho, forma: normal, barba: nenhuma, oculos: false, terno: escuro, gravata: azul }
+  - nome: Nikolas Ferreira
+    apelidos: [Nikolas]
+    etiqueta: NIKOLAS
+    cargo: deputado
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: castanho, forma: topete, barba: nenhuma, oculos: false, terno: escuro, gravata: preta }
+  - nome: Randolfe Rodrigues
+    apelidos: [Randolfe]
+    etiqueta: RANDOLFE
+    cargo: senador
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: morena, cabelo: preto, forma: normal, barba: curta, barba_cor: preto, terno: escuro, gravata: azul }
+  - nome: Ciro Nogueira
+    etiqueta: CIRO NOGUEIRA
+    cargo: senador
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: preto, forma: normal, barba: nenhuma, terno: escuro, gravata: azul }
+  - nome: Kim Kataguiri
+    apelidos: [Kim]
+    etiqueta: KIM
+    cargo: deputado
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: preto, forma: normal, barba: nenhuma, oculos: false, terno: escuro, gravata: azul }
+  - nome: Paulo Pimenta
+    apelidos: [Pimenta]
+    etiqueta: PIMENTA
+    cargo: deputado
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: grisalho, forma: entradas, barba: curta, barba_cor: grisalho, oculos: false, terno: escuro, gravata: vinho }
+  - nome: Camilo Santana
+    apelidos: [Camilo]
+    etiqueta: CAMILO
+    cargo: ministro
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: preto, forma: normal, barba: nenhuma, terno: escuro, gravata: azul }
+  - nome: Gabriel Galípolo
+    apelidos: [Galípolo]
+    etiqueta: GALÍPOLO
+    cargo: executivo
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: preto, forma: normal, barba: curta, barba_cor: preto, terno: escuro, gravata: azul }
+  - nome: Ratinho Junior
+    apelidos: [Ratinho Jr, Ratinho Júnior]
+    etiqueta: RATINHO JR
+    cargo: executivo
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: castanho, forma: normal, barba: nenhuma, terno: escuro, gravata: azul }
+  - nome: Cristiano Zanin
+    apelidos: [Zanin]
+    etiqueta: ZANIN
+    cargo: juiz
+    aprovado: true      # aprovado pelo dono em 12/12/2026
+    aparencia: { pele: clara, cabelo: grisalho, forma: entradas, barba: nenhuma, oculos: false }
 # Narração do Reel (igual ao Sabia Não?): o Gemini grava o vídeo inteiro num pedido só (a cota grátis de voz é pequena);
 # se ele falhar ou a cota acabar, o Kokoro (roda no servidor) grava sozinho e o vídeo sai do mesmo jeito.
 voz_motor: gemini               # gemini (mais natural) · kokoro (só o servidor)
