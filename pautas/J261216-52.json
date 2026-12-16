@@ -1,0 +1,244 @@
+{
+  "id": "J261216-52",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-16T23:26:02.763Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Juízes ganham acima do teto constitucional",
+    "nota": 10,
+    "noticia": {
+      "titulo": "96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF",
+      "link": "sem link (pauta sob encomenda)",
+      "data": 1797463493667,
+      "chave": "96 7 dos juizes ganham acima do teto de r 46 mil mesmo apos regra do s",
+      "assunto": "Juízes ganham acima do teto constitucional",
+      "veiculo": "pedido do Igor",
+      "encomenda": true
+    },
+    "tema_manual": "Gastos públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Um levantamento divulgado em 14 de dezembro de 2026 apontou que 96,7% dos juízes e desembargadores receberam remuneração bruta acima do teto constitucional de R$ 46.366,19 em setembro de 2026, mesmo após regra do STF.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          6
+        ],
+        "veiculos": [
+          "Poder360",
+          "UOL",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "O estudo foi realizado pelas entidades Movimento Pessoas à Frente, Transparência Brasil e República.org com base em dados do CNJ.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "Três procuradores do TCE-RJ receberam R$ 4,2 milhões líquidos cada em um único mês, montante classificado como verbas indenizatórias e direitos acumulados.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          7,
+          8
+        ],
+        "veiculos": [
+          "ndmais.com.br",
+          "18horas.com.br",
+          "caldeiraopolitico.com.br"
+        ]
+      },
+      {
+        "texto": "O STF aprovou regra em 25 de março de 2026, aplicada a partir de maio, que autoriza benefícios de até 70% além do teto.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "Folha",
+          "ndmais.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": [
+      "rechecado com 3 matéria(s) a mais (busca por fato)",
+      "rebaixei \"O estudo foi realizado pelas entidades Movimento P…\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "ndmais.com.br",
+      "titulo": "96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF; no TCE-RJ, procuradores receberam R$ 4,2 milhões em um mês",
+      "url": "https://ndmais.com.br/justica/juizes-desembargadores-acima-teto-stf-estudo",
+      "data": "Mon, 14 Dec 2026 21:48:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "poder360.com.br",
+      "titulo": "96,7% dos juízes ainda recebem acima do teto, diz estudo",
+      "url": "https://www.poder360.com.br/poder-justica/967-dos-juizes-ainda-recebem-acima-do-teto-diz-estudo",
+      "data": "Mon, 14 Dec 2026 19:00:25 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "Penduricalhos com aval do Supremo - 12/12/2026 - Opinião - Folha",
+      "url": "https://www1.folha.uol.com.br/opiniao/2026/12/penduricalhos-com-aval-do-supremo.shtml",
+      "data": "Sat, 12 Dec 2026 22:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Em meio a debate sobre salário, Fachin defende responsabilidade fiscal",
+      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/em-meio-debate-sobre-salario-fachin-defende-responsabilidade-fiscal",
+      "data": "Tue, 15 Dec 2026 17:34:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "noticias.stf.jus.br",
+      "titulo": "Supremo Tribunal Federal",
+      "url": "https://noticias.stf.jus.br",
+      "data": "Sun, 13 Dec 2026 10:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "noticias.uol.com.br",
+      "titulo": "Mesmo após decisão do STF, 96,7% dos juízes recebem ...",
+      "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/14/mesmo-apos-decisao-do-stf-967-dos-juizes-recebem-acima-do-teto.ghtm",
+      "data": "Mon, 14 Dec 2026 23:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "18horas.com.br",
+      "titulo": "96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF",
+      "url": "https://18horas.com.br/noticias/967-dos-juizes-ganham-acima-do-teto-de-r-46-mil-mesmo-apos-regra-do-stf",
+      "data": "Tue, 15 Dec 2026 01:51:14 GMT",
+      "oficial": false
+    },
+    {
+      "n": 8,
+      "dominio": "caldeiraopolitico.com.br",
+      "titulo": "96,7% dos magistrados receberam acima do teto ...",
+      "url": "https://www.caldeiraopolitico.com.br/noticia/87291/967-dos-magistrados-receberam-acima-do-teto-constitucional-de-r-46-mil-mesmo-apos-decisao-do-stf",
+      "data": "Tue, 15 Dec 2026 23:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Salários acima do teto no Judiciário",
+    "cartao_aconteceu": "Levantamento mostra que 96,7% dos juízes e desembargadores receberam acima do teto de R$ 46.366,19 em setembro de 2026, mesmo após regra do STF.",
+    "cartao_debate": "Como pode existir teto quando a regra permite ultrapassá-lo?",
+    "cartao_lado": "A divisão fiscal entre quem paga impostos e quem consome verbas públicas gera privilégios insustentáveis.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O teto constitucional existe apenas no papel enquanto o aparato estatal expande os privilégios dos próprios agentes.",
+    "principio": "A ação fiscal divide a sociedade entre pagadores de impostos e consumidores de impostos.",
+    "divergencia": "Liberais divergem apenas se o problema é a regra criada pelo STF ou a própria existência do monopólio da justiça estatal.",
+    "contra": "O governo devolve em serviços essenciais e garante a estabilidade jurídica.",
+    "rebatida": "A ação fiscal divide a sociedade entre quem produz e paga a conta e quem consome os recursos.",
+    "evitar": "Defender reforma administrativa para moralizar o serviço público.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "96,7% acima do teto. O teto é decorativo.",
+    "ganchos_alternativos": [
+      "R$ 4,2 milhões em um mês. Tudo dentro da lei.",
+      "O teto salarial agora é opcional."
+    ],
+    "legenda": "96,7% dos juízes e desembargadores receberam acima do teto de R$ 46.366,19 em setembro de 2026, segundo o Poder360. A façanha aconteceu mesmo após o STF aprovar uma regra em março de 2026 que autoriza penduricalhos de até 70% acima do limite. Para completar, três procuradores do TCE-RJ ainda garantiram R$ 4,2 milhões líquidos cada em um único mês em verbas indenizatórias. Quando o teto tem mais furos que peneira, a única certeza é quem financia a festa.",
+    "cta": "Manda pra quem paga imposto todo mês",
+    "story": "Você acha que teto salarial no serviço público é limite ou sugestão?",
+    "enquete": [
+      "Limite de verdade",
+      "Sugestão cara"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post ácido, fiel aos fatos checados e alinhado ao manual.",
+    "capa": "numero",
+    "slides": [
+      {
+        "tipo": "numero",
+        "titulo": "O teto que não prende ninguém",
+        "texto": "Levantamento divulgado em dezembro de 2026 mostra que o teto constitucional virou mera sugestão.",
+        "visual": "Fundo preto com texto em amarelo chamativo e destaque numérico gigante.",
+        "destaque": "96,7%"
+      },
+      {
+        "tipo": "fato",
+        "titulo": "A regra que ajuda a passar do teto",
+        "texto": "Em março de 2026, o STF aprovou uma regra que autoriza benefícios de até 70% além do teto de R$ 46.366,19.",
+        "visual": "Gráfico estilizado mostrando o teto e o espaço liberado para os penduricalhos."
+      },
+      {
+        "tipo": "numero",
+        "titulo": "Um mês inesquecível",
+        "texto": "Três procuradores do TCE-RJ receberam R$ 4,2 milhões líquidos cada em um único mês sob a justificativa de verbas indenizatórias.",
+        "visual": "Dinheiro estilizado subindo com o valor em destaque na tela.",
+        "destaque": "R$ 4,2 MILHÕES"
+      },
+      {
+        "tipo": "fato",
+        "titulo": "A divisão da sociedade",
+        "texto": "Enquanto o setor produtivo arque com a carga tributária, o topo do funcionalismo acumula direitos e penduricalhos intocáveis.",
+        "visual": "Balança desproporcional mostrando o peso do imposto para o cidadão."
+      },
+      {
+        "titulo": "Manda pra quem paga imposto todo mês",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "capa_numero": "96,7%",
+    "capa_numero_apoio": "dos juízes ganham acima do teto constitucional",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": []
+  },
+  "historico": [
+    {
+      "ts": "2026-12-16T23:26:02.763Z",
+      "acao": "criado"
+    }
+  ],
+  "encomenda": {
+    "pedido": "96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF. Formato: carrossel",
+    "origem": "github",
+    "pedida_em": "2026-12-16T23:26:02.763Z"
+  },
+  "mensagem_pendente": "🐍 JARARACA · 16/12 · PAUTA (encomenda) · nota 10/10\nID: J261216-52\n🗂️ Carrossel — Permite detalhar os dados e os penduricalhos de forma didática. (2ª opção: reel_narrado)\nJuízes ganham acima do teto constitucional\n📰 96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF — pedido do Igor\n\n🔎 CHECAGEM (Tavily + Gemini, regras no código)\n✅ Um levantamento divulgado em 14 de dezembro de 2026 apontou que 96,7% dos juízes e desembargadores receberam remuneração bruta acima do teto constitucional de R$ 46.366,19 em setembro de 2026, mesmo após regra do STF. — CONFIRMADO (Poder360, UOL, ndmais.com.br) [1][2][6]\n🟡 O estudo foi realizado pelas entidades Movimento Pessoas à Frente, Transparência Brasil e República.org com base em dados do CNJ. — FONTE ÚNICA (ndmais.com.br) [1]\n✅ Três procuradores do TCE-RJ receberam R$ 4,2 milhões líquidos cada em um único mês, montante classificado como verbas indenizatórias e direitos acumulados. — CONFIRMADO (ndmais.com.br, 18horas.com.br, caldeiraopolitico.com.br) [1][7][8]\n✅ O STF aprovou regra em 25 de março de 2026, aplicada a partir de maio, que autoriza benefícios de até 70% além do teto. — CONFIRMADO (Folha, ndmais.com.br) [1][3]\n📍 Status atual: EM VIGOR\n⚠️ Falta: nada\n🛡️ Ajustes do código: rechecado com 3 matéria(s) a mais (busca por fato); rebaixei \"O estudo foi realizado pelas entidades Movimento P…\" (só 1 veículo independente)\n\n🧭 Linha: liberal clássico — O teto constitucional existe apenas no papel enquanto o aparato estatal expande os privilégios dos próprios agentes.\n📚 Princípio: A ação fiscal divide a sociedade entre pagadores de impostos e consumidores de impostos.\n   Onde liberais divergem: Liberais divergem apenas se o problema é a regra criada pelo STF ou a própria existência do monopólio da justiça estatal.\n   Contra: O governo devolve em serviços essenciais e garante a estabilidade jurídica. → A ação fiscal divide a sociedade entre quem produz e paga a conta e quem consome os recursos.\n   Evitar: Defender reforma administrativa para moralizar o serviço público.\n\n🪝 Gancho: 96,7% acima do teto. O teto é decorativo.\n   Alternativas: R$ 4,2 milhões em um mês. Tudo dentro da lei. / O teto salarial agora é opcional.\n\n🗂️ SLIDES (4:5 · 1080×1350) · 🔢 capa de número: 96,7% — dos juízes ganham acima do teto constitucional\n1) O TETO QUE NÃO PRENDE NINGUÉM — Levantamento divulgado em dezembro de 2026 mostra que o teto constitucional virou mera sugestão. [número: 96,7%]\n   🎨 Fundo preto com texto em amarelo chamativo e destaque numérico gigante.\n2) A REGRA QUE AJUDA A PASSAR DO TETO — Em março de 2026, o STF aprovou uma regra que autoriza benefícios de até 70% além do teto de R$ 46.366,19.\n   🎨 Gráfico estilizado mostrando o teto e o espaço liberado para os penduricalhos.\n3) UM MÊS INESQUECÍVEL — Três procuradores do TCE-RJ receberam R$ 4,2 milhões líquidos cada em um único mês sob a justificativa de verbas indenizatórias. [número: R$ 4,2 MILHÕES]\n   🎨 Dinheiro estilizado subindo com o valor em destaque na tela.\n4) A DIVISÃO DA SOCIEDADE — Enquanto o setor produtivo arque com a carga tributária, o topo do funcionalismo acumula direitos e penduricalhos intocáveis.\n   🎨 Balança desproporcional mostrando o peso do imposto para o cidadão.\n5) MANDA PRA QUEM PAGA IMPOSTO TODO MÊS — @jararacacorp\n   🎨 Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.\n\n✍️ LEGENDA (com citação e CTA):\n96,7% dos juízes e desembargadores receberam acima do teto de R$ 46.366,19 em setembro de 2026, segundo o Poder360. A façanha aconteceu mesmo após o STF aprovar uma regra em março de 2026 que autoriza penduricalhos de até 70% acima do limite. Para completar, três procuradores do TCE-RJ ainda garantiram R$ 4,2 milhões líquidos cada em um único mês em verbas indenizatórias. Quando o teto tem mais furos que peneira, a única certeza é quem financia a festa.\n\nManda pra quem paga imposto todo mês\n\n📱 STORY: Você acha que teto salarial no serviço público é limite ou sugestão? — Enquete: Limite de verdade / Sugestão cara\n🏷️ Rodapé da arte: Fonte: Poder360, UOL e ndmais.com.br, 16/12/2026\n\n🧐 REVISOR: ✅ nada a corrigir\n🛡️ TRAVAS: ⚠️ há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")\n\n🧾 PARECER\n✅ formato: 🗂️ Carrossel\n⚠️ fatos e números checados com fonte\n✅ sem comparação enganosa\n✅ status atual da medida\n👤 tema e princípio certos para o caso (Gastos públicos)\n✅ linha do dia: liberal clássico\n✅ sem termo de risco, imputação, intenção ou vida privada\n✅ citação (nenhuma)\n✅ CTA único\n➖ módulo incoerência: não se aplica\n👤 visual dentro da identidade (a arte ainda não foi gerada)\n\n⚖️ VEREDITO DA IA: APROVÁVEL — Post ácido, fiel aos fatos checados e alinhado ao manual. (revise os alertas)\nNada foi publicado: material para a sua aprovação.\n\n🔗 MATÉRIAS\n[0] Notícia original — sem link (pauta sob encomenda)\n[1] ndmais.com.br — https://ndmais.com.br/justica/juizes-desembargadores-acima-teto-stf-estudo\n[2] poder360.com.br — https://www.poder360.com.br/poder-justica/967-dos-juizes-ainda-recebem-acima-do-teto-diz-estudo\n[3] www1.folha.uol.com.br — https://www1.folha.uol.com.br/opiniao/2026/12/penduricalhos-com-aval-do-supremo.shtml\n[4] agenciabrasil.ebc.com.br — https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/em-meio-debate-sobre-salario-fachin-defende-responsabilidade-fiscal\n[5] noticias.stf.jus.br — https://noticias.stf.jus.br\n[6] noticias.uol.com.br — https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/14/mesmo-apos-decisao-do-stf-967-dos-juizes-recebem-acima-do-teto.ghtm\n[7] 18horas.com.br — https://18horas.com.br/noticias/967-dos-juizes-ganham-acima-do-teto-de-r-46-mil-mesmo-apos-regra-do-stf\n[8] caldeiraopolitico.com.br — https://www.caldeiraopolitico.com.br/noticia/87291/967-dos-magistrados-receberam-acima-do-teto-constitucional-de-r-46-mil-mesmo-apos-decisao-do-stf",
+  "cartao_pendente": "📝 PAUTA SOB ENCOMENDA — você pediu: \"96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF. Formato: carrossel\"\n⚠️ assunto parecido com uma pauta entregue nos últimos dias\n\n🐍 PAUTA J261216-52 · 🗂️ Carrossel · nota 10/10\n\n📌 TEMA: Salários acima do teto no Judiciário\n📰 O QUE ACONTECEU: Levantamento mostra que 96,7% dos juízes e desembargadores receberam acima do teto de R$ 46.366,19 em setembro de 2026, mesmo após regra do STF.\n💬 O QUE VAMOS DEBATER: Como pode existir teto quando a regra permite ultrapassá-lo?\n🎯 NOSSO LADO: A divisão fiscal entre quem paga impostos e quem consome verbas públicas gera privilégios insustentáveis.\n🪝 GANCHO: \"96,7% acima do teto. O teto é decorativo.\"\n\n⚠️ há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")\n✅ Checado · IA: aprovável"
+}
