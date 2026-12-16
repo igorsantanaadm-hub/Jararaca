@@ -458,3 +458,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - `reel.yml`: estilo agora aceita `3d` (força o `gerarReel3d`, que já voltava para o HyperFrames se falhasse). Serve para testar o 3D numa pauta sem esperar a IA escolher.
 - Primeiro teste: pauta nova por encomenda (as anteriores ao merge não têm `cena3d`) e Reel com estilo 3d disparado desta branch.
 - Bug achado no teste: a IA escrevia `cena3d` em todos os blocos mas não preenchia `estilo_visual` (campo opcional), e o `auto` nunca escolhia o 3D. Agora o campo é obrigatório no Reel; teste novo.
+
+## 2026-12-16 — v15.0: tom mais ácido e temas variados
+- Diagnóstico das 12 últimas pautas: quase todas sobre imposto/Orçamento, legenda com cara de matéria ("segundo…" em toda frase) e o mesmo fim ("a conta sobra pra você", "Você ainda confia…?").
+- Prompts: tom "ácido e engraçado", doutrina só nos bastidores, lista de armas de humor, teste da punchline genérica, pergunta final divertida. Triagem dá pontos a absurdo concreto e tira 2 pontos de tema repetido e de pauta burocrática; calendário vale só +1.
+- Trava nova: `frases_batidas` (config.yml) e legenda com mais de 2 "segundo…" viram alerta, e o robô reescreve sozinho. Duas fontes novas: proibições/burocracia e mordomias.
+- Regras de fato e de linguagem (sem imputar crime) não mudaram. Testes novos em `teste.js`; `npm test` passa.

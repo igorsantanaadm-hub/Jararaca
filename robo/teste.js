@@ -66,6 +66,19 @@ t('formatos: Reel de 15 a 25 s (v13.0); carrossel de 5 a 10 slides', () => {
   r.travas(car, k, c0);   // rodar de novo não duplica o slide final
   assert.strictEqual(k.slides.length, 7); assert.strictEqual(k.slides[6].titulo, k.cta);
 });
+t('v15.0: frase batida e legenda com "segundo" demais geram alerta; texto específico passa', () => {
+  const img = Object.assign({}, reel, { formato: 'imagem' });
+  const ok = Object.assign(base(), { manchete: 'Show de R$ 320 mil na semana do corte' });
+  assert.ok(!/frase batida|segundo…/.test(r.travas(img, ok, c0).alertas.join()));
+  const ruim = Object.assign(base(), { manchete: 'Show de R$ 320 mil', gancho: 'A conta sobra pra você.',
+    legenda: 'Show caro. Segundo o g1, custou R$ 320 mil. Segundo o poder360, foi pago. Conforme o g1, saiu. Você ainda confia na prefeitura?' });
+  const a = r.travas(img, ruim, c0).alertas.join(' | ');
+  assert.ok(/frase batida: .*"a conta sobra" \(gancho\)/.test(a), a);
+  assert.ok(/"voce ainda confia" \(legenda\)/.test(a), a);
+  assert.ok(/legenda com 3 "segundo…"/.test(a), a);
+  const P = require('./prompts');
+  assert.ok(/ACIDEZ/.test(P.SYS_CONTEUDO) && /TEMA DIFERENTE/.test(P.SYS_TRIAGEM));
+});
 t('linguagem, CTA, enquete e incoerência sem Lado A/B geram alerta', () => {
   const img = Object.assign({}, reel, { formato: 'imagem' });
   const k = Object.assign(base(), { manchete: 'A roubalheira do show', cta: '', enquete: ['Sim'], incoerencia_tipo: 'discurso x prática' });
