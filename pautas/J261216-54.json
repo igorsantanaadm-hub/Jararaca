@@ -1,0 +1,281 @@
+{
+  "id": "J261216-54",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-16T23:34:30.286Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Câmara aprova Desenrola 3.0",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Câmara aprova o programa Desenrola 3.0 prevendo a compra de até R$ 15 bilhões em dívidas pelo governo.",
+      "link": "sem link (pauta sob encomenda)",
+      "data": 1797463981650,
+      "chave": "camara aprova o programa desenrola 3 0 prevendo a compra de ate r 15 b",
+      "assunto": "Câmara aprova Desenrola 3.0",
+      "veiculo": "pedido do Igor",
+      "encomenda": true
+    },
+    "tema_manual": "Gastos públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A Câmara dos Deputados aprovou em 15 de dezembro de 2026 a Medida Provisória 1.393/26, que cria o programa Desenrola 3.0, prevendo o uso de até R$ 15 bilhões pela União para a compra de dívidas.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Câmara",
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "O texto aprovado é baseado no relatório do senador Cid Gomes e inclui a renegociação de dívidas para microempreendedores individuais (MEIs) ao lado das pessoas físicas.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Câmara",
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "A proposta aprovada segue agora para análise no Senado.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Câmara",
+          "Poder360"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Medida Provisória nº 1.393/2026 aprovada pela Câmara dos Deputados em 15/12/2026",
+    "consulta_oficial": "Medida Provisoria 1393 2026 camara dos deputados",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar se a Medida Provisória foi votada e aprovada pelo Senado ou se sofreu alterações.",
+    "nao_da_para_afirmar": "Aprovação definitiva como lei, uma vez que o texto ainda precisa passar pelo Senado.",
+    "falta": "Texto final aprovado pelo Senado Federal e posterior sanção ou promulgação.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da pauta (aprovação do Desenrola 3.0 com previsão de até R$ 15 bilhões pela Câmara) está confirmado por duas matérias de fontes diferentes (Agência Câmara e Poder360).",
+    "ajustes": []
+  },
+  "alertas": [
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — A opção 1 é mais forte por conectar diretamente o valor astronômico ao pagador de impostos com ironia.",
+    "⚠️ revisar [intenção atribuída] \"quer usar o dinheiro da União para limpar o nome de geral.\" — sugestão: \"vai usar o dinheiro da União para comprar dívidas.\" — Atribui a intenção íntima de limpar o nome de geral ao programa. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "camara.leg.br",
+      "titulo": "Câmara aprova MP do Desenrola Brasil 3.0 com inclusão de MEIs em renegociação de dívidas",
+      "url": "https://www.camara.leg.br/noticias/1330061-camara-aprova-mp-do-desenrola-brasil-3-0-com-inclusao-de-meis-em-renegociacao-de-dividas",
+      "data": "Wed, 16 Dec 2026 01:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "poder360.com.br",
+      "titulo": "Câmara aprova Desenrola 3.0 com novas regras para compra de dívidas",
+      "url": "https://www.poder360.com.br/poder-congresso/camara-aprova-desenrola-3-0-com-novas-regras-para-compra-de-dividas",
+      "data": "Wed, 16 Dec 2026 00:23:26 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Câmara aprova Desenrola 3.0",
+    "cartao_aconteceu": "A Câmara dos Deputados aprovou a Medida Provisória 1.393/26, prevendo até R$ 15 bilhões da União para a compra de dívidas.",
+    "cartao_debate": "O governo deve usar recursos públicos para comprar dívidas no mercado?",
+    "cartao_lado": "O uso de verba pública para aquisição de dívidas utiliza recursos obtidos por coerção fiscal para favorecer grupos específicos.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Mostra como o gasto público financiado por impostos distorce a economia.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
+    "divergencia": "Liberais divergem sobre o impacto imediato no crédito versus o precedente inflacionário.",
+    "contra": "O governo devolve em serviços e ajuda quem precisa.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos.",
+    "evitar": "Defender ajuste fiscal da previdência ou contribuição compulsória.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "R$ 15 bilhões em dívidas.",
+    "ganchos_alternativos": [
+      "R$ 15 bilhões para comprar dívida.",
+      "O Desenrola voltou. E a fatura também."
+    ],
+    "legenda": "A Câmara dos Deputados aprovou a Medida Provisória 1.393/26 prevendo o uso de até R$ 15 bilhões pela União para a compra de dívidas, segundo a Câmara e o Poder360. A proposta, baseada no relatório do senador Cid Gomes, agora segue para o Senado. R$ 15 bilhões de reais para cobrir calote alheio. Qual vai ser o próximo boleto que o governo vai assumir?",
+    "cta": "Manda pra quem paga boleto em dia",
+    "story": "Você acha justo o governo usar dinheiro público para comprar dívidas?",
+    "enquete": [
+      "Sim, ajuda o mercado",
+      "Não, sobra pra quem paga"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post alinhado com o manual e fatos confirmados.",
+    "roteiro": [
+      {
+        "tempo": "0-4s",
+        "fala": "Quinze bilhões de reais para comprar dívidas. Aprovado pela Câmara na Medida Provisória 1.393/26.",
+        "tela": "R$ 15 BILHÕES",
+        "visual": "Zoom rápido em gráfico de dinheiro saindo do cofre.",
+        "destaques": [
+          "R$ 15 BILHÕES",
+          "COMPRAR DÍVIDAS",
+          "CÂMARA"
+        ],
+        "busca": "money flying away",
+        "cena3d": {
+          "cenario": "congresso",
+          "personagens": [
+            {
+              "cargo": "deputado",
+              "acao": "apontar",
+              "lado": "esq"
+            },
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "R$ 15 BILHÕES"
+          }
+        }
+      },
+      {
+        "tempo": "4-9s",
+        "fala": "O Desenrola 3.0 quer usar o dinheiro da União para limpar o nome de geral.",
+        "tela": "DESENROLA 3.0",
+        "visual": "Movimento de câmera mostrando pilhas de papéis de cobrança acumulados.",
+        "destaques": [
+          "DESENROLA 3.0",
+          "UNIÃO",
+          "LIMPAR NOME"
+        ],
+        "busca": "stack of bills",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "ministro",
+              "acao": "falar",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "MP 1393/26"
+          }
+        }
+      },
+      {
+        "tempo": "9-15s",
+        "fala": "Até MEI entrou na festa do relatório do senador Cid Gomes. Agora vai pro Senado.",
+        "tela": "SEGUE PRO SENADO",
+        "visual": "Câmera gira revelando o plenário do Senado ao fundo.",
+        "destaques": [
+          "ATÉ MEI",
+          "CID GOMES",
+          "SENADO"
+        ],
+        "busca": "empty parliament seats",
+        "cena3d": {
+          "cenario": "plenario",
+          "personagens": [
+            {
+              "cargo": "senador",
+              "acao": "comemorar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "repasse",
+            "de": 0,
+            "para": 0,
+            "texto": "DÍVIDA"
+          }
+        }
+      },
+      {
+        "tempo": "15-20s",
+        "fala": "O boleto chega para quem paga em dia.",
+        "tela": "O BOLETO CHEGA",
+        "visual": "Tela preta com tarja amarela destacando a frase final.",
+        "destaques": [
+          "BOLETO",
+          "QUEM PAGA"
+        ],
+        "busca": "tax forms calculator",
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "parado",
+              "lado": "centro"
+            }
+          ]
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "R$ 15 bilhões para o Desenrola 3.0",
+    "nota_visual": "Fundo preto com tarja amarela e números grandes em destaque estilo Anton.",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "principio_encaixe": 9,
+    "slides": [
+      {
+        "tipo": "fato",
+        "titulo": "R$ 15 bilhões para dívidas",
+        "texto": "A Câmara aprovou a Medida Provisória 1.393/26 com até R$ 15 bilhões da União para compra de dívidas.",
+        "visual": "Destaque para o valor em destaque na cor amarela."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Desenrola 3.0 e os MEIs",
+        "texto": "O texto baseado no relatório do senador Cid Gomes inclui microempreendedores ao lado de pessoas físicas.",
+        "visual": "Lista com os beneficiários da medida."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Próximo passo",
+        "texto": "A proposta aprovada pelos deputados segue agora para análise no Senado.",
+        "visual": "Seta apontando para o Congresso."
+      }
+    ],
+    "subtitulo": "Câmara aprova nova rodada de compra de dívidas pelo governo.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": []
+  },
+  "historico": [
+    {
+      "ts": "2026-12-16T23:34:30.286Z",
+      "acao": "criado"
+    }
+  ],
+  "encomenda": {
+    "pedido": "Câmara aprova Desenrola 3.0 e compra de até R$ 15 bilhões em dívidas pelo governo. Formato: reel",
+    "origem": "github",
+    "pedida_em": "2026-12-16T23:34:30.286Z"
+  },
+  "mensagem_pendente": "🐍 JARARACA · 16/12 · PAUTA (encomenda) · nota 9/10\nID: J261216-54\n🎙️ Reel narrado — O pedido especificou o formato e a história tem boa narrativa de gastos. (2ª opção: carrossel)\nCâmara aprova Desenrola 3.0\n📰 Câmara aprova o programa Desenrola 3.0 prevendo a compra de até R$ 15 bilhões em dívidas pelo governo. — pedido do Igor\n\n🔎 CHECAGEM (Tavily + Gemini, regras no código)\n✅ A Câmara dos Deputados aprovou em 15 de dezembro de 2026 a Medida Provisória 1.393/26, que cria o programa Desenrola 3.0, prevendo o uso de até R$ 15 bilhões pela União para a compra de dívidas. — CONFIRMADO (Câmara, Poder360) [1][2]\n✅ O texto aprovado é baseado no relatório do senador Cid Gomes e inclui a renegociação de dívidas para microempreendedores individuais (MEIs) ao lado das pessoas físicas. — CONFIRMADO (Câmara, Poder360) [1][2]\n✅ A proposta aprovada segue agora para análise no Senado. — CONFIRMADO (Câmara, Poder360) [1][2]\n🏛️ Ato: Medida Provisória nº 1.393/2026 aprovada pela Câmara dos Deputados em 15/12/2026\n📍 Status atual: AINDA NÃO VALE — REVISAR NA VÉSPERA: Verificar se a Medida Provisória foi votada e aprovada pelo Senado ou se sofreu alterações.\n🚫 Não dá para afirmar: Aprovação definitiva como lei, uma vez que o texto ainda precisa passar pelo Senado.\n⚠️ Falta: Texto final aprovado pelo Senado Federal e posterior sanção ou promulgação.\n\n🧭 Linha: liberal clássico — Mostra como o gasto público financiado por impostos distorce a economia.\n📚 Princípio: Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos\n   Onde liberais divergem: Liberais divergem sobre o impacto imediato no crédito versus o precedente inflacionário.\n   Contra: O governo devolve em serviços e ajuda quem precisa. → A ação fiscal divide a sociedade entre pagadores e consumidores de impostos.\n   Evitar: Defender ajuste fiscal da previdência ou contribuição compulsória.\n\n🪝 Gancho: R$ 15 bilhões em dívidas.\n   Alternativas: R$ 15 bilhões para comprar dívida. / O Desenrola voltou. E a fatura também.\n\n🎙️ ROTEIRO (~21s) — vídeo entregue SEM áudio; a voz é gerada a partir da fala\n0-4s | 🗣 Quinze bilhões de reais para comprar dívidas. Aprovado pela Câmara na Medida Provisória 1.393/26. | 📺 R$ 15 BILHÕES | 🎨 Zoom rápido em gráfico de dinheiro saindo do cofre.\n4-9s | 🗣 O Desenrola 3.0 quer usar o dinheiro da União para limpar o nome de geral. | 📺 DESENROLA 3.0 | 🎨 Movimento de câmera mostrando pilhas de papéis de cobrança acumulados.\n9-15s | 🗣 Até MEI entrou na festa do relatório do senador Cid Gomes. Agora vai pro Senado. | 📺 SEGUE PRO SENADO | 🎨 Câmera gira revelando o plenário do Senado ao fundo.\n15-20s | 🗣 O boleto chega para quem paga em dia. | 📺 O BOLETO CHEGA | 🎨 Tela preta com tarja amarela destacando a frase final.\n🧊 REEL 3D (bonecos de blocos):\n1) congresso · deputado apontar + contribuinte susto · pilha \"R$ 15 BILHÕES\"\n2) escritorio · ministro falar · documento \"MP 1393/26\" carimbo \"\"\n3) plenario · senador comemorar · sem objeto ⚠️ objeto repasse incompleto: a cena saiu sem ele\n4) rua · contribuinte parado · sem objeto\n\n✍️ LEGENDA (com citação e CTA):\nA Câmara dos Deputados aprovou a Medida Provisória 1.393/26 prevendo o uso de até R$ 15 bilhões pela União para a compra de dívidas, segundo a Câmara e o Poder360. A proposta, baseada no relatório do senador Cid Gomes, agora segue para o Senado. R$ 15 bilhões de reais para cobrir calote alheio. Qual vai ser o próximo boleto que o governo vai assumir?\n\nManda pra quem paga boleto em dia\n\n📱 STORY: Você acha justo o governo usar dinheiro público para comprar dívidas? — Enquete: Sim, ajuda o mercado / Não, sobra pra quem paga\n🏷️ Rodapé da arte: Fonte: Câmara e Poder360, 16/12/2026\n\n🧐 REVISOR:\n🪝 gancho trocado pela opção mais forte — A opção 1 é mais forte por conectar diretamente o valor astronômico ao pagador de impostos com ironia.\n⚠️ revisar [intenção atribuída] \"quer usar o dinheiro da União para limpar o nome de geral.\" — sugestão: \"vai usar o dinheiro da União para comprar dívidas.\" — Atribui a intenção íntima de limpar o nome de geral ao programa. (2ª revisão)\n🛡️ TRAVAS: ⚠️ fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)\n🔧 Corrigido automaticamente: gancho com 11 palavras (máx. 10)\n\n🧾 PARECER\n✅ formato: 🎙️ Reel narrado\n✅ fatos e números checados com fonte\n✅ sem comparação enganosa\n⚠️ status atual da medida — AINDA NÃO VALE; revisar na véspera\n👤 tema e princípio certos para o caso (Gastos públicos)\n✅ linha do dia: liberal clássico\n⚠️ sem termo de risco, imputação, intenção ou vida privada\n✅ citação (nenhuma)\n✅ CTA único\n➖ módulo incoerência: não se aplica\n👤 visual dentro da identidade (a arte ainda não foi gerada)\n\n⚖️ VEREDITO DA IA: APROVÁVEL — Post alinhado com o manual e fatos confirmados. (revise os alertas)\nNada foi publicado: material para a sua aprovação.\n\n🔗 MATÉRIAS\n[0] Notícia original — sem link (pauta sob encomenda)\n[1] camara.leg.br — https://www.camara.leg.br/noticias/1330061-camara-aprova-mp-do-desenrola-brasil-3-0-com-inclusao-de-meis-em-renegociacao-de-dividas\n[2] poder360.com.br — https://www.poder360.com.br/poder-congresso/camara-aprova-desenrola-3-0-com-novas-regras-para-compra-de-dividas",
+  "cartao_pendente": "📝 PAUTA SOB ENCOMENDA — você pediu: \"Câmara aprova Desenrola 3.0 e compra de até R$ 15 bilhões em dívidas pelo governo. Formato: reel\"\n⚠️ assunto parecido com uma pauta entregue nos últimos dias\n\n🐍 PAUTA J261216-54 · 🎙️ Reel narrado · nota 9/10\n\n📌 TEMA: Câmara aprova Desenrola 3.0\n📰 O QUE ACONTECEU: A Câmara dos Deputados aprovou a Medida Provisória 1.393/26, prevendo até R$ 15 bilhões da União para a compra de dívidas.\n💬 O QUE VAMOS DEBATER: O governo deve usar recursos públicos para comprar dívidas no mercado?\n🎯 NOSSO LADO: O uso de verba pública para aquisição de dívidas utiliza recursos obtidos por coerção fiscal para favorecer grupos específicos.\n🪝 GANCHO: \"R$ 15 bilhões em dívidas.\"\n\n⚠️ Ainda não vale. Antes de publicar: verificar se a Medida Provisória foi votada e aprovada pelo Senado ou se sofreu alterações.\n⚠️ fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)\n✅ Checado · IA: aprovável"
+}
