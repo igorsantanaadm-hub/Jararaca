@@ -45,6 +45,16 @@ jobs:
         with:
           ref: main   # o main de agora: os números das pautas do dia já estão lá
 
+      # v15.0: disparado de outra branch (Run workflow → escolher a branch), usa o CÓDIGO do robô dela para testar antes
+      # do merge; números das pautas, memória e salvamento continuam os do main. Do main, este passo não roda.
+      - name: Código do robô da branch (teste antes do merge)
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git fetch -q --depth=1 origin "${{ github.sha }}"
+          git checkout -q "${{ github.sha }}" -- robo config.yml manual.txt
+          git reset -q -- robo config.yml manual.txt
+          echo "usando robo/, config.yml e manual.txt de ${{ github.ref_name }} (${{ github.sha }})"
+
       - name: Preparar o Node
         uses: actions/setup-node@v4
         with:
@@ -60,6 +70,11 @@ jobs:
       - name: Montar a pauta
         id: montar
         run: node robo/encomenda.js
+
+      # devolve o código do main antes de salvar (só a pauta vai para o main, nunca o código da branch)
+      - name: Voltar ao código do main
+        if: always() && github.ref != 'refs/heads/main'
+        run: git checkout -q HEAD -- robo config.yml manual.txt && git status --short
 
       - name: Salvar a pauta (antes de mandar, para os botões já acharem ela)
         id: salvar
