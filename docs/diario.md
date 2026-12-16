@@ -464,3 +464,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Prompts: tom "ácido e engraçado", doutrina só nos bastidores, lista de armas de humor, teste da punchline genérica, pergunta final divertida. Triagem dá pontos a absurdo concreto e tira 2 pontos de tema repetido e de pauta burocrática; calendário vale só +1.
 - Trava nova: `frases_batidas` (config.yml) e legenda com mais de 2 "segundo…" viram alerta, e o robô reescreve sozinho. Duas fontes novas: proibições/burocracia e mordomias.
 - Regras de fato e de linguagem (sem imputar crime) não mudaram. Testes novos em `teste.js`; `npm test` passa.
+
+## 2026-12-16 — v15.0: teste antes do merge e pergunta no fim da legenda
+- A encomenda sempre usava o código do main (`ref: main`): os 4 primeiros testes rodaram o tom antigo. Agora, disparada de outra branch, ela usa `robo/`, `config.yml` e `manual.txt` dessa branch e devolve o código do main antes de salvar (só a pauta vai para o main).
+- Teste real (juízes acima do teto, J261216-51 antigo × J261216-52 novo): gancho "96,7% acima do teto. O teto é decorativo.", sem "máquina estatal"/"você ainda confia"; mas a legenda saiu sem pergunta → trava nova (legenda tem de terminar com "?", menos nos especiais).
+- 3 pautas de notícias do mesmo dia foram barradas na checagem: a Tavily ainda não tinha matérias. Não é do tom novo.

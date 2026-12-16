@@ -730,6 +730,7 @@ function travas(p, k, c) {
   const batidas = frasesBatidas(campos);
   if (batidas.length) alertas.push('frase batida: ' + batidas.join(', ') + ' — troque por um deboche específico deste caso');
   const segundos = (String(k.legenda || '').match(/\b(segundo|de acordo com|conforme)\b/gi) || []).length;
+  if (!p.instrucao_especial && String(k.legenda || '').trim() && !/\?\s*$/.test(String(k.legenda).trim())) alertas.push('legenda não termina com pergunta ao leitor (os comentários vêm dela)');
   if (segundos > 2) alertas.push('legenda com ' + segundos + ' "segundo…": parece matéria de jornal; nomeie as fontes no máximo 2 vezes');
   // a 1ª linha da legenda é o que aparece no feed: começar por "Segundo o…" desperdiça o gancho (análise de 27/11).
   // v12.1: o aviso não bastava (9 de 12 posts de 24/11 a 01/12 saíram assim) — o código põe o gancho na frente sozinho
