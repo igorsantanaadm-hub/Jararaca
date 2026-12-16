@@ -206,7 +206,9 @@ function prepararProjeto(proj, { gsapJs, trilha, html }) {
 }
 
 // ---------------------------------------------------------------- o vídeo (voz, legenda, trilha e render como no reel3)
-async function gerarReel3d(pauta, raiz, opcoes) {
+// Esqueleto comum aos Reels "desenhados" (3D e colagem, v15.0): narra, mede as palavras, compõe a trilha e renderiza.
+// O desenho entra por desenho = { nome, estilo, cenas(blocos, ctx, revisao) → [cena], projeto(proj, { cenas, fala, total, rodape }) }.
+async function gerarReelDesenhado(pauta, raiz, opcoes, desenho) {
   const arte = require('./arte');
   const reel3 = require('./reel3');
   const { narrarRoteiro } = require('./voz');
@@ -220,13 +222,13 @@ async function gerarReel3d(pauta, raiz, opcoes) {
   const roteiro = arte.comCtaFixo(k.roteiro || [], { cartao }).filter(b => String(b.fala || '').trim());
   if (!roteiro.length) throw new Error('a pauta não tem roteiro para virar Reel');
 
-  log('reel 3d: narrando ' + roteiro.length + ' bloco(s)');
+  log(desenho.nome + ': narrando ' + roteiro.length + ' bloco(s)');
   const narr = await narrarRoteiro(roteiro.map(b => String(b.fala).trim()), dir, o.cfg || {});
   const vozes = narr.audios;
   let t0 = 0;
   const blocos = roteiro.map((b, i) => { const ini = t0; t0 += vozes[i].segundos + reel3.RESPIRO;
     return { ini, fim: t0, tela: b.tela || '', fala: String(b.fala).trim(), frases: vozes[i].frases, segundos: vozes[i].segundos, final: cartao && i === roteiro.length - 1,
-      destaques: Array.isArray(b.destaques) ? b.destaques.map(x => String(x || '').trim()).filter(Boolean) : [], cena3d: b.cena3d }; });
+      destaques: Array.isArray(b.destaques) ? b.destaques.map(x => String(x || '').trim()).filter(Boolean) : [], cena3d: b.cena3d, colagem: b.colagem }; });
   const total = t0;
   const revisor = require('./revisor');
   const revisao = [];
@@ -235,12 +237,7 @@ async function gerarReel3d(pauta, raiz, opcoes) {
 
   // cenas: a de cada bloco, conferida de novo aqui (última barreira antes do vídeo)
   const ctx = contextoDaPauta(pauta, o.cfg || {});
-  const cenas = blocos.map((b, i) => {
-    if (b.final) return { ini: +b.ini.toFixed(3), fim: +b.fim.toFixed(3), final: true, titulo: b.tela, cenario: 'congresso', personagens: [], objeto: null };
-    const { cena, avisos } = conferirCena(b.cena3d, ctx.numeros, ctx);
-    avisos.forEach(a => revisao.push('cena ' + (i + 1) + ': ' + a));
-    return Object.assign(cena, { ini: +b.ini.toFixed(3), fim: +b.fim.toFixed(3), titulo: b.tela, sub: '' });
-  });
+  const cenas = desenho.cenas(blocos, ctx, revisao, pauta);
   // legenda palavra por palavra (horários do faster-whisper; sem ele, estimados pelas frases)
   const semCartao = blocos.filter(b => !b.final);
   const medidas = reel3.medirPalavras(vozes, blocos.map(b => b.fala), dir);
@@ -258,15 +255,26 @@ async function gerarReel3d(pauta, raiz, opcoes) {
   fs.mkdirSync(path.join(proj, 'assets'), { recursive: true });
   reel3.mixarAudio(vozes, trilha, path.join(dir, 'efeitos.wav'), total, path.join(proj, 'assets', 'audio.m4a'));
 
-  const html = montarHtml({ cenas, fala, duracao: total, fontesCss: require('./fontes').fontesCss(), audio: 'assets/audio.m4a', gsapSrc: reel3.GSAP, rodape: arte.rodapeDe(pauta) });
-  prepararProjeto(proj, { html });
+  desenho.projeto(proj, { cenas, fala, total, rodape: arte.rodapeDe(pauta), cfg: o.cfg || {} });
   const saida = path.join(dir, 'reel.mp4');
   reel3.renderizarProjeto(proj, dir, saida, total);
   log('revisor: ' + (revisao.length ? revisao.join(' · ') : 'nada a consertar'));
-  log('reel 3d pronto: ' + total.toFixed(1) + ' s, ' + (fs.statSync(saida).size / 1048576).toFixed(1) + ' MB');
-  return { arquivo: saida, segundos: total, trechos: cenas.length, estilo: '3d', voz: narr.motor, revisao, fundos: [], fundo_animado: '',
+  log(desenho.nome + ' pronto: ' + total.toFixed(1) + ' s, ' + (fs.statSync(saida).size / 1048576).toFixed(1) + ' MB');
+  return { arquivo: saida, segundos: total, trechos: cenas.length, estilo: desenho.estilo, voz: narr.motor, revisao, fundos: [], fundo_animado: '',
     trilha: daBiblioteca ? daBiblioteca.info : { titulo: 'composta pelo robô', licenca: 'própria' } };
 }
+
+const DESENHO_3D = {
+  nome: 'reel 3d', estilo: '3d',
+  cenas: (blocos, ctx, revisao) => blocos.map((b, i) => {
+    if (b.final) return { ini: +b.ini.toFixed(3), fim: +b.fim.toFixed(3), final: true, titulo: b.tela, cenario: 'congresso', personagens: [], objeto: null };
+    const { cena, avisos } = conferirCena(b.cena3d, ctx.numeros, ctx);
+    avisos.forEach(a => revisao.push('cena ' + (i + 1) + ': ' + a));
+    return Object.assign(cena, { ini: +b.ini.toFixed(3), fim: +b.fim.toFixed(3), titulo: b.tela, sub: '' });
+  }),
+  projeto: (proj, { cenas, fala, total, rodape }) => prepararProjeto(proj, { html: montarHtml({ cenas, fala, duracao: total, fontesCss: require('./fontes').fontesCss(), audio: 'assets/audio.m4a', gsapSrc: require('./reel3').GSAP, rodape }) }),
+};
+const gerarReel3d = (pauta, raiz, opcoes) => gerarReelDesenhado(pauta, raiz, opcoes, DESENHO_3D);
 
 // prévia sem publicar: gera o vídeo e manda no Telegram (não mexe na pauta)
 async function previa(id) {
@@ -288,4 +296,4 @@ async function previa(id) {
 }
 
 if (require.main === module) previa(process.argv[2]).catch(e => { console.error(e); process.exit(1); });
-module.exports = { CENARIOS, CARGOS, ACOES, ACOES_PESSOA, LADOS, OBJETOS, CORES_BLOCO, numeros, numerosDaPauta, periodoEleitoral, acharCaricatura, contextoDaPauta, conferirCena, usar3d, resumoCenas, montarHtml, prepararProjeto, threeNoNavegador, gerarReel3d };
+module.exports = { gerarReelDesenhado, curto, esc, CENARIOS, CARGOS, ACOES, ACOES_PESSOA, LADOS, OBJETOS, CORES_BLOCO, numeros, numerosDaPauta, periodoEleitoral, acharCaricatura, contextoDaPauta, conferirCena, usar3d, resumoCenas, montarHtml, prepararProjeto, threeNoNavegador, gerarReel3d };

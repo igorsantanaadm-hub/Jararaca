@@ -96,6 +96,12 @@ async function gerarReel(pauta, raiz, opcoes) {
   // estilo "hyperframes" (v11.0): animação contínua em HTML+GSAP renderizada pelo HyperFrames — robo/reel3.js
   // estilo "3d" (v14.0): bonecos de blocos (robo/reel3d.js). Entra quando o botão pede 3d ou quando a pauta
   // pede e o config deixa (reel_3d). Se o 3D falhar, sai o Reel HyperFrames de sempre: o vídeo não se perde.
+  // estilo "colagem" (v15.0): recortes de papel, grifo e manchete (robo/reel-colagem.js). Entra quando o botão pede
+  // colagem ou quando a pauta pede (reel_colagem: auto). Se falhar, sai o Reel HyperFrames de sempre.
+  if (o.estilo === 'colagem' || (o.estilo === 'hyperframes' && !require('./reel3d').usar3d(pauta, cfg) && require('./reel-colagem').usarColagem(pauta, cfg))) {
+    try { return await require('./reel-colagem').gerarReelColagem(pauta, raiz, o); }
+    catch (e) { log('reel colagem falhou (' + String(e.message).slice(0, 200) + ') — montando o Reel HyperFrames'); return require('./reel3').gerarReelHyperframes(pauta, raiz, o); }
+  }
   if (o.estilo === '3d' || (o.estilo === 'hyperframes' && require('./reel3d').usar3d(pauta, cfg))) {
     try { return await require('./reel3d').gerarReel3d(pauta, raiz, o); }
     catch (e) { log('reel 3d falhou (' + String(e.message).slice(0, 200) + ') — montando o Reel HyperFrames'); return require('./reel3').gerarReelHyperframes(pauta, raiz, o); }
@@ -161,7 +167,7 @@ if (require.main === module) {
     if (!j.ok) log('Telegram ' + metodo + ' falhou:', j.description || r.status);
   };
   (async () => {
-    if (!id) throw new Error('uso: node robo/reel.js <idDaPauta> [gemini|kokoro] [voz] [dinamico|simples|3d]');
+    if (!id) throw new Error('uso: node robo/reel.js <idDaPauta> [gemini|kokoro] [voz] [dinamico|simples|3d|colagem]');
     if (!/^J\d{6}-\d+$/.test(id)) throw new Error('id de pauta inválido: ' + id.slice(0, 40) + ' (o formato é J261115-1)');
     const pauta = JSON.parse(fs.readFileSync(path.join(RAIZ, 'pautas', id + '.json'), 'utf8'));
     const r = await gerarReel(pauta, RAIZ, opcoes);

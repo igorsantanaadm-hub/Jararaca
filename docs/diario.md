@@ -458,3 +458,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - `reel.yml`: estilo agora aceita `3d` (força o `gerarReel3d`, que já voltava para o HyperFrames se falhasse). Serve para testar o 3D numa pauta sem esperar a IA escolher.
 - Primeiro teste: pauta nova por encomenda (as anteriores ao merge não têm `cena3d`) e Reel com estilo 3d disparado desta branch.
 - Bug achado no teste: a IA escrevia `cena3d` em todos os blocos mas não preenchia `estilo_visual` (campo opcional), e o `auto` nunca escolhia o 3D. Agora o campo é obrigatório no Reel; teste novo.
+
+## 2026-12-15 — v15.0: Reel em colagem de papel **[motor]**
+- Novo estilo de Reel narrado (`robo/reel-colagem.js` + `templates/colagem-kit.js`): a IA escolhe por bloco uma peça (frase com grifo, manchete, número, linha do tempo, etiquetas) e `estilo_visual: "colagem"`; `reel_colagem: auto` no config, `colagem` no botão de teste.
+- Regras: manchete só com o título real de uma matéria da pauta (pelo número, sem mexer; grifo só se estiver no título); número só dos fatos; texto passa pelas travas. Peça inválida vira a frase da tela. Se o render falhar, sai o Reel HyperFrames.
+- O esqueleto do 3D (voz, legenda, trilha, render) virou `gerarReelDesenhado`, comum aos dois. Grifo no amarelo da marca (`colagem_grifo`); 3D tem preferência se a IA pedir os dois.

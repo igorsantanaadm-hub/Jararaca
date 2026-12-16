@@ -390,6 +390,39 @@ t('reel 3D (v14.0): a pauta decide (reel_3d auto/nunca/sempre) e as cenas passam
   const esc = r.textosDoPost({ formato: 'reel_narrado' }, k).escritos;
   assert.ok(esc.includes('R$ 999 MILHÕES'));
 });
+t('reel colagem (v15.0): peças conferidas, manchete só de matéria real, números dos fatos, escolha pela pauta', () => {
+  const rc = require('./reel-colagem');
+  const mats = [{ n: 1, dominio: 'agenciabrasil.ebc.com.br', titulo: 'Câmara conclui votação de projeto que taxa big techs | Agência Brasil' }];
+  const nums = ['alíquota de 5% e receita mínima de R$ 100 milhões'];
+  let r = rc.conferirColagem({ tipo: 'manchete', fonte: 1, grifo: 'taxa big techs' }, nums, mats, 'TELA');
+  assert.strictEqual(r.cena.titulo, 'Câmara conclui votação de projeto que taxa big techs');
+  assert.strictEqual(r.cena.grifo, 'taxa big techs');
+  assert.strictEqual(r.cena.veiculo, 'AGÊNCIA BRASIL');
+  r = rc.conferirColagem({ tipo: 'manchete', fonte: 1, grifo: 'rouba o povo' }, nums, mats, 'TELA');
+  assert.strictEqual(r.cena.grifo, '', 'grifo fora do título não entra');
+  r = rc.conferirColagem({ tipo: 'manchete', fonte: 7 }, nums, mats, 'IMPOSTO NOVO');
+  assert.strictEqual(r.cena.tipo, 'frase'); assert.strictEqual(r.cena.grande, 'IMPOSTO NOVO'); assert.ok(/sem matéria de verdade/.test(r.avisos.join()));
+  r = rc.conferirColagem({ tipo: 'numero', valor: 'R$ 300 MILHÕES' }, nums, mats, 'TELA');
+  assert.strictEqual(r.cena.tipo, 'frase'); assert.ok(/fora dos fatos/.test(r.avisos.join()));
+  assert.strictEqual(rc.conferirColagem({ tipo: 'numero', valor: 'R$ 100 MILHÕES', sub: 'O PISO' }, nums, mats, 'T').cena.valor, 'R$ 100 MILHÕES');
+  assert.strictEqual(rc.conferirColagem({ tipo: 'frase', grande: 'São 5 bancos', grifo: '5 bancos' }, nums, mats, 'T').cena.grifo, '5 bancos');
+  r = rc.conferirColagem({ tipo: 'linha_tempo', itens: [{ texto: 'JAN' }, { texto: 'FEV', marca: 'xis' }, { texto: 'MAR', marca: 'circulo' }] }, nums, mats, 'T');
+  assert.deepStrictEqual(r.cena.itens.map(x => x.marca), ['nenhuma', 'nenhuma', 'circulo']);
+  assert.strictEqual(rc.conferirColagem({ tipo: 'linha_tempo', itens: [{ texto: 'JAN' }] }, nums, mats, 'T').cena.tipo, 'frase');
+  assert.strictEqual(rc.conferirColagem({ tipo: 'bolo' }, nums, mats, 'T').cena.tipo, 'frase');
+  const peca = { tipo: 'frase', grande: 'OI' };
+  const p = { formato: 'reel_narrado', conteudo: { estilo_visual: 'colagem', roteiro: [{ fala: 'a', colagem: peca }, { fala: 'b', colagem: peca }, { fala: 'c' }] } };
+  assert.strictEqual(rc.usarColagem(p, { reel_colagem: 'auto' }), true);
+  assert.strictEqual(rc.usarColagem(p, { reel_colagem: 'nunca' }), false);
+  assert.strictEqual(rc.usarColagem(Object.assign({}, p, { formato: 'carrossel' }), { reel_colagem: 'sempre' }), false);
+  assert.strictEqual(rc.usarColagem({ formato: 'reel_narrado', conteudo: { estilo_visual: '3d', roteiro: p.conteudo.roteiro } }, { reel_colagem: 'auto' }), false);
+  const d = require('./diario');
+  const tx = d.textosDoPost({ formato: 'reel_narrado' }, { roteiro: [{ fala: 'x', tela: 'OI', colagem: { tipo: 'numero', valor: 'R$ 999 MILHÕES' } }] });
+  assert.ok(tx.escritos.includes('R$ 999 MILHÕES'), 'texto da colagem passa pelas travas');
+  assert.ok(d.schemaConteudo({ formato: 'reel_narrado' }).properties.estilo_visual.enum.includes('colagem'));
+  assert.ok(/1\) manchete · AGÊNCIA BRASIL/.test(rc.resumoColagem([{ colagem: { tipo: 'manchete', fonte: 1 } }], nums, mats)[0]));
+  assert.ok(!/<\/script><b>/.test(rc.montarHtml({ cenas: [{ grande: '</script><b>' }], fala: [], duracao: 5 })), 'texto da IA não fecha o <script>');
+});
 t('caricaturas (v14.1): só quem está nos fatos, gesto neutro, sem repasse, nome sempre, aparência só aprovada e fora da eleição', () => {
   const r3 = require('./reel3d');
   const cad = [{ nome: 'Luiz Inácio Lula da Silva', apelidos: ['Lula'], etiqueta: 'LULA', cargo: 'presidente', aprovado: true, aparencia: { barba: 'cheia' } },
