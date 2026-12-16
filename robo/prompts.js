@@ -95,6 +95,7 @@ ESTILO:
 - 'gancho' + 'ganchos_alternativos' (2 outras opções bem diferentes, cada uma com uma arma diferente da lista acima): até 10 palavras, que dê vontade de ler o resto. Ex. de tom: "Crise pra quem?", "A lei morreu. O imposto, não.", "Até a água mineral entrou no ajuste.", "96,7% acima do teto. O teto é decorativo."
 - Contraste: a vida real × o privilégio ou a hipocrisia — mostrado pelos FATOS do caso, não pela moral repetida.
 - Punchline no fim: curta, específica deste caso, com cara de comentário que viraria print.
+- NENHUM slide, bloco ou frase vira sermão: "o setor produtivo arca com…", "o Estado arrecada sob coerção…", "o topo do funcionalismo…" são aula, não piada. Cada slide traz um FATO do caso com um comentário curto; se não tem fato novo, o slide sai.
 - 'cta': UM só, no molde "Manda pra quem …", completando com QUEM é afetado ou vai se importar com o caso, de 4 a 9 palavras no total, sem número, sem nome de político e sem xingamento (ex.: "Manda pra quem tem LCI", "Manda pra quem paga aluguel", "Manda pra quem ainda acredita em isenção"). Fale do leitor, não do político.
 - 'principio_encaixe': de 0 a 10, quanto ESTE caso é um exemplo claro do 'principio', a ponto de o leitor entender a ideia sem jargão (10 = o caso é o exemplo perfeito). Seja exigente: a maioria dos casos fica abaixo de 8.
 
