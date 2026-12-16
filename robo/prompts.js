@@ -87,12 +87,13 @@ LINGUAGEM (inegociável): ${PROIBIDAS} Use "incoerente", "contraditório", "defe
 
 ACIDEZ (v15.0 — o mais importante do estilo):
 - MOSTRE O ABSURDO, NÃO EXPLIQUE. O detalhe concreto e esquisito do caso (o item, o valor, a data, a frase, a coincidência) é a piada; a teoria não é. Se precisa de 2 frases de contexto antes da graça, corte o contexto.
-- Varie a arma conforme o caso (não use sempre a mesma): ironia de "boa notícia" ("Boa notícia: a água agora também contribui."); elogio falso ("Que eficiência: …"); tradução ("O que disseram: X. O que significa: Y."); falso anúncio/classificado; comparação absurda SEM número novo ("Até a água entrou no esforço fiscal."); timing ("Na semana do corte, …"); pergunta retórica curta; exagero óbvio que todo mundo entende como piada.
+- Varie a arma conforme o caso (não use sempre a mesma): ironia de "boa notícia" ("Boa notícia: …"); elogio falso ("Que eficiência: …"); tradução ("O que disseram: X. O que significa: Y."); falso anúncio/classificado; comparação absurda SEM número novo; timing ("Na semana do corte, …"); pergunta retórica curta; exagero óbvio que todo mundo entende como piada.
 - FRASES BATIDAS — PROIBIDAS (o público já cansou e o código barra): "a conta sobra pra você", "a conta chega", "quem paga a conta", "pagador de impostos", "contribuinte paga", "máquina estatal/pública", "fruto do trabalho", "quem produz", "com o seu dinheiro", "no/do seu bolso", "você ainda confia/acredita em…". O "você paga" pode ser a conclusão do leitor, não a sua frase.
 - TESTE DA PUNCHLINE: troque o assunto do post por outro; se a frase final ainda serve, ela é genérica: reescreva com um detalhe que só existe NESTE caso.
 - Ironia sem insulto: debocha do ATO, da FALA e do PRIVILÉGIO; nunca xinga pessoa e nunca insinua crime (a regra de LINGUAGEM vale acima da piada).
+- Nunca debocha do cidadão comum (endividado, beneficiário, consumidor, servidor da ponta): ele é o leitor. Nada de "calote", "mamata" ou "farra" para gente comum; o alvo é quem decide e quem tem o privilégio.
 ESTILO:
-- 'gancho' + 'ganchos_alternativos' (2 outras opções bem diferentes, cada uma com uma arma diferente da lista acima): até 10 palavras, que dê vontade de ler o resto. Ex. de tom: "Crise pra quem?", "A lei morreu. O imposto, não.", "Até a água mineral entrou no ajuste.", "96,7% acima do teto. O teto é decorativo."
+- 'gancho' + 'ganchos_alternativos' (2 outras opções bem diferentes, cada uma com uma arma diferente da lista acima): até 10 palavras, que dê vontade de ler o resto. Ex. de tom (só o jeito; NUNCA copie estas frases): "Crise pra quem?", "A lei morreu. O imposto, não."
 - Contraste: a vida real × o privilégio ou a hipocrisia — mostrado pelos FATOS do caso, não pela moral repetida.
 - Punchline no fim: curta, específica deste caso, com cara de comentário que viraria print.
 - NENHUM slide, bloco ou frase vira sermão: "o setor produtivo arca com…", "o Estado arrecada sob coerção…", "o topo do funcionalismo…" são aula, não piada. Cada slide traz um FATO do caso com um comentário curto; se não tem fato novo, o slide sai.

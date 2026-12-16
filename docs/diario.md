@@ -469,3 +469,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - A encomenda sempre usava o código do main (`ref: main`): os 4 primeiros testes rodaram o tom antigo. Agora, disparada de outra branch, ela usa `robo/`, `config.yml` e `manual.txt` dessa branch e devolve o código do main antes de salvar (só a pauta vai para o main).
 - Teste real (juízes acima do teto, J261216-51 antigo × J261216-52 novo): gancho "96,7% acima do teto. O teto é decorativo.", sem "máquina estatal"/"você ainda confia"; mas a legenda saiu sem pergunta → trava nova (legenda tem de terminar com "?", menos nos especiais).
 - 3 pautas de notícias do mesmo dia foram barradas na checagem: a Tavily ainda não tinha matérias. Não é do tom novo.
+
+## 2026-12-16 — v15.0: mais 2 testes (imagem e Reel) e ajustes no prompt
+- Água mineral (imagem, J261216-53) e Desenrola 3.0 (Reel, J261216-54) refeitos com o tom novo: perguntas finais boas ("Chuta: quanto tempo até o copo d'água virar item de luxo?"), punchline "O boleto chega para quem paga em dia.".
+- Problemas: a IA copiou literalmente exemplos do prompt ("Até a água mineral entrou no ajuste") → exemplos de casos reais saíram do prompt; e chamou dívida de cidadão de "calote alheio" → regra nova: nunca debochar do cidadão comum, só de quem decide.
+- Slides do meio sem sermão (regra no prompt).
