@@ -1,18 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Nova taxa sobre big techs (Projeto de lei propõe nova taxa sobre big techs no Brasil.) Nova taxa sobre big techs",
-      "ts": 1796989837165
-    },
-    {
-      "t": "Senado aprova nova taxação e eleva impostos (Senado aprova pacote que taxa big techs e eleva imposto de bancos — Senado Notícias) Senado taxa big techs e bancos",
-      "ts": 1796989892072
-    },
-    {
-      "t": "Congressistas aprovam ajuste fiscal e doações empresariais (Congresso aprova arrocho fiscal e aproveita para voltar com o financiamento privado das campanhas) Congresso aprova ajuste fiscal e campanhas",
-      "ts": 1797009683374
-    },
-    {
       "t": "Pochmann defende big tech pública no Brasil (Pochmann defende criação de big tech pública brasileira no governo Lula) Pochmann defende big tech pública brasileira",
       "ts": 1797181855013
     },
@@ -35,11 +23,13 @@
     {
       "t": "Cortes em programas sociais no Orçamento (Orçamento 2027: Governo propõe reduzir verbas de Pé-de-Meia, Farmácia Popular e custeio após PEC) Governo propõe reduzir verbas do Orçamento",
       "ts": 1797412271683
+    },
+    {
+      "t": "Câmara aprova Desenrola 3.0 e bilhões em dívidas (Câmara aprova Desenrola 3.0 e compra de até R$ 15 bilhões em dívidas pelo governo) Câmara aprova Desenrola 3.0 e dívidas",
+      "ts": 1797442013300
     }
   ],
   "_barradas": {},
-  "projeto de lei propoe nova taxa sobre big techs no brasil": 1796989837165,
-  "senado aprova pacote que taxa big techs e eleva imposto de bancos sena": 1796989892072,
   "_rodadas": {
     "2026-12-11-tarde": "2026-12-11T17:07:59.565Z",
     "2026-12-13-tarde": "2026-12-13T17:07:44.908Z",
@@ -47,14 +37,15 @@
     "2026-12-14-tarde": "2026-12-14T17:07:50.281Z",
     "2026-12-15-manha": "2026-12-15T09:09:20.507Z",
     "2026-12-15-tarde": "2026-12-15T17:07:46.775Z",
-    "2026-12-16-manha": "2026-12-16T09:09:02.172Z"
+    "2026-12-16-manha": "2026-12-16T09:09:02.172Z",
+    "2026-12-16-tarde": "2026-12-16T17:08:11.402Z"
   },
-  "_worker": "2026-12-16T09:09:02.172Z",
-  "congresso aprova arrocho fiscal e aproveita para voltar com o financia": 1797009683374,
+  "_worker": "2026-12-16T17:08:11.403Z",
   "pochmann defende criacao de big tech publica brasileira no governo lul": 1797181855013,
   "agua mineral perde aliquota zero de tributos": 1797239333297,
   "congresso tera semana de esforco para aprovar orcamento de 2027": 1797240055630,
   "96 7 dos juizes ganham acima do teto de r 46 mil mesmo apos regra do s": 1797325848057,
   "c 226 mara aprova imposto de 5 sobre receitas de big techs di 225 rio ": 1797412142187,
-  "orcamento 2027 governo propoe reduzir verbas de pe de meia farmacia po": 1797412271683
+  "orcamento 2027 governo propoe reduzir verbas de pe de meia farmacia po": 1797412271683,
+  "camara aprova desenrola 3 0 e compra de ate r 15 bilhoes em dividas pe": 1797442013300
 }

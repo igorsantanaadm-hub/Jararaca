@@ -1,0 +1,279 @@
+{
+  "id": "J261216-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-16T17:26:55.480Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Câmara aprova Desenrola 3.0 e bilhões em dívidas",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Câmara aprova Desenrola 3.0 e compra de até R$ 15 bilhões em dívidas pelo governo",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZi1FaWtZZGRGTTlLUnR3MXEwa2FoSUZkc3FpbjdvVjZfU0stZ3lEYWNMbGRUTzhWaDI3RzZmQW1rWlZkdUdHdE9yRFN2VEJZZG02MWFsam4yakx5eU5JT3JzQnlJcER0VVhYRlNPaXNYbURuM05kaVhBOWdXUms0UnZaMnVCTzZaQ1p4ZjZxWllPRzB2bG1vUDZmTE5DTW5T?oc=5",
+      "data": 1797434220000,
+      "veiculo": "Gazeta do Povo",
+      "chave": "camara aprova desenrola 3 0 e compra de ate r 15 bilhoes em dividas pe",
+      "id": 83,
+      "nota": 9,
+      "assunto": "Câmara aprova Desenrola 3.0 e dívidas"
+    },
+    "tema_manual": "Gastos públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A Câmara dos Deputados aprovou a Medida Provisória 1393/26, que cria o programa Desenrola 3.0 para permitir à União comprar dívidas.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Câmara",
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "O governo prevê utilizar até R$ 15 bilhões para comprar dívidas.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "Câmara",
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "A proposta foi aprovada com 365 votos a favor e 105 contra.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          3
+        ],
+        "veiculos": [
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "O texto aprovado é baseado no relatório do senador Cid Gomes (PSB-CE), que incluiu os microempreendedores individuais (MEIs) na renegociação.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "Câmara",
+          "Poder360"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "Cid Gomes atuou como relator da medida na comissão mista e elaborou o texto aprovado pela Câmara, segundo as matérias [1] e [3].",
+    "ato_oficial": "Medida Provisória nº 1.393, de 25 de setembro de 2026",
+    "consulta_oficial": "MP 1393/2026 Congresso Nacional ou Câmara dos Deputados",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar a tramitação e votação no Senado no site do Congresso Nacional.",
+    "nao_da_para_afirmar": "Que a medida já está em vigor, pois ainda precisa ser votada pelo Senado e sancionada.",
+    "falta": "Aprovação do Senado e sanção presidencial.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da aprovação do Desenrola 3.0 pela Câmara dos Deputados e o valor de até R$ 15 bilhões estão confirmados por fontes primárias legislativas.",
+    "ajustes": []
+  },
+  "alertas": [
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — Gera identificação imediata com o pagador de impostos e ataca o desperdício estatal."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "camara.leg.br",
+      "titulo": "Câmara aprova MP do Desenrola Brasil 3.0 com inclusão de MEIs em renegociação de dívidas",
+      "url": "https://www.camara.leg.br/noticias/1330061-camara-aprova-mp-do-desenrola-brasil-3-0-com-inclusao-de-meis-em-renegociacao-de-dividas",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "camara.leg.br",
+      "titulo": "Desenrola 3.0 prevê renegociação de dívidas até junho de 2028",
+      "url": "https://www.camara.leg.br/noticias/1330156-desenrola-3-0-preve-renegociacao-de-dividas-ate-junho-de-2028",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "poder360.com.br",
+      "titulo": "Câmara aprova Desenrola 3.0 com novas regras para compra de dívidas",
+      "url": "https://www.poder360.com.br/poder-congresso/camara-aprova-desenrola-3-0-com-novas-regras-para-compra-de-dividas",
+      "data": "Wed, 16 Dec 2026 00:23:26 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "play.google.com",
+      "titulo": "Guia Desenrola: Limpa Nome – Apps no Google Play",
+      "url": "https://play.google.com/store/apps/details?id=desenrola.brasil.desenrolabrasillimpanome&hl=pt",
+      "data": "",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Câmara aprova Desenrola 3.0",
+    "cartao_aconteceu": "A Câmara dos Deputados aprovou a Medida Provisória 1393/26, que cria o programa Desenrola 3.0 e autoriza o governo a utilizar até R$ 15 bilhões para comprar dívidas.",
+    "cartao_debate": "Quem paga a conta quando o governo decide comprar dívidas com dinheiro público?",
+    "cartao_lado": "O uso de recursos públicos para assumir dívidas divide a sociedade entre quem paga impostos e quem consome os benefícios estatais.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O caso ilustra a redistribuição forçada de recursos por meio de intervenção fiscal.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o impacto imediato no crédito versus a expansão perene dos gastos estatais.",
+    "contra": "O governo devolve em serviços e ajuda os mais vulneráveis com o programa.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios à custa de quem trabalha.",
+    "evitar": "Defender que a medida é justa se o foco for apenas nos microempreendedores.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A conta do Desenrola sobra para você",
+    "ganchos_alternativos": [
+      "R$ 15 bilhões para dívidas",
+      "Governo gasta bilhões comprando dívidas"
+    ],
+    "legenda": "A Câmara dos Deputados aprovou a Medida Provisória 1393/26, que cria o programa Desenrola 3.0 e autoriza a União a gastar até R$ 15 bilhões para comprar dívidas, segundo a Câmara. A proposta, que ainda precisa passar pelo Senado, incluiu microempreendedores individuais no texto. A intervenção fiscal continua transferindo o custo das decisões para quem paga imposto sem ver o dinheiro de volta. Você confia em programas do governo que usam bilhões do contribuinte?",
+    "cta": "Manda pra quem paga imposto todo dia",
+    "story": "Você acha justo o governo gastar bilhões de impostos para comprar dívidas?",
+    "enquete": [
+      "Justo",
+      "Absurdo"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post alinhado com as regras factuais e o tom combativo exigido.",
+    "roteiro": [
+      {
+        "tempo": "00-04",
+        "fala": "Quinze bilhões de reais para comprar dívidas. A Câmara aprovou o Desenrola 3.0.",
+        "tela": "R$ 15 BI",
+        "visual": "Dinheiro saindo do bolso do contribuinte e indo para o congresso.",
+        "destaques": [
+          "R$ 15 BILHÕES",
+          "COMPRAR DÍVIDAS",
+          "CÂMARA APROVOU"
+        ],
+        "busca": "tax forms calculator",
+        "cena3d": {
+          "cenario": "congresso",
+          "personagens": [
+            {
+              "cargo": "deputado",
+              "acao": "comemorar",
+              "lado": "dir"
+            },
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "R$ 15 BILHÕES"
+          }
+        }
+      },
+      {
+        "tempo": "04-09",
+        "fala": "A União vai usar o dinheiro dos impostos para assumir esse rombo.",
+        "tela": "UNIÃO PAGA",
+        "visual": "Gráfico mostrando a cobrança de tributos.",
+        "destaques": [
+          "UNIÃO",
+          "DINHEIRO",
+          "IMPOSTOS"
+        ],
+        "busca": "empty parliament seats",
+        "cena3d": {
+          "cenario": "plenario",
+          "personagens": [
+            {
+              "cargo": "ministro",
+              "acao": "apontar",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "MP 1393"
+          }
+        }
+      },
+      {
+        "tempo": "09-15",
+        "fala": "Quem trabalha paga a conta da festa estatal mais uma vez.",
+        "tela": "VOCÊ PAGA",
+        "visual": "Cidadão comum olhando uma fatura alta.",
+        "destaques": [
+          "TRABALHA",
+          "PAGA A CONTA",
+          "FESTA ESTATAL"
+        ],
+        "busca": "crowded bus commute",
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "trabalhador",
+              "acao": "negar",
+              "lado": "esq"
+            }
+          ]
+        }
+      },
+      {
+        "tempo": "15-20",
+        "fala": "O governo gasta o que não tem e você banca o prejuízo.",
+        "tela": "PREJUÍZO SEU",
+        "visual": "Balança desequilibrada com taxas e impostos.",
+        "destaques": [
+          "GOVERNO GASTA",
+          "NÃO TEM",
+          "BANCA O PREJUÍZO"
+        ],
+        "busca": "falling coins crisis",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "executivo",
+              "acao": "parado",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "R$ 15 BI"
+          }
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "Câmara aprova Desenrola 3.0 com R$ 15 bilhões",
+    "nota_visual": "Gráfico com o valor de R$ 15 bilhões em destaque e o contraste do dinheiro público.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      913,
+      914
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-16T17:26:55.480Z",
+      "acao": "criado"
+    }
+  ]
+}
