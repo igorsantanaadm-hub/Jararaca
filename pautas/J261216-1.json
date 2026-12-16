@@ -1,0 +1,224 @@
+{
+  "id": "J261216-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-16T09:11:15.322Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Cortes em programas sociais no Orçamento",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Orçamento 2027: Governo propõe reduzir verbas de Pé-de-Meia, Farmácia Popular e custeio após PEC",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQMkF4dHhyU0pjc3BDa19JME13Q3ptRk54NUdkQ0RlOU5SSnFlcGVhQW5KYTEwVjJ3MWNUNF8zUGNzUnlpTXlTcTIxa1E2aWMzVUlkQ01Tc1RJRWNRNkhISnZ0ZGNjY3RvS0ZLdHlYMzRYQVlVMmJ2OG9tck9vNzRsQzhxVWxTUVc1RTlWT0JwTFdIeWV4Z1hYOXNjRU5PTVhBQ19YNmtYWVF1Vnh3YUR4WUJHdkxlclhKOWNIS25xRnlqS0djN01QVE5DVdIB0AFBVV95cUxQb2hUS2l1NkJFZDRZclcwRjV3eXBveW00QkRIRnB2dkRRZHRLdjNxY3dJVzBwTDZHaW9nc3JSS1ZabVVyV0F1bWlYS2JjYmpFbFpBTFZRbmNsaWZhR3dvMzZGblZvNHQxdDFIWFZkYk9HYWR0Sk5ETml0TmJuNXRvNkVHRmZRWF9ETjdfdWQ5aS04aHJLanJWbUhXaHpGZllOQkFseml0RUNsN1BqTF9mMTFPTzRSM24yTG9JcThBUmR6enBQbDM5Sl96RDFhZ3RF?oc=5",
+      "data": 1797381240000,
+      "veiculo": "Estadão",
+      "chave": "orcamento 2027 governo propoe reduzir verbas de pe de meia farmacia po",
+      "id": 96,
+      "nota": 9,
+      "assunto": "Governo propõe reduzir verbas do Orçamento"
+    },
+    "tema_manual": "Orçamento e Gastos Públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O governo propôs uma redução de R$ 17,9 bilhões em gastos no Orçamento de 2027, atingindo programas como o Pé-de-Meia, Farmácia Popular e o PAC.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          4
+        ],
+        "veiculos": [
+          "O Globo",
+          "Estadão"
+        ]
+      },
+      {
+        "texto": "O ministro do Planejamento e Orçamento, Bruno Moretti, propôs o remanejamento de R$ 3 bilhões para o fundo de investimentos criado pela PEC do ajuste fiscal.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "O Globo"
+        ]
+      },
+      {
+        "texto": "A previsão de recursos para o Pé-de-Meia Universitário caiu de R$ 3,75 bilhões para R$ 1,75 bilhão, uma redução de 53,3%.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "O Globo"
+        ]
+      },
+      {
+        "texto": "Na Saúde, o governo propôs retirar R$ 5,45 bilhões de programações do ministério, dos quais R$ 1 bilhão do Farmácia Popular.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "O Globo"
+        ]
+      },
+      {
+        "texto": "O Ministério do Planejamento afirmou que as alterações fazem parte de uma etapa intermediária de elaboração do Orçamento e que os recursos do Farmácia Popular passam a contar com R$ 7 bilhões em 2027.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "O Globo"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Ofício enviado à Comissão Mista de Orçamento (CMO) pelo Ministério do Planejamento e Orçamento",
+    "consulta_oficial": "ofício Ministério do Planejamento Comissão Mista de Orçamento Orçamento 2027 remanejamento",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar o andamento da proposta de Orçamento de 2027 e os valores definitivos aprovados na Comissão Mista de Orçamento.",
+    "nao_da_para_afirmar": "Que haverá cortes definitivos na saúde ou prejuízo aos beneficiários.",
+    "falta": "Cópia do ofício enviado à Comissão Mista de Orçamento.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a proposta do governo de remanejamento e redução de verbas no Orçamento de 2027 está confirmado por fontes jornalísticas concordantes.",
+    "ajustes": [
+      "rechecado com 1 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [
+    "atribui fato a veículo que não está na checagem: Globo (cite só veículos da lista dos fatos)",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "✏️ corrigido [post no ar] \"Você ainda confia nas promessas de verba garantida?\" → \"Quem confia em promessa estatal merece o boleto.\" — O texto fala como se a postagem anterior já estivesse circulando com o leitor."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "oglobo.globo.com",
+      "titulo": "Governo propõe remanejar R$ 17,9 bilhões do Orçamento de 2027, com redução de verbas do PAC, Pé-de-Meia e Farmácia Popular",
+      "url": "https://oglobo.globo.com/economia/noticia/2026/12/15/governo-propoe-cortar-r-179-bilhoes-do-orcamento-de-2027-com-reducao-de-verbas-do-pac-pe-de-meia-e-farmacia-popular.ghtml",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Farmácia Popular vai ofertar medicamentos manipulados pediátricos",
+      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/farmacia-popular-vai-ofertar-medicamentos-manipulados-pediatricos",
+      "data": "Wed, 16 Dec 2026 00:45:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "panoramafarmaceutico.com.br",
+      "titulo": "Repasses do Farmácia Popular somam R$ 5,4 bi até setembro",
+      "url": "https://panoramafarmaceutico.com.br/repasses-do-farmacia-popular-somam-r-54-bi-ate-setembro",
+      "data": "Sat, 12 Dec 2026 09:30:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "estadao.com.br",
+      "titulo": "Pé-de-Meia, Farmácia Popular, saúde indígena e PAC",
+      "url": "https://www.estadao.com.br/economia/pe-de-meia-farmacia-popular-saude-indigena-e-pac-onde-o-governo-propos-reduzir-orcamento-em-2027",
+      "data": "Tue, 15 Dec 2026 17:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Cortes de verbas em programas sociais no Orçamento de 2027",
+    "cartao_aconteceu": "O governo propôs reduzir R$ 17,9 bilhões em gastos no Orçamento de 2027, atingindo o Pé-de-Meia, a Farmácia Popular e o PAC, segundo O Globo e Estadão.",
+    "cartao_debate": "Quem paga a conta quando o Estado precisa ajustar o orçamento?",
+    "cartao_lado": "O corte em programas sociais mostra que a máquina estatal continua priorizando fundos de investimento políticos enquanto o cidadão perde os recursos prometidos.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O foco é demonstrar como o orçamento estatal prioriza a alocação política em detrimento do indivíduo.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
+    "divergencia": "Liberais divergem sobre o método de corte: entre o corte linear de gastos ou a abolição completa de fundos e subsídios estatais.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios e fundos políticos.",
+    "evitar": "defender reforma para simplificar impostos como se isso tornasse a tributação justa.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Prometeram social. Entregaram corte.",
+    "ganchos_alternativos": [
+      "A conta do orçamento chegou.",
+      "O dinheiro acaba. O imposto, não."
+    ],
+    "legenda": "O governo propôs uma redução de R$ 17,9 bilhões em gastos no Orçamento de 2027, atingindo programas como o Pé-de-Meia, Farmácia Popular e o PAC, segundo O Globo e Estadão. Segundo O Globo, a previsão para o Pé-de-Meia Universitário caiu de R$ 3,75 bilhões para R$ 1,75 bilhão, e a Saúde teve R$ 5,45 bilhões retirados de programações, incluindo R$ 1 bilhão do Farmácia Popular. Enquanto o dinheiro some da ponta, os recursos continuam sendo remanejados para fundos de investimentos do governo. Quem confia em promessa estatal merece o boleto.",
+    "cta": "Manda pra quem vive de promessa",
+    "story": "Você acha que o governo corta verbas ou apenas remaneja o seu dinheiro?",
+    "enquete": [
+      "Corta verbas",
+      "Remaneja para fundos"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Pauta alinhada com fatos confirmados e tom combativo adequado.",
+    "capa": "foto",
+    "slides": [
+      {
+        "tipo": "fato",
+        "titulo": "Promessa de verba, realidade de corte",
+        "texto": "O governo propôs uma redução de R$ 17,9 bilhões em gastos no Orçamento de 2027, atingindo programas sociais, segundo O Globo e Estadão. Arrasta para ver.",
+        "visual": "Fundo preto com texto em amarelo e tarjas de destaque."
+      },
+      {
+        "tipo": "numero",
+        "titulo": "O tamanho do corte na educação",
+        "texto": "A previsão de recursos para o Pé-de-Meia Universitário caiu de R$ 3,75 bilhões para R$ 1,75 bilhão, segundo O Globo.",
+        "visual": "Número gigante na tela com marca-texto amarelo.",
+        "destaque": "53,3%"
+      },
+      {
+        "tipo": "fato",
+        "titulo": "A saúde também entra na conta",
+        "texto": "Segundo O Globo, o governo propôs retirar R$ 5,45 bilhões de programações do ministério, sendo R$ 1 bilhão da Farmácia Popular.",
+        "visual": "Gráfico simples de barras mostrando a retirada de recursos."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Para onde vai o dinheiro?",
+        "texto": "Segundo O Globo, os recursos são remanejados para o fundo de investimentos criado pela PEC do ajuste fiscal.",
+        "visual": "Dinheiro saindo da ponta e indo para o topo da máquina estatal."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "O Estado gasta. Você perde.",
+        "texto": "A máquina estatal nunca diminui o apetite; apenas decide quem deixa de receber o que foi prometido.",
+        "visual": "Texto forte em destaque centralizado."
+      },
+      {
+        "titulo": "Manda pra quem vive de promessa",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "A medida ainda está em fase de proposta na Comissão Mista de Orçamento, então o foco vai na incoerência da promessa versus a realidade do corte.",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "manchete": "Cortes de R$ 17,9 bilhões no Orçamento",
+    "nota_visual": "Fundo preto com textura, números grandes em amarelo #FEC901 e tarjas pretas.",
+    "principio_encaixe": 9,
+    "subtitulo": "Governo propõe reduzir verbas de programas sociais enquanto remaneja recursos para fundos.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      910,
+      911,
+      912
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-16T09:11:15.322Z",
+      "acao": "criado"
+    }
+  ]
+}
