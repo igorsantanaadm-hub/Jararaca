@@ -1,0 +1,383 @@
+{
+  "id": "J261217-3",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-17T23:08:40.786Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "O Bote da Semana",
+    "nota": 10,
+    "noticia": {
+      "titulo": "O Bote da Semana — Pochmann defende big tech pública no Brasil · Fim da alíquota zero para água mineral · Senado aprova nova taxação e eleva impostos",
+      "veiculo": "pautas J261213-1, J261213-51, J261211-1",
+      "data": 1797548894544,
+      "link": "J261213-1 https://www.instagram.com/p/Dg7ueXlpZnc/ https://www.instagram.com/p/Dg5Yy34jQtv/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      55,
+      95
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Marcio Pochmann defendeu a criação de uma big tech pública brasileira articulando Correios, Telebras, Serpro e Dataprev.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "oantagonista.com.br",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "A proposta foi apresentada em artigo e em postagem no perfil de Pochmann no X em dezembro de 2026.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "oantagonista.com.br",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "A Câmara dos Deputados concluiu a votação do Projeto de Lei 6155/26, que cria a Cide-Digital de 5% sobre big techs.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "Valor"
+        ]
+      },
+      {
+        "texto": "A água mineral natural ficou fora da cesta básica nacional e terá tributação de 10,5% a partir de janeiro de 2027.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "Veja",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "Atualmente, a água mineral natural tem alíquota zero de PIS e Cofins e não recolhe IPI.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "O deputado federal Nikolas Ferreira apresentou um projeto de lei complementar para incluir a água mineral natural na Cesta Básica Nacional.",
+        "status": "FONTE ÚNICA",
+        "fontes": [],
+        "veiculos": [
+          "Veja"
+        ]
+      },
+      {
+        "texto": "O Senado Federal aprovou em 10 de dezembro de 2026 o projeto de lei que taxa big techs e eleva impostos de bancos, por 47 votos a favor e 25 votos contra.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "g1",
+          "Senado",
+          "timesbrasil.com.br"
+        ]
+      },
+      {
+        "texto": "Como foi modificado no Senado, o texto retorna para nova análise da Câmara dos Deputados.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "g1",
+          "Senado",
+          "timesbrasil.com.br"
+        ]
+      },
+      {
+        "texto": "A proposta cria a Cide-Digital, com alíquota de 5% sobre a receita bruta das grandes empresas de tecnologia da informação.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "g1",
+          "Senado",
+          "timesbrasil.com.br"
+        ]
+      },
+      {
+        "texto": "O projeto aumenta a Contribuição Social sobre o Lucro Líquido (CSLL) de bancos de 20% para 25% a partir de abril de 2027.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "g1",
+          "Senado",
+          "timesbrasil.com.br"
+        ]
+      },
+      {
+        "texto": "O relator do projeto no Senado foi o senador Renan Filho (MDB-AL).",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "g1",
+          "Senado",
+          "timesbrasil.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Que a criação da big tech pública tenha sido adotada formalmente como medida ou projeto oficial do governo Lula. | Que a alteração tributária já está em vigor. | Que a medida já esteja em vigor ou com sanção presidencial concluída.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "duração estimada 48s (referência: 55–95s)",
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — A opção 2 é mais curta, forte e direta para prender a atenção no feed sem ser genérica.",
+    "🔧 Corrigido automaticamente: frase batida: \"quem paga a conta\" (bloco 1) — troque por um deboche específico deste caso; legenda com 3 \"segundo…\": parece matéria de jornal; nomeie as fontes no máximo 2 vezes"
+  ],
+  "materias": [],
+  "conteudo": {
+    "cartao_tema": "O pacote de impostos da semana",
+    "cartao_aconteceu": "O Senado aprovou novos impostos sobre bancos e big techs, a água mineral vai perder a alíquota zero, e o governo sugeriu uma big tech estatal.",
+    "cartao_debate": "Quem paga a conta quando o governo inventa mais uma taxa?",
+    "cartao_lado": "Mais impostos e monopólio estatal nunca geraram riqueza, apenas menos opções para quem produz.",
+    "linha": "liberal clássico",
+    "linha_motivo": "A intervenção estatal na economia e a criação de tributos violam a propriedade privada e o livre mercado.",
+    "principio": "A tributação e as regulações arbitrárias transferem recursos de quem produz para o aparato estatal, gerando distorções insustentáveis.",
+    "divergencia": "Alguns liberais aceitam ajustes fiscais temporários, enquanto outros defendem o corte radical de gastos.",
+    "contra": "Essas taxas são necessárias para financiar serviços públicos essenciais.",
+    "rebatida": "O governo não financia serviços gerando riqueza, apenas confisca a renda de quem produz.",
+    "evitar": "Falar em ganância de empresários ou usar termos acadêmicos complexos.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Criar imposto virou esporte oficial.",
+    "ganchos_alternativos": [
+      "A fatura da criatividade estatal chegou.",
+      "A semana foi pródiga em novas taxas."
+    ],
+    "legenda": "A criatividade do governo para inventar taxa não para. Segundo o g1 e o Senado, o Senado Federal aprovou a Cide-Digital de 5% sobre big techs e elevou a CSLL de bancos de 20% para 25%. Enquanto isso, o UOL e a Veja mostram que a água mineral natural ficou fora da cesta básica e terá tributação de 10,5% a partir de janeiro de 2027. Para fechar a conta, o oantagonista.com.br registrou a defesa da criação de uma big tech pública articulando estatais. É muita ideia brilhante para o mesmo bolso. Chuta: qual vai ser o próximo item da cesta a entrar no ajuste?",
+    "cta": "Manda pra quem bebe água",
+    "story": "Você acha justo a água mineral perder a alíquota zero?",
+    "enquete": [
+      "Sim, é justo",
+      "Absurdo completo"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as regras de tom, fatos e formatação para o especial semanal.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "Criar imposto virou esporte oficial. E adivinha quem financia mais essa genialidade de Brasília.",
+        "tela": "A fatura chegou",
+        "visual": "Gráfico dinâmico com moedas caindo",
+        "destaques": [
+          "FATURA",
+          "ESTATAL"
+        ],
+        "busca": "money falling tax",
+        "cena3d": {
+          "cenario": "congresso",
+          "personagens": [
+            {
+              "cargo": "senador",
+              "acao": "apontar",
+              "lado": "dir"
+            },
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "R$ 0"
+          }
+        }
+      },
+      {
+        "tempo": "00:05",
+        "fala": "Segundo o g1 e o Senado, o Senado Federal aprovou o projeto que cria a Cide-Digital de cinco por cento e eleva a CSLL de bancos de vinte para vinte e cinco por cento.",
+        "tela": "5% e 25% de imposto",
+        "visual": "Texto em destaque com os percentuais",
+        "destaques": [
+          "5%",
+          "25%"
+        ],
+        "busca": "banking finance chart",
+        "cena3d": {
+          "cenario": "plenario",
+          "personagens": [
+            {
+              "cargo": "senador",
+              "acao": "comemorar",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "25%"
+          }
+        }
+      },
+      {
+        "tempo": "00:15",
+        "fala": "Segundo o UOL e a Veja, a água mineral natural ficou fora da cesta básica nacional e terá tributação de dez vírgula cinco por cento a partir de janeiro de dois mil e vinte e sete.",
+        "tela": "Água com 10,5%",
+        "visual": "Garrafa de água com carimbo de imposto",
+        "destaques": [
+          "10,5%",
+          "JANEIRO"
+        ],
+        "busca": "water bottle grocery",
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "comerciante",
+              "acao": "negar",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "TARIFA"
+          }
+        }
+      },
+      {
+        "tempo": "00:25",
+        "fala": "E segundo o oantagonista.com.br e o brasil247.com, ainda propuseram criar uma big tech pública brasileira juntando várias estatais.",
+        "tela": "Big tech pública",
+        "visual": "Animação de prédios públicos conectados",
+        "destaques": [
+          "BIG TECH",
+          "ESTATAL"
+        ],
+        "busca": "government building architecture",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "ministro",
+              "acao": "falar",
+              "lado": "centro"
+            }
+          ]
+        }
+      },
+      {
+        "tempo": "00:35",
+        "fala": "Toda intervenção gera mais uma taxa para consertar a anterior.",
+        "tela": "Mais intervenção",
+        "visual": "Balança desregulada",
+        "destaques": [
+          "INTERVENÇÃO",
+          "TAXA"
+        ],
+        "busca": "scales of justice imbalance",
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "parado",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "repasse",
+            "de": 0,
+            "para": 0
+          }
+        }
+      },
+      {
+        "tempo": "00:45",
+        "fala": "O Estado gasta e o consumidor paga.",
+        "tela": "Você paga",
+        "visual": "Selo final com o logo e cores da marca",
+        "destaques": [
+          "ESTADO",
+          "PAGA"
+        ],
+        "busca": "empty wallet crisis",
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "centro"
+            }
+          ]
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "A fatura da semana chegou",
+    "nota_visual": "Fundo preto, tarjas amarelas, números em destaque tipografia grossa.",
+    "fonte_id": "J261213-1",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "principio_encaixe": 9,
+    "slides": [
+      {
+        "tipo": "fato",
+        "titulo": "A semana dos impostos",
+        "texto": "O governo não para de inventar novas formas de arrecadar.",
+        "visual": "Capa do carrossel com tom ácido"
+      },
+      {
+        "tipo": "numero",
+        "titulo": "Novas taxas no Senado",
+        "texto": "Proposta cria a Cide-Digital e eleva tributos de bancos.",
+        "visual": "Slide com números em destaque",
+        "destaque": "5% e 25%"
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Água mais cara",
+        "texto": "Água mineral natural fora da cesta básica e tributada.",
+        "visual": "Slide informativo"
+      },
+      {
+        "tipo": "fato",
+        "titulo": "O resumo da ópera",
+        "texto": "Mais estado, mais imposto e menos escolha para quem produz.",
+        "visual": "Slide de encerramento"
+      }
+    ],
+    "subtitulo": "Quem paga a conta por tanta criatividade?",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      943
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-17T23:08:40.786Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "bote",
+  "fontes_pautas": [
+    "J261213-1",
+    "J261213-51",
+    "J261211-1"
+  ]
+}
