@@ -39,6 +39,10 @@
     {
       "t": "PEC do Ajuste Fiscal e pagamento de dívidas (PEC do Ajuste Fiscal: o direito do governo de não pagar o que deve) PEC do Ajuste Fiscal e calote",
       "ts": 1797498654051
+    },
+    {
+      "t": "Câmara aprova rateio de baterias na conta de luz (Câmara aprova projeto que divide custo de baterias com consumidores) Câmara aprova repasse de custo de baterias",
+      "ts": 1797527891657
     }
   ],
   "_barradas": {},
@@ -51,9 +55,10 @@
     "2026-12-15-tarde": "2026-12-15T17:07:46.775Z",
     "2026-12-16-manha": "2026-12-16T09:09:02.172Z",
     "2026-12-16-tarde": "2026-12-16T17:08:11.402Z",
-    "2026-12-17-manha": "2026-12-17T09:09:19.322Z"
+    "2026-12-17-manha": "2026-12-17T09:09:19.322Z",
+    "2026-12-17-tarde": "2026-12-17T17:08:01.063Z"
   },
-  "_worker": "2026-12-17T09:09:19.322Z",
+  "_worker": "2026-12-17T17:08:01.063Z",
   "pochmann defende criacao de big tech publica brasileira no governo lul": 1797181855013,
   "agua mineral perde aliquota zero de tributos": 1797239333297,
   "congresso tera semana de esforco para aprovar orcamento de 2027": 1797240055630,
@@ -63,5 +68,6 @@
   "camara aprova desenrola 3 0 e compra de ate r 15 bilhoes em dividas pe": 1797442013300,
   "governo retira aliquota zero de tributos da agua mineral": 1797498559339,
   "camara aprova o programa desenrola 3 0 prevendo a compra de ate r 15 b": 1797498559339,
-  "pec do ajuste fiscal o direito do governo de nao pagar o que deve": 1797498654051
+  "pec do ajuste fiscal o direito do governo de nao pagar o que deve": 1797498654051,
+  "camara aprova projeto que divide custo de baterias com consumidores": 1797527891657
 }

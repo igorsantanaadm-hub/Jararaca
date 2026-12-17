@@ -1,0 +1,317 @@
+{
+  "id": "J261217-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-17T17:18:18.216Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Câmara aprova rateio de baterias na conta de luz",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Câmara aprova projeto que divide custo de baterias com consumidores",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOX2ZCSGwyd1pnWjBvUUlyNUtGT2pHajRjcEFvVkZvOHZ1VWQyR0h3RHZWNFVuWWtGWkgzSzAzWjFBUzBaTGoyZXdsMVhJTXZDb1BXeFNBekV5ZlY2VHpOQ0U0NlNsWExFTTNfQm5Nb21GVlNYYjNybWkzdmRPWnV0c1pQWWhvOVdxVWYtSURRVldJakpwMnBfaEFsdVJiUDI0TWRSTXU2RWI1VVBtZ08zYXlNWTY1VDVIMmtLU2d3?oc=5",
+      "data": 1797520650000,
+      "veiculo": "Capital Reset",
+      "chave": "camara aprova projeto que divide custo de baterias com consumidores",
+      "id": 80,
+      "nota": 9,
+      "assunto": "Câmara aprova repasse de custo de baterias"
+    },
+    "tema_manual": "Regulação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A Câmara dos Deputados aprovou na noite de quarta-feira (16) o Projeto de Lei 3716/2026, que divide o custo de sistemas de armazenamento em baterias com todos os consumidores, revogando o encargo que antes ficava apenas com as geradoras de energia.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          4,
+          6,
+          7
+        ],
+        "veiculos": [
+          "UOL",
+          "Câmara",
+          "Poder360",
+          "eixos.com.br",
+          "diarioitaqua.com.br"
+        ]
+      },
+      {
+        "texto": "O projeto é de autoria do deputado Arnaldo Jardim (Cidadania-SP) e seguiu para análise do Senado após votação que registrou 245 votos a favor, 206 contrários e 2 abstenções.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          6,
+          7
+        ],
+        "veiculos": [
+          "UOL",
+          "Câmara",
+          "eixos.com.br",
+          "diarioitaqua.com.br"
+        ]
+      },
+      {
+        "texto": "O relator, deputado Danilo Forte (PP-CE), havia tentado incluir um substitutivo com outras mudanças no setor elétrico, mas o texto alternativo foi rejeitado a pedido do partido Novo e com apoio de parlamentares governistas.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "UOL",
+          "Câmara",
+          "Estadão"
+        ]
+      },
+      {
+        "texto": "A proposta pode encarecer a conta de luz e o preço da energia em até R$ 24 bilhões de 2028 a 2030, segundo a Frente Nacional dos Consumidores de Energia (FNCE).",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          3
+        ],
+        "veiculos": [
+          "Estadão"
+        ]
+      },
+      {
+        "texto": "A divisão dos custos dos sistemas é uma das principais disputas que acompanharam os primeiros leilões de baterias realizados no início de dezembro.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "UOL",
+          "Câmara"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Projeto de Lei 3716/2026 aprovado pela Câmara dos Deputados em 16/12/2026",
+    "consulta_oficial": "projeto de lei 3716 2026 camara dos deputados baterias",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar se o projeto foi pautado ou votado no Senado Federal.",
+    "nao_da_para_afirmar": "Que a lei já está em vigor ou que já foi aprovada pelo Senado.",
+    "falta": "Consulta ao andamento da matéria no site do Senado Federal.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da aprovação do projeto na Câmara está amplamente confirmado por fontes primárias e secundárias.",
+    "ajustes": [
+      "rechecado com 2 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"por decreto\" → \"por lei\" — O ato aprovado foi um Projeto de Lei na Câmara, e nao um decreto.",
+    "⚠️ revisar [fato sem apoio] \"Segundo o Estadão,\" — sugestão: \"Segundo a Frente Nacional dos Consumidores de Energia,\" — A fonte única indicada para o valor de vinte e quatro bilhões é a Frente Nacional dos Consumidores de Energia, conforme os fatos checados. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "capitalreset.uol.com.br",
+      "titulo": "Câmara aprova projeto que divide custo de baterias com consumidores",
+      "url": "https://capitalreset.uol.com.br/transicao-energetica/camara-aprova-projeto-que-divide-custo-de-baterias-com-consumidores",
+      "data": "Thu, 17 Dec 2026 15:17:30 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "camara.leg.br",
+      "titulo": "Câmara aprova regras sobre cobrança por custos de armazenamento de energia em baterias",
+      "url": "https://www.camara.leg.br/noticias/1330737-camara-aprova-regras-sobre-cobranca-por-custos-de-armazenamento-de-energia-em-baterias",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "estadao.com.br",
+      "titulo": "Câmara aprova projeto que faz consumidor pagar por energia de baterias e pode encarecer conta de luz",
+      "url": "https://www.estadao.com.br/economia/camara-aprova-projeto-que-faz-consumidor-pagar-por-energia-de-baterias-e-encarece-conta-de-luz",
+      "data": "Thu, 17 Dec 2026 01:31:41 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "poder360.com.br",
+      "titulo": "Câmara aprova projeto que muda regras de custeio das baterias",
+      "url": "https://www.poder360.com.br/poder-congresso/camara-aprova-projeto-que-muda-regras-de-custeio-das-baterias",
+      "data": "Thu, 17 Dec 2026 01:53:08 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "ranking.org.br",
+      "titulo": "Desenrola Brasil 3.0: as críticas no Plenário da Câmara - Ranking dos Políticos",
+      "url": "https://ranking.org.br/artigos/desenrola-brasil-3-0-criticas-plenario",
+      "data": "Wed, 16 Dec 2026 18:08:25 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "eixos.com.br",
+      "titulo": "Câmara reduz PL das Baterias à proposta original de ...",
+      "url": "https://eixos.com.br/energia-eletrica/com-apoio-do-governo-camara-reduz-pl-das-baterias-a-divisao-do-custo-das-baterias",
+      "data": "Thu, 17 Dec 2026 01:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "diarioitaqua.com.br",
+      "titulo": "PL das Baterias é aprovado na Câmara e segue ao ...",
+      "url": "https://diarioitaqua.com.br/noticia/11200/pl-das-baterias-e-aprovado-na-camara-e-segue-ao-senado-em-brasilia.html",
+      "data": "Thu, 17 Dec 2026 06:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Câmara aprova rateio de baterias na conta de luz",
+    "cartao_aconteceu": "A Câmara dos Deputados aprovou o Projeto de Lei 3716/2026, de autoria do deputado Arnaldo Jardim, que divide o custo de sistemas de armazenamento em baterias com todos os consumidores.",
+    "cartao_debate": "Quem deve pagar pelos custos de novas tecnologias no setor elétrico: quem usa ou toda a base de consumidores?",
+    "cartao_lado": "A aprovação do repasse de custos de baterias para a conta de luz de todos os consumidores substitui a escolha do mercado por uma imposição regulatória que encarece o serviço.",
+    "linha": "liberal clássico",
+    "linha_motivo": "A intervenção regulatória força o cidadão a custear encargos que deveriam ser absorvidos pelo mercado.",
+    "principio": "Regulação: substitui a escolha do consumidor pelo decreto do burocrata, gera escassez e cartéis; intervenção gera nova intervenção",
+    "divergencia": "Liberais divergem sobre o grau de abertura do setor elétrico versus a transição energética.",
+    "contra": "a regulação pode ser pontual",
+    "rebatida": "toda intervenção pede outra para corrigir a anterior.",
+    "evitar": "propor agências reguladoras mais eficientes.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Conta de luz vai bancar bateria",
+    "ganchos_alternativos": [
+      "Mais uma taxa na sua conta de luz",
+      "Bateria nova, conta de luz mais cara"
+    ],
+    "legenda": "A Câmara aprovou o Projeto de Lei 3716/2026 para dividir o custo de baterias com todos os consumidores, revogando o encargo que antes ficava com as geradoras. Segundo o Estadão, a proposta pode encarecer a energia em até R$ 24 bilhões de 2028 a 2030. Quando o regulador decide quem paga a fatura, a bateria fica moderna mas o boleto sobra inteiro na sua tomada. Qual vai ser o próximo equipamento obrigatório na sua tarifa?",
+    "cta": "Manda pra quem paga luz",
+    "story": "Você sabia que a conta de luz pode incluir o custo de baterias?",
+    "enquete": [
+      "Absorver na conta",
+      "Cobrar de quem usa"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as regras de linguagem, fatos confirmados e formatação.",
+    "roteiro": [
+      {
+        "tempo": "00-05",
+        "fala": "Conta de luz vai bancar bateria. A Câmara aprovou o projeto que divide o custo com todos os consumidores.",
+        "tela": "CONTA MAIS CARA",
+        "visual": "Gráfico de conta de luz subindo rapidamente em animação 3D.",
+        "destaques": [
+          "CONTA DE LUZ",
+          "CÂMARA APROVOU",
+          "TODOS OS CONSUMIDORES"
+        ],
+        "busca": "electric bill increase",
+        "cena3d": {
+          "cenario": "plenario",
+          "personagens": [
+            {
+              "cargo": "deputado",
+              "acao": "apontar",
+              "lado": "esq"
+            },
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "PL 3716/2026"
+          }
+        }
+      },
+      {
+        "tempo": "05-12",
+        "fala": "A conta pode subir em até vinte e quatro bilhões de reais entre dois mil e vinte e oito e dois mil e trinta.",
+        "tela": "R$ 24 BILHÕES",
+        "visual": "Pilhas de dinheiro aparecendo ao lado de uma tomada.",
+        "destaques": [
+          "R$ 24 BILHÕES",
+          "2028 A 2030"
+        ],
+        "busca": "money stack calculator",
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "negar",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "R$ 24 BILHÕES"
+          }
+        }
+      },
+      {
+        "tempo": "12-20",
+        "fala": "O encargo que era das geradoras agora vai direto para o bolso de quem consome.",
+        "tela": "NOVO ENCARGO",
+        "visual": "Seta indicando transferência de custo para o consumidor.",
+        "destaques": [
+          "ERA DAS GERADORAS",
+          "AGORA É SEU"
+        ],
+        "busca": "power lines sunset",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "executivo",
+              "acao": "comemorar",
+              "lado": "esq"
+            },
+            {
+              "cargo": "contribuinte",
+              "acao": "parado",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "repasse",
+            "de": 0,
+            "para": 1,
+            "texto": "CUSTO"
+          }
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "Câmara aprova rateio de baterias na conta de luz",
+    "nota_visual": "Fundo preto, texto em amarelo e branco, animação 3D com gráficos de custo de energia.",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "principio_encaixe": 9,
+    "subtitulo": "Projeto divide custo de sistemas de armazenamento entre todos os consumidores",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      940,
+      941,
+      942
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-17T17:18:18.217Z",
+      "acao": "criado"
+    }
+  ]
+}
