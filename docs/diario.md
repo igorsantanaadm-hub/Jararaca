@@ -474,3 +474,7 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Água mineral (imagem, J261216-53) e Desenrola 3.0 (Reel, J261216-54) refeitos com o tom novo: perguntas finais boas ("Chuta: quanto tempo até o copo d'água virar item de luxo?"), punchline "O boleto chega para quem paga em dia.".
 - Problemas: a IA copiou literalmente exemplos do prompt ("Até a água mineral entrou no ajuste") → exemplos de casos reais saíram do prompt; e chamou dívida de cidadão de "calote alheio" → regra nova: nunca debochar do cidadão comum, só de quem decide.
 - Slides do meio sem sermão (regra no prompt).
+
+## 2026-12-17 — v15.0: último teste antes do merge
+- Desenrola 3.0 em carrossel (J261217-51): sem deboche do endividado e sem slide de sermão (as duas correções funcionaram). Ficou mais informativo e menos ácido: notícia "boa" para o cidadão rende menos piada.
+- CTA "Manda pra quem paga imposto…" saiu em 3 de 4 testes → "quem paga imposto" entrou em `frases_batidas`.
