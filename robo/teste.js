@@ -42,7 +42,7 @@ t('veto da IA é respeitado', () => {
 });
 
 const c0 = { afirmacoes: [{ texto: 'Prefeito autorizou show por R$ 320 mil', status: 'CONFIRMADO', fontes: [1, 2], veiculos: ['g1', 'poder360'] }], status_atual: 'EM VIGOR' };
-const base = () => ({ linha: 'libertário', gancho: 'Corte de gastos? Só pra você.', legenda: 'O show saiu caro. Segundo o g1, custou R$ 320 mil.\n\nOs dois lados fazem igual.', cta: 'Manda pro amigo que paga imposto.',
+const base = () => ({ linha: 'libertário', gancho: 'Corte de gastos? Só pra você.', legenda: 'O show saiu caro. Segundo o g1, custou R$ 320 mil.\n\nOs dois lados fazem igual. Qual o próximo show?', cta: 'Manda pro amigo que paga imposto.',
   story: 'Você pagaria esse show?', enquete: ['Pagaria', 'Jamais'], citacao_tipo: 'nenhuma', citacao: '', incoerencia_tipo: 'não se aplica' });
 const reel = { formato: 'reel_narrado', titulo_curto: 'x', tema_manual: 'Tributação', noticia: { titulo: 'Prefeito autoriza show por R$ 320 mil' } };
 const fala = 'O prefeito mandou cortar gastos e na mesma semana autorizou o show pago com o seu imposto enquanto falta remédio no posto. E quem paga essa conta é você, que trabalha, paga imposto e ainda ouve que não tem dinheiro para o básico.';
@@ -65,6 +65,22 @@ t('formatos: Reel de 15 a 25 s (v13.0); carrossel de 5 a 10 slides', () => {
   assert.deepStrictEqual(r.travas(car, k, c0).alertas, []);
   r.travas(car, k, c0);   // rodar de novo não duplica o slide final
   assert.strictEqual(k.slides.length, 7); assert.strictEqual(k.slides[6].titulo, k.cta);
+});
+t('v15.0: frase batida e legenda com "segundo" demais geram alerta; texto específico passa', () => {
+  const img = Object.assign({}, reel, { formato: 'imagem' });
+  const ok = Object.assign(base(), { manchete: 'Show de R$ 320 mil na semana do corte' });
+  assert.ok(!/frase batida|segundo…/.test(r.travas(img, ok, c0).alertas.join()));
+  const ruim = Object.assign(base(), { manchete: 'Show de R$ 320 mil', gancho: 'A conta sobra pra você.',
+    legenda: 'Show caro. Segundo o g1, custou R$ 320 mil. Segundo o poder360, foi pago. Conforme o g1, saiu. Você ainda confia na prefeitura?' });
+  const a = r.travas(img, ruim, c0).alertas.join(' | ');
+  assert.ok(/frase batida: .*"a conta sobra" \(gancho\)/.test(a), a);
+  assert.ok(/"voce ainda confia" \(legenda\)/.test(a), a);
+  assert.ok(/legenda com 3 "segundo…"/.test(a), a);
+  assert.ok(!/termina com pergunta/.test(a), a);
+  const semPergunta = Object.assign(base(), { manchete: 'Show de R$ 320 mil', legenda: 'Show caro. Segundo o g1, custou R$ 320 mil.' });
+  assert.ok(/não termina com pergunta/.test(r.travas(img, semPergunta, c0).alertas.join()));
+  const P = require('./prompts');
+  assert.ok(/ACIDEZ/.test(P.SYS_CONTEUDO) && /TEMA DIFERENTE/.test(P.SYS_TRIAGEM));
 });
 t('linguagem, CTA, enquete e incoerência sem Lado A/B geram alerta', () => {
   const img = Object.assign({}, reel, { formato: 'imagem' });
@@ -107,7 +123,7 @@ t('matéria republicada com o mesmo título conta como 1; atribuição a veícul
   const c1 = { afirmacoes: [{ texto: 'Prefeito autorizou show por R$ 320 mil', status: 'CONFIRMADO', fontes: [1, 2], veiculos: ['Gazeta do Povo', 'UOL'] }], status_atual: 'EM VIGOR' };
   const k = Object.assign(base(), { manchete: 'Corte pra você, show pra eles', legenda: 'Show de R$ 320 mil. Segundo o g1 e a Gazeta do Povo, foi pago com dinheiro público.' });
   assert.ok(/não está na checagem: g1/.test(r.travas(img, k, c1).alertas.join()));
-  k.legenda = 'Show caro. Segundo a Gazeta do Povo e o UOL, o show custou R$ 320 mil. Segundo a AGU, tudo certo.';
+  k.legenda = 'Show caro. Segundo a Gazeta do Povo e o UOL, o show custou R$ 320 mil. Segundo a AGU, tudo certo. Qual o próximo show?';
   assert.deepStrictEqual(r.travas(img, k, c1).alertas, []);
 });
 

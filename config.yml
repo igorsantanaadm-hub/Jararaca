@@ -83,6 +83,30 @@ palavras_proibidas:
   - propina
   - maracutaia
 
+# v15.0: frases batidas — geram ALERTA e o robô reescreve (o público cansou do "você paga, o Estado manda").
+# Comparação sem acento e sem pontuação; a frase tem de aparecer inteira.
+frases_batidas:
+  - a conta sobra
+  - a conta chega
+  - a conta vai chegar
+  - quem paga a conta
+  - sobra pra voce
+  - sobra para voce
+  - pagador de impostos
+  - contribuinte paga
+  - maquina estatal
+  - maquina publica
+  - fruto do trabalho
+  - quem produz
+  - com o seu dinheiro
+  - com seu dinheiro
+  - com o dinheiro do contribuinte
+  - no seu bolso
+  - do seu bolso
+  - voce ainda confia
+  - voce ainda acredita
+  - quem paga imposto        # CTA repetido em quase todo post (teste de 17/12)
+
 # Fontes de notícia. Use "url" para um feed RSS ou "busca" para uma busca no Google News (últimas 24h).
 fontes:
   - nome: Google News – Manchetes
@@ -97,6 +121,10 @@ fontes:
     busca: '(gastos OR auxílio OR penduricalho OR "fundo eleitoral" OR "fundo partidário" OR estatal OR subsídio)'
   - nome: Google News – Censura/Expressão
     busca: '(censura OR "liberdade de expressão" OR "regulação das redes" OR "fake news") STF OR governo'
+  - nome: Google News – Proibições e burocracia     # v15.0: absurdos do dia a dia (temas além de imposto)
+    busca: '(proíbe OR proibição OR "passa a exigir" OR obrigatoriedade OR "nova regra") (Anvisa OR Anatel OR Detran OR Contran OR governo OR lei)'
+  - nome: Google News – Mordomias                     # v15.0: privilégio com detalhe concreto
+    busca: '("carro oficial" OR jatinho OR "avião da FAB" OR diárias OR "cartão corporativo" OR lagosta OR mordomia OR "reforma do gabinete") (ministro OR deputado OR senador OR juiz OR desembargador)'
   - nome: Agência Câmara
     busca: 'site:camara.leg.br'
   - nome: Agência Senado

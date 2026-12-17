@@ -458,3 +458,29 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - `reel.yml`: estilo agora aceita `3d` (força o `gerarReel3d`, que já voltava para o HyperFrames se falhasse). Serve para testar o 3D numa pauta sem esperar a IA escolher.
 - Primeiro teste: pauta nova por encomenda (as anteriores ao merge não têm `cena3d`) e Reel com estilo 3d disparado desta branch.
 - Bug achado no teste: a IA escrevia `cena3d` em todos os blocos mas não preenchia `estilo_visual` (campo opcional), e o `auto` nunca escolhia o 3D. Agora o campo é obrigatório no Reel; teste novo.
+
+## 2026-12-16 — v15.0: tom mais ácido e temas variados
+- Diagnóstico das 12 últimas pautas: quase todas sobre imposto/Orçamento, legenda com cara de matéria ("segundo…" em toda frase) e o mesmo fim ("a conta sobra pra você", "Você ainda confia…?").
+- Prompts: tom "ácido e engraçado", doutrina só nos bastidores, lista de armas de humor, teste da punchline genérica, pergunta final divertida. Triagem dá pontos a absurdo concreto e tira 2 pontos de tema repetido e de pauta burocrática; calendário vale só +1.
+- Trava nova: `frases_batidas` (config.yml) e legenda com mais de 2 "segundo…" viram alerta, e o robô reescreve sozinho. Duas fontes novas: proibições/burocracia e mordomias.
+- Regras de fato e de linguagem (sem imputar crime) não mudaram. Testes novos em `teste.js`; `npm test` passa.
+
+## 2026-12-16 — v15.0: teste antes do merge e pergunta no fim da legenda
+- A encomenda sempre usava o código do main (`ref: main`): os 4 primeiros testes rodaram o tom antigo. Agora, disparada de outra branch, ela usa `robo/`, `config.yml` e `manual.txt` dessa branch e devolve o código do main antes de salvar (só a pauta vai para o main).
+- Teste real (juízes acima do teto, J261216-51 antigo × J261216-52 novo): gancho "96,7% acima do teto. O teto é decorativo.", sem "máquina estatal"/"você ainda confia"; mas a legenda saiu sem pergunta → trava nova (legenda tem de terminar com "?", menos nos especiais).
+- 3 pautas de notícias do mesmo dia foram barradas na checagem: a Tavily ainda não tinha matérias. Não é do tom novo.
+
+## 2026-12-16 — v15.0: mais 2 testes (imagem e Reel) e ajustes no prompt
+- Água mineral (imagem, J261216-53) e Desenrola 3.0 (Reel, J261216-54) refeitos com o tom novo: perguntas finais boas ("Chuta: quanto tempo até o copo d'água virar item de luxo?"), punchline "O boleto chega para quem paga em dia.".
+- Problemas: a IA copiou literalmente exemplos do prompt ("Até a água mineral entrou no ajuste") → exemplos de casos reais saíram do prompt; e chamou dívida de cidadão de "calote alheio" → regra nova: nunca debochar do cidadão comum, só de quem decide.
+- Slides do meio sem sermão (regra no prompt).
+
+## 2026-12-17 — v15.0: último teste antes do merge
+- Desenrola 3.0 em carrossel (J261217-51): sem deboche do endividado e sem slide de sermão (as duas correções funcionaram). Ficou mais informativo e menos ácido: notícia "boa" para o cidadão rende menos piada.
+- CTA "Manda pra quem paga imposto…" saiu em 3 de 4 testes → "quem paga imposto" entrou em `frases_batidas`.
+
+## 2026-12-17 — v15.1: botão 👁 Ver prévia **[motor]**
+- Toda pauta nova ganha 👁 Ver prévia: monta arte/vídeo sem aprovar nem agendar e manda com os botões de aprovar. O ✅ Aprovar reaproveita a prévia; ajuste de texto/foto/CTA a apaga e, em pauta pendente, não remonta sozinho. Descartar apaga os arquivos.
+- Render remoto aceita pauta pendente com `previa_pedida`; espera e relê o main (até 4×) se o clique ainda não foi salvo; antes de devolver, junta o vídeo à versão mais nova da pauta, para não desfazer uma aprovação ou ajuste feito durante a montagem.
+- Prévia que falha não conta nas 3 tentativas da arte final. Custo estimado: 3 a 4 vídeos a mais por semana no repositório público (minutos ilimitados) e um pouco mais da cota de voz do Gemini (o Kokoro cobre).
+- Só dá para testar depois do merge: os cliques e o render remoto rodam o código do main.

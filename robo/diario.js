@@ -726,6 +726,12 @@ function travas(p, k, c) {
   const achadas = [];
   for (const [onde, t] of Object.entries(campos)) for (const w of norm(t).split(' ')) if (proibidas.includes(w)) achadas.push('"' + w + '" (' + onde + ')');
   if (achadas.length) alertas.push('palavra proibida: ' + [...new Set(achadas)].join(', '));
+  // v15.0: frases batidas ("a conta sobra pra você"…) deixam todo post igual — viram alerta e o robô reescreve
+  const batidas = frasesBatidas(campos);
+  if (batidas.length) alertas.push('frase batida: ' + batidas.join(', ') + ' — troque por um deboche específico deste caso');
+  const segundos = (String(k.legenda || '').match(/\b(segundo|de acordo com|conforme)\b/gi) || []).length;
+  if (!p.instrucao_especial && String(k.legenda || '').trim() && !/\?\s*$/.test(String(k.legenda).trim())) alertas.push('legenda não termina com pergunta ao leitor (os comentários vêm dela)');
+  if (segundos > 2) alertas.push('legenda com ' + segundos + ' "segundo…": parece matéria de jornal; nomeie as fontes no máximo 2 vezes');
   // a 1ª linha da legenda é o que aparece no feed: começar por "Segundo o…" desperdiça o gancho (análise de 27/11).
   // v12.1: o aviso não bastava (9 de 12 posts de 24/11 a 01/12 saíram assim) — o código põe o gancho na frente sozinho
   abrirComGancho(k);
@@ -796,6 +802,12 @@ function travas(p, k, c) {
   if (c.afirmacoes.some(a => a.status === 'DIVERGENTE')) alertas.push('há número DIVERGENTE entre veículos: confira se o texto não usa a versão em disputa');
   if (c.status_atual === 'REVERTIDO OU SUSPENSO') alertas.push('a medida foi REVERTIDA OU SUSPENSA segundo as matérias: confira se o texto não a trata como se estivesse valendo');
   return { alertas, corpo };
+}
+function frasesBatidas(campos) {
+  const lista = (cfg.frases_batidas || []).map(norm).filter(Boolean);
+  const achadas = [];
+  for (const [onde, t] of Object.entries(campos)) { const n = ' ' + norm(t) + ' '; for (const f of lista) if (n.includes(' ' + f + ' ')) achadas.push('"' + f + '" (' + onde + ')'); }
+  return [...new Set(achadas)];
 }
 const naoCorrigivel = a => /FONTE ÚNICA|DIVERGENTE|REVERTIDA/.test(a);
 // números: todo número ESCRITO precisa estar nos fatos checados (a fala do Reel é por extenso e fica com o revisor)
@@ -965,7 +977,7 @@ async function corrigirTravas(p, c, k) {
 // A checagem NÃO é refeita: os fatos, as fontes e o rodapé continuam os mesmos — só o texto muda.
 const INSTRUCOES = {
   curto: 'Deixe tudo mais curto e seco: corte adjetivo, repetição e rodeio. A manchete e os títulos dos slides têm de caber em uma linha, e a legenda deve perder pelo menos um terço do tamanho. Mantenha o mesmo fato, o mesmo número e o mesmo princípio.',
-  acido: 'Suba o tom: mais sarcasmo e ironia contra o privilégio e a hipocrisia do poder, no estilo do manual. Continua proibido imputar crime ou dizer que alguém mentiu, roubou ou é corrupto — ataque o ato, a fala e o privilégio ("incoerente", "defendeu X e votou Y"). Nada de vida privada nem de família.',
+  acido: 'Suba o tom: mais deboche e mais graça. Troque explicação por detalhe concreto do caso, use outra arma da lista ACIDEZ (falsa boa notícia, elogio falso, tradução, exagero óbvio), e faça a punchline específica deste caso, com cara de print. Nada de frase batida ("a conta sobra pra você", "com o seu dinheiro"). Continua proibido imputar crime ou dizer que alguém mentiu, roubou ou é corrupto — ataque o ato, a fala e o privilégio ("incoerente", "defendeu X e votou Y"). Nada de vida privada nem de família.',
   formato: 'Reescreva o conteúdo para o novo formato, aproveitando os mesmos fatos checados e o mesmo princípio.'
 };
 // atalho do botão → instrução; 'livre' é a frase que o editor escreveu
@@ -1000,7 +1012,8 @@ const DIR_PAUTAS = path.join(RAIZ, 'pautas');
 const botoesPauta = id => ({ inline_keyboard: [[
   { text: '✅ Aprovar', callback_data: 'ap|' + id },
   { text: '✏️ Ajustar', callback_data: 'aj|' + id },
-  { text: '🗑 Descartar', callback_data: 'de|' + id }]] });
+  { text: '🗑 Descartar', callback_data: 'de|' + id }],
+  [{ text: '👁 Ver prévia (não aprova)', callback_data: 'pv|' + id }]] });   // v15.1
 // próximo número livre do dia: maior "-N" existente + 1 (nomes = arquivos da pasta de pautas)
 // Pautas sob encomenda (/pauta, robo/encomenda.js) usam a faixa a partir de 51 (J261203-51, -52…): elas rodam
 // em paralelo com o diário e os especiais, e com faixas separadas os números nunca colidem.
