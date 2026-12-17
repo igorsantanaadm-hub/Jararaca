@@ -1,0 +1,311 @@
+{
+  "id": "J261217-52",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-17T12:51:36.796Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Juízes acima do teto constitucional",
+    "nota": 9,
+    "noticia": {
+      "titulo": "96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF.",
+      "link": "sem link (pauta sob encomenda)",
+      "data": 1797511792241,
+      "chave": "96 7 dos juizes ganham acima do teto de r 46 mil mesmo apos regra do s",
+      "assunto": "Juízes acima do teto constitucional",
+      "veiculo": "pedido do Igor",
+      "encomenda": true
+    },
+    "tema_manual": "Gastos públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "96,7% dos juízes e desembargadores receberam remuneração bruta acima do teto constitucional de R$ 46.366,19 em setembro de 2026, segundo estudo divulgado em 14 de dezembro de 2026 por Movimento Pessoas à Frente, Transparência Brasil e República.org com base em dados do Painel de Remuneração do CNJ.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          5,
+          6
+        ],
+        "veiculos": [
+          "Poder360",
+          "folhape.com.br",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "Dos 17.805 magistrados com subsídio integral em setembro de 2026, apenas 592 (3,3%) tiveram remuneração bruta igual ou inferior ao limite constitucional.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          5
+        ],
+        "veiculos": [
+          "Poder360",
+          "folhape.com.br"
+        ]
+      },
+      {
+        "texto": "O estudo avaliou os efeitos de tese aprovada pelo STF em 25 de março de 2026 sobre pagamento de benefícios a juízes e membros do Ministério Público.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "A mediana da remuneração líquida subiu em 23 dos 40 tribunais analisados.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "UOL",
+          "Estadão"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Que a regra do STF falhou completamente em todos os aspectos, visto que o estudo também aponta queda na remuneração líquida total paga e suspensão de pagamentos retroativos.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "O fato central da pauta sobre o percentual de juízes acima do teto e os dados do estudo está amplamente confirmado por múltiplas fontes com base em dados oficiais do CNJ.",
+    "ajustes": [
+      "rechecado com 2 matéria(s) a mais (busca por fato)",
+      "rebaixei \"O estudo avaliou os efeitos de tese aprovada pelo …\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 2 traz um valor específico e instiga mais curiosidade que os demais."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "poder360.com.br",
+      "titulo": "96,7% dos juízes ainda recebem acima do teto, diz estudo",
+      "url": "https://www.poder360.com.br/poder-justica/967-dos-juizes-ainda-recebem-acima-do-teto-diz-estudo",
+      "data": "Mon, 14 Dec 2026 19:00:25 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "noticias.uol.com.br",
+      "titulo": "Salários de juízes sobem em tribunais mesmo após STF cortar penduricalhos",
+      "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/14/salarios-de-juizes-sobem-em-tribunais-mesmo-apos-stf-cortar-penduricalhos.ghtm",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "estadao.com.br",
+      "titulo": "Salários de juízes aumentaram em 23 tribunais após STF limitar penduricalhos - Estadão",
+      "url": "https://www.estadao.com.br/politica/salarios-de-juizes-aumentaram-em-23-tribunais-apos-stf-limitar-penduricalhos",
+      "data": "Mon, 14 Dec 2026 20:48:24 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "noticias.stf.jus.br",
+      "titulo": "Supremo Tribunal Federal",
+      "url": "https://noticias.stf.jus.br",
+      "data": "Sun, 13 Dec 2026 10:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "folhape.com.br",
+      "titulo": "Estudo aponta que 23 tribunais ampliaram remunerações ...",
+      "url": "https://www.folhape.com.br/economia/estudo-aponta-que-23-tribunais-ampliaram-remuneracoes-apos-decisao-do/529684",
+      "data": "Mon, 14 Dec 2026 12:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "ndmais.com.br",
+      "titulo": "96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF; no TCE-RJ, procuradores receberam R$ 4,2 milhões em um mês",
+      "url": "https://ndmais.com.br/justica/juizes-desembargadores-acima-teto-stf-estudo",
+      "data": "Mon, 14 Dec 2026 21:48:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Juízes acima do teto constitucional",
+    "cartao_aconteceu": "96,7% dos juízes ganharam acima do teto de R$ 46.366,19 em setembro de 2026, segundo estudo baseado em dados do CNJ.",
+    "cartao_debate": "Como o teto salarial do funcionalismo público vira opcional na prática?",
+    "cartao_lado": "A ação fiscal divide a sociedade entre pagadores de impostos e consumidores de impostos.",
+    "linha": "minarquista",
+    "linha_motivo": "Foca na limitação do poder estatal e nos privilégios financiados compulsoriamente pela sociedade.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
+    "divergencia": "Liberais divergem sobre o formato ideal de controle de gastos, mas concordam que privilégios estatais violam a justiça.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores de impostos e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "R$ 46.366,19 é só o piso.",
+    "ganchos_alternativos": [
+      "Teto de mentira.",
+      "A regra que não pega."
+    ],
+    "legenda": "Teto salarial é igual aquela promessa de dieta na segunda-feira. 17.805 magistrados foram analisados em setembro de 2026 por Movimento Pessoas à Frente, Transparência Brasil e República.org, segundo o Poder360. Desses, 96,7% receberam acima do limite de R$ 46.366,19. Apenas 592 ficaram no teto. Quando a caneta decide o próprio salário, o limite vira mera sugestão. Chuta: quanto tempo até o teto virar só enfeite de parede?",
+    "cta": "Manda pra quem ganha o teto",
+    "story": "Você sabia que 96,7% dos juízes ganham acima do teto constitucional?",
+    "enquete": [
+      "Sim, absurdo",
+      "Zero surpresa"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as diretrizes de tom, formatação e checagem de fatos após correções.",
+    "roteiro": [
+      {
+        "tempo": "00-04",
+        "fala": "R$ 46.366,19 é só o piso. Noventa e seis vírgula sete por cento dos juízes ganham acima do limite.",
+        "tela": "96,7% ACIMA",
+        "visual": "Gráfico subindo rapidamente em tela preta com tarja amarela.",
+        "destaques": [
+          "Teto",
+          "96,7%",
+          "acima"
+        ],
+        "busca": "luxury office building",
+        "cena3d": {
+          "cenario": "congresso",
+          "personagens": [
+            {
+              "cargo": "juiz",
+              "acao": "comemorar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "96,7%"
+          }
+        }
+      },
+      {
+        "tempo": "04-09",
+        "fala": "O teto é de R$ 46.366,19. Mas a folha segue livre, leve e solta.",
+        "tela": "R$ 46.366,19",
+        "visual": "Pilha de dinheiro aparecendo com animação em 3D.",
+        "destaques": [
+          "R$ 46.366,19",
+          "livre",
+          "solta"
+        ],
+        "busca": "counting cash stacks",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "R$ 46.366,19"
+          }
+        }
+      },
+      {
+        "tempo": "09-14",
+        "fala": "Dos dezessete mil oitocentos e cinco magistrados, só quinhentos e noventa e dois respeitam o limite.",
+        "tela": "17.805 JUÍZES",
+        "visual": "Barras comparativas mostrando a maioria fora do teto.",
+        "destaques": [
+          "17.805",
+          "só 592",
+          "respeitam"
+        ],
+        "busca": "crowded government office",
+        "cena3d": {
+          "cenario": "plenario",
+          "personagens": [
+            {
+              "cargo": "juiz",
+              "acao": "parado",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "barras",
+            "itens": [
+              {
+                "rotulo": "Acima",
+                "valor": 96.7,
+                "texto": "96,7%"
+              },
+              {
+                "rotulo": "No teto",
+                "valor": 3.3,
+                "texto": "3,3%"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "tempo": "14-20",
+        "fala": "Quem ganha o teto é o contribuinte que paga a conta.",
+        "tela": "QUEM PAGA",
+        "visual": "Personagem genérico de trabalhador com expressão de espanto.",
+        "destaques": [
+          "contribuinte",
+          "paga",
+          "conta"
+        ],
+        "busca": "stressed worker bills",
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "trabalhador",
+              "acao": "negar",
+              "lado": "esq"
+            }
+          ]
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "96,7% dos juízes ganham acima do teto de R$ 46 mil",
+    "nota_visual": "Fundo preto, números em amarelo gigante fonte Anton, dados extraídos do Painel do CNJ.",
+    "citacaoExibida": "",
+    "slides": []
+  },
+  "telegram": {
+    "message_ids": []
+  },
+  "historico": [
+    {
+      "ts": "2026-12-17T12:51:36.796Z",
+      "acao": "criado"
+    }
+  ],
+  "encomenda": {
+    "pedido": "96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF. Formato: reel",
+    "origem": "github",
+    "pedida_em": "2026-12-17T12:51:36.796Z"
+  },
+  "mensagem_pendente": "🐍 JARARACA · 17/12 · PAUTA (encomenda) · nota 9/10\nID: J261217-52\n🎙️ Reel narrado — A narrativa de contraste entre a regra e a realidade funciona muito bem em vídeo curto. (2ª opção: carrossel)\nJuízes acima do teto constitucional\n📰 96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF. — pedido do Igor\n\n🔎 CHECAGEM (Tavily + Gemini, regras no código)\n✅ 96,7% dos juízes e desembargadores receberam remuneração bruta acima do teto constitucional de R$ 46.366,19 em setembro de 2026, segundo estudo divulgado em 14 de dezembro de 2026 por Movimento Pessoas à Frente, Transparência Brasil e República.org com base em dados do Painel de Remuneração do CNJ. — CONFIRMADO (Poder360, folhape.com.br, ndmais.com.br) [1][5][6]\n✅ Dos 17.805 magistrados com subsídio integral em setembro de 2026, apenas 592 (3,3%) tiveram remuneração bruta igual ou inferior ao limite constitucional. — CONFIRMADO (Poder360, folhape.com.br) [1][5]\n🟡 O estudo avaliou os efeitos de tese aprovada pelo STF em 25 de março de 2026 sobre pagamento de benefícios a juízes e membros do Ministério Público. — FONTE ÚNICA (Poder360) [1]\n✅ A mediana da remuneração líquida subiu em 23 dos 40 tribunais analisados. — CONFIRMADO (Poder360, UOL, Estadão) [1][2][3]\n📍 Status atual: EM VIGOR\n🚫 Não dá para afirmar: Que a regra do STF falhou completamente em todos os aspectos, visto que o estudo também aponta queda na remuneração líquida total paga e suspensão de pagamentos retroativos.\n⚠️ Falta: nada\n🛡️ Ajustes do código: rechecado com 2 matéria(s) a mais (busca por fato); rebaixei \"O estudo avaliou os efeitos de tese aprovada pelo …\" (só 1 veículo independente)\n\n🧭 Linha: minarquista — Foca na limitação do poder estatal e nos privilégios financiados compulsoriamente pela sociedade.\n📚 Princípio: Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos\n   Onde liberais divergem: Liberais divergem sobre o formato ideal de controle de gastos, mas concordam que privilégios estatais violam a justiça.\n   Contra: o governo devolve em serviços → a ação fiscal divide a sociedade entre pagadores de impostos e consumidores de impostos\n   Evitar: defender reforma tributária para simplificar como se tornasse o imposto justo\n\n🪝 Gancho: R$ 46.366,19 é só o piso.\n   Alternativas: Teto de mentira. / A regra que não pega.\n\n🎙️ ROTEIRO (~24s) — vídeo entregue SEM áudio; a voz é gerada a partir da fala\n00-04 | 🗣 R$ 46.366,19 é só o piso. Noventa e seis vírgula sete por cento dos juízes ganham acima do limite. | 📺 96,7% ACIMA | 🎨 Gráfico subindo rapidamente em tela preta com tarja amarela.\n04-09 | 🗣 O teto é de R$ 46.366,19. Mas a folha segue livre, leve e solta. | 📺 R$ 46.366,19 | 🎨 Pilha de dinheiro aparecendo com animação em 3D.\n09-14 | 🗣 Dos dezessete mil oitocentos e cinco magistrados, só quinhentos e noventa e dois respeitam o limite. | 📺 17.805 JUÍZES | 🎨 Barras comparativas mostrando a maioria fora do teto.\n14-20 | 🗣 Quem ganha o teto é o contribuinte que paga a conta. | 📺 QUEM PAGA | 🎨 Personagem genérico de trabalhador com expressão de espanto.\n🧊 REEL 3D (bonecos de blocos):\n1) congresso · juiz comemorar · numero \"96,7%\"\n2) escritorio · contribuinte susto · pilha \"R$ 46.366,19\"\n3) plenario · juiz parado · barras Acima 96,7% × No teto 3,3%\n4) rua · trabalhador negar · sem objeto\n\n✍️ LEGENDA (com citação e CTA):\nTeto salarial é igual aquela promessa de dieta na segunda-feira. 17.805 magistrados foram analisados em setembro de 2026 por Movimento Pessoas à Frente, Transparência Brasil e República.org, segundo o Poder360. Desses, 96,7% receberam acima do limite de R$ 46.366,19. Apenas 592 ficaram no teto. Quando a caneta decide o próprio salário, o limite vira mera sugestão. Chuta: quanto tempo até o teto virar só enfeite de parede?\n\nManda pra quem ganha o teto\n\n📱 STORY: Você sabia que 96,7% dos juízes ganham acima do teto constitucional? — Enquete: Sim, absurdo / Zero surpresa\n🏷️ Rodapé da arte: Fonte: Poder360, folhape.com.br e ndmais.com.br, 17/12/2026\n\n🧐 REVISOR:\n🪝 gancho trocado pela opção mais forte — O gancho 2 traz um valor específico e instiga mais curiosidade que os demais.\n🛡️ TRAVAS: ⚠️ fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor) | há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")\n🔧 Corrigido automaticamente: frase batida: \"quem paga imposto\" (CTA) — troque por um deboche específico deste caso; legenda não termina com pergunta ao leitor (os comentários vêm dela); número por extenso no texto escrito (\"dezessete\"): na tela, nos slides e na legenda use algarismos\n\n🧾 PARECER\n✅ formato: 🎙️ Reel narrado\n⚠️ fatos e números checados com fonte\n✅ sem comparação enganosa\n✅ status atual da medida\n👤 tema e princípio certos para o caso (Gastos públicos)\n✅ linha do dia: minarquista\n✅ sem termo de risco, imputação, intenção ou vida privada\n✅ citação (nenhuma)\n✅ CTA único\n➖ módulo incoerência: não se aplica\n👤 visual dentro da identidade (a arte ainda não foi gerada)\n\n⚖️ VEREDITO DA IA: APROVÁVEL — Atende a todas as diretrizes de tom, formatação e checagem de fatos após correções. (revise os alertas)\nNada foi publicado: material para a sua aprovação.\n\n🔗 MATÉRIAS\n[0] Notícia original — sem link (pauta sob encomenda)\n[1] poder360.com.br — https://www.poder360.com.br/poder-justica/967-dos-juizes-ainda-recebem-acima-do-teto-diz-estudo\n[2] noticias.uol.com.br — https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/14/salarios-de-juizes-sobem-em-tribunais-mesmo-apos-stf-cortar-penduricalhos.ghtm\n[3] estadao.com.br — https://www.estadao.com.br/politica/salarios-de-juizes-aumentaram-em-23-tribunais-apos-stf-limitar-penduricalhos\n[4] noticias.stf.jus.br — https://noticias.stf.jus.br\n[5] folhape.com.br — https://www.folhape.com.br/economia/estudo-aponta-que-23-tribunais-ampliaram-remuneracoes-apos-decisao-do/529684\n[6] ndmais.com.br — https://ndmais.com.br/justica/juizes-desembargadores-acima-teto-stf-estudo",
+  "cartao_pendente": "📝 PAUTA SOB ENCOMENDA — você pediu: \"96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF. Formato: reel\"\n⚠️ assunto parecido com uma pauta entregue nos últimos dias\n\n🐍 PAUTA J261217-52 · 🎙️ Reel narrado · nota 9/10\n\n📌 TEMA: Juízes acima do teto constitucional\n📰 O QUE ACONTECEU: 96,7% dos juízes ganharam acima do teto de R$ 46.366,19 em setembro de 2026, segundo estudo baseado em dados do CNJ.\n💬 O QUE VAMOS DEBATER: Como o teto salarial do funcionalismo público vira opcional na prática?\n🎯 NOSSO LADO: A ação fiscal divide a sociedade entre pagadores de impostos e consumidores de impostos.\n🪝 GANCHO: \"R$ 46.366,19 é só o piso.\"\n\n⚠️ fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)\n⚠️ há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")\n✅ Checado · IA: aprovável"
+}
