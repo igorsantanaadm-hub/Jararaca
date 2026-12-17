@@ -700,3 +700,39 @@ t2('vídeo longo pela API do YouTube (v12.9): metadados dentro dos limites, púb
   assert.deepStrictEqual(bym('J1', false).inline_keyboard[0].map(b => b.callback_data), ['yu|J1', 'de|J1']);
 });
 console.log('✅ testes da v12.9 (YouTube pela API) passaram.');
+
+// v15.1: 👁 Ver prévia — arte/vídeo sem aprovar; o Aprovar reaproveita; ajuste apaga
+t2('prévia (v15.1): botão em toda pauta nova, pedido marcado, sem aprovar nem agendar', () => {
+  assert.deepStrictEqual(lerCallback('pv|J261217-51'), { acao: 'pv', id: 'J261217-51' });
+  assert.ok(require('./diario').botoesPauta('J1').inline_keyboard.flat().some(b => b.callback_data === 'pv|J1'));
+  const agora = new Date('2026-12-17T15:00:00Z');
+  const p = nova({ formato: 'reel_narrado' });
+  const r = aplicarAcao(p, 'pv', '12:00', agora);
+  assert.ok(r.salvar && r.previa && /prévia do vídeo/.test(r.resposta));
+  assert.strictEqual(p.status, 'pendente'); assert.ok(!p.agendado); assert.strictEqual(p.previa_pedida, agora.toISOString());
+  assert.ok(/sendo montada/.test(aplicarAcao(p, 'pv', '12:05', new Date(agora.getTime() + 5 * 60000)).resposta), 'não pede duas vezes');
+  assert.ok(!aplicarAcao(nova({ formato: 'imagem', arte: { previa: true } }), 'pv', '12:00', agora).previa, 'prévia já enviada');
+  assert.ok(/sem efeito/.test(aplicarAcao(nova({ status: 'aprovado', formato: 'imagem' }), 'pv', '12:00', agora).resposta));
+  assert.ok(/não tem prévia/.test(aplicarAcao(nova({ formato: 'reel_trecho' }), 'pv', '12:00', agora).resposta));
+  // aprovar com a prévia pronta avisa que reaproveita; foto/CTA trocados apagam a prévia
+  const comPrevia = nova({ formato: 'imagem', arte: { previa: true, arquivos: [] } });
+  assert.ok(/Usando a prévia/.test(aplicarAcao(comPrevia, 'ap', '12:10', agora, null, []).mensagem));
+  const q = nova({ formato: 'carrossel', arte: { previa: true, arquivos: [] } });
+  const rf = aplicarAcao(q, 'ft', '12:10', agora);
+  assert.ok(!q.arte && !rf.regerar, 'pendente: apaga a prévia e não remonta sozinha');
+});
+t2('prévia (v15.1): render remoto só monta aprovada ou com prévia pedida; aprovação no meio não se perde', () => {
+  const { podeMontar, juntarComOMain } = require('./render-remoto');
+  assert.ok(podeMontar({ status: 'aprovado' }) && podeMontar({ status: 'pendente', previa_pedida: 'x' }));
+  assert.ok(!podeMontar({ status: 'pendente' }) && !podeMontar({ status: 'descartado', previa_pedida: 'x' }));
+  const h0 = [{ ts: '1', acao: 'criado' }, { ts: '2', acao: 'prévia pedida' }];
+  const feita = { id: 'J1', status: 'pendente', versao: 1, previa_pedida: '2', arte: { previa: true, arquivos: [] }, historico: h0.concat([{ ts: '3', acao: 'prévia do vídeo' }]) };
+  // você aprovou enquanto o vídeo era montado: a pauta do main (aprovada) ganha o vídeo e continua aprovada
+  const j = juntarComOMain(feita, { id: 'J1', status: 'aprovado', agendado: 'A', versao: 1, previa_pedida: '2', historico: h0.concat([{ ts: '4', acao: 'aprovado' }]) });
+  assert.strictEqual(j.status, 'aprovado'); assert.strictEqual(j.agendado, 'A'); assert.ok(j.arte && j.arte.previa); assert.ok(!j.previa_pedida);
+  assert.deepStrictEqual(j.historico.map(h => h.ts), ['1', '2', '4', '3'], 'sem repetir o histórico');
+  // você ajustou o texto no meio: o vídeo velho não entra na versão nova
+  const k = juntarComOMain(Object.assign({}, feita, { arte: { previa: true, arquivos: [] } }), { id: 'J1', status: 'pendente', versao: 2, historico: h0.slice() });
+  assert.ok(!k.arte && /versão antiga/.test(k.historico.slice(-1)[0].acao));
+});
+console.log('✅ testes da v15.1 (prévia) passaram.');

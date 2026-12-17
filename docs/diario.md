@@ -478,3 +478,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 ## 2026-12-17 — v15.0: último teste antes do merge
 - Desenrola 3.0 em carrossel (J261217-51): sem deboche do endividado e sem slide de sermão (as duas correções funcionaram). Ficou mais informativo e menos ácido: notícia "boa" para o cidadão rende menos piada.
 - CTA "Manda pra quem paga imposto…" saiu em 3 de 4 testes → "quem paga imposto" entrou em `frases_batidas`.
+
+## 2026-12-17 — v15.1: botão 👁 Ver prévia **[motor]**
+- Toda pauta nova ganha 👁 Ver prévia: monta arte/vídeo sem aprovar nem agendar e manda com os botões de aprovar. O ✅ Aprovar reaproveita a prévia; ajuste de texto/foto/CTA a apaga e, em pauta pendente, não remonta sozinho. Descartar apaga os arquivos.
+- Render remoto aceita pauta pendente com `previa_pedida`; espera e relê o main (até 4×) se o clique ainda não foi salvo; antes de devolver, junta o vídeo à versão mais nova da pauta, para não desfazer uma aprovação ou ajuste feito durante a montagem.
+- Prévia que falha não conta nas 3 tentativas da arte final. Custo estimado: 3 a 4 vídeos a mais por semana no repositório público (minutos ilimitados) e um pouco mais da cota de voz do Gemini (o Kokoro cobre).
+- Só dá para testar depois do merge: os cliques e o render remoto rodam o código do main.

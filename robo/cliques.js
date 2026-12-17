@@ -27,7 +27,8 @@ const config = () => { try { return require('js-yaml').load(fs.readFileSync(path
 const BOTOES = id => ({ inline_keyboard: [[
   { text: '✅ Aprovar', callback_data: 'ap|' + id },
   { text: '✏️ Ajustar', callback_data: 'aj|' + id },
-  { text: '🗑 Descartar', callback_data: 'de|' + id }]] });
+  { text: '🗑 Descartar', callback_data: 'de|' + id }],
+  [{ text: '👁 Ver prévia (não aprova)', callback_data: 'pv|' + id }]] });
 const SUBMENU = id => ({ inline_keyboard: [
   [{ text: '✂️ Mais curto', callback_data: 'mc|' + id }, { text: '🌶️ Mais ácido', callback_data: 'ma|' + id }],
   [{ text: '🔁 Outro formato', callback_data: 'of|' + id }],
@@ -45,7 +46,7 @@ function lerCallback(data) {
   if (d) return { acao: 'dt', id: d[1], slot: d[2] };
   // v12.5: dx = confirma o descarte de pauta aprovada · dv = desiste do descarte
   // v12.7: yu = "✅ Já subi no YouTube" (vídeo longo, que o Buffer não publica)
-  const m = s.match(/^(ap|aj|de|dx|dv|gc|ca|ft|ct|mc|ma|of|ei|pb|ag|ah|a0|a1|a2|a3|st|vg|yu)\|(J\d{6}-\d+)$/);
+  const m = s.match(/^(ap|aj|de|dx|dv|gc|ca|ft|ct|mc|ma|of|ei|pb|ag|ah|a0|a1|a2|a3|st|vg|yu|pv)\|(J\d{6}-\d+)$/);
   return m ? { acao: m[1], id: m[2] } : null;
 }
 // resposta escrita no Telegram: só vale se for resposta à mensagem em que o robô pediu a instrução
@@ -452,6 +453,18 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
   if (fechada(pauta) && !DEPOIS_DE_FECHADA.includes(acao)) return { resposta: 'já ' + pauta.status.replace(/_/g, ' ') + ' — clique sem efeito' };
   if (pauta.status === 'descartado' && (acao === 'ft' || acao === 'ct')) return { resposta: 'pauta descartada — sem arte para mudar' };
 
+  // v15.1: 👁 Ver prévia — monta a arte/vídeo SEM aprovar nem agendar. A prévia fica guardada na pauta: o ✅ Aprovar
+  // reaproveita (não monta de novo) e qualquer ajuste no texto, na foto ou no CTA apaga (a prévia vale só para aquela versão).
+  if (acao === 'pv') {
+    if (pauta.status === 'descartado') return { resposta: 'pauta descartada — sem prévia' };
+    if (pauta.formato === 'reel_trecho' || pauta.formato === 'youtube_longo') return { resposta: 'esse formato não tem prévia automática' };
+    if (pauta.arte) return { resposta: 'a prévia desta versão já foi enviada — role a conversa' };
+    const pedida = Date.parse(pauta.previa_pedida || '');
+    if (Number.isFinite(pedida) && agora.getTime() - pedida < 30 * 60000) return { resposta: 'a prévia já está sendo montada' };
+    pauta.previa_pedida = agora.toISOString();
+    marca('prévia pedida');
+    return { salvar: true, previa: true, resposta: ehVideo(pauta) ? 'montando a prévia do vídeo (5 a 15 min)…' : 'montando a prévia da arte…' };
+  }
   if (acao === 'ap') {
     const comAlertas = (pauta.alertas || []).length > 0;
     pauta.status = comAlertas ? 'aprovado_com_alertas' : 'aprovado';
@@ -473,7 +486,8 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
     return { salvar: true, botoes: 'nenhum', teclado: reservaSozinha(pauta) ? GERENCIAR(pauta.id, pauta.agendado) : null,
       mensagem: '✅ ' + pauta.id + ' aprovada às ' + hora
       + (comAlertas ? ' — COM ALERTAS: releia os ⚠️ antes de ir ao ar.' : '.')
-      + (ehVideo(pauta) ? ' O vídeo chega em alguns minutos (voz + montagem).' : ' A arte chega em seguida.') + reserva };
+      + (pauta.arte && pauta.arte.previa ? ' Usando a prévia que você já viu (não monta de novo).'
+        : ehVideo(pauta) ? ' O vídeo chega em alguns minutos (voz + montagem).' : ' A arte chega em seguida.') + reserva };
   }
   // 🗑 Descartar: pauta pendente sai na hora; aprovada (ainda não publicada) pede confirmação (v12.5)
   if (acao === 'de') {
@@ -484,6 +498,7 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
         + 'Não dá para desfazer pelo Telegram.', teclado: CONFIRMA_DESCARTE(pauta.id) };
     pauta.status = 'descartado';
     marca('descartado');
+    apagarPrevia(pauta);
     return { salvar: true, botoes: 'nenhum', mensagem: '🗑 ' + pauta.id + ' descartada às ' + hora + '. O assunto continua bloqueado pela memória.' };
   }
   if (acao === 'dv') return { botoes: 'nenhum', resposta: 'ok — nada foi descartado' };
@@ -801,10 +816,10 @@ async function reescreverPauta(pauta, atalho, livre) {
       atalho === 'livre' ? '“' + livre + '”' : '', '', '🪝 Gancho: ' + r.k.gancho, '']
       .concat(r.corpo || [], ['', '✍️ LEGENDA:', d.legendaFinal(r.k), '',
         '🛡️ TRAVAS: ' + ((r.alertas || []).length ? '⚠️ ' + r.alertas.join(' | ') : '✅ nenhum alerta'),
-        tinhaArte ? '🖼️ A arte vai ser gerada de novo com o texto novo.' : 'Os fatos e as fontes não mudaram.']).join('\n');
+        tinhaArte ? (aprovada(pauta) ? '🖼️ A arte vai ser gerada de novo com o texto novo.' : '👁 A prévia anterior não vale mais: peça outra se quiser ver.') : 'Os fatos e as fontes não mudaram.']).join('\n');
     await tg('sendMessage', { chat_id: dono, text: texto.slice(0, 3900), link_preview_options: { is_disabled: true },
       reply_markup: aprovada(pauta) ? GERENCIAR(pauta.id, pauta.agendado) : BOTOES(pauta.id) });
-    if (tinhaArte) await arteDaPauta(pauta);   // a arte nova chega com os mesmos botões e o horário mantido
+    if (tinhaArte && aprovada(pauta)) await arteDaPauta(pauta);   // pendente com prévia: só remonta se você pedir de novo · a arte nova chega com os mesmos botões e o horário mantido
     log('reescrita ' + atalho + ' em ' + pauta.id + ' → v' + pauta.versao);
   } catch (e) {
     log('reescrita falhou: ' + e.message);
@@ -814,7 +829,23 @@ async function reescreverPauta(pauta, atalho, livre) {
 
 // v12.5: a arte pronta já diz quando vai ao ar (o horário reservado no Aprovar continua depois de um ajuste)
 const quandoVai = p => p.agendado ? 'vai ao ar ' + diaHoraBR(p.agendado) : 'sem horário marcado: escolha abaixo';
+// v15.1: prévia = arte/vídeo de pauta ainda NÃO aprovada (botão 👁). Vai com os botões de aprovar, nunca com os de publicar.
+const ehPrevia = p => !aprovada(p);
+function apagarPrevia(pauta) {
+  if (!pauta.arte || !pauta.arte.previa) return;
+  try { fs.rmSync(path.join(DIR_PAUTAS, pauta.id + '-arte'), { recursive: true, force: true }); } catch (e) {}
+  delete pauta.arte;
+}
 async function arteDaPauta(pauta) {
+  // aprovada com a prévia pronta: usa a mesma (se o texto tivesse mudado, a prévia já teria sido apagada)
+  if (aprovada(pauta) && pauta.arte && pauta.arte.previa) {
+    delete pauta.arte.previa; delete pauta.previa_pedida;
+    pauta.historico.push({ ts: new Date().toISOString(), acao: 'arte da prévia aproveitada na aprovação' });
+    salvarPauta(pauta);
+    await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), reply_markup: PRONTA(pauta.id, pauta.agendado, undefined, undefined, horasDaPauta(pauta)),
+      link_preview_options: { is_disabled: true }, text: textoPronta(pauta.id, legendaDoPost(pauta), pauta.agendado) });
+    return;
+  }
   if (pauta.formato === 'reel_trecho') {
     await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), text: '🎬 ' + pauta.id + ' é Reel com trecho real: esse você monta com o trecho da TV pública. O roteiro aprovado já está salvo.' });
     return;
@@ -824,14 +855,23 @@ async function arteDaPauta(pauta) {
     const { gerarArte } = require('./arte');
     const { variante, arquivos, foto } = await gerarArte(pauta, RAIZ);
     pauta.arte = { variante, arquivos: arquivos.map(a => path.relative(RAIZ, a)), gerada: new Date().toISOString(), foto: foto || null };
-    delete pauta.falhas_arte;
-    pauta.historico.push({ ts: new Date().toISOString(), acao: 'arte gerada (' + variante + ', ' + arquivos.length + ' imagem(ns))' });
+    const previa = ehPrevia(pauta);
+    if (previa) { pauta.arte.previa = true; delete pauta.previa_pedida; } else delete pauta.falhas_arte;
+    pauta.historico.push({ ts: new Date().toISOString(), acao: (previa ? 'prévia da arte' : 'arte gerada') + ' (' + variante + ', ' + arquivos.length + ' imagem(ns))' });
     salvarPauta(pauta);
+    if (previa) { await previaPronta(pauta, arquivos, variante); return; }
     await tgFotos(pauta.id + ' · arte pronta (' + variante + ') — ' + quandoVai(pauta), arquivos);
     await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), reply_markup: PRONTA(pauta.id, pauta.agendado, undefined, undefined, horasDaPauta(pauta)),
       link_preview_options: { is_disabled: true }, text: textoPronta(pauta.id, legendaDoPost(pauta), pauta.agendado) });
   } catch (e) {
     log('arte falhou: ' + e.message);
+    if (ehPrevia(pauta)) {   // prévia que falhou não conta tentativa (as 3 tentativas são da arte final)
+      delete pauta.previa_pedida;
+      pauta.historico.push({ ts: new Date().toISOString(), acao: 'prévia falhou: ' + e.message });
+      salvarPauta(pauta);
+      await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), text: '⚠️ ' + pauta.id + ': a prévia falhou (' + String(e.message).slice(0, 180) + '). Nada mudou na pauta: dá para pedir 👁 de novo ou aprovar direto.' });
+      return;
+    }
     pauta.falhas_arte = (pauta.falhas_arte || 0) + 1;
     pauta.historico.push({ ts: new Date().toISOString(), acao: 'arte falhou (' + pauta.falhas_arte + '): ' + e.message });
     salvarPauta(pauta);
@@ -862,7 +902,8 @@ async function pedirRender(pauta) {
   pauta.historico.push({ ts: pauta.render_pedido, acao: 'vídeo pedido ao render remoto (' + repo + ')' });
   salvarPauta(pauta);
   await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')),
-    text: '🎬 ' + pauta.id + ': montando o vídeo (voz + telas). Chega aqui em 5 a 15 min, com os botões de publicar.' });
+    text: ehPrevia(pauta) ? '👁 ' + pauta.id + ': montando a PRÉVIA do vídeo (voz + telas). Chega aqui em 5 a 15 min. Não aprova nem agenda nada.'
+      : '🎬 ' + pauta.id + ': montando o vídeo (voz + telas). Chega aqui em 5 a 15 min, com os botões de publicar.' });
   log(pauta.id + ': vídeo pedido ao render remoto');
 }
 
@@ -881,12 +922,13 @@ async function videoDaPauta(pauta) {
   pauta.arte = { variante: 'reel', arquivos: [path.relative(RAIZ, destino)], segundos: Math.round(r.segundos), mb: Math.round(mb * 10) / 10,
     voz: r.voz || '', estilo: r.estilo || 'simples', trilha: r.trilha && r.trilha.arquivo ? r.trilha : null,
     gerada: new Date().toISOString(), foto: r.foto || null };
-  delete pauta.falhas_arte;
-  pauta.historico.push({ ts: new Date().toISOString(), acao: 'vídeo gerado (' + Math.round(r.segundos) + ' s, ' + r.trechos + ' telas, ' + mb.toFixed(1) + ' MB)' });
+  const previa = ehPrevia(pauta);
+  if (previa) { pauta.arte.previa = true; delete pauta.previa_pedida; } else delete pauta.falhas_arte;
+  pauta.historico.push({ ts: new Date().toISOString(), acao: (previa ? 'prévia do vídeo' : 'vídeo gerado') + ' (' + Math.round(r.segundos) + ' s, ' + r.trechos + ' telas, ' + mb.toFixed(1) + ' MB)' });
   salvarPauta(pauta);
   const dono = String(segredo('TELEGRAM_CHAT_ID'));
   // a mensagem diz qual voz entrou (🎙️) — se o Gemini falhou e o Kokoro gravou, o motivo vem junto — e qual trilha (🎵)
-  const legenda = pauta.id + ' · Reel pronto (' + Math.round(r.segundos) + ' s) — ' + quandoVai(pauta)
+  const legenda = (previa ? '👁 PRÉVIA ' + pauta.id + ' · Reel (' + Math.round(r.segundos) + ' s) — NÃO aprovada: nada vai ao ar' : pauta.id + ' · Reel pronto (' + Math.round(r.segundos) + ' s) — ' + quandoVai(pauta))
     + '\n🎙️ ' + (r.voz || '?') + (r.trilha ? ' · 🎵 ' + r.trilha.titulo : '')
     + (r.revisao ? '\n' + require('./reel3').resumoRevisao(r) : '');
   if (mb < 49) {   // o bot do Telegram só envia até 50 MB
@@ -895,8 +937,16 @@ async function videoDaPauta(pauta) {
     form.append('video', new Blob([fs.readFileSync(destino)], { type: 'video/mp4' }), 'reel.mp4');
     await tgForm('sendVideo', form);
   } else await tg('sendMessage', { chat_id: dono, text: legenda + '\n⚠️ o vídeo tem ' + mb.toFixed(0) + ' MB, grande demais para o Telegram mostrar.' });
+  if (previa) { await previaPronta(pauta, null, 'reel'); return; }
   await tg('sendMessage', { chat_id: dono, reply_markup: PRONTA(pauta.id, pauta.agendado, undefined, undefined, horasDaPauta(pauta)), link_preview_options: { is_disabled: true },
     text: textoPronta(pauta.id, legendaDoPost(pauta), pauta.agendado) });
+}
+
+// v15.1: prévia pronta — fotos (arte) ou só o aviso (o vídeo já foi), com os botões de APROVAR (nunca os de publicar)
+async function previaPronta(pauta, arquivos, variante) {
+  if (arquivos) await tgFotos('👁 PRÉVIA ' + pauta.id + ' (' + variante + ') — NÃO aprovada: nada vai ao ar', arquivos);
+  await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), reply_markup: BOTOES(pauta.id),
+    text: '👁 ' + pauta.id + ': essa é a prévia. ✅ Aprovar usa esta mesma ' + (variante === 'reel' ? 'versão do vídeo' : 'arte') + ' e reserva o horário; ✏️ Ajustar apaga a prévia.' });
 }
 
 // manda 1 foto (sendPhoto) ou várias (sendMediaGroup, até 10 por grupo)
@@ -1092,6 +1142,7 @@ async function principal() {
     if (r.publicarStory) await publicarStoryDaPauta(pauta);
     // aprovou → gera e manda a arte (Fase 3)
     if (r.salvar && cb && cb.acao === 'ap') await arteDaPauta(pauta);
+    if (r.previa) await arteDaPauta(pauta);   // v15.1: prévia (pauta ainda pendente)
     // trocou foto/CTA de pauta aprovada: a arte nova sai já nesta rodada, com o mesmo horário (v12.5)
     if (r.regerar) await arteDaPauta(pauta);
     log((cb ? cb.acao + ' ' + cb.id : 'clique inválido') + ' → ' + (r.mensagem ? 'ok' : (r.resposta || 'ok')));

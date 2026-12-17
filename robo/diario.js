@@ -1012,7 +1012,8 @@ const DIR_PAUTAS = path.join(RAIZ, 'pautas');
 const botoesPauta = id => ({ inline_keyboard: [[
   { text: '✅ Aprovar', callback_data: 'ap|' + id },
   { text: '✏️ Ajustar', callback_data: 'aj|' + id },
-  { text: '🗑 Descartar', callback_data: 'de|' + id }]] });
+  { text: '🗑 Descartar', callback_data: 'de|' + id }],
+  [{ text: '👁 Ver prévia (não aprova)', callback_data: 'pv|' + id }]] });   // v15.1
 // próximo número livre do dia: maior "-N" existente + 1 (nomes = arquivos da pasta de pautas)
 // Pautas sob encomenda (/pauta, robo/encomenda.js) usam a faixa a partir de 51 (J261203-51, -52…): elas rodam
 // em paralelo com o diário e os especiais, e com faixas separadas os números nunca colidem.
