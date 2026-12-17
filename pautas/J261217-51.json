@@ -1,0 +1,211 @@
+{
+  "id": "J261217-51",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-17T12:09:04.074Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Câmara aprova o Desenrola 3.0",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Câmara aprova Desenrola 3.0 e compra de até R$ 15 bilhões em dívidas pelo governo.",
+      "link": "sem link (pauta sob encomenda)",
+      "data": 1797509299823,
+      "chave": "camara aprova desenrola 3 0 e compra de ate r 15 bilhoes em dividas pe",
+      "assunto": "Câmara aprova o Desenrola 3.0",
+      "veiculo": "pedido do Igor",
+      "encomenda": true
+    },
+    "tema_manual": "Gastos Públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A Câmara dos Deputados aprovou, na noite de terça-feira (15), a Medida Provisória 1393/26 que cria o programa Desenrola 3.0, incluindo a compra de até R$ 15 bilhões em dívidas pelo governo.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "Câmara",
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "A proposta foi aprovada por 365 votos a 105 e uma abstenção na Câmara dos Deputados.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "O texto aprovado autoriza a União a comprar dívidas de pessoas físicas e de microempreendedores individuais (MEIs) com desconto mínimo de 90%.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "Câmara",
+          "Poder360"
+        ]
+      },
+      {
+        "texto": "O projeto segue agora para análise no Senado.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Gazeta do Povo",
+          "Câmara",
+          "Poder360"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "Medida Provisória nº 1.393, de 2026 (aprovada na Câmara dos Deputados em 15/12/2026)",
+    "consulta_oficial": "Medida Provisória 1393 2026 Desenrola Brasil 3.0",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar a votação e eventuais alterações do projeto no Senado.",
+    "nao_da_para_afirmar": "Que o programa já está em vigor, visto que a proposta ainda precisa passar pelo Senado e sanção presidencial.",
+    "falta": "Texto final aprovado e promulgado no Diário Oficial da União.",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — É a mais direta, traz o nome do programa e engaja com o custo de forma irônica."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "gazetadopovo.com.br",
+      "titulo": "Câmara aprova Desenrola 3.0 e compra de até R$ 15 bilhões em dívidas",
+      "url": "https://www.gazetadopovo.com.br/economia/camara-aprova-desenrola-3-0-compra-ate-15-bilhoes-dividas",
+      "data": "Wed, 16 Dec 2026 15:17:29 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "camara.leg.br",
+      "titulo": "Câmara aprova MP do Desenrola Brasil 3.0 com inclusão de MEIs em renegociação de dívidas",
+      "url": "https://www.camara.leg.br/noticias/1330061-camara-aprova-mp-do-desenrola-brasil-3-0-com-inclusao-de-meis-em-renegociacao-de-dividas",
+      "data": "Wed, 16 Dec 2026 12:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "poder360.com.br",
+      "titulo": "Câmara aprova Desenrola 3.0 com novas regras para compra de dívidas",
+      "url": "https://www.poder360.com.br/poder-congresso/camara-aprova-desenrola-3-0-com-novas-regras-para-compra-de-dividas",
+      "data": "Wed, 16 Dec 2026 00:23:26 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Desenrola 3.0 na Câmara",
+    "cartao_aconteceu": "A Câmara aprovou a Medida Provisória 1393/26, que cria o Desenrola 3.0 e autoriza a compra de até R$ 15 bilhões em dívidas pelo governo.",
+    "cartao_debate": "O governo deve usar recursos públicos para comprar dívidas privadas?",
+    "cartao_lado": "A medida usa recursos obtidos por coerção para financiar o perdão de dívidas, dividindo a sociedade entre quem paga e quem consome impostos.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O uso de recursos públicos para intervenção direta no mercado de crédito viola princípios básicos de governo limitado.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
+    "divergencia": "Alguns liberais aceitam medidas temporárias de alívio em crises, enquanto outros rejeitam qualquer distorção no mercado.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O Desenrola voltou. E a conta também.",
+    "ganchos_alternativos": [
+      "R$ 15 bilhões em dívidas compradas.",
+      "Trêscentos e sessenta e cinco votos e R$ 15 bilhões."
+    ],
+    "legenda": "A Câmara aprovou a Medida Provisória 1393/26 criando o Desenrola 3.0, com autorização para gastar até R$ 15 bilhões na compra de dívidas, segundo a Gazeta do Povo e o Poder360. Foram 365 votos a favor e 105 contra para o texto que agora segue ao Senado. Quando a fatura do governo chega, ela não pede permissão para entrar na sua conta. Qual vai ser o próximo programa a virar despesa oficial?",
+    "cta": "Manda pra quem paga imposto todo dia",
+    "story": "Você acha que a conta dessas dívidas sobra pra quem?",
+    "enquete": [
+      "Sobrou pra mim",
+      "Mais imposto"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post estruturado dentro das diretrizes e fatos checados.",
+    "capa": "numero",
+    "slides": [
+      {
+        "tipo": "numero",
+        "titulo": "R$ 15 bilhões em jogo",
+        "texto": "A Câmara dos Deputados aprovou a Medida Provisória 1393/26 que cria o Desenrola 3.0.",
+        "visual": "Número gigante em destaque sobre fundo preto com detalhes em amarelo.",
+        "destaque": "R$ 15 BI"
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Placar na Câmara",
+        "texto": "A proposta avançou por 365 votos a 105 e uma abstenção, segundo a Gazeta do Povo e o Poder360.",
+        "visual": "Gráfico de barras simples mostrando a votação expressiva."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Compra de débitos",
+        "texto": "O texto autoriza a União a comprar dívidas de pessoas físicas e MEIs com desconto mínimo de 90%.",
+        "visual": "Texto em destaque com tarja amarela."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Próxima parada",
+        "texto": "A medida ainda não vale de vez: o projeto segue agora para análise no Senado.",
+        "visual": "Ilustração minimalista de trâmite legislativo."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "A conta nos bastidores",
+        "texto": "Enquanto o Congresso decide quem entra no programa, o valor sai direto do orçamento.",
+        "visual": "Último slide com frase de impacto e espaço para CTA."
+      },
+      {
+        "titulo": "Manda pra quem paga imposto todo dia",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "manchete": "R$ 15 bilhões para o novo Desenrola",
+    "subtitulo": "Câmara aprova medida que autoriza o governo a comprar dívidas com desconto mínimo de 90%. Para onde vai essa conta?",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": []
+  },
+  "historico": [
+    {
+      "ts": "2026-12-17T12:09:04.074Z",
+      "acao": "criado"
+    }
+  ],
+  "encomenda": {
+    "pedido": "Câmara aprova Desenrola 3.0 e compra de até R$ 15 bilhões em dívidas pelo governo. Formato: carrossel",
+    "origem": "github",
+    "pedida_em": "2026-12-17T12:09:04.074Z"
+  },
+  "mensagem_pendente": "🐍 JARARACA · 17/12 · PAUTA (encomenda) · nota 9/10\nID: J261217-51\n🗂️ Carrossel — O tema envolve muitos números e etapas que precisam ser explicados passo a passo. (2ª opção: reel_narrado)\nCâmara aprova o Desenrola 3.0\n📰 Câmara aprova Desenrola 3.0 e compra de até R$ 15 bilhões em dívidas pelo governo. — pedido do Igor\n\n🔎 CHECAGEM (Tavily + Gemini, regras no código)\n✅ A Câmara dos Deputados aprovou, na noite de terça-feira (15), a Medida Provisória 1393/26 que cria o programa Desenrola 3.0, incluindo a compra de até R$ 15 bilhões em dívidas pelo governo. — CONFIRMADO (Gazeta do Povo, Câmara, Poder360) [1][2][3]\n✅ A proposta foi aprovada por 365 votos a 105 e uma abstenção na Câmara dos Deputados. — CONFIRMADO (Gazeta do Povo, Poder360) [1][3]\n✅ O texto aprovado autoriza a União a comprar dívidas de pessoas físicas e de microempreendedores individuais (MEIs) com desconto mínimo de 90%. — CONFIRMADO (Gazeta do Povo, Câmara, Poder360) [1][2][3]\n✅ O projeto segue agora para análise no Senado. — CONFIRMADO (Gazeta do Povo, Câmara, Poder360) [1][2][3]\n🏛️ Ato: Medida Provisória nº 1.393, de 2026 (aprovada na Câmara dos Deputados em 15/12/2026)\n📍 Status atual: AINDA NÃO VALE — REVISAR NA VÉSPERA: Verificar a votação e eventuais alterações do projeto no Senado.\n🚫 Não dá para afirmar: Que o programa já está em vigor, visto que a proposta ainda precisa passar pelo Senado e sanção presidencial.\n⚠️ Falta: Texto final aprovado e promulgado no Diário Oficial da União.\n\n🧭 Linha: liberal clássico — O uso de recursos públicos para intervenção direta no mercado de crédito viola princípios básicos de governo limitado.\n📚 Princípio: Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos\n   Onde liberais divergem: Alguns liberais aceitam medidas temporárias de alívio em crises, enquanto outros rejeitam qualquer distorção no mercado.\n   Contra: o governo devolve em serviços → a ação fiscal divide a sociedade entre pagadores e consumidores de impostos\n   Evitar: defender reforma tributária para simplificar como se tornasse o imposto justo\n\n🪝 Gancho: O Desenrola voltou. E a conta também.\n   Alternativas: R$ 15 bilhões em dívidas compradas. / Trêscentos e sessenta e cinco votos e R$ 15 bilhões.\n\n🗂️ SLIDES (4:5 · 1080×1350) · 🔢 capa de número: — — \n1) R$ 15 BILHÕES EM JOGO — A Câmara dos Deputados aprovou a Medida Provisória 1393/26 que cria o Desenrola 3.0. [número: R$ 15 BI]\n   🎨 Número gigante em destaque sobre fundo preto com detalhes em amarelo.\n2) PLACAR NA CÂMARA — A proposta avançou por 365 votos a 105 e uma abstenção, segundo a Gazeta do Povo e o Poder360.\n   🎨 Gráfico de barras simples mostrando a votação expressiva.\n3) COMPRA DE DÉBITOS — O texto autoriza a União a comprar dívidas de pessoas físicas e MEIs com desconto mínimo de 90%.\n   🎨 Texto em destaque com tarja amarela.\n4) PRÓXIMA PARADA — A medida ainda não vale de vez: o projeto segue agora para análise no Senado.\n   🎨 Ilustração minimalista de trâmite legislativo.\n5) A CONTA NOS BASTIDORES — Enquanto o Congresso decide quem entra no programa, o valor sai direto do orçamento.\n   🎨 Último slide com frase de impacto e espaço para CTA.\n6) MANDA PRA QUEM PAGA IMPOSTO TODO DIA — @jararacacorp\n   🎨 Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.\n\n✍️ LEGENDA (com citação e CTA):\nA Câmara aprovou a Medida Provisória 1393/26 criando o Desenrola 3.0, com autorização para gastar até R$ 15 bilhões na compra de dívidas, segundo a Gazeta do Povo e o Poder360. Foram 365 votos a favor e 105 contra para o texto que agora segue ao Senado. Quando a fatura do governo chega, ela não pede permissão para entrar na sua conta. Qual vai ser o próximo programa a virar despesa oficial?\n\nManda pra quem paga imposto todo dia\n\n📱 STORY: Você acha que a conta dessas dívidas sobra pra quem? — Enquete: Sobrou pra mim / Mais imposto\n🏷️ Rodapé da arte: Fonte: Gazeta do Povo, Câmara e Poder360, 17/12/2026\n\n🧐 REVISOR:\n🪝 gancho trocado pela opção mais forte — É a mais direta, traz o nome do programa e engaja com o custo de forma irônica.\n🛡️ TRAVAS: ✅ nenhum alerta\n\n🧾 PARECER\n✅ formato: 🗂️ Carrossel\n✅ fatos e números checados com fonte\n✅ sem comparação enganosa\n⚠️ status atual da medida — AINDA NÃO VALE; revisar na véspera\n👤 tema e princípio certos para o caso (Gastos Públicos)\n✅ linha do dia: liberal clássico\n✅ sem termo de risco, imputação, intenção ou vida privada\n✅ citação (nenhuma)\n✅ CTA único\n➖ módulo incoerência: não se aplica\n👤 visual dentro da identidade (a arte ainda não foi gerada)\n\n⚖️ VEREDITO DA IA: APROVÁVEL — Post estruturado dentro das diretrizes e fatos checados.\nNada foi publicado: material para a sua aprovação.\n\n🔗 MATÉRIAS\n[0] Notícia original — sem link (pauta sob encomenda)\n[1] gazetadopovo.com.br — https://www.gazetadopovo.com.br/economia/camara-aprova-desenrola-3-0-compra-ate-15-bilhoes-dividas\n[2] camara.leg.br — https://www.camara.leg.br/noticias/1330061-camara-aprova-mp-do-desenrola-brasil-3-0-com-inclusao-de-meis-em-renegociacao-de-dividas\n[3] poder360.com.br — https://www.poder360.com.br/poder-congresso/camara-aprova-desenrola-3-0-com-novas-regras-para-compra-de-dividas",
+  "cartao_pendente": "📝 PAUTA SOB ENCOMENDA — você pediu: \"Câmara aprova Desenrola 3.0 e compra de até R$ 15 bilhões em dívidas pelo governo. Formato: carrossel\"\n⚠️ assunto parecido com uma pauta entregue nos últimos dias\n\n🐍 PAUTA J261217-51 · 🗂️ Carrossel · nota 9/10\n\n📌 TEMA: Desenrola 3.0 na Câmara\n📰 O QUE ACONTECEU: A Câmara aprovou a Medida Provisória 1393/26, que cria o Desenrola 3.0 e autoriza a compra de até R$ 15 bilhões em dívidas pelo governo.\n💬 O QUE VAMOS DEBATER: O governo deve usar recursos públicos para comprar dívidas privadas?\n🎯 NOSSO LADO: A medida usa recursos obtidos por coerção para financiar o perdão de dívidas, dividindo a sociedade entre quem paga e quem consome impostos.\n🪝 GANCHO: \"O Desenrola voltou. E a conta também.\"\n\n⚠️ Ainda não vale. Antes de publicar: verificar a votação e eventuais alterações do projeto no Senado.\n✅ Checado · IA: aprovável"
+}
