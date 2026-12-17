@@ -1,0 +1,214 @@
+{
+  "id": "J261217-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-17T09:11:01.156Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "PEC do Ajuste Fiscal e pagamento de dívidas",
+    "nota": 9,
+    "noticia": {
+      "titulo": "PEC do Ajuste Fiscal: o direito do governo de não pagar o que deve",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNTDNEU3BIcVhERmhFOHd4Q1Y0SWI5ZWNjaGpkeWFMZ2ZlR3IyTFhBSXJfQjlYSzZwSVZ6c1MzTXBnYnRyX3BBTlBDZ2ZlMXpjQ2hqLUNFQXVZN0lqVE80ZVJZM0dWd0MyS2ljZ3dvZjBMNlJwMjY5NGgwemJsQlNVaTNXYzZmRzZCMG41R0c4ZEpNM0hqeHREYWZRZDdGeThEbXhEMUpmVzdvM0xYUVZ4dmwyQWo?oc=5",
+      "data": 1797498000000,
+      "veiculo": "Gazeta do Povo",
+      "chave": "pec do ajuste fiscal o direito do governo de nao pagar o que deve",
+      "id": 5,
+      "nota": 9,
+      "assunto": "PEC do Ajuste Fiscal e calote"
+    },
+    "tema_manual": "Orçamento e Gasto Público"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Congresso Nacional promulgou na sexta-feira (11) a emenda à Constituição do ajuste fiscal (EC 143), originada da PEC 26/2026.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3,
+          4
+        ],
+        "veiculos": [
+          "Folha",
+          "Senado"
+        ]
+      },
+      {
+        "texto": "A PEC do ajuste fiscal criou mecanismos que permitem ao governo suspender pagamentos de precatórios, negociar descontos com credores e adiar a quitação de dívidas judiciais.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "Folha"
+        ]
+      },
+      {
+        "texto": "O governo estima que os mecanismos de negociação, revisão de conformidade e compensação de dívidas reduzam os desembolsos com precatórios em R$ 15 bilhões em 2027.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "Folha"
+        ]
+      },
+      {
+        "texto": "A Câmara retirou, por 418 votos a 14, um trecho que submetia decisões judiciais já transitadas em julgado à futura câmara de conciliação.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          1
+        ],
+        "veiculos": [
+          "Folha"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Emenda à Constituição nº 143 (EC 143), promulgada em 11 de dezembro de 2026",
+    "consulta_oficial": "Emenda Constitucional 143 2026 ajuste fiscal congresso nacional",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Que a medida represente um direito irrestrito de não pagar dívidas, visto que se trata de mecanismos de controle, revisão de conformidade e suspensão temporária.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": [
+      "rebaixei \"A PEC do ajuste fiscal criou mecanismos que permit…\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "✏️ corrigido [acusação velada] \"Prometeu, não pagou\" → \"Regra nova, dívida adiada\" — Insinua descumprimento ilegal ou má-fé ao usar o termo promessa e calote de forma velada.",
+    "🪝 gancho trocado pela opção mais forte — Usa forte apelo irônico contra o Estado e para o dedo imediatamente."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "www1.folha.uol.com.br",
+      "titulo": "PEC 'fura-fila' em precatórios e permite adiar pagamentos - 14/12/2026 - Economia - Folha",
+      "url": "https://www1.folha.uol.com.br/mercado/2026/12/pec-permite-a-governo-adiar-pagamentos-de-precatorios-e-criticos-falam-em-fura-fila-para-concessionarias.shtml",
+      "data": "Mon, 14 Dec 2026 23:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "jornaldocomercio.com",
+      "titulo": "PEC do ajuste fiscal permite adiar pagamentos de precatórios; críticos falam em 'fura-fila' para concessionárias | Jornal do Comércio",
+      "url": "https://www.jornaldocomercio.com/economia/2026/12/1274074-pec-do-ajuste-fiscal-permite-adiar-pagamentos-de-precatorios-criticos-falam-em-fura-fila-para-concessionarias.html",
+      "data": "Tue, 15 Dec 2026 00:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Promulgada emenda à Constituição do ajuste fiscal — Senado Notícias",
+      "url": "https://www12.senado.leg.br/noticias/audios/2026/12/promulgada-emenda-a-constituicao-do-ajuste-fiscal",
+      "data": "Mon, 14 Dec 2026 11:26:19 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "www12.senado.leg.br",
+      "titulo": "Congresso promulga emenda constitucional do ajuste fiscal - TV Senado",
+      "url": "https://www12.senado.leg.br/tv/programas/noticias-1/2026/12/congresso-promulga-emenda-constitucional-do-ajuste-fiscal",
+      "data": "",
+      "oficial": true
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "PEC do Ajuste Fiscal e calote de precatórios",
+    "cartao_aconteceu": "O Congresso promulgou a EC 143, permitindo ao governo suspender pagamentos e negociar descontos em precatórios, reduzindo desembolsos em R$ 15 bilhões em 2027.",
+    "cartao_debate": "Quem decide se a dívida judicial pode ser adiada: quem tomou o empréstimo ou quem tem o direito de receber?",
+    "cartao_lado": "O Estado cria as regras do jogo e, quando o dinheiro acaba, simplesmente suspende o pagamento das próprias contas.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O respeito aos contratos e à propriedade é a base de qualquer ordem jurídica sólida, violada quando o Estado suspende o pagamento das próprias dívidas.",
+    "principio": "Tributação e gasto público: a ação fiscal divide a sociedade entre pagadores e consumidores de impostos, impondo perdas aos credores do Estado.",
+    "divergencia": "Liberais divergem sobre o uso de ajustes fiscais constitucionais versus o corte direto de gastos na raiz.",
+    "contra": "O governo devolve em serviços e precisa de flexibilidade orçamentária para manter o Estado funcionando.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, garantindo privilégios à máquina pública à custa de quem tem direito legítimo.",
+    "evitar": "Defender que o problema é apenas de gestão técnica do orçamento ou negociar prazos sem questionar o calote.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Dívida de quem? Para o Estado, vale calote.",
+    "ganchos_alternativos": [
+      "O direito do governo de não pagar o que deve.",
+      "Prometeu pagar, suspendeu e adiou."
+    ],
+    "legenda": "O Congresso promulgou a Emenda à Constituição 143, criando mecanismos para o governo suspender pagamentos de precatórios e adiar dívidas judiciais. Segundo a Folha, a estimativa oficial é de uma redução de desembolsos em R$ 15 bilhões em 2027. É a arte de mudar as regras do jogo quando a fatura chega. Você conhece alguém que pode suspender a própria dívida no banco e continuar gastando?",
+    "cta": "Manda pra quem tem dinheiro preso na justiça",
+    "story": "Se você der calote numa dívida, o nome vai para o SPC. E quando é o Estado que suspende o pagamento?",
+    "enquete": [
+      "Absurdo total",
+      "Normalidade fiscal"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post estruturado dentro dos fatos confirmados, tom correto e sem jargões.",
+    "capa": "documento",
+    "slides": [
+      {
+        "tipo": "fato",
+        "titulo": "A lei do calote oficial",
+        "texto": "O Congresso promulgou a Emenda à Constituição 143, abrindo caminho para o governo adiar o pagamento de dívidas judiciais.",
+        "visual": "Fundo escuro com selo de documento oficial em destaque."
+      },
+      {
+        "tipo": "numero",
+        "titulo": "Economia para quem?",
+        "texto": "A projeção oficial é de uma redução de desembolsos em R$ 15 bilhões em 2027 à custa de quem tem precatórios para receber.",
+        "visual": "Número em destaque gigante em amarelo.",
+        "destaque": "R$ 15 bilhões"
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Regras flexíveis só para o topo",
+        "texto": "O texto permite suspender pagamentos e negociar descontos em precatórios. Tente fazer o mesmo com o seu IPTU ou financiamento.",
+        "visual": "Comparação visual de um cidadão comum com uma repartição pública."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Quando a caneta dita a regra",
+        "texto": "Se a dívida aperta, o Estado simplesmente altera a Constituição para legalizar o adiamento. O contrato vale menos que a conveniência política.",
+        "visual": "Ícone de um documento sendo carimbado."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Regra nova, dívida adiada",
+        "texto": "A conta do gasto público sempre sobra para quem produz e confia nas garantias institucionais.",
+        "visual": "Texto centralizado com tarja amarga."
+      },
+      {
+        "titulo": "Manda pra quem tem dinheiro preso na justiça",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "capa_numero": "R$ 15 bilhões",
+    "capa_numero_apoio": "redução de desembolsos em 2027",
+    "capa_doc_orgao": "Congresso Nacional",
+    "capa_doc_titulo": "EC 143",
+    "capa_doc_trecho": "Permite suspender pagamentos de precatórios e adiar dívidas judiciais.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      929,
+      930,
+      931
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-17T09:11:01.156Z",
+      "acao": "criado"
+    }
+  ]
+}

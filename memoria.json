@@ -27,6 +27,18 @@
     {
       "t": "Câmara aprova Desenrola 3.0 e bilhões em dívidas (Câmara aprova Desenrola 3.0 e compra de até R$ 15 bilhões em dívidas pelo governo) Câmara aprova Desenrola 3.0 e dívidas",
       "ts": 1797442013300
+    },
+    {
+      "t": "Fim da alíquota zero para água mineral (Governo retira alíquota zero de tributos da água mineral.) Fim da alíquota zero para água mineral",
+      "ts": 1797498559339
+    },
+    {
+      "t": "Câmara aprova Desenrola 3.0 (Câmara aprova o programa Desenrola 3.0 prevendo a compra de até R$ 15 bilhões em dívidas pelo governo.) Câmara aprova Desenrola 3.0",
+      "ts": 1797498559339
+    },
+    {
+      "t": "PEC do Ajuste Fiscal e pagamento de dívidas (PEC do Ajuste Fiscal: o direito do governo de não pagar o que deve) PEC do Ajuste Fiscal e calote",
+      "ts": 1797498654051
     }
   ],
   "_barradas": {},
@@ -38,14 +50,18 @@
     "2026-12-15-manha": "2026-12-15T09:09:20.507Z",
     "2026-12-15-tarde": "2026-12-15T17:07:46.775Z",
     "2026-12-16-manha": "2026-12-16T09:09:02.172Z",
-    "2026-12-16-tarde": "2026-12-16T17:08:11.402Z"
+    "2026-12-16-tarde": "2026-12-16T17:08:11.402Z",
+    "2026-12-17-manha": "2026-12-17T09:09:19.322Z"
   },
-  "_worker": "2026-12-16T17:08:11.403Z",
+  "_worker": "2026-12-17T09:09:19.322Z",
   "pochmann defende criacao de big tech publica brasileira no governo lul": 1797181855013,
   "agua mineral perde aliquota zero de tributos": 1797239333297,
   "congresso tera semana de esforco para aprovar orcamento de 2027": 1797240055630,
   "96 7 dos juizes ganham acima do teto de r 46 mil mesmo apos regra do s": 1797325848057,
   "c 226 mara aprova imposto de 5 sobre receitas de big techs di 225 rio ": 1797412142187,
   "orcamento 2027 governo propoe reduzir verbas de pe de meia farmacia po": 1797412271683,
-  "camara aprova desenrola 3 0 e compra de ate r 15 bilhoes em dividas pe": 1797442013300
+  "camara aprova desenrola 3 0 e compra de ate r 15 bilhoes em dividas pe": 1797442013300,
+  "governo retira aliquota zero de tributos da agua mineral": 1797498559339,
+  "camara aprova o programa desenrola 3 0 prevendo a compra de ate r 15 b": 1797498559339,
+  "pec do ajuste fiscal o direito do governo de nao pagar o que deve": 1797498654051
 }
