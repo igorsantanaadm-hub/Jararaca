@@ -306,11 +306,21 @@
     {
       "ts": "2026-12-17T12:51:41.435Z",
       "acao": "enviada ao Telegram (pauta sob encomenda)"
+    },
+    {
+      "ts": "2026-12-17T12:54:22.804Z",
+      "acao": "prévia pedida"
+    },
+    {
+      "ts": "2026-12-17T12:54:23.900Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
     }
   ],
   "encomenda": {
     "pedido": "96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF. Formato: reel",
     "origem": "github",
     "pedida_em": "2026-12-17T12:51:36.796Z"
-  }
+  },
+  "previa_pedida": "2026-12-17T12:54:22.803Z",
+  "render_pedido": "2026-12-17T12:54:23.900Z"
 }
