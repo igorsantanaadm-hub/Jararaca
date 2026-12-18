@@ -77,6 +77,14 @@ valor entra vazio e mesmo assim aparece "Success" — confira os asteriscos); co
 comando manda o segredo para a Cloudflare como nome do Worker; e um token de outro bot liga o webhook no bot
 errado (por isso a linha "Bot:").
 
+## Trocou o nome da conta na Cloudflare
+
+O nome da conta faz parte do endereço (`jararaca.NOME.workers.dev`). Trocou o nome → o endereço antigo some, o
+Telegram e o robô ficam falando com o nada (aconteceu em 17/12/2026: `Worker /fila falhou: fetch failed`).
+1. Ponha o endereço novo em `cloudflare/endereco.txt` (ele vale mais que o segredo `JARARACA_WORKER_URL`).
+2. Actions → *Religar o Telegram (Cloudflare)* → *Run workflow*. Tem de sair **✅ webhook ligado**.
+3. Confira as páginas do app do YouTube no Google (início e privacidade moram no Worker).
+
 ## Desligar (voltar ao jeito antigo)
 
 1. Abra `https://jararaca.SEU-NOME.workers.dev/desinstalar?chave=ROBO_SECRET`

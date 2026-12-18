@@ -398,6 +398,19 @@ t2('Worker: webhook tem de apontar para ele; sem Worker, webhook é intruso', ()
   assert.ok(/webhook ativo/.test(d({ url: w + '/telegram' }, '')));
 });
 
+t2('Worker: endereço vem do cloudflare/endereco.txt antes do segredo', () => {
+  const { enderecoWorker: e } = require('./cliques');
+  const os = require('os'), fs = require('fs'), path = require('path');
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'end-'));
+  assert.strictEqual(e(d, { JARARACA_WORKER_URL: 'https://velho.workers.dev/' }), 'https://velho.workers.dev');
+  fs.mkdirSync(path.join(d, 'cloudflare'));
+  fs.writeFileSync(path.join(d, 'cloudflare', 'endereco.txt'), ' https://novo.workers.dev/\n');
+  assert.strictEqual(e(d, { JARARACA_WORKER_URL: 'https://velho.workers.dev' }), 'https://novo.workers.dev');
+  assert.strictEqual(e(path.join(d, 'nada'), {}), '');
+  // o arquivo do repositório aponta para um *.workers.dev
+  assert.ok(/^https:\/\/jararaca\.[a-z0-9-]+\.workers\.dev$/.test(e()));
+});
+
 t2('publicado: a pauta congela, só o Voltar responde', () => {
   const { aplicarAcao: aa } = require('./cliques');
   const p = nova({ status: 'publicado', arte: { arquivos: ['a.png'] } });

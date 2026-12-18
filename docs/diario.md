@@ -484,3 +484,13 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Render remoto aceita pauta pendente com `previa_pedida`; espera e relê o main (até 4×) se o clique ainda não foi salvo; antes de devolver, junta o vídeo à versão mais nova da pauta, para não desfazer uma aprovação ou ajuste feito durante a montagem.
 - Prévia que falha não conta nas 3 tentativas da arte final. Custo estimado: 3 a 4 vídeos a mais por semana no repositório público (minutos ilimitados) e um pouco mais da cota de voz do Gemini (o Kokoro cobre).
 - Só dá para testar depois do merge: os cliques e o render remoto rodam o código do main.
+
+## 2026-12-18 — clique de aprovar não chegou: Worker fora do ar pelo endereço **[motor]**
+- Desde 12h53 de 17/12 nenhum clique virou `repository_dispatch`; as rodadas de segurança (19h17 e uma manual às 21h15) quebraram com `Worker /fila falhou: fetch failed`.
+- O endereço `jararaca.igorsantana-adm.workers.dev` não responde de fora (nem do GitHub nem daqui: sem conexão), mas o cron do Worker segue vivo (disparou o especial às 20h07). Sinal de que o endereço workers.dev foi desligado ou mudou de nome na Cloudflare.
+- Conserto é do dono no painel da Cloudflare; se o endereço mudar, atualizar o segredo `JARARACA_WORKER_URL` e reabrir `/instalar?chave=…`. Cliques parados voltam quando o Worker responder (o Telegram reenvia por até 24 h).
+
+## 2026-12-18 — Worker no endereço novo (jararaca.fafito.workers.dev) **[motor]**
+- Causa confirmada: o nome da conta da Cloudflare mudou (mesmo caso dos outros 4 robôs em 17/12); o Worker agora responde em `jararaca.fafito.workers.dev`.
+- O endereço passou para `cloudflare/endereco.txt` (vale mais que o segredo `JARARACA_WORKER_URL`, que ficou com o antigo); `gravar-token.ps1` também lê de lá. Teste novo em `teste-cliques.js`.
+- Botão novo *Religar o Telegram (Cloudflare)* (`recepcao.yml`): chama o `/instalar` com o `JARARACA_WORKER_SECRET`, sem apagar cliques pendentes. Passo a passo em `cloudflare/LEIAME.md`.

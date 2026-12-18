@@ -14,7 +14,8 @@ if ($LASTEXITCODE -ne 0) { Write-Host 'Nao consegui gravar. Mostre esta janela a
 $chave = 'C:\Users\Igor Santana\Documents\jararaca-ROBO_SECRET.txt'
 if (Test-Path $chave) {
   Write-Host 'Religando o webhook (vai abrir o navegador)...' -ForegroundColor Cyan
-  Start-Process ('https://jararaca.igorsantana-adm.workers.dev/instalar?chave=' + (Get-Content $chave -Raw).Trim())
+  $url = (Get-Content (Join-Path $PSScriptRoot 'endereco.txt') -Raw).Trim().TrimEnd('/')   # endereço atual do Worker
+  Start-Process ($url + '/instalar?chave=' + (Get-Content $chave -Raw).Trim())
 } else {
   Write-Host ('Token gravado, mas nao achei ' + $chave + ' para religar o webhook.') -ForegroundColor Yellow
 }

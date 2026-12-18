@@ -1,0 +1,27 @@
+name: Religar o Telegram (Cloudflare)
+
+# 18/12/2026: a troca do nome da conta na Cloudflare muda o endereço *.workers.dev do Worker. Depois de pôr o
+# endereço novo em cloudflare/endereco.txt, este botão religa o webhook do Telegram nele (/instalar). Os cliques
+# que estavam esperando no Telegram não se perdem (drop_pending_updates: false) e chegam em seguida.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  religar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Religar o webhook no endereço de cloudflare/endereco.txt
+        env:
+          CHAVE: ${{ secrets.JARARACA_WORKER_SECRET }}   # é a ROBO_SECRET do Worker
+        run: |
+          URL=$(tr -d '[:space:]' < cloudflare/endereco.txt); URL=${URL%/}
+          echo "Worker: $URL"
+          [ -n "$CHAVE" ] || { echo "::error::falta o segredo JARARACA_WORKER_SECRET"; exit 1; }
+          R=$(curl -sS --max-time 30 -G "$URL/instalar" --data-urlencode "chave=$CHAVE")
+          echo "$R"
+          echo "$R" | grep -q "webhook ligado" || { echo "::error::o webhook não foi ligado (veja a resposta acima)"; exit 1; }

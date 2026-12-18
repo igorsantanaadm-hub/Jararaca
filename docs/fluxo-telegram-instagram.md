@@ -97,7 +97,7 @@ estendido. Ele não expira e publica nas duas redes. O Instagram só aceita **JP
 | Worker | `ROBO_SECRET` | senha que o robô usa para ler a fila e a agenda |
 | Worker | `WEBHOOK_SECRET` | o Telegram prova que é ele |
 | GitHub Secrets | `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`, `GEMINI_API_KEY`, `IG_TOKEN`, `IG_USER_ID`, `FB_TOKEN`, `FB_PAGE_ID`, `JARARACA_PAT`, `PEXELS_API_KEY`, `PIXABAY_API_KEY` | robô |
-| GitHub Secrets | `JARARACA_WORKER_URL`, `JARARACA_WORKER_SECRET` (= `ROBO_SECRET`) | robô fala com o Worker |
+| GitHub Secrets + `cloudflare/endereco.txt` | `JARARACA_WORKER_SECRET` (= `ROBO_SECRET`); endereço no arquivo (vale mais que `JARARACA_WORKER_URL`) | robô fala com o Worker |
 
 O webhook é ligado uma vez abrindo `https://SEU-WORKER.workers.dev/instalar?chave=ROBO_SECRET`. A página mostra
 "Bot: @nome" (confira se é o bot certo) e "✅ webhook ligado". Guia passo a passo em `cloudflare/LEIAME.md`.

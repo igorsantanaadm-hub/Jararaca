@@ -982,7 +982,14 @@ async function tgForm(metodo, form) {
 // ------------------------------------------------------------------ Worker na Cloudflare (v6.0)
 // Com JARARACA_WORKER_URL definido, o Telegram entrega os cliques ao Worker (webhook), que guarda
 // numa fila e chama este robô na hora. Sem ele, o robô volta ao jeito antigo (getUpdates de hora em hora).
-const WORKER = String(process.env.JARARACA_WORKER_URL || '').replace(/\/+$/, '');
+// 18/12/2026: o endereço mora em cloudflare/endereco.txt (vale mais que o segredo). A troca do nome da conta
+// na Cloudflare muda o *.workers.dev; o segredo antigo ficou apontando para um endereço que deixou de existir.
+function enderecoWorker(raiz = RAIZ, env = process.env) {
+  let arq = '';
+  try { arq = fs.readFileSync(path.join(raiz, 'cloudflare', 'endereco.txt'), 'utf8'); } catch (e) {}
+  return String(arq.trim() || env.JARARACA_WORKER_URL || '').trim().replace(/\/+$/, '');
+}
+const WORKER = enderecoWorker();
 async function worker(caminho, corpo) {
   for (let t = 1; t <= 3; t++) {
     try {
@@ -1308,5 +1315,5 @@ async function aplicarHorarioEscrito(hor, dono) {
 if (require.main === module) {
   (process.argv.includes('--confirmar') ? confirmar() : principal()).catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { publicarLongo, textoYoutubeManual, BOTOES_YOUTUBE_MANUAL, arteDaPauta, lerPauta, salvarPauta, PRONTA, AGENDA, GERENCIAR, CONFIRMA_DESCARTE, lerCallback, lerComando, mensagensAgenda, textoAjuda,
+module.exports = { enderecoWorker, publicarLongo, textoYoutubeManual, BOTOES_YOUTUBE_MANUAL, arteDaPauta, lerPauta, salvarPauta, PRONTA, AGENDA, GERENCIAR, CONFIRMA_DESCARTE, lerCallback, lerComando, mensagensAgenda, textoAjuda,
   avisoPublicacao, proximaVaga, vagaGuardadaDoEspecial, limiteDaNoticia, conflito, horasDaPauta, agendar, horariosProximos, textoAgenda, isoDoSlot, codigoSlot, lerInstrucaoEscrita, lerHorarioEscrito, lerComandoPauta, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };
