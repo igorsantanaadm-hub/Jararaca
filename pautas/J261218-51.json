@@ -1,6 +1,6 @@
 {
   "id": "J261218-51",
-  "status": "pendente",
+  "status": "aprovado",
   "versao": 1,
   "criado": "2026-12-18T12:26:57.415Z",
   "formato": "carrossel",
@@ -221,11 +221,37 @@
     {
       "ts": "2026-12-18T12:27:02.030Z",
       "acao": "enviada ao Telegram (pauta sob encomenda)"
+    },
+    {
+      "ts": "2026-12-18T12:27:58.617Z",
+      "acao": "aprovado"
+    },
+    {
+      "ts": "2026-12-18T12:27:58.647Z",
+      "acao": "agendado para 2026-12-18T15:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-18T12:29:30.301Z",
+      "acao": "arte gerada (carrossel, 5 imagem(ns))"
     }
   ],
   "encomenda": {
     "pedido": "https://www.infomoney.com.br/business/global/agricultura-de-cuba-entra-em-colapso-enquanto-as-sancoes-dos-eua-sufocam-as-fazendas/",
     "origem": "github",
     "pedida_em": "2026-12-18T12:26:57.415Z"
+  },
+  "agendado": "2026-12-18T15:00:00.000Z",
+  "com_principio": false,
+  "arte": {
+    "variante": "carrossel",
+    "arquivos": [
+      "pautas/J261218-51-arte/01-capa.png",
+      "pautas/J261218-51-arte/02-numero.png",
+      "pautas/J261218-51-arte/03-fato.png",
+      "pautas/J261218-51-arte/04-fato.png",
+      "pautas/J261218-51-arte/05-fato.png"
+    ],
+    "gerada": "2026-12-18T12:29:30.301Z",
+    "foto": null
   }
 }
