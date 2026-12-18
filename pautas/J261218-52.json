@@ -1,0 +1,223 @@
+{
+  "id": "J261218-52",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-18T12:58:25.907Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Em Cuba, a colheita voltou à idade da foice.",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Em Cuba, a colheita voltou à idade da foice.",
+      "link": "roteiro do Igor",
+      "data": 1797598691334,
+      "chave": "em cuba a colheita voltou a idade da foice",
+      "assunto": "Em Cuba, a colheita voltou à idade da foice.",
+      "veiculo": "roteiro do Igor",
+      "encomenda": true,
+      "roteiro": true
+    },
+    "tema_manual": ""
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Em Cuba, a colheita voltou à idade da foice. Sem diesel e sem energia, agricultores do leste trocaram a colheitadeira pela foice de ferro, segundo o UOL e o InfoMoney. No centro do país, as entregas de leite caíram mais de 95%. No oeste, mais de 95% das mangas apodreceram: as fábricas estão sem energia. E a produção de alimentos deve cair 40% este ano. Manda pra quem acha Cuba um exemplo.",
+        "status": "ROTEIRO DO IGOR",
+        "fontes": [],
+        "veiculos": []
+      }
+    ],
+    "status_atual": "EM VIGOR"
+  },
+  "alertas": [
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)",
+    "atribui fato a veículo que não está na checagem: UOL, InfoMoney (cite só veículos da lista dos fatos)"
+  ],
+  "revisao": [],
+  "materias": [],
+  "conteudo": {
+    "cartao_tema": "Crise agrícola e energética em Cuba",
+    "cartao_aconteceu": "A falta de diesel e energia em Cuba levou agricultores a usarem foices na colheita. Segundo o UOL e o InfoMoney, a entrega de leite caiu mais de 95% no centro, mais de 95% das mangas apodreceram no oeste e a produção de alimentos deve cair 40% este ano.",
+    "cartao_debate": "O planejamento central é capaz de garantir a produção de alimentos?",
+    "cartao_lado": "A estatização e o controle absoluto da economia destroem a capacidade produtiva e geram escassez extrema.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Ilustra o colapso econômico gerado pela ausência de direitos de propriedade e pelo controle estatal absoluto.",
+    "principio": "A regulação e o controle estatal substituem a escolha e a eficiência do mercado pela escassez e pela paralisação produtiva.",
+    "divergencia": "Liberais divergem apenas sobre a velocidade do colapso inevitável sob planejamento central.",
+    "contra": "Dizem que o embargo externo é o único responsável pela crise de produção.",
+    "rebatida": "Nenhuma lei de comércio exterior obriga um governo a destruir os incentivos internos à produção.",
+    "evitar": "Culpar apenas o clima ou fatores externos sem apontar o modelo econômico.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Em Cuba, a colheita voltou à idade da foice.",
+    "ganchos_alternativos": [],
+    "legenda": "Em Cuba, a colheita voltou à idade da foice. Segundo o UOL e o InfoMoney, sem diesel e sem energia, agricultores trocaram as máquinas por ferramentas manuais, enquanto mais de 95% do leite e das mangas se perderam. Que planejamento eficiente. Chuta: quanto tempo até o racionamento virar piada de mau gosto?",
+    "cta": "Manda pra quem acha Cuba um exemplo",
+    "story": "Você acha que o planejamento central consegue abastecer o mercado?",
+    "enquete": [
+      "Sim, claro",
+      "Gera só escassez"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Roteiro fornecido pelo usuário e validado segundo as instruções.",
+    "roteiro": [
+      {
+        "tela": "FIM DA MÁQUINA",
+        "visual": "Texto gigante amarelo surge na tela com fundo preto e textura.",
+        "busca": "farm fields harvest",
+        "tempo": "0:00",
+        "fala": "Em Cuba, a colheita voltou à idade da foice.",
+        "destaques": [
+          "CUBA"
+        ],
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "trabalhador",
+              "acao": "susto",
+              "lado": "centro"
+            }
+          ]
+        }
+      },
+      {
+        "tela": "SEM DIESEL",
+        "visual": "Imagens de arquivo simuladas de lavoura com ferramentas manuais.",
+        "busca": "manual farming sickle",
+        "tempo": "0:04",
+        "fala": "Sem diesel e sem energia, agricultores do leste trocaram a colheitadeira pela foice de ferro, segundo o UOL e o InfoMoney.",
+        "destaques": [
+          "SEM DIESEL"
+        ],
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "trabalhador",
+              "acao": "parado",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "NOTICIA"
+          }
+        }
+      },
+      {
+        "tela": "QUEDA DE 95%",
+        "visual": "Gráfico de barras despencando na tela.",
+        "busca": "empty milk bottles",
+        "tempo": "0:12",
+        "fala": "No centro do país, as entregas de leite caíram mais de 95%.",
+        "destaques": [
+          "CENTRO"
+        ],
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "comerciante",
+              "acao": "negar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "95%"
+          }
+        }
+      },
+      {
+        "tela": "TUDO APODRECENDO",
+        "visual": "Frutas acumuladas e estrago no campo.",
+        "busca": "rotting fruit farm",
+        "tempo": "0:17",
+        "fala": "No oeste, mais de 95% das mangas apodreceram: as fábricas estão sem energia.",
+        "destaques": [
+          "OESTE"
+        ],
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "comerciante",
+              "acao": "susto",
+              "lado": "esq"
+            }
+          ]
+        }
+      },
+      {
+        "tela": "QUEDA DE 40%",
+        "visual": "Placa amarela com o número da queda em destaque.",
+        "busca": "empty warehouse shelves",
+        "tempo": "0:22",
+        "fala": "E a produção de alimentos deve cair 40% este ano.",
+        "destaques": [
+          "PRODUÇÃO"
+        ],
+        "cena3d": {
+          "cenario": "plenario",
+          "personagens": [
+            {
+              "cargo": "ministro",
+              "acao": "parado",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "40%"
+          }
+        }
+      },
+      {
+        "tela": "MANDA PRO AMIGO",
+        "visual": "Faixa amarela com o CTA no rodapé.",
+        "busca": "smartphone message app",
+        "tempo": "0:26",
+        "fala": "Manda pra quem acha Cuba um exemplo.",
+        "destaques": [
+          "MANDA"
+        ],
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "trabalhador",
+              "acao": "apontar",
+              "lado": "dir"
+            }
+          ]
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "A colheita voltou à foice",
+    "nota_visual": "Fundo preto com tarjas amarelas e contraste em números grandes.",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": []
+  },
+  "historico": [
+    {
+      "ts": "2026-12-18T12:58:25.907Z",
+      "acao": "criado"
+    }
+  ],
+  "encomenda": {
+    "pedido": "roteiro reel: Em Cuba, a colheita voltou à idade da foice.\n\nSem diesel e sem energia, agricultores do leste trocaram a colheitadeira pela foice de ferro, segundo o UOL e o InfoMoney.\n\nNo centro do país, as entregas de leite caíram mais de 95%.\n\nNo oeste, mais de 95% das mangas apodreceram: as fábricas estão sem energia.\n\nE a produção de alimentos deve cair 40% este ano.\n\nManda pra quem acha Cuba um exemplo.",
+    "origem": "github",
+    "pedida_em": "2026-12-18T12:58:25.907Z",
+    "roteiro": true
+  },
+  "mensagem_pendente": "✍️ ROTEIRO SEU — sem pesquisa e sem checagem (você pediu). O texto saiu exatamente como você escreveu.\n\n🎙️ ROTEIRO (~29s) — vídeo entregue SEM áudio; a voz é gerada a partir da fala\n0:00 | 🗣 Em Cuba, a colheita voltou à idade da foice. | 📺 FIM DA MÁQUINA | 🎨 Texto gigante amarelo surge na tela com fundo preto e textura.\n0:04 | 🗣 Sem diesel e sem energia, agricultores do leste trocaram a colheitadeira pela foice de ferro, segundo o UOL e o InfoMoney. | 📺 SEM DIESEL | 🎨 Imagens de arquivo simuladas de lavoura com ferramentas manuais.\n0:12 | 🗣 No centro do país, as entregas de leite caíram mais de 95%. | 📺 QUEDA DE 95% | 🎨 Gráfico de barras despencando na tela.\n0:17 | 🗣 No oeste, mais de 95% das mangas apodreceram: as fábricas estão sem energia. | 📺 TUDO APODRECENDO | 🎨 Frutas acumuladas e estrago no campo.\n0:22 | 🗣 E a produção de alimentos deve cair 40% este ano. | 📺 QUEDA DE 40% | 🎨 Placa amarela com o número da queda em destaque.\n0:26 | 🗣 Manda pra quem acha Cuba um exemplo. | 📺 MANDA PRO AMIGO | 🎨 Faixa amarela com o CTA no rodapé.\n🧊 REEL 3D (bonecos de blocos):\n1) rua · trabalhador susto · sem objeto\n2) escritorio · trabalhador parado · documento \"NOTICIA\" carimbo \"\"\n3) escritorio · comerciante negar · numero \"95%\"\n4) rua · comerciante susto · sem objeto\n5) plenario · ministro parado · numero \"40%\"\n6) rua · trabalhador apontar · sem objeto\n\n✍️ LEGENDA (escrita pela IA a partir do roteiro):\nEm Cuba, a colheita voltou à idade da foice. Segundo o UOL e o InfoMoney, sem diesel e sem energia, agricultores trocaram as máquinas por ferramentas manuais, enquanto mais de 95% do leite e das mangas se perderam. Que planejamento eficiente. Chuta: quanto tempo até o racionamento virar piada de mau gosto?\n\nManda pra quem acha Cuba um exemplo\n\n📱 STORY: Você acha que o planejamento central consegue abastecer o mercado? — Enquete: Sim, claro / Gera só escassez\n\n🛡️ TRAVAS: ⚠️ fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor) | atribui fato a veículo que não está na checagem: UOL, InfoMoney (cite só veículos da lista dos fatos)\nNada foi publicado: material para a sua aprovação.",
+  "cartao_pendente": "✍️ ROTEIRO SEU\n\n🐍 PAUTA J261218-52 · 🎙️ Reel narrado\n\n📌 TEMA: Crise agrícola e energética em Cuba\n📰 O QUE ACONTECEU: A falta de diesel e energia em Cuba levou agricultores a usarem foices na colheita. Segundo o UOL e o InfoMoney, a entrega de leite caiu mais de 95% no centro, mais de 95% das mangas apodreceram no oeste e a produção de alimentos deve cair 40% este ano.\n💬 O QUE VAMOS DEBATER: O planejamento central é capaz de garantir a produção de alimentos?\n🎯 NOSSO LADO: A estatização e o controle absoluto da economia destroem a capacidade produtiva e geram escassez extrema.\n🪝 GANCHO: \"Em Cuba, a colheita voltou à idade da foice.\"\n\n⚠️ fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)\n⚠️ atribui fato a veículo que não está na checagem: UOL, InfoMoney (cite só veículos da lista dos fatos)\n✍️ Roteiro seu, sem checagem · IA: aprovável"
+}
