@@ -386,6 +386,12 @@ t('reel 3D (v14.0): cena fora do kit vira padrão; número fora dos fatos tira o
   assert.ok(!/<\/script><b>/.test(r3.montarHtml({ cenas: [{ titulo: '</script><b>' }], fala: [], duracao: 5 })), 'texto da IA não fecha o <script>');
   assert.strictEqual(r3.conferirCena({ objeto: { tipo: 'pilha', texto: 'R$ 6.155' } }, ['projeto de lei 6.155/2026']).cena.objeto.texto, 'R$ 6.155', 'mesma leitura de número da trava');
   assert.ok(r3.conferirCena({ objeto: { tipo: 'numero', texto: '3x' } }, []).cena.objeto, 'número até 10 passa, como na trava do texto');
+  // 18/12/2026 (J261217-3): pilha "R$ 0" saiu no vídeo
+  for (const texto of ['R$ 0', 'R$ 0,00', '0%', 'MUITO DINHEIRO']) {
+    x = r3.conferirCena({ personagens: [{ cargo: 'senador' }], objeto: { tipo: 'pilha', texto } }, fatos);
+    assert.strictEqual(x.cena.objeto, null, texto + ' não pode virar placa'); assert.ok(x.avisos.some(a => /sem valor/.test(a)));
+  }
+  assert.ok(r3.conferirCena({ objeto: { tipo: 'pilha', texto: 'R$ 100 MILHÕES' } }, fatos).cena.objeto, 'valor dos fatos continua passando');
 });
 t('reel 3D (v14.0): a pauta decide (reel_3d auto/nunca/sempre) e as cenas passam pelas travas do texto', () => {
   const r3 = require('./reel3d');

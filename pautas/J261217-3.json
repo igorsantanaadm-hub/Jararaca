@@ -199,11 +199,7 @@
               "acao": "susto",
               "lado": "esq"
             }
-          ],
-          "objeto": {
-            "tipo": "pilha",
-            "texto": "R$ 0"
-          }
+          ]
         }
       },
       {
@@ -388,6 +384,10 @@
     {
       "ts": "2026-12-18T00:34:28.924Z",
       "acao": "vídeo gerado (55 s, 6 telas, 6.4 MB)"
+    },
+    {
+      "ts": "2026-12-18T00:45:52.000Z",
+      "acao": "vídeo refeito: a pilha \"R$ 0\" do 1º bloco saiu (correção da trava do 3D)"
     }
   ],
   "especial": "bote",
@@ -396,24 +396,5 @@
     "J261213-51",
     "J261211-1"
   ],
-  "agendado": "2026-12-18T22:00:00.000Z",
-  "arte": {
-    "variante": "reel",
-    "arquivos": [
-      "pautas/J261217-3-arte/reel.mp4"
-    ],
-    "segundos": 55,
-    "mb": 6.4,
-    "voz": "Gemini (Kore)",
-    "estilo": "3d",
-    "trilha": {
-      "arquivo": "propria-pulso.mp3",
-      "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
-      "autor": "Robô Jararaca (ferramentas/compor.py)",
-      "licenca": "própria",
-      "fonte": "composta por código, sem amostras de terceiros"
-    },
-    "gerada": "2026-12-18T00:34:28.924Z",
-    "foto": null
-  }
+  "agendado": "2026-12-18T22:00:00.000Z"
 }

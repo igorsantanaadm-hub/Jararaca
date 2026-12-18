@@ -105,7 +105,10 @@ function conferirCena(bruta, numerosChecados, ctx) {
     const it = (o.itens || []).slice(0, 4).map(x => ({ rotulo: curto(x && x.rotulo, 14), valor: +(x && x.valor) || 0, texto: curto(x && x.texto, 14) }));
     if (it.length >= 2 && it.every(x => x.valor > 0 && numOk(x.texto) && numOk(x.rotulo) && numOk(String(x.valor)))) cena.objeto = { tipo: 'barras', itens: it };
   } else if (['pilha', 'numero'].includes(o.tipo)) {
-    const t = curto(o.texto, 16); if (t && numOk(t)) cena.objeto = { tipo: o.tipo, texto: t };
+    // 18/12/2026 (J261217-3): a IA pôs "R$ 0" numa pilha de dinheiro, sem valor nos fatos. Placa sem número ou só com zero sai.
+    const t = curto(o.texto, 16);
+    if (t && !numeros(t).some(n => parseFloat(n) > 0)) avisos.push('objeto ' + o.tipo + ' sem valor de verdade ("' + t + '"): a cena saiu sem ele');
+    else if (t && numOk(t)) cena.objeto = { tipo: o.tipo, texto: t };
   } else if (o.tipo === 'documento') {
     const t = curto(o.titulo, 18), c = curto(o.carimbo, 12); if (t && numOk(t) && numOk(c)) cena.objeto = { tipo: 'documento', titulo: t, carimbo: c };
   } else if (o.tipo === 'repasse') {

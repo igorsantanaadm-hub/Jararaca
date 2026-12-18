@@ -494,3 +494,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Causa confirmada: o nome da conta da Cloudflare mudou (mesmo caso dos outros 4 robôs em 17/12); o Worker agora responde em `jararaca.fafito.workers.dev`.
 - O endereço passou para `cloudflare/endereco.txt` (vale mais que o segredo `JARARACA_WORKER_URL`, que ficou com o antigo); `gravar-token.ps1` também lê de lá. Teste novo em `teste-cliques.js`.
 - Botão novo *Religar o Telegram (Cloudflare)* (`recepcao.yml`): chama o `/instalar` com o `JARARACA_WORKER_SECRET`, sem apagar cliques pendentes. Passo a passo em `cloudflare/LEIAME.md`.
+
+## 2026-12-18 — Reel 3D saiu com "R$ 0" (J261217-3) **[motor]**
+- A IA pôs `pilha` com "R$ 0" no 1º bloco (sem valor nos fatos) e a trava do 3D só barrava número fora dos fatos: zero passava.
+- `conferirCena`: placa de `pilha`/`numero` sem número maior que zero sai (com aviso); prompt diz para não inventar "R$ 0". Teste novo em `teste.js`.
+- J261217-3: objeto tirado e `arte` apagada para o vídeo ser refeito antes do horário (18/12 19h); continua aprovada e agendada.
