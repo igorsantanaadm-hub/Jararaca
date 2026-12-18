@@ -499,3 +499,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - A IA pôs `pilha` com "R$ 0" no 1º bloco (sem valor nos fatos) e a trava do 3D só barrava número fora dos fatos: zero passava.
 - `conferirCena`: placa de `pilha`/`numero` sem número maior que zero sai (com aviso); prompt diz para não inventar "R$ 0". Teste novo em `teste.js`.
 - J261217-3: objeto tirado e `arte` apagada para o vídeo ser refeito antes do horário (18/12 19h); continua aprovada e agendada.
+
+## 2026-12-18 — carrossel de Cuba (J261218-51): 40% três vezes e CTA difícil
+- Capa número 40% e, na página seguinte, "O número" 40% de novo (com texto sobre a foice, que não falava do 40%). Agora o slide "O número" com o mesmo valor da capa vira slide de fato (`montarArtes`); teste novo em `teste-arte.js`.
+- CTA "Manda pra quem gosta de plano quinquenal" era jargão. Prompt pede linguagem popular, sem termo técnico, histórico ou ideológico.
+- J261218-51: CTA trocado para "Manda pra quem acha Cuba um exemplo" e arte apagada para ser refeita antes das 12h; continua aprovada e agendada.

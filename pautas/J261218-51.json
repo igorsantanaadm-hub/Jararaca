@@ -159,7 +159,7 @@
       "Colheitadeira parada, manga apodrecendo: a eficiência que falhou."
     ],
     "legenda": "Quando a energia acaba e o diesel some, o planejamento central mostra a que veio. No leste de Cuba, a colheitadeira deu lugar à foice de ferro, segundo o UOL e o InfoMoney. Na região central, as entregas de leite despencaram mais de 95%, enquanto no oeste mais de 95% da safra de mangas apodreceu nas árvores por falta de energia nas fábricas. A previsão é que a produção de alimentos caia 40% neste ano em relação ao volume do ano passado. Chuta: quanto tempo até descobrirem que o problema não era a foice?",
-    "cta": "Manda pra quem gosta de plano quinquenal",
+    "cta": "Manda pra quem acha Cuba um exemplo",
     "story": "Você acha que a escassez de alimentos em Cuba é culpa de quem?",
     "enquete": [
       "Do planejamento central",
@@ -197,7 +197,7 @@
         "visual": "Comparativo de anos em queda."
       },
       {
-        "titulo": "Manda pra quem gosta de plano quinquenal",
+        "titulo": "Manda pra quem acha Cuba um exemplo",
         "texto": "@jararacacorp",
         "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
         "final": true
@@ -233,6 +233,10 @@
     {
       "ts": "2026-12-18T12:29:30.301Z",
       "acao": "arte gerada (carrossel, 5 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-18T12:45:00.000Z",
+      "acao": "CTA trocado (linguagem popular) e arte apagada para ser refeita: \"O número\" repetia o 40% da capa"
     }
   ],
   "encomenda": {
@@ -241,17 +245,5 @@
     "pedida_em": "2026-12-18T12:26:57.415Z"
   },
   "agendado": "2026-12-18T15:00:00.000Z",
-  "com_principio": false,
-  "arte": {
-    "variante": "carrossel",
-    "arquivos": [
-      "pautas/J261218-51-arte/01-capa.png",
-      "pautas/J261218-51-arte/02-numero.png",
-      "pautas/J261218-51-arte/03-fato.png",
-      "pautas/J261218-51-arte/04-fato.png",
-      "pautas/J261218-51-arte/05-fato.png"
-    ],
-    "gerada": "2026-12-18T12:29:30.301Z",
-    "foto": null
-  }
+  "com_principio": false
 }

@@ -323,6 +323,12 @@ t('v13.3: 3 capas (foto, número, documento) e slides variados, sempre com volta
     assert.ok(pg[5].html.includes('Fato 1') && pg[6].html.includes('Resumo'), 'sem destaque vira fato; o último é sempre a punchline simples');
     assert.ok(pg.every(x => !/\{\{/.test(x.html)));
     assert.strictEqual(a.tipoDoSlide({ tipo: 'linha', etapas: [{ quando: 'x', o_que: 'y' }] }), 'fato', 'linha do tempo pede 2 etapas');
+    // 18/12/2026 (J261218-51): capa número 40% + slide "O número" 40% = o mesmo número duas vezes seguidas
+    const rep = base({ formato: 'carrossel', com_principio: false });
+    Object.assign(rep.conteudo, { capa: 'numero', capa_numero: '40%', capa_numero_apoio: 'queda esperada' });
+    rep.conteudo.slides = [{ tipo: 'numero', titulo: 'Foice', texto: 'Trocaram colheitadeiras por foices', destaque: '40%' },
+      { tipo: 'numero', titulo: 'Leite', texto: 'das entregas a menos', destaque: '95%' }, { titulo: 'Fim', texto: 'fim' }];
+    assert.deepStrictEqual(a.montarArtes(rep).paginas.map(x => x.nome), ['01-capa', '02-fato', '03-numero', '04-fato'], 'número da capa não se repete');
     assert.strictEqual(a.tipoDoSlide({ tipo: 'promessa', antes: 'x' }), 'fato');
     // capas
     const k = { capa: 'numero', capa_numero: 'R$ 4,9 bi', capa_numero_apoio: 'para o fundo eleitoral' };

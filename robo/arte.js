@@ -278,7 +278,9 @@ function montarArtes(pauta, varianteForcada, foto) {
     let nFato = 0;
     slides.forEach((s, i) => {
       const ultimo = i === slides.length - 1;
-      const tipo = ultimo ? 'fato' : tipoDoSlide(s);   // o último é a punchline: sempre o slide simples
+      let tipo = ultimo ? 'fato' : tipoDoSlide(s);   // o último é a punchline: sempre o slide simples
+      // 18/12/2026 (J261218-51): o "O número" repetia o 40% da capa logo na página seguinte → vira slide de fato comum
+      if (tipo === 'numero' && capa === 'numero' && extrairValor([s.destaque]) === extrairValor([k.capa_numero])) tipo = 'fato';
       const comum = { rodape, pagina: (i + 2) + '/' + total, html_cta: ultimo ? faixa : '' };
       if (tipo !== 'fato') {
         paginas.push({ nome: String(i + 2).padStart(2, '0') + '-' + tipo, tipo, html: preencher('slide-livre', Object.assign({ num: ROTULOS[tipo], html_miolo: mioloDoSlide(s, tipo) }, comum)) });
