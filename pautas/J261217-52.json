@@ -1,6 +1,6 @@
 {
   "id": "J261217-52",
-  "status": "pendente",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-12-17T12:51:36.796Z",
   "formato": "reel_narrado",
@@ -318,31 +318,15 @@
     {
       "ts": "2026-12-17T13:00:39.417Z",
       "acao": "prévia do vídeo (35 s, 4 telas, 4.2 MB)"
+    },
+    {
+      "ts": "2026-12-18T11:05:36.782Z",
+      "acao": "descartado"
     }
   ],
   "encomenda": {
     "pedido": "96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF. Formato: reel",
     "origem": "github",
     "pedida_em": "2026-12-17T12:51:36.796Z"
-  },
-  "arte": {
-    "variante": "reel",
-    "arquivos": [
-      "pautas/J261217-52-arte/reel.mp4"
-    ],
-    "segundos": 35,
-    "mb": 4.2,
-    "voz": "Gemini (Kore)",
-    "estilo": "3d",
-    "trilha": {
-      "arquivo": "propria-suspense.mp3",
-      "titulo": "Suspense — tímpano, relógio e piano em meio-tom (70 bpm)",
-      "autor": "Robô Jararaca (ferramentas/compor.py)",
-      "licenca": "própria",
-      "fonte": "composta por código, sem amostras de terceiros"
-    },
-    "gerada": "2026-12-17T13:00:39.417Z",
-    "foto": null,
-    "previa": true
   }
 }
