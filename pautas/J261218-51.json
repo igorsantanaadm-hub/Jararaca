@@ -241,6 +241,10 @@
     {
       "ts": "2026-12-18T12:52:18.323Z",
       "acao": "arte gerada (carrossel, 5 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-18T13:05:00.000Z",
+      "acao": "tirado da agenda de 18/12 12h: o caso sai em Reel (J261218-52)"
     }
   ],
   "encomenda": {
@@ -248,7 +252,6 @@
     "origem": "github",
     "pedida_em": "2026-12-18T12:26:57.415Z"
   },
-  "agendado": "2026-12-18T15:00:00.000Z",
   "com_principio": false,
   "arte": {
     "variante": "carrossel",
