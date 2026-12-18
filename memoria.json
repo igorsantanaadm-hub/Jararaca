@@ -43,9 +43,16 @@
     {
       "t": "Câmara aprova rateio de baterias na conta de luz (Câmara aprova projeto que divide custo de baterias com consumidores) Câmara aprova repasse de custo de baterias",
       "ts": 1797527891657
+    },
+    {
+      "t": "LDO blinda fundo partidário e emendas (LDO: Congresso blinda fundo partidário, garante emendas para derrotados e flexibiliza ajuste fiscal) Congresso blinda fundo partidário e emendas",
+      "ts": 1797585147212
     }
   ],
-  "_barradas": {},
+  "_barradas": {
+    "congresso aprova orcamento de 2027 com previsao de gastos de r 7 5 tri": 1797585061052,
+    "stf e desaprovado por 58 e aprovado por 28 diz poderdata": 1797585085665
+  },
   "_rodadas": {
     "2026-12-11-tarde": "2026-12-11T17:07:59.565Z",
     "2026-12-13-tarde": "2026-12-13T17:07:44.908Z",
@@ -56,9 +63,10 @@
     "2026-12-16-manha": "2026-12-16T09:09:02.172Z",
     "2026-12-16-tarde": "2026-12-16T17:08:11.402Z",
     "2026-12-17-manha": "2026-12-17T09:09:19.322Z",
-    "2026-12-17-tarde": "2026-12-17T17:08:01.063Z"
+    "2026-12-17-tarde": "2026-12-17T17:08:01.063Z",
+    "2026-12-18-manha": "2026-12-18T09:09:10.497Z"
   },
-  "_worker": "2026-12-17T17:08:01.063Z",
+  "_worker": "2026-12-18T09:09:10.497Z",
   "pochmann defende criacao de big tech publica brasileira no governo lul": 1797181855013,
   "agua mineral perde aliquota zero de tributos": 1797239333297,
   "congresso tera semana de esforco para aprovar orcamento de 2027": 1797240055630,
@@ -69,5 +77,6 @@
   "governo retira aliquota zero de tributos da agua mineral": 1797498559339,
   "camara aprova o programa desenrola 3 0 prevendo a compra de ate r 15 b": 1797498559339,
   "pec do ajuste fiscal o direito do governo de nao pagar o que deve": 1797498654051,
-  "camara aprova projeto que divide custo de baterias com consumidores": 1797527891657
+  "camara aprova projeto que divide custo de baterias com consumidores": 1797527891657,
+  "ldo congresso blinda fundo partidario garante emendas para derrotados ": 1797585147212
 }

@@ -1,0 +1,299 @@
+{
+  "id": "J261218-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-18T09:12:29.209Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "LDO blinda fundo partidário e emendas",
+    "nota": 8,
+    "noticia": {
+      "titulo": "LDO: Congresso blinda fundo partidário, garante emendas para derrotados e flexibiliza ajuste fiscal",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOMjJtLU5ybTQwRndsOXludjJXSTVxWmlMcVRsaEZ5QXlMSlVndGdmVlgyYmJnd1d1VzY3MFFhWnhGMVNxWWl1dUktVnQ1M3AtWnMwQTNmUFlfNnFKcGRET1NoWFJYSmVzZmd1WWJBNDdncEV6bGhTV3hRRmltN01nNXY1cXNOb3owLUxGMjNOWlpxc0VaYzdrSHZITzhaVFVBZUZOcXRlZWdfNktBU1BZYk03OGI3ZXBqaUFJZ0FtVlMtMkpCZ1dHbmg1QWdmaU5fSEY2MXdjTzZWdw?oc=5",
+      "data": 1797558164000,
+      "veiculo": "Estadão",
+      "chave": "ldo congresso blinda fundo partidario garante emendas para derrotados ",
+      "id": 101,
+      "nota": 8,
+      "assunto": "Congresso blinda fundo partidário e emendas"
+    },
+    "tema_manual": "Gastos Públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Fundo Partidário foi retirado da regra de corte de despesas durante a tramitação da PEC do ajuste fiscal no Senado.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "outraspalavras.net",
+          "otempo.com.br"
+        ]
+      },
+      {
+        "texto": "O corte nas emendas parlamentares caiu de 30% para 10%.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "CNN Brasil",
+          "outraspalavras.net"
+        ]
+      },
+      {
+        "texto": "A Câmara dos Deputados rejeitou o requerimento de urgência para o projeto de lei que altera as regras orçamentárias do Fundo Partidário.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          5
+        ],
+        "veiculos": [
+          "otempo.com.br",
+          "correiodopovo-al.com.br"
+        ]
+      },
+      {
+        "texto": "O Congresso Nacional deve votar nesta semana o Orçamento de 2027 e a Lei de Diretrizes Orçamentárias (LDO).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          3,
+          6,
+          7
+        ],
+        "veiculos": [
+          "CNN Brasil",
+          "Valor",
+          "O Globo"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Emenda Constitucional 143 promulgada em 11 de dezembro de 2026",
+    "consulta_oficial": "Emenda Constitucional 143 2026 Congresso Nacional ajuste fiscal",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "Verificar a votação final da LDO e do Orçamento de 2027 no Congresso Nacional.",
+    "nao_da_para_afirmar": "A garantia de emendas para derrotados nas eleições citada na manchete não está especificada nas matérias.",
+    "falta": "Texto integral da LDO aprovada e relatórios atualizados da CMO.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre o tratamento dado ao Fundo Partidário e às emendas na PEC do ajuste fiscal está confirmado por múltiplas fontes.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 2 é mais irônico e específico contra os privilégios do que os outros."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "outraspalavras.net",
+      "titulo": "O “ajuste fiscal” passou. E agora? | Outras Palavras",
+      "url": "https://outraspalavras.net/mercadovsdemocracia/o-ajuste-fiscal-passou-e-agora",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "otempo.com.br",
+      "titulo": "Câmara rejeita urgência de projeto do Fundo Partidário",
+      "url": "https://www.otempo.com.br/politica/congresso/2026/12/16/camara-rejeita-urgencia-de-projeto-que-pode-ampliar-recursos-do-fundo-partidario",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "cnnbrasil.com.br",
+      "titulo": "Congresso vota nesta semana Orçamento de 2027 com medidas de ajuste fiscal | CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/congresso-vota-nesta-semana-orcamento-de-2027-com-medidas-de-ajuste-fiscal",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "portalcurucambaonline.com.br",
+      "titulo": "Congresso vota nesta semana Orçamento de 2027 com medidas de ajuste fiscal",
+      "url": "https://www.portalcurucambaonline.com.br/noticia/congresso-vota-nesta-semana-orcamento-de-2027-com-medidas-de-ajuste-fiscal",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "correiodopovo-al.com.br",
+      "titulo": "Correio do Povo Penedo - Câmara rejeita urgência para projeto que pode ampliar fundo partidário",
+      "url": "https://correiodopovo-al.com.br/noticia/2026/12/16/camara-rejeita-urgencia-para-projeto-que-pode-ampliar-fundo-partidario",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "valor.globo.com",
+      "titulo": "Após ajuste fiscal, Congresso concentra esforços no Orçamento | Política | Valor Econômico",
+      "url": "https://valor.globo.com/politica/noticia/2026/12/14/apos-pacote-congresso-concentra-esforcos-no-orcamento.ghtml",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "oglobo.globo.com",
+      "titulo": "Após aprovar ajuste fiscal, Congresso pode restabelecer reajustes a servidores do Judiciário e Legislativo antes do recesso",
+      "url": "https://oglobo.globo.com/economia/noticia/2026/12/14/apos-aprovar-ajuste-fiscal-congresso-pode-restabelecer-reajustes-a-servidores-do-judiciario-e-legislativo-antes-do-recesso.ghtml",
+      "data": "",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "LDO blinda fundo partidário e reduz corte de emendas",
+    "cartao_aconteceu": "O Congresso blindou o Fundo Partidário da regra de corte de despesas e reduziu o corte nas emendas parlamentares de 30% para 10%.",
+    "cartao_debate": "Quem decide o orçamento: quem paga a conta ou quem distribui a verba?",
+    "cartao_lado": "A ação fiscal divide a sociedade entre quem paga a conta e quem consome a verba pública.",
+    "linha": "minarquista",
+    "linha_motivo": "Foca na limitação do Estado e no uso do orçamento para privilégios políticos em vez de proteção de direitos.",
+    "principio": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o teto de gastos ser um freio real ou apenas uma ilusão contábil.",
+    "contra": "O governo devolve em serviços essenciais para a população.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos.",
+    "evitar": "Defender ajuste fiscal como solução moral sem questionar a existência do fundo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O ajuste fiscal que só aperta o outro.",
+    "ganchos_alternativos": [
+      "Corte de 30% cai para 10%.",
+      "Boa notícia para o fundo partidário."
+    ],
+    "legenda": "O corte nas emendas parlamentares despencou de 30% para 10% e o Fundo Partidário foi salvo da regra de corte de despesas. Segundo a CNN Brasil, o Congresso vota o Orçamento de 2027 e a Lei de Diretrizes Orçamentárias. A conta nunca aperta no mesmo lugar para todo mundo. Chuta: quanto tempo até o próximo corte sumir do papel?",
+    "cta": "Manda pra quem vive de emenda",
+    "story": "Você acha que o corte de gastos sobra para quem?",
+    "enquete": [
+      "Para o governo",
+      "Para o povo"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post ácido e alinhado com os fatos checados e o manual.",
+    "roteiro": [
+      {
+        "tempo": "0-5s",
+        "fala": "Corte de trinta por cento cai para dez por cento. E o fundo partidário fica blindado.",
+        "tela": "CORTE DE 30% VIRA 10%",
+        "visual": "Zoom rápido em gráfico de corte de orçamento.",
+        "destaques": [
+          "30%",
+          "10%",
+          "BLINDADO"
+        ],
+        "busca": "budget cut graph numbers",
+        "cena3d": {
+          "cenario": "plenario",
+          "personagens": [
+            {
+              "cargo": "deputado",
+              "acao": "comemorar",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "10%"
+          }
+        }
+      },
+      {
+        "tempo": "5-12s",
+        "fala": "A regra de corte de despesas simplesmente esqueceu o dinheiro dos partidos. Que eficiência.",
+        "tela": "DINHEIRO DOS PARTIDOS",
+        "visual": "Pilha de notas de dinheiro sendo separada em maquete.",
+        "destaques": [
+          "ESQUECEU",
+          "EFICIÊNCIA"
+        ],
+        "busca": "politicians meeting parliament",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "senador",
+              "acao": "apontar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "R$ MILHÕES"
+          }
+        }
+      },
+      {
+        "tempo": "12-20s",
+        "fala": "Enquanto o ajuste aperta o resto do país, o fundo passa longe da tesoura. Coincidência pura.",
+        "tela": "LONGE DA TESOURA",
+        "visual": "Tesoura cortando papel e desviando do bloco principal.",
+        "destaques": [
+          "APERTA",
+          "LONGE"
+        ],
+        "busca": "scissors cutting paper",
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "ORÇAMENTO"
+          }
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "Fundo partidário blindado no orçamento",
+    "nota_visual": "Fundo partidário e emendas com tratamento VIP enquanto o resto sofre cortes.",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "principio_encaixe": 9,
+    "slides": [
+      {
+        "tipo": "fato",
+        "titulo": "Corte que vira festa",
+        "texto": "O corte nas emendas caiu de 30% para 10% e o Fundo Partidário escapou da regra de corte de despesas.",
+        "visual": "Gráfico mostrando queda no percentual de corte."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Ajuste seletivo",
+        "texto": "Durante a tramitação no Senado, a porteira foi aberta para blindar os recursos da política.",
+        "visual": "Cena de votação no Senado."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "A conta não é para todos",
+        "texto": "Enquanto o orçamento aperta em outras áreas, o fundo segue intocável na LDO.",
+        "visual": "Ícone de cofre fechado."
+      }
+    ],
+    "subtitulo": "O ajuste fiscal que esqueceu de cortar na própria carne",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      954,
+      955
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-18T09:12:29.209Z",
+      "acao": "criado"
+    }
+  ]
+}
