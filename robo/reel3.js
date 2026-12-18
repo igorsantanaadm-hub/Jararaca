@@ -98,6 +98,7 @@ function planoGrafico(blocos) {
   if (melhor.length >= 2) return { modo: 'barras', itens: melhor.slice(0, 4), numeros: itens };
   return { modo: 'numeros', itens, numeros: itens };
 }
+// pauta.reel_fundo (18/12/2026) vale mais que o config: 'video' força vídeo/foto no fundo, sem fundo preto
 // config reel_fundo: auto (gráfico quando há número na tela; senão vídeo) · grafico (sempre; sem número, só a grade) · video
 function escolherFundo(blocos, modo) {
   if (modo === 'video') return null;
@@ -482,7 +483,7 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   const palavras = palavrasNoTempo(semCartao, medidas && medidas.slice(0, semCartao.length));
 
   // v13.3: com número na tela, o fundo é a animação de números/gráfico (sem vídeo do Pixabay)
-  const grafico = escolherFundo(blocos, o.fundo || (o.cfg || {}).reel_fundo || require('./arte').lerConfig().reel_fundo || 'auto');
+  const grafico = escolherFundo(blocos, o.fundo || pauta.reel_fundo || (o.cfg || {}).reel_fundo || require('./arte').lerConfig().reel_fundo || 'auto');
   if (grafico) log('reel hyperframes: fundo animado (' + grafico.modo + ': ' + grafico.numeros.map(x => x.rotulo).join(', ') + ')');
   // fundo de cada bloco pela busca que a IA escreveu para ele (o 3% de imposto saía com um sofá); bloco sem busca,
   // ou cuja busca não achou nada, usa os clipes gerais da pauta

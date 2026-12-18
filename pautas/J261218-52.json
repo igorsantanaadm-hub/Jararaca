@@ -51,7 +51,7 @@
     "incoerencia_tipo": "não se aplica",
     "gancho": "Em Cuba, a colheita voltou à idade da foice.",
     "ganchos_alternativos": [],
-    "legenda": "Em Cuba, a colheita voltou à idade da foice. Segundo o UOL e o InfoMoney, sem diesel e sem energia, agricultores trocaram as máquinas por ferramentas manuais, enquanto mais de 95% do leite e das mangas se perderam. Que planejamento eficiente. Chuta: quanto tempo até o racionamento virar piada de mau gosto?",
+    "legenda": "Em Cuba, a colheita voltou à idade da foice. Segundo o UOL e o InfoMoney, sem diesel e sem energia, agricultores trocaram as máquinas por ferramentas manuais, enquanto as entregas de leite caíram mais de 95% e mais de 95% das mangas apodreceram. Que planejamento eficiente. Chuta: quanto tempo até o racionamento virar piada de mau gosto?",
     "cta": "Manda pra quem acha Cuba um exemplo",
     "story": "Você acha que o planejamento central consegue abastecer o mercado?",
     "enquete": [
@@ -216,6 +216,10 @@
     {
       "ts": "2026-12-18T12:58:28.327Z",
       "acao": "enviada ao Telegram (pauta sob encomenda)"
+    },
+    {
+      "ts": "2026-12-18T13:05:00.000Z",
+      "acao": "fundo de vídeo pedido (reel_fundo: video, sem 3D) e legenda corrigida (95% é das entregas de leite)"
     }
   ],
   "encomenda": {
@@ -223,5 +227,6 @@
     "origem": "github",
     "pedida_em": "2026-12-18T12:58:25.907Z",
     "roteiro": true
-  }
+  },
+  "reel_fundo": "video"
 }

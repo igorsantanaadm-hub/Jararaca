@@ -504,3 +504,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Capa número 40% e, na página seguinte, "O número" 40% de novo (com texto sobre a foice, que não falava do 40%). Agora o slide "O número" com o mesmo valor da capa vira slide de fato (`montarArtes`); teste novo em `teste-arte.js`.
 - CTA "Manda pra quem gosta de plano quinquenal" era jargão. Prompt pede linguagem popular, sem termo técnico, histórico ou ideológico.
 - J261218-51: CTA trocado para "Manda pra quem acha Cuba um exemplo" e arte apagada para ser refeita antes das 12h; continua aprovada e agendada.
+
+## 2026-12-18 — Cuba em Reel com vídeo no fundo (J261218-52)
+- Pedido do Igor: o caso de Cuba em Reel, sem fundo preto. A encomenda pelo link foi barrada na checagem (busca fraca na 2ª vez); saiu por "roteiro reel:" com os fatos já checados no J261218-51.
+- Novo campo da pauta `reel_fundo: video`: vale mais que o config (vídeo/foto do Pixabay no fundo, sem gráfico) e desliga o Reel 3D para essa pauta.
+- J261218-51 (carrossel) saiu da agenda das 12h; continua aprovado. Legenda do Reel corrigida: o 95% é das entregas de leite.
