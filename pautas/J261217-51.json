@@ -1,6 +1,6 @@
 {
   "id": "J261217-51",
-  "status": "pendente",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-12-17T12:09:04.074Z",
   "formato": "carrossel",
@@ -206,6 +206,10 @@
     {
       "ts": "2026-12-17T12:09:08.054Z",
       "acao": "enviada ao Telegram (pauta sob encomenda)"
+    },
+    {
+      "ts": "2026-12-18T11:04:49.799Z",
+      "acao": "descartado"
     }
   ],
   "encomenda": {
