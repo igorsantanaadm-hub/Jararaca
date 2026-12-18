@@ -220,6 +220,14 @@
     {
       "ts": "2026-12-18T13:05:00.000Z",
       "acao": "fundo de vídeo pedido (reel_fundo: video, sem 3D) e legenda corrigida (95% é das entregas de leite)"
+    },
+    {
+      "ts": "2026-12-18T13:05:58.595Z",
+      "acao": "prévia pedida"
+    },
+    {
+      "ts": "2026-12-18T13:06:01.931Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
     }
   ],
   "encomenda": {
@@ -228,5 +236,7 @@
     "pedida_em": "2026-12-18T12:58:25.907Z",
     "roteiro": true
   },
-  "reel_fundo": "video"
+  "reel_fundo": "video",
+  "previa_pedida": "2026-12-18T13:05:58.595Z",
+  "render_pedido": "2026-12-18T13:06:01.931Z"
 }
