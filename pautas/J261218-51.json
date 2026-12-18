@@ -237,6 +237,10 @@
     {
       "ts": "2026-12-18T12:45:00.000Z",
       "acao": "CTA trocado (linguagem popular) e arte apagada para ser refeita: \"O número\" repetia o 40% da capa"
+    },
+    {
+      "ts": "2026-12-18T12:52:18.323Z",
+      "acao": "arte gerada (carrossel, 5 imagem(ns))"
     }
   ],
   "encomenda": {
@@ -245,5 +249,17 @@
     "pedida_em": "2026-12-18T12:26:57.415Z"
   },
   "agendado": "2026-12-18T15:00:00.000Z",
-  "com_principio": false
+  "com_principio": false,
+  "arte": {
+    "variante": "carrossel",
+    "arquivos": [
+      "pautas/J261218-51-arte/01-capa.png",
+      "pautas/J261218-51-arte/02-fato.png",
+      "pautas/J261218-51-arte/03-fato.png",
+      "pautas/J261218-51-arte/04-fato.png",
+      "pautas/J261218-51-arte/05-fato.png"
+    ],
+    "gerada": "2026-12-18T12:52:18.323Z",
+    "foto": null
+  }
 }
