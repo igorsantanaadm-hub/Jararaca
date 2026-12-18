@@ -489,3 +489,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Desde 12h53 de 17/12 nenhum clique virou `repository_dispatch`; as rodadas de segurança (19h17 e uma manual às 21h15) quebraram com `Worker /fila falhou: fetch failed`.
 - O endereço `jararaca.igorsantana-adm.workers.dev` não responde de fora (nem do GitHub nem daqui: sem conexão), mas o cron do Worker segue vivo (disparou o especial às 20h07). Sinal de que o endereço workers.dev foi desligado ou mudou de nome na Cloudflare.
 - Conserto é do dono no painel da Cloudflare; se o endereço mudar, atualizar o segredo `JARARACA_WORKER_URL` e reabrir `/instalar?chave=…`. Cliques parados voltam quando o Worker responder (o Telegram reenvia por até 24 h).
+
+## 2026-12-18 — Worker no endereço novo (jararaca.fafito.workers.dev) **[motor]**
+- Causa confirmada: o nome da conta da Cloudflare mudou (mesmo caso dos outros 4 robôs em 17/12); o Worker agora responde em `jararaca.fafito.workers.dev`.
+- O endereço passou para `cloudflare/endereco.txt` (vale mais que o segredo `JARARACA_WORKER_URL`, que ficou com o antigo); `gravar-token.ps1` também lê de lá. Teste novo em `teste-cliques.js`.
+- Botão novo *Religar o Telegram (Cloudflare)* (`recepcao.yml`): chama o `/instalar` com o `JARARACA_WORKER_SECRET`, sem apagar cliques pendentes. Passo a passo em `cloudflare/LEIAME.md`.
