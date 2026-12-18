@@ -1,6 +1,6 @@
 {
   "id": "J261218-52",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-12-18T12:58:25.907Z",
   "formato": "reel_narrado",
@@ -232,6 +232,18 @@
     {
       "ts": "2026-12-18T13:14:10.822Z",
       "acao": "prévia do vídeo (33 s, 5 telas, 17.2 MB)"
+    },
+    {
+      "ts": "2026-12-18T13:17:49.078Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-12-18T13:17:49.119Z",
+      "acao": "agendado para 2026-12-18T15:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-18T13:17:50.686Z",
+      "acao": "arte da prévia aproveitada na aprovação"
     }
   ],
   "encomenda": {
@@ -258,7 +270,7 @@
       "fonte": "composta por código, sem amostras de terceiros"
     },
     "gerada": "2026-12-18T13:14:10.822Z",
-    "foto": null,
-    "previa": true
-  }
+    "foto": null
+  },
+  "agendado": "2026-12-18T15:00:00.000Z"
 }
