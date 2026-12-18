@@ -204,12 +204,18 @@
     "citacaoExibida": ""
   },
   "telegram": {
-    "message_ids": []
+    "message_ids": [
+      981
+    ]
   },
   "historico": [
     {
       "ts": "2026-12-18T12:58:25.907Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-18T12:58:28.327Z",
+      "acao": "enviada ao Telegram (pauta sob encomenda)"
     }
   ],
   "encomenda": {
@@ -217,7 +223,5 @@
     "origem": "github",
     "pedida_em": "2026-12-18T12:58:25.907Z",
     "roteiro": true
-  },
-  "mensagem_pendente": "✍️ ROTEIRO SEU — sem pesquisa e sem checagem (você pediu). O texto saiu exatamente como você escreveu.\n\n🎙️ ROTEIRO (~29s) — vídeo entregue SEM áudio; a voz é gerada a partir da fala\n0:00 | 🗣 Em Cuba, a colheita voltou à idade da foice. | 📺 FIM DA MÁQUINA | 🎨 Texto gigante amarelo surge na tela com fundo preto e textura.\n0:04 | 🗣 Sem diesel e sem energia, agricultores do leste trocaram a colheitadeira pela foice de ferro, segundo o UOL e o InfoMoney. | 📺 SEM DIESEL | 🎨 Imagens de arquivo simuladas de lavoura com ferramentas manuais.\n0:12 | 🗣 No centro do país, as entregas de leite caíram mais de 95%. | 📺 QUEDA DE 95% | 🎨 Gráfico de barras despencando na tela.\n0:17 | 🗣 No oeste, mais de 95% das mangas apodreceram: as fábricas estão sem energia. | 📺 TUDO APODRECENDO | 🎨 Frutas acumuladas e estrago no campo.\n0:22 | 🗣 E a produção de alimentos deve cair 40% este ano. | 📺 QUEDA DE 40% | 🎨 Placa amarela com o número da queda em destaque.\n0:26 | 🗣 Manda pra quem acha Cuba um exemplo. | 📺 MANDA PRO AMIGO | 🎨 Faixa amarela com o CTA no rodapé.\n🧊 REEL 3D (bonecos de blocos):\n1) rua · trabalhador susto · sem objeto\n2) escritorio · trabalhador parado · documento \"NOTICIA\" carimbo \"\"\n3) escritorio · comerciante negar · numero \"95%\"\n4) rua · comerciante susto · sem objeto\n5) plenario · ministro parado · numero \"40%\"\n6) rua · trabalhador apontar · sem objeto\n\n✍️ LEGENDA (escrita pela IA a partir do roteiro):\nEm Cuba, a colheita voltou à idade da foice. Segundo o UOL e o InfoMoney, sem diesel e sem energia, agricultores trocaram as máquinas por ferramentas manuais, enquanto mais de 95% do leite e das mangas se perderam. Que planejamento eficiente. Chuta: quanto tempo até o racionamento virar piada de mau gosto?\n\nManda pra quem acha Cuba um exemplo\n\n📱 STORY: Você acha que o planejamento central consegue abastecer o mercado? — Enquete: Sim, claro / Gera só escassez\n\n🛡️ TRAVAS: ⚠️ fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor) | atribui fato a veículo que não está na checagem: UOL, InfoMoney (cite só veículos da lista dos fatos)\nNada foi publicado: material para a sua aprovação.",
-  "cartao_pendente": "✍️ ROTEIRO SEU\n\n🐍 PAUTA J261218-52 · 🎙️ Reel narrado\n\n📌 TEMA: Crise agrícola e energética em Cuba\n📰 O QUE ACONTECEU: A falta de diesel e energia em Cuba levou agricultores a usarem foices na colheita. Segundo o UOL e o InfoMoney, a entrega de leite caiu mais de 95% no centro, mais de 95% das mangas apodreceram no oeste e a produção de alimentos deve cair 40% este ano.\n💬 O QUE VAMOS DEBATER: O planejamento central é capaz de garantir a produção de alimentos?\n🎯 NOSSO LADO: A estatização e o controle absoluto da economia destroem a capacidade produtiva e geram escassez extrema.\n🪝 GANCHO: \"Em Cuba, a colheita voltou à idade da foice.\"\n\n⚠️ fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)\n⚠️ atribui fato a veículo que não está na checagem: UOL, InfoMoney (cite só veículos da lista dos fatos)\n✍️ Roteiro seu, sem checagem · IA: aprovável"
+  }
 }
