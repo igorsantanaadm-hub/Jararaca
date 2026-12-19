@@ -1,6 +1,6 @@
 {
   "id": "J261219-1",
-  "status": "aprovado",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-12-19T09:25:19.119Z",
   "formato": "imagem",
@@ -189,9 +189,16 @@
     {
       "ts": "2026-12-19T11:22:03.940Z",
       "acao": "arte gerada (numero, 1 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-19T15:01:09.735Z",
+      "acao": "publicado no Instagram (18101579858126872)"
+    },
+    {
+      "ts": "2026-12-19T15:01:13.999Z",
+      "acao": "arte do story gerada"
     }
   ],
-  "agendado": "2026-12-19T15:00:00.000Z",
   "arte": {
     "variante": "numero",
     "arquivos": [
@@ -206,5 +213,30 @@
       "livre": "pdm",
       "conferida": true
     }
+  },
+  "publicacao": {
+    "id": "18101579858126872",
+    "permalink": "https://www.instagram.com/p/DhImc85JP6Q/",
+    "quando": "2026-12-19T15:00:47+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261219-1/arte.jpg"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "113428610355794_1880960910274581",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1880960910274581",
+      "pagina": "Jararaca Corporation"
+    },
+    "buffer": [
+      {
+        "servico": "twitter",
+        "nome": "jararacacorp",
+        "id": "6b269c31bd21f8f7dd25e974"
+      }
+    ]
+  },
+  "story_arte": {
+    "arquivo": "pautas/J261219-1-arte/story.png",
+    "gerada": "2026-12-19T15:01:13.999Z"
   }
 }
