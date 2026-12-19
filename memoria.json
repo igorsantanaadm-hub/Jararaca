@@ -1,18 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Pochmann defende big tech pública no Brasil (Pochmann defende criação de big tech pública brasileira no governo Lula) Pochmann defende big tech pública brasileira",
-      "ts": 1797181855013
-    },
-    {
-      "t": "Fim da alíquota zero para água mineral (Água mineral perde alíquota zero de tributos) Fim da alíquota zero para água mineral",
-      "ts": 1797239333297
-    },
-    {
-      "t": "Esforço concentrado no Congresso para o Orçamento (Congresso terá semana de esforço para aprovar Orçamento de 2027) Congresso acelera votação do Orçamento",
-      "ts": 1797240055630
-    },
-    {
       "t": "Quase cem por cento dos juízes acima do teto (96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF) Juízes ganham acima do teto constitucional",
       "ts": 1797325848057
     },
@@ -47,14 +35,26 @@
     {
       "t": "LDO blinda fundo partidário e emendas (LDO: Congresso blinda fundo partidário, garante emendas para derrotados e flexibiliza ajuste fiscal) Congresso blinda fundo partidário e emendas",
       "ts": 1797585147212
+    },
+    {
+      "t": "Colapso da agricultura em Cuba (Sem diesel e sem energia, Cuba volta à foice e produção de alimentos despenca) Colapso da agricultura em Cuba",
+      "ts": 1797671361917
+    },
+    {
+      "t": "Em Cuba, a colheita voltou à idade da foice. (Em Cuba, a colheita voltou à idade da foice.) Em Cuba, a colheita voltou à idade da foice.",
+      "ts": 1797671361917
+    },
+    {
+      "t": "Deputada deve devolver gastos de campanha (Com gastos em salão de beleza e drinques na campanha, deputada eleita pelo PL terá de devolver quase R$ 400 mil) Deputada gasta em salão",
+      "ts": 1797672316990
     }
   ],
   "_barradas": {
-    "congresso aprova orcamento de 2027 com previsao de gastos de r 7 5 tri": 1797585061052,
-    "stf e desaprovado por 58 e aprovado por 28 diz poderdata": 1797585085665
+    "congresso derruba vetos aos reajustes salariais de servidores publicos": 1797672073312,
+    "nao e so pluvia outra vereadora do pt e dois assessores terao diarias ": 1797672101149,
+    "congresso piora expectativas sobre contas publicas com aprovacao de pa": 1797672165447
   },
   "_rodadas": {
-    "2026-12-11-tarde": "2026-12-11T17:07:59.565Z",
     "2026-12-13-tarde": "2026-12-13T17:07:44.908Z",
     "2026-12-14-manha": "2026-12-14T09:08:53.283Z",
     "2026-12-14-tarde": "2026-12-14T17:07:50.281Z",
@@ -65,12 +65,10 @@
     "2026-12-17-manha": "2026-12-17T09:09:19.322Z",
     "2026-12-17-tarde": "2026-12-17T17:08:01.063Z",
     "2026-12-18-manha": "2026-12-18T09:09:10.497Z",
-    "2026-12-18-tarde": "2026-12-18T17:07:59.405Z"
+    "2026-12-18-tarde": "2026-12-18T17:07:59.405Z",
+    "2026-12-19-manha": "2026-12-19T09:09:21.888Z"
   },
-  "_worker": "2026-12-18T17:07:59.405Z",
-  "pochmann defende criacao de big tech publica brasileira no governo lul": 1797181855013,
-  "agua mineral perde aliquota zero de tributos": 1797239333297,
-  "congresso tera semana de esforco para aprovar orcamento de 2027": 1797240055630,
+  "_worker": "2026-12-19T09:09:21.888Z",
   "96 7 dos juizes ganham acima do teto de r 46 mil mesmo apos regra do s": 1797325848057,
   "c 226 mara aprova imposto de 5 sobre receitas de big techs di 225 rio ": 1797412142187,
   "orcamento 2027 governo propoe reduzir verbas de pe de meia farmacia po": 1797412271683,
@@ -79,5 +77,8 @@
   "camara aprova o programa desenrola 3 0 prevendo a compra de ate r 15 b": 1797498559339,
   "pec do ajuste fiscal o direito do governo de nao pagar o que deve": 1797498654051,
   "camara aprova projeto que divide custo de baterias com consumidores": 1797527891657,
-  "ldo congresso blinda fundo partidario garante emendas para derrotados ": 1797585147212
+  "ldo congresso blinda fundo partidario garante emendas para derrotados ": 1797585147212,
+  "sem diesel e sem energia cuba volta a foice e producao de alimentos de": 1797671361917,
+  "em cuba a colheita voltou a idade da foice": 1797671361917,
+  "com gastos em salao de beleza e drinques na campanha deputada eleita p": 1797672316990
 }

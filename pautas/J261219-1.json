@@ -1,0 +1,182 @@
+{
+  "id": "J261219-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-19T09:25:19.119Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Deputada deve devolver gastos de campanha",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Com gastos em salão de beleza e drinques na campanha, deputada eleita pelo PL terá de devolver quase R$ 400 mil",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQQldrcVBCWWNVeC1HVFhGYnpCZUJiQi1BWmhrNkx5aGNDQ1gwbGRGTmJQTXJSc091ZkhKTUstTEhqbHVpclNHbmlLTzFxTmp1UHFyUS15ektFUW5BbWZGTDhLYjRKbnFtOVA1VWhDWFNuTjY1Qlp0NEo4ekNlcjZLRjZWUFRhMGQ0NGZ6anNKQ193cS1HS0FXR3M3ZTVIeEJMaFYwUGo5cG5vWXRvbkVzYVhhYnA1ckxHbGRkRzg1LWdWWm52ZW13TjF0aHVjaHM?oc=5",
+      "data": 1797644880000,
+      "veiculo": "SB News",
+      "chave": "com gastos em salao de beleza e drinques na campanha deputada eleita p",
+      "id": 76,
+      "nota": 8,
+      "assunto": "Deputada gasta em salão"
+    },
+    "tema_manual": "Eleições e partidos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A deputada eleita pelo PL no RS Ali Klemt terá de devolver R$ 396.260,43 ao Tesouro Nacional após ter as contas de campanha rejeitadas por unanimidade pela Justiça Eleitoral em sessão na terça-feira (15).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "clicrbs.com.br",
+          "grupomissoes.com.br"
+        ]
+      },
+      {
+        "texto": "A candidatura registrou um total de despesas de R$ 539.871,89 segundo o portal DivulgaCand, do Tribunal Superior Eleitoral.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "clicrbs.com.br",
+          "grupomissoes.com.br"
+        ]
+      },
+      {
+        "texto": "Entre os gastos apontados pela Justiça Eleitoral na prestação de contas estão um serviço de drinkeria no valor de R$ 3.990 e um gasto de R$ 500 com salão de beleza.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "clicrbs.com.br",
+          "grupomissoes.com.br"
+        ]
+      },
+      {
+        "texto": "Segundo a defesa de Ali Klemt, as bebidas e o salão foram contratados para um evento de arrecadação da campanha e os convidados pagaram ingresso de entrada para cobrir os custos.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "clicrbs.com.br",
+          "grupomissoes.com.br"
+        ]
+      },
+      {
+        "texto": "A defesa informou que um recurso será apresentado para esclarecer a realização e a regularidade de cada um dos serviços e que a deputada foi diplomada nesta sexta-feira (18).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "clicrbs.com.br",
+          "grupomissoes.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Decisão do Tribunal Regional Eleitoral (TRE) que rejeitou as contas de campanha da deputada eleita Ali Klemt em sessão na terça-feira (15).",
+    "consulta_oficial": "prestação de contas Ali Klemt TRE RS",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Conferir se houve julgamento de recurso no TRE ou instâncias superiores.",
+    "nao_da_para_afirmar": "Que a decisão de devolução dos valores seja definitiva, uma vez que a defesa informou que vai recorrer.",
+    "falta": "Inteiro teor da decisão do TRE e cópia do recurso apresentado pela defesa.",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — Cria um contraste irônico e chamativo entre os gastos da festa e o dinheiro público."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "gauchazh.clicrbs.com.br",
+      "titulo": "Deputada eleita pelo PL no RS terá de devolver R$ 400 mil do fundo eleitoral; parte teria sido usada com salão de beleza e drinques | GZH",
+      "url": "https://gauchazh.clicrbs.com.br/colunistas/rosane-de-oliveira/noticia/2026/12/deputada-eleita-pelo-pl-no-rs-tera-de-devolver-r-400-mil-do-fundo-eleitoral-parte-teria-sido-usada-com-salao-de-beleza-e-drinques-cmxtbjbq2018t01g9rytbfe6y.html",
+      "data": "Fri, 18 Dec 2026 18:25:23 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "grupomissoes.com.br",
+      "titulo": "Deputada eleita pelo no RS terá de devolver R$ 400 mil do fundo eleitoral; parte teria sido usada com salão de beleza e drinques",
+      "url": "https://grupomissoes.com.br/deputada-eleita-pelo-no-rs-tera-de-devolver-r-400-mil-do-fundo-eleitoral-parte-teria-sido-usada-com-salao-de-beleza-e-drinques",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "almg.gov.br",
+      "titulo": "Chiara Biondini / PL - Assembleia Legislativa de Minas Gerais",
+      "url": "https://www.almg.gov.br/deputados/chiara-biondini/28863",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "sbnewsrs.com.br",
+      "titulo": "Justiça Eleitoral condena Celso Lopes por compra de votos e apoio de facção criminosa em São Borja",
+      "url": "https://sbnewsrs.com.br/justica-eleitoral-cassa-diploma-de-suplente-do-pdt-e-anula-614-votos-em-sao-borja",
+      "data": "",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Devolução de gastos de campanha de deputada eleita",
+    "cartao_aconteceu": "A Justiça Eleitoral rejeitou as contas de campanha da deputada eleita Ali Klemt e determinou a devolução de R$ 396.260,43 ao Tesouro Nacional devido a gastos como salão de beleza e drinques.",
+    "cartao_debate": "Quem deve pagar pelas despesas de campanha: o eleitor via fundo público ou o próprio candidato?",
+    "cartao_lado": "O uso de recursos públicos em campanhas eleitorais financia privilégios políticos com o dinheiro extraído compulsoriamente dos produtores.",
+    "linha": "minarquista",
+    "linha_motivo": "O uso de fundos estatais para campanhas eleitorais fere o princípio do governo limitado e da propriedade privada.",
+    "principio": "O Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
+    "divergencia": "Liberais divergem sobre o financiamento público de campanhas, alguns aceitando regras mínimas de transparência enquanto outros rejeitam qualquer fundo partidário.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Campanha open bar paga pelo Tesouro?",
+    "ganchos_alternativos": [
+      "Drinques e salão na fatura da campanha.",
+      "Salão de beleza e drinques na prestação de contas."
+    ],
+    "legenda": "R$ 396.260,43 para devolver ao Tesouro. A Justiça Eleitoral rejeitou as contas da deputada eleita pelo PL Ali Klemt, que teve um total de despesas de R$ 539.871,89 segundo o DivulgaCand do TSE, incluindo R$ 3.990 em serviços de drinkeria e R$ 500 em salão de beleza. Segundo a defesa, os gastos foram para um evento de arrecadação onde os convidados pagaram ingressos. Chuta: quantos brindes mais cabem no orçamento da eleição?",
+    "cta": "Manda pra quem curte open bar",
+    "story": "Você acha justo usar dinheiro público para pagar despesas de campanha?",
+    "enquete": [
+      "Claro que não",
+      "Absurdo total"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post estruturado corretamente com base nos fatos checados e alinhado ao manual.",
+    "manchete": "R$ 396.260,43 para devolver após drinques e salão na campanha.",
+    "nota_visual": "Fundo preto com tarja amarela, destacando o valor de R$ 396.260,43 e os gastos com salão e drinques.",
+    "subtitulo": "Justiça rejeita contas de deputada eleita.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      993,
+      994
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-19T09:25:19.119Z",
+      "acao": "criado"
+    }
+  ]
+}
