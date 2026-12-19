@@ -1,0 +1,277 @@
+{
+  "id": "J261218-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-19T02:02:42.297Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Mito × Fato: Os mais ricos no Brasil nao pagam impostos comparados aos mais pobres.",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Os mais ricos no Brasil nao pagam impostos comparados aos mais pobres.",
+      "link": "especial Mito × Fato",
+      "veiculo": "Mito × Fato",
+      "data": 1797645686046,
+      "chave": "os mais ricos no brasil nao pagam impostos comparados aos mais pobres",
+      "assunto": "Mito × Fato: Os mais ricos no Brasil nao pagam impostos comparados aos mais pobres.",
+      "encomenda": true
+    },
+    "tema_manual": "",
+    "duracao": [
+      15,
+      30
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Um estudo publicado pelo Ipea e conduzido pelo economista Sérgio Wulff Gobetti aponta que contribuintes com alta renda pagam proporcionalmente menos impostos que a população assalariada.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "apet.org.br",
+          "taxpratico.com.br",
+          "riocarta.com"
+        ]
+      },
+      {
+        "texto": "Cerca de 800 mil contribuintes com renda média anual de R$ 449 mil enfrentam uma alíquota efetiva de 14,2%, valor similar ao imposto pago por um assalariado que ganha aproximadamente R$ 6 mil mensais.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          5
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "apet.org.br",
+          "taxpratico.com.br"
+        ]
+      },
+      {
+        "texto": "Para os 0,01% mais ricos, com rendas anuais superiores a R$ 26 milhões, a alíquota efetiva chega a apenas 12,9%.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "apet.org.br",
+          "taxpratico.com.br",
+          "riocarta.com"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "A pauta generaliza a situação como se os ricos não pagassem absolutamente nenhum imposto, quando os dados apontam alíquotas efetivas específicas em torno de 12,9% a 14,2%.",
+    "falta": "Nenhuma",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre o estudo do Ipea e as alíquotas pagas pelos mais ricos versus assalariados está confirmado por múltiplas fontes oficiais e jornalísticas.",
+    "ajustes": []
+  },
+  "alertas": [
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)"
+  ],
+  "revisao": [
+    "✏️ corrigido [ortografia] \"segundo o Agência Brasil\" → \"segundo a Agência Brasil\" — Nome do veículo com artigo errado, deve ser segundo a Agência Brasil",
+    "🪝 gancho trocado pela opção mais forte — A opção 1 é mais intrigante e direta para o feed que as demais."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "apet.org.br",
+      "titulo": "Relatório do Ipea aponta desigualdade tributária no Brasil: quanto maior a renda, menor a carga tributária – APET",
+      "url": "https://apet.org.br/noticia/relatorio-do-ipea-aponta-desigualdade-tributaria-no-brasil-quanto-maior-a-renda-menor-a-carga-tributaria",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "taxpratico.com.br",
+      "titulo": "https://www.taxpratico.com.br/pagina/relatorio-do-ipea-aponta-desigualdade-tributaria-no-brasil-quanto-maior-a-renda-menor-a-carga-tributaria",
+      "url": "https://www.taxpratico.com.br/pagina/relatorio-do-ipea-aponta-desigualdade-tributaria-no-brasil-quanto-maior-a-renda-menor-a-carga-tributaria",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "riocarta.com",
+      "titulo": "Estudo do Ipea revela falhas na progressividade tributária brasileira",
+      "url": "https://www.riocarta.com/blog/estudo-do-ipea-revela-falhas-na-progressividade-tributaria-brasileira",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "movimentoeconomico.com.br",
+      "titulo": "Imposto Global Mínimo: Ipea propõe 14% sobre super-ricos",
+      "url": "https://movimentoeconomico.com.br/economia/2025/07/17/imposto-global-minimo-ipea-propoe-14-sobre-super-ricos",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Estudo do Ipea aponta injustiça tributária no Brasil | Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2024-10/estudo-do-ipea-aponta-injustica-tributaria-no-brasil",
+      "data": "",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Carga tributária sobre alta renda",
+    "cartao_aconteceu": "Estudo do Ipea indica que rendas acima de R$ 449 mil anuais e o topo de 0,01% com mais de R$ 26 milhões pagam alíquotas efetivas de 14,2% e 12,9%.",
+    "cartao_debate": "Quem paga mais imposto proporcionalmente no Brasil?",
+    "cartao_lado": "A taxação efetiva menor no topo revela que a estrutura tributária atual gera distorções em vez de justiça.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Foca na análise dos efeitos reais da tributação e na divisão fiscal da sociedade.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
+    "divergencia": "Enquanto alguns defendem alíquotas maiores para o topo, outros apontam que o problema é o excesso de tributos sobre consumo que esmaga a base.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos.",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Alíquota menor no topo?",
+    "ganchos_alternativos": [
+      "O rico não paga imposto?",
+      "Quem paga menos imposto?"
+    ],
+    "legenda": "Quem ganha mais de R$ 26 milhões por ano paga uma alíquota efetiva de 12,9%, segundo a Agência Brasil. Enquanto isso, quem ganha R$ 6 mil mensais enfrenta uma carga proporcional similar de 14,2%, conforme dados do Ipea. O sistema fiscal brasileiro consegue a proeza de cobrar quase a mesma proporção de quem tem muito e de quem vive de salário. Chuta: quanto tempo até o próximo imposto surtir efeito?",
+    "cta": "Manda pra quem tem o contracheque mordido",
+    "story": "Você acha que o sistema tributário atual é justo com o trabalhador?",
+    "enquete": [
+      "Sim, é justo",
+      "Não, é injusto"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Dentro das regras do especial Mito x Fato e com dados verificados.",
+    "roteiro": [
+      {
+        "tempo": "0-5s",
+        "fala": "Alíquota menor no topo?",
+        "tela": "MITO: Rico não paga imposto",
+        "visual": "Texto gigante em vermelho sobre fundo preto com textura.",
+        "destaques": [
+          "MITO",
+          "RICO NÃO PAGA"
+        ],
+        "busca": "luxury car traffic city",
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "trabalhador",
+              "acao": "susto",
+              "lado": "esq"
+            }
+          ]
+        }
+      },
+      {
+        "tempo": "5-11s",
+        "fala": "Segundo a Agência Brasil, os 0,01% mais ricos pagam uma alíquota de doze vírgula nove por cento.",
+        "tela": "FATO: 12,9% no topo",
+        "visual": "Número grande em amarelo na tela.",
+        "destaques": [
+          "FATO",
+          "12,9%"
+        ],
+        "busca": "tax documents desk",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "executivo",
+              "acao": "apontar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "12,9%"
+          }
+        }
+      },
+      {
+        "tempo": "11-17s",
+        "fala": "Quem ganha R$ 449 mil por ano paga quatorze vírgula dois por cento. O valor empata com quem ganha R$ 6 mil mensais.",
+        "tela": "14,2% para o topo",
+        "visual": "Gráfico simples de comparação de alíquotas.",
+        "destaques": [
+          "14,2%",
+          "R$ 449 MIL"
+        ],
+        "busca": "calculator bills home",
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "parado",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "R$ 449 MIL"
+          }
+        }
+      },
+      {
+        "tempo": "17-22s",
+        "fala": "O sistema cobra igual de quem tem milhões e de quem vive de salário.",
+        "tela": "Carga desigual",
+        "visual": "Tarja amarela com a punchline final.",
+        "destaques": [
+          "COBRA IGUAL",
+          "SISTEMA"
+        ],
+        "busca": "empty wallet hands",
+        "cena3d": {
+          "cenario": "plenario",
+          "personagens": [
+            {
+              "cargo": "deputado",
+              "acao": "negar",
+              "lado": "centro"
+            }
+          ]
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "Alíquota efetiva no topo",
+    "nota_visual": "Fundo preto, números em amarelo grande com fonte Anton.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      991,
+      992
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-19T02:02:42.297Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "mito",
+  "tema_especial": "Os mais ricos no Brasil nao pagam impostos comparados aos mais pobres.",
+  "fontes_pautas": []
+}
