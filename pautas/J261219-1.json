@@ -1,6 +1,6 @@
 {
   "id": "J261219-1",
-  "status": "pendente",
+  "status": "aprovado",
   "versao": 1,
   "criado": "2026-12-19T09:25:19.119Z",
   "formato": "imagem",
@@ -177,6 +177,34 @@
     {
       "ts": "2026-12-19T09:25:19.119Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-19T11:21:26.098Z",
+      "acao": "aprovado"
+    },
+    {
+      "ts": "2026-12-19T11:21:26.141Z",
+      "acao": "agendado para 2026-12-19T15:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-19T11:22:03.940Z",
+      "acao": "arte gerada (numero, 1 imagem(ns))"
     }
-  ]
+  ],
+  "agendado": "2026-12-19T15:00:00.000Z",
+  "arte": {
+    "variante": "numero",
+    "arquivos": [
+      "pautas/J261219-1-arte/arte.png"
+    ],
+    "gerada": "2026-12-19T11:22:03.940Z",
+    "foto": {
+      "credito": "Foto: domínio público · Wikimedia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Vistas_de_Bras%C3%ADlia_-_C%C3%A2mara_dos_Deputados_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "banco": "wikimedia",
+      "licenca": "domínio público",
+      "livre": "pdm",
+      "conferida": true
+    }
+  }
 }
