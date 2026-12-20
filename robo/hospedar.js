@@ -14,17 +14,31 @@ const pat = () => { const t = process.env.JARARACA_PAT; if (!t) throw new Error(
 
 const urlPublica = caminho => 'https://raw.githubusercontent.com/' + DONO() + '/' + REPO_MIDIA() + '/' + RAMO() + '/' + caminho;
 
-async function github(metodo, caminho, corpo) {
-  const r = await fetch('https://api.github.com' + caminho, {
-    method: metodo,
-    headers: { authorization: 'Bearer ' + pat(), accept: 'application/vnd.github+json', 'user-agent': 'jararaca-robo' },
-    body: corpo ? JSON.stringify(corpo) : undefined,
-    signal: AbortSignal.timeout(60000)
-  });
-  const j = await r.json().catch(() => ({}));
+// 20/12/2026 (J261220-2): o GitHub devolveu 403 "The rule did not run because of a timeout" ao subir o vídeo longo.
+// Isso é falha passageira dele (as regras do repositório não terminaram a tempo), não falta de permissão:
+// tenta de novo, e só culpa o token num 403 de verdade.
+const passageiro = (status, msg) => [500, 502, 503, 504].includes(status) || (status === 403 && /did not run because of a timeout|secondary rate limit/i.test(msg || ''));
+const dormir = ms => new Promise(r => setTimeout(r, ms));
+async function github(metodo, caminho, corpo, tentativas = 4) {
+  let r, j;
+  for (let t = 1; ; t++) {
+    try {
+      r = await fetch('https://api.github.com' + caminho, {
+        method: metodo,
+        headers: { authorization: 'Bearer ' + pat(), accept: 'application/vnd.github+json', 'user-agent': 'jararaca-robo' },
+        body: corpo ? JSON.stringify(corpo) : undefined,
+        signal: AbortSignal.timeout(metodo === 'PUT' ? 180000 : 60000)
+      });
+    } catch (e) { if (t < tentativas) { await dormir(github.espera * t); continue; } throw new Error('GitHub sem resposta (' + e.message + ')'); }
+    j = await r.json().catch(() => ({}));
+    if (r.ok || !passageiro(r.status, j.message) || t >= tentativas) break;
+    console.log(new Date().toISOString(), 'GitHub ' + r.status + ' (' + (j.message || '') + '): tentando de novo (' + t + ')');
+    await dormir(github.espera * t);
+  }
   if (!r.ok) {
     const alvo = DONO() + '/' + REPO_MIDIA();
-    const dica = r.status === 403 ? ' → o JARARACA_PAT não tem permissão de ESCRITA em ' + alvo
+    const dica = passageiro(r.status, j.message) ? ' → falha passageira do GitHub (tentei ' + tentativas + ' vezes), não é o token.'
+      : r.status === 403 ? ' → o JARARACA_PAT não tem permissão de ESCRITA em ' + alvo
         + '. Em github.com/settings/personal-access-tokens, abra o token e confira: Repository access = Only select repositories COM ' + REPO_MIDIA()
         + ', e Permissions → Contents = Read and write.'
       : r.status === 404 ? ' → não achei o repositório ' + alvo + ' (ele existe? está com esse nome exato?)'
@@ -33,6 +47,7 @@ async function github(metodo, caminho, corpo) {
   }
   return j;
 }
+github.espera = 20000;   // ms entre tentativas (cresce a cada uma); os testes zeram
 
 // sobe um arquivo (sobrescreve se já existir) e devolve a URL pública
 async function subir(arquivoLocal, caminhoRemoto) {
@@ -70,4 +85,4 @@ async function hospedarArtes(pautaId, arquivosPng, raiz) {
   return urls;
 }
 
-module.exports = { hospedarArtes, subir, urlPublica, comoJpeg };
+module.exports = { hospedarArtes, subir, urlPublica, comoJpeg, github, passageiro };

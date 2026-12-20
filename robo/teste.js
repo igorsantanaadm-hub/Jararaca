@@ -470,4 +470,28 @@ t('caricaturas (v14.1): só quem está nos fatos, gesto neutro, sem repasse, nom
   assert.ok(!x.cena.personagens[0].etiqueta, 'desligadas no config: genérico');
   assert.ok(/👤 LULA \(caricatura\) parado/.test(r3.resumoCenas([{ cena3d: { cenario: 'rua', personagens: [{ cargo: 'presidente', acao: 'falar', pessoa: 'Lula' }] } }], ctx.numeros, ctx)[0]));
 });
+t('hospedar: 403 de "rule timeout" do GitHub é passageiro (tenta de novo), 403 de permissão não', () => {
+  const h = require('./hospedar');
+  assert.ok(h.passageiro(403, 'The rule did not run because of a timeout.'));
+  assert.ok(h.passageiro(502, ''));
+  assert.ok(!h.passageiro(403, 'Resource not accessible by personal access token'));
+  assert.ok(!h.passageiro(404, 'Not Found'));
+});
+// 20/12/2026 (J261220-2): o upload do vídeo longo caiu num 403 passageiro e o robô culpou o token
+(async () => {
+  const h = require('./hospedar'), fetch0 = global.fetch, pat0 = process.env.JARARACA_PAT;
+  process.env.JARARACA_PAT = 'x'; h.github.espera = 0;
+  try {
+    let n1 = 0;
+    global.fetch = async () => (++n1 < 3 ? { ok: false, status: 403, json: async () => ({ message: 'The rule did not run because of a timeout.' }) } : { ok: true, status: 200, json: async () => ({ ok: 1 }) });
+    assert.deepStrictEqual(await h.github('PUT', '/x', {}), { ok: 1 }); assert.strictEqual(n1, 3);
+    let n2 = 0;
+    global.fetch = async () => { n2++; return { ok: false, status: 403, json: async () => ({ message: 'Resource not accessible' }) }; };
+    await assert.rejects(h.github('PUT', '/x', {}), /permissão de ESCRITA/); assert.strictEqual(n2, 1, '403 de permissão não insiste');
+    global.fetch = async () => ({ ok: false, status: 403, json: async () => ({ message: 'The rule did not run because of a timeout.' }) });
+    await assert.rejects(h.github('PUT', '/x', {}), /passageira do GitHub/);
+    console.log('✅ hospedar: tenta de novo no 403 passageiro e só culpa o token no 403 de verdade');
+  } catch (e) { console.error('❌ hospedar (assíncrono):', e.message); process.exitCode = 1; }
+  finally { global.fetch = fetch0; if (pat0 === undefined) delete process.env.JARARACA_PAT; else process.env.JARARACA_PAT = pat0; h.github.espera = 20000; }
+})();
 console.log('\n' + n + ' testes passaram.');

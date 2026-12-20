@@ -520,3 +520,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - O código sorteia por pauta, sem a IA: clima (dia, tarde, nublado, noite, só nas cenas ao ar livre), câmera por cena (8 movimentos) e entrada dos bonecos (andar, cair, virar), sem repetir em cenas seguidas. Pessoa real não "cai do céu".
 - Cenário e gesto saíram da lista fechada do esquema do Gemini (cada opção pesa; ver o 400 do YouTube hoje). Agora são texto livre: `conferirCena` devolve à lista com sinônimos (STF → tribunal). O pedido manda a história andar por lugares, e o Telegram avisa "vídeo repetitivo" se tudo cair num lugar só.
 - Não testado contra o Gemini ao vivo (sem chave nesta sessão). Os quadros renderizados no Chromium ficaram bons.
+
+## 2026-12-20 — Especial do YouTube gerado; upload do vídeo caiu num 403 passageiro **[motor]**
+- PR #16 com merge na main e especial do YouTube rodado à mão: J261220-2 (28 blocos, 622 palavras, ~4 min, abaixo das 750 pedidas). Igor aprovou.
+- O upload do vídeo para o jararaca-midia deu 403 "The rule did not run because of a timeout": falha passageira do GitHub, mas o robô culpou o JARARACA_PAT.
+- `hospedar.js`: 403 desse tipo e 5xx agora tentam de novo (4 vezes, espera crescente, PUT com 3 min de prazo). A dica do token só aparece num 403 de verdade. Teste novo.
