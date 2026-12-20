@@ -668,6 +668,10 @@
     {
       "ts": "2026-12-20T15:00:34.353Z",
       "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2026-12-20T15:05:35.654Z",
+      "acao": "vídeo longo gerado (232 s, 27 MB)"
     }
   ],
   "especial": "youtube",
@@ -678,6 +682,52 @@
     "J261213-1",
     "J261218-51"
   ],
-  "falhas_arte": 2,
-  "render_pedido": "2026-12-20T15:00:34.353Z"
+  "arte": {
+    "variante": "youtube",
+    "video_url": "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261220-2/longo.mp4",
+    "arquivos": [
+      "pautas/J261220-2-arte/capa.jpg"
+    ],
+    "segundos": 232,
+    "mb": 27.1,
+    "capitulos": [
+      {
+        "ini": 0,
+        "titulo": "Abertura"
+      },
+      {
+        "ini": 22.773,
+        "titulo": "A Cide-Digital"
+      },
+      {
+        "ini": 59.159,
+        "titulo": "A Taxa da Água"
+      },
+      {
+        "ini": 94.415,
+        "titulo": "Gastos de Campanha"
+      },
+      {
+        "ini": 140.192,
+        "titulo": "A Big Tech Pública"
+      },
+      {
+        "ini": 166.186,
+        "titulo": "Colapso em Cuba"
+      },
+      {
+        "ini": 214.611,
+        "titulo": "Fechamento"
+      }
+    ],
+    "voz": "Kokoro (reserva: Gemini (voz): resposta sem áudio)",
+    "trilha": {
+      "arquivo": "propria-trap.mp3",
+      "titulo": "Trap — 808 deslizando, chimbal rápido, sino em tom menor (70/140 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-12-20T15:05:35.654Z"
+  }
 }
