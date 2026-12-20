@@ -509,3 +509,14 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Pedido do Igor: o caso de Cuba em Reel, sem fundo preto. A encomenda pelo link foi barrada na checagem (busca fraca na 2ª vez); saiu por "roteiro reel:" com os fatos já checados no J261218-51.
 - Novo campo da pauta `reel_fundo: video`: vale mais que o config (vídeo/foto do Pixabay no fundo, sem gráfico) e desliga o Reel 3D para essa pauta.
 - J261218-51 (carrossel) saiu da agenda das 12h; continua aprovado. Legenda do Reel corrigida: o 95% é das entregas de leite.
+
+## 2026-12-20 — Especial do YouTube voltou a gerar (HTTP 400 do Gemini) **[motor]**
+- O "Jararaca no YouTube" falhou com "schema produces a constraint that has too many states": `minItems: 14` no roteiro, com a `cena3d` (cheia de enums) em cada bloco, estourava o limite do Gemini.
+- O esquema do `youtube_longo` ficou leve: sem `cena3d` e sem `slides` (o 3D só vale para `reel_narrado`), mínimo de 3 blocos como no Reel. O tamanho (750+ palavras, 6 blocos por tema) segue cobrado no pedido.
+- Teste novo em `robo/teste.js` trava o esquema leve e confere que o Reel continua com `cena3d`.
+
+## 2026-12-20 — Reel 3D com mais variedade (v14.2) **[motor]**
+- Pedido do Igor: os vídeos 3D estavam enjoativos. 7 lugares novos (tribunal, hospital, escola, mercado, posto, fábrica, casa: 11 no total) e 4 gestos novos (pensar, desanimar, acenar, correr).
+- O código sorteia por pauta, sem a IA: clima (dia, tarde, nublado, noite, só nas cenas ao ar livre), câmera por cena (8 movimentos) e entrada dos bonecos (andar, cair, virar), sem repetir em cenas seguidas. Pessoa real não "cai do céu".
+- Cenário e gesto saíram da lista fechada do esquema do Gemini (cada opção pesa; ver o 400 do YouTube hoje). Agora são texto livre: `conferirCena` devolve à lista com sinônimos (STF → tribunal). O pedido manda a história andar por lugares, e o Telegram avisa "vídeo repetitivo" se tudo cair num lugar só.
+- Não testado contra o Gemini ao vivo (sem chave nesta sessão). Os quadros renderizados no Chromium ficaram bons.

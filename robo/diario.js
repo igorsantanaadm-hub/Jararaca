@@ -525,8 +525,10 @@ const INCOERENCIA = ['não se aplica', 'discurso x prática', 'meios x fins', 'c
 // v14.0: cena do Reel 3D por bloco (vocabulário fechado do kit; o robô confere de novo em reel3d.conferirCena)
 const R3D = require('./reel3d');
 const CENA3D = { type: 'OBJECT', properties: {
-  cenario: { type: 'STRING', enum: R3D.CENARIOS },
-  personagens: { type: 'ARRAY', items: { type: 'OBJECT', properties: { cargo: { type: 'STRING', enum: R3D.CARGOS }, acao: { type: 'STRING', enum: R3D.ACOES }, lado: { type: 'STRING', enum: R3D.LADOS },
+  // v14.2: cenário e gesto sem lista fechada no esquema (cada opção a mais conta estados no Gemini, que já recusou esquema
+  // pesado em 20/12/2026); as opções vão no pedido e reel3d.conferirCena devolve à lista (sinônimos, senão o padrão)
+  cenario: { type: 'STRING' },
+  personagens: { type: 'ARRAY', items: { type: 'OBJECT', properties: { cargo: { type: 'STRING', enum: R3D.CARGOS }, acao: { type: 'STRING' }, lado: { type: 'STRING', enum: R3D.LADOS },
     pessoa: { type: 'STRING' } }, required: ['cargo', 'acao'] } },
   objeto: { type: 'OBJECT', properties: { tipo: { type: 'STRING', enum: R3D.OBJETOS }, texto: { type: 'STRING' }, titulo: { type: 'STRING' }, carimbo: { type: 'STRING' },
     rotulos: { type: 'ARRAY', items: { type: 'STRING' } }, cores: { type: 'ARRAY', items: { type: 'STRING', enum: R3D.CORES_BLOCO } },
@@ -565,7 +567,9 @@ function schemaConteudo(p) {
   if (p.formato === 'youtube_longo') {
     // capítulo: só no 1º bloco de cada capítulo (vira o marcador de tempo da descrição); título e texto da capa do YouTube
     schema.properties.roteiro.items.properties.capitulo = { type: 'STRING' };
-    schema.properties.roteiro.minItems = 14;
+    // 20/12/2026: minItems 14 + cena3d (cheia de enums) estourava o Gemini ("too many states for serving").
+    // O vídeo longo nunca usa 3D nem slides; o tamanho fica a cargo do pedido (750+ palavras, 6 blocos por tema).
+    delete schema.properties.roteiro.items.properties.cena3d; delete schema.properties.slides;
     schema.properties.titulo_youtube = { type: 'STRING' }; schema.properties.texto_capa = { type: 'STRING' };
     schema.required.push('titulo_youtube', 'texto_capa');
   }

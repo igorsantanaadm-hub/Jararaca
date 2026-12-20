@@ -1,7 +1,7 @@
-// 🐍 Kit do Reel 3D (v14.0, em construção): cenários, bonecos por cargo, ações e objetos de blocos.
+// 🐍 Kit do Reel 3D (v14.0; v14.2 com 11 cenários, 11 gestos, 3 entradas, 8 câmeras e 4 climas): cenários, bonecos por cargo, ações e objetos de blocos.
 // Roda no navegador (dentro do HyperFrames). Recebe a lista de cenas em window.CENAS e desenha cada quadro como
 // função do tempo t: o HyperFrames pode pular para qualquer instante e a imagem sai sempre igual.
-// Cena: { ini, fim, cenario, titulo, sub, personagens:[{cargo, acao, lado}], objeto:{tipo, ...} }
+// Cena: { ini, fim, cenario, titulo, sub, camera, entrada, personagens:[{cargo, acao, lado}], objeto:{tipo, ...} } · window.CLIMA: dia | tarde | nublado | noite
 /* global THREE, gsap */
 (function () {
   const L = 1080, A = 1920, T = window.DURACAO, CENAS = window.CENAS || [], FALA = window.FALA || [];
@@ -30,7 +30,7 @@
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(50, L / A, 0.1, 300);
-  scene.add(new THREE.HemisphereLight('#ffffff', '#6b7a5a', 1.5));
+  const hemi = new THREE.HemisphereLight('#ffffff', '#6b7a5a', 1.5); scene.add(hemi);
   const sol = new THREE.DirectionalLight('#fff6e0', 2.2);
   sol.position.set(8, 16, 10); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
   Object.assign(sol.shadow.camera, { left: -14, right: 14, top: 14, bottom: -6, near: 1, far: 60 });
@@ -80,7 +80,7 @@
       const tig = new THREE.Mesh(new THREE.CylinderGeometry(7, 2.5, 4, 18, 1, true), new THREE.MeshLambertMaterial({ color: '#F4F6F7', side: THREE.DoubleSide, flatShading: true })); tig.position.set(14, 4.4, -28); g.add(tig);
       arvores(g, [[-9, -10], [-12, -16], [9, -11], [13, -17]]);
       nuvens(g);
-      return { ceu };
+      return { ceu, externo: true };
     },
     rua(g) {
       const ceu = '#9ED3F5';
@@ -98,7 +98,7 @@
       }
       [-6, 6].forEach(x => { const p = caixa(0.15, 4, 0.15, '#555'); p.position.set(x, 2, -0.4); g.add(p); const l = caixa(0.8, 0.2, 0.4, '#555'); l.position.set(x + 0.3, 4, -0.4); g.add(l); });
       nuvens(g);
-      return { ceu };
+      return { ceu, externo: true };
     },
     plenario(g) {
       const ceu = '#3B2A20';
@@ -129,6 +129,141 @@
       const mon = caixa(1.6, 1, 0.1, '#222'); mon.position.set(3, 2.2, -4.4); g.add(mon);
       const vaso = caixa(0.6, 0.7, 0.6, '#B5651D'); vaso.position.set(-6, 0.35, -4.5); g.add(vaso);
       const pl = caixa(1.1, 1.4, 1.1, '#3E9B4F'); pl.position.set(-6, 1.4, -4.5); g.add(pl);
+      return { ceu };
+    },
+    // ---- v14.2: lugares novos (20/12/2026), para a história andar por onde o assunto acontece
+    tribunal(g) {
+      const ceu = '#D9D1C3';
+      const chao = caixa(60, 0.1, 60, '#6B4A33', false); chao.position.y = -0.05; g.add(chao);
+      const fundo = caixa(40, 16, 0.4, '#E8E2D6'); fundo.position.set(0, 8, -9); g.add(fundo);
+      [-6.6, -4.4, 4.4, 6.6].forEach(x => { const c = caixa(0.9, 10, 0.9, '#F2EEE6'); c.position.set(x, 5, -8.3); g.add(c);
+        const cap = caixa(1.3, 0.4, 1.3, '#E0D8C8'); cap.position.set(x, 10.1, -8.3); g.add(cap); });
+      const brasao = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 0.15, 24), mat('#C9A227')); brasao.rotation.x = Math.PI / 2; brasao.position.set(0, 7, -8.7); g.add(brasao);
+      const miolo = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.18, 24), mat('#2E5E4E')); miolo.rotation.x = Math.PI / 2; miolo.position.set(0, 7, -8.65); g.add(miolo);
+      [-2.6, 0, 2.6].forEach(x => { const enc = caixa(0.9, 2.6, 0.3, '#2B2B2B'); enc.position.set(x, 3.3, -7.2); g.add(enc); });
+      const banc = caixa(9, 2.2, 1.4, '#5A3A24'); banc.position.set(0, 1.1, -6); g.add(banc);
+      const tampo = caixa(9.4, 0.2, 1.7, '#7A5236'); tampo.position.set(0, 2.3, -6); g.add(tampo);
+      const friso = caixa(9.02, 0.18, 0.05, '#C9A227', false); friso.position.set(0, 1.7, -5.28); g.add(friso);
+      const grade = caixa(12, 0.9, 0.15, '#7A5236'); grade.position.set(0, 0.45, -3.6); g.add(grade);
+      return { ceu };
+    },
+    hospital(g) {
+      const ceu = '#D3E6E8';
+      const chao = caixa(60, 0.1, 60, '#D7E3E2', false); chao.position.y = -0.05; g.add(chao);
+      const parede = caixa(40, 14, 0.4, '#F4F8F8'); parede.position.set(0, 7, -7); g.add(parede);
+      const faixa = caixa(40, 0.5, 0.45, '#7FC8B5', false); faixa.position.set(0, 1.4, -6.8); g.add(faixa);
+      const fundoCruz = caixa(2.2, 2.2, 0.08, '#FFFFFF'); fundoCruz.position.set(-3, 5.6, -6.75); g.add(fundoCruz);
+      [[1.6, 0.5], [0.5, 1.6]].forEach(([w, h]) => { const c = caixa(w, h, 0.1, VERM, false); c.position.set(-3, 5.6, -6.68); g.add(c); });
+      const cama = caixa(3.2, 0.5, 1.5, '#B9C3C7'); cama.position.set(2.9, 0.8, -4.6); g.add(cama);
+      const colchao = caixa(3.1, 0.3, 1.4, '#FFFFFF'); colchao.position.set(2.9, 1.2, -4.6); g.add(colchao);
+      const trav = caixa(0.8, 0.25, 1.1, '#EAF2F7'); trav.position.set(1.75, 1.45, -4.6); g.add(trav);
+      const lencol = caixa(1.9, 0.12, 1.45, '#7FB3D5'); lencol.position.set(3.5, 1.4, -4.6); g.add(lencol);
+      const cabec = caixa(0.15, 1.5, 1.5, '#9FB0B6'); cabec.position.set(1.25, 1.3, -4.6); g.add(cabec);
+      [[1.5, -5.2], [4.3, -5.2], [1.5, -4], [4.3, -4]].forEach(([x, z]) => { const p = caixa(0.12, 0.6, 0.12, '#777'); p.position.set(x, 0.3, z); g.add(p); });
+      const haste = caixa(0.08, 3, 0.08, '#888'); haste.position.set(4.9, 1.5, -4.1); g.add(haste);
+      const soro = caixa(0.35, 0.5, 0.15, '#DFF3FF'); soro.position.set(4.9, 3.05, -4.1); g.add(soro);
+      [-5.4, -4.4, -3.4].forEach(x => { const as = caixa(0.8, 0.12, 0.8, '#2F7FC1'); as.position.set(x, 0.9, -5.6); g.add(as);
+        const co = caixa(0.8, 0.9, 0.12, '#2F7FC1'); co.position.set(x, 1.4, -5.95); g.add(co); const pe = caixa(0.1, 0.85, 0.1, '#555'); pe.position.set(x, 0.43, -5.6); g.add(pe); });
+      return { ceu };
+    },
+    escola(g) {
+      const ceu = '#EFE6C8';
+      const chao = caixa(60, 0.1, 60, '#C9A273', false); chao.position.y = -0.05; g.add(chao);
+      const parede = caixa(40, 14, 0.4, '#F3E7C4'); parede.position.set(0, 7, -7); g.add(parede);
+      const rod = caixa(40, 0.3, 0.45, '#8C6B4A'); rod.position.set(0, 0.15, -6.8); g.add(rod);
+      const moldura = caixa(7.3, 3.3, 0.12, '#8B5E3C'); moldura.position.set(0, 5, -6.78); g.add(moldura);
+      const giz = texturaTexto((x, w, h) => { x.fillStyle = '#2F5D46'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 5;
+        for (let l = 0; l < 5; l++) { x.beginPath(); for (let i = 0; i <= 40; i++) { const px = 40 + i * (w - 80 - (l * 53) % 160) / 40, py = 45 + l * 42 + Math.sin(i * 1.3 + l) * 6; i ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); } }, 512, 256);
+      const lousa = new THREE.Mesh(new THREE.PlaneGeometry(7, 3), new THREE.MeshLambertMaterial({ map: giz })); lousa.position.set(0, 5, -6.7); g.add(lousa);
+      const rel = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.1, 20), mat('#FFFFFF')); rel.rotation.x = Math.PI / 2; rel.position.set(4.6, 7.2, -6.75); g.add(rel);
+      const aro = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.06, 6, 20), mat('#333')); aro.position.set(4.6, 7.2, -6.7); g.add(aro);
+      [-2.6, -4.4].forEach(z => [-3.6, -1.2, 1.2, 3.6].forEach(x => {
+        const tp = caixa(1.2, 0.1, 0.8, '#D9B382'); tp.position.set(x, 1.0, z); g.add(tp); const pe = caixa(0.1, 1, 0.6, '#666'); pe.position.set(x, 0.5, z); g.add(pe);
+        const as = caixa(0.7, 0.08, 0.7, '#2F6FB0'); as.position.set(x, 0.6, z + 0.75); g.add(as); const co = caixa(0.7, 0.7, 0.08, '#2F6FB0'); co.position.set(x, 0.95, z + 1.1); g.add(co); }));
+      return { ceu };
+    },
+    mercado(g) {
+      const ceu = '#F2EDE0';
+      const chao = caixa(60, 0.1, 60, '#E9E4D9', false); chao.position.y = -0.05; g.add(chao);
+      const parede = caixa(40, 14, 0.4, '#F7F3EA'); parede.position.set(0, 7, -9); g.add(parede);
+      const prod = ['#E74C3C', '#F1C40F', '#3498DB', '#2ECC71', '#E67E22', '#9B59B6', '#ECF0F1', '#1ABC9C'];
+      [-3.3, 3.3].forEach((gx, gi) => {
+        const est = caixa(4, 3.6, 1, '#C8CDD2'); est.position.set(gx, 1.8, -6.6); g.add(est);
+        [0.55, 1.55, 2.55].forEach((y, lv) => { const pr = caixa(4.05, 0.08, 1.1, '#9AA3AD', false); pr.position.set(gx, y - 0.34, -6.1); g.add(pr);
+          for (let i = 0; i < 7; i++) { const b = caixa(0.44, 0.55 + ((i + lv) % 3) * 0.08, 0.45, prod[(i * 3 + lv + gi) % prod.length]); b.position.set(gx - 1.6 + i * 0.53, y, -5.9); g.add(b); } });
+      });
+      const oferta = placa('OFERTA', { largura: 3, altura: 0.9, fundo: VERM, cor: '#FFFFFF', borda: VERM }); oferta.position.set(0, 6, -8.7); g.add(oferta);
+      const cesto = caixa(1.1, 0.7, 0.75, '#B0B7BE'); cesto.position.set(4.3, 1.05, -1.6); g.add(cesto);
+      const alca = caixa(0.08, 0.6, 0.75, '#7F8C8D'); alca.position.set(4.9, 1.5, -1.6); g.add(alca);
+      [[3.85, -1.9], [4.75, -1.9], [3.85, -1.3], [4.75, -1.3]].forEach(([x, z]) => { const r = caixa(0.15, 0.15, 0.15, '#222'); r.position.set(x, 0.1, z); g.add(r); });
+      const hast = caixa(0.06, 0.55, 0.06, '#7F8C8D'); hast.position.set(4.3, 0.45, -1.6); g.add(hast);
+      return { ceu };
+    },
+    posto(g) {
+      const ceu = '#9ED3F5';
+      chaoVerde(g);
+      const asf = caixa(60, 0.05, 26, '#55595F', false); asf.position.set(0, 0.025, -7); g.add(asf);
+      const teto = caixa(14, 0.8, 7, '#F4F4F4'); teto.position.set(0, 6.2, -6.5); g.add(teto);
+      const friso = caixa(14.05, 0.3, 7.05, VERM, false); friso.position.set(0, 5.75, -6.5); g.add(friso);
+      [[-4.5, -4], [4.5, -4], [-4.5, -9], [4.5, -9]].forEach(([x, z]) => { const p = caixa(0.5, 5.8, 0.5, '#DADADA'); p.position.set(x, 2.9, z); g.add(p); });
+      [-2.2, 2.2].forEach(x => {
+        const ilha = caixa(1.8, 0.25, 1.2, '#BFBFBF'); ilha.position.set(x, 0.12, -6.3); g.add(ilha);
+        const bomba = caixa(0.9, 1.8, 0.6, '#E9E9E9'); bomba.position.set(x, 1.15, -6.3); g.add(bomba);
+        const topo = caixa(0.92, 0.35, 0.62, VERM); topo.position.set(x, 2.2, -6.3); g.add(topo);
+        const visor = caixa(0.5, 0.3, 0.02, '#1B2A33', false); visor.position.set(x, 1.6, -5.99); g.add(visor);
+        const mang = caixa(0.07, 0.9, 0.07, '#222'); mang.position.set(x + 0.52, 1.1, -6.15); g.add(mang); });
+      const carro = new THREE.Group();
+      const lat = caixa(2.8, 0.8, 1.3, '#2E86C1'); lat.position.y = 0.7; carro.add(lat);
+      const cab = caixa(1.5, 0.6, 1.2, '#2E86C1'); cab.position.set(-0.2, 1.4, 0); carro.add(cab);
+      const vid = caixa(1.52, 0.4, 1.22, '#BFE3F7', false); vid.position.set(-0.2, 1.45, 0); carro.add(vid);
+      [[-0.9, 0.62], [0.9, 0.62], [-0.9, -0.62], [0.9, -0.62]].forEach(([x, z]) => { const r = caixa(0.55, 0.55, 0.2, '#1D1D1F'); r.position.set(x, 0.3, z); carro.add(r); });
+      carro.position.set(-4.8, 0, -5); g.add(carro);
+      const poste = caixa(0.4, 6, 0.4, '#888'); poste.position.set(5.6, 3, -12); g.add(poste);
+      const tot = caixa(2, 2.6, 0.3, '#1D3557'); tot.position.set(5.6, 6.6, -12); g.add(tot);
+      [5.9, 6.6, 7.3].forEach(y => { const l = caixa(1.6, 0.4, 0.05, '#F4F4F4', false); l.position.set(5.6, y, -11.83); g.add(l); });
+      nuvens(g);
+      return { ceu, externo: true };
+    },
+    fabrica(g) {
+      const ceu = '#B8CAD6';
+      const chao = caixa(80, 0.1, 80, '#A9A9A2', false); chao.position.y = -0.05; g.add(chao);
+      const faixa = caixa(30, 0.02, 0.2, '#F1C40F', false); faixa.position.set(0, 0.01, -1); g.add(faixa);
+      const galpao = caixa(18, 6, 8, '#8D99A6'); galpao.position.set(0, 3, -14); g.add(galpao);
+      for (let x = -7.5; x <= 7.5; x += 3) { const t = caixa(3.3, 0.25, 8.2, '#6C7A89'); t.position.set(x, 6.7, -14); t.rotation.z = 0.42; g.add(t); }
+      const portao = caixa(4, 4, 0.1, '#5D6D7E'); portao.position.set(0, 2, -9.95); g.add(portao);
+      const batente = caixa(4.4, 0.3, 0.12, '#F1C40F'); batente.position.set(0, 4.1, -9.9); g.add(batente);
+      [-5, -2.6].forEach((x, i) => {
+        const ch = caixa(1.2, 10, 1.2, '#B03A2E'); ch.position.set(x, 5, -17); g.add(ch);
+        const anel = caixa(1.25, 0.4, 1.25, '#F4F4F4', false); anel.position.set(x, 8.6, -17); g.add(anel);
+        for (let n = 0; n < 4; n++) { const f = caixa(1.1, 1.1, 1.1, '#E5E8EA', false); g.add(f);
+          f.userData.anima = t => { const k = ((t * 0.5 + n * 0.25 + i * 0.13) % 1); f.position.set(x + k * 1.5, 10.4 + k * 5, -17); f.scale.setScalar(0.6 + k * 1.4); }; }
+      });
+      [[-4.3, 0.6, -3], [-4.3, 1.8, -3], [-3.1, 0.6, -3.2], [4.5, 0.6, -2.6]].forEach(([x, y, z]) => { const c = caixa(1.15, 1.15, 1.15, '#B9895A'); c.position.set(x, y, z); g.add(c); });
+      const pal = caixa(2.6, 0.18, 1.4, '#8E6B3A'); pal.position.set(-3.7, 0.09, -3.1); g.add(pal);
+      return { ceu, externo: true };
+    },
+    casa(g) {
+      const ceu = '#F2E4D2';
+      const chao = caixa(60, 0.1, 60, '#B98B5E', false); chao.position.y = -0.05; g.add(chao);
+      const tapete = caixa(6, 0.04, 3, '#C0392B', false); tapete.position.set(0, 0.02, -2.8); g.add(tapete);
+      const parede = caixa(40, 14, 0.4, '#E8D7B9'); parede.position.set(0, 7, -7); g.add(parede);
+      const rod = caixa(40, 0.3, 0.45, '#8C6B4A'); rod.position.set(0, 0.15, -6.8); g.add(rod);
+      const sofa = caixa(4.2, 0.9, 1.4, '#5D6D7E'); sofa.position.set(-2, 0.45, -5.4); g.add(sofa);
+      const enc = caixa(4.2, 1.2, 0.35, '#4F5D6B'); enc.position.set(-2, 1.3, -6); g.add(enc);
+      [-4.1, 0.1].forEach(x => { const b = caixa(0.35, 1.1, 1.4, '#4F5D6B'); b.position.set(x, 0.55, -5.4); g.add(b); });
+      const alm = caixa(0.8, 0.6, 0.25, '#F7DC6F'); alm.position.set(-3.2, 1.25, -5.6); alm.rotation.z = 0.2; g.add(alm);
+      const rack = caixa(2.6, 0.7, 0.7, '#6E4A2F'); rack.position.set(3.6, 0.35, -5.6); g.add(rack);
+      const tv = caixa(2.4, 1.4, 0.12, '#111'); tv.position.set(3.6, 1.6, -5.7); g.add(tv);
+      const tela = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.2), new THREE.MeshBasicMaterial({ color: '#3A7BD5' })); tela.position.set(3.6, 1.6, -5.63); g.add(tela);
+      const jan = caixa(2.4, 2, 0.1, '#9ED3F5', false); jan.position.set(0.8, 4.6, -6.75); g.add(jan);
+      const mold = caixa(2.7, 0.2, 0.2, '#FFFFFF'); mold.position.set(0.8, 3.5, -6.7); g.add(mold);
+      const quadro = caixa(1.4, 1, 0.08, '#8E6B3A'); quadro.position.set(-2, 4.4, -6.75); g.add(quadro);
+      const tela2 = caixa(1.1, 0.75, 0.02, '#A9CCE3', false); tela2.position.set(-2, 4.4, -6.7); g.add(tela2);
+      const haste = caixa(0.1, 2.6, 0.1, '#333'); haste.position.set(-4.9, 1.3, -5.5); g.add(haste);
+      const cupula = caixa(0.9, 0.6, 0.9, '#F7DC6F'); cupula.position.set(-4.9, 2.8, -5.5); g.add(cupula);
+      const mesa = caixa(1.8, 0.12, 0.9, '#8B5E3C'); mesa.position.set(0.4, 0.7, -3.4); g.add(mesa);
+      [[-0.4, -3.75], [1.2, -3.75], [-0.4, -3.05], [1.2, -3.05]].forEach(([x, z]) => { const p = caixa(0.1, 0.65, 0.1, '#5E3E25'); p.position.set(x, 0.32, z); g.add(p); });
+      [[0.1, 0.25], [0.6, -0.3]].forEach(([dx, r]) => { const papel = caixa(0.5, 0.02, 0.7, '#FFFFFF', false); papel.position.set(0.4 + dx, 0.78, -3.4); papel.rotation.y = r; g.add(papel); });
       return { ceu };
     },
   };
@@ -210,19 +345,35 @@
 
   // ações: pose do boneco no instante lt (segundos desde o início da cena). alvoX = para onde apontar/olhar.
   const ENTRADA = [0.15, 1.15];   // todos entram andando nesse intervalo
-  function posar(b, acao, lt, x0, x1, olhar) {
-    const u = b.userData;
-    const k = fase(lt, ENTRADA[0], ENTRADA[1] - ENTRADA[0]);
-    const andando = k > 0 && k < 1;
-    b.position.x = mix(x0, x1, suave(k));
-    const passo = andando ? Math.sin(lt * 11) : 0;
-    u.pernaE.rotation.x = passo * 0.6; u.pernaD.rotation.x = -passo * 0.6;
-    u.corpo.position.y = andando ? Math.abs(Math.sin(lt * 11)) * 0.06 : Math.sin(lt * 2.2) * 0.012;
-    const ladoAndar = x1 > x0 ? Math.PI / 2 : -Math.PI / 2;
-    b.rotation.y = mix(ladoAndar, olhar, suave(fase(lt, ENTRADA[1] - 0.1, 0.35)));
+  // v14.2: entrada = andar (vem de fora) · cair (despenca do alto e quica) · virar (já está lá, de costas, e se vira);
+  // atraso escalona quem entra; 'correr' entra sempre andando, mais rápido, e chega ofegante
+  function posar(b, acao, lt, x0, x1, olhar, entrada, atraso) {
+    const u = b.userData, correndo = acao === 'correr', modo = correndo ? 'andar' : (entrada || 'andar');
+    const E0 = ENTRADA[0] + (atraso || 0), E1 = correndo ? E0 + 0.55 : ENTRADA[1] + (atraso || 0);
+    let andando = false, passo = 0;
+    b.visible = true; b.position.y = 0; u.corpo.rotation.set(0, 0, 0); u.corpo.scale.set(1, 1, 1);
+    u.pernaE.rotation.x = 0; u.pernaD.rotation.x = 0;
+    u.corpo.position.y = Math.sin(lt * 2.2) * 0.012;
+    if (modo === 'andar') {
+      const k = fase(lt, E0, E1 - E0), vel = correndo ? 17 : 11, amp = correndo ? 0.95 : 0.6;
+      andando = k > 0 && k < 1;
+      b.position.x = mix(x0, x1, suave(k));
+      passo = andando ? Math.sin(lt * vel) : 0;
+      u.pernaE.rotation.x = passo * amp; u.pernaD.rotation.x = -passo * amp;
+      if (andando) { u.corpo.position.y = Math.abs(Math.sin(lt * vel)) * (correndo ? 0.12 : 0.06); if (correndo) u.corpo.rotation.x = 0.25; }
+      const ladoAndar = x1 > x0 ? Math.PI / 2 : -Math.PI / 2;
+      b.rotation.y = mix(ladoAndar, olhar, suave(fase(lt, E1 - 0.1, 0.35)));
+    } else if (modo === 'cair') {
+      const kq = fase(lt, E0, 0.6);
+      b.position.x = x1; b.position.y = (1 - outBounce(kq)) * 7; b.visible = kq > 0; b.rotation.y = olhar;
+      u.corpo.scale.y = 1 - Math.sin(fase(lt, E0 + 0.22, 0.2) * Math.PI) * 0.16;   // amassa ao bater no chão
+    } else {
+      const kv = suave(fase(lt, E0, 0.6));
+      b.position.x = x1; b.rotation.y = mix(olhar + Math.PI, olhar, kv); u.corpo.position.y += Math.sin(kv * Math.PI) * 0.18;
+    }
     let bE = andando ? -passo * 0.5 : 0, bD = andando ? passo * 0.5 : 0, zE = 0, zD = 0;
     u.cabeca.rotation.set(0, 0, 0); u.boca.scale.set(1, 1, 1);
-    const a0 = ENTRADA[1] + 0.15, ka = suave(fase(lt, a0, 0.35));
+    const a0 = (modo === 'andar' ? E1 : E0 + 0.65) + 0.15, ka = suave(fase(lt, a0, 0.35));
     if (acao === 'apontar') { const dir = olhar >= 0 ? 1 : -1; if (dir > 0) { bD = mix(bD, -1.35, ka); zD = 0.35 * ka; } else { bE = mix(bE, -1.35, ka); zE = -0.35 * ka; } u.cabeca.rotation.y = 0.3 * ka * dir; }
     if (acao === 'comemorar') { const kb = outBack(fase(lt, a0, 0.35)); bE = mix(bE, -2.8, kb); bD = mix(bD, -2.8, kb); zE = -0.3 * kb; zD = 0.3 * kb;
       if (lt > a0) u.corpo.position.y = Math.abs(Math.sin((lt - a0) * 7)) * 0.3; u.boca.scale.y = 1 + kb * 2; }
@@ -232,6 +383,14 @@
       if (lt > a0) u.cabeca.rotation.y = Math.sin((lt - a0) * 8) * 0.35 * ka; }
     if (acao === 'falar') { if (lt > a0) { u.boca.scale.y = 1 + Math.abs(Math.sin((lt - a0) * 14)) * 2.2; bD = mix(bD, -0.8 + Math.sin((lt - a0) * 3) * 0.3, ka); zD = 0.2 * ka; } }
     if (acao === 'segurar') { bE = mix(bE, -1.1, ka); bD = mix(bD, -1.1, ka); zE = 0.25 * ka; zD = -0.25 * ka; }
+    // v14.2
+    if (acao === 'pensar') { bD = mix(bD, -2.25, ka); zD = -0.45 * ka; bE = mix(bE, -0.7, ka); zE = 0.55 * ka;   // mão no queixo, outro braço na barriga
+      u.cabeca.rotation.z = 0.14 * ka; if (lt > a0) u.cabeca.rotation.y = Math.sin((lt - a0) * 1.6) * 0.12 * ka; }
+    if (acao === 'desanimar') { u.cabeca.rotation.x = 0.5 * ka; u.corpo.rotation.x = 0.1 * ka; bE = mix(bE, 0.12, ka); bD = mix(bD, 0.12, ka);
+      zE = 0.08 * ka; zD = -0.08 * ka; u.corpo.scale.y = 1 - 0.04 * ka + Math.sin(lt * 1.4) * 0.015 * ka; }
+    if (acao === 'acenar') { bD = mix(bD, -2.9, ka); zD = (0.35 + (lt > a0 ? Math.sin((lt - a0) * 9) * 0.38 : 0)) * ka; u.boca.scale.set(1 + 0.4 * ka, 1 + 0.6 * ka, 1); }
+    if (acao === 'correr') { u.corpo.rotation.x = mix(u.corpo.rotation.x, 0.32, ka); bE = mix(bE, -0.55, ka); bD = mix(bD, -0.55, ka); zE = 0.3 * ka; zD = -0.3 * ka;   // mãos nos joelhos
+      if (lt > a0) { u.corpo.position.y = Math.abs(Math.sin((lt - a0) * 10)) * 0.04; u.boca.scale.y = 1 + Math.abs(Math.sin((lt - a0) * 10)) * 1.6 * ka; } }
     u.bracoE.rotation.set(bE, 0, zE); u.bracoD.rotation.set(bD, 0, zD);
   }
 
@@ -325,6 +484,15 @@
     },
   };
 
+  // ---------------------------------------------------------------- v14.2: clima do vídeo (sorteado por pauta; só muda as cenas ao ar livre)
+  const CLIMAS = {
+    dia: { ceu: null, sol: '#fff6e0', si: 2.2, hemi: 1.5, chao: '#6b7a5a' },
+    tarde: { ceu: '#F2A66E', sol: '#FFB070', si: 2.0, hemi: 1.25, chao: '#7A5A44' },
+    nublado: { ceu: '#AEBBC6', sol: '#EEF2F5', si: 1.2, hemi: 1.8, chao: '#6E7670' },
+    noite: { ceu: '#1E2B4D', sol: '#A9BCFF', si: 0.85, hemi: 0.85, chao: '#2B3350' },
+  };
+  const CLIMA = CLIMAS[window.CLIMA] || CLIMAS.dia;
+
   // ---------------------------------------------------------------- monta cada cena num grupo próprio
   const LADOS = { esq: -1.75, dir: 1.75, centro: 0 };
   const montadas = CENAS.map((c, i) => {
@@ -353,7 +521,9 @@
     const m = montadas[iC]; if (!m) return;
     if (iC !== cenaAtual) {
       montadas.forEach((x, j) => { x.g.visible = j === iC; });
-      scene.background = new THREE.Color(m.cen.ceu); scene.fog = new THREE.Fog(m.cen.ceu, 45, 120);
+      const cl = m.cen.externo ? CLIMA : CLIMAS.dia, ceu = (m.cen.externo && cl.ceu) || m.cen.ceu;
+      scene.background = new THREE.Color(ceu); scene.fog = new THREE.Fog(ceu, 45, 120);
+      sol.color.set(cl.sol); sol.intensity = cl.si; hemi.intensity = cl.hemi; hemi.groundColor.set(cl.chao);
       // textos entram por textContent (vêm da IA): nada de HTML vindo de fora
       tit.textContent = m.c.titulo || ''; sub.textContent = m.c.sub || ''; sub.style.display = m.c.sub ? '' : 'none'; topo.style.display = m.c.titulo && !m.c.final ? '' : 'none';
       const cartao = document.getElementById('cartao');
@@ -361,24 +531,45 @@
       cenaAtual = iC;
     }
     const lt = t - m.c.ini;
-    // câmera: a 1ª cena de congresso abre no prédio e desce; as outras entram com um empurrão lateral
-    const primeira = iC === 0 && m.c.cenario === 'congresso';
-    const lado = iC % 2 ? 1 : -1;
-    const kc = primeira ? suave(fase(lt, 0.2, 1.6)) : suave(fase(lt, 0, 0.9));
-    const resp = Math.sin(t * 0.9) * 0.1;
-    if (primeira) {
+    // câmera (v14.2): o robô sorteia um movimento por cena (m.c.camera) sem repetir o da cena anterior.
+    // abertura: no congresso, o prédio e desce; nos outros lugares, vista do alto que desce até a cena
+    const lado = iC % 2 ? 1 : -1, dur = m.c.fim - m.c.ini, resp = Math.sin(t * 0.9) * 0.1;
+    const alvoX = m.ax * 0.3, tipo = m.c.camera || (iC === 0 ? 'abertura' : 'lateral');
+    const kl = dur > 6 ? suave(fase(lt, 3, dur - 3)) : 0;   // cena longa: passeio lento depois de 3 s
+    const P0 = [0.1, 3.15, 12.4];
+    const ir = (de, k) => camera.position.set(mix(de[0], P0[0], k) + resp, mix(de[1], P0[1], k), mix(de[2], P0[2], k));
+    if (tipo === 'abertura' && m.c.cenario === 'congresso') {
+      const kc = suave(fase(lt, 0.2, 1.6));
       camera.position.set(mix(0, 0.1, kc) + resp, mix(9.5, 3.15, kc), mix(30, 12.4, kc));
-      camera.lookAt(mix(0, m.ax * 0.3, kc), mix(11, 2.85, kc), mix(-30, 0, kc));
+      camera.lookAt(mix(0, alvoX, kc), mix(11, 2.85, kc), mix(-30, 0, kc));
+    } else if (tipo === 'abertura') {
+      const kc = suave(fase(lt, 0.1, 1.5)); ir([0, 13, 7], kc); camera.position.z -= kl * 1.2;
+      camera.lookAt(mix(0, alvoX, kc), mix(0, 2.85, kc), mix(-1, 0, kc));
+    } else if (tipo === 'zoom') {
+      const kc = suave(fase(lt, 0, 1.1)); ir([0, 4.6, 24], kc); camera.position.z -= kl * 1.8; camera.lookAt(alvoX, 2.85, 0);
+    } else if (tipo === 'grua') {
+      const kc = suave(fase(lt, 0, 1.2)); ir([lado * 1.5, 12, 12], kc); camera.position.y += kl * 0.8; camera.position.x += Math.sin(kl * 2) * lado * 0.8; camera.lookAt(alvoX, 2.85, 0);
+    } else if (tipo === 'baixo') {
+      const kc = suave(fase(lt, 0, 1.0));
+      camera.position.set(mix(lado * 2, lado * 0.6, kc) + resp, mix(0.6, 1.35, kc) + kl * 0.7, mix(9.5, 10.6, kc) + kl * 0.8); camera.lookAt(alvoX, 3.2, 0);
+    } else if (tipo === 'orbita') {
+      const ang = mix(lado * 0.65, -lado * 0.25, suave(fase(lt, 0, Math.max(1.5, dur)))), R = 12.3 - suave(fase(lt, 0, 1)) * 0.5;
+      camera.position.set(alvoX + Math.sin(ang) * R + resp, 3.4, Math.cos(ang) * R); camera.lookAt(alvoX, 2.85, 0);
+    } else if (tipo === 'travelling') {
+      const x = mix(lado * 4.5, -lado * 1.2, suave(fase(lt, 0, Math.max(1.5, dur))));
+      camera.position.set(x + resp, 3.0, 12.8 - fase(lt, 0, dur) * 0.8); camera.lookAt(alvoX + x * 0.15, 2.85, 0);
     } else {
-      // cena longa não fica parada: depois de 3 s a câmera passeia devagar em volta do objeto e se aproxima
-      const dur = m.c.fim - m.c.ini, kl = dur > 6 ? suave(fase(lt, 3, dur - 3)) : 0;
-      const ang = kl * 0.5 * -lado;
+      // lateral (o de sempre) e inclinada (o mesmo com a câmera torta, que endireita quase toda)
+      const kc = suave(fase(lt, 0, 0.9)), ang = kl * 0.5 * -lado;
       camera.position.set(mix(lado * 2.2, 0.1, kc) + resp + Math.sin(ang) * 10, mix(4.2, 3.15, kc) + kl * 0.6, mix(15.5, 12.4, kc) - fase(lt, 1, 6) * 0.6 - (1 - Math.cos(ang)) * 10 - kl * 1.2);
-      camera.lookAt(m.ax * 0.3, 2.85, 0);
+      camera.lookAt(alvoX, 2.85, 0);
+      if (tipo === 'inclinada') camera.rotateZ(mix(lado * 0.24, lado * 0.06, kc));
     }
     // personagens: entram pelo lado de fora, olham para o objeto
     m.bonecos.forEach((b, j) => { const x1 = m.pos[j], x0 = x1 + (x1 <= 0 ? -4.5 : 4.5);
-      const olhar = x1 < m.ax ? 0.35 : x1 > m.ax ? -0.35 : 0; posar(b, m.pers[j].acao, lt, x0, x1, olhar);
+      const olhar = x1 < m.ax ? 0.35 : x1 > m.ax ? -0.35 : 0;
+      const entrada = m.c.entrada === 'cair' && m.pers[j].etiqueta ? 'virar' : m.c.entrada;   // pessoa real não despenca do céu
+      posar(b, m.pers[j].acao, lt, x0, x1, olhar, entrada, j * 0.12);
       if (b.userData.etiqueta) b.userData.etiqueta.rotation.y = -b.rotation.y; });
     if (m.anima) m.anima(lt);
     m.extras.forEach(f => f(t));
