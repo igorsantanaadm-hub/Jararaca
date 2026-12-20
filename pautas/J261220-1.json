@@ -1,0 +1,180 @@
+{
+  "id": "J261220-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-20T09:11:16.659Z",
+  "formato": "imagem",
+  "pauta": {
+    "titulo_curto": "Piscinão milionário alaga antes da inauguração em SP",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Piscinão de R$ 145 milhões alaga antes da inauguração em SP",
+      "link": "https://www.poder360.com.br/poder-brasil/piscinao-de-r-145-milhoes-alaga-antes-da-inauguracao-em-sp/",
+      "data": 1797733382000,
+      "veiculo": "Poder360",
+      "chave": "piscinao de r 145 milhoes alaga antes da inauguracao em sp",
+      "id": 62,
+      "nota": 8,
+      "assunto": "Piscinão de R$ 145 milhões alaga antes da inauguração"
+    },
+    "tema_manual": "Gastos Públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O piscinão do Córrego Antonico, no Morumbi, teve o prazo de entrega adiado de dezembro de 2026 para os primeiros meses de 2027 e o governo estadual não aponta dia para a inauguração.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Poder360",
+          "g1",
+          "ocafezinho.com"
+        ]
+      },
+      {
+        "texto": "A chuva de quarta-feira (16) alagou ruas ao redor do piscinão do Córrego Antonico, na Praça Alfredo Gomes, perto da Avenida Jules Rimet.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "ocafezinho.com"
+        ]
+      },
+      {
+        "texto": "A obra do reservatório estadual consumiu aproximadamente R$ 145 milhões e tem capacidade projetada para armazenar 44 milhões de litros de água.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "ocafezinho.com"
+        ]
+      },
+      {
+        "texto": "A SP Águas afirmou que o piscinão já está em operação e retém parte da água da chuva que escoa pelas vias do entorno, mesmo sem a conclusão integral das obras.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3
+        ],
+        "veiculos": [
+          "g1",
+          "ocafezinho.com"
+        ]
+      },
+      {
+        "texto": "Um segundo reservatório, de gestão municipal, consome R$ 289,5 milhões e segue em obras na Praça Roberto Gomes Pedrosa.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          2
+        ],
+        "veiculos": [
+          "ocafezinho.com"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "Em julho de 2024, o governador Tarcísio de Freitas anunciou prazo de execução de 24 meses com investimento previsto de aproximadamente R$ 118 milhões [3].",
+    "lado_b": "O prazo de entrega foi adiado para os primeiros meses de 2027 e o custo informado subiu para cerca de R$ 145 milhões [2][3].",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "que a obra está totalmente paralisada ou inutilizada.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "O fato central está amplamente confirmado por várias fontes jornalísticas com dados coincidentes.",
+    "ajustes": []
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 2 ironiza de forma criativa e específica a falha do reservatório."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "poder360.com.br",
+      "titulo": "Piscinão de R$ 145 milhões alaga antes da inauguração em SP",
+      "url": "https://www.poder360.com.br/poder-brasil/piscinao-de-r-145-milhoes-alaga-antes-da-inauguracao-em-sp",
+      "data": "Sun, 20 Dec 2026 02:23:02 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "ocafezinho.com",
+      "titulo": "Chuva alaga Morumbi ao lado de piscinão de R$ 145 milhões não entregue - O Cafezinho",
+      "url": "https://www.ocafezinho.com/2026-12-19/chuva-alaga-morumbi-ao-lado-de-piscinao-de-r-145-milhoes-nao-entregue",
+      "data": "Sat, 19 Dec 2026 21:55:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "g1.globo.com",
+      "titulo": "Piscinão de R$ 145 milhões no entorno do estádio do Morumbi registra trechos alagados antes de estrutura ser inaugurada | G1",
+      "url": "https://g1.globo.com/sp/sao-paulo/noticia/2026/12/19/piscinao-de-r-145-milhoes-no-entorno-do-estadio-do-morumbi-registra-alagamento-antes-de-ser-inaugurado.ghtml",
+      "data": "Sat, 19 Dec 2026 08:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Piscinão de R$ 145 milhões alaga antes da inauguração",
+    "cartao_aconteceu": "O piscinão do Córrego Antonico, que custou R$ 145 milhões, alagou ruas ao redor após chuva antes mesmo de ser inaugurado.",
+    "cartao_debate": "Como uma obra de R$ 145 milhões consegue alagar antes de ficar pronta?",
+    "cartao_lado": "A gestão pública gasta milhões dos pagadores de impostos em obras que atrasam e falham no objetivo básico.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Ilustra o desperdício crônico e a ineficiência inerentes à gestão estatal de recursos.",
+    "principio": "Tributação",
+    "divergencia": "Liberais divergem sobre o nível tolerável de investimentos públicos em infraestrutura básica.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar",
+    "incoerencia_tipo": "discurso x prática",
+    "gancho": "O piscinão que precisava de um piscinão.",
+    "ganchos_alternativos": [
+      "R$ 145 milhões em água abaixo.",
+      "Inauguração molhada antes da hora."
+    ],
+    "legenda": "Que eficiência: a obra de R$ 145 milhões ficou pronta para alagar antes de inaugurar. Segundo o g1 e ocafezinho.com, o piscinão do Córrego Antonico teve o prazo adiado para 2027 e a chuva da última quarta-feira (16) fez o serviço completo nas ruas ao redor no Morumbi. Chuta: quanto tempo até cobrarem outra taxa para consertar o reservatório?",
+    "cta": "Manda pra quem mora no Morumbi",
+    "story": "Você confia em obra pública entregue no prazo?",
+    "enquete": [
+      "Sim, confio",
+      "Nem um pouco"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post ácido e alinhado aos fatos checados.",
+    "manchete": "R$ 145 milhões e a água ganhou a disputa",
+    "nota_visual": "Fundo preto, número R$ 145 milhões gigante em amarelo #FEC901 e a frase sobre o alagamento antes da inauguração.",
+    "aviso_angulo": "",
+    "estilo_visual": "padrao",
+    "flagrante_factual": "O governo anunciou prazo de execução de 24 meses e custo de cerca de R$ 118 milhões em julho de 2024, mas o custo subiu para aproximadamente R$ 145 milhões e a entrega foi adiada para 2027.",
+    "flagrante_ironico": "Prometeram entregar a solução em dois anos, mas a única entrega pontual foi o alagamento antes da inauguração.",
+    "subtitulo": "Piscinão do Morumbi alaga antes de abrir as portas",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      1003,
+      1004
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-20T09:11:16.659Z",
+      "acao": "criado"
+    }
+  ]
+}

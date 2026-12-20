@@ -1,10 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Quase cem por cento dos juízes acima do teto (96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF) Juízes ganham acima do teto constitucional",
-      "ts": 1797325848057
-    },
-    {
       "t": "Novo imposto sobre big techs e bancos (C&#226;mara aprova imposto de 5% sobre receitas de big techs - Di&#225;rio do Grande ABC) Novo imposto sobre big techs e bancos",
       "ts": 1797412142187
     },
@@ -47,12 +43,14 @@
     {
       "t": "Deputada deve devolver gastos de campanha (Com gastos em salão de beleza e drinques na campanha, deputada eleita pelo PL terá de devolver quase R$ 400 mil) Deputada gasta em salão",
       "ts": 1797672316990
+    },
+    {
+      "t": "Piscinão milionário alaga antes da inauguração em SP (Piscinão de R$ 145 milhões alaga antes da inauguração em SP) Piscinão de R$ 145 milhões alaga antes da inauguração",
+      "ts": 1797757874669
     }
   ],
   "_barradas": {
-    "congresso derruba vetos aos reajustes salariais de servidores publicos": 1797672073312,
-    "nao e so pluvia outra vereadora do pt e dois assessores terao diarias ": 1797672101149,
-    "congresso piora expectativas sobre contas publicas com aprovacao de pa": 1797672165447
+    "lci lca e outros perdem isencao de imposto de renda em 2027 veja o que": 1797757835417
   },
   "_rodadas": {
     "2026-12-13-tarde": "2026-12-13T17:07:44.908Z",
@@ -67,10 +65,10 @@
     "2026-12-18-manha": "2026-12-18T09:09:10.497Z",
     "2026-12-18-tarde": "2026-12-18T17:07:59.405Z",
     "2026-12-19-manha": "2026-12-19T09:09:21.888Z",
-    "2026-12-19-tarde": "2026-12-19T17:07:54.787Z"
+    "2026-12-19-tarde": "2026-12-19T17:07:54.787Z",
+    "2026-12-20-manha": "2026-12-20T09:09:03.729Z"
   },
-  "_worker": "2026-12-19T17:07:54.787Z",
-  "96 7 dos juizes ganham acima do teto de r 46 mil mesmo apos regra do s": 1797325848057,
+  "_worker": "2026-12-20T09:09:03.729Z",
   "c 226 mara aprova imposto de 5 sobre receitas de big techs di 225 rio ": 1797412142187,
   "orcamento 2027 governo propoe reduzir verbas de pe de meia farmacia po": 1797412271683,
   "camara aprova desenrola 3 0 e compra de ate r 15 bilhoes em dividas pe": 1797442013300,
@@ -81,5 +79,6 @@
   "ldo congresso blinda fundo partidario garante emendas para derrotados ": 1797585147212,
   "sem diesel e sem energia cuba volta a foice e producao de alimentos de": 1797671361917,
   "em cuba a colheita voltou a idade da foice": 1797671361917,
-  "com gastos em salao de beleza e drinques na campanha deputada eleita p": 1797672316990
+  "com gastos em salao de beleza e drinques na campanha deputada eleita p": 1797672316990,
+  "piscinao de r 145 milhoes alaga antes da inauguracao em sp": 1797757874669
 }
