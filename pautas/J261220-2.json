@@ -652,6 +652,10 @@
     {
       "ts": "2026-12-20T11:19:49.219Z",
       "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2026-12-20T11:25:29.652Z",
+      "acao": "arte falhou (1): GitHub 403: The rule did not run because of a timeout. → o JARARACA_PAT não tem permissão de ESCRITA em igorsantanaadm-hub/jararaca-midia. Em github.com/settings/personal-access-tokens, abra o token e confira: Repository access = Only select repositories COM jararaca-midia, e Permissions → Contents = Read and write."
     }
   ],
   "especial": "youtube",
@@ -662,5 +666,5 @@
     "J261213-1",
     "J261218-51"
   ],
-  "render_pedido": "2026-12-20T11:19:49.219Z"
+  "falhas_arte": 1
 }
