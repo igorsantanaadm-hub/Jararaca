@@ -525,3 +525,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - PR #16 com merge na main e especial do YouTube rodado à mão: J261220-2 (28 blocos, 622 palavras, ~4 min, abaixo das 750 pedidas). Igor aprovou.
 - O upload do vídeo para o jararaca-midia deu 403 "The rule did not run because of a timeout": falha passageira do GitHub, mas o robô culpou o JARARACA_PAT.
 - `hospedar.js`: 403 desse tipo e 5xx agora tentam de novo (4 vezes, espera crescente, PUT com 3 min de prazo). A dica do token só aparece num 403 de verdade. Teste novo.
+
+## 2026-12-20 — Vídeo longo sobe por git push no jararaca-midia **[motor]**
+- PR #17 com merge feito. Investigando J261220-2 (2 falhas): o jararaca-midia não tem nenhum ruleset. O vídeo longo sobe de DENTRO do render remoto, pela API de arquivos com o ROBO_PAT (não o JARARACA_PAT). Funcionou em 07/12 (31 MB); hoje deu 403 duas vezes (27 MB).
+- Agora, com `MIDIA_DIR` (cópia leve do jararaca-midia no workflow Render), `hospedar.subir` copia o arquivo e faz git push com o token do próprio workflow. Sem PAT e sem a API. A API fica de reserva fora do render.
+- Mudança nos dois repositórios: `robo/hospedar.js` aqui e `.github/workflows/render.yml` lá (contents: write + checkout esparso). Teste novo com repositório git local.
