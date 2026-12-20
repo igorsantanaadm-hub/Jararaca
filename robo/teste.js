@@ -403,6 +403,29 @@ t('reel 3D (v14.0): a pauta decide (reel_3d auto/nunca/sempre) e as cenas passam
   assert.strictEqual(r3.usar3d(Object.assign({}, p, { formato: 'reel_trecho' }), { reel_3d: 'sempre' }), false, 'trecho real nunca vira 3D');
   assert.strictEqual(r3.usar3d({ formato: 'reel_narrado', conteudo: { estilo_visual: 'padrao', roteiro: p.conteudo.roteiro } }, { reel_3d: 'auto' }), false);
   assert.strictEqual(r3.usar3d({ formato: 'reel_narrado', conteudo: { estilo_visual: '3d', roteiro: [{ fala: 'a', cena3d: cena }, { fala: 'b' }, { fala: 'c' }] } }, { reel_3d: 'auto' }), false, 'poucas cenas');
+  // v14.2 (20/12/2026): lugares e gestos novos; cenário fora da lista volta por sinônimo
+  assert.strictEqual(r3.conferirCena({ cenario: 'STF', personagens: [{ cargo: 'juiz', acao: 'Pensar' }] }, []).cena.cenario, 'tribunal');
+  assert.strictEqual(r3.conferirCena({ cenario: 'supermercado', personagens: [{ cargo: 'juiz', acao: 'pensar' }] }, []).cena.personagens[0].acao, 'pensar');
+  assert.strictEqual(r3.conferirCena({ cenario: 'Posto de gasolina' }, []).cena.cenario, 'posto');
+  ['hospital', 'escola', 'mercado', 'fabrica', 'casa'].forEach(c => assert.strictEqual(r3.conferirCena({ cenario: c }, []).cena.cenario, c));
+  const kit = require('fs').readFileSync(require('path').join(__dirname, 'templates', 'reel3d-kit.js'), 'utf8');
+  r3.CENARIOS.forEach(c => assert.ok(new RegExp('\\n    ' + c + '\\(g\\) \\{').test(kit), 'o kit desenha o cenário ' + c));
+  r3.ACOES.filter(a => a !== 'parado').forEach(a => assert.ok(kit.includes("acao === '" + a + "'"), 'o kit anima o gesto ' + a));
+  r3.CAMERAS.filter(c => c !== 'lateral').forEach(c => assert.ok(kit.includes("tipo === '" + c + "'"), 'o kit tem a câmera ' + c));
+  // câmera, entrada e clima: sorteados pelo ID, iguais se refeitos, sem repetir em cenas seguidas; pessoa real não cai do céu
+  const mk = () => [0, 1, 2, 3, 4].map(i => ({ personagens: [{ cargo: 'deputado', pessoa: i === 2 ? 'Fulano' : undefined }] })).concat([{ final: true }]);
+  const v1 = mk(), v2 = mk(), clima = r3.variarCenas(v1, 'J261220-3'); r3.variarCenas(v2, 'J261220-3');
+  assert.ok(r3.CLIMAS.includes(clima));
+  assert.deepStrictEqual(v1, v2, 'mesmo ID, mesmo sorteio');
+  assert.strictEqual(v1[0].camera, 'abertura'); assert.ok(!v1[5].camera, 'cartão final fica de fora');
+  for (let i = 1; i < 5; i++) { assert.notStrictEqual(v1[i].camera, v1[i - 1].camera); assert.notStrictEqual(v1[i].entrada, v1[i - 1].entrada); }
+  assert.notStrictEqual(v1[2].entrada, 'cair');
+  const ids = ['J261220-1', 'J261220-2', 'J261220-4', 'J261220-5', 'J261220-6'].map(id => { const v = mk(); r3.variarCenas(v, id); return v.map(c => c.camera).join(); });
+  assert.ok(new Set(ids).size >= 4, 'pautas diferentes, câmeras diferentes');
+  assert.ok(/window.CLIMA = "noite"/.test(r3.montarHtml({ cenas: [], fala: [], duracao: 5, clima: 'noite' })));
+  assert.ok(/window.CLIMA = "dia"/.test(r3.montarHtml({ cenas: [], fala: [], duracao: 5, clima: '"><script>' })), 'clima fora da lista vira dia');
+  assert.ok(/vídeo repetitivo/.test(r3.resumoCenas([1, 2, 3].map(() => ({ cena3d: { cenario: 'plenario', personagens: [{ cargo: 'deputado', acao: 'falar' }] } })), [])[0]));
+  assert.ok(!/repetitivo/.test(r3.resumoCenas(['plenario', 'mercado', 'casa'].map(c => ({ cena3d: { cenario: c, personagens: [{ cargo: 'deputado', acao: 'falar' }] } })), []).join()));
   // 15/12/2026: sem o campo obrigatório a IA deixava 'estilo_visual' de fora e o auto nunca escolhia o 3D
   const sch = require('./diario').schemaConteudo({ formato: 'reel_narrado' });
   assert.ok(sch.required.includes('estilo_visual'), 'reel exige estilo_visual');
@@ -411,6 +434,8 @@ t('reel 3D (v14.0): a pauta decide (reel_3d auto/nunca/sempre) e as cenas passam
   assert.ok(!schL.properties.roteiro.items.properties.cena3d && !schL.properties.slides && schL.properties.roteiro.minItems === 3, 'vídeo longo com esquema leve');
   assert.ok(schL.properties.roteiro.items.properties.capitulo && schL.required.includes('titulo_youtube'));
   assert.ok(sch.properties.roteiro.items.properties.cena3d, 'o reel continua com cena3d');
+  const c3 = sch.properties.roteiro.items.properties.cena3d;
+  assert.ok(!c3.properties.cenario.enum && !c3.properties.personagens.items.properties.acao.enum, 'cenário e gesto sem lista fechada no esquema (pesa no Gemini)');
   assert.ok(/rua · contribuinte susto · numero "5%"/.test(r3.resumoCenas([{ cena3d: cena }], [])[0]));
   // o número escrito numa placa 3D passa pela trava "número que não está nos fatos" do texto
   const k = { roteiro: [{ fala: 'x', tela: 'OI', cena3d: { cenario: 'rua', personagens: [], objeto: { tipo: 'pilha', texto: 'R$ 999 MILHÕES' } } }] };

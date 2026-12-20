@@ -525,8 +525,10 @@ const INCOERENCIA = ['não se aplica', 'discurso x prática', 'meios x fins', 'c
 // v14.0: cena do Reel 3D por bloco (vocabulário fechado do kit; o robô confere de novo em reel3d.conferirCena)
 const R3D = require('./reel3d');
 const CENA3D = { type: 'OBJECT', properties: {
-  cenario: { type: 'STRING', enum: R3D.CENARIOS },
-  personagens: { type: 'ARRAY', items: { type: 'OBJECT', properties: { cargo: { type: 'STRING', enum: R3D.CARGOS }, acao: { type: 'STRING', enum: R3D.ACOES }, lado: { type: 'STRING', enum: R3D.LADOS },
+  // v14.2: cenário e gesto sem lista fechada no esquema (cada opção a mais conta estados no Gemini, que já recusou esquema
+  // pesado em 20/12/2026); as opções vão no pedido e reel3d.conferirCena devolve à lista (sinônimos, senão o padrão)
+  cenario: { type: 'STRING' },
+  personagens: { type: 'ARRAY', items: { type: 'OBJECT', properties: { cargo: { type: 'STRING', enum: R3D.CARGOS }, acao: { type: 'STRING' }, lado: { type: 'STRING', enum: R3D.LADOS },
     pessoa: { type: 'STRING' } }, required: ['cargo', 'acao'] } },
   objeto: { type: 'OBJECT', properties: { tipo: { type: 'STRING', enum: R3D.OBJETOS }, texto: { type: 'STRING' }, titulo: { type: 'STRING' }, carimbo: { type: 'STRING' },
     rotulos: { type: 'ARRAY', items: { type: 'STRING' } }, cores: { type: 'ARRAY', items: { type: 'STRING', enum: R3D.CORES_BLOCO } },

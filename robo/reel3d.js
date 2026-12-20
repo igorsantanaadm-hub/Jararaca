@@ -10,11 +10,17 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const log = (...a) => console.log(new Date().toISOString(), ...a);
-const CENARIOS = ['congresso', 'plenario', 'rua', 'escritorio'];
+// v14.2 (20/12/2026): mais lugares, para cada história ter o seu (antes eram só os 4 primeiros)
+const CENARIOS = ['congresso', 'plenario', 'rua', 'escritorio', 'tribunal', 'hospital', 'escola', 'mercado', 'posto', 'fabrica', 'casa'];
+// o que a IA escreve fora da lista e quer dizer um lugar dela (sem acento, minúsculo)
+const SINONIMOS = { camara: 'plenario', senado: 'plenario', votacao: 'plenario', brasilia: 'congresso', stf: 'tribunal', supremo: 'tribunal', justica: 'tribunal', forum: 'tribunal',
+  sus: 'hospital', saude: 'hospital', 'posto de saude': 'hospital', upa: 'hospital', clinica: 'hospital', universidade: 'escola', sala_de_aula: 'escola', supermercado: 'mercado',
+  feira: 'mercado', loja: 'mercado', comercio: 'mercado', gasolina: 'posto', combustivel: 'posto', 'posto de gasolina': 'posto', industria: 'fabrica', usina: 'fabrica',
+  sala: 'casa', lar: 'casa', residencia: 'casa', cozinha: 'casa', empresa: 'escritorio', reparticao: 'escritorio', calcada: 'rua', cidade: 'rua', bairro: 'rua' };
 const CARGOS = ['presidente', 'deputado', 'senador', 'ministro', 'juiz', 'executivo', 'contribuinte', 'comerciante', 'trabalhador'];
 // v14.1: pessoa real (caricatura com o nome) só faz gesto neutro — nada de emoção, comemoração ou fala que não está nos fatos
 const ACOES_PESSOA = ['parado', 'apontar', 'segurar'];
-const ACOES = ['parado', 'apontar', 'comemorar', 'susto', 'negar', 'falar', 'segurar'];
+const ACOES = ['parado', 'apontar', 'comemorar', 'susto', 'negar', 'falar', 'segurar', 'pensar', 'desanimar', 'acenar', 'correr'];
 const LADOS = ['esq', 'dir', 'centro'];
 const OBJETOS = ['blocos', 'barras', 'pilha', 'numero', 'documento', 'repasse'];
 const CORES_BLOCO = ['verm', 'azul', 'cinza', 'verde', 'amarelo'];
@@ -36,6 +42,8 @@ function numerosDaPauta(pauta) {
 // reconhecível só sai se o dono aprovou a aparência no config (caricaturas: … aprovado: true) e fora do período
 // eleitoral; senão, boneco genérico do cargo com a etiqueta do nome.
 const semAcento = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+// v14.2: o cenário saiu da lista fechada do esquema (cada opção a mais pesa no Gemini); aqui ele volta para a lista
+function lugar(c) { const s = semAcento(c); return CENARIOS.includes(s) ? s : SINONIMOS[s] || SINONIMOS[s.replace(/ /g, '_')] || ''; }
 // período de campanha: de 16/08 a 31/10 dos anos pares (eleições gerais e municipais); o config pode pausar à mão
 function periodoEleitoral(agora, cfg) {
   if (cfg && cfg.caricaturas_pausadas) return true;
@@ -78,11 +86,11 @@ function conferirCena(bruta, numerosChecados, ctx) {
   const b = bruta || {};
   const numOk = txt => { const fora = numeros(txt).filter(n => parseFloat(n) > 10 && !ok.has(n)); if (fora.length) avisos.push('número fora dos fatos no objeto: ' + fora.join(', ')); return !fora.length; };
   const cena = {
-    cenario: CENARIOS.includes(b.cenario) ? b.cenario : (b.cenario && avisos.push('cenário desconhecido: ' + b.cenario), 'congresso'),
+    cenario: lugar(b.cenario) || (b.cenario && avisos.push('cenário desconhecido: ' + b.cenario), 'congresso'),
     personagens: (Array.isArray(b.personagens) ? b.personagens : []).slice(0, 3).map(p => {
       const x = {
         cargo: CARGOS.includes(p && p.cargo) ? p.cargo : (avisos.push('cargo desconhecido: ' + (p && p.cargo)), 'contribuinte'),
-        acao: ACOES.includes(p && p.acao) ? p.acao : 'parado',
+        acao: ACOES.includes(semAcento(p && p.acao)) ? semAcento(p.acao) : 'parado',
         lado: LADOS.includes(p && p.lado) ? p.lado : undefined,
       };
       const pessoa = p && p.pessoa ? pessoaDaCena(p.pessoa, contexto, avisos) : null;
@@ -123,6 +131,33 @@ function conferirCena(bruta, numerosChecados, ctx) {
   return { cena, avisos };
 }
 
+// ---------------------------------------------------------------- v14.2: cada vídeo com cara própria
+// O código (não a IA) sorteia, a partir do ID da pauta, o clima do vídeo, o movimento de câmera e a entrada dos
+// bonecos em cada cena, sem repetir em cenas seguidas. Mesma pauta → mesmo sorteio (o vídeo refeito sai igual).
+const CAMERAS = ['lateral', 'zoom', 'grua', 'baixo', 'orbita', 'travelling', 'inclinada'];
+const ENTRADAS = ['andar', 'cair', 'virar'];
+const CLIMAS = ['dia', 'dia', 'tarde', 'nublado', 'noite'];   // "dia" pesa dobrado
+function sorteio(id) {
+  let h = 2166136261; for (const ch of String(id || '')) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  let a = h >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const outro = (r, lista, antes) => { const l = lista.filter(x => x !== antes); return l[Math.floor(r() * l.length)]; };
+function variarCenas(cenas, id) {
+  const r = sorteio(id), clima = CLIMAS[Math.floor(r() * CLIMAS.length)];
+  let cam = '', ent = '';
+  (cenas || []).forEach((c, i) => {
+    if (c.final) return;
+    c.camera = cam = i === 0 ? 'abertura' : outro(r, CAMERAS, cam);
+    // pessoa real não cai do céu (fica cômico demais para gente de verdade): anda ou vira
+    const temPessoa = (c.personagens || []).some(p => p.pessoa);
+    c.entrada = ent = outro(r, temPessoa ? ENTRADAS.filter(e => e !== 'cair') : ENTRADAS, ent);
+  });
+  return clima;
+}
+// aviso para o Telegram quando a IA põe a história toda no mesmo lugar
+function mesmoLugar(cenarios) { const c = (cenarios || []).filter(Boolean); return c.length >= 3 && new Set(c).size === 1 ? c[0] : ''; }
+
 // a pauta sai em 3D? (config reel_3d: auto | nunca | sempre). Só Reel narrado (o de trecho real tem vídeo de TV;
 // o vídeo longo é horizontal). No auto, a IA pede 3D (estilo_visual) e 2/3 dos blocos trazem cena com objeto ou gente.
 function usar3d(pauta, cfg) {
@@ -137,11 +172,14 @@ function usar3d(pauta, cfg) {
 
 // uma linha por bloco para o Telegram (o dono vê o que vai aparecer antes de aprovar)
 function resumoCenas(roteiro, numerosChecados, ctx) {
+  const lugares = (roteiro || []).map(b => conferirCena(b.cena3d, numerosChecados, ctx).cena.cenario);
+  const igual = mesmoLugar(lugares);
   return (roteiro || []).map((b, i) => {
     const { cena, avisos } = conferirCena(b.cena3d, numerosChecados, ctx);
     const o = cena.objeto;
     const obj = !o ? 'sem objeto' : o.tipo === 'blocos' ? 'blocos ' + o.rotulos.join('/') : o.tipo === 'barras' ? 'barras ' + o.itens.map(x => x.rotulo + ' ' + x.texto).join(' × ')
       : o.tipo === 'documento' ? 'documento "' + o.titulo + '" carimbo "' + o.carimbo + '"' : o.tipo + ' "' + o.texto + '"';
+    if (igual && i === 0) avisos.push('todas as cenas em "' + igual + '": vídeo repetitivo');
     const quem = p => (p.pessoa ? '👤 ' + p.etiqueta + (p.aparencia ? ' (caricatura)' : ' (genérico com nome)') : p.cargo) + ' ' + p.acao;
     return (i + 1) + ') ' + cena.cenario + ' · ' + (cena.personagens.map(quem).join(' + ') || 'ninguém') + ' · ' + obj + (avisos.length ? ' ⚠️ ' + avisos.join('; ') : '');
   });
@@ -154,7 +192,7 @@ function threeNoNavegador() {
 }
 
 // página do HyperFrames. cenas: [{ini, fim, titulo, sub, cenario, personagens, objeto, final}] · fala: [[palavra, ini, destaque]]
-function montarHtml({ cenas, fala, duracao, fontesCss, audio, aviso, gsapSrc, rodape }) {
+function montarHtml({ cenas, fala, duracao, fontesCss, audio, aviso, gsapSrc, rodape, clima }) {
   const L = 1080, A = 1920, T = +duracao;
   return `<!doctype html>
 <html lang="pt-BR" data-resolution="portrait">
@@ -191,7 +229,7 @@ html, body { width:${L}px; height:${A}px; overflow:hidden; background:#8FC9F2; }
   ${rodape || aviso ? `<div class="rodape">${esc(aviso || rodape)}</div>` : ''}
   <div id="barra"></div>
 </div>
-<script>window.DURACAO = ${T}; window.CENAS = ${JSON.stringify(cenas).replace(/</g, '\\u003c')}; window.FALA = ${JSON.stringify(fala).replace(/</g, '\\u003c')};</script>
+<script>window.DURACAO = ${T}; window.CENAS = ${JSON.stringify(cenas).replace(/</g, '\\u003c')}; window.FALA = ${JSON.stringify(fala).replace(/</g, '\\u003c')}; window.CLIMA = ${JSON.stringify(CLIMAS.includes(clima) ? clima : 'dia')};</script>
 <script src="assets/kit.js"></script>
 </body></html>
 `;
@@ -244,6 +282,8 @@ async function gerarReel3d(pauta, raiz, opcoes) {
     avisos.forEach(a => revisao.push('cena ' + (i + 1) + ': ' + a));
     return Object.assign(cena, { ini: +b.ini.toFixed(3), fim: +b.fim.toFixed(3), titulo: b.tela, sub: '' });
   });
+  const clima = variarCenas(cenas, pauta.id);
+  log('reel 3d: clima ' + clima + ' · câmeras ' + cenas.filter(c => c.camera).map(c => c.camera).join('/'));
   // legenda palavra por palavra (horários do faster-whisper; sem ele, estimados pelas frases)
   const semCartao = blocos.filter(b => !b.final);
   const medidas = reel3.medirPalavras(vozes, blocos.map(b => b.fala), dir);
@@ -261,7 +301,7 @@ async function gerarReel3d(pauta, raiz, opcoes) {
   fs.mkdirSync(path.join(proj, 'assets'), { recursive: true });
   reel3.mixarAudio(vozes, trilha, path.join(dir, 'efeitos.wav'), total, path.join(proj, 'assets', 'audio.m4a'));
 
-  const html = montarHtml({ cenas, fala, duracao: total, fontesCss: require('./fontes').fontesCss(), audio: 'assets/audio.m4a', gsapSrc: reel3.GSAP, rodape: arte.rodapeDe(pauta) });
+  const html = montarHtml({ cenas, fala, duracao: total, fontesCss: require('./fontes').fontesCss(), audio: 'assets/audio.m4a', gsapSrc: reel3.GSAP, rodape: arte.rodapeDe(pauta), clima });
   prepararProjeto(proj, { html });
   const saida = path.join(dir, 'reel.mp4');
   reel3.renderizarProjeto(proj, dir, saida, total);
@@ -291,4 +331,4 @@ async function previa(id) {
 }
 
 if (require.main === module) previa(process.argv[2]).catch(e => { console.error(e); process.exit(1); });
-module.exports = { CENARIOS, CARGOS, ACOES, ACOES_PESSOA, LADOS, OBJETOS, CORES_BLOCO, numeros, numerosDaPauta, periodoEleitoral, acharCaricatura, contextoDaPauta, conferirCena, usar3d, resumoCenas, montarHtml, prepararProjeto, threeNoNavegador, gerarReel3d };
+module.exports = { CENARIOS, SINONIMOS, CAMERAS, ENTRADAS, CLIMAS, lugar, variarCenas, mesmoLugar, CARGOS, ACOES, ACOES_PESSOA, LADOS, OBJETOS, CORES_BLOCO, numeros, numerosDaPauta, periodoEleitoral, acharCaricatura, contextoDaPauta, conferirCena, usar3d, resumoCenas, montarHtml, prepararProjeto, threeNoNavegador, gerarReel3d };
