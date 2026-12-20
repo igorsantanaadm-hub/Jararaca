@@ -1,0 +1,657 @@
+{
+  "id": "J261220-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-20T11:17:37.527Z",
+  "formato": "youtube_longo",
+  "pauta": {
+    "titulo_curto": "Jararaca no YouTube",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Jararaca no YouTube — Novo imposto sobre big techs e bancos · Fim da alíquota zero para água mineral · Deputada deve devolver gastos de campanha · Pochmann defende big tech pública no Brasil · Colapso da agricultura em Cuba",
+      "veiculo": "pautas J261215-51, J261213-51, J261219-1, J261213-1, J261218-51",
+      "data": 1797765382323,
+      "link": "https://www.instagram.com/reel/DhA4Ga6zM6J/ https://www.instagram.com/p/Dg7ueXlpZnc/ https://www.instagram.com/p/DhImc85JP6Q/ J261213-1 J261218-51"
+    },
+    "tema_manual": "",
+    "duracao": [
+      240,
+      660
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A Câmara dos Deputados concluiu a votação do Projeto de Lei 6155/26, que cria a Cide-Digital com alíquota de 5% sobre a receita bruta mensal de grandes empresas de tecnologia.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "Senado",
+          "dw.com"
+        ]
+      },
+      {
+        "texto": "A proposta integra o pacote de ajuste fiscal do governo e prevê a cobrança a partir de abril de 2027.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "dw.com"
+        ]
+      },
+      {
+        "texto": "O projeto aprovado segue para a sanção presidencial.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "Senado",
+          "dw.com"
+        ]
+      },
+      {
+        "texto": "A cobrança da Cide-Digital atingirá empresas com receita bruta global de pelo menos 750 milhões de euros e receita mínima de R$ 100 milhões com serviços digitais tributáveis no Brasil ou exploração econômica de dados.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "dw.com"
+        ]
+      },
+      {
+        "texto": "A água mineral natural ficou fora da cesta básica nacional e terá tributação de 10,5% a partir de janeiro de 2027.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "Veja",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "Atualmente, a água mineral natural tem alíquota zero de PIS e Cofins e não recolhe IPI.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "O deputado federal Nikolas Ferreira apresentou um projeto de lei complementar para incluir a água mineral natural na Cesta Básica Nacional.",
+        "status": "FONTE ÚNICA",
+        "fontes": [],
+        "veiculos": [
+          "Veja"
+        ]
+      },
+      {
+        "texto": "A deputada eleita pelo PL no RS Ali Klemt terá de devolver R$ 396.260,43 ao Tesouro Nacional após ter as contas de campanha rejeitadas por unanimidade pela Justiça Eleitoral em sessão na terça-feira (15).",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "clicrbs.com.br",
+          "grupomissoes.com.br"
+        ]
+      },
+      {
+        "texto": "A candidatura registrou um total de despesas de R$ 539.871,89 segundo o portal DivulgaCand, do Tribunal Superior Eleitoral.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "clicrbs.com.br",
+          "grupomissoes.com.br"
+        ]
+      },
+      {
+        "texto": "Entre os gastos apontados pela Justiça Eleitoral na prestação de contas estão um serviço de drinkeria no valor de R$ 3.990 e um gasto de R$ 500 com salão de beleza.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "clicrbs.com.br",
+          "grupomissoes.com.br"
+        ]
+      },
+      {
+        "texto": "Segundo a defesa de Ali Klemt, as bebidas e o salão foram contratados para um evento de arrecadação da campanha e os convidados pagaram ingresso de entrada para cobrir os custos.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "clicrbs.com.br",
+          "grupomissoes.com.br"
+        ]
+      },
+      {
+        "texto": "A defesa informou que um recurso será apresentado para esclarecer a realização e a regularidade de cada um dos serviços e que a deputada foi diplomada nesta sexta-feira (18).",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "clicrbs.com.br",
+          "grupomissoes.com.br"
+        ]
+      },
+      {
+        "texto": "Marcio Pochmann defendeu a criação de uma big tech pública brasileira articulando Correios, Telebras, Serpro e Dataprev.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "oantagonista.com.br",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "A proposta foi apresentada em artigo e em postagem no perfil de Pochmann no X em dezembro de 2026.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "oantagonista.com.br",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "A Câmara dos Deputados concluiu a votação do Projeto de Lei 6155/26, que cria a Cide-Digital de 5% sobre big techs.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "Valor"
+        ]
+      },
+      {
+        "texto": "Agricultores no leste de Cuba trocaram colheitadeiras movidas a diesel por foices de ferro devido à falta de diesel e energia, resultando em uma safra muito prejudicada, segundo relatos e reportagens publicadas.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "As entregas de leite na região central de Cuba caíram mais de 95% devido à falta de combustível para abastecer os caminhões.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "Nas fazendas do oeste de Cuba, mais de 95% da safra de mangas apodreceu porque as fábricas de processamento estão sem energia.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "InfoMoney"
+        ]
+      },
+      {
+        "texto": "O governo de Donald Trump impôs um bloqueio de petróleo em janeiro de 2026 como parte de uma campanha em relação a Cuba.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "InfoMoney",
+          "Folha"
+        ]
+      },
+      {
+        "texto": "A produção de alimentos em Cuba está em queda livre e agricultores esperam que a produção total do país caia 40% neste ano em relação ao volume do ano passado.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "InfoMoney"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Que o imposto já está em vigor, pois a medida aguarda sanção e tem previsão de início de cobrança para abril de 2027. | Que a alteração tributária já está em vigor. | Que a decisão de devolução dos valores seja definitiva, uma vez que a defesa informou que vai recorrer. | Que a criação da big tech pública tenha sido adotada formalmente como medida ou projeto oficial do governo Lula. | Que a totalidade da agricultura cubana tenha cessado por completo em âmbito nacional.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)",
+    "jargão no texto público: aparato estatal (fale como o povo na fila do pão)",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "⚠️ revisar [intenção atribuída] \"Mas a máquina não quer largar o osso.\" — sugestão: \"O projeto segue tramitando.\" — Atribui intenção oculta a órgão ou projeto do governo.",
+    "🔧 Corrigido automaticamente: frase batida: \"quem paga imposto\" (CTA), \"pagador de impostos\" (bloco 27) — troque por um deboche específico deste caso; legenda com 4 \"segundo…\": parece matéria de jornal; nomeie as fontes no máximo 2 vezes; cobra incoerência sem Lado A e Lado B documentados (use \"não se aplica\" e critique o ato); número por extenso no texto escrito (\"vinte\"): na tela, nos slides e na legenda use algarismos; jargão no texto público: intervencionis (fale como o povo na fila do pão)"
+  ],
+  "materias": [],
+  "conteudo": {
+    "cartao_tema": "Impostos, gastos públicos e intervencionismo estatal",
+    "cartao_aconteceu": "A Câmara aprovou o Projeto de Lei 6155/26 criando a Cide-Digital de 5% sobre big techs, a água mineral perdeu a alíquota zero e será taxada em 10,5%, a deputada eleita Ali Klemt teve contas de R$ 539.871,89 rejeitadas com devolução de R$ 396.260,43, Marcio Pochmann defendeu big tech pública, e a agricultura em Cuba colapsou com queda de 95% no leite e 40% na produção.",
+    "cartao_debate": "Até quando a caneta do burocrata vai decidir quanto custa a sua água, a sua tecnologia e a sua comida?",
+    "cartao_lado": "Toda intervenção gera mais distorção, seja taxando a tecnologia, encarecendo a água mineral ou estatizando a produção.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O foco está em demonstrar como a tributação e o estatismo destroem a propriedade privada e a livre iniciativa.",
+    "principio": "A tributação e a regulação retiram recursos da produção voluntária para financiar o aparato estatal, gerando escassez e distorções.",
+    "divergencia": "Liberais clássicos aceitam tributos mínimos para funções essenciais, mas divergem sobre impostos direcionados a setores específicos e monopólios estatais.",
+    "contra": "Dizem que o imposto sobre grandes empresas e a regulação garantem justiça fiscal e proteção ao consumidor.",
+    "rebatida": "Nenhum imposto é neutro, e o custo sempre recai sobre quem consome ou produz no mercado.",
+    "evitar": "Propor agências reguladoras mais eficientes ou ajustes fiscais que validem o sistema de arrecadação.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O governo cria imposto para tudo.",
+    "ganchos_alternativos": [
+      "A conta do estado nunca para de subir.",
+      "Quem paga a fatura é sempre quem produz."
+    ],
+    "legenda": "O estado brasileiro continua inventando novas formas de cobrar taxas e gastar o recurso de quem trabalha. Segundo a Agência Brasil e o dw.com, a Câmara dos Deputados aprovou o Projeto de Lei 6155/26 que cria a Cide-Digital com alíquota de 5% sobre a receita bruta de empresas de tecnologia. Enquanto isso, a água mineral natural ficou fora da cesta básica nacional e vai pagar 10,5% de tributos a partir de janeiro de 2027. No topo disso, a deputada eleita pelo PL no Rio Grande do Sul, Ali Klemt, teve as contas de campanha rejeitadas por unanimidade pelo Tribunal Regional Eleitoral e terá de devolver R$ 396.260,43 ao Tesouro Nacional. Para completar o cenário, Marcio Pochmann defendeu uma big tech pública reunindo estatais, e Cuba enfrenta o colapso agrícola com quedas drásticas na produção de leite e alimentos devido à falta de energia e diesel, conforme reportado por UOL e InfoMoney. Qual vai ser o próximo item essencial a entrar no pacote de arrecadação?",
+    "cta": "Manda pra quem toma água mineral",
+    "story": "Você acha que o governo vai parar de inventar novos tributos?",
+    "enquete": [
+      "Vai aumentar mais",
+      "Impossível defender"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Material completo, alinhado aos fatos checados e corrigido conforme as diretrizes.",
+    "roteiro": [
+      {
+        "tempo": "00:00",
+        "fala": "O governo cria imposto para tudo. A caneta do burocrata não descansa um segundo. Vamos destrinchar o pacote de taxas da semana.",
+        "tela": "Impostos e Taxas",
+        "visual": "Apresentador na bancada com gráficos ao fundo.",
+        "destaques": [
+          "IMPOSTO PRA TUDO",
+          "CANETA",
+          "PACOTE DE TAXAS"
+        ],
+        "busca": "tax forms calculator",
+        "capitulo": "Abertura"
+      },
+      {
+        "tempo": "00:05",
+        "fala": "Toda semana surge uma nova fatura para o cidadão pagar. A sanha do governo avança sobre a tecnologia, a água e a economia.",
+        "tela": "Fatura Infinita",
+        "visual": "Zoom na tela mostrando manchetes de jornais.",
+        "destaques": [
+          "NOVA FATURA",
+          "SANHA DO GOVERNO",
+          "ECONOMIA"
+        ],
+        "busca": "empty parliament seats",
+        "capitulo": ""
+      },
+      {
+        "tempo": "00:10",
+        "fala": "Mas ninguém para para pensar nas consequências. O dinheiro não brota do chão; ele é arrancado da produção.",
+        "tela": "Dinheiro Escasso",
+        "visual": "Gráfico animado mostrando fluxo de recursos.",
+        "destaques": [
+          "CONSEQUÊNCIAS",
+          "NÃO BROTA DO CHÃO",
+          "ARRANCADO"
+        ],
+        "busca": "money burning inflation",
+        "capitulo": ""
+      },
+      {
+        "tempo": "00:15",
+        "fala": "A Câmara aprovou o Projeto de Lei 6155/26. Ele cria a Cide-Digital com alíquota de cinco por cento sobre a receita bruta de grandes empresas.",
+        "tela": "Cide-Digital 5%",
+        "visual": "Exibição do texto do Projeto de Lei 6155/26 na tela.",
+        "destaques": [
+          "CÂMARA APROVOU",
+          "CIDE-DIGITAL",
+          "CINCO POR CENTO"
+        ],
+        "busca": "digital technology screens",
+        "capitulo": "A Cide-Digital"
+      },
+      {
+        "tempo": "00:22",
+        "fala": "A medida faz parte do pacote de ajuste fiscal. A cobrança está prevista para começar a partir de abril de 2027.",
+        "tela": "Abril de 2027",
+        "visual": "Calendário digital destacando o mês de abril.",
+        "destaques": [
+          "AJUSTE FISCAL",
+          "ABRIL DE 2027",
+          "COBRANÇA"
+        ],
+        "busca": "calendar deadline approaching",
+        "capitulo": ""
+      },
+      {
+        "tempo": "00:29",
+        "fala": "O projeto agora segue para a sanção. E vai atingir empresas com receita bruta global de pelo menos setecentos e cinquenta milhões de euros.",
+        "tela": "750 Milhões de Euros",
+        "visual": "Gráfico de barras comparando faturamento de empresas.",
+        "destaques": [
+          "SANÇÃO",
+          "RECEITA GLOBAL",
+          "SETECENTOS MILHÕES"
+        ],
+        "busca": "corporate finance meeting",
+        "capitulo": ""
+      },
+      {
+        "tempo": "00:36",
+        "fala": "Além disso, exige receita mínima de cem milhões de reais em serviços digitais no Brasil. O alvo é sempre arrecadar mais.",
+        "tela": "100 Milhões de Reais",
+        "visual": "Moeda digital circulando em tela corporativa.",
+        "destaques": [
+          "CEM MILHÕES",
+          "SERVIÇOS DIGITAIS",
+          "ARRECADAR MAIS"
+        ],
+        "busca": "online server racks",
+        "capitulo": ""
+      },
+      {
+        "tempo": "00:43",
+        "fala": "Enquanto isso, a água mineral natural ficou de fora da cesta básica. O resultado é claro e doloroso para o consumidor.",
+        "tela": "Água Mineral Fora",
+        "visual": "Garrafas de água mineral em destaque na prateleira.",
+        "destaques": [
+          "ÁGUA MINERAL",
+          "FORA DA CESTA",
+          "CONSUMIDOR"
+        ],
+        "busca": "bottled water supermarket",
+        "capitulo": "A Taxa da Água"
+      },
+      {
+        "tempo": "00:50",
+        "fala": "A partir de janeiro de 2027, o produto terá tributação de dez vírgula cinco por cento. Hoje, o item tem alíquota zero de PIS e Cofins e não recolhe IPI.",
+        "tela": "Tributação de 10,5%",
+        "visual": "Gráfico de imposto subindo sobre a água.",
+        "destaques": [
+          "JANEIRO DE 2027",
+          "DEZ VÍRGULA CINCO",
+          "ALÍQUOTA ZERO"
+        ],
+        "busca": "water drops falling",
+        "capitulo": ""
+      },
+      {
+        "tempo": "00:57",
+        "fala": "O deputado federal Nikolas Ferreira apresentou um projeto para tentar incluir o item na cesta. Mas a máquina não quer largar o osso.",
+        "tela": "Projeto de Lei",
+        "visual": "Documento oficial tramitando na Câmara.",
+        "destaques": [
+          "NIKOLAS FERREIRA",
+          "CESTA",
+          "MÁQUINA PÚBLICA"
+        ],
+        "busca": "politician speaking podium",
+        "capitulo": ""
+      },
+      {
+        "tempo": "01:04",
+        "fala": "Imposto sobre a água é o ápice da criatividade estatal. O líquido essencial para a vida vira fonte de receita forçada.",
+        "tela": "Receita Forçada",
+        "visual": "Close em contas de água empilhadas.",
+        "destaques": [
+          "IMPOSTO NA ÁGUA",
+          "VIDA",
+          "RECEITA FORÇADA"
+        ],
+        "busca": "water bill payment",
+        "capitulo": ""
+      },
+      {
+        "tempo": "01:11",
+        "fala": "Passamos agora para a gestão de recursos eleitorais. A deputada eleita pelo PL no Rio Grande do Sul, Ali Klemt, está em apuros.",
+        "tela": "Recursos Eleitorais",
+        "visual": "Câmera voltada para notícias do Tribunal Superior Eleitoral.",
+        "destaques": [
+          "ALI KLEMT",
+          "PL RIO GRANDE DO SUL",
+          "CONTAS REJEITADAS"
+        ],
+        "busca": "election ballot box",
+        "capitulo": "Gastos de Campanha"
+      },
+      {
+        "tempo": "01:18",
+        "fala": "Ela terá de devolver trezentos e noventa e seis mil duzentos e sessenta reais e quarenta e três centavos ao Tesouro. A decisão foi unânime na Justiça.",
+        "tela": "Devolução de R$ 396.260,43",
+        "visual": "Gráfico numérico com o valor exato da devolução.",
+        "destaques": [
+          "DEVOLVER",
+          "396 MIL REAIS",
+          "TESOURO"
+        ],
+        "busca": "bank transfer online",
+        "capitulo": ""
+      },
+      {
+        "tempo": "01:25",
+        "fala": "O portal DivulgaCand mostra que a candidatura registrou despesas totais de quinhentos e trinta e nove mil oitocentos e setenta e um reais e oitenta e nove centavos.",
+        "tela": "Despesa de R$ 539.871,89",
+        "visual": "Exibição de dados do portal DivulgaCand.",
+        "destaques": [
+          "DIVULGACAND",
+          "539 MIL REAIS",
+          "DESPESAS TOTAIS"
+        ],
+        "busca": "financial audit numbers",
+        "capitulo": ""
+      },
+      {
+        "tempo": "01:32",
+        "fala": "Entre os gastos apontados estão um serviço de drinkeria de três mil novecentos e noventa reais e quinhentos reais em salão de beleza.",
+        "tela": "Salão e Drinques",
+        "visual": "Ícones de salão de beleza e taças de drinks.",
+        "destaques": [
+          "DRINKERIA",
+          "TRÊS MIL REAIS",
+          "SALÃO DE BELEZA"
+        ],
+        "busca": "cocktail drinks party",
+        "capitulo": ""
+      },
+      {
+        "tempo": "01:39",
+        "fala": "A defesa informou que os serviços foram para um evento de arrecadação e que os convidados pagaram ingressos. Um recurso será apresentado.",
+        "tela": "Defesa Apresentada",
+        "visual": "Advogado analisando documentos em escritório.",
+        "destaques": [
+          "EVENTO",
+          "INGRESSOS",
+          "RECURSO"
+        ],
+        "busca": "legal documents desk",
+        "capitulo": ""
+      },
+      {
+        "tempo": "01:46",
+        "fala": "Enquanto isso, Marcio Pochmann defende a criação de uma big tech pública brasileira. A ideia junta Correios, Telebras, Serpro e Dataprev.",
+        "tela": "Big Tech Pública",
+        "visual": "Logotipos de estatais reunidos em um fluxograma.",
+        "destaques": [
+          "MARCIO POCHMANN",
+          "BIG TECH",
+          "ESTATAIS"
+        ],
+        "busca": "government office building",
+        "capitulo": "A Big Tech Pública"
+      },
+      {
+        "tempo": "01:53",
+        "fala": "A proposta foi apresentada em artigo e em postagem no perfil de Pochmann no X em dezembro de 2026. O apetite por controle não tem fim.",
+        "tela": "Postagem no X",
+        "visual": "Simulação de postagem em rede social na tela.",
+        "destaques": [
+          "DEZEMBRO DE 2026",
+          "CONTROLE",
+          "REDE SOCIAL"
+        ],
+        "busca": "smartphone social media",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:00",
+        "fala": "Misturar monopólio com tecnologia nunca deu certo. O resultado é sempre ineficiência, atraso e prejuízo para quem usa.",
+        "tela": "Ineficiência Padrão",
+        "visual": "Servidores antigos com luzes piscando e falhando.",
+        "destaques": [
+          "MONOPÓLIO",
+          "INEFICIÊNCIA",
+          "ATRASO"
+        ],
+        "busca": "server room failure",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:07",
+        "fala": "Para fechar o panorama, olhemos para Cuba. Agricultores no leste do país trocaram colheitadeiras por foices de ferro.",
+        "tela": "Colapso em Cuba",
+        "visual": "Imagem panorâmica de campo agrícola degradado.",
+        "destaques": [
+          "AGRICULTORES",
+          "FOICES DE FERRO",
+          "FALTA DE DIESEL"
+        ],
+        "busca": "farm fields aerial view",
+        "capitulo": "Colapso em Cuba"
+      },
+      {
+        "tempo": "02:14",
+        "fala": "A falta de diesel e energia quebrou a safra. As entregas de leite na região central caíram mais de noventa e cinco por cento.",
+        "tela": "Queda de 95% no Leite",
+        "visual": "Latas de leite vazias em fazenda abandonada.",
+        "destaques": [
+          "FALTA DE ENERGIA",
+          "NOVENTA E CINCO",
+          "LEITE"
+        ],
+        "busca": "empty milk cans farm",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:21",
+        "fala": "No oeste, mais de noventa e cinco por cento da safra de mangas apodreceu porque as fábricas de processamento estão sem energia elétrica.",
+        "tela": "Mangas Apodrecidas",
+        "visual": "Frutas caídas no chão da fazenda sem processamento.",
+        "destaques": [
+          "NOVENTA E CINCO",
+          "APODRECEU",
+          "SEM ENERGIA"
+        ],
+        "busca": "rotting fruit on ground",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:28",
+        "fala": "O governo dos Estados Unidos impôs um bloqueio de petróleo em janeiro de 2026. A produção de alimentos despencou em queda livre.",
+        "tela": "Bloqueio de Petróleo",
+        "visual": "Mapa estilizado com rota de navios petroleiros.",
+        "destaques": [
+          "BLOQUEIO",
+          "JANEIRO DE 2026",
+          "QUEDA LIVRE"
+        ],
+        "busca": "oil tanker ship ocean",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:35",
+        "fala": "Agricultores esperam que a produção total do país caia quarenta por cento neste ano em comparação ao volume do ano passado.",
+        "tela": "Queda de 40% na Safra",
+        "visual": "Gráfico de barras despencando acentuadamente.",
+        "destaques": [
+          "PRODUÇÃO TOTAL",
+          "QUARENTA",
+          "COMPARAÇÃO"
+        ],
+        "busca": "economic decline chart",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:42",
+        "fala": "O planejamento central destrói tudo o que toca. Quando o estado comanda a produção, o resultado é fome e miséria.",
+        "tela": "Planejamento Faliu",
+        "visual": "Prateleiras totalmente vazias em armazém estatal.",
+        "destaques": [
+          "PLANEJAMENTO",
+          "FOME",
+          "MISÉRIA"
+        ],
+        "busca": "empty grocery shelves",
+        "capitulo": ""
+      },
+      {
+        "tempo": "02:49",
+        "fala": "Temos aqui um retrato perfeito da sanha de controle. Seja taxando a tecnologia, encarecendo a água ou estatizando tudo.",
+        "tela": "Sanha de Controle",
+        "visual": "Apresentador gesticulando sobre o acúmulo de medidas.",
+        "destaques": [
+          "RETRATO PERFEITO",
+          "SANHA",
+          "CONTROLE"
+        ],
+        "busca": "business papers scattered",
+        "capitulo": "Fechamento"
+      },
+      {
+        "tempo": "02:56",
+        "fala": "O dinheiro de quem trabalha é desperdiçado enquanto a liberdade econômica diminui. A conta sempre sobra para a sociedade.",
+        "tela": "Conta para a Sociedade",
+        "visual": "Moedas esvaindo-se pelas mãos de um trabalhador.",
+        "destaques": [
+          "DINHEIRO DESPERDIÇADO",
+          "LIBERDADE",
+          "A CONTA"
+        ],
+        "busca": "coins falling through hands",
+        "capitulo": ""
+      },
+      {
+        "tempo": "03:03",
+        "fala": "Compartilhe este vídeo com quem ainda confia nas promessas do aparato estatal. Até a próxima análise da realidade econômica.",
+        "tela": "Compartilhe",
+        "visual": "Tela final com botão de inscrição e compartilhamento.",
+        "destaques": [
+          "COMPARTILHE",
+          "PROMESSAS",
+          "ATÉ A PRÓXIMA"
+        ],
+        "busca": "subscribe button animation",
+        "capitulo": ""
+      }
+    ],
+    "estilo_visual": "padrao",
+    "titulo_youtube": "O novo imposto das big techs, a taxa na água e o colapso estatal",
+    "texto_capa": "Impostos e colapsos estatais",
+    "fonte_id": "J261215-51",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "manchete": "O estado avança sobre a sua água e a sua tecnologia",
+    "nota_visual": "Fundo preto com tarjas amarelas destacando os valores das novas taxas e devoluções.",
+    "principio_encaixe": 10,
+    "subtitulo": "Aprovados novos tributos enquanto o planejamento central destrói a produção.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      1005,
+      1006,
+      1007
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-20T11:17:37.527Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "youtube",
+  "fontes_pautas": [
+    "J261215-51",
+    "J261213-51",
+    "J261219-1",
+    "J261213-1",
+    "J261218-51"
+  ]
+}
