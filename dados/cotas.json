@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-20T11:20:03.372Z",
+  "atualizado_em": "2026-12-20T12:40:10.766Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
@@ -31,7 +31,7 @@
   ],
   "producao": {
     "ultima_ok": "2026-12-20T11:19:46.557Z",
-    "falhas_seguidas": 0,
-    "ultimo_erro": ""
+    "falhas_seguidas": 1,
+    "ultimo_erro": "J261220-2: GitHub 403: The rule did not run because of a timeout. → o JARARACA_PAT não tem permissão de ESCRITA em igors"
   }
 }
