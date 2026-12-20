@@ -406,6 +406,11 @@ t('reel 3D (v14.0): a pauta decide (reel_3d auto/nunca/sempre) e as cenas passam
   // 15/12/2026: sem o campo obrigatório a IA deixava 'estilo_visual' de fora e o auto nunca escolhia o 3D
   const sch = require('./diario').schemaConteudo({ formato: 'reel_narrado' });
   assert.ok(sch.required.includes('estilo_visual'), 'reel exige estilo_visual');
+  // 20/12/2026: o vídeo longo sem cena3d/slides/minItems 14 — o esquema pesado dava HTTP 400 "too many states" no Gemini
+  const schL = require('./diario').schemaConteudo({ formato: 'youtube_longo' });
+  assert.ok(!schL.properties.roteiro.items.properties.cena3d && !schL.properties.slides && schL.properties.roteiro.minItems === 3, 'vídeo longo com esquema leve');
+  assert.ok(schL.properties.roteiro.items.properties.capitulo && schL.required.includes('titulo_youtube'));
+  assert.ok(sch.properties.roteiro.items.properties.cena3d, 'o reel continua com cena3d');
   assert.ok(/rua · contribuinte susto · numero "5%"/.test(r3.resumoCenas([{ cena3d: cena }], [])[0]));
   // o número escrito numa placa 3D passa pela trava "número que não está nos fatos" do texto
   const k = { roteiro: [{ fala: 'x', tela: 'OI', cena3d: { cenario: 'rua', personagens: [], objeto: { tipo: 'pilha', texto: 'R$ 999 MILHÕES' } } }] };

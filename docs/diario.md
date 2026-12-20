@@ -509,3 +509,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Pedido do Igor: o caso de Cuba em Reel, sem fundo preto. A encomenda pelo link foi barrada na checagem (busca fraca na 2ª vez); saiu por "roteiro reel:" com os fatos já checados no J261218-51.
 - Novo campo da pauta `reel_fundo: video`: vale mais que o config (vídeo/foto do Pixabay no fundo, sem gráfico) e desliga o Reel 3D para essa pauta.
 - J261218-51 (carrossel) saiu da agenda das 12h; continua aprovado. Legenda do Reel corrigida: o 95% é das entregas de leite.
+
+## 2026-12-20 — Especial do YouTube voltou a gerar (HTTP 400 do Gemini) **[motor]**
+- O "Jararaca no YouTube" falhou com "schema produces a constraint that has too many states": `minItems: 14` no roteiro, com a `cena3d` (cheia de enums) em cada bloco, estourava o limite do Gemini.
+- O esquema do `youtube_longo` ficou leve: sem `cena3d` e sem `slides` (o 3D só vale para `reel_narrado`), mínimo de 3 blocos como no Reel. O tamanho (750+ palavras, 6 blocos por tema) segue cobrado no pedido.
+- Teste novo em `robo/teste.js` trava o esquema leve e confere que o Reel continua com `cena3d`.

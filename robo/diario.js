@@ -565,7 +565,9 @@ function schemaConteudo(p) {
   if (p.formato === 'youtube_longo') {
     // capítulo: só no 1º bloco de cada capítulo (vira o marcador de tempo da descrição); título e texto da capa do YouTube
     schema.properties.roteiro.items.properties.capitulo = { type: 'STRING' };
-    schema.properties.roteiro.minItems = 14;
+    // 20/12/2026: minItems 14 + cena3d (cheia de enums) estourava o Gemini ("too many states for serving").
+    // O vídeo longo nunca usa 3D nem slides; o tamanho fica a cargo do pedido (750+ palavras, 6 blocos por tema).
+    delete schema.properties.roteiro.items.properties.cena3d; delete schema.properties.slides;
     schema.properties.titulo_youtube = { type: 'STRING' }; schema.properties.texto_capa = { type: 'STRING' };
     schema.required.push('titulo_youtube', 'texto_capa');
   }
