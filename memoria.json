@@ -47,10 +47,21 @@
     {
       "t": "Piscinão milionário alaga antes da inauguração em SP (Piscinão de R$ 145 milhões alaga antes da inauguração em SP) Piscinão de R$ 145 milhões alaga antes da inauguração",
       "ts": 1797757874669
+    },
+    {
+      "t": "Salários de juízes acima do teto (96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF) Salários de juízes acima do teto",
+      "ts": 1797786482932
+    },
+    {
+      "t": "Medida provisória exige bens do DF para BRB (MP de Lula exige bens e receitas do DF para recuperação do BRB) MP de Lula exige bens do DF",
+      "ts": 1797786765701
     }
   ],
   "_barradas": {
-    "lci lca e outros perdem isencao de imposto de renda em 2027 veja o que": 1797757835417
+    "lci lca e outros perdem isencao de imposto de renda em 2027 veja o que": 1797757835417,
+    "nova lei que atinge porteiro vigilante e controlador e obriga curso co": 1797786555303,
+    "deputados de mg aprovam adicional de um terco de ferias ao proprio sal": 1797786582385,
+    "governo lula institui imposto seletivo sobre cigarros bebidas e embarc": 1797786609034
   },
   "_rodadas": {
     "2026-12-13-tarde": "2026-12-13T17:07:44.908Z",
@@ -66,9 +77,10 @@
     "2026-12-18-tarde": "2026-12-18T17:07:59.405Z",
     "2026-12-19-manha": "2026-12-19T09:09:21.888Z",
     "2026-12-19-tarde": "2026-12-19T17:07:54.787Z",
-    "2026-12-20-manha": "2026-12-20T09:09:03.729Z"
+    "2026-12-20-manha": "2026-12-20T09:09:03.729Z",
+    "2026-12-20-tarde": "2026-12-20T17:08:02.910Z"
   },
-  "_worker": "2026-12-20T09:09:03.729Z",
+  "_worker": "2026-12-20T17:08:02.910Z",
   "c 226 mara aprova imposto de 5 sobre receitas de big techs di 225 rio ": 1797412142187,
   "orcamento 2027 governo propoe reduzir verbas de pe de meia farmacia po": 1797412271683,
   "camara aprova desenrola 3 0 e compra de ate r 15 bilhoes em dividas pe": 1797442013300,
@@ -80,5 +92,7 @@
   "sem diesel e sem energia cuba volta a foice e producao de alimentos de": 1797671361917,
   "em cuba a colheita voltou a idade da foice": 1797671361917,
   "com gastos em salao de beleza e drinques na campanha deputada eleita p": 1797672316990,
-  "piscinao de r 145 milhoes alaga antes da inauguracao em sp": 1797757874669
+  "piscinao de r 145 milhoes alaga antes da inauguracao em sp": 1797757874669,
+  "96 7 dos juizes ganham acima do teto de r 46 mil mesmo apos regra do s": 1797786482932,
+  "mp de lula exige bens e receitas do df para recuperacao do brb": 1797786765701
 }

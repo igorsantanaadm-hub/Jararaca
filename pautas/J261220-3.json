@@ -1,0 +1,311 @@
+{
+  "id": "J261220-3",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-20T17:12:49.446Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Medida provisória exige bens do DF para BRB",
+    "nota": 8,
+    "noticia": {
+      "titulo": "MP de Lula exige bens e receitas do DF para recuperação do BRB",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5EOHJEQ0t0THN1bkZqOGk4bU1qd05JeEY0ellCc2g3VnVWRHp4ZXBSblhXazV6aFN5LXdVZkZDc2NHUHVpSGxJWTZKREFWYXpoWWJ6NThjTmVEMHVsNHJkQVZNNVlCMUV6ZWNwbVhUT1Bud1E?oc=5",
+      "data": 1797769636000,
+      "veiculo": "40graus.com.br",
+      "chave": "mp de lula exige bens e receitas do df para recuperacao do brb",
+      "id": 94,
+      "nota": 8,
+      "assunto": "MP de Lula exige bens do DF"
+    },
+    "tema_manual": "Gastos públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O presidente Luiz Inácio Lula da Silva editou neste sábado (19) a Medida Provisória 1.408/2026, publicada em edição extra do Diário Oficial da União, estabelecendo condições para o acordo de recuperação do Banco de Brasília (BRB).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          5
+        ],
+        "veiculos": [
+          "Valor",
+          "40graus.com.br"
+        ]
+      },
+      {
+        "texto": "A medida provisória autoriza a transferência de obrigações do BRB para uma empresa pública não financeira do Distrito Federal e exige a destinação de bens públicos e de metade dos dividendos obrigatórios recebidos pelo governo distrital do banco.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "UOL",
+          "40graus.com.br",
+          "paranaurgente.com.br"
+        ]
+      },
+      {
+        "texto": "O ministro Luiz Fux, do Supremo Tribunal Federal (STF), homologou o texto da medida como parte do acordo.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "UOL",
+          "40graus.com.br"
+        ]
+      },
+      {
+        "texto": "A MP autoriza uma linha de liquidez de R$ 3 bilhões da Caixa Econômica Federal para o BRB, condicionada à adesão ao regime transitório.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "veiculos": [
+          "UOL",
+          "O Globo",
+          "Valor",
+          "40graus.com.br"
+        ]
+      },
+      {
+        "texto": "O artigo 12 exclui expressamente a concessão de garantia pela União e a assunção de obrigações financeiras, patrimoniais ou creditícias do Distrito Federal, do banco ou da nova estatal pelo governo federal.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "UOL",
+          "40graus.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Medida Provisória nº 1.408, de 19 de dezembro de 2026, publicada em edição extra do Diário Oficial da União.",
+    "consulta_oficial": "Medida Provisória 1408 2026 Diário Oficial da União",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar a tramitação da Medida Provisória no Congresso Nacional e eventuais suspensões no STF.",
+    "nao_da_para_afirmar": "A pauta sugere que há exigência direta e imediata de bens particulares ou desapropriação sem contrapartida, mas o texto fala em empresa pública e bens autorizados por lei distrital.",
+    "falta": "Íntegra da Medida Provisória nº 1.408/2026 publicada no DOU.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da edição da MP e seu conteúdo estão amplamente confirmados por múltiplos veículos e fontes oficiais citadas.",
+    "ajustes": [
+      "rechecado com 5 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [],
+  "revisao": [
+    "⚠️ revisar [intenção atribuída] \"para salvar banco\" — sugestão: \"no acordo do BRB\" — Atribui motivo específico e íntimo ao ato oficial da medida provisória.",
+    "⚠️ revisar [intenção atribuída] \"para salvar banco?\" — sugestão: \"no acordo do BRB?\" — Atribui motivo íntimo ao governo no texto da story.",
+    "🪝 gancho trocado pela opção mais forte — Mostra com ironia a dinâmica de quem assina e quem paga a conta, sem ser genérico.",
+    "✏️ corrigido [imprecisão] \"salvar banco\" → \"recuperação do banco\" — Usa termo genérico em vez de acordo de recuperação do banco conforme os fatos. (2ª revisão)",
+    "⚠️ revisar [imprecisão] \"salvar banco?\" — sugestão: \"salvar o BRB?\" — Trata a medida como salvamento de banco em vez de acordo de recuperação. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "40graus.com.br",
+      "titulo": "MP de recuperação do BRB exige bens e receitas do DF | 40graus",
+      "url": "https://40graus.com.br/mp-recuperacao-brb-exige-bens-receitas-df",
+      "data": "Sun, 20 Dec 2026 12:25:53 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "paranaurgente.com.br",
+      "titulo": "Governo Lula edita MP após acordo do BRB ser ...",
+      "url": "https://www.paranaurgente.com.br/noticia/governo-lula-edita-mp-apos-acordo-do-brb-ser-homologado-por-luiz-fux-no-stf",
+      "data": "Sat, 19 Dec 2026 22:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "c-level.folha.uol.com.br",
+      "titulo": "Governo Lula publica MP que regulamenta acordo do BRB - 19/12/2026 - Finanças - C-Level Folha",
+      "url": "https://c-level.folha.uol.com.br/financas/2026/12/governo-lula-publica-medida-provisoria-que-regulamenta-acordo-para-socorrer-brb.shtml",
+      "data": "Sat, 19 Dec 2026 18:06:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "oglobo.globo.com",
+      "titulo": "Lula publica MP para viabilizar acordo de socorro ao BRB homologado pelo STF",
+      "url": "https://oglobo.globo.com/economia/noticia/2026/12/19/lula-publica-mp-para-viabilizar-acordo-de-socorro-ao-brb-homologado-pelo-stf.ghtml",
+      "data": "Sat, 19 Dec 2026 17:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "valor.globo.com",
+      "titulo": "Governo publica MP para viabilizar acordo de socorro ao BRB | Finanças | Valor Econômico",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/19/governo-publica-mp-para-viabilizar-acordo-de-socorro-ao-brb.ghtml",
+      "data": "Sat, 19 Dec 2026 17:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "g1.globo.com",
+      "titulo": "Crise do BRB: Fux valida acordo entre DF e União para salvar banco | G1",
+      "url": "https://g1.globo.com/df/distrito-federal/noticia/2026/12/18/crise-do-brb-fux-homologa-novo-acordo.ghtml",
+      "data": "Fri, 18 Dec 2026 19:59:52 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "metropoles.com",
+      "titulo": "Lula publica MP após acordo do BRB ser homologado por Fux no STF",
+      "url": "https://www.metropoles.com/colunas/grande-angular/lula-publica-mp-apos-acordo-do-brb-ser-homologado-por-fux-no-stf",
+      "data": "Sat, 19 Dec 2026 17:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Medida Provisória e Socorro ao BRB",
+    "cartao_aconteceu": "Lula editou a MP 1.408/2026 exigindo bens do Distrito Federal e metade dos dividendos para recuperar o BRB, com linha de R$ 3 bilhões da Caixa.",
+    "cartao_debate": "Quem deve pagar pela recuperação de banco público: o contribuinte local ou o mercado?",
+    "cartao_lado": "A MP usa o patrimônio e os dividendos do Distrito Federal para custear um acordo enquanto a União limita sua própria garantia.",
+    "linha": "minarquista",
+    "linha_motivo": "O Estado usa decretos e canetadas para movimentar bilhões de bancos estatais sem o aval voluntário dos cidadãos.",
+    "principio": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, utilizando o patrimônio público por meio da coerção.",
+    "divergencia": "Enquanto alguns defendem socorro estatal para evitar riscos sistêmicos, liberais apontam que o resgate mutualiza perdas e privatiza lucros.",
+    "contra": "O governo devolve em serviços essenciais e estabilidade financeira para a população.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios com o patrimônio alheio.",
+    "evitar": "Defender auditoria técnica do banco ou regulação mais eficiente do sistema financeiro.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "A caneta decide, o Distrito Federal paga",
+    "ganchos_alternativos": [
+      "R$ 3 bilhões de linha de crédito",
+      "Dividendo público em jogo"
+    ],
+    "legenda": "Canetada em edição extra para recuperação do banco. A Medida Provisória 1.408/2026 exige bens públicos e metade dos dividendos do Distrito Federal para o acordo de recuperação do BRB, segundo o UOL e o Valor. Enquanto isso, a linha de R$ 3 bilhões da Caixa Econômica Federal vem com exigências pesadas e a União tira o corpo fora de qualquer garantia. Quando a conta aperta para o banco estatal, o patrimônio do Distrito Federal vira garantia obrigatória. Chuta: quem é que fica com o prejuízo no fim da linha?",
+    "cta": "Manda pra quem tem conta no BRB",
+    "story": "Você acha justo o governo usar bens públicos locais para recuperação do banco?",
+    "enquete": [
+      "Justo",
+      "Absurdo"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Roteiro e dados alinhados aos fatos checados e diretrizes do manual.",
+    "roteiro": [
+      {
+        "tempo": "00-05",
+        "fala": "A caneta decide, o Distrito Federal paga para o BRB. Mas a fatura cai no colo do Distrito Federal.",
+        "tela": "R$ 3 BILHÕES",
+        "visual": "Aparece o título em letra gigante amarela sobre fundo preto com textura.",
+        "destaques": [
+          "R$ 3 BILHÕES",
+          "BRB",
+          "DISTRITO FEDERAL"
+        ],
+        "busca": "bank building exterior",
+        "cena3d": {
+          "cenario": "plenario",
+          "personagens": [
+            {
+              "cargo": "ministro",
+              "acao": "apontar",
+              "lado": "esq"
+            },
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "R$ 3 BILHÕES"
+          }
+        }
+      },
+      {
+        "tempo": "05-12",
+        "fala": "A Medida Provisória mil quatrocentos e oito exige bens públicos e metade dos dividendos locais. Só que a União não entra com nenhuma garantia.",
+        "tela": "MP 1.408",
+        "visual": "Documento oficial estilizado surge na tela com carimbo vermelho.",
+        "destaques": [
+          "MP 1.408",
+          "BENS PÚBLICOS",
+          "NENHUMA GARANTIA"
+        ],
+        "busca": "official document stamp",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "executivo",
+              "acao": "falar",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "MEDIDA PROVISÓRIA 1.408/2026"
+          }
+        }
+      },
+      {
+        "tempo": "12-19",
+        "fala": "A caneta decide a ajuda. O patrimônio público paga a conta do acordo.",
+        "tela": "PATRIMÔNIO PÚBLICO",
+        "visual": "Gráfico de barras sobe rapidamente indicando transferência de recursos.",
+        "destaques": [
+          "CANETA",
+          "PATRIMÔNIO",
+          "A CONTA"
+        ],
+        "busca": "financial graph falling",
+        "cena3d": {
+          "cenario": "tribunal",
+          "personagens": [
+            {
+              "cargo": "juiz",
+              "acao": "parado",
+              "lado": "centro"
+            },
+            {
+              "cargo": "contribuinte",
+              "acao": "cabeça baixa",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "DIVIDENDOS"
+          }
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "MP exige bens do Distrito Federal para salvar BRB",
+    "nota_visual": "Fundo preto, tarjas amarelas em destaque, tipografia pesada tipo Anton.",
+    "aviso_angulo": "",
+    "citacaoExibida": "",
+    "slides": []
+  },
+  "telegram": {
+    "message_ids": [
+      1021,
+      1022,
+      1023
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-20T17:12:49.446Z",
+      "acao": "criado"
+    }
+  ]
+}
