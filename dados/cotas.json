@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-20T11:17:39.808Z",
+  "atualizado_em": "2026-12-20T11:20:03.372Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
-      "usado": 12,
+      "usado": 16,
       "limite": null,
       "unidade": "pedidos",
       "zera_em": "2026-12-21T08:00:00.000Z",
@@ -18,10 +18,19 @@
       "zera_em": "2027-01-01T00:00:00.000Z",
       "esgotada_em": null,
       "conta": "tavily-027eb5"
+    },
+    {
+      "nome": "Fotos (Pixabay)",
+      "usado": 1,
+      "limite": null,
+      "unidade": "pedidos",
+      "zera_em": null,
+      "esgotada_em": null,
+      "conta": "pixabay-a48fbb"
     }
   ],
   "producao": {
-    "ultima_ok": "2026-12-19T11:22:03.940Z",
+    "ultima_ok": "2026-12-20T11:19:46.557Z",
     "falhas_seguidas": 0,
     "ultimo_erro": ""
   }
