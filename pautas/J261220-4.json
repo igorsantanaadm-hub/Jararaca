@@ -1,0 +1,188 @@
+{
+  "id": "J261220-4",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-20T23:08:43.154Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Explica em 30 s",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Explica em 30 s — Colapso da agricultura em Cuba · Novo imposto sobre big techs e bancos",
+      "veiculo": "pautas J261218-51, J261215-51",
+      "data": 1797808100205,
+      "link": "J261218-51 https://www.instagram.com/reel/DhA4Ga6zM6J/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      25,
+      45
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A Câmara dos Deputados concluiu a votação do Projeto de Lei 6155/26, que cria a Cide-Digital com alíquota de 5% sobre a receita bruta mensal de grandes empresas de tecnologia.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "Senado",
+          "dw.com"
+        ]
+      },
+      {
+        "texto": "A proposta integra o pacote de ajuste fiscal do governo e prevê a cobrança a partir de abril de 2027.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "dw.com"
+        ]
+      },
+      {
+        "texto": "O projeto aprovado segue para a sanção presidencial.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "Senado",
+          "dw.com"
+        ]
+      },
+      {
+        "texto": "A cobrança da Cide-Digital atingirá empresas com receita bruta global de pelo menos 750 milhões de euros e receita mínima de R$ 100 milhões com serviços digitais tributáveis no Brasil ou exploração econômica de dados.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Agência Brasil",
+          "dw.com"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Que o imposto já está em vigor, pois a medida aguarda sanção e tem previsão de início de cobrança para abril de 2027.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 1 e o mais direto e especifico sobre o novo imposto.",
+    "🔧 Corrigido automaticamente: número por extenso no texto escrito (\"cem\"): na tela, nos slides e na legenda use algarismos"
+  ],
+  "materias": [],
+  "conteudo": {
+    "cartao_tema": "Novo imposto de 5% sobre big techs e bancos",
+    "cartao_aconteceu": "A Câmara aprovou o Projeto de Lei 6155/26 que cria a Cide-Digital de 5% sobre a receita bruta mensal de empresas de tecnologia e bancos, com cobrança prevista para abril de 2027.",
+    "cartao_debate": "Quem realmente paga o novo imposto sobre serviços digitais e grandes empresas?",
+    "cartao_lado": "A cobrança adicional sobre a receita bruta eleva os custos operacionais e afeta o preço final dos serviços digitais consumidos pela população.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O imposto adicional sobre o setor privado distorce o mercado e encarece o consumo.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária",
+    "divergencia": "Liberais divergem sobre o impacto imediato no preço ao consumidor versus a absorção pela empresa.",
+    "contra": "O imposto incide apenas sobre empresas gigantescas e não afeta o cidadão comum.",
+    "rebatida": "Empresas repassam custos operacionais adicionais para os preços dos serviços que todos utilizam.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "NOVO IMPOSTO DIGITAL",
+    "ganchos_alternativos": [
+      "O QUE MUDA NO IMPOSTO",
+      "ENTENDA A CIDE DIGITAL"
+    ],
+    "legenda": "A Câmara dos Deputados aprovou o Projeto de Lei 6155/26, criando a Cide-Digital com alíquota de 5% sobre a receita bruta mensal de grandes empresas de tecnologia. Segundo a Agência Brasil e a dw.com, a cobrança atinge companhias com receita global de pelo menos 750 milhões de euros e faturamento mínimo de R$ 100 milhões no Brasil. O texto integra o ajuste fiscal do governo e segue para sanção presidencial, com início de cobrança previsto para abril de 2027. O que você acha que acontece com o preço dos serviços digitais após essa nova cobrança?",
+    "cta": "Manda pra quem usa serviços digitais",
+    "story": "Você sabia que o novo imposto sobre big techs começa em abril de 2027?",
+    "enquete": [
+      "Vai encarecer",
+      "Não muda nada"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende ao formato especial didático com fatos checados.",
+    "roteiro": [
+      {
+        "tempo": "0-5s",
+        "fala": "NOVO IMPOSTO DIGITAL. A Câmara dos Deputados aprovou o Projeto de Lei 6155/26.",
+        "tela": "PL 6155/26",
+        "visual": "Texto grande na tela com animação limpa em fundo escuro.",
+        "destaques": [
+          "NOVO IMPOSTO",
+          "PROJETO DE LEI"
+        ],
+        "busca": "tax forms calculator"
+      },
+      {
+        "tempo": "5-11s",
+        "fala": "Foi criada a Cide-Digital com alíquota de cinco por cento sobre a receita bruta mensal de grandes empresas de tecnologia.",
+        "tela": "5%",
+        "visual": "Gráfico simples mostrando a alíquota aprovada.",
+        "destaques": [
+          "CINCO POR CENTO",
+          "TECNOLOGIA"
+        ],
+        "busca": "digital technology screens"
+      },
+      {
+        "tempo": "11-17s",
+        "fala": "A cobrança atinge companhias com receita global de setecentos e cinquenta milhões de euros e faturamento mínimo de cem milhões de reais no Brasil.",
+        "tela": "R$ 100 MILHÕES",
+        "visual": "Aparecem os números do faturamento mínimo na tela.",
+        "destaques": [
+          "750 MILHÕES DE EUROS",
+          "CEM MILHÕES DE REAIS"
+        ],
+        "busca": "financial data chart"
+      },
+      {
+        "tempo": "17-23s",
+        "fala": "A medida integra o ajuste fiscal e a cobrança está prevista para começar em abril de 2027.",
+        "tela": "ABRIL/2027",
+        "visual": "Calendário destacando o mês de início da cobrança.",
+        "destaques": [
+          "AJUSTE FISCAL",
+          "ABRIL DE 2027"
+        ],
+        "busca": "calendar deadline"
+      },
+      {
+        "tempo": "23-30s",
+        "fala": "O projeto aprovado pelo Congresso agora segue para a sanção presidencial.",
+        "tela": "SANÇÃO",
+        "visual": "Ícone de documento oficial sendo assinado.",
+        "destaques": [
+          "CONGRESSO",
+          "SANÇÃO"
+        ],
+        "busca": "official document stamp"
+      }
+    ],
+    "estilo_visual": "padrao",
+    "manchete": "Novo imposto de 5% sobre big techs",
+    "nota_visual": "Fundo preto com detalhes em amarelo e fontes grandes.",
+    "fonte_id": "J261215-51",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      1028
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-20T23:08:43.154Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "explica",
+  "fontes_pautas": [
+    "J261215-51"
+  ]
+}
