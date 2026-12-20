@@ -49,8 +49,33 @@ async function github(metodo, caminho, corpo, tentativas = 4) {
 }
 github.espera = 20000;   // ms entre tentativas (cresce a cada uma); os testes zeram
 
+// 20/12/2026 (J261220-2): no render remoto (que roda DENTRO do jararaca-midia), o vídeo longo subia pela API de
+// arquivos com o ROBO_PAT e caiu duas vezes em 403. Lá o arquivo vai por git push na cópia do próprio repositório
+// (MIDIA_DIR, com o token do workflow): sem depender do PAT e sem o limite da API para arquivo grande.
+const git = (dir, ...a) => require('child_process').execFileSync('git', ['-C', dir, ...a], { encoding: 'utf8', timeout: 300000 });
+async function subirPorGit(dir, arquivoLocal, caminhoRemoto) {
+  const destino = path.join(dir, caminhoRemoto);
+  fs.mkdirSync(path.dirname(destino), { recursive: true });
+  fs.copyFileSync(arquivoLocal, destino);
+  git(dir, 'config', 'user.name', 'jararaca-robo'); git(dir, 'config', 'user.email', 'jararaca-robo@users.noreply.github.com');
+  git(dir, 'add', '--sparse', '--', caminhoRemoto);
+  try { git(dir, 'diff', '--cached', '--quiet'); return urlPublica(caminhoRemoto); } catch (e) { /* tem mudança: segue */ }
+  git(dir, 'commit', '-q', '-m', 'arte: ' + caminhoRemoto);
+  for (let t = 1; ; t++) {
+    try { git(dir, 'push', '-q', 'origin', 'HEAD:' + RAMO()); break; }
+    catch (e) {
+      if (t >= 4) throw new Error('git push para ' + REPO_MIDIA() + ' falhou: ' + String(e.message).slice(0, 200));
+      git(dir, 'pull', '-q', '--rebase', 'origin', RAMO());
+      await dormir(github.espera / 4 * t);
+    }
+  }
+  return urlPublica(caminhoRemoto);
+}
+
 // sobe um arquivo (sobrescreve se já existir) e devolve a URL pública
 async function subir(arquivoLocal, caminhoRemoto) {
+  const dir = process.env.MIDIA_DIR;
+  if (dir && fs.existsSync(path.join(dir, '.git'))) return subirPorGit(dir, arquivoLocal, caminhoRemoto);
   const conteudo = fs.readFileSync(arquivoLocal).toString('base64');
   const api = '/repos/' + DONO() + '/' + REPO_MIDIA() + '/contents/' + caminhoRemoto;
   let sha;
@@ -85,4 +110,4 @@ async function hospedarArtes(pautaId, arquivosPng, raiz) {
   return urls;
 }
 
-module.exports = { hospedarArtes, subir, urlPublica, comoJpeg, github, passageiro };
+module.exports = { hospedarArtes, subir, subirPorGit, urlPublica, comoJpeg, github, passageiro };
