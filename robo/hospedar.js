@@ -75,7 +75,11 @@ async function subirPorGit(dir, arquivoLocal, caminhoRemoto) {
 // sobe um arquivo (sobrescreve se já existir) e devolve a URL pública
 async function subir(arquivoLocal, caminhoRemoto) {
   const dir = process.env.MIDIA_DIR;
-  if (dir && fs.existsSync(path.join(dir, '.git'))) return subirPorGit(dir, arquivoLocal, caminhoRemoto);
+  if (dir && fs.existsSync(path.join(dir, '.git'))) {
+    // reserva: se o git push não der, tenta pela API (o caminho de antes) antes de desistir
+    try { return await subirPorGit(dir, arquivoLocal, caminhoRemoto); }
+    catch (e) { console.log(new Date().toISOString(), 'git push falhou (' + String(e.message).slice(0, 160) + '): subindo pela API'); }
+  }
   const conteudo = fs.readFileSync(arquivoLocal).toString('base64');
   const api = '/repos/' + DONO() + '/' + REPO_MIDIA() + '/contents/' + caminhoRemoto;
   let sha;

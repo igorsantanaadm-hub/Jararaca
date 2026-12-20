@@ -503,8 +503,14 @@ t('hospedar: 403 de "rule timeout" do GitHub é passageiro (tenta de novo), 403 
     const url = await h.subir(arq, 'posts/J1/longo.mp4');
     assert.ok(/\/jararaca-midia\/main\/posts\/J1\/longo\.mp4$/.test(url));
     assert.strictEqual(cp.execFileSync('git', ['--git-dir', remoto, 'show', 'main:posts/J1/longo.mp4'], { encoding: 'utf8' }), 'video', 'o arquivo chegou ao repositório');
+    // reserva: push recusado → cai na API
+    fs.rmSync(remoto, { recursive: true, force: true });
+    let api = 0; global.fetch = async (u, o) => { api++; return { ok: true, status: 200, json: async () => (o && o.method === 'GET' ? {} : { ok: 1 }) }; };
+    fs.writeFileSync(arq, 'video 2');
+    const url2 = await h.subir(arq, 'posts/J1/longo.mp4');
+    assert.ok(/posts\/J1\/longo\.mp4$/.test(url2)); assert.ok(api >= 1, 'sem push, subiu pela API');
     delete process.env.MIDIA_DIR; fs.rmSync(tmp, { recursive: true, force: true });
-    console.log('✅ hospedar: no render remoto o arquivo sobe por git push, sem a API');
+    console.log('✅ hospedar: no render remoto o arquivo sobe por git push, sem a API (e cai na API se o push falhar)');
   } catch (e) { console.error('❌ hospedar (assíncrono):', e.message); process.exitCode = 1; }
   finally { global.fetch = fetch0; if (pat0 === undefined) delete process.env.JARARACA_PAT; else process.env.JARARACA_PAT = pat0; h.github.espera = 20000; }
 })();
