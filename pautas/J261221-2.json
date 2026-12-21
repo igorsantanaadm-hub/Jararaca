@@ -342,11 +342,33 @@
     {
       "ts": "2026-12-21T23:15:13.409Z",
       "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2026-12-21T23:19:58.986Z",
+      "acao": "vídeo gerado (25 s, 3 telas, 3.0 MB)"
     }
   ],
   "especial": "na_conta",
   "tema_especial": "conta de luz",
   "fontes_pautas": [],
   "agendado": "2026-12-22T22:00:00.000Z",
-  "render_pedido": "2026-12-21T23:15:13.409Z"
+  "arte": {
+    "variante": "reel",
+    "arquivos": [
+      "pautas/J261221-2-arte/reel.mp4"
+    ],
+    "segundos": 25,
+    "mb": 3,
+    "voz": "Gemini (Kore)",
+    "estilo": "3d",
+    "trilha": {
+      "arquivo": "propria-suspense.mp3",
+      "titulo": "Suspense — tímpano, relógio e piano em meio-tom (70 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-12-21T23:19:58.986Z",
+    "foto": null
+  }
 }
