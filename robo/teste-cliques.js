@@ -3,6 +3,7 @@ const assert = require('assert');
 require('./cotas').CONFIG.ligado = false;   // os testes nunca mexem no dados/cotas.json de verdade
 require('./cta').definir('');   // os testes antigos usam o CTA da IA; o CTA fixo tem teste próprio
 const { lerCallback, aplicarAcao, diagnosticoFilaVazia, textoPronta } = require('./cliques');
+require('./cliques').AGENDA_TESTE.horas = [12, 19];   // os testes da agenda conferem o mecanismo com 2 horários; o de 1 por dia tem teste próprio
 let n = 0; const t = (nome, f) => { f(); n++; console.log('✅ ' + nome); };
 
 // pauta de mentira para os testes
@@ -236,6 +237,16 @@ t('aprovar: reserva o próximo 12h/19h livre na ordem dos cliques (duas seguidas
 });
 
 // ---- v12.1: agenda dos próximos dias
+t('1 vídeo por dia: com só as 19h na agenda, a 1ª pega hoje e a notícia seguinte não vai para outro dia', () => {
+  const c = require('./cliques'); c.AGENDA_TESTE.horas = [19];
+  try {
+    const agora = new Date('2026-12-22T17:40:00Z');   // 14h40 de Brasília, logo depois da rodada
+    const p = nova({ id: 'J261222-1', criado: '2026-12-22T17:30:00Z', formato: 'reel_narrado' });
+    assert.strictEqual(c.proximaVaga(agora, [], p.id, p), '2026-12-22T22:00:00.000Z');
+    const p2 = nova({ id: 'J261222-2', criado: '2026-12-22T17:30:00Z', formato: 'reel_narrado' });
+    assert.strictEqual(c.proximaVaga(agora, [{ id: p.id, quando: '2026-12-22T22:00:00.000Z' }], p2.id, p2), null);
+  } finally { c.AGENDA_TESTE.horas = [12, 19]; }
+});
 t('agenda: botões mostram os próximos 12h/19h livres e pulam o horário ocupado', () => {
   const { PRONTA, lerCallback } = require('./cliques');
   const ter15h = new Date('2026-12-01T18:00:00Z');   // terça 01/12/2026 15:00 em Brasília

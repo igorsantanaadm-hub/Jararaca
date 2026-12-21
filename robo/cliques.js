@@ -139,12 +139,13 @@ const rotuloSlot = codigo => (SLOTS[codigo] || {}).rotulo || codigo;
 // Os horários de costume (config.yml → horarios_agenda, padrão 12h e 19h) dos próximos 7 dias viram botões;
 // horário já ocupado por outro post agendado some da lista. "📅 Ver agenda" mostra o que já está marcado.
 const DIAS_AGENDA = 7;
+const AGENDA_TESTE = { horas: null };   // só os testes usam: fixa os horários sem depender do config.yml
 const horariosAgenda = () => {
-  const h = (config().horarios_agenda || []).map(Number).filter(x => Number.isInteger(x) && x >= 0 && x <= 23);
+  const h = (AGENDA_TESTE.horas || config().horarios_agenda || []).map(Number).filter(x => Number.isInteger(x) && x >= 0 && x <= 23);
   return h.length ? [...new Set(h)].sort((a, b) => a - b) : [12, 19];
 };
 // v12.5: especiais (Explica, Quanto custa?, Bote) saem no horário dos especiais (config.yml → horario_especiais).
-// v13.1 (10/12/2026): 19h, NO LUGAR da notícia da noite — dia de especial tem 2 posts (12h notícia, 19h especial).
+// v13.1 (10/12/2026): 19h, NO LUGAR da notícia. Desde 21/12/2026 é 1 post por dia: dia de especial = só o especial.
 // O vídeo longo do YouTube segue à parte (não entra na reserva automática).
 const horarioEspeciais = () => { const h = Number(config().horario_especiais); return Number.isInteger(h) && h >= 0 && h <= 23 ? h : 19; };
 // v13.1: notícia não vai para outro dia. A reserva automática só pega horário até X h depois de a pauta ficar pronta
@@ -1316,4 +1317,4 @@ if (require.main === module) {
   (process.argv.includes('--confirmar') ? confirmar() : principal()).catch(e => { console.error(e); process.exit(1); });
 }
 module.exports = { enderecoWorker, publicarLongo, textoYoutubeManual, BOTOES_YOUTUBE_MANUAL, arteDaPauta, lerPauta, salvarPauta, PRONTA, AGENDA, GERENCIAR, CONFIRMA_DESCARTE, lerCallback, lerComando, mensagensAgenda, textoAjuda,
-  avisoPublicacao, proximaVaga, vagaGuardadaDoEspecial, limiteDaNoticia, conflito, horasDaPauta, agendar, horariosProximos, textoAgenda, isoDoSlot, codigoSlot, lerInstrucaoEscrita, lerHorarioEscrito, lerComandoPauta, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };
+  AGENDA_TESTE, avisoPublicacao, proximaVaga, vagaGuardadaDoEspecial, limiteDaNoticia, conflito, horasDaPauta, agendar, horariosProximos, textoAgenda, isoDoSlot, codigoSlot, lerInstrucaoEscrita, lerHorarioEscrito, lerComandoPauta, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };

@@ -6,8 +6,9 @@ modelo: gemini-3.5-flash-lite   # modelo do Google AI Studio
 # Opcional: um modelo mais forte só para escrever e/ou revisar (tire o "#" e troque o nome). Sem isso, usa o 'modelo' acima.
 # modelo_texto: nome-do-modelo
 # modelo_revisor: nome-do-modelo
-pautas_por_dia: 2               # quantas pautas APROVADAS na checagem o robô entrega por dia (só vale sem pautas_por_rodada)
-pautas_por_rodada: 1            # v13.1: 2 rodadas por dia (6h08 → 12h e 14h07 → 19h), X pauta(s) cada. Apague a linha para voltar à rodada única
+pautas_por_dia: 1               # quantas pautas APROVADAS na checagem o robô entrega por dia (só vale sem pautas_por_rodada)
+pautas_por_rodada: 1            # X pauta(s) em cada rodada ligada abaixo. Apague a linha para voltar à rodada única
+rodadas: [tarde]                # 21/12/2026: 1 vídeo por dia. tarde = 14h07 → post das 19h. Para voltar a 2 por dia: [manha, tarde] e horarios_agenda: [12, 19]
 noticia_validade_horas: 14      # v13.1: a reserva automática nunca põe notícia mais de X h depois de pronta (não vai para outro dia). 0 = sem limite
 pautas_candidatas: 8            # quantas pautas ele checa, no máximo, para chegar nas aprovadas
 janela_horas: 24                # só notícias das últimas X horas
@@ -16,8 +17,8 @@ dias_busca: 4                   # a Tavily procura matérias dos últimos X dias
 memoria_dias: 5                 # não repete pauta/assunto ENTREGUE nos últimos X dias
 barradas_horas: 20              # pauta barrada na checagem só fica de fora por X horas (no dia seguinte pode voltar)
 permitir_reel_trecho: false     # true = o robô pode sugerir Reel com trecho real de fala de autoridade (TV Câmara/Senado)
-horarios_agenda: [12, 19]      # horários de costume (Brasília): viram botões dos próximos dias no Telegram e aparecem no 📅 Ver agenda
-horario_especiais: 19           # v13.1: especiais (Explica, Quanto custa?, Bote) saem às 19h NO LUGAR da notícia da noite (a rodada da tarde não roda nesse dia). Dia de especial = 2 posts
+horarios_agenda: [19]          # horários de costume (Brasília): viram botões dos próximos dias no Telegram e aparecem no 📅 Ver agenda
+horario_especiais: 19           # especiais (Explica, Quanto custa?, Bote) saem às 19h NO LUGAR da notícia (a rodada da tarde não roda nesse dia). Dia de especial = só o especial
 # Reel (v13.0, 10/12/2026: teste de retenção — assistiam 2,5 a 10 s de ~33 s)
 reel_duracao: [15, 25]          # segundos (fala de ~40 a 60 palavras). Os especiais têm a duração deles
 reel_cartao_final: false        # false = o Reel termina na punchline, sem o cartão amarelo "Compartilhe" (o vídeo longo do YouTube mantém)

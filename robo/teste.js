@@ -318,6 +318,12 @@ t('slides variados (v13.3): número do destaque e da capa passa pela trava de n�
   const al = r.travas(p, k, c).alertas.join(' | ');
   assert.ok(/17/.test(al) && /90/.test(al), 'número inventado no destaque e na capa vira alerta: ' + al);
 });
+t('1 vídeo por dia: só roda a rodada ligada no config; lista vazia ou errada não para o canal', () => {
+  assert.ok(r.rodadaLigada('tarde', ['tarde']) && !r.rodadaLigada('manha', ['tarde']));
+  assert.ok(r.rodadaLigada('manha', undefined) && r.rodadaLigada('tarde', []) && r.rodadaLigada('tarde', ['trade']));
+  assert.ok(r.rodadaLigada('manha', ['manha', 'tarde']));
+  assert.ok(r.rodadaLigada('tarde', r.cfg.rodadas), 'o config de verdade tem que deixar a rodada da tarde ligada');
+});
 t('rodadas na hora (v13.4): Worker dispara; cron atrasado do GitHub não roda; rodada não repete', () => {
   const ag = (o, r, iso, f) => r_ag(o, r, new Date(iso), f);
   const r_ag = r.rodadaAgendada;
