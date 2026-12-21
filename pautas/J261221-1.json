@@ -1,0 +1,207 @@
+{
+  "id": "J261221-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-21T09:10:37.349Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Congresso aprova LOA com trilhões em despesas",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Congresso aprova LOA 2027 com superávit de R$ 108,5 bilhões e R$ 7,5 trilhões em despesas",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPRl91eW83TllIN0NvS0lwMEVOTXVYd3Fkb3VGU19UTU5pdXZuakxvQzVCd1luT2FOd25qTlFsREo5YjNRLUkzV1ZzX0ZIbTd3ZUY2YVQzSjZGanBRNTlhTXZtUkNRaFQ2MEVsNElCeG9JaTN5TU90cE1ydndVSk9MT2VjZk5WMmhESktEVVZ1REItaElELUM4c25UR2V1dzBKQ0FfYU5mV2JpbWhNTFptZlA5VmVQNktuOXc3VDJPUzYwN2VEWkE?oc=5",
+      "data": 1797823801000,
+      "veiculo": "Conexão Marília",
+      "chave": "congresso aprova loa 2027 com superavit de r 108 5 bilhoes e r 7 5 tri",
+      "id": 63,
+      "nota": 9,
+      "assunto": "Congresso aprova Orçamento de 2027"
+    },
+    "tema_manual": "Orçamento público"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Congresso Nacional aprovou a Lei Orçamentária Anual (LOA) para 2027 com despesas de R$ 7,5 trilhões e previsão de superávit.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "InfoMoney",
+          "condsef.org.br",
+          "correiodamanha.com.br"
+        ]
+      },
+      {
+        "texto": "O texto aprovado prevê um superávit primário de R$ 108,5 bilhões [1][2][3], embora uma fonte mencione que o valor efetivo pode ser diferente devido a deduções [3].",
+        "status": "DIVERGENTE",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "InfoMoney",
+          "condsef.org.br",
+          "correiodamanha.com.br"
+        ]
+      },
+      {
+        "texto": "O projeto segue para sanção da Presidência da República.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "InfoMoney",
+          "condsef.org.br",
+          "correiodamanha.com.br"
+        ]
+      },
+      {
+        "texto": "A proposta foi relatada pelo senador Eduardo Braga (MDB-AM).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "InfoMoney",
+          "condsef.org.br",
+          "correiodamanha.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Projeto de Lei Orçamentária Anual (LOA 2027 / PLN 24/2026) aprovado pelo Congresso Nacional em 17 de dezembro de 2026",
+    "consulta_oficial": "PLN 24/2026 Congresso Nacional aprovação LOA 2027",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar se houve sanção ou veto presidencial ao projeto da LOA publicado no Diário Oficial da União.",
+    "nao_da_para_afirmar": "Que a sanção presidencial já ocorreu, pois o texto ainda aguarda essa etapa.",
+    "falta": "Publicação da sanção no Diário Oficial da União.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da aprovação da LOA 2027 pelo Congresso com os valores citados está amplamente confirmado por múltiplas fontes.",
+    "ajustes": []
+  },
+  "alertas": [
+    "há número DIVERGENTE entre veículos: confira se o texto não usa a versão em disputa"
+  ],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"pronto para virar lei\" → \"aguardando a sanção presidencial.\" — O projeto segue para sanção, e não para virar lei diretamente de forma certa sem mencionar sanção ou veto presidencial.",
+    "🪝 gancho trocado pela opção mais forte — Questiona diretamente a contradição entre superávit e trilhões em gastos sem clichês.",
+    "✏️ corrigido [post no ar] \"aguardando a sanção presidencial\" → \"aguardando a canetada.\" — Repete a informação de que segue para sanção de forma redundante e traz tom de ato já concluído na expectativa, sendo melhor cortar. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "condsef.org.br",
+      "titulo": "Congresso Nacional aprova Orçamento 2027 - CONDSEF",
+      "url": "https://www.condsef.org.br/noticias/congresso-nacional-aprova-orcamento-2027",
+      "data": "Sat, 19 Dec 2026 09:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "correiodamanha.com.br",
+      "titulo": "Congresso aprova Orçamento para 2027 com despesas de R$ 7,5 trilhões e R$ 68,7 bilhões em emendas parlamentares",
+      "url": "https://www.correiodamanha.com.br/politica/2026/12/344766-congresso-aprova-orcamento-para-2027-com-despesas-de-rs-75-trilhoes-e-rs-687-bilhoes-em-emendas-parlamentares.html",
+      "data": "Fri, 18 Dec 2026 10:26:20 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "infomoney.com.br",
+      "titulo": "Congresso aprova Orçamento de 2027 com quase R$ 69 bilhões em emendas parlamentares",
+      "url": "https://www.infomoney.com.br/politica/congresso-aprova-orcamento-de-2027-com-quase-r-69-bilhoes-em-emendas-parlamentares",
+      "data": "Fri, 18 Dec 2026 10:23:11 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Aprovação da LOA 2027 pelo Congresso",
+    "cartao_aconteceu": "O Congresso Nacional aprovou a Lei Orçamentária Anual para 2027 com R$ 7,5 trilhões em despesas e envio para sanção presidencial.",
+    "cartao_debate": "Como gastar trilhões e chamar isso de superávit?",
+    "cartao_lado": "A máquina pública movida a imposto continua expandindo despesas enquanto promete números mágicos de superávit.",
+    "linha": "minarquista",
+    "linha_motivo": "O foco é o tamanho colossal do orçamento estatal e a ilusão fiscal.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre a eficácia de regras fiscais para conter o apetite estatal por gastos.",
+    "contra": "O governo devolve em serviços.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, financiando privilégios com o dinheiro de quem trabalha.",
+    "evitar": "Defender ajuste fiscal técnico sem questionar o volume das despesas.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Que superávit é esse com trilhões em despesa?",
+    "ganchos_alternativos": [
+      "R$ 7,5 trilhões de festa e você pagando a conta.",
+      "Apenas mais um trilhão para a coleção."
+    ],
+    "legenda": "O Congresso aprovou a LOA 2027 com R$ 7,5 trilhões em despesas e um suposto superávit de R$ 108,5 bilhões, segundo o InfoMoney. É dinheiro saindo sem parar para manter a engrenagem rodando, segundo o correiodamanha.com.br. Prometem as contas no azul enquanto o extrato do cidadão continua no vermelho. Chuta: quanto tempo até esse superávit virar déficit?",
+    "cta": "Manda pra quem financia esse orçamento",
+    "story": "Você acredita nesse superávit de trilhões?",
+    "enquete": [
+      "Com certeza",
+      "Nem de perto"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post ácido, alinhado aos fatos e sem jargões complexos.",
+    "capa": "numero",
+    "slides": [
+      {
+        "tipo": "numero",
+        "titulo": "Orçamento trilionário",
+        "texto": "O Congresso aprovou a Lei Orçamentária Anual para 2027 com R$ 7,5 trilhões em despesas.",
+        "visual": "Número gigante na tela com fundo preto e tarja amarela.",
+        "destaque": "R$ 7,5 TRILHÕES"
+      },
+      {
+        "tipo": "fato",
+        "titulo": "A matemática criativa",
+        "texto": "O texto aprovado promete um superávit de R$ 108,5 bilhões no papel, mas a dinheirama voa solta.",
+        "visual": "Gráfico simples de cartola mágica."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Próximo passo",
+        "texto": "O projeto agora segue para a sanção da Presidência da República, aguardando a canetada..",
+        "visual": "Ícone de documento com carimbo."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "A festa continua",
+        "texto": "Trilhões em gastos para o Estado administrar, enquanto o orçamento da família é espremido todo mês.",
+        "visual": "Balança desgovernada."
+      },
+      {
+        "titulo": "Manda pra quem financia esse orçamento",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "capa_numero": "R$ 7,5 TRI",
+    "capa_numero_apoio": "Aprovado na LOA 2027 pelo Congresso",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      1029,
+      1030
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-21T09:10:37.349Z",
+      "acao": "criado"
+    }
+  ]
+}
