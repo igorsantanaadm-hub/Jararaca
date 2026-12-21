@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-21 — 1 vídeo por dia, às 19h
+- Pedido do Igor. `rodadas: [tarde]`, `horarios_agenda: [19]`: só a rodada das 14h07 roda, sempre em vídeo (`reels_por_dia: 1`). Dia de especial = só o especial, também às 19h.
+- O Worker continua chamando de manhã e o robô ignora (não precisa de `wrangler deploy`). O botão "Run workflow" roda sempre. Voltar a 2 por dia: `rodadas: [manha, tarde]` e `horarios_agenda: [12, 19]` (e o cron de reserva no diario.yml).
+- Atenção: a notícia chega ~14h30 e vale 14 h; sem ✅ até as 19h ela não vai para o dia seguinte.
+
 ## 2026-12-10 — Duas rodadas, especial às 19h, notícia sem remarcar, CTA direcionado, princípio moderado, fotos oficiais (v13.1)
 - Pedido do Igor. Rodadas às 6h08 e 14h07 (`pautas_por_rodada: 1`, cron novo no diario.yml); a da tarde não roda em dia de especial. O especial vai às **19h no lugar da notícia da noite** (`horario_especiais: 19`): dia de especial = 2 posts. Especial que espera o ✅ guarda a vaga dele (`vagaGuardadaDoEspecial`). O Reel do dia é garantido pela última rodada (o especial conta).
 - Notícia não vai para outro dia: a reserva automática só pega horário até `noticia_validade_horas: 14` depois de pronta; sem vaga, avisa e não agenda. Horário escolhido à mão vale, com aviso. /pauta, roteiro e especiais ficam de fora.

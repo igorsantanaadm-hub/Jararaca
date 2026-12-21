@@ -14,7 +14,7 @@ computador, não abre editor de imagem e não escreve texto: ele **aprova pelo c
 
 ## O ciclo de um post
 
-1. **6h08** — o robô lê os jornais, separa o que é pauta e descarta o resto.
+1. **14h07** — o robô lê os jornais, separa o que é pauta e descarta o resto.
 2. **Checagem** — cada afirmação é conferida contra fontes de verdade. O que não tem prova vira
    "não dá para afirmar" e fica de fora.
 3. **Escrita** — a pauta é escrita seguindo o Manual Jararaca, que é a única fonte de doutrina.

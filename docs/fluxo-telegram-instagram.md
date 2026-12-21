@@ -15,7 +15,7 @@ publica no Instagram e no Facebook, ou agenda, e um despertador no Worker public
 
 | Peça | Onde roda | Papel |
 |---|---|---|
-| Robô diário (`robo/diario.js`) | GitHub Actions, cron 6h08 | lê notícias, checa, escreve a pauta (JSON em `pautas/`), manda no Telegram com botões |
+| Robô diário (`robo/diario.js`) | GitHub Actions, 14h07 | lê notícias, checa, escreve a pauta (JSON em `pautas/`), manda no Telegram com botões |
 | Bot do Telegram | Telegram | interface do dono: botões e respostas escritas |
 | Worker (`cloudflare/worker.js`) | Cloudflare Workers + Durable Object | recebe os cliques (webhook), guarda numa fila, chama o GitHub na hora; guarda a agenda e tem o despertador |
 | Robô de cliques (`robo/cliques.js`) | GitHub Actions (`cliques.yml`) | lê a fila, aplica a ação na pauta, gera arte, publica, salva tudo no repositório |
@@ -47,7 +47,7 @@ O "banco de dados" é o próprio repositório: cada pauta é um arquivo `pautas/
 - Pauta nova: ✅ Aprovar · ✏️ Ajustar · 🗑 Descartar.
 - ✏️ Ajustar abre um submenu: mais curto, mais ácido, outro formato, escrever instrução, trocar gancho e foto de fundo.
   A IA reescreve só o texto; fatos e fontes não mudam.
-- Ao aprovar, o robô **reserva o próximo horário livre** (notícias: 12h/19h, `horarios_agenda`; especiais Explica/Quanto custa?/Bote/Na conta de quem?/Aconteceu nesse dia: 19h do dia de publicar, no lugar da notícia da noite, `horario_especiais`; vídeo longo do YouTube e Reel com trecho real ficam sem horário) e responde com 🔁 Trocar horário · 📤 Publicar agora · ✖️ Tirar da agenda · 🗑 Descartar.
+- Ao aprovar, o robô **reserva o próximo horário livre** (notícias: 19h, `horarios_agenda`; especiais Explica/Quanto custa?/Bote/Na conta de quem?/Aconteceu nesse dia: 19h do dia de publicar, no lugar da notícia da noite, `horario_especiais`; vídeo longo do YouTube e Reel com trecho real ficam sem horário) e responde com 🔁 Trocar horário · 📤 Publicar agora · ✖️ Tirar da agenda · 🗑 Descartar.
 - Quando a arte/vídeo fica pronto, chega com "vai ao ar <dia hora>", a **legenda exata** e os botões 🔁 Trocar horário · 📤 Publicar agora · ✖️ Tirar da agenda · 🗑 Descartar · ✏️ Ajustar. Ajuste que refaz a arte manda a arte nova com os mesmos botões e o mesmo horário.
 - 🔁 Trocar horário oferece os 6 próximos horários livres (botões `dt|ID|AAMMDDHH`) ou ⌨️ Outro dia/horário. Vale também para aprovada sem horário e antes de a arte ficar pronta.
 - **Conflito:** nenhum horário é gravado a menos de 1 h de outro post (reserva automática, botões, horário escrito). Se estiver ocupado, o robô diz qual pauta ocupa e oferece os livres.

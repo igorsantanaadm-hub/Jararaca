@@ -10,7 +10,7 @@ Todo dia às 7h (horário de Brasília) o robô faz isto:
 6. Passa pelo revisor e pelas travas; corrige e revisa de novo, se precisar.
 7. Manda tudo para o Telegram, com o parecer.
 
-**Nada vai ao ar sem a aprovação do dono:** o clique em ✅ Aprovar é a autorização. Desde a v12.2 o robô reserva sozinho o próximo horário livre e publica nele (notícias às 12h/19h, especiais às 21h do dia de publicar; dois posts nunca ficam a menos de 1 h um do outro). Antes de ir ao ar dá para trocar o horário, publicar na hora, tirar da agenda ou descartar.
+**Nada vai ao ar sem a aprovação do dono:** o clique em ✅ Aprovar é a autorização. Desde a v12.2 o robô reserva sozinho o próximo horário livre e publica nele (1 post por dia, às 19h: a notícia ou, em dia de especial, o especial; dois posts nunca ficam a menos de 1 h um do outro). Antes de ir ao ar dá para trocar o horário, publicar na hora, tirar da agenda ou descartar.
 
 ## Arquivos
 
@@ -38,7 +38,7 @@ Todo dia às 7h (horário de Brasília) o robô faz isto:
 
 - **👁 Ver prévia (v15.1):** toda pauta nova chega com o botão 👁 Ver prévia. Ele monta a arte (na hora) ou o vídeo (5 a 15 min, no repositório de mídia) **sem aprovar nem agendar**, e manda no Telegram com os botões de aprovar. O ✅ Aprovar depois usa a mesma prévia (não monta de novo); qualquer ajuste de texto, foto ou CTA apaga a prévia (peça outra se quiser ver). Pauta descartada apaga os arquivos da prévia.
 - **Agenda pelo Telegram:** `/agenda` lista os posts agendados (e os aprovados sem horário) com botões 🔁 Trocar horário · 📤 Publicar agora · ✖️ Tirar da agenda · 🗑 Descartar. `/ajuda` mostra os comandos e os botões.
-- **Avisos:** o Telegram só recebe mensagem quando algo falha (rede que recusou o post, rodada do dia com erro técnico ou sem nenhuma pauta, token do Instagram). Post que saiu certo, resumo diário das 6h08 e relatório de métricas da segunda não chegam mais (as métricas continuam gravadas em `metricas/` e `dados/`).
+- **Avisos:** o Telegram só recebe mensagem quando algo falha (rede que recusou o post, rodada do dia com erro técnico ou sem nenhuma pauta, token do Instagram). Post que saiu certo, resumo diário e relatório de métricas da segunda não chegam mais (as métricas continuam gravadas em `metricas/` e `dados/`).
 - **Foto de fundo:** vem de bancos grátis na ordem de `fotos_bancos` no `config.yml` (foto da própria matéria da Agência Brasil/Senado/Câmara, Wikimedia, Openverse, Pixabay), preferindo prédios e plenários; a IA confere se a foto bate com a pauta. Crédito automático no rodapé e, quando a licença pede, na legenda.
 - **Rodar na hora:** aba **Actions** → **Jararaca Diário** → **Run workflow**.
 - **Pauta sob encomenda:** no Telegram, `/pauta <notícia ou assunto>` (pode colar o link; se quiser, diga o formato: carrossel, reel ou imagem). O robô faz UMA pauta com as mesmas regras de checagem e manda com os botões em 5 a 10 min; se não passar, explica o motivo. Também roda em **Actions → Pauta sob encomenda → Run workflow**.

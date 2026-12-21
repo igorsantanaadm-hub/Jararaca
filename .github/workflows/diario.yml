@@ -2,8 +2,8 @@ name: Jararaca Diário
 
 on:
   schedule:
-    - cron: '8 9 * * *'    # todo dia às 6h08 de Brasília (9h08 UTC; fora da hora cheia e antes do pico, o GitHub atrasa menos)
-    - cron: '7 17 * * *'   # v13.1: 2ª rodada às 14h07 de Brasília (notícia das 19h). Não roda em dia de especial
+    # a rodada das 6h08 ('8 9 * * *') saiu em 21/12/2026: 1 vídeo por dia (config.yml → rodadas)
+    - cron: '7 17 * * *'   # rodada do dia às 14h07 de Brasília (post das 19h). Não roda em dia de especial
   workflow_dispatch:        # botão "Run workflow" para rodar na hora
   repository_dispatch:      # v13.4: o Worker da Cloudflare dispara na hora certa (o cron do GitHub chegava 9 a 17 h atrasado)
     types: [diario]         # e manda a rodada (manha/tarde); o cron acima fica de reserva e não repete rodada já feita

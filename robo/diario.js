@@ -1098,6 +1098,12 @@ function rodadaAgendada(origem, rodada, agora = new Date(), feitas = {}, workerA
     : auto && feitas[chave] ? 'a rodada ' + chave + ' já foi feita (' + String(feitas[chave]).slice(11, 16) + ' UTC)' : null;
   return { rodada: r, chave, atrasoH, pular };
 }
+// 21/12/2026: 1 vídeo por dia (config rodadas: [tarde]). O Worker continua chamando de manhã; quem ignora é o robô.
+// Puro, testável. Lista vazia ou sem nenhum nome conhecido = todas ligadas (um erro de digitação não para o canal).
+function rodadaLigada(rodada, lista) {
+  const l = [].concat(lista || []).map(x => String(x).trim().toLowerCase()).filter(x => HORA_RODADA[x]);
+  return !l.length || l.includes(rodada);
+}
 async function principal() {
   if (CITACOES.length < 20) throw new Error('manual.txt sem a lista de citações');
   const memoria = lerMemoria();
@@ -1105,6 +1111,7 @@ async function principal() {
   const workerAtivo = Date.parse(memoria._worker || '') > Date.now() - 48 * 3600000;
   const ag = rodadaAgendada(origem, process.env.RODADA, new Date(), memoria._rodadas || {}, workerAtivo);
   if (ag.pular) { log('rodada pulada: ' + ag.pular); return; }
+  if (origem !== 'manual' && !rodadaLigada(ag.rodada, cfg.rodadas)) { log('rodada pulada: a da ' + ag.rodada + ' está desligada (config.yml → rodadas)'); return; }
   memoria._rodadas = Object.fromEntries(Object.entries(memoria._rodadas || {}).filter(([k]) => k >= diaBR(new Date(Date.now() - 7 * 86400000))));
   memoria._rodadas[ag.chave] = new Date().toISOString();
   if (origem === 'repository_dispatch') memoria._worker = new Date().toISOString();
@@ -1184,7 +1191,7 @@ if (require.main === module) {
   });
 }
 module.exports = { schemaConteudo, emPortugues, textosDoPost, principal, avisoDoDia, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
-  reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero, resumoDoDia, ehRodadaDaTarde, datasDoCalendario, rodadaAgendada,
+  reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero, resumoDoDia, ehRodadaDaTarde, datasDoCalendario, rodadaAgendada, rodadaLigada,
   // usados pela pauta sob encomenda (robo/encomenda.js)
   produzir, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,
   // usados pelos especiais (robo/especiais.js)
