@@ -1,6 +1,6 @@
 {
   "id": "J261221-1",
-  "status": "pendente",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-12-21T09:10:37.349Z",
   "formato": "carrossel",
@@ -202,6 +202,10 @@
     {
       "ts": "2026-12-21T09:10:37.349Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-21T12:31:42.863Z",
+      "acao": "descartado"
     }
   ]
 }
