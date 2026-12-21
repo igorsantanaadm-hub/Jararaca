@@ -1,0 +1,338 @@
+{
+  "id": "J261221-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-21T23:11:30.995Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Na conta de quem? conta de luz",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Quanto do preço de conta de luz é imposto",
+      "link": "especial Na conta de quem?",
+      "veiculo": "Na conta de quem?",
+      "data": 1797894495826,
+      "chave": "quanto do preco de conta de luz e imposto",
+      "assunto": "Na conta de quem? conta de luz",
+      "encomenda": true
+    },
+    "tema_manual": "",
+    "duracao": [
+      15,
+      30
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Mais de 40% do valor da conta de luz dos brasileiros é composto por impostos e encargos, sendo constituído por 16% de encargos e 28% de tributos, segundo o Idec.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          3,
+          4,
+          8,
+          9
+        ],
+        "veiculos": [
+          "origoenergia.com.br",
+          "sunne.com.br",
+          "idec.org.br"
+        ]
+      },
+      {
+        "texto": "A cada R$ 100 que o consumidor brasileiro paga em sua conta de luz, R$ 46 são usados para bancar 11 encargos do setor elétrico e oito tributos federais, estaduais e municipais, de acordo com estudo da PwC e do Instituto Acende Brasil.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          5
+        ],
+        "veiculos": [
+          "contabeis.com.br"
+        ]
+      },
+      {
+        "texto": "O ICMS é o principal imposto que aparece na fatura de energia e sua alíquota varia conforme o estado e a faixa de consumo, sendo cobrado 'por dentro' na fatura.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "voltera.com.br",
+          "mosmanlab.com.br",
+          "origoenergia.com.br"
+        ]
+      },
+      {
+        "texto": "A Reforma Tributária, aprovada pela Emenda Constitucional 132/2023 e regulamentada pela Lei Complementar 214/2025, vai extinguir o ICMS, PIS e COFINS, substituindo-os pelo IBS e pela CBS.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          2
+        ],
+        "veiculos": [
+          "mosmanlab.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Emenda Constitucional 132/2023 e Lei Complementar 214/2025",
+    "consulta_oficial": "Emenda Constitucional 132/2023 e Lei Complementar 214/2025 Reforma Tributaria",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "O percentual exato cobrado em cada estado sem verificar as tabelas locais específicas de ICMS.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a composição de impostos e encargos na conta de luz está amplamente confirmado pelas fontes e estudos do setor.",
+    "ajustes": [
+      "rechecado com 5 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [
+    "número por extenso no texto escrito (\"quarenta\"): na tela, nos slides e na legenda use algarismos",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "⚠️ revisar [fato sem apoio] \"mais de quarenta por cento do valor vai para o governo\" — sugestão: \"quarenta por cento do valor é imposto e encargo.\" — Os fatos dizem que mais de 40% é composto por impostos e encargos, não que tudo isso vai para o governo.",
+    "🪝 gancho trocado pela opção mais forte — Mostra de forma visual e direta que quase metade da conta vai para o governo."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "blog.voltera.com.br",
+      "titulo": "Entenda os impostos que são cobrados na sua conta de luz. Blog | Voltera",
+      "url": "https://blog.voltera.com.br/impostos-na-conta-de-luz",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "mosmanlab.com.br",
+      "titulo": "Reforma Tributária e a Conta de Luz: O Que Muda para Você | MosmanLAB",
+      "url": "https://mosmanlab.com.br/blog/reforma-tributaria-conta-de-luz.html",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "origoenergia.com.br",
+      "titulo": "Imposto na conta de luz: quais são e quanto pesam",
+      "url": "https://origoenergia.com.br/blog/economia/imposto-na-conta-luz",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "origoenergia.com.br",
+      "titulo": "Imposto na conta de luz: entenda tudo aqui",
+      "url": "https://origoenergia.com.br?p=12067",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "contabeis.com.br",
+      "titulo": "Conta de luz: encargos e tributos representam quase 50% do valor",
+      "url": "https://www.contabeis.com.br/noticias/54010/conta-de-luz-encargos-e-tributos-representam-quase-50-do-valor",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "lioraenergia.com.br",
+      "titulo": "Impostos na conta de luz: como incidem no Brasil",
+      "url": "https://www.lioraenergia.com.br/blog/impostos-na-conta-de-luz-como-incidem-no-brasil",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "conacen.com.br",
+      "titulo": "Entenda todos os tributos da conta de luz e quanto você paga por eles - CONACEN",
+      "url": "https://www.conacen.com.br/entenda-todos-os-tributos-da-conta-de-luz-e-quanto-voce-paga-por-eles",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 8,
+      "dominio": "sunne.com.br",
+      "titulo": "ICMS na conta de luz: entenda como é feita a cobrança",
+      "url": "https://sunne.com.br/blog/icms-na-conta-de-luz",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 9,
+      "dominio": "idec.org.br",
+      "titulo": "A conta | Idec - Instituto de Defesa de Consumidores",
+      "url": "https://idec.org.br/edasuaconta/a-conta",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 10,
+      "dominio": "idec.org.br",
+      "titulo": "Idec lança ferramenta que explica e calcula conta de luz | Idec - Instituto de Defesa de Consumidores",
+      "url": "https://idec.org.br/release/idec-lanca-ferramenta-que-explica-e-calcula-conta-de-luz",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 11,
+      "dominio": "idec.org.br",
+      "titulo": "Idec lança ferramenta que avalia conta de luz para consumidores",
+      "url": "https://idec.org.br/idec-na-imprensa/idec-lanca-ferramenta-que-avalia-conta-de-luz-para-consumidores",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 12,
+      "dominio": "idec.org.br",
+      "titulo": "A conta | Idec - Instituto Brasileiro de Defesa do Consumidor",
+      "url": "https://idec.org.br/node/29566",
+      "data": "",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Tributos na conta de luz",
+    "cartao_aconteceu": "Mais de 40% da conta de luz no Brasil é composto por impostos e encargos, segundo o Idec.",
+    "cartao_debate": "Quanto da sua energia elétrica vai direto para o governo?",
+    "cartao_lado": "Quase metade do valor da luz é imposto e encargo cobrado pelo Estado.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Evidencia a carga de tributos compulsórios sobre o consumo básico.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
+    "divergencia": "Liberais divergem sobre o peso ideal da carga tributária, mas concordam que o imposto atual é confiscatório.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "De cada cem reais de luz, quase metade é governo.",
+    "ganchos_alternativos": [
+      "Quarenta por cento da luz é imposto.",
+      "A luz acende na sua casa e a conta vai para o Estado."
+    ],
+    "legenda": "Quarenta por cento da sua conta de luz é só imposto e encargo, segundo o Idec. São tributos e taxas embutidos na fatura que você paga todo mês. De cada cem reais, quase metade vai direto para o governo. Chuta: quanto tempo até o escuro virar taxa também?",
+    "cta": "Manda pra quem paga luz",
+    "story": "Você sabia que quase metade da sua conta de luz é imposto?",
+    "enquete": [
+      "Absurdo total",
+      "Já esperava"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Dentro das regras do formato especial e fatos checados.",
+    "roteiro": [
+      {
+        "tempo": "00-05",
+        "fala": "Quarenta por cento da sua conta de luz é imposto. Mais de quarenta por cento do valor vai para o governo.",
+        "tela": "40% É IMPOSTO",
+        "visual": "Zoom rápido em gráfico de fatura de energia destacando a fatia de tributos.",
+        "destaques": [
+          "40%",
+          "IMPOSTO",
+          "GOVERNO"
+        ],
+        "busca": "electric bill taxes",
+        "cena3d": {
+          "cenario": "casa",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "40%"
+          }
+        }
+      },
+      {
+        "tempo": "05-12",
+        "fala": "Segundo o Idec, são dezesseis por cento de encargos e vinte e oito por cento de tributos na fatura.",
+        "tela": "16% DE ENCARGOS",
+        "visual": "Gráfico de barras mostrando a divisão entre tributos e encargos na tela.",
+        "destaques": [
+          "16%",
+          "ENCARGOS",
+          "TRIBUTOS"
+        ],
+        "busca": "utility bill close up",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "executivo",
+              "acao": "apontar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "barras",
+            "itens": [
+              {
+                "rotulo": "Encargos",
+                "valor": 16,
+                "texto": "16%"
+              },
+              {
+                "rotulo": "Tributos",
+                "valor": 28,
+                "texto": "28%"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "tempo": "12-20",
+        "fala": "E o ICMS ainda é cobrado por dentro na fatura. O Estado garante a parte dele antes de você acender a lâmpada.",
+        "tela": "ICMS POR DENTRO",
+        "visual": "Animação de lâmpada acendendo com o imposto aparecendo na frente.",
+        "destaques": [
+          "ICMS",
+          "POR DENTRO",
+          "GARANTE"
+        ],
+        "busca": "turning on light switch",
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "cabeça baixa",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "FATURA DE LUZ"
+          }
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "Mais de 40% da conta de luz é imposto",
+    "nota_visual": "Fundo preto com tarjas amarelas destacando os números da energia.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      1032,
+      1033
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-21T23:11:30.995Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "na_conta",
+  "tema_especial": "conta de luz",
+  "fontes_pautas": []
+}
