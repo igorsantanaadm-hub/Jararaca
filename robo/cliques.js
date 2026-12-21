@@ -920,7 +920,8 @@ async function videoDaPauta(pauta) {
   const destino = path.join(dir, 'reel.mp4');
   fs.copyFileSync(r.arquivo, destino);
   const mb = fs.statSync(destino).size / 1048576;
-  pauta.arte = { variante: 'reel', arquivos: [path.relative(RAIZ, destino)], segundos: Math.round(r.segundos), mb: Math.round(mb * 10) / 10,
+  const avisosFabrica = require('./fabrica').avisos(destino);   // 21/12/2026: só avisa, não barra
+  pauta.arte = { variante: 'reel', avisos_fabrica: avisosFabrica, arquivos: [path.relative(RAIZ, destino)], segundos: Math.round(r.segundos), mb: Math.round(mb * 10) / 10,
     voz: r.voz || '', estilo: r.estilo || 'simples', trilha: r.trilha && r.trilha.arquivo ? r.trilha : null,
     gerada: new Date().toISOString(), foto: r.foto || null };
   const previa = ehPrevia(pauta);
@@ -931,6 +932,7 @@ async function videoDaPauta(pauta) {
   // a mensagem diz qual voz entrou (🎙️) — se o Gemini falhou e o Kokoro gravou, o motivo vem junto — e qual trilha (🎵)
   const legenda = (previa ? '👁 PRÉVIA ' + pauta.id + ' · Reel (' + Math.round(r.segundos) + ' s) — NÃO aprovada: nada vai ao ar' : pauta.id + ' · Reel pronto (' + Math.round(r.segundos) + ' s) — ' + quandoVai(pauta))
     + '\n🎙️ ' + (r.voz || '?') + (r.trilha ? ' · 🎵 ' + r.trilha.titulo : '')
+    + (avisosFabrica.length ? '\n🏭 Só aviso: ' + avisosFabrica.join(' · ') : '')
     + (r.revisao ? '\n' + require('./reel3').resumoRevisao(r) : '');
   if (mb < 49) {   // o bot do Telegram só envia até 50 MB
     const form = new FormData();
