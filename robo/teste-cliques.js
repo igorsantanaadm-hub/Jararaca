@@ -760,3 +760,47 @@ t2('prévia (v15.1): render remoto só monta aprovada ou com prévia pedida; apr
   assert.ok(!k.arte && /versão antiga/.test(k.historico.slice(-1)[0].acao));
 });
 console.log('✅ testes da v15.1 (prévia) passaram.');
+
+// ------------------------------------------------------------------ 🧯 estoque de reserva (22/12/2026: robo/reserva.js)
+(async () => {
+  const rsv = require('./reserva'), kc = require('./cliques'), es = require('./especiais');
+  const cfg = require('js-yaml').load(require('fs').readFileSync(require('path').join(__dirname, '..', 'config.yml'), 'utf8'));
+  const SLOT = '2026-12-22T22:00:00.000Z', agora = new Date('2026-12-22T23:35:00.000Z');   // 19h e 20h35 de Brasília
+  const res = (id, x) => nova(Object.assign({ id, reserva: true, especial: 'na_conta', formato: 'reel_narrado', status: 'aprovado', criado: '2026-12-16T23:10:00Z', arte: { arquivos: [] }, pauta: { titulo_curto: 'Na conta de quem? café' } }, x || {}));
+  const ids = (pautas, q) => rsv.plano(cfg, pautas, q || agora).map(x => x.pauta && x.pauta.id);
+  t('reserva: dia sem post usa a mais antiga; só com ✅ e vídeo pronto', () => {
+    assert.deepStrictEqual(ids([res('B', { criado: '2026-12-17T00:00:00Z' }), res('A')]), ['A']);
+    assert.deepStrictEqual(ids([res('A', { status: 'pendente' })]), [null], 'sem o seu ✅ não sai nunca');
+    assert.deepStrictEqual(ids([res('A', { arte: null })]), [null]);
+    assert.deepStrictEqual(ids([res('A', { criado: '2026-10-01T00:00:00Z' })]), [null], 'velha demais');
+    assert.deepStrictEqual(ids([res('A'), nova({ id: 'N' })]), ['A'], 'pauta esperando ✅ não cobre o dia');
+  });
+  t('reserva: não entra se algo saiu, está agendado ou publicando, nem fora da janela', () => {
+    assert.deepStrictEqual(ids([res('A'), nova({ id: 'N', status: 'publicado', publicacao: { quando: '2026-12-22T22:01:00Z' } })]), []);
+    assert.deepStrictEqual(ids([res('A'), nova({ id: 'N', status: 'aprovado', agendado: '2026-12-22T23:50:00Z' })]), []);
+    assert.deepStrictEqual(ids([res('A'), nova({ id: 'N', status: 'aprovado', publicando: '2026-12-22T23:30:00Z' })]), []);
+    assert.deepStrictEqual(ids([res('A')], new Date('2026-12-22T22:30:00Z')), [], 'cedo: você ainda pode aprovar o do dia');
+    assert.deepStrictEqual(ids([res('A')], new Date('2026-12-23T03:00:00Z')), [], 'tarde demais');
+  });
+  t('reserva: aprovar guarda sem marcar horário, e ela não segura a vaga das 19h', () => {
+    const p = res('J261216-1', { status: 'pendente', arte: null });
+    assert.strictEqual(kc.vagaGuardadaDoEspecial(p, new Date('2026-12-16T23:20:00Z')), null);
+    const r = aplicarAcao(p, 'ap', '20h', new Date('2026-12-16T23:20:00Z'), null, []);
+    assert.ok(!p.agendado && p.status === 'aprovado' && /estoque de reserva/.test(r.mensagem));
+  });
+  t('reserva: falta até 3, no máximo 1 por dia; o despertador tem id que a Cloudflare aceita', () => {
+    assert.strictEqual(rsv.faltaReserva(cfg, [res('A'), res('B', { status: 'pendente' })], agora), true);
+    assert.strictEqual(rsv.faltaReserva(cfg, [res('A'), res('B'), res('C', { status: 'pendente' })], agora), false);
+    assert.strictEqual(rsv.faltaReserva(cfg, [res('A', { criado: '2026-12-22T20:00:00Z' })], agora), false);
+    assert.strictEqual(rsv.faltaReserva({}, [], agora), false, 'sem config, desligado');
+    assert.deepStrictEqual(rsv.despertadores(cfg, new Date('2026-12-22T12:00:00Z')), [{ id: 'J261222-9019', quando: '2026-12-22T23:30:00.000Z' }]);
+    assert.strictEqual(es.tipoDeHoje(new Date('2026-12-23T23:07:00Z')), null, 'quarta segue sem especial: é o dia do estoque');
+  });
+  const temas = await es.temasPesquisados('reserva', [], { gemini: async () => ({ fatos: [{ ano: 1994, titulo: 'x', busca: 'x' }], mitos: [{ mito: 'm', busca: 'b' }] }) }, agora);
+  assert.deepStrictEqual(temas.map(x => x.tipo), ['na_conta', 'mito'], 'fato do dia não serve para o estoque');
+  const salvas = [], avisos = [], m = { pautas: [res('A'), res('B', { criado: '2026-12-17T00:00:00Z' })], salvar: p => salvas.push(p.id), avisar: async x => avisos.push(x), marcar: async () => {} };
+  await kc.cobrirHorarios(cfg, agora, m); await kc.cobrirHorarios(cfg, agora, m);
+  assert.deepStrictEqual(salvas, ['A'], 'uma por dia, mesmo rodando duas vezes');
+  assert.ok(avisos.length === 1 && /sobraram: 1/.test(avisos[0]) && m.pautas[0].agendado === agora.toISOString());
+  console.log('✅ reserva: temas sem data e cobertura do dia passaram.');
+})().catch(e => { console.error('❌ reserva:', e); process.exitCode = 1; });

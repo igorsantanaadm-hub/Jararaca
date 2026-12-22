@@ -157,7 +157,7 @@ const limiteDaNoticia = p => { const c = Date.parse((p && p.criado) || ''); cons
 // especial que chegou e ainda não foi aprovado: o horário dele no dia de publicar (o dia seguinte ao que chegou) fica guardado,
 // para uma notícia não ocupar a vaga (puro, testável). A pauta precisa de especial, criado e status.
 function vagaGuardadaDoEspecial(p, agora = new Date()) {
-  if (!ehEspecialFeed(p) || p.agendado || ['descartado', 'publicado'].includes(p.status) || !Date.parse(p.criado || '')) return null;
+  if (!ehEspecialFeed(p) || p.reserva || p.agendado || ['descartado', 'publicado'].includes(p.status) || !Date.parse(p.criado || '')) return null;
   const c = partesBR(new Date(p.criado));
   const iso = new Date(Date.UTC(c.year, c.month - 1, c.day + 1, horarioEspeciais() + 3, 0, 0)).toISOString();
   return Date.parse(iso) > agora.getTime() ? iso : null;
@@ -444,7 +444,7 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
     delete pauta.falhas_arte;
     marca('nova tentativa de arte');
     // saiu da agenda depois das falhas? reserva de novo (v12.2)
-    if (reservaSozinha(pauta) && !pauta.agendado) {
+    if (reservaSozinha(pauta) && !pauta.agendado && !pauta.reserva) {
       const vaga = proximaVaga(agora, lista || agendadasNoDisco(), pauta.id, pauta);
       if (vaga) { pauta.agendado = vaga; marca('agendado para ' + vaga + ' (reserva automática ao aprovar)'); }
     }
@@ -472,7 +472,9 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
     marca(pauta.status);
     // reserva o horário JÁ no clique: duas aprovações seguidas pegam 12h e 19h, nunca o mesmo horário
     let reserva = '';
-    if (reservaSozinha(pauta) && !pauta.agendado) {
+    // 🧯 estoque: aprovada, fica guardada sem horário; só sai se um dia ficar sem post (robo/reserva.js)
+    if (pauta.reserva) reserva = '\n🧯 Vai para o estoque de reserva: só sai se um dia ficar sem post. Para usar antes, agende nos botões abaixo.';
+    else if (reservaSozinha(pauta) && !pauta.agendado) {
       const vaga = proximaVaga(agora, lista || agendadasNoDisco(), pauta.id, pauta);
       if (vaga) {
         pauta.agendado = vaga;
@@ -758,6 +760,24 @@ async function publicarStoryDaPauta(pauta) {
     await tg('sendMessage', { chat_id: dono, text: '⚠️ ' + pauta.id + ': não consegui publicar o story (' + String(e.message).slice(0, 200) + ').',
       reply_markup: BOTAO_STORY(pauta.id) });
   }
+}
+
+// 🧯 estoque de reserva (22/12/2026): o horário de hoje passou e nada saiu? Entra a reserva mais antiga, que já tem o ✅ do Igor.
+// m = peças trocáveis no teste; no robô, as de verdade.
+async function cobrirHorarios(cfg = config(), agora = new Date(), m = {}) {
+  const rsv = require('./reserva');
+  const salvar = m.salvar || salvarPauta, marcar = m.marcar || avisarAgenda;
+  const avisar = m.avisar || (text => tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')), text }));
+  const pautas = m.pautas || fs.readdirSync(DIR_PAUTAS).filter(n => /^J\d{6}-\d+\.json$/.test(n))
+    .map(n => { try { return JSON.parse(fs.readFileSync(path.join(DIR_PAUTAS, n), 'utf8')); } catch (e) { return null; } }).filter(Boolean);
+  for (const { slot, pauta } of rsv.plano(cfg, pautas, agora)) {
+    if (!pauta) { log('⚠️ nada saiu no horário de ' + diaHoraBR(slot) + ' e não há reserva aprovada'); continue; }
+    rsv.usar(pauta, slot, agora);
+    salvar(pauta);
+    await avisar('🧯 Nada saiu no horário de ' + diaHoraBR(slot) + '. Publicando a reserva que você já aprovou: ' + pauta.id + ' — '
+      + resumoAgendada(pauta).titulo + '\nReservas que sobraram: ' + rsv.prontas(cfg, pautas, agora).length);
+  }
+  for (const d of rsv.despertadores(cfg, agora)) await marcar(d.id, d.quando);   // a próxima conferência no minuto certo
 }
 
 // agendadas cujo horário chegou (roda em toda rodada de cliques)
@@ -1055,6 +1075,8 @@ async function principal() {
   let offset = 0;
   // roda ANTES de acusar o problema do webhook: webhook fora do lugar não pode segurar post agendado nem arte
   await arteAtrasada();       // pauta aprovada que ficou sem arte (falha em rodada anterior) ganha nova tentativa
+  // dia sem post: entra a reserva (ela sai na linha de baixo). Erro aqui não pode parar a publicação normal.
+  try { await cobrirHorarios(); } catch (e) { log('⚠️ estoque de reserva: ' + e.message); }
   await agendadasVencidas();  // post agendado cujo horário chegou
   if (problema) throw new Error(problema);
   if (!ups.length) { log('nenhum clique pendente.'); return; }   // não confirma nada: não há o que apagar
@@ -1319,4 +1341,4 @@ if (require.main === module) {
   (process.argv.includes('--confirmar') ? confirmar() : principal()).catch(e => { console.error(e); process.exit(1); });
 }
 module.exports = { enderecoWorker, publicarLongo, textoYoutubeManual, BOTOES_YOUTUBE_MANUAL, arteDaPauta, lerPauta, salvarPauta, PRONTA, AGENDA, GERENCIAR, CONFIRMA_DESCARTE, lerCallback, lerComando, mensagensAgenda, textoAjuda,
-  AGENDA_TESTE, avisoPublicacao, proximaVaga, vagaGuardadaDoEspecial, limiteDaNoticia, conflito, horasDaPauta, agendar, horariosProximos, textoAgenda, isoDoSlot, codigoSlot, lerInstrucaoEscrita, lerHorarioEscrito, lerComandoPauta, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };
+  AGENDA_TESTE, cobrirHorarios, avisoPublicacao, proximaVaga, vagaGuardadaDoEspecial, limiteDaNoticia, conflito, horasDaPauta, agendar, horariosProximos, textoAgenda, isoDoSlot, codigoSlot, lerInstrucaoEscrita, lerHorarioEscrito, lerComandoPauta, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };
