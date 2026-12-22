@@ -70,6 +70,8 @@ const TIPOS = {
       + '(2) e (3) o que aconteceu e o que custou ou mudou para o cidadão, só com os fatos; (4) punchline: a ligação com hoje ou a lição liberal, '
       + 'sem jargão. Tom: irônico com o poder, didático com o leitor. NÃO escreva bloco de CTA.'
   },
+  // 🧯 estoque de reserva (22/12/2026): preparado às quartas, se faltar; usa o "Na conta de quem?" e, se barrar, o Mito × Fato
+  reserva: { nome: 'Estoque de reserva', emoji: '🧯', publicar: 'só se um dia ficar sem post', pesquisa: true, duracao: [15, 30], interno: true, instrucao: '' },
   mito: {
     nome: 'Mito × Fato', emoji: '🧐', publicar: 'sábado, 19h', pesquisa: true, duracao: [15, 30], interno: true,
     instrucao: 'ESPECIAL "MITO × FATO" — desmonte UMA crença comum sobre economia ou Estado. 3 a 5 blocos, 40 a 70 palavras de fala. '
@@ -159,6 +161,10 @@ function juntarChecagens(fontes) {
 
 // v13.2: os temas a tentar num especial com pesquisa, na ordem (o 1º que passar na checagem vira o especial)
 async function temasPesquisados(tipo, pautas, d, agora = new Date()) {
+  // reserva: só o que não depende do dia do calendário
+  if (tipo === 'reserva') return (await temasPesquisados('na_conta', pautas, d, agora))
+    .concat((await temasPesquisados('aconteceu', pautas, d, agora)).filter(x => x.tipo === 'mito'))
+    .map(x => Object.assign(x, { instrucao: 'ESTE VÍDEO PODE SAIR SEMANAS DEPOIS: não diga "hoje", "agora", "este mês", "este ano" nem cite notícia da semana.' }));
   if (tipo === 'na_conta') {
     const i = escolherItem(pautas, agora.getTime());
     return [{ tipo, tema: i.item, titulo_curto: 'Na conta de quem? ' + i.item, titulo: 'Quanto do preço de ' + i.item + ' é imposto', busca: i.busca }];
@@ -201,9 +207,9 @@ async function prepararPesquisado(tipo, opcoes, d, pautas) {
     let r;
     try { r = await d.produzir(p, '(especial)', id); } catch (e) { r = { ok: false, erro: true, motivo: e.message }; }
     if (!r.ok) { barrados.push('• ' + tm.titulo + ' — ' + String(r.motivo || '?').slice(0, 200)); log('  barrado: ' + r.motivo); continue; }
-    const cab = tt.emoji + ' ' + tt.nome.toUpperCase() + ' · especial para publicar ' + t.publicar + (tm.tipo !== tipo ? ' (no lugar do ' + t.nome + ': nenhum fato do dia passou na checagem)' : '') + '\n\n';
+    const cab = tt.emoji + ' ' + tt.nome.toUpperCase() + ' · ' + (tipo === 'reserva' ? '🧯 RESERVA: aprovado, fica guardado e sai ' : 'especial para publicar ') + t.publicar + (tm.tipo !== tipo && tipo !== 'reserva' ? ' (no lugar do ' + t.nome + ': nenhum fato do dia passou na checagem)' : '') + '\n\n';
     const ids = await d.telegram(cab + r.msg, d.botoesPauta(id), cab + r.cartao);
-    d.salvarPauta(id, p, r, ids, { especial: tm.tipo, tema_especial: tm.tema, fontes_pautas: [] });
+    d.salvarPauta(id, p, r, ids, { especial: tm.tipo, tema_especial: tm.tema, fontes_pautas: [], ...(tipo === 'reserva' ? { reserva: true } : {}) });
     const arq = path.join(DIR, id + '.json');
     const salva = lerJson(arq);
     if (salva) { salva.pauta.duracao = tt.duracao; fs.writeFileSync(arq, JSON.stringify(salva, null, 2) + '\n'); }
@@ -299,11 +305,13 @@ if (require.main === module) {
   const memoria = lerJson(path.join(RAIZ, 'memoria.json')) || {};
   const workerAtivo = Date.parse(memoria._worker || '') > Date.now() - 48 * 3600000;
   if (process.env.ORIGEM === 'schedule' && marcado.atrasoH > 3 && workerAtivo) { log('especial pulado: o agendamento do GitHub chegou ' + marcado.atrasoH.toFixed(1) + ' h atrasado'); return; }
-  const tipo = arg === 'hoje' ? tipoDeHoje(['schedule', 'repository_dispatch'].includes(process.env.ORIGEM) ? marcado.alvo : new Date()) : arg;
+  let tipo = arg === 'hoje' ? tipoDeHoje(['schedule', 'repository_dispatch'].includes(process.env.ORIGEM) ? marcado.alvo : new Date()) : arg;
   const forcar = process.argv.includes('--forcar');
   (async () => {
-    if (!tipo) { log('hoje não tem especial'); return; }
     const cfg = require('js-yaml').load(fs.readFileSync(path.join(RAIZ, 'config.yml'), 'utf8')) || {};
+    // quarta não tem especial: é o dia de completar o estoque de reserva
+    if (!tipo && require('./reserva').faltaReserva(cfg, todasPautas())) tipo = 'reserva';
+    if (!tipo) { log('hoje não tem especial, e o estoque de reserva está completo (ou desligado)'); return; }
     await prepararEspecial(tipo, { cfg, forcar });
   })().catch(async e => {
     console.error(e);

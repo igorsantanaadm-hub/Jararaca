@@ -19,6 +19,14 @@ barradas_horas: 20              # pauta barrada na checagem só fica de fora por
 permitir_reel_trecho: false     # true = o robô pode sugerir Reel com trecho real de fala de autoridade (TV Câmara/Senado)
 horarios_agenda: [19]          # horários de costume (Brasília): viram botões dos próximos dias no Telegram e aparecem no 📅 Ver agenda
 horario_especiais: 19           # especiais (Explica, Quanto custa?, Bote) saem às 19h NO LUGAR da notícia (a rodada da tarde não roda nesse dia). Dia de especial = só o especial
+# 🧯 Estoque de reserva (22/12/2026): vídeos que não envelhecem, já com o seu ✅, para o dia em que nada saiu.
+# Às quartas chega 1 para aprovar, se faltar. Se às 20h30 nada saiu nem está agendado, sai a reserva mais antiga.
+reserva:
+  ativo: true                   # false = sem estoque e sem conferência
+  minimo: 3                     # quantas ficam guardadas (conta a que espera o ✅)
+  espera_min: 90                # minutos depois do horário (dá tempo de você aprovar o do dia)
+  janela_horas: 4
+  validade_dias: 45
 # Reel (v13.0, 10/12/2026: teste de retenção — assistiam 2,5 a 10 s de ~33 s)
 reel_duracao: [15, 25]          # segundos (fala de ~40 a 60 palavras). Os especiais têm a duração deles
 reel_cartao_final: false        # false = o Reel termina na punchline, sem o cartão amarelo "Compartilhe" (o vídeo longo do YouTube mantém)

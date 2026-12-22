@@ -8,7 +8,7 @@ name: Jararaca Especiais
 # Nada é publicado sem o seu clique.
 on:
   schedule:
-    - cron: '7 23 * * 0,1,2,4,5,6'
+    - cron: '7 23 * * *'        # quarta = estoque de reserva (22/12/2026)
   repository_dispatch:      # v13.4: o Worker da Cloudflare dispara às 20h07 de Brasília; o cron acima é reserva
     types: [especial]
   workflow_dispatch:
@@ -16,7 +16,7 @@ on:
       tipo:
         description: 'Qual especial (hoje = o do dia da semana)'
         type: choice
-        options: [hoje, explica, quanto_custa, bote, youtube, na_conta, aconteceu]
+        options: [hoje, explica, quanto_custa, bote, youtube, na_conta, aconteceu, reserva]
         default: hoje
       forcar:
         description: 'Fazer de novo mesmo se já saiu nas últimas 20 h'

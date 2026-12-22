@@ -540,3 +540,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - PR #17 com merge feito. Investigando J261220-2 (2 falhas): o jararaca-midia não tem nenhum ruleset. O vídeo longo sobe de DENTRO do render remoto, pela API de arquivos com o ROBO_PAT (não o JARARACA_PAT). Funcionou em 07/12 (31 MB); hoje deu 403 duas vezes (27 MB).
 - Agora, com `MIDIA_DIR` (cópia leve do jararaca-midia no workflow Render), `hospedar.subir` copia o arquivo e faz git push com o token do próprio workflow. Sem PAT e sem a API. A API fica de reserva fora do render.
 - Mudança nos dois repositórios: `robo/hospedar.js` aqui e `.github/workflows/render.yml` lá (contents: write + checkout esparso). Teste novo com repositório git local.
+
+## 2026-12-22 — Estoque de reserva (pedido do Igor)
+- `robo/reserva.js`: se às 20h30 nada saiu nem está agendado, publica a reserva mais antiga, que já tem o ✅ do Igor. Sem ✅, não sai nunca.
+- Às quartas (dia sem especial) chega 1 para aprovar, se há menos de 3: "Na conta de quem?" ou, se barrar, "Mito × Fato". Validade de 45 dias.
+- Aprovar uma reserva guarda sem marcar horário. Para fazer à mão: Actions → especiais → tipo "reserva". Desligar: `reserva.ativo: false`.
