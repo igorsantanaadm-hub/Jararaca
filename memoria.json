@@ -1,22 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Câmara aprova Desenrola 3.0 e bilhões em dívidas (Câmara aprova Desenrola 3.0 e compra de até R$ 15 bilhões em dívidas pelo governo) Câmara aprova Desenrola 3.0 e dívidas",
-      "ts": 1797442013300
-    },
-    {
-      "t": "Fim da alíquota zero para água mineral (Governo retira alíquota zero de tributos da água mineral.) Fim da alíquota zero para água mineral",
-      "ts": 1797498559339
-    },
-    {
-      "t": "Câmara aprova Desenrola 3.0 (Câmara aprova o programa Desenrola 3.0 prevendo a compra de até R$ 15 bilhões em dívidas pelo governo.) Câmara aprova Desenrola 3.0",
-      "ts": 1797498559339
-    },
-    {
-      "t": "PEC do Ajuste Fiscal e pagamento de dívidas (PEC do Ajuste Fiscal: o direito do governo de não pagar o que deve) PEC do Ajuste Fiscal e calote",
-      "ts": 1797498654051
-    },
-    {
       "t": "Câmara aprova rateio de baterias na conta de luz (Câmara aprova projeto que divide custo de baterias com consumidores) Câmara aprova repasse de custo de baterias",
       "ts": 1797527891657
     },
@@ -55,8 +39,6 @@
   ],
   "_barradas": {},
   "_rodadas": {
-    "2026-12-14-manha": "2026-12-14T09:08:53.283Z",
-    "2026-12-14-tarde": "2026-12-14T17:07:50.281Z",
     "2026-12-15-manha": "2026-12-15T09:09:20.507Z",
     "2026-12-15-tarde": "2026-12-15T17:07:46.775Z",
     "2026-12-16-manha": "2026-12-16T09:09:02.172Z",
@@ -70,13 +52,10 @@
     "2026-12-20-manha": "2026-12-20T09:09:03.729Z",
     "2026-12-20-tarde": "2026-12-20T17:08:02.910Z",
     "2026-12-21-manha": "2026-12-21T09:09:08.915Z",
-    "2026-12-21-tarde": "2026-12-21T17:08:02.297Z"
+    "2026-12-21-tarde": "2026-12-21T17:08:02.297Z",
+    "2026-12-22-tarde": "2026-12-22T17:08:02.491Z"
   },
-  "_worker": "2026-12-21T17:08:02.297Z",
-  "camara aprova desenrola 3 0 e compra de ate r 15 bilhoes em dividas pe": 1797442013300,
-  "governo retira aliquota zero de tributos da agua mineral": 1797498559339,
-  "camara aprova o programa desenrola 3 0 prevendo a compra de ate r 15 b": 1797498559339,
-  "pec do ajuste fiscal o direito do governo de nao pagar o que deve": 1797498654051,
+  "_worker": "2026-12-22T17:08:02.491Z",
   "camara aprova projeto que divide custo de baterias com consumidores": 1797527891657,
   "ldo congresso blinda fundo partidario garante emendas para derrotados ": 1797585147212,
   "sem diesel e sem energia cuba volta a foice e producao de alimentos de": 1797671361917,
