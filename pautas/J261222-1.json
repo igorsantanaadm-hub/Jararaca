@@ -1,0 +1,209 @@
+{
+  "id": "J261222-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-22T23:08:13.383Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Quanto custa?",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Quanto custa? — Colapso da agricultura em Cuba · Deputada deve devolver gastos de campanha",
+      "veiculo": "pautas J261218-51, J261219-1",
+      "data": 1797980871803,
+      "link": "J261218-51 https://www.instagram.com/p/DhImc85JP6Q/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      10,
+      22
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A deputada eleita pelo PL no RS Ali Klemt terá de devolver R$ 396.260,43 ao Tesouro Nacional após ter as contas de campanha rejeitadas por unanimidade pela Justiça Eleitoral em sessão na terça-feira (15).",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "clicrbs.com.br",
+          "grupomissoes.com.br"
+        ]
+      },
+      {
+        "texto": "A candidatura registrou um total de despesas de R$ 539.871,89 segundo o portal DivulgaCand, do Tribunal Superior Eleitoral.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "clicrbs.com.br",
+          "grupomissoes.com.br"
+        ]
+      },
+      {
+        "texto": "Entre os gastos apontados pela Justiça Eleitoral na prestação de contas estão um serviço de drinkeria no valor de R$ 3.990 e um gasto de R$ 500 com salão de beleza.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "clicrbs.com.br",
+          "grupomissoes.com.br"
+        ]
+      },
+      {
+        "texto": "Segundo a defesa de Ali Klemt, as bebidas e o salão foram contratados para um evento de arrecadação da campanha e os convidados pagaram ingresso de entrada para cobrir os custos.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "clicrbs.com.br",
+          "grupomissoes.com.br"
+        ]
+      },
+      {
+        "texto": "A defesa informou que um recurso será apresentado para esclarecer a realização e a regularidade de cada um dos serviços e que a deputada foi diplomada nesta sexta-feira (18).",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "clicrbs.com.br",
+          "grupomissoes.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Que a decisão de devolução dos valores seja definitiva, uma vez que a defesa informou que vai recorrer.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "⚠️ revisar [fato sem apoio] \"A fatura do salão e do bar sobra para o Tesouro.\" — sugestão: \"A conta do salão e do bar foi rejeitada e virou devolução.\" — Os fatos dizem que ela deve devolver o valor, e não que a fatura foi paga pelo Tesouro.",
+    "🪝 gancho trocado pela opção mais forte — Cita os drinques e expõe o absurdo do gasto de forma direta e provocativa.",
+    "🔧 Corrigido automaticamente: frase batida: \"quem paga imposto\" (CTA) — troque por um deboche específico deste caso; fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)"
+  ],
+  "materias": [],
+  "conteudo": {
+    "cartao_tema": "Gastos de campanha rejeitados no RS",
+    "cartao_aconteceu": "A deputada eleita Ali Klemt terá de devolver R$ 396.260,43 ao Tesouro Nacional após ter as contas de campanha rejeitadas pela Justiça Eleitoral.",
+    "cartao_debate": "Até que ponto o financiamento de campanha com recursos públicos deve ser fiscalizado?",
+    "cartao_lado": "O uso de recursos públicos em campanhas gera distorções e despesas incompatíveis com a realidade do contribuinte.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O governo gasta o dinheiro arrecadado de forma compulsória em despesas que não geram valor para a sociedade.",
+    "principio": "A tributação e o uso de recursos estatais dividem a sociedade entre os pagadores e os consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o controle de campanha: uns defendem fim total do fundo público, outros prestação estrita.",
+    "contra": "O fundo eleitoral garante igualdade de condições entre os candidatos.",
+    "rebatida": "Garante privilégio com o dinheiro de quem trabalha e não escolheu financiar o candidato.",
+    "evitar": "Achar que o problema é apenas o tipo de gasto e não a existência de verba pública na política.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "DRINQUES na campanha com verba pública.",
+    "ganchos_alternativos": [
+      "Quanto custa o salão da campanha?",
+      "R$ 396.260,43 para devolver ao Tesouro."
+    ],
+    "legenda": "Quanto custa a conta de campanha? Segundo o clicrbs.com.br, a deputada eleita Ali Klemt terá de devolver R$ 396.260,43 ao Tesouro Nacional após rejeição de contas. Entre os gastos estão R$ 500 em salão de beleza e R$ 3.990 em drinques. Chuta: quanto tempo até o Tesouro ver essa cor?",
+    "cta": "Manda pra quem financia o bar",
+    "story": "Você sabia que despesas de campanha com salão e drinques vão parar na conta do Tesouro?",
+    "enquete": [
+      "Devolve tudo",
+      "Recurso ganha"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as regras de formatação, tom e restrições factuais.",
+    "roteiro": [
+      {
+        "tempo": "0-6s",
+        "fala": "DRINQUES na campanha com verba pública. Trezentos e noventa e seis mil duzentos e sessenta reais e quarenta e três centavos para devolver ao Tesouro Nacional.",
+        "tela": "R$ 396.260,43",
+        "visual": "Gráfico com o valor total em destaque sobre fundo preto e tarja amarela.",
+        "destaques": [
+          "Quanto custa",
+          "R$ 396.260,43"
+        ],
+        "busca": "tax forms calculator",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "deputado",
+              "acao": "pensar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "R$ 396.260,43"
+          }
+        }
+      },
+      {
+        "tempo": "6-14s",
+        "fala": "Entre os gastos estão três mil novecentos e noventa reais em drinques e quinhentos reais em salão de beleza.",
+        "tela": "R$ 3.990 em drinques",
+        "visual": "Transição rápida mostrando os itens da prestação de contas na tela.",
+        "destaques": [
+          "R$ 3.990",
+          "R$ 500"
+        ],
+        "busca": "empty parliament seats",
+        "cena3d": {
+          "cenario": "plenario",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "PRESTAÇÃO DE CONTAS"
+          }
+        }
+      },
+      {
+        "tempo": "14-20s",
+        "fala": "A fatura do salão e do bar sobra para o Tesouro.",
+        "tela": "Conta no Tesouro",
+        "visual": "Surgimento da punchline com tarja amarela definitiva.",
+        "destaques": [
+          "Tesouro Nacional"
+        ],
+        "busca": "crowded bus commute",
+        "cena3d": {
+          "cenario": "tribunal",
+          "personagens": [
+            {
+              "cargo": "juiz",
+              "acao": "apontar",
+              "lado": "centro"
+            }
+          ]
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "R$ 396.260,43 para devolver ao Tesouro",
+    "nota_visual": "Fundo preto com tarja amarela e o valor em destaque na fonte Anton.",
+    "fonte_id": "J261219-1",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      1038
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-22T23:08:13.383Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "quanto_custa",
+  "fontes_pautas": [
+    "J261219-1"
+  ]
+}
