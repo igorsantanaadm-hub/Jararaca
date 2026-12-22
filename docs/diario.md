@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-21 — [motor] proteções da fábrica no vídeo pronto (só avisam)
+- `robo/fabrica.js`, igual em todos os canais: primeiro/último quadro preto, imagem parada por 5 s ou mais, volume e pico medidos no MP4. ~10 s por vídeo.
+- Não barra nada: vira a linha "🏭 Só aviso" no Telegram e `avisos_fabrica` na pauta. Depois de uma semana de medidas, decidir o que passa a refazer o vídeo.
+- Calibrado com 6 Reels reais do Jararaca (nenhum alarme) e 3 vídeos com defeito de propósito (todos pegos); zoom lento não conta como parado.
+
 ## 2026-12-21 — 1 vídeo por dia, às 19h
 - Pedido do Igor. `rodadas: [tarde]`, `horarios_agenda: [19]`: só a rodada das 14h07 roda, sempre em vídeo (`reels_por_dia: 1`). Dia de especial = só o especial, também às 19h.
 - O Worker continua chamando de manhã e o robô ignora (não precisa de `wrangler deploy`). O botão "Run workflow" roda sempre. Voltar a 2 por dia: `rodadas: [manha, tarde]` e `horarios_agenda: [12, 19]` (e o cron de reserva no diario.yml).
