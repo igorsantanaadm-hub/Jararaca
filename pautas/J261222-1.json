@@ -212,6 +212,10 @@
     {
       "ts": "2026-12-22T23:11:18.518Z",
       "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2026-12-22T23:15:07.252Z",
+      "acao": "vídeo gerado (24 s, 3 telas, 2.8 MB)"
     }
   ],
   "especial": "quanto_custa",
@@ -219,5 +223,24 @@
     "J261219-1"
   ],
   "agendado": "2026-12-23T22:00:00.000Z",
-  "render_pedido": "2026-12-22T23:11:18.518Z"
+  "arte": {
+    "variante": "reel",
+    "avisos_fabrica": [],
+    "arquivos": [
+      "pautas/J261222-1-arte/reel.mp4"
+    ],
+    "segundos": 24,
+    "mb": 2.8,
+    "voz": "Gemini (Kore)",
+    "estilo": "3d",
+    "trilha": {
+      "arquivo": "propria-documentario.mp3",
+      "titulo": "Documentário — piano de feltro e cordas, sem bateria forte (80 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-12-22T23:15:07.252Z",
+    "foto": null
+  }
 }
