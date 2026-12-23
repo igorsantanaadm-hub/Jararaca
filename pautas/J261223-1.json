@@ -1,0 +1,333 @@
+{
+  "id": "J261223-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-23T23:09:38.853Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Mito × Fato: O Estado brasileiro reduz a desigualdade social de forma efetiva gracas aos gastos publicos massivos.",
+    "nota": 10,
+    "noticia": {
+      "titulo": "O Estado brasileiro reduz a desigualdade social de forma efetiva gracas aos gastos publicos massivos.",
+      "link": "especial Mito × Fato",
+      "veiculo": "Mito × Fato",
+      "data": 1798067323938,
+      "chave": "o estado brasileiro reduz a desigualdade social de forma efetiva graca",
+      "assunto": "Mito × Fato: O Estado brasileiro reduz a desigualdade social de forma efetiva gracas aos gastos publicos massivos.",
+      "encomenda": true
+    },
+    "tema_manual": "",
+    "duracao": [
+      15,
+      30
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Estudos do Ipea apontam que os gastos sociais e as transferências públicas reduzem a desigualdade e a pobreza no país, compensando parcialmente a regressividade do sistema tributário.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          5,
+          11
+        ],
+        "veiculos": [
+          "ipea.gov.br",
+          "fgv.br"
+        ]
+      },
+      {
+        "texto": "O sistema tributário brasileiro possui caráter predominantemente regressivo, com impostos indiretos sobre o consumo que penalizam as camadas de menor renda.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "ipea.gov.br",
+          "cut.org.br"
+        ]
+      },
+      {
+        "texto": "O aumento dos gastos sociais no período analisado em estudos do Ipea resultou em uma redução líquida de 15,9% no índice Gini, segundo pesquisa apresentada em seminário da instituição.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          2
+        ],
+        "veiculos": [
+          "ipea.gov.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Que a redução da desigualdade ocorra de forma exclusiva ou absoluta por gastos massivos sem considerar as críticas à regressividade dos tributos.",
+    "falta": "Dados consolidados recentes de órgãos oficiais de estatística para o ano corrente.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre o papel dos gastos públicos e da política fiscal na redução da desigualdade é amplamente documentado em estudos do Ipea.",
+    "ajustes": [
+      "rechecado com 5 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "✏️ corrigido [ortografia] \"15,9 porcento\" → \"15,9 por cento\" — A grafia correta da porcentagem por extenso é por cento."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "repositorio.ipea.gov.br",
+      "titulo": "Equidade fiscal no Brasil : impactos distributivos da tributação e do gasto social",
+      "url": "https://repositorio.ipea.gov.br/entities/journalissue/7e4334c0-894c-4111-b8c2-acf6d40d748d/full",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "ipea.gov.br",
+      "titulo": "Estudos revelam impacto da redistribuição de renda no Brasil - Ipea",
+      "url": "https://www.ipea.gov.br/portal/categorias/45-todas-as-noticias/noticias/13909-estudos-revelam-impacto-da-redistribuicao-de-renda-no-brasil",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "admin.cut.org.br",
+      "titulo": "Reforma tributária para enfrentar a desigualdade social¹",
+      "url": "https://admin.cut.org.br/system/uploads/ck/Reforma%20tribut%C3%A1ria%20para%20enfrentar%20a%20desigualdade%20social.pdf",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "taxpratico.com.br",
+      "titulo": "https://www.taxpratico.com.br/pagina/relatorio-do-ipea-aponta-desigualdade-tributaria-no-brasil-quanto-maior-a-renda-menor-a-carga-tributaria",
+      "url": "https://www.taxpratico.com.br/pagina/relatorio-do-ipea-aponta-desigualdade-tributaria-no-brasil-quanto-maior-a-renda-menor-a-carga-tributaria",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "blogdoibre.fgv.br",
+      "titulo": "Carga tributária, desigualdade social e espaço fiscal | FGV",
+      "url": "https://blogdoibre.fgv.br/posts/carga-tributaria-desigualdade-social-e-espaco-fiscal",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "apet.org.br",
+      "titulo": "Relatório do Ipea aponta desigualdade tributária no Brasil: quanto maior a renda, menor a carga tributária – APET",
+      "url": "https://apet.org.br/noticia/relatorio-do-ipea-aponta-desigualdade-tributaria-no-brasil-quanto-maior-a-renda-menor-a-carga-tributaria",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "danmoser.github.io",
+      "titulo": "A Progressividade na Tributação Brasileira:",
+      "url": "https://danmoser.github.io/static/politcs_progressividade-imposto.pdf",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 8,
+      "dominio": "repositorio.ipea.gov.br",
+      "titulo": "3155",
+      "url": "https://repositorio.ipea.gov.br/server/api/core/bitstreams/af17dc17-0e14-45c4-b210-d0af6391c18f/content",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 9,
+      "dominio": "repositorio.ipea.gov.br",
+      "titulo": "https://repositorio.ipea.gov.br/server/api/core/bitstreams/7507b4e7-f686-4de4-bcf5-450dcdc4e82f/content",
+      "url": "https://repositorio.ipea.gov.br/server/api/core/bitstreams/7507b4e7-f686-4de4-bcf5-450dcdc4e82f/content",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 10,
+      "dominio": "repositorio.ipea.gov.br",
+      "titulo": "Publicação Preliminar",
+      "url": "https://repositorio.ipea.gov.br/bitstreams/4ae96f08-dfd4-4b68-aef9-f0c7663756cb/download",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 11,
+      "dominio": "repositorio.ipea.gov.br",
+      "titulo": "Nota Técnica",
+      "url": "https://repositorio.ipea.gov.br/bitstreams/95cffad5-8930-4552-926c-00ec5272dc89/download",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 12,
+      "dominio": "repositorio.ipea.gov.br",
+      "titulo": "https://repositorio.ipea.gov.br/bitstreams/84ba38ed-ab67-4da9-b151-6bcaa7a4074b/download",
+      "url": "https://repositorio.ipea.gov.br/bitstreams/84ba38ed-ab67-4da9-b151-6bcaa7a4074b/download",
+      "data": "",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Gastos sociais e redução da desigualdade",
+    "cartao_aconteceu": "Estudos do Ipea apontam que os gastos sociais reduzem o índice Gini em 15,9%, enquanto o imposto sobre o consumo penaliza a menor renda.",
+    "cartao_debate": "O gasto público massivo reduz a desigualdade ou apenas devolve parte do que o imposto já levou?",
+    "cartao_lado": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos, pois o imposto sobre o consumo penaliza a menor renda antes de qualquer transferência.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O foco é demonstrar que a intervenção estatal na economia cria um ciclo onde o imposto sobre o consumo penaliza a menor renda antes de qualquer compensação.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
+    "divergencia": "Enquanto alguns veem os gastos sociais como solução para a desigualdade, outros apontam que a taxação do consumo anula o efeito.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O Estado devolve o que tira?",
+    "ganchos_alternativos": [
+      "A ilusão do gasto social",
+      "Quem paga a conta da desigualdade?"
+    ],
+    "legenda": "O Estado devolve o que tira?\n\nSegundo o Ipea, o sistema tributário brasileiro penaliza as camadas de menor renda com impostos indiretos sobre o consumo. O aumento dos gastos sociais resulta em uma redução líquida de 15,9% no índice Gini. Chuta: quanto tempo até o imposto sobre o consumo sumir da prateleira?",
+    "cta": "Manda pra quem compra arroz e feijão",
+    "story": "Você acha que o imposto sobre o consumo ajuda ou atrapalha quem ganha menos?",
+    "enquete": [
+      "Ajuda",
+      "Atrapalha"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as regras do especial Mito x Fato e aos fatos checados.",
+    "roteiro": [
+      {
+        "tempo": "00-05",
+        "fala": "O Estado reduz a desigualdade com gastos massivos.",
+        "tela": "MITO: Gasto social reduz desigualdade",
+        "visual": "Gráfico subindo com animação",
+        "destaques": [
+          "ESTADO REDUZ",
+          "GASTOS MASSIVOS"
+        ],
+        "busca": "tax forms calculator",
+        "cena3d": {
+          "cenario": "mercado",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "pensar",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "15,9%"
+          }
+        }
+      },
+      {
+        "tempo": "05-12",
+        "fala": "Segundo o Ipea, os gastos sociais reduzem o índice Gini em quinze vírgula nove por cento.",
+        "tela": "FATO: Gini cai 15,9%",
+        "visual": "Documento oficial na tela",
+        "destaques": [
+          "SEGUNDO O IPEA",
+          "QUINZE VÍRGULA NOVE"
+        ],
+        "busca": "empty parliament seats",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "executivo",
+              "acao": "apontar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "IPEA"
+          }
+        }
+      },
+      {
+        "tempo": "12-18",
+        "fala": "Mas o imposto sobre o consumo penaliza a menor renda antes de tudo.",
+        "tela": "Imposto penaliza menor renda",
+        "visual": "Carrinho de compras esvaziando",
+        "destaques": [
+          "IMPOSTO SOBRE O CONSUMO",
+          "MENOR RENDA"
+        ],
+        "busca": "crowded bus commute",
+        "cena3d": {
+          "cenario": "casa",
+          "personagens": [
+            {
+              "cargo": "trabalhador",
+              "acao": "susto",
+              "lado": "esq"
+            }
+          ]
+        }
+      },
+      {
+        "tempo": "18-25",
+        "fala": "O governo cobra na góndola para devolver na fila.",
+        "tela": "Cobra na góndola, devolve na fila",
+        "visual": "Dinheiro indo e vindo",
+        "destaques": [
+          "COBRA NA GONDOLA",
+          "DEVOLVE NA FILA"
+        ],
+        "busca": "shopping cart checkout",
+        "cena3d": {
+          "cenario": "mercado",
+          "personagens": [
+            {
+              "cargo": "comerciante",
+              "acao": "parado",
+              "lado": "dir"
+            }
+          ]
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "O mito do gasto social",
+    "nota_visual": "Fundo preto com tarja amarela e dados do Ipea em destaque.",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "principio_encaixe": 9,
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      1043,
+      1044,
+      1045
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-23T23:09:38.853Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "mito",
+  "tema_especial": "O Estado brasileiro reduz a desigualdade social de forma efetiva gracas aos gastos publicos massivos.",
+  "fontes_pautas": [],
+  "reserva": true
+}
