@@ -1,14 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Câmara aprova rateio de baterias na conta de luz (Câmara aprova projeto que divide custo de baterias com consumidores) Câmara aprova repasse de custo de baterias",
-      "ts": 1797527891657
-    },
-    {
-      "t": "LDO blinda fundo partidário e emendas (LDO: Congresso blinda fundo partidário, garante emendas para derrotados e flexibiliza ajuste fiscal) Congresso blinda fundo partidário e emendas",
-      "ts": 1797585147212
-    },
-    {
       "t": "Colapso da agricultura em Cuba (Sem diesel e sem energia, Cuba volta à foice e produção de alimentos despenca) Colapso da agricultura em Cuba",
       "ts": 1797671361917
     },
@@ -39,8 +31,6 @@
   ],
   "_barradas": {},
   "_rodadas": {
-    "2026-12-15-manha": "2026-12-15T09:09:20.507Z",
-    "2026-12-15-tarde": "2026-12-15T17:07:46.775Z",
     "2026-12-16-manha": "2026-12-16T09:09:02.172Z",
     "2026-12-16-tarde": "2026-12-16T17:08:11.402Z",
     "2026-12-17-manha": "2026-12-17T09:09:19.322Z",
@@ -53,11 +43,10 @@
     "2026-12-20-tarde": "2026-12-20T17:08:02.910Z",
     "2026-12-21-manha": "2026-12-21T09:09:08.915Z",
     "2026-12-21-tarde": "2026-12-21T17:08:02.297Z",
-    "2026-12-22-tarde": "2026-12-22T17:08:02.491Z"
+    "2026-12-22-tarde": "2026-12-22T17:08:02.491Z",
+    "2026-12-23-tarde": "2026-12-23T17:08:05.296Z"
   },
-  "_worker": "2026-12-22T17:08:02.491Z",
-  "camara aprova projeto que divide custo de baterias com consumidores": 1797527891657,
-  "ldo congresso blinda fundo partidario garante emendas para derrotados ": 1797585147212,
+  "_worker": "2026-12-23T17:08:05.296Z",
   "sem diesel e sem energia cuba volta a foice e producao de alimentos de": 1797671361917,
   "em cuba a colheita voltou a idade da foice": 1797671361917,
   "com gastos em salao de beleza e drinques na campanha deputada eleita p": 1797672316990,
