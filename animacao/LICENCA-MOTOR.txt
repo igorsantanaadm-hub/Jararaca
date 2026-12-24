@@ -1,0 +1,15 @@
+Histórias em código
+Copyright (c) 2026 LABS (github.com/paullabs)
+
+Você pode, de graça:
+- usar este material para fazer vídeos, inclusive em canais monetizados e para clientes;
+- estudar, modificar e adaptar;
+- compartilhar o material, original ou modificado, de graça e com crédito para github.com/paullabs.
+
+Você não pode:
+- vender este material, inteiro ou em parte, como produto, curso, skill, plugin ou modelo;
+- retirar este aviso das cópias.
+
+O material é entregue como está, sem garantia. Você é responsável pelas histórias, vozes e imagens que usar.
+
+Componentes de terceiros seguem a licença deles. A fonte Archivo Black (skills/historias-em-codigo/fontes) usa a SIL Open Font License 1.1, que está na mesma pasta.

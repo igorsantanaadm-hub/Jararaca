@@ -385,6 +385,44 @@ t('rodadas (v13.1): tarde depois do meio-dia; dia de especial e Reels do dia con
   assert.deepStrictEqual(r.resumoDoDia(pautas.concat(Object.assign({}, esp, { status: 'descartado' })), agora), { especial: false, reels: 0 });
   assert.strictEqual(r.resumoDoDia(pautas.concat(Object.assign({}, esp, { agendado: '2026-12-10T22:00:00.000Z', status: 'aprovado' })), agora).especial, true);
 });
+// ---- Reel animado "Quanto custa?" (robo/animado.js)
+const an = require('./animado');
+t('animado: lê o valor da tela sem inventar número', () => {
+  assert.deepStrictEqual(an.lerValor('R$ 28,5 BI'), { prefixo: 'R$ ', valor: 28.5, casas: 1, sufixo: ' BI' });
+  assert.deepStrictEqual(an.lerValor('R$ 396.260,43'), { prefixo: 'R$ ', valor: 396260.43, casas: 2, sufixo: '' });
+  assert.strictEqual(an.lerValor('3%').sufixo, '%');
+  assert.strictEqual(an.lerValor('QUEM PAGA'), null); assert.strictEqual(an.lerValor('R$ 0'), null);
+});
+t('animado: paredão só para coisa que dá para contar', () => {
+  assert.deepStrictEqual(an.lerQuantidade('425 celulares'), { total: 425, rotulo: 'CELULARES' });
+  ['30 anos', '45% é imposto', '12 meses', '900 carros', '16 bilhões', '3 carros', 'R$ 50', '10 por cento'].forEach(x => assert.strictEqual(an.lerQuantidade(x), null, x));
+});
+t('animado: só entra no "Quanto custa?"; os outros Reels seguem iguais', () => {
+  const r = [{ tela: 'R$ 5 MIL', fala: 'Cinco mil reais.' }, { tela: 'QUEM PAGA', fala: 'Você paga.' }];
+  const p = (x, k) => Object.assign({ formato: 'reel_narrado', conteudo: Object.assign({ gancho: 'Olha isso', roteiro: r }, k) }, x), sim = { reel_animado: 'auto' };
+  assert.strictEqual(an.usarAnimado(p({ especial: 'quanto_custa' }), sim), true);
+  assert.strictEqual(an.usarAnimado(p({}, { gancho: 'Quanto custa um deputado?' }), sim), true);
+  assert.strictEqual(an.usarAnimado(p({}), sim), false);
+  assert.strictEqual(an.usarAnimado(p({ especial: 'bote' }), sim), false);
+  assert.strictEqual(an.usarAnimado(p({ especial: 'quanto_custa' }), { reel_animado: 'nunca' }), false);
+  assert.strictEqual(an.usarAnimado(p({ especial: 'quanto_custa' }, { roteiro: [{ tela: 'A CONTA', fala: 'x' }, r[1]] }), sim), false, 'sem valor na 1ª tela');
+  assert.strictEqual(an.usarAnimado(p({ especial: 'quanto_custa', formato: 'carrossel' }), sim), false);
+});
+t('animado: cenas seguem a voz, sem buraco, e a tela é a aprovada', () => {
+  const b = [{ ini: 0, fim: 7, tela: 'R$ 4,95 milhões' }, { ini: 7, fim: 11, tela: '425 celulares' }, { ini: 11, fim: 13, tela: 'Quem paga?' }];
+  const w = [['Quanto', 0, .5, 0], ['custa?', .5, 1.6, 0], ['Quatro', 1.9, 3, 0], ['milhões.', 3, 6.5, 0], ['São', 7, 8, 1], ['celulares.', 8, 10, 1], ['Você.', 11, 12, 2]].map(x => ({ p: x[0], ini: x[1], fim: x[2], bloco: x[3] }));
+  const c = an.montarCenas(b, w, 13.5);
+  assert.deepStrictEqual(c.map(x => x.tipo), ['pergunta', 'valor', 'paredao', 'paga']);
+  c.slice(1).forEach((x, i) => assert.strictEqual(x.q0, c[i].q1)); assert.strictEqual(c[0].q0, 0); assert.strictEqual(c[3].q1, 405);
+  assert.strictEqual(c[1].titulo, 'R$ 4,95 MILHÕES'); assert.strictEqual(c[2].total, 425);
+  assert.deepStrictEqual(an.montarCenas(b.slice(0, 2), w.slice(0, 6), 11.5).map(x => x.tipo), ['pergunta', 'valor', 'paredao'], 'a quantidade no último bloco também vira paredão');
+  const duas = w.slice(0, 6).concat([{ p: 'Você', ini: 10.2, fim: 11, bloco: 1 }, { p: 'paga.', ini: 11, fim: 12.5, bloco: 1 }]);
+  assert.deepStrictEqual(an.montarCenas(b.slice(0, 2), duas, 13).map(x => x.tipo), ['pergunta', 'valor', 'paredao', 'paga']);
+  const l = an.legendas(w, 405);
+  assert.strictEqual(l[0][0], 0); assert.strictEqual(l[l.length - 1][1], 405); l.slice(1).forEach((x, i) => assert.strictEqual(x[0], l[i][1]));
+  // texto da pauta nunca vira código: aspas e barras saem protegidas
+  assert.ok(an.dadosHpp([{ tipo: 'paga', q0: 0, q1: 9, titulo: 'A "CONTA"\\' }], 9, 'conta').includes(String.raw`"A \"CONTA\"\\"`));
+});
 t('reel 3D (v14.0): cena fora do kit vira padrão; número fora dos fatos tira o objeto', () => {
   const r3 = require('./reel3d');
   const fatos = ['A alíquota é de 5% sobre a receita de quem fatura R$ 100 milhões.'];
