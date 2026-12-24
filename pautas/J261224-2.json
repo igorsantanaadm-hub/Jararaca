@@ -1,0 +1,296 @@
+{
+  "id": "J261224-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-24T23:08:14.520Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "O Bote da Semana",
+    "nota": 10,
+    "noticia": {
+      "titulo": "O Bote da Semana — Medida provisória exige bens do DF para BRB · Piscinão milionário alaga antes da inauguração em SP",
+      "veiculo": "pautas J261220-3, J261220-1",
+      "data": 1798153669561,
+      "link": "https://www.instagram.com/reel/DhL7Wf2x0Si/ https://www.instagram.com/p/DhLLP2ADuUz/"
+    },
+    "tema_manual": "",
+    "duracao": [
+      55,
+      95
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O presidente Luiz Inácio Lula da Silva editou neste sábado (19) a Medida Provisória 1.408/2026, publicada em edição extra do Diário Oficial da União, estabelecendo condições para o acordo de recuperação do Banco de Brasília (BRB).",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Valor",
+          "40graus.com.br"
+        ]
+      },
+      {
+        "texto": "A medida provisória autoriza a transferência de obrigações do BRB para uma empresa pública não financeira do Distrito Federal e exige a destinação de bens públicos e de metade dos dividendos obrigatórios recebidos pelo governo distrital do banco.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "40graus.com.br",
+          "paranaurgente.com.br"
+        ]
+      },
+      {
+        "texto": "O ministro Luiz Fux, do Supremo Tribunal Federal (STF), homologou o texto da medida como parte do acordo.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "40graus.com.br"
+        ]
+      },
+      {
+        "texto": "A MP autoriza uma linha de liquidez de R$ 3 bilhões da Caixa Econômica Federal para o BRB, condicionada à adesão ao regime transitório.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "O Globo",
+          "Valor",
+          "40graus.com.br"
+        ]
+      },
+      {
+        "texto": "O artigo 12 exclui expressamente a concessão de garantia pela União e a assunção de obrigações financeiras, patrimoniais ou creditícias do Distrito Federal, do banco ou da nova estatal pelo governo federal.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "UOL",
+          "40graus.com.br"
+        ]
+      },
+      {
+        "texto": "O piscinão do Córrego Antonico, no Morumbi, teve o prazo de entrega adiado de dezembro de 2026 para os primeiros meses de 2027 e o governo estadual não aponta dia para a inauguração.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "Poder360",
+          "g1",
+          "ocafezinho.com"
+        ]
+      },
+      {
+        "texto": "A chuva de quarta-feira (16) alagou ruas ao redor do piscinão do Córrego Antonico, na Praça Alfredo Gomes, perto da Avenida Jules Rimet.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "g1",
+          "ocafezinho.com"
+        ]
+      },
+      {
+        "texto": "A obra do reservatório estadual consumiu aproximadamente R$ 145 milhões e tem capacidade projetada para armazenar 44 milhões de litros de água.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "g1",
+          "ocafezinho.com"
+        ]
+      },
+      {
+        "texto": "A SP Águas afirmou que o piscinão já está em operação e retém parte da água da chuva que escoa pelas vias do entorno, mesmo sem a conclusão integral das obras.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "g1",
+          "ocafezinho.com"
+        ]
+      },
+      {
+        "texto": "Um segundo reservatório, de gestão municipal, consome R$ 289,5 milhões e segue em obras na Praça Roberto Gomes Pedrosa.",
+        "status": "FONTE ÚNICA",
+        "fontes": [],
+        "veiculos": [
+          "ocafezinho.com"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "A pauta sugere que há exigência direta e imediata de bens particulares ou desapropriação sem contrapartida, mas o texto fala em empresa pública e bens autorizados por lei distrital. | que a obra está totalmente paralisada ou inutilizada.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "duração estimada 27s (referência: 55–95s)",
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "⚠️ revisar [intenção atribuída] \"A intervenção socializa o prejuízo e protege a burocracia.\" — sugestão: \"A intervenção socializa o prejuízo e o estrago.\" — Atribui motivo íntimo e intencional de proteger a burocracia ao órgão ou agente estatal.",
+    "🪝 gancho trocado pela opção mais forte — É o gancho mais específico e engraçado do caso, unindo o gasto alto ao resultado inútil sem ser genérico."
+  ],
+  "materias": [],
+  "conteudo": {
+    "cartao_tema": "O Bote da Semana: bancão salvo e piscinão alagado",
+    "cartao_aconteceu": "Medida provisória exige bens do DF para salvar o BRB com R$ 3 bilhões da Caixa, enquanto em São Paulo o piscinão de R$ 145 milhões alagou antes de ficar pronto.",
+    "cartao_debate": "Quem paga a conta quando a obra pública e o banco estatal entram em apuros?",
+    "cartao_lado": "O intervencionismo socializa o prejuízo e protege a burocracia, seja exigindo bens públicos ou cobrando por obras que não funcionam.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O caso escancara como o intervencionismo usa o poder do Estado para socorrer instituições e obras ineficientes à custa da sociedade.",
+    "principio": "Tributação e Intervenção: o Estado obtém renda pela coerção e protege burocracias ineficientes, dividindo a sociedade entre pagadores e consumidores de privilégios.",
+    "divergencia": "Liberais divergem sobre o grau de separação entre Estado e sistema financeiro, mas concordam que salvamentos estatais violam a propriedade privada.",
+    "contra": "Argumentam que o socorro financeiro e as grandes obras evitam colapsos sistêmicos e protegem o cidadão comum.",
+    "rebatida": "O suposto socorro apenas transfere o rombo para a sociedade e garante o privilégio de quem decide.",
+    "evitar": "Propor agências reguladoras mais eficientes ou gestão técnica para o banco e a obra.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Milhões na obra, água na rua.",
+    "ganchos_alternativos": [
+      "A conta da semana chegou.",
+      "Salvando bancos com o alheio."
+    ],
+    "legenda": "A conta da semana veio com juros e taxa de alagamento. Segundo o Valor e o UOL, a Medida Provisória 1.408/2026 exigiu bens do Distrito Federal e uma linha de liquidez de R$ 3 bilhões da Caixa Econômica Federal para o BRB. Enquanto isso, segundo o g1 e o Poder360, o piscinão do Córrego Antonico consumiu aproximadamente R$ 145 milhões e alagou as ruas ao redor antes da inauguração. É a eficiência estatal cobrando taxa dupla. Chuta: quanto tempo até o próximo pacote de socorro?",
+    "cta": "Manda pra quem gosta de obra pública",
+    "story": "Você confia na gestão estatal de grandes obras?",
+    "enquete": [
+      "Com certeza",
+      "Nunca"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Especial montado exatamente com os temas da semana, rigorosamente dentro das regras factuais e do tom exigido.",
+    "roteiro": [
+      {
+        "tempo": "0-5s",
+        "fala": "Milhões na obra, água na rua.",
+        "tela": "CONTA DA SEMANA",
+        "visual": "Abertura rápida com gráficos da semana.",
+        "destaques": [
+          "CONTA",
+          "CHEGOU"
+        ],
+        "busca": "financial crisis documents",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "ministro",
+              "acao": "apontar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "BALANÇO"
+          }
+        }
+      },
+      {
+        "tempo": "5-15s",
+        "fala": "O governo editou medida provisória exigindo bens do Distrito Federal. Para salvar o Banco de Brasília com três bilhões de reais da Caixa.",
+        "tela": "R$ 3 BILHÕES",
+        "visual": "Transição para o tema do BRB.",
+        "destaques": [
+          "MEDIDA",
+          "R$ 3 BILHÕES"
+        ],
+        "busca": "bank building exterior",
+        "cena3d": {
+          "cenario": "congresso",
+          "personagens": [
+            {
+              "cargo": "deputado",
+              "acao": "falar",
+              "lado": "esq"
+            },
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "R$ 3 BILHÕES"
+          }
+        }
+      },
+      {
+        "tempo": "15-25s",
+        "fala": "E em São Paulo, o piscinão custou cento e quarenta e cinco milhões de reais. Mas alagou antes mesmo de ser inaugurado.",
+        "tela": "R$ 145 MILHÕES",
+        "visual": "Corte rápido para o piscinão.",
+        "destaques": [
+          "R$ 145 MILHÕES",
+          "ALAGOU"
+        ],
+        "busca": "flooded city street",
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "trabalhador",
+              "acao": "cabeça baixa",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "145 MILHÕES"
+          }
+        }
+      },
+      {
+        "tempo": "25-35s",
+        "fala": "A intervenção socializa o prejuízo e protege a burocracia. Quem decide fatura, quem trabalha paga a conta.",
+        "tela": "PREJUÍZO SOCIAL",
+        "visual": "Fechamento crítico da semana.",
+        "destaques": [
+          "PREJUÍZO",
+          "PAGA A CONTA"
+        ],
+        "busca": "empty parliament seats",
+        "cena3d": {
+          "cenario": "plenario",
+          "personagens": [
+            {
+              "cargo": "ministro",
+              "acao": "comemorar",
+              "lado": "dir"
+            },
+            {
+              "cargo": "contribuinte",
+              "acao": "parado",
+              "lado": "esq"
+            }
+          ]
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "A conta da semana chegou.",
+    "nota_visual": "Fundo preto com detalhes em amarelo e vermelho.",
+    "fonte_id": "J261220-3",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      1067
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-24T23:08:14.520Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "bote",
+  "fontes_pautas": [
+    "J261220-3",
+    "J261220-1"
+  ]
+}
