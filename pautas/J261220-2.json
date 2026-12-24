@@ -1,6 +1,6 @@
 {
   "id": "J261220-2",
-  "status": "aprovado_com_alertas",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-12-20T11:17:37.527Z",
   "formato": "youtube_longo",
@@ -672,6 +672,10 @@
     {
       "ts": "2026-12-20T15:05:35.654Z",
       "acao": "vídeo longo gerado (232 s, 27 MB)"
+    },
+    {
+      "ts": "2026-12-24T22:21:50.749Z",
+      "acao": "descartado depois de aprovado (pedido do dono em 24/12)"
     }
   ],
   "especial": "youtube",

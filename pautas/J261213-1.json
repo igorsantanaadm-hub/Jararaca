@@ -1,6 +1,6 @@
 {
   "id": "J261213-1",
-  "status": "aprovado",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-12-13T17:10:57.125Z",
   "formato": "reel_narrado",
@@ -228,6 +228,10 @@
     {
       "ts": "2026-12-13T22:05:49.529Z",
       "acao": "vídeo gerado (23 s, 9 telas, 11.6 MB)"
+    },
+    {
+      "ts": "2026-12-24T22:21:50.740Z",
+      "acao": "descartado depois de aprovado (pedido do dono em 24/12)"
     }
   ],
   "arte": {
