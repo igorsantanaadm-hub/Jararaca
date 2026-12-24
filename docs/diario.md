@@ -562,3 +562,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Prompt: uma VOZ (pessoa contando o caso a um amigo) no lugar da lista de tarefas; recursos de humor viram repertório opcional; ordem e fim livres na legenda, nos slides e no Reel. Saiu a trava da pergunta final; "chuta" virou frase batida.
 - Novo: `escrever` mostra à IA o começo e o fim dos 6 últimos textos, só para não repetir a forma. Não vale para os especiais, que têm formato fixo.
 - O CTA "Manda pra quem…" continua (decisão de 10/12). `npm test` passa; ainda sem teste no Gemini ao vivo.
+
+## 2026-12-24 — v16.2: teste real do tom e escrita em duas etapas
+- Encomenda pela branch (J261224-51, estatal para o BRB): a fórmula sumiu, mas o texto virou nota de jornal ("A manobra atende a um acordo firmado…"). Prompt sozinho não bastou no `gemini-3.5-flash-lite`.
+- Novo `rascunhar`: a IA primeiro conta o caso em texto corrido, com trechos dos posts manuais como amostra de voz; depois `escrever` encaixa no formato. Uma chamada a mais por pauta; se falhar, segue como antes. Não vale para os especiais.
+- `npm test` passa. Falta repetir a encomenda; se continuar morno, o próximo passo é um `modelo_texto` mais forte.

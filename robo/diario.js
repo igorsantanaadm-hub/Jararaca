@@ -628,16 +628,29 @@ function avisoRepeticao(pautas) {
   const t = ultimosTextos(pautas);
   return t ? '\n\nSEUS ÚLTIMOS TEXTOS (são de OUTROS casos: não tire daqui nenhum fato, número ou frase). Servem só para você NÃO repetir a forma: comece, conte e termine este de um jeito diferente deles:\n' + t : '';
 }
+// v16.2: primeiro a voz (texto corrido), depois o formato. Se a 1ª etapa falhar, a pauta sai como antes, sem rascunho.
+async function rascunhar(p, c, ia = gemini) {
+  if (p.instrucao_especial) return '';   // especiais têm estrutura própria
+  try {
+    const r = await ia(P.SYS_RASCUNHO, 'NOTÍCIA: ' + p.titulo_curto + '\n\nFATOS CHECADOS:\n' + listaFatos(c) + '\nNão dá para afirmar: ' + (c.nao_da_para_afirmar || 'nada'),
+      { type: 'OBJECT', properties: { texto: { type: 'STRING' } }, required: ['texto'] }, 1, 'Rascunho', cfg.modelo_texto);
+    return String((r && r.texto) || '').trim();
+  } catch (e) { log('  rascunho falhou (' + e.message + '): escrevendo direto no formato'); return ''; }
+}
+const blocoRascunho = t => t ? '\n\nRASCUNHO (o dono contando este caso a um amigo). É a VOZ do post: monte a legenda, os slides, a manchete ou a fala a partir dele, mantendo as palavras, a opinião e as tiradas; só corte e ajuste ao formato. '
+  + 'NÃO traduza de volta para linguagem de notícia. Se algo nele não estiver nos FATOS CHECADOS, deixe de fora:\n' + t : '';
 async function escrever(p, c) {
   const schema = schemaConteudo(p);
   const tema = temaDaPauta(p);
+  const rascunho = await rascunhar(p, c);
   const pedido = 'HOJE: ' + fmtData(new Date(), { day: '2-digit', month: '2-digit', year: 'numeric' }) + '\nFORMATO: ' + p.formato + '\nPAUTA: ' + p.titulo_curto + ' — ' + p.noticia.titulo + '\nTema do manual sugerido: ' + p.tema_manual
     + (tema ? '\n\nTEMA DO MANUAL MAIS PRÓXIMO (use o princípio, a objeção e o erro DESTE tema, escolhendo a objeção que mais combina com o caso; só troque de tema se outro for claramente melhor):\n' + tema : '')
     + '\n\nFATOS CHECADOS:\n' + listaFatos(c)
     + '\nLado A e Lado B documentados: ' + (temLadoAB(c) ? 'SIM' : 'NÃO (incoerencia_tipo = "não se aplica")')
     + '\nFalta confirmar: ' + (c.falta || 'nada') + '\nNão dá para afirmar: ' + (c.nao_da_para_afirmar || 'nada')
     + (p.instrucao_especial ? '\n\nESTE É UM ESPECIAL FIXO — esta instrução vale acima das outras sobre estrutura e tom (as regras de fatos continuam):\n' + p.instrucao_especial : '')
-    + (p.instrucao_especial ? '' : avisoRepeticao(pautasNoDisco()));
+    + (p.instrucao_especial ? '' : avisoRepeticao(pautasNoDisco()))
+    + blocoRascunho(rascunho);
   const completo = k => ehReel(p) ? (k.roteiro || []).length >= 3 : p.formato === 'carrossel' ? (k.slides || []).length >= 3 : !!String(k.manchete || '').trim();
   let k = await gemini(SISTEMA_TEXTO(), pedido, schema, 0.7, 'Texto', cfg.modelo_texto);
   if (!completo(k)) {
@@ -1205,7 +1218,7 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { ultimosTextos, avisoRepeticao, schemaConteudo, emPortugues, textosDoPost, principal, avisoDoDia, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
+module.exports = { rascunhar, blocoRascunho, ultimosTextos, avisoRepeticao, schemaConteudo, emPortugues, textosDoPost, principal, avisoDoDia, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
   reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero, resumoDoDia, ehRodadaDaTarde, datasDoCalendario, rodadaAgendada, rodadaLigada,
   // usados pela pauta sob encomenda (robo/encomenda.js)
   produzir, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,

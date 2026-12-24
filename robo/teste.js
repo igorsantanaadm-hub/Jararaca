@@ -541,4 +541,18 @@ t('hospedar: 403 de "rule timeout" do GitHub é passageiro (tenta de novo), 403 
   } catch (e) { console.error('❌ hospedar (assíncrono):', e.message); process.exitCode = 1; }
   finally { global.fetch = fetch0; if (pat0 === undefined) delete process.env.JARARACA_PAT; else process.env.JARARACA_PAT = pat0; h.github.espera = 20000; }
 })();
+// v16.2: rascunho na voz do dono antes do formato (assíncrono)
+(async () => {
+  try {
+    const c = { afirmacoes: [{ texto: 'O show custou R$ 320 mil', status: 'CONFIRMADO', fontes: [1, 2], veiculos: ['g1', 'Estadão'] }] };
+    const p = { titulo_curto: 'Show caro', formato: 'carrossel' };
+    let visto; const ia = async (sis, ped) => { visto = [sis, ped]; return { texto: ' Olha que beleza. ' }; };
+    assert.strictEqual(await r.rascunhar(p, c, ia), 'Olha que beleza.');
+    assert.ok(/R\$ 320 mil/.test(visto[1]) && /amigo/.test(visto[0]));
+    assert.strictEqual(await r.rascunhar(p, c, async () => { throw new Error('sem cota'); }), '', 'falha não derruba a pauta');
+    visto = null; assert.strictEqual(await r.rascunhar(Object.assign({ instrucao_especial: 'x' }, p), c, ia), ''); assert.strictEqual(visto, null);
+    assert.strictEqual(r.blocoRascunho(''), ''); assert.ok(r.blocoRascunho('oi').endsWith('oi'));
+    console.log('✅ rascunho: escreve a voz antes do formato, não vale para especiais e não trava se a IA cair');
+  } catch (e) { console.error('❌ rascunho (assíncrono):', e.message); process.exitCode = 1; }
+})();
 console.log('\n' + n + ' testes passaram.');
