@@ -275,11 +275,34 @@
     {
       "ts": "2026-12-24T22:56:25.337Z",
       "acao": "enviada ao Telegram (pauta sob encomenda)"
+    },
+    {
+      "ts": "2026-12-24T23:04:10.571Z",
+      "acao": "prévia pedida"
+    },
+    {
+      "ts": "2026-12-24T23:06:11.157Z",
+      "acao": "prévia da arte (carrossel, 6 imagem(ns))"
     }
   ],
   "encomenda": {
     "pedido": "carrossel: Câmara Legislativa do DF aprova criação de estatal para assumir passivos e obrigações do BRB",
     "origem": "github",
     "pedida_em": "2026-12-24T22:56:19.852Z"
+  },
+  "com_principio": false,
+  "arte": {
+    "variante": "carrossel",
+    "arquivos": [
+      "pautas/J261224-51-arte/01-capa.png",
+      "pautas/J261224-51-arte/02-fato.png",
+      "pautas/J261224-51-arte/03-fato.png",
+      "pautas/J261224-51-arte/04-fato.png",
+      "pautas/J261224-51-arte/05-fato.png",
+      "pautas/J261224-51-arte/06-fato.png"
+    ],
+    "gerada": "2026-12-24T23:06:11.157Z",
+    "foto": null,
+    "previa": true
   }
 }
