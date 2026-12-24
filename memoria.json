@@ -1,18 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Colapso da agricultura em Cuba (Sem diesel e sem energia, Cuba volta à foice e produção de alimentos despenca) Colapso da agricultura em Cuba",
-      "ts": 1797671361917
-    },
-    {
-      "t": "Em Cuba, a colheita voltou à idade da foice. (Em Cuba, a colheita voltou à idade da foice.) Em Cuba, a colheita voltou à idade da foice.",
-      "ts": 1797671361917
-    },
-    {
-      "t": "Deputada deve devolver gastos de campanha (Com gastos em salão de beleza e drinques na campanha, deputada eleita pelo PL terá de devolver quase R$ 400 mil) Deputada gasta em salão",
-      "ts": 1797672316990
-    },
-    {
       "t": "Piscinão milionário alaga antes da inauguração em SP (Piscinão de R$ 145 milhões alaga antes da inauguração em SP) Piscinão de R$ 145 milhões alaga antes da inauguração",
       "ts": 1797757874669
     },
@@ -27,12 +15,14 @@
     {
       "t": "Congresso aprova LOA com trilhões em despesas (Congresso aprova LOA 2027 com superávit de R$ 108,5 bilhões e R$ 7,5 trilhões em despesas) Congresso aprova Orçamento de 2027",
       "ts": 1797844231911
+    },
+    {
+      "t": "Anvisa proíbe marcas de cosméticos sem registro (Anvisa proíbe protetor solar e perfume sem registro sanitário; veja marcas) Anvisa proíbe protetor solar sem registro",
+      "ts": 1798132326499
     }
   ],
   "_barradas": {},
   "_rodadas": {
-    "2026-12-16-manha": "2026-12-16T09:09:02.172Z",
-    "2026-12-16-tarde": "2026-12-16T17:08:11.402Z",
     "2026-12-17-manha": "2026-12-17T09:09:19.322Z",
     "2026-12-17-tarde": "2026-12-17T17:08:01.063Z",
     "2026-12-18-manha": "2026-12-18T09:09:10.497Z",
@@ -44,14 +34,13 @@
     "2026-12-21-manha": "2026-12-21T09:09:08.915Z",
     "2026-12-21-tarde": "2026-12-21T17:08:02.297Z",
     "2026-12-22-tarde": "2026-12-22T17:08:02.491Z",
-    "2026-12-23-tarde": "2026-12-23T17:08:05.296Z"
+    "2026-12-23-tarde": "2026-12-23T17:08:05.296Z",
+    "2026-12-24-tarde": "2026-12-24T17:07:56.954Z"
   },
-  "_worker": "2026-12-23T17:08:05.296Z",
-  "sem diesel e sem energia cuba volta a foice e producao de alimentos de": 1797671361917,
-  "em cuba a colheita voltou a idade da foice": 1797671361917,
-  "com gastos em salao de beleza e drinques na campanha deputada eleita p": 1797672316990,
+  "_worker": "2026-12-24T17:07:56.954Z",
   "piscinao de r 145 milhoes alaga antes da inauguracao em sp": 1797757874669,
   "96 7 dos juizes ganham acima do teto de r 46 mil mesmo apos regra do s": 1797786482932,
   "mp de lula exige bens e receitas do df para recuperacao do brb": 1797786765701,
-  "congresso aprova loa 2027 com superavit de r 108 5 bilhoes e r 7 5 tri": 1797844231911
+  "congresso aprova loa 2027 com superavit de r 108 5 bilhoes e r 7 5 tri": 1797844231911,
+  "anvisa proibe protetor solar e perfume sem registro sanitario veja mar": 1798132326499
 }

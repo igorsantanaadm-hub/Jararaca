@@ -1,0 +1,325 @@
+{
+  "id": "J261224-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-24T17:12:08.752Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Anvisa proíbe marcas de cosméticos sem registro",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Anvisa proíbe protetor solar e perfume sem registro sanitário; veja marcas",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMnl6bDlqYlRuSldzNXVCOUJ5S0EtRVBXLU1oc05Jc2UyX0d0SWZqc0RDRUlhczlOcjJhOHR1OXEtcTlMbEtPWkk0b1BNZ2xzcVVhSkNNazlieFJKSGs1ODlyRVJPbFZqMGNaSFBWUWRwUUN1dkl1MkVSam5JX2pIcl9SVlVTU25vTlVSQXNpaW9oUE5QZHZuWklqTEwxaTBEVklOVzNMamRNdw?oc=5",
+      "data": 1798131647000,
+      "veiculo": "VEJA",
+      "chave": "anvisa proibe protetor solar e perfume sem registro sanitario veja mar",
+      "id": 1,
+      "nota": 8,
+      "assunto": "Anvisa proíbe protetor solar sem registro"
+    },
+    "tema_manual": "Regulação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A Anvisa manteve, em 22 de dezembro de 2026, a proibição de seis repelentes e protetores solares da Henlau Química fabricados até 17 de abril de 2026.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "veiculos": [
+          "tvsimbrasil.com.br",
+          "otempo.com.br",
+          "lifenews.com.br",
+          "gmconline.com.br"
+        ]
+      },
+      {
+        "texto": "A medida foi motivada pela constatação de que os cosméticos eram produzidos com fórmulas diferentes das autorizadas pela agência.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3,
+          6,
+          7
+        ],
+        "veiculos": [
+          "Poder360",
+          "tvsimbrasil.com.br",
+          "otempo.com.br",
+          "francesnews.com.br"
+        ]
+      },
+      {
+        "texto": "A resolução foi publicada no Diário Oficial da União de terça-feira (22 de dezembro de 2026).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "veiculos": [
+          "Poder360",
+          "otempo.com.br",
+          "lifenews.com.br",
+          "gmconline.com.br"
+        ]
+      },
+      {
+        "texto": "A restrição inclui itens como o Repelente Gel Baby Amorável, Needs Repelente com Icaridina Spray Kids e Gel Kids, Sunlau Spray Repelente DEET, Sunlau FPS 30 com vitamina E e Protetor Solar FPS 30 Wurth.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "tvsimbrasil.com.br",
+          "otempo.com.br"
+        ]
+      },
+      {
+        "texto": "Lotes fabricados depois de 17 de abril de 2026 podem ser vendidos normalmente.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "tvsimbrasil.com.br",
+          "otempo.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "Resolução-RE 4.979/2026, publicada no Diário Oficial da União em 22 de dezembro de 2026 pela Anvisa.",
+    "consulta_oficial": "Resolução-RE 4.979/2026 Anvisa",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "A pauta menciona perfume sem registro, mas as matérias detalham repelentes, protetores solares, incensos e um dispositivo médico, sem citar perfumes.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "O fato central está confirmado por fontes oficiais e múltiplos veículos, com pequenas imprecisões na pauta (perfume) que não invalidam o núcleo da proibição de cosméticos pela Anvisa.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 1 'Carimbo atrasado' é o mais irônico e específico para criticar a burocracia da agência."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "tvsimbrasil.com.br",
+      "titulo": "Protetor solar e repelente infantil da Henlau seguem banidos até abril | TV Sim Brasil",
+      "url": "https://tvsimbrasil.com.br/brasil/beleza-lifestyle/noticia/2026/12/23/protetor-solar-repelente-infantil-henlau-seguem-banidos",
+      "data": "Wed, 23 Dec 2026 14:10:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "gov.br",
+      "titulo": "O que dezembro, questões climáticas e protetor solar têm a ver com sua saúde?",
+      "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/o-que-dezembro-questoes-climaticas-e-protetor-solar-tem-a-ver-com-sua-saude",
+      "data": "Mon, 21 Dec 2026 11:59:10 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "otempo.com.br",
+      "titulo": "Anvisa proíbe lotes de repelentes e protetores Henlau",
+      "url": "https://www.otempo.com.br/saude-e-bem-estar/2026/12/23/comprou-repelente-ou-protetor-solar-da-henlau-veja-quais-lotes-foram-proibidos-pela-anvisa",
+      "data": "Wed, 23 Dec 2026 15:49:44 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "lifenews.com.br",
+      "titulo": "Anvisa proíbe repelentes, marcas de protetor solar e outros produtos; uso deve ser interrompido",
+      "url": "https://www.lifenews.com.br/noticia/anvisa-proibe-repelentes-marcas-de-protetor-solar-e-outros-produtos-uso-deve-ser-interrompido",
+      "data": "Tue, 22 Dec 2026 13:16:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "gmconline.com.br",
+      "titulo": "Anvisa proíbe repelentes, marcas de protetor solar e outros produtos; uso deve ser interrompido",
+      "url": "https://gmconline.com.br/noticias/geral/anvisa-proibe-repelentes-marcas-de-protetor-solar-e-outros-produtos-uso-deve-ser-interrompido",
+      "data": "Tue, 22 Dec 2026 13:13:28 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "francesnews.com.br",
+      "titulo": "Anvisa proíbe venda de incensos sem registro e suspende cosméticos e dispositivo médico | Francês News",
+      "url": "https://francesnews.com.br/post/2026/12/22/50605-anvisa-proibe-venda-de-incensos-sem-registro-e-suspende-cosmeticos-e-dispositivo-medico",
+      "data": "Tue, 22 Dec 2026 21:40:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "poder360.com.br",
+      "titulo": "Anvisa proíbe venda de incensos, protetores solares e repelentes",
+      "url": "https://www.poder360.com.br/poder-saude/anvisa-proibe-venda-de-incensos-protetores-solares-e-repelentes",
+      "data": "Tue, 22 Dec 2026 12:01:38 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Anvisa proíbe protetores solares e repelentes da Henlau",
+    "cartao_aconteceu": "A Anvisa publicou resolução em 22 de dezembro de 2026 proibindo lotes de seis repelentes e protetores solares fabricados até 17 de abril de 2026 por divergência na fórmula.",
+    "cartao_debate": "O burocrata precisa carimbar o protetor solar para o sol não queimar sua pele?",
+    "cartao_lado": "A regulação restringe a escolha do consumidor e cria barreiras sob o pretexto de controle.",
+    "linha": "minarquista",
+    "linha_motivo": "Foca na defesa estrita contra fraude mas expõe o absurdo do controle burocrático sobre fórmulas.",
+    "principio": "Regulação: substitui a escolha do consumidor pelo decreto do burocrata, gera escassez e cartéis; intervenção gera nova intervenção",
+    "divergencia": "Liberais diferem se deve haver certificação privada voluntária ou total ausência de barreiras sanitárias estatais.",
+    "contra": "Licença garante qualidade e segurança para quem compra na farmácia.",
+    "rebatida": "Licença compulsória é privilégio que restringe a oferta e encarece.",
+    "evitar": "Propor agências reguladoras mais eficientes.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Carimbo atrasado",
+    "ganchos_alternativos": [
+      "Protetor proibido?",
+      "Fórmula mudou"
+    ],
+    "legenda": "Boa notícia: o sol agora tem que esperar o carimbo da Anvisa para queimar a sua pele. A agência proibiu protetores e repelentes fabricados até 17 de abril de 2026 porque a fórmula mudou do papel oficial. Segundo o otempo.com.br, a lista inclui marcas como Needs e Sunlau. Chuta: quanto tempo até o suor precisar de autorização prévia?",
+    "cta": "Manda pra quem usa protetor",
+    "story": "Você confia mais na fórmula ou no carimbo da Anvisa?",
+    "enquete": [
+      "No protetor",
+      "No carimbo"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post ácido e alinhado aos fatos sobre a proibição de protetores pela Anvisa.",
+    "roteiro": [
+      {
+        "tempo": "00-04",
+        "fala": "Protetor proibido. A Anvisa barrou protetores solares e repelentes porque a fórmula mudou do papel.",
+        "tela": "PROTETOR PROIBIDO",
+        "visual": "Aparece um frasco de protetor solar com um carimbo gigante de proibido.",
+        "destaques": [
+          "PROTETOR",
+          "BARROU",
+          "MUDOU"
+        ],
+        "busca": "sunscreen bottle prohibited",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "ministro",
+              "acao": "negar",
+              "lado": "esq"
+            },
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "RESOLUÇÃO"
+          }
+        }
+      },
+      {
+        "tempo": "04-09",
+        "fala": "Segundo o otempo.com.br, lotes da Needs e Sunlau fabricados até abril foram tirados de circulação.",
+        "tela": "ATÉ ABRIL",
+        "visual": "Prateleira de farmácia com produtos sumindo de repente.",
+        "destaques": [
+          "SEGUNDO O TEMPO",
+          "ATÉ ABRIL",
+          "FORA"
+        ],
+        "busca": "empty pharmacy shelves",
+        "cena3d": {
+          "cenario": "mercado",
+          "personagens": [
+            {
+              "cargo": "comerciante",
+              "acao": "apontar",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "17/04"
+          }
+        }
+      },
+      {
+        "tempo": "09-14",
+        "fala": "O sol continua queimando igual, mas agora com o selo de burocracia atrasada.",
+        "tela": "SOL QUEIMANDO",
+        "visual": "Pessoa na praia segurando um protetor com carimbo oficial na frente.",
+        "destaques": [
+          "SOL",
+          "QUEIMANDO",
+          "BUROCRACIA"
+        ],
+        "busca": "sunny beach day",
+        "cena3d": {
+          "cenario": "rua",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "pensar",
+              "lado": "dir"
+            }
+          ]
+        }
+      },
+      {
+        "tempo": "14-19",
+        "fala": "Quem avisa amigo é: a química mudou, o carimbo emperrou.",
+        "tela": "CARIMBO EMPERROU",
+        "visual": "Um carimbo oficial batendo repetidas vezes com força numa folha.",
+        "destaques": [
+          "QUEM AVISA",
+          "MUDOU",
+          "EMPERROU"
+        ],
+        "busca": "office rubber stamp",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "ministro",
+              "acao": "parado",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "carimbo": "NEGADO"
+          }
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "Anvisa proíbe protetores e repelentes",
+    "nota_visual": "Fundo preto, texto amarelo gigante em caixa alta, ícone de frasco de protetor solar com carimbo vermelho.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      1046,
+      1047
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-24T17:12:08.752Z",
+      "acao": "criado"
+    }
+  ]
+}
