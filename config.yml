@@ -349,3 +349,11 @@ cta_no_ultimo_slide: true       # o CTA vai numa faixa amarela embaixo da punchl
 # Slide de princípio com moderação (v13.1): só quando o caso encaixa muito e no máximo X por semana
 principio_por_semana: 2
 principio_nota_min: 8           # nota de encaixe (0 a 10) que a IA dá ao princípio no caso
+
+# ------------------------------------------------------------------ estilos visuais (24/12/2026)
+# A foto da capa e os vídeos de fundo do Reel são redesenhados num estilo diferente a cada post (o que está há mais tempo sem sair).
+# Texto, números, tarja e rodapé não mudam. Falhou? Sai com a foto ou o vídeo natural. Os Reels 3D (bonecos) e de gráfico seguem iguais.
+# Para tirar um estilo, apague o nome da lista. Para voltar ao visual antigo em tudo: ativo: false
+estilos:
+  ativo: true
+  lista: [natural, jornal, risografia, colagem, gravura, cordel, quadrinho, planta, camadas, papel3d]

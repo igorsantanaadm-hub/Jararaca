@@ -335,7 +335,7 @@ ${d.fontesCss || ''}
 html, body { width:${L}px; height:${A}px; overflow:hidden; background:var(--pr); }
 #root { position:relative; width:${L}px; height:${A}px; overflow:hidden; font-family:'Archivo',sans-serif; color:#fff; background:var(--pr); }
 .fundo { position:absolute; left:0; top:0; width:${L}px; height:${A}px; object-fit:cover; background-size:cover; background-position:center;
-  filter:grayscale(1) contrast(1.1) brightness(.8) blur(1px); }
+  filter:${d.fundoEstilo ? 'brightness(.78)' : 'grayscale(1) contrast(1.1) brightness(.8) blur(1px)'}; }
 .veu { position:absolute; inset:0; background:radial-gradient(circle at 50% 48%, rgba(12,12,12,.2) 0%, rgba(12,12,12,.6) 62%, rgba(12,12,12,.93) 100%); }
 #grade { position:absolute; left:0; top:0; width:${L}px; height:${A + 540}px;
   background-image:linear-gradient(rgba(255,255,255,.06) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.06) 2px, transparent 2px);
@@ -508,6 +508,21 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
     gerais.splice(0, gerais.length, ...lista[0]);
   } catch (e) { log('revisor: fundos sem conferência (' + e.message + ')'); }
   const fundos = gerais.concat(...doBloco);
+  // estilo visual (24/12/2026, robo/estilos.js): os clipes do fundo são redesenhados (jornal, cordel, papel 3D...), sem repetir os últimos.
+  // Roda depois do revisor de fundos, que confere o clipe original. Falhou? Ficam os clipes naturais.
+  if (fundos.length) {
+    const est = require('./estilos'), cfgE = require('./arte').lerConfig(), texto = [gancho].concat(blocos.map(b => b.fala)).join(' ');
+    const itens = fundos.map(f => ({ arquivo: f.arquivo, video: /\.(mp4|webm|mov)$/i.test(f.arquivo), assunto: f.termo || '' }));
+    const quer = pauta.estilo_reel && (cfgE.estilos || {}).ativo !== false ? pauta.estilo_reel
+      : est.escolher(cfgE, { id: pauta.id, texto, usados: est.usadosNasPautas(path.join(raiz, 'pautas'), pauta.id, 'estilo_reel') });
+    pauta.estilo_reel = await est.estilizarFotos(itens, quer, dir, { id: pauta.id, texto, abrirNavegador: require('./arte').abrirChrome, log });
+    try {
+      if (pauta.estilo_reel !== 'natural') {
+        const clipes = itens.map((x, i) => est.clipeDaSequencia(x, path.join(dir, 'fundo-estilo-' + (i + 1) + '.mp4')));
+        fundos.forEach((f, i) => { f.arquivo = clipes[i]; });   // só troca quando todos deram certo
+      }
+    } catch (e) { log('estilo: clipe falhou (' + e.message + '), ficam os naturais'); pauta.estilo_reel = 'natural'; }
+  }
   const nomeDe = new Map();
   fundos.forEach((f, i) => { const n = 'assets/fundo-' + (i + 1) + path.extname(f.arquivo || '.mp4'); fs.copyFileSync(f.arquivo, path.join(proj, n)); nomeDe.set(f, n); });
   // um fundo por corte: o do bloco (alternando entre os 2), senão o geral (em rodízio)
@@ -521,7 +536,7 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   const creditos = [...new Set(fundos.map(f => f.credito).filter(Boolean))];
   const rodape = arte.rodapeDe(pauta) + (creditos.length ? ' · Vídeos: ' + creditos.slice(0, 2).join(', ') : '');
 
-  const { html, sons } = montarComposicao({ total, blocos, cortes, palavras, fundos: nomes, rodape, grafico, ganchoFim: fimDoGancho(gancho, palavras),
+  const { html, sons } = montarComposicao({ total, blocos, cortes, palavras, fundos: nomes, fundoEstilo: !!nomes.length && !!pauta.estilo_reel && pauta.estilo_reel !== 'natural', rodape, grafico, ganchoFim: fimDoGancho(gancho, palavras),
     tarja: (pauta.pauta && pauta.pauta.tema_manual) || (pauta.especial ? 'Quanto custa?' : 'Jararaca'),
     gancho, fontesCss: require('./fontes').fontesCss(),
     logo: 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'templates', 'img', 'icone-amarelo.png')).toString('base64'),

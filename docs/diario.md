@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-24 — [motor] estilos visuais em rodízio
+- Pedido do Igor: mais tipos de vídeo e imagem. `robo/estilos.js` redesenha a foto da capa (`estilo_arte`) e os clipes de fundo do Reel HyperFrames (`estilo_reel`): jornal, risografia, colagem, gravura, cordel, quadrinho, planta, camadas e papel 3D. Lista no config.yml (`estilos`).
+- Com estilo, a capa e o Reel saem sem o filtro preto e branco e com véu mais leve; sem estilo, tudo como antes. Reels 3D e de gráfico não mudam.
+- Tema triste: só estilos sóbrios. Foto de agência: sempre natural. Falhou: foto ou vídeo natural. O render remoto devolve o estilo usado, para o rodízio não repetir.
+
 ## 2026-12-21 — [motor] proteções da fábrica no vídeo pronto (só avisam)
 - `robo/fabrica.js`, igual em todos os canais: primeiro/último quadro preto, imagem parada por 5 s ou mais, volume e pico medidos no MP4. ~10 s por vídeo.
 - Não barra nada: vira a linha "🏭 Só aviso" no Telegram e `avisos_fabrica` na pauta. Depois de uma semana de medidas, decidir o que passa a refazer o vídeo.
