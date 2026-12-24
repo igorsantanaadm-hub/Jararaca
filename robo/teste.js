@@ -89,12 +89,17 @@ t('v15.0: frase batida e legenda com "segundo" demais geram alerta; texto espec�
   assert.ok(/legenda com 3 "segundo…"/.test(a), a);
   assert.ok(!/termina com pergunta/.test(a), a);
   const semPergunta = Object.assign(base(), { manchete: 'Show de R$ 320 mil', legenda: 'Show caro. Segundo o g1, custou R$ 320 mil.' });
-  assert.ok(/não termina com pergunta/.test(r.travas(img, semPergunta, c0).alertas.join()));
+  assert.ok(!/pergunta/.test(r.travas(img, semPergunta, c0).alertas.join()));   // v16.1: o fim da legenda é livre
   const P = require('./prompts');
   // v16.0: o fim copiado do exemplo do prompt é barrado, e o prompt não traz mais o exemplo que a IA copiava
   const chuta = Object.assign(base(), { manchete: 'Show de R$ 320 mil', legenda: 'Show caro. Segundo o g1, custou R$ 320 mil. Chuta: quanto tempo até o próximo?' });
-  assert.ok(/"chuta quanto tempo" \(legenda\)/.test(r.travas(img, chuta, c0).alertas.join()));
-  for (const arma of ['COMEMORAÇÃO FALSA', 'BORDÃO DEVOLVIDO', 'LAPSO FINGIDO', 'RESPOSTA À FALA', 'MESMA RÉGUA']) assert.ok(P.SYS_CONTEUDO.includes(arma), arma);
+  assert.ok(/"chuta" \(legenda\)/.test(r.travas(img, chuta, c0).alertas.join()));
+  for (const x of ['VOZ (v16.1', 'REPERTÓRIO, não lista de tarefas', 'MESMA RÉGUA']) assert.ok(P.SYS_CONTEUDO.includes(x), x);
+  const velho = { formato: 'reel_narrado', criado: '2026-12-01', conteudo: { gancho: 'antigo', legenda: 'Legenda antiga.', roteiro: [{ fala: 'a' }, { fala: 'fim antigo' }] } };
+  const novo = { formato: 'carrossel', criado: '2026-12-20', conteudo: { gancho: 'novo', legenda: 'Legenda nova.', slides: [{ titulo: 'fim novo' }, { titulo: 'Manda', final: true }] } };
+  const u = r.ultimosTextos([velho, novo, { criado: '2026-12-21' }, null]);
+  assert.ok(u.indexOf('fim novo') >= 0 && u.indexOf('fim novo') < u.indexOf('fim antigo') && !/Manda/.test(u), u);
+  assert.strictEqual(r.ultimosTextos([velho, novo], 1).split('\n').length, 1); assert.strictEqual(r.avisoRepeticao([]), '');
   assert.ok(!/Que eficiência|item da cesta/.test(P.SYS_CONTEUDO));
   assert.ok(/ACIDEZ/.test(P.SYS_CONTEUDO) && /TEMA DIFERENTE/.test(P.SYS_TRIAGEM));
 });

@@ -556,3 +556,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Os exemplos estão descritos, não copiados: a IA repetia o do prompt ("Chuta: quanto tempo até…" fechava quase toda legenda). Esse fim e "que eficiência" entraram em `frases_batidas`.
 - O revisor não pode mais "amansar" essas armas. Regras de fato e de não imputar crime não mudaram; sem palavrão e sem conotação sexual (mais contido que o post do Trabuco).
 - `npm test` passa. Não testado no Gemini ao vivo: a credencial deste ambiente é recusada (401/400). Falta uma encomenda de teste a partir da branch.
+
+## 2026-12-24 — v16.1: tom mais humano, menos fórmula (pedido do Igor)
+- Diagnóstico: as 14 últimas pautas tinham a mesma receita (piada, fatos, "Chuta…?", "Manda pra quem…"). O código obrigava a pergunta no fim, e as "armas" numeradas da v16.0 iriam pelo mesmo caminho.
+- Prompt: uma VOZ (pessoa contando o caso a um amigo) no lugar da lista de tarefas; recursos de humor viram repertório opcional; ordem e fim livres na legenda, nos slides e no Reel. Saiu a trava da pergunta final; "chuta" virou frase batida.
+- Novo: `escrever` mostra à IA o começo e o fim dos 6 últimos textos, só para não repetir a forma. Não vale para os especiais, que têm formato fixo.
+- O CTA "Manda pra quem…" continua (decisão de 10/12). `npm test` passa; ainda sem teste no Gemini ao vivo.
