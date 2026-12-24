@@ -344,11 +344,34 @@
     {
       "ts": "2026-12-24T22:18:15.706Z",
       "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2026-12-24T22:22:33.828Z",
+      "acao": "vídeo gerado (22 s, 4 telas, 2.4 MB)"
     }
   ],
   "especial": "mito",
   "tema_especial": "O Estado brasileiro reduz a desigualdade social de forma efetiva gracas aos gastos publicos massivos.",
   "fontes_pautas": [],
   "reserva": true,
-  "render_pedido": "2026-12-24T22:18:15.706Z"
+  "arte": {
+    "variante": "reel",
+    "avisos_fabrica": [],
+    "arquivos": [
+      "pautas/J261223-1-arte/reel.mp4"
+    ],
+    "segundos": 22,
+    "mb": 2.4,
+    "voz": "Gemini (Kore)",
+    "estilo": "3d",
+    "trilha": {
+      "arquivo": "propria-pulso.mp3",
+      "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-12-24T22:22:33.828Z",
+    "foto": null
+  }
 }
