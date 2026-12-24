@@ -981,7 +981,7 @@ async function corrigirTravas(p, c, k) {
 // A checagem NÃO é refeita: os fatos, as fontes e o rodapé continuam os mesmos — só o texto muda.
 const INSTRUCOES = {
   curto: 'Deixe tudo mais curto e seco: corte adjetivo, repetição e rodeio. A manchete e os títulos dos slides têm de caber em uma linha, e a legenda deve perder pelo menos um terço do tamanho. Mantenha o mesmo fato, o mesmo número e o mesmo princípio.',
-  acido: 'Suba o tom: mais deboche e mais graça. Troque explicação por detalhe concreto do caso, use outra arma da lista ACIDEZ (falsa boa notícia, elogio falso, tradução, exagero óbvio), e faça a punchline específica deste caso, com cara de print. Nada de frase batida ("a conta sobra pra você", "com o seu dinheiro"). Continua proibido imputar crime ou dizer que alguém mentiu, roubou ou é corrupto — ataque o ato, a fala e o privilégio ("incoerente", "defendeu X e votou Y"). Nada de vida privada nem de família.',
+  acido: 'Suba o tom: mais deboche e mais graça. Troque explicação por detalhe concreto do caso, use outra arma da lista ACIDEZ (comemoração falsa, bordão do próprio político devolvido, lapso fingido "X, digo, Y", resposta curta à fala citada, trocadilho natural), e faça a punchline específica deste caso, com cara de print. Nada de frase batida ("a conta sobra pra você", "com o seu dinheiro"). Continua proibido imputar crime ou dizer que alguém mentiu, roubou ou é corrupto — ataque o ato, a fala e o privilégio ("incoerente", "defendeu X e votou Y"). Nada de vida privada nem de família.',
   formato: 'Reescreva o conteúdo para o novo formato, aproveitando os mesmos fatos checados e o mesmo princípio.'
 };
 // atalho do botão → instrução; 'livre' é a frase que o editor escreveu

@@ -115,6 +115,8 @@ frases_batidas:
   - voce ainda confia
   - voce ainda acredita
   - quem paga imposto        # CTA repetido em quase todo post (teste de 17/12)
+  - chuta quanto tempo       # v16.0: fim de quase toda legenda em dezembro (copiado do exemplo do prompt)
+  - que eficiencia
 
 # Fontes de notícia. Use "url" para um feed RSS ou "busca" para uma busca no Google News (últimas 24h).
 fontes:

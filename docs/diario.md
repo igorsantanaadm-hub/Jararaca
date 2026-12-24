@@ -550,3 +550,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Descartadas 7 pendentes: J261211-2, J261214-1, J261216-52, J261216-54, J261217-1, J261218-2 e J261220-4. Só mudou o status; nenhuma tinha arte nem horário. Depois, também as 3 aprovadas sem horário: J261213-1, J261218-51 e J261220-2.
 - J261223-1 (reserva) segue pendente: o roteiro chama de MITO o que o FATO confirma (Ipea, Gini −15,9%). O Igor pediu a correção: roteiro reescrito (v2, só com os fatos já checados), travas ok, aprovada.
 - Editor-chefe: tarefa agendada no Claude, todo dia às 15h12 (a rodada das 14h07 já terminou às 14h27), lê as pautas e só recomenda (não aprova, não descarta, não publica).
+
+## 2026-12-24 — v16.0: tom mais ácido, tirado de 3 posts manuais do Igor
+- Referências: "O Trabuco entrou… MOLE" (04/12/26), "Faz o L, o amor venceu" (19/05/23) e "MITO?" (15/05/21). Viraram técnicas no prompt: comemoração falsa, bordão devolvido, lapso fingido ("X, digo, Y"), resposta à fala, trocadilho, recibo; alvo com nome e mesma régua para todos.
+- Os exemplos estão descritos, não copiados: a IA repetia o do prompt ("Chuta: quanto tempo até…" fechava quase toda legenda). Esse fim e "que eficiência" entraram em `frases_batidas`.
+- O revisor não pode mais "amansar" essas armas. Regras de fato e de não imputar crime não mudaram; sem palavrão e sem conotação sexual (mais contido que o post do Trabuco).
+- `npm test` passa. Não testado no Gemini ao vivo: a credencial deste ambiente é recusada (401/400). Falta uma encomenda de teste a partir da branch.

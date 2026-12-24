@@ -91,6 +91,11 @@ t('v15.0: frase batida e legenda com "segundo" demais geram alerta; texto espec�
   const semPergunta = Object.assign(base(), { manchete: 'Show de R$ 320 mil', legenda: 'Show caro. Segundo o g1, custou R$ 320 mil.' });
   assert.ok(/não termina com pergunta/.test(r.travas(img, semPergunta, c0).alertas.join()));
   const P = require('./prompts');
+  // v16.0: o fim copiado do exemplo do prompt é barrado, e o prompt não traz mais o exemplo que a IA copiava
+  const chuta = Object.assign(base(), { manchete: 'Show de R$ 320 mil', legenda: 'Show caro. Segundo o g1, custou R$ 320 mil. Chuta: quanto tempo até o próximo?' });
+  assert.ok(/"chuta quanto tempo" \(legenda\)/.test(r.travas(img, chuta, c0).alertas.join()));
+  for (const arma of ['COMEMORAÇÃO FALSA', 'BORDÃO DEVOLVIDO', 'LAPSO FINGIDO', 'RESPOSTA À FALA', 'MESMA RÉGUA']) assert.ok(P.SYS_CONTEUDO.includes(arma), arma);
+  assert.ok(!/Que eficiência|item da cesta/.test(P.SYS_CONTEUDO));
   assert.ok(/ACIDEZ/.test(P.SYS_CONTEUDO) && /TEMA DIFERENTE/.test(P.SYS_TRIAGEM));
 });
 t('linguagem, CTA, enquete e incoerência sem Lado A/B geram alerta', () => {
