@@ -1,7 +1,7 @@
 {
   "id": "J261223-1",
   "status": "aprovado_com_alertas",
-  "versao": 2,
+  "versao": 3,
   "criado": "2026-12-23T23:09:38.853Z",
   "formato": "reel_narrado",
   "pauta": {
@@ -214,7 +214,7 @@
       {
         "tempo": "00-05",
         "fala": "Mito: o gasto social sai de graça para o pobre.",
-        "tela": "MITO: Gasto social sai de graça",
+        "tela": "MITO: sai de graça",
         "visual": "Contribuinte olhando a conta",
         "destaques": [
           "MITO",
@@ -235,7 +235,7 @@
       {
         "tempo": "05-12",
         "fala": "Segundo o Ipea, o gasto social reduz a desigualdade: o índice Gini cai quinze vírgula nove por cento.",
-        "tela": "FATO: Gini cai 15,9% (Ipea)",
+        "tela": "FATO: Gini cai 15,9%",
         "visual": "Documento oficial na tela",
         "destaques": [
           "SEGUNDO O IPEA",
@@ -260,7 +260,7 @@
       {
         "tempo": "12-18",
         "fala": "Mas o imposto sobre o consumo pesa mais em quem ganha menos.",
-        "tela": "Imposto pesa mais no pobre",
+        "tela": "Pesa mais no pobre",
         "visual": "Carrinho de compras esvaziando",
         "destaques": [
           "IMPOSTO SOBRE O CONSUMO",
@@ -281,7 +281,7 @@
       {
         "tempo": "18-25",
         "fala": "O governo cobra na gôndola para devolver na fila.",
-        "tela": "Cobra na gôndola, devolve na fila",
+        "tela": "Cobra e devolve",
         "visual": "Dinheiro indo e vindo",
         "destaques": [
           "COBRA NA GÔNDOLA",
@@ -336,30 +336,14 @@
     {
       "ts": "2026-12-24T22:16:37.223Z",
       "acao": "vídeo gerado (23 s, 4 telas, 2.5 MB)"
+    },
+    {
+      "ts": "2026-12-24T22:17:40.496Z",
+      "acao": "títulos da tela encurtados (a faixa do vídeo 3D cortava) e vídeo apagado para refazer, v3"
     }
   ],
   "especial": "mito",
   "tema_especial": "O Estado brasileiro reduz a desigualdade social de forma efetiva gracas aos gastos publicos massivos.",
   "fontes_pautas": [],
-  "reserva": true,
-  "arte": {
-    "variante": "reel",
-    "avisos_fabrica": [],
-    "arquivos": [
-      "pautas/J261223-1-arte/reel.mp4"
-    ],
-    "segundos": 23,
-    "mb": 2.5,
-    "voz": "Gemini (Kore)",
-    "estilo": "3d",
-    "trilha": {
-      "arquivo": "propria-pulso.mp3",
-      "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
-      "autor": "Robô Jararaca (ferramentas/compor.py)",
-      "licenca": "própria",
-      "fonte": "composta por código, sem amostras de terceiros"
-    },
-    "gerada": "2026-12-24T22:16:37.223Z",
-    "foto": null
-  }
+  "reserva": true
 }
