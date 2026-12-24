@@ -437,7 +437,7 @@ async function fotoNoEstilo(pauta, raiz, foto) {
   if (!est.podeAdaptar(foto)) return foto;   // foto de agência: sempre natural
   const texto = [(pauta.pauta || {}).titulo_curto, (pauta.conteudo || {}).gancho, (pauta.conteudo || {}).manchete].join(' ');
   const estilo = pauta.estilo_arte && (cfg.estilos || {}).ativo !== false ? pauta.estilo_arte
-    : est.escolher(cfg, { id: pauta.id, texto, usados: est.usadosNasPautas(path.join(raiz, 'pautas'), pauta.id, 'estilo_arte') });
+    : est.escolher(cfg, { capa: true, id: pauta.id, texto, usados: est.usadosNasPautas(path.join(raiz, 'pautas'), pauta.id, 'estilo_arte') });
   pauta.estilo_arte = estilo;
   if (estilo === 'natural') return foto;
   try {

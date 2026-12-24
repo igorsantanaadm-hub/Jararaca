@@ -144,6 +144,7 @@ function montarComposicao(d) {
   const FIM_GANCHO = d.gancho ? Math.max(1.6, d.ganchoFim || 1.9) : 0;
   const batidas = [];
   const js = [];
+  const sobe = d.cenaLivre ? 290 : 0;   // estilo que cria a cena: os textos sobem e o miolo da tela fica livre para os personagens
   const at = (s, code) => js.push(code.replace(/@/g, f2(s)));
 
   // ---- fundo: um clipe por corte (vídeo P&B), com zoom e deriva contínuos
@@ -244,7 +245,7 @@ function montarComposicao(d) {
     // o último destaque fica até o bote (antes sobrava ~2 s só com o número pequeno no topo)
     if (janelas.length) janelas[janelas.length - 1].fim = Math.max(janelas[janelas.length - 1].fim, b.fim - 0.35);
     janelas.forEach((w, k) => {
-      if (k === 0) at(w.t, `tl.to('#w${bi}', {y:-210, scale:.5, duration:.35, ease:'power3.inOut'}, @);`);
+      if (k === 0) at(w.t, `tl.to('#w${bi}', {y:-${sobe ? 20 : 210}, scale:.5, duration:.35, ease:'power3.inOut'}, @);`);
       const i = nk++;
       chavesHtml += `<div class="chave" id="k${i}"><span class="kbox"><span class="marca" id="km${i}"></span><span class="ktx" id="kt${i}" style="font-size:${pxChave(w.chave)}px">${esc(w.chave)}</span></span></div>`;
       at(w.t + 0.05, `tl.set('#k${i}', {visibility:'visible'}, @);`);
@@ -335,8 +336,8 @@ ${d.fontesCss || ''}
 html, body { width:${L}px; height:${A}px; overflow:hidden; background:var(--pr); }
 #root { position:relative; width:${L}px; height:${A}px; overflow:hidden; font-family:'Archivo',sans-serif; color:#fff; background:var(--pr); }
 .fundo { position:absolute; left:0; top:0; width:${L}px; height:${A}px; object-fit:cover; background-size:cover; background-position:center;
-  filter:${d.fundoEstilo ? 'brightness(.78)' : 'grayscale(1) contrast(1.1) brightness(.8) blur(1px)'}; }
-.veu { position:absolute; inset:0; background:radial-gradient(circle at 50% 48%, rgba(12,12,12,.2) 0%, rgba(12,12,12,.6) 62%, rgba(12,12,12,.93) 100%); }
+  filter:${d.cenaLivre ? 'none' : d.fundoEstilo ? 'brightness(.78)' : 'grayscale(1) contrast(1.1) brightness(.8) blur(1px)'}; }
+.veu { position:absolute; inset:0; opacity:${d.cenaLivre ? .6 : 1}; background:radial-gradient(circle at 50% 48%, rgba(12,12,12,.2) 0%, rgba(12,12,12,.6) 62%, rgba(12,12,12,.93) 100%); }
 #grade { position:absolute; left:0; top:0; width:${L}px; height:${A + 540}px;
   background-image:linear-gradient(rgba(255,255,255,.06) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.06) 2px, transparent 2px);
   background-size:135px 135px; }
@@ -352,15 +353,15 @@ html, body { width:${L}px; height:${A}px; overflow:hidden; background:var(--pr);
 .fonte { position:absolute; left:80px; right:80px; top:228px; font-size:21px; color:#9a9a9a; line-height:1.35; }
 #barra { position:absolute; left:0; top:0; height:12px; width:0; background:var(--am); }
 .cena { position:absolute; inset:0; visibility:hidden; }
-.tw { position:absolute; left:0; right:0; top:0; height:${A}px; transform-origin:50% 30%; }
+.tw { position:absolute; left:0; right:0; top:${-sobe}px; height:${A}px; transform-origin:50% 30%; }
 .tela { position:absolute; left:60px; right:60px; top:600px; text-align:center; font-family:'Anton'; line-height:.92; text-transform:uppercase;
   letter-spacing:-1px; text-shadow:0 10px 40px rgba(0,0,0,.6); }
 .am { color:var(--am); }
-.chave { position:absolute; left:60px; right:60px; top:780px; text-align:center; visibility:hidden; }
+.chave { position:absolute; left:60px; right:60px; top:${780 - sobe}px; text-align:center; visibility:hidden; }
 .chave .kbox { position:relative; display:inline-block; max-width:960px; }
 .chave .marca { position:absolute; left:0; right:0; top:-6px; bottom:-10px; background:var(--am); transform-origin:0 50%; }
 .chave .ktx { position:relative; display:block; font-family:'Anton'; color:var(--pr); line-height:1.02; text-transform:uppercase; padding:14px 30px 6px; }
-.gancho { position:absolute; left:70px; right:70px; top:560px; text-align:center; font-family:'Anton'; line-height:1.02; text-transform:uppercase; visibility:hidden; }
+.gancho { position:absolute; left:70px; right:70px; top:${560 - sobe}px; text-align:center; font-family:'Anton'; line-height:1.02; text-transform:uppercase; visibility:hidden; }
 .gancho span { display:inline-block; }
 .leg { position:absolute; left:50px; right:50px; top:1290px; text-align:center; font-family:'Anton'; font-size:100px; line-height:1.05; text-transform:uppercase; visibility:hidden; }
 .w { position:relative; display:inline-block; margin:0 .13em; }
@@ -513,9 +514,11 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   if (fundos.length) {
     const est = require('./estilos'), cfgE = require('./arte').lerConfig(), texto = [gancho].concat(blocos.map(b => b.fala)).join(' ');
     const itens = fundos.map(f => ({ arquivo: f.arquivo, video: /\.(mp4|webm|mov)$/i.test(f.arquivo), assunto: f.termo || '' }));
+    fundos.forEach((f, i) => { const n = doBloco.findIndex(l => l.includes(f)); Object.assign(itens[i], { fala: n < 0 ? gancho : blocos[n].fala, tela: n < 0 ? gancho : blocos[n].tela }); });   // os estilos que criam a cena partem da fala
     const quer = pauta.estilo_reel && (cfgE.estilos || {}).ativo !== false ? pauta.estilo_reel
       : est.escolher(cfgE, { id: pauta.id, texto, usados: est.usadosNasPautas(path.join(raiz, 'pautas'), pauta.id, 'estilo_reel') });
-    pauta.estilo_reel = await est.estilizarFotos(itens, quer, dir, { id: pauta.id, texto, abrirNavegador: require('./arte').abrirChrome, log });
+    pauta.estilo_reel = await est.estilizarFotos(itens, quer, dir, { id: pauta.id, texto, abrirNavegador: require('./arte').abrirChrome, log, cfg: cfgE, ia: (sistema, pedido, esquema) => require('./revisor').perguntar(sistema, [{ text: pedido }], esquema) });
+    if (est.CATALOGO[pauta.estilo_reel].cria) fundos.forEach(f => { f.credito = ''; });   // a cena é desenhada: o vídeo do banco não aparece
     try {
       if (pauta.estilo_reel !== 'natural') {
         const clipes = itens.map((x, i) => est.clipeDaSequencia(x, path.join(dir, 'fundo-estilo-' + (i + 1) + '.mp4')));
@@ -536,7 +539,8 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   const creditos = [...new Set(fundos.map(f => f.credito).filter(Boolean))];
   const rodape = arte.rodapeDe(pauta) + (creditos.length ? ' · Vídeos: ' + creditos.slice(0, 2).join(', ') : '');
 
-  const { html, sons } = montarComposicao({ total, blocos, cortes, palavras, fundos: nomes, fundoEstilo: !!nomes.length && !!pauta.estilo_reel && pauta.estilo_reel !== 'natural', rodape, grafico, ganchoFim: fimDoGancho(gancho, palavras),
+  const { html, sons } = montarComposicao({ total, blocos, cortes, palavras, fundos: nomes, fundoEstilo: !!nomes.length && !!pauta.estilo_reel && pauta.estilo_reel !== 'natural',
+    cenaLivre: !!nomes.length && !!(require('./estilos').CATALOGO[pauta.estilo_reel] || {}).cria, rodape, grafico, ganchoFim: fimDoGancho(gancho, palavras),
     tarja: (pauta.pauta && pauta.pauta.tema_manual) || (pauta.especial ? 'Quanto custa?' : 'Jararaca'),
     gancho, fontesCss: require('./fontes').fontesCss(),
     logo: 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'templates', 'img', 'icone-amarelo.png')).toString('base64'),

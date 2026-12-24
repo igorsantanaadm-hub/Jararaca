@@ -5,6 +5,54 @@ require('./cta').definir('');   // os testes antigos usam o CTA da IA; o CTA fix
 const a = require('./arte');
 let n = 0; const t = (nome, f) => { f(); n++; console.log('✅ ' + nome); };
 
+// ------------------------------------------------------------------ cenas criadas pela fala (24/12/2026): bonecos, palco e peças 3D
+{
+  const d = require('./encena/diretor'), est = require('./estilos'), assertC = require('assert');
+  const ITENS = [{ fala: 'O salário mínimo sobe para 1.743 reais em janeiro.', tela: 'Salário *sobe*' }, { fala: 'O Flamengo venceu o Santos por 3 a 2 no estádio.', tela: 'Virada' }];
+  t('cenas: texto na tela só se estiver no roteiro, e com o acento do roteiro', () => {
+    assertC.strictEqual(d.textoDito('SALARIO', ITENS[0], 12), 'Salário'); assertC.strictEqual(d.textoDito('1.743', ITENS[0], 12), '1.743');
+    assertC.strictEqual(d.textoDito('salário dobra', ITENS[0], 20), ''); assertC.strictEqual(d.conferirBonecos({ lugar: 'rua', placa: 'GOLPE' }, ITENS[0]).placa, '');
+  });
+  t('cenas: placar só com times e resultado ditos na fala, na ordem certa', () => {
+    const r = d.conferirPecas({ peca: 'placar', lado_a: 'Santos', lado_b: 'Flamengo' }, ITENS[1]);
+    assertC.deepStrictEqual([r.casa, r.fora, r.gols[0]], ['FLAMENGO', 'SANTOS', [0, 3, 2]]);
+    assertC.strictEqual(d.conferirPecas({ peca: 'placar', lado_a: 'Santos', lado_b: 'Flamengo' }, { fala: 'Ontem o Flamengo perdeu do Santos por 3 a 2.', tela: 'Derrota' }).peca, 'painel');
+    assertC.strictEqual(d.conferirPecas({ peca: 'placar', lado_a: 'salário', lado_b: 'janeiro' }, ITENS[0]).peca, 'painel');
+  });
+  t('cenas: a balança fica equilibrada no canal que não toma partido', () => {
+    const it = { fala: 'Você reclama ou aguenta?', tela: '' }, r = { peca: 'balanca', lado_a: 'reclama', lado_b: 'aguenta', pesa: 'a' };
+    assertC.strictEqual(d.conferirPecas(r, it, { neutro: true }).pesos, 3); assertC.deepStrictEqual(d.conferirPecas(r, it).pesos, [4, 2]);
+  });
+  t('cenas: tudo que o diretor pode pedir existe no desenho, e as figuras existem', () => {
+    const src = require('fs').readFileSync(require('path').join(__dirname, 'encena', 'bonecos.js'), 'utf8'), palco = require('fs').readFileSync(require('path').join(__dirname, 'encena', 'palco.js'), 'utf8'), kit = require('fs').readFileSync(require('path').join(__dirname, 'encena', 'pecas3d.js'), 'utf8');
+    d.LUGARES.concat(d.PAPEIS, d.ACOES, d.HUMORES).forEach(x => assertC.ok(new RegExp('\\b' + x + ':').test(src), x));
+    d.CENARIOS.forEach(x => assertC.ok(new RegExp('\\b' + x + ':').test(palco), x)); d.PECAS.forEach(x => assertC.ok(kit.includes('CENAS.' + x + ' ='), x));
+    const lugares = src.slice(src.indexOf('const LUGARES')), pecas = [...lugares.matchAll(/tem: \[([^\]]+)\]/g)].flatMap(m => m[1].replace(/'/g, '').split(', ')); pecas.forEach(x => assertC.ok(new RegExp('\\b' + x + '\\(G\\)').test(src), x));
+    d.PISTAS.concat([[0, 'rua', 'dia', 'pessoa', 'speech-balloon'], [0, 'rua', 'dia', 'pessoa', 'eyes'], [0, 'rua', 'dia', 'pessoa', 'megaphone'], [0, 'rua', 'dia', 'pessoa', 'newspaper']]).forEach(x => {   // a reserva só pode usar o que existe
+      assertC.ok(d.LUGARES.includes(x[1]) && d.CENARIOS.includes(x[2]) && d.PAPEIS.includes(x[3]), String(x)); assertC.strictEqual(d.acharFigura(x[4]), x[4]); });
+    ['', 'oi', 'a burocracia quer controlar a sua tela'].forEach(fala => assertC.ok(d.conferirPalco(null, { fala, tela: '' }, 7).elementos.length, fala));
+    ['money-bag', 'soccer-ball', 'octopus', 'red-heart'].forEach(x => assertC.strictEqual(d.acharFigura(x), x)); assertC.strictEqual(d.acharFigura('constructor'), '');
+  });
+  t('cenas: não entram em notícia triste nem quando o editor mandou refazer; a abertura começa do 1º quadro', () => {
+    const cfg = { estilos: { ativo: true, lista: ['natural', 'bonecos', 'palco', 'pecas3d'] } };
+    for (let i = 0; i < 12; i++) assertC.strictEqual(est.escolher(cfg, { id: 'T' + i, texto: 'Incêndio deixa dois mortos' }), 'natural');
+    assertC.strictEqual(est.decidir(cfg, { id: 'P', estilo: 'bonecos', roteiro: {}, revisor_video: { refeitos: 1 } }, '/nao-existe'), 'natural');
+    for (let i = 0; i < 12; i++) assertC.strictEqual(est.escolher(cfg, { capa: true, id: 'T' + i, texto: 'dólar cai' }), 'natural', 'na capa do Jararaca o título fica no meio');
+    assertC.strictEqual(est.inicioDaSequencia('gancho', { laco: 60, inteira: true }, 0), 0);
+  });
+}
+async function testeCenasSemIA() {
+  const d = require('./encena/diretor'), assertC = require('assert'), ITENS = [{ fala: 'O salário mínimo sobe para 1.743 reais em janeiro.', tela: 'Salário *sobe*' }, { fala: 'O Flamengo venceu o Santos por 3 a 2 no estádio.', tela: 'Virada' }];
+    for (const ia of [null, async () => { throw new Error('fora do ar'); }, async () => ({ partes: [{ lugar: 'xis', pessoas: 'oi' }, null] })]) {
+      const b = await d.receitas('bonecos', ITENS, { id: 'P1', ia }), p = await d.receitas('palco', ITENS, { id: 'P1', ia }), k = await d.receitas('pecas3d', ITENS, { id: 'P1', ia });
+      assertC.deepStrictEqual(b.map(r => r.lugar), ['escritorio', 'estadio']); assertC.ok(b.every(r => r.pessoas.length + r.objetos.length));
+      assertC.ok(p.every(r => r.elementos.length && r.elementos[0].entra === 'ja_esta')); assertC.notStrictEqual(p[0].elementos[0].peca, p[1].elementos[0].peca);
+      assertC.ok(k.every(r => r.peca === 'painel' && r.linhas.every(l => l.length <= 9)));
+    }
+  console.log('✅ cenas: sem IA (ou com a IA fora do ar) a cena sai das palavras da fala, e dois assuntos dão cenas diferentes');
+}
+testeCenasSemIA().catch(e => { console.error('❌ cenas:', e.message); process.exitCode = 1; });
+
 // ------------------------------------------------------------------ estilos visuais (24/12/2026)
 {
   const est = require('./estilos'), assertE = require('assert');
@@ -455,6 +503,10 @@ t('reel hyperframes: palavras no tempo, legenda em trechos, gancho, bote e sons 
   assert.ok(sons.batidas.length >= 3);                        // gancho + telas + cartão final
   assert.ok(html.includes('&lt;sobra&gt;') && !html.includes('<sobra>'), 'gancho sem escapar');
   assert.ok(html.includes('data-composition-id="main"') && html.includes("window.__timelines['main']"));
+  // estilo que cria a cena: os textos sobem para não tapar os personagens; nos outros nada muda
+  const topos = o => (r3.montarComposicao(Object.assign({ total: 10, blocos, cortes: [], palavras: pal, fundos: [], rodape: '', tarja: '', gancho: 'Oi', fontesCss: '', logo: '', audio: '' }, o)).html.match(/\.(tw|chave|gancho) \{[^}]*?top:(-?\d+)px/g) || []).map(x => +x.match(/top:(-?\d+)px/)[1]);
+  assert.deepStrictEqual(topos({}), [0, 780, 560]);
+  assert.deepStrictEqual(topos({ cenaLivre: true }), [-290, 490, 270]);
   assert.ok(html.includes('<video id="f0"') && html.includes('assets/audio.m4a'));
   assert.ok(!/\{\{|undefined|NaN/.test(html), 'sobrou lacuna, undefined ou NaN na cena');
   // 01/12: palavra-chave a cada ~2,5 s, gancho até a voz terminar de dizê-lo, número pequeno não conta

@@ -356,4 +356,7 @@ principio_nota_min: 8           # nota de encaixe (0 a 10) que a IA dá ao princ
 # Para tirar um estilo, apague o nome da lista. Para voltar ao visual antigo em tudo: ativo: false
 estilos:
   ativo: true
-  lista: [natural, jornal, risografia, colagem, gravura, cordel, quadrinho, planta, camadas, papel3d]
+  lista: [natural, jornal, risografia, colagem, gravura, cordel, quadrinho, planta, camadas, papel3d, bonecos, palco, pecas3d]
+  cena:                          # estilos que CRIAM a cena pela fala (bonecos, palco, pecas3d); código em robo/encena/
+    foco: { x0: 60, x1: 1020, y0: 760, y1: 1270 }   # faixa da tela sem texto no Reel (nesses estilos os textos sobem): a ação fica aqui
+    cores: { fundo: "#0C0C0C", ouro: "#FEC901", lacre: "#FEC901", escuro: "#0C0C0C", sobre_lacre: "#0C0C0C", lado_a: "#D8D8D8", sobre_lado_a: "#0C0C0C", piso: "#1C1C1C", peca2: "#2A2A2A", fonte_titulo: "Archivo" }
