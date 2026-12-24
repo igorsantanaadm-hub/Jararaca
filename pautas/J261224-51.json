@@ -1,0 +1,279 @@
+{
+  "id": "J261224-51",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-24T22:56:19.852Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Nova estatal para assumir passivos do BRB",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Câmara Legislativa do DF aprova criação de estatal para assumir passivos e obrigações do BRB",
+      "link": "sem link (pauta sob encomenda)",
+      "data": 1798152947738,
+      "chave": "camara legislativa do df aprova criacao de estatal para assumir passiv",
+      "assunto": "Nova estatal para assumir passivos do BRB",
+      "veiculo": "pedido do Igor",
+      "encomenda": true
+    },
+    "tema_manual": "Estatais"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Por 17 votos a 7, a Câmara Legislativa do Distrito Federal (CLDF) aprovou, nesta quarta-feira (23), em primeiro turno, o projeto de lei que autoriza a criação de uma empresa pública para viabilizar a reestruturação financeira do Banco de Brasília (BRB).",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          6
+        ],
+        "veiculos": [
+          "Agência Brasil"
+        ]
+      },
+      {
+        "texto": "O Projeto de Lei 2.567/2026 foi encaminhado em regime de urgência pela governadora Celina Leão (PP) para executar o acordo firmado entre o GDF e a União, homologado pelo ministro Luiz Fux, do STF, na sexta-feira (18).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4,
+          10
+        ],
+        "veiculos": [
+          "UOL",
+          "Gazeta do Povo",
+          "congressoemfoco.com.br",
+          "brasil247.com",
+          "advfn.com"
+        ]
+      },
+      {
+        "texto": "A nova empresa pública assumirá obrigações relacionadas ao estoque de depósitos judiciais e administrativos, precatórios, requisições de pequeno valor (RPVs) e fianças vinculadas a contratos, além de receber ativos do Banco Master.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          5,
+          10
+        ],
+        "veiculos": [
+          "UOL",
+          "congressoemfoco.com.br",
+          "brasil247.com",
+          "melhorinvestimento.net",
+          "advfn.com"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Projeto de Lei 2.567/2026, enviado à Câmara Legislativa do Distrito Federal pela governadora Celina Leão em 21 de dezembro de 2026",
+    "consulta_oficial": "Projeto de Lei 2.567/2026 Câmara Legislativa do Distrito Federal",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar a votação em segundo turno do projeto na Câmara Legislativa do DF.",
+    "nao_da_para_afirmar": "Que o projeto já foi aprovado em definitivo e virou lei.",
+    "falta": "Texto final aprovado e publicação no Diário Oficial do DF.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da votação do projeto de criação da estatal pela Câmara Legislativa está confirmado por fontes jornalísticas, restando apenas a tramitação completa.",
+    "ajustes": [
+      "rechecado com 5 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 1 é o mais engraçado e específico sobre a criação de uma estatal para tampar buraco de banco."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "congressoemfoco.com.br",
+      "titulo": "Câmara do DF vota criação de estatal para assumir passivos do BRB",
+      "url": "https://www.congressoemfoco.com.br/noticia/132750/camara-do-df-vota-criacao-de-estatal-para-assumir-passivos-do-brb",
+      "data": "Wed, 23 Dec 2026 10:34:10 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "economia.uol.com.br",
+      "titulo": "Governadora do DF envia à Câmara projeto de urgência para socorrer o BRB",
+      "url": "https://economia.uol.com.br/noticias/redacao/2026/12/22/governadora-do-df-envia-a-camara-projeto-de-urgencia-para-socorrer-o-brb.ghtm",
+      "data": "Tue, 22 Dec 2026 22:08:18 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "brasil247.com",
+      "titulo": "Deputados do DF votam em 23 de dezembro criação de estatal para socorrer o BRB – Brasil 247",
+      "url": "https://www.brasil247.com/brasilia/deputados-do-df-votam-em-23-de-dezembro-criacao-de-estatal-para-socorrer-o-brb",
+      "data": "Mon, 21 Dec 2026 15:48:48 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "gazetadopovo.com.br",
+      "titulo": "Celina Leão pede aval de deputados para criar estatal que assumirá dívidas do BRB",
+      "url": "https://www.gazetadopovo.com.br/economia/celina-leao-pede-aval-de-deputados-para-criar-estatal-que-assumira-dividas-do-brb",
+      "data": "Wed, 23 Dec 2026 02:33:47 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "melhorinvestimento.net",
+      "titulo": "Câmara do DF vota projeto que cria estatal para administrar obrigações do BRB nesta quarta",
+      "url": "https://melhorinvestimento.net/noticias/brb-projeto-estatal-assumir-dividas-banco-master",
+      "data": "Wed, 23 Dec 2026 14:16:34 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Câmara do DF aprova em 1º turno estatal para socorrer BRB | Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/camara-do-df-aprova-em-1o-turno-estatal-para-socorrer-brb",
+      "data": "Wed, 23 Dec 2026 23:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "g1.globo.com",
+      "titulo": "BRB: governadora envia para CLDF projeto que cria empresa pública | G1",
+      "url": "https://g1.globo.com/df/distrito-federal/noticia/2026/12/22/governadora-df-projeto-empresa-publica-brb.ghtml",
+      "data": "Tue, 22 Dec 2026 10:45:44 GMT",
+      "oficial": false
+    },
+    {
+      "n": 8,
+      "dominio": "correiobraziliense.com.br",
+      "titulo": "CLDF deve aprovar empresa que assumirá passivos do BRB",
+      "url": "https://www.correiobraziliense.com.br/cidades-df/2026/12/7558487-cldf-deve-aprovar-empresa-que-assumira-passivos-do-brb.html",
+      "data": "Wed, 23 Dec 2026 05:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 9,
+      "dominio": "agendadopoder.com.br",
+      "titulo": "Câmara do DF vota criação de estatal para aliviar contas do BRB após crise com Banco Master - Agenda do Poder",
+      "url": "https://agendadopoder.com.br/camara-do-df-vota-criacao-de-estatal-para-aliviar-contas-do-brb-apos-crise-com-banco-master",
+      "data": "Wed, 23 Dec 2026 09:23:09 GMT",
+      "oficial": false
+    },
+    {
+      "n": 10,
+      "dominio": "br.advfn.com",
+      "titulo": "Câmara do DF vota projeto que autoriza reestruturação do Banco de Brasília (BRB) e transferência de ativos do Banco Master | ADVFN News",
+      "url": "https://br.advfn.com/jornal/2026/12/camara-do-df-vota-projeto-que-autoriza-reestruturacao-do-banco-de-brasilia-brb-e-transferencia-de-ativos-do-banco-master",
+      "data": "Wed, 23 Dec 2026 10:42:19 GMT",
+      "oficial": false
+    },
+    {
+      "n": 11,
+      "dominio": "correiobraziliense.com.br",
+      "titulo": "Projeto para socorrer BRB deve ser aprovado na CLDF",
+      "url": "https://www.correiobraziliense.com.br/cidades-df/2026/12/7558632-projeto-para-socorrer-brb-deve-ser-aprovado-na-cldf.html",
+      "data": "Wed, 23 Dec 2026 05:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 12,
+      "dominio": "br.advfn.com",
+      "titulo": "Bom dia ADVFN – As atenções voltadas para inflação PCE e PIB dos EUA, inflação no Brasil e notícias do Banco de Brasília | ADVFN News",
+      "url": "https://br.advfn.com/jornal/2026/12/bom-dia-advfn-as-atencoes-voltadas-para-inflacao-pce-e-pib-dos-eua-inflacao-no-brasil-e-noticias-do-banco-de-brasilia",
+      "data": "Wed, 23 Dec 2026 10:34:16 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Criação de estatal no DF para passivos do BRB",
+    "cartao_aconteceu": "A CLDF aprovou em primeiro turno o Projeto de Lei 2.567/2026, enviado em regime de urgência pela governadora Celina Leão, para criar uma empresa pública que assumirá passivos e obrigações do BRB.",
+    "cartao_debate": "O que acontece quando um banco cheio de problemas precisa de uma nova estatal para se salvar?",
+    "cartao_lado": "Criar empresa pública para assumir buraco financeiro é só mudar o prejuízo de prateleira enquanto a conta continua no mesmo lugar.",
+    "linha": "minarquista",
+    "linha_motivo": "O caso mostra o Estado inventando estrutura burocrática para blindar banco e transferir o peso financeiro.",
+    "principio": "Monopólio é privilégio concedido pelo governo",
+    "divergencia": "Liberais divergem sobre a forma ideal de liquidar ativos problemáticos sem gerar salvamentos estatais.",
+    "contra": "Dizem que a manobra salva o sistema financeiro local de um colapso imediato.",
+    "rebatida": "Socializar o prejuízo alheio apenas cria um fundo sem fundo bancado por quem produz.",
+    "evitar": "Propor auditoria externa ou gestão mais eficiente da nova estatal.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O banco tropeçou e inventaram uma empresa nova",
+    "ganchos_alternativos": [
+      "Mais uma estatal para salvar o banco",
+      "Passivo de banco agora ganha casa nova"
+    ],
+    "legenda": "O banco tropeçou e inventaram uma empresa nova.\n\nSegundo a Agência Brasil, a Câmara Legislativa do Distrito Federal aprovou em primeiro turno o Projeto de Lei 2.567/2026 para criar uma empresa pública voltada a assumir passivos e obrigações do Banco de Brasília. A urgência foi pedida pela governadora Celina Leão após acordo homologado pelo ministro Luiz Fux, do STF. A nova estrutura vai absorver depósitos judiciais, precatórios e até receber ativos do Banco Master.",
+    "cta": "Manda pra quem paga impostos no DF",
+    "story": "Você acha que essa nova estatal resolve o problema ou só empurra a conta pra frente?",
+    "enquete": [
+      "resolve",
+      "empurra a conta"
+    ],
+    "citacao_tipo": "parafrase",
+    "citacao": "Na linha de Mises, o intervencionismo cria novos problemas que exigem mais intervenção para tentar mascarar o estrago.",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post ácido e bem encaixado nos fatos sobre a criação da estatal do BRB.",
+    "capa": "documento",
+    "slides": [
+      {
+        "tipo": "fato",
+        "titulo": "Mais uma estatal na praça",
+        "texto": "A Câmara Legislativa do Distrito Federal aprovou em primeiro turno o projeto para criar uma empresa pública.",
+        "visual": "Ilustração de fachada de órgão público com selo de urgente."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Salvando o BRB",
+        "texto": "O Projeto de Lei 2.567/2026 foi enviado em regime de urgência pela governadora Celina Leão para reestruturar o Banco de Brasília.",
+        "visual": "Gráfico simples mostrando a transferência de obrigações."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Acordo no Supremo",
+        "texto": "A manobra atende a um acordo firmado entre o GDF e a União, homologado pelo ministro Luiz Fux, do STF.",
+        "visual": "Ícone de documento com carimbo judicial."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "O que vai pra conta",
+        "texto": "A nova empresa vai assumir estoque de depósitos judiciais, precatórios, requisições de pequeno valor e ativos do Banco Master.",
+        "visual": "Lista de passivos acumulados em pilhas."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Mudou de prateleira",
+        "texto": "Quando o buraco financeiro aperta, a solução criativa do poder público é sempre inventar mais um CNPJ para guardar o prejuízo.",
+        "visual": "Selo do Jararaca com fundo amarelo e preto."
+      },
+      {
+        "titulo": "Manda pra quem paga impostos no DF",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "aviso_angulo": "",
+    "capa_doc_orgao": "Câmara Legislativa do Distrito Federal",
+    "capa_doc_titulo": "Projeto de Lei 2.567/2026",
+    "capa_doc_trecho": "Autoriza a criação de empresa pública para viabilizar a reestruturação financeira do BRB.",
+    "citacaoExibida": "Na linha de Mises, o intervencionismo cria novos problemas que exigem mais intervenção para tentar mascarar o estrago."
+  },
+  "telegram": {
+    "message_ids": []
+  },
+  "historico": [
+    {
+      "ts": "2026-12-24T22:56:19.852Z",
+      "acao": "criado"
+    }
+  ],
+  "encomenda": {
+    "pedido": "carrossel: Câmara Legislativa do DF aprova criação de estatal para assumir passivos e obrigações do BRB",
+    "origem": "github",
+    "pedida_em": "2026-12-24T22:56:19.852Z"
+  },
+  "mensagem_pendente": "🐍 JARARACA · 24/12 · PAUTA (encomenda) · nota 9/10\nID: J261224-51\n🗂️ Carrossel — Permite explicar passo a passo a engenharia financeira e o impacto no bolso do pagador de impostos. (2ª opção: reel_narrado)\nNova estatal para assumir passivos do BRB\n📰 Câmara Legislativa do DF aprova criação de estatal para assumir passivos e obrigações do BRB — pedido do Igor\n\n🔎 CHECAGEM (Tavily + Gemini, regras no código)\n🟡 Por 17 votos a 7, a Câmara Legislativa do Distrito Federal (CLDF) aprovou, nesta quarta-feira (23), em primeiro turno, o projeto de lei que autoriza a criação de uma empresa pública para viabilizar a reestruturação financeira do Banco de Brasília (BRB). — FONTE ÚNICA (Agência Brasil) [6]\n✅ O Projeto de Lei 2.567/2026 foi encaminhado em regime de urgência pela governadora Celina Leão (PP) para executar o acordo firmado entre o GDF e a União, homologado pelo ministro Luiz Fux, do STF, na sexta-feira (18). — CONFIRMADO (UOL, Gazeta do Povo, congressoemfoco.com.br, brasil247.com, advfn.com) [1][2][3][4][10]\n✅ A nova empresa pública assumirá obrigações relacionadas ao estoque de depósitos judiciais e administrativos, precatórios, requisições de pequeno valor (RPVs) e fianças vinculadas a contratos, além de receber ativos do Banco Master. — CONFIRMADO (UOL, congressoemfoco.com.br, brasil247.com, melhorinvestimento.net, advfn.com) [1][2][3][5][10]\n🏛️ Ato: Projeto de Lei 2.567/2026, enviado à Câmara Legislativa do Distrito Federal pela governadora Celina Leão em 21 de dezembro de 2026\n📍 Status atual: AINDA NÃO VALE — REVISAR NA VÉSPERA: Verificar a votação em segundo turno do projeto na Câmara Legislativa do DF.\n🚫 Não dá para afirmar: Que o projeto já foi aprovado em definitivo e virou lei.\n⚠️ Falta: Texto final aprovado e publicação no Diário Oficial do DF.\n🛡️ Ajustes do código: rechecado com 5 matéria(s) a mais (busca por fato)\n\n🧭 Linha: minarquista — O caso mostra o Estado inventando estrutura burocrática para blindar banco e transferir o peso financeiro.\n📚 Princípio: Monopólio é privilégio concedido pelo governo\n   Onde liberais divergem: Liberais divergem sobre a forma ideal de liquidar ativos problemáticos sem gerar salvamentos estatais.\n   Contra: Dizem que a manobra salva o sistema financeiro local de um colapso imediato. → Socializar o prejuízo alheio apenas cria um fundo sem fundo bancado por quem produz.\n   Evitar: Propor auditoria externa ou gestão mais eficiente da nova estatal.\n\n🪝 Gancho: O banco tropeçou e inventaram uma empresa nova\n   Alternativas: Mais uma estatal para salvar o banco / Passivo de banco agora ganha casa nova\n\n🗂️ SLIDES (4:5 · 1080×1350) · 📄 capa de documento: Câmara Legislativa do Distrito Federal · Projeto de Lei 2.567/2026 — \"Autoriza a criação de empresa pública para viabilizar a reestruturação financeira do BRB.\"\n1) MAIS UMA ESTATAL NA PRAÇA — A Câmara Legislativa do Distrito Federal aprovou em primeiro turno o projeto para criar uma empresa pública.\n   🎨 Ilustração de fachada de órgão público com selo de urgente.\n2) SALVANDO O BRB — O Projeto de Lei 2.567/2026 foi enviado em regime de urgência pela governadora Celina Leão para reestruturar o Banco de Brasília.\n   🎨 Gráfico simples mostrando a transferência de obrigações.\n3) ACORDO NO SUPREMO — A manobra atende a um acordo firmado entre o GDF e a União, homologado pelo ministro Luiz Fux, do STF.\n   🎨 Ícone de documento com carimbo judicial.\n4) O QUE VAI PRA CONTA — A nova empresa vai assumir estoque de depósitos judiciais, precatórios, requisições de pequeno valor e ativos do Banco Master.\n   🎨 Lista de passivos acumulados em pilhas.\n5) MUDOU DE PRATELEIRA — Quando o buraco financeiro aperta, a solução criativa do poder público é sempre inventar mais um CNPJ para guardar o prejuízo.\n   🎨 Selo do Jararaca com fundo amarelo e preto.\n6) MANDA PRA QUEM PAGA IMPOSTOS NO DF — @jararacacorp\n   🎨 Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.\n\n✍️ LEGENDA (com citação e CTA):\nO banco tropeçou e inventaram uma empresa nova.\n\nSegundo a Agência Brasil, a Câmara Legislativa do Distrito Federal aprovou em primeiro turno o Projeto de Lei 2.567/2026 para criar uma empresa pública voltada a assumir passivos e obrigações do Banco de Brasília. A urgência foi pedida pela governadora Celina Leão após acordo homologado pelo ministro Luiz Fux, do STF. A nova estrutura vai absorver depósitos judiciais, precatórios e até receber ativos do Banco Master.\n\nNa linha de Mises, o intervencionismo cria novos problemas que exigem mais intervenção para tentar mascarar o estrago.\n\nManda pra quem paga impostos no DF\n\n📱 STORY: Você acha que essa nova estatal resolve o problema ou só empurra a conta pra frente? — Enquete: resolve / empurra a conta\n🏷️ Rodapé da arte: Fonte: Agência Brasil, 24/12/2026\n\n🧐 REVISOR:\n🪝 gancho trocado pela opção mais forte — O gancho 1 é o mais engraçado e específico sobre a criação de uma estatal para tampar buraco de banco.\n🛡️ TRAVAS: ⚠️ há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")\n\n🧾 PARECER\n✅ formato: 🗂️ Carrossel\n⚠️ fatos e números checados com fonte\n✅ sem comparação enganosa\n⚠️ status atual da medida — AINDA NÃO VALE; revisar na véspera\n👤 tema e princípio certos para o caso (Estatais)\n✅ linha do dia: minarquista\n✅ sem termo de risco, imputação, intenção ou vida privada\n✅ citação conferida com o Manual\n✅ CTA único\n➖ módulo incoerência: não se aplica\n👤 visual dentro da identidade (a arte ainda não foi gerada)\n\n⚖️ VEREDITO DA IA: APROVÁVEL — Post ácido e bem encaixado nos fatos sobre a criação da estatal do BRB. (revise os alertas)\nNada foi publicado: material para a sua aprovação.\n\n🔗 MATÉRIAS\n[0] Notícia original — sem link (pauta sob encomenda)\n[1] congressoemfoco.com.br — https://www.congressoemfoco.com.br/noticia/132750/camara-do-df-vota-criacao-de-estatal-para-assumir-passivos-do-brb\n[2] economia.uol.com.br — https://economia.uol.com.br/noticias/redacao/2026/12/22/governadora-do-df-envia-a-camara-projeto-de-urgencia-para-socorrer-o-brb.ghtm\n[3] brasil247.com — https://www.brasil247.com/brasilia/deputados-do-df-votam-em-23-de-dezembro-criacao-de-estatal-para-socorrer-o-brb\n[4] gazetadopovo.com.br — https://www.gazetadopovo.com.br/economia/celina-leao-pede-aval-de-deputados-para-criar-estatal-que-assumira-dividas-do-brb\n[5] melhorinvestimento.net — https://melhorinvestimento.net/noticias/brb-projeto-estatal-assumir-dividas-banco-master\n[6] agenciabrasil.ebc.com.br — https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/camara-do-df-aprova-em-1o-turno-estatal-para-socorrer-brb\n[7] g1.globo.com — https://g1.globo.com/df/distrito-federal/noticia/2026/12/22/governadora-df-projeto-empresa-publica-brb.ghtml\n[8] correiobraziliense.com.br — https://www.correiobraziliense.com.br/cidades-df/2026/12/7558487-cldf-deve-aprovar-empresa-que-assumira-passivos-do-brb.html\n[9] agendadopoder.com.br — https://agendadopoder.com.br/camara-do-df-vota-criacao-de-estatal-para-aliviar-contas-do-brb-apos-crise-com-banco-master\n[10] br.advfn.com — https://br.advfn.com/jornal/2026/12/camara-do-df-vota-projeto-que-autoriza-reestruturacao-do-banco-de-brasilia-brb-e-transferencia-de-ativos-do-banco-master\n[11] correiobraziliense.com.br — https://www.correiobraziliense.com.br/cidades-df/2026/12/7558632-projeto-para-socorrer-brb-deve-ser-aprovado-na-cldf.html\n[12] br.advfn.com — https://br.advfn.com/jornal/2026/12/bom-dia-advfn-as-atencoes-voltadas-para-inflacao-pce-e-pib-dos-eua-inflacao-no-brasil-e-noticias-do-banco-de-brasilia",
+  "cartao_pendente": "📝 PAUTA SOB ENCOMENDA — você pediu: \"carrossel: Câmara Legislativa do DF aprova criação de estatal para assumir passivos e obrigações do BRB\"\n\n🐍 PAUTA J261224-51 · 🗂️ Carrossel · nota 9/10\n\n📌 TEMA: Criação de estatal no DF para passivos do BRB\n📰 O QUE ACONTECEU: A CLDF aprovou em primeiro turno o Projeto de Lei 2.567/2026, enviado em regime de urgência pela governadora Celina Leão, para criar uma empresa pública que assumirá passivos e obrigações do BRB.\n💬 O QUE VAMOS DEBATER: O que acontece quando um banco cheio de problemas precisa de uma nova estatal para se salvar?\n🎯 NOSSO LADO: Criar empresa pública para assumir buraco financeiro é só mudar o prejuízo de prateleira enquanto a conta continua no mesmo lugar.\n🪝 GANCHO: \"O banco tropeçou e inventaram uma empresa nova\"\n\n⚠️ Ainda não vale. Antes de publicar: verificar a votação em segundo turno do projeto na Câmara Legislativa do DF.\n⚠️ há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")\n✅ Checado · IA: aprovável"
+}
