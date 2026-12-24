@@ -328,10 +328,15 @@
     {
       "ts": "2026-12-24T22:10:20.203Z",
       "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-12-24T22:11:39.681Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
     }
   ],
   "especial": "mito",
   "tema_especial": "O Estado brasileiro reduz a desigualdade social de forma efetiva gracas aos gastos publicos massivos.",
   "fontes_pautas": [],
-  "reserva": true
+  "reserva": true,
+  "render_pedido": "2026-12-24T22:11:39.681Z"
 }
