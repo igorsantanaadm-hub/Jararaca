@@ -286,11 +286,21 @@
     {
       "ts": "2026-12-24T23:08:14.520Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-24T23:09:04.230Z",
+      "acao": "prévia pedida"
+    },
+    {
+      "ts": "2026-12-24T23:09:05.347Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
     }
   ],
   "especial": "bote",
   "fontes_pautas": [
     "J261220-3",
     "J261220-1"
-  ]
+  ],
+  "previa_pedida": "2026-12-24T23:09:04.230Z",
+  "render_pedido": "2026-12-24T23:09:05.347Z"
 }
