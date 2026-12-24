@@ -548,4 +548,5 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ## 2026-12-24 — Limpeza de pautas pendentes (pedido do Igor)
 - Descartadas 7 pendentes: J261211-2, J261214-1, J261216-52, J261216-54, J261217-1, J261218-2 e J261220-4. Só mudou o status; nenhuma tinha arte nem horário.
-- J261223-1 (reserva) segue pendente: o roteiro chama de MITO o que o FATO confirma (Ipea, Gini −15,9%). Aguarda decisão do Igor.
+- J261223-1 (reserva) segue pendente: o roteiro chama de MITO o que o FATO confirma (Ipea, Gini −15,9%). O Igor pediu a correção: roteiro reescrito (v2, só com os fatos já checados), travas ok, aprovada.
+- Editor-chefe: tarefa agendada no Claude, todo dia às 14h36, lê as pautas e só recomenda (não aprova, não descarta, não publica).

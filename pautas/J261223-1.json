@@ -1,11 +1,11 @@
 {
   "id": "J261223-1",
-  "status": "pendente",
-  "versao": 1,
+  "status": "aprovado_com_alertas",
+  "versao": 2,
   "criado": "2026-12-23T23:09:38.853Z",
   "formato": "reel_narrado",
   "pauta": {
-    "titulo_curto": "Mito × Fato: O Estado brasileiro reduz a desigualdade social de forma efetiva gracas aos gastos publicos massivos.",
+    "titulo_curto": "Mito × Fato: O gasto social sai de graça para o pobre.",
     "nota": 10,
     "noticia": {
       "titulo": "O Estado brasileiro reduz a desigualdade social de forma efetiva gracas aos gastos publicos massivos.",
@@ -213,12 +213,12 @@
     "roteiro": [
       {
         "tempo": "00-05",
-        "fala": "O Estado reduz a desigualdade com gastos massivos.",
-        "tela": "MITO: Gasto social reduz desigualdade",
-        "visual": "Gráfico subindo com animação",
+        "fala": "Mito: o gasto social sai de graça para o pobre.",
+        "tela": "MITO: Gasto social sai de graça",
+        "visual": "Contribuinte olhando a conta",
         "destaques": [
-          "ESTADO REDUZ",
-          "GASTOS MASSIVOS"
+          "MITO",
+          "SAI DE GRAÇA"
         ],
         "busca": "tax forms calculator",
         "cena3d": {
@@ -229,17 +229,13 @@
               "acao": "pensar",
               "lado": "esq"
             }
-          ],
-          "objeto": {
-            "tipo": "numero",
-            "texto": "15,9%"
-          }
+          ]
         }
       },
       {
         "tempo": "05-12",
-        "fala": "Segundo o Ipea, os gastos sociais reduzem o índice Gini em quinze vírgula nove por cento.",
-        "tela": "FATO: Gini cai 15,9%",
+        "fala": "Segundo o Ipea, o gasto social reduz a desigualdade: o índice Gini cai quinze vírgula nove por cento.",
+        "tela": "FATO: Gini cai 15,9% (Ipea)",
         "visual": "Documento oficial na tela",
         "destaques": [
           "SEGUNDO O IPEA",
@@ -263,12 +259,12 @@
       },
       {
         "tempo": "12-18",
-        "fala": "Mas o imposto sobre o consumo penaliza a menor renda antes de tudo.",
-        "tela": "Imposto penaliza menor renda",
+        "fala": "Mas o imposto sobre o consumo pesa mais em quem ganha menos.",
+        "tela": "Imposto pesa mais no pobre",
         "visual": "Carrinho de compras esvaziando",
         "destaques": [
           "IMPOSTO SOBRE O CONSUMO",
-          "MENOR RENDA"
+          "QUEM GANHA MENOS"
         ],
         "busca": "crowded bus commute",
         "cena3d": {
@@ -284,11 +280,11 @@
       },
       {
         "tempo": "18-25",
-        "fala": "O governo cobra na góndola para devolver na fila.",
-        "tela": "Cobra na góndola, devolve na fila",
+        "fala": "O governo cobra na gôndola para devolver na fila.",
+        "tela": "Cobra na gôndola, devolve na fila",
         "visual": "Dinheiro indo e vindo",
         "destaques": [
-          "COBRA NA GONDOLA",
+          "COBRA NA GÔNDOLA",
           "DEVOLVE NA FILA"
         ],
         "busca": "shopping cart checkout",
@@ -305,7 +301,7 @@
       }
     ],
     "estilo_visual": "3d",
-    "manchete": "O mito do gasto social",
+    "manchete": "O mito do gasto social de graça",
     "nota_visual": "Fundo preto com tarja amarela e dados do Ipea em destaque.",
     "aviso_angulo": "",
     "flagrante_factual": "",
@@ -324,6 +320,14 @@
     {
       "ts": "2026-12-23T23:09:38.853Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-24T22:10:20.201Z",
+      "acao": "roteiro corrigido (mito e fato se contradiziam; gôndola), v2, pedido do dono"
+    },
+    {
+      "ts": "2026-12-24T22:10:20.203Z",
+      "acao": "aprovado_com_alertas"
     }
   ],
   "especial": "mito",
