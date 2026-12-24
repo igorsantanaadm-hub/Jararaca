@@ -1,6 +1,6 @@
 {
   "id": "J261216-54",
-  "status": "pendente",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-12-16T23:34:30.286Z",
   "formato": "reel_narrado",
@@ -276,6 +276,10 @@
     {
       "ts": "2026-12-16T23:34:34.082Z",
       "acao": "enviada ao Telegram (pauta sob encomenda)"
+    },
+    {
+      "ts": "2026-12-24T22:03:19.776Z",
+      "acao": "descartado (limpeza em lote pedida pelo dono em 24/12)"
     }
   ],
   "encomenda": {

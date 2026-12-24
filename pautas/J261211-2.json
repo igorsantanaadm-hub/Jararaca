@@ -1,6 +1,6 @@
 {
   "id": "J261211-2",
-  "status": "pendente",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-12-11T17:21:26.824Z",
   "formato": "reel_narrado",
@@ -247,6 +247,10 @@
     {
       "ts": "2026-12-11T17:21:26.824Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-24T22:03:19.767Z",
+      "acao": "descartado (limpeza em lote pedida pelo dono em 24/12)"
     }
   ]
 }

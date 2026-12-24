@@ -545,3 +545,7 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - `robo/reserva.js`: se às 20h30 nada saiu nem está agendado, publica a reserva mais antiga, que já tem o ✅ do Igor. Sem ✅, não sai nunca.
 - Às quartas (dia sem especial) chega 1 para aprovar, se há menos de 3: "Na conta de quem?" ou, se barrar, "Mito × Fato". Validade de 45 dias.
 - Aprovar uma reserva guarda sem marcar horário. Para fazer à mão: Actions → especiais → tipo "reserva". Desligar: `reserva.ativo: false`.
+
+## 2026-12-24 — Limpeza de pautas pendentes (pedido do Igor)
+- Descartadas 7 pendentes: J261211-2, J261214-1, J261216-52, J261216-54, J261217-1, J261218-2 e J261220-4. Só mudou o status; nenhuma tinha arte nem horário.
+- J261223-1 (reserva) segue pendente: o roteiro chama de MITO o que o FATO confirma (Ipea, Gini −15,9%). Aguarda decisão do Igor.

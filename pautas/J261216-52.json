@@ -1,6 +1,6 @@
 {
   "id": "J261216-52",
-  "status": "pendente",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-12-16T23:26:02.763Z",
   "formato": "carrossel",
@@ -239,6 +239,10 @@
     {
       "ts": "2026-12-16T23:26:06.405Z",
       "acao": "enviada ao Telegram (pauta sob encomenda)"
+    },
+    {
+      "ts": "2026-12-24T22:03:19.776Z",
+      "acao": "descartado (limpeza em lote pedida pelo dono em 24/12)"
     }
   ],
   "encomenda": {
