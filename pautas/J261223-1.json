@@ -1,6 +1,6 @@
 {
   "id": "J261223-1",
-  "status": "aprovado_com_alertas",
+  "status": "publicado",
   "versao": 3,
   "criado": "2026-12-23T23:09:38.853Z",
   "formato": "reel_narrado",
@@ -348,12 +348,19 @@
     {
       "ts": "2026-12-24T22:22:33.828Z",
       "acao": "vídeo gerado (22 s, 4 telas, 2.4 MB)"
+    },
+    {
+      "ts": "2026-12-24T23:30:43.377Z",
+      "acao": "reserva usada no horário de 2026-12-24T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-24T23:32:45.398Z",
+      "acao": "publicado no Instagram (18118641824152981)"
     }
   ],
   "especial": "mito",
   "tema_especial": "O Estado brasileiro reduz a desigualdade social de forma efetiva gracas aos gastos publicos massivos.",
   "fontes_pautas": [],
-  "reserva": true,
   "arte": {
     "variante": "reel",
     "avisos_fabrica": [],
@@ -373,5 +380,37 @@
     },
     "gerada": "2026-12-24T22:22:33.828Z",
     "foto": null
+  },
+  "usada_no_lugar": "2026-12-24T22:00:00.000Z",
+  "publicacao": {
+    "id": "18118641824152981",
+    "permalink": "https://www.instagram.com/reel/DhWY3MnhQLE/",
+    "quando": "2026-12-24T23:32:19+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261223-1/reel.mp4"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "1127027307022751",
+      "permalink": "https://www.facebook.com/reel/1127027307022751/",
+      "pagina": "Jararaca Corporation"
+    },
+    "buffer": [
+      {
+        "servico": "twitter",
+        "nome": "jararacacorp",
+        "id": "6b2dab8b17c09749fe2a4dad"
+      },
+      {
+        "servico": "youtube",
+        "nome": "Jararaca Corporation",
+        "id": "6b2dab90855b53063119205c"
+      },
+      {
+        "servico": "tiktok",
+        "nome": "jararacacorp",
+        "id": "6b2dab93855b5306311920b2"
+      }
+    ]
   }
 }
