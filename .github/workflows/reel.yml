@@ -18,9 +18,9 @@ on:
         required: false
         default: ''
       estilo:
-        description: 'Estilo (simples: uma tela por bloco · dinamico: cortes, fundo em vídeo, legenda, trilha · 3d: bonecos de blocos)'
+        description: 'Estilo (simples: uma tela por bloco · dinamico: cortes, fundo em vídeo, legenda, trilha · 3d: bonecos de blocos · animado: Quanto custa?, ~20 min)'
         type: choice
-        options: [dinamico, simples, 3d]
+        options: [dinamico, simples, 3d, animado]
         default: dinamico
 
 permissions:
@@ -29,7 +29,7 @@ permissions:
 jobs:
   reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:

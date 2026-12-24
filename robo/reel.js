@@ -94,6 +94,16 @@ async function gerarReel(pauta, raiz, opcoes) {
   if (pauta.formato === 'youtube_longo') return require('./reel2').gerarReelDinamico(pauta, raiz, Object.assign({}, o, { horizontal: true }));
   if (o.estilo === 'dinamico') return require('./reel2').gerarReelDinamico(pauta, raiz, o);
   // estilo "hyperframes" (v11.0): animação contínua em HTML+GSAP renderizada pelo HyperFrames — robo/reel3.js
+  // estilo "animado" (24/12/2026): "Quanto custa?" com bonecos 2D em cenário 3D (robo/animado.js). Mesma regra do 3D: se falhar,
+  // sai o Reel de sempre, então o vídeo do dia não se perde.
+  if (o.estilo === 'animado' || (o.estilo === 'hyperframes' && require('./animado').usarAnimado(pauta, cfg))) {
+    try { return await require('./animado').gerarAnimado(pauta, raiz, o); }
+    catch (e) {
+      log('reel animado falhou (' + String(e.message).slice(0, 200) + ') — montando o Reel de sempre');
+      const r = await gerarReel(pauta, raiz, { cfg: Object.assign({}, cfg, { reel_animado: 'nunca' }), estilo: 'hyperframes' });
+      return Object.assign(r, { revisao: ['a animação falhou, saiu o Reel de sempre'].concat(r.revisao || []) });
+    }
+  }
   // estilo "3d" (v14.0): bonecos de blocos (robo/reel3d.js). Entra quando o botão pede 3d ou quando a pauta
   // pede e o config deixa (reel_3d). Se o 3D falhar, sai o Reel HyperFrames de sempre: o vídeo não se perde.
   if (o.estilo === '3d' || (o.estilo === 'hyperframes' && pauta.reel_fundo !== 'video' && require('./reel3d').usar3d(pauta, cfg))) {
@@ -161,7 +171,7 @@ if (require.main === module) {
     if (!j.ok) log('Telegram ' + metodo + ' falhou:', j.description || r.status);
   };
   (async () => {
-    if (!id) throw new Error('uso: node robo/reel.js <idDaPauta> [gemini|kokoro] [voz] [dinamico|simples|3d]');
+    if (!id) throw new Error('uso: node robo/reel.js <idDaPauta> [gemini|kokoro] [voz] [dinamico|simples|3d|animado]');
     if (!/^J\d{6}-\d+$/.test(id)) throw new Error('id de pauta inválido: ' + id.slice(0, 40) + ' (o formato é J261115-1)');
     const pauta = JSON.parse(fs.readFileSync(path.join(RAIZ, 'pautas', id + '.json'), 'utf8'));
     const r = await gerarReel(pauta, RAIZ, opcoes);

@@ -22,3 +22,6 @@ experimentos/hyperframes/amostra/.hyperframes/
 
 # galeria das caricaturas: imagens geradas na hora
 experimentos/galeria-caricaturas/saida/
+
+# motor da animação "Quanto custa?": baixado por animacao/instalar.sh
+.motor-animado/

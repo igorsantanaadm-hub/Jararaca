@@ -550,3 +550,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Descartadas 7 pendentes: J261211-2, J261214-1, J261216-52, J261216-54, J261217-1, J261218-2 e J261220-4. Só mudou o status; nenhuma tinha arte nem horário. Depois, também as 3 aprovadas sem horário: J261213-1, J261218-51 e J261220-2.
 - J261223-1 (reserva) segue pendente: o roteiro chama de MITO o que o FATO confirma (Ipea, Gini −15,9%). O Igor pediu a correção: roteiro reescrito (v2, só com os fatos já checados), travas ok, aprovada.
 - Editor-chefe: tarefa agendada no Claude, todo dia às 15h12 (a rodada das 14h07 já terminou às 14h27), lê as pautas e só recomenda (não aprova, não descarta, não publica).
+
+## 2026-12-24 — Reel animado no "Quanto custa?" (pedido do Igor)
+- Novo visual (`robo/animado.js`, `animacao/`): bonecos 2D em cenário 3D. Entra no especial "Quanto custa?" e em Reel do dia que abre com essa pergunta. Os outros formatos não mudam; desliga com `reel_animado: nunca`.
+- A voz dita o tempo das cenas e a tela usa só o texto aprovado. Se a animação falhar ou passar de 35 min, sai o Reel HyperFrames.
+- Desenha em 720x1280 e amplia: em tamanho cheio não caberia nos 60 min do render remoto. O aviso no Telegram diz 20 a 40 min para esse formato.
+- Não testado: a voz do Gemini e a montagem dentro do jararaca-midia (só valem depois do merge). Falta avaliar os outros canais.

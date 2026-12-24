@@ -150,6 +150,7 @@ fontes:
 render_remoto: true
 reel_estilo: hyperframes   # hyperframes (v11.0, animação contínua — aprovado em 30/11) · dinamico (reel2) · simples (uma tela por bloco)
 reel_fundo: auto             # v13.3: auto = animação de números/gráfico quando a tela tem número (sem vídeo do Pixabay); senão vídeo · grafico (sempre) · video (como antes)
+reel_animado: auto          # 24/12/2026: auto = o especial "Quanto custa?" e o Reel do dia que abre com essa pergunta saem animados (bonecos em cenário 3D, ~20 min para montar). Os outros formatos continuam iguais. nunca = desliga
 reel_3d: auto               # v14.0: auto = Reel 3D (bonecos de blocos) quando a pauta pede e as cenas vieram · nunca · sempre (todo Reel narrado)
 reel_caricaturas: true      # v14.1: pessoa real no Reel 3D = boneco com o nome (e com a caricatura, se a aparência estiver aprovada abaixo). false = só bonecos genéricos
 caricaturas_pausadas: false # true = sem caricatura (só nome) também fora do período eleitoral; de 16/08 a 31/10 dos anos pares o robô já pausa sozinho

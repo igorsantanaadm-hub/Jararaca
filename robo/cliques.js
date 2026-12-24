@@ -922,9 +922,10 @@ async function pedirRender(pauta) {
   pauta.render_pedido = new Date().toISOString();
   pauta.historico.push({ ts: pauta.render_pedido, acao: 'vídeo pedido ao render remoto (' + repo + ')' });
   salvarPauta(pauta);
+  const demora = require('./animado').usarAnimado(pauta, config()) ? '20 a 40 min (é o Quanto custa? animado)' : '5 a 15 min';
   await tg('sendMessage', { chat_id: String(segredo('TELEGRAM_CHAT_ID')),
-    text: ehPrevia(pauta) ? '👁 ' + pauta.id + ': montando a PRÉVIA do vídeo (voz + telas). Chega aqui em 5 a 15 min. Não aprova nem agenda nada.'
-      : '🎬 ' + pauta.id + ': montando o vídeo (voz + telas). Chega aqui em 5 a 15 min, com os botões de publicar.' });
+    text: ehPrevia(pauta) ? '👁 ' + pauta.id + ': montando a PRÉVIA do vídeo (voz + telas). Chega aqui em ' + demora + '. Não aprova nem agenda nada.'
+      : '🎬 ' + pauta.id + ': montando o vídeo (voz + telas). Chega aqui em ' + demora + ', com os botões de publicar.' });
   log(pauta.id + ': vídeo pedido ao render remoto');
 }
 
