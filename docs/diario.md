@@ -567,3 +567,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Encomenda pela branch (J261224-51, estatal para o BRB): a fórmula sumiu, mas o texto virou nota de jornal ("A manobra atende a um acordo firmado…"). Prompt sozinho não bastou no `gemini-3.5-flash-lite`.
 - Novo `rascunhar`: a IA primeiro conta o caso em texto corrido, com trechos dos posts manuais como amostra de voz; depois `escrever` encaixa no formato. Uma chamada a mais por pauta; se falhar, segue como antes. Não vale para os especiais.
 - `npm test` passa. Falta repetir a encomenda; se continuar morno, o próximo passo é um `modelo_texto` mais forte.
+
+## 2026-12-25 — v16.2: resultado do teste em duas etapas (J261224-52)
+- Mesmo assunto da J261224-51 (estatal para o BRB). Melhorou: "Criaram uma estatal só para guardar os pepinos", "o projeto que enfia uma empresa pública nova no mapa". Uma rodada anterior foi barrada na checagem e não gerou pauta.
+- Ainda falta: ironia genérica ("A genialidade da nova estatal"), slides explicativos e linha do tempo com "Passo 1, 2, 3".
+- O revisor deixou passar "para esconder a conta" (atribui intenção): corrigir antes de aprovar essa pauta.
