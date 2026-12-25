@@ -1,6 +1,6 @@
 {
   "id": "J261224-53",
-  "status": "pendente",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-12-25T01:42:50.607Z",
   "formato": "carrossel",
@@ -269,6 +269,10 @@
     {
       "ts": "2026-12-25T01:42:55.604Z",
       "acao": "enviada ao Telegram (pauta sob encomenda)"
+    },
+    {
+      "ts": "2026-12-25T01:46:18.351Z",
+      "acao": "descartado"
     }
   ],
   "encomenda": {
