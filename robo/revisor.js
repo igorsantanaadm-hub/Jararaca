@@ -189,4 +189,4 @@ async function legivel(video, segundos, pasta) {
     { type: 'OBJECT', properties: { legivel: { type: 'BOOLEAN' }, problemas: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['legivel', 'problemas'] });
 }
 
-module.exports = { revisarTextos, revisarFundos, medirTextos, encolher, legivel, textosDaTela, aplicarCorrecoes, letraQueCabe };
+module.exports = { perguntar, revisarTextos, revisarFundos, medirTextos, encolher, legivel, textosDaTela, aplicarCorrecoes, letraQueCabe };

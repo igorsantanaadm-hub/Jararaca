@@ -35,7 +35,7 @@ function preencher(nome, dados) {
 
 // camadas do fundo com foto: a imagem embaixo, véu escuro + vinheta por cima (texto continua legível)
 const blocoFoto = foto => foto && foto.dataUri
-  ? '<div class="foto" style="background-image:url(\'' + foto.dataUri + '\')"></div><div class="veu"></div>' : '';
+  ? '<div class="foto' + (foto.estilo ? ' estilo' : '') + '" style="background-image:url(\'' + foto.dataUri + '\')"></div><div class="veu"></div>' : '';
 
 // rodapé: veículos do fato central + data da notícia (mesma regra do diario.js)
 function rodapeDe(pauta) {
@@ -374,12 +374,12 @@ function semCtaArte(pauta) {
 }
 
 const CORTE = { x: 0, y: 0, width: 1080, height: 1350 };
-function abrirChrome() {
+function abrirChrome(extras = []) {   // extras: opções a mais do Chrome (robo/estilos.js)
   const puppeteer = require('puppeteer-core');
   const chrome = process.env.CHROME_PATH
     || ['/usr/bin/google-chrome', '/usr/bin/chromium-browser', '/usr/bin/chromium'].find(p => fs.existsSync(p));
   if (!chrome) throw new Error('Chrome não encontrado (defina CHROME_PATH)');
-  return puppeteer.launch({ executablePath: chrome, args: ['--no-sandbox', '--force-color-profile=srgb'] });
+  return puppeteer.launch({ executablePath: chrome, args: ['--no-sandbox', '--force-color-profile=srgb', ...extras] });
 }
 
 // converte um PNG já gerado em JPEG (o Instagram só aceita JPEG). Serve para a arte
@@ -429,6 +429,27 @@ async function renderizar(paginas, dirSaida) {
 }
 
 // gera tudo de uma pauta: PNGs em pautas/<id>-arte/ (commitados pelo workflow)
+// Estilo visual da capa (24/12/2026, robo/estilos.js): a foto de fundo é redesenhada (jornal, cordel, papel 3D...), sem repetir os
+// últimos. Texto, tarja, números e rodapé não mudam. Falhou? Fica a foto natural.
+async function fotoNoEstilo(pauta, raiz, foto) {
+  if (!foto || !foto.dataUri) return foto;
+  const est = require('./estilos'), cfg = lerConfig(), os = require('os');
+  if (!est.podeAdaptar(foto)) return foto;   // foto de agência: sempre natural
+  const texto = [(pauta.pauta || {}).titulo_curto, (pauta.conteudo || {}).gancho, (pauta.conteudo || {}).manchete].join(' ');
+  const estilo = pauta.estilo_arte && (cfg.estilos || {}).ativo !== false ? pauta.estilo_arte
+    : est.escolher(cfg, { capa: true, id: pauta.id, texto, usados: est.usadosNasPautas(path.join(raiz, 'pautas'), pauta.id, 'estilo_arte') });
+  pauta.estilo_arte = estilo;
+  if (estilo === 'natural') return foto;
+  try {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'estilo-')), [cab, dados] = foto.dataUri.split(',');
+    const origem = path.join(dir, 'foto.' + (/png/.test(cab) ? 'png' : /webp/.test(cab) ? 'webp' : 'jpg'));
+    fs.writeFileSync(origem, Buffer.from(dados, 'base64'));
+    const pronta = await est.estilizarImagem(origem, path.join(dir, 'pronta.jpg'), estilo, { largura: 1080, altura: 1350, abrirNavegador: abrirChrome, id: pauta.id, texto });
+    console.log('arte: foto no estilo "' + est.nomeDoEstilo(estilo) + '"');
+    return Object.assign({}, foto, { estilo, dataUri: 'data:image/jpeg;base64,' + fs.readFileSync(pronta).toString('base64'), credito: est.creditoModificado(foto.credito) });
+  } catch (e) { console.log('arte: estilo falhou (' + e.message + '), fica a foto natural'); pauta.estilo_arte = 'natural'; return foto; }
+}
+
 async function gerarArte(pauta, raiz, varianteForcada) {
   let foto = null;
   const semFotoNaCapa = pauta.formato === 'carrossel' && escolherCapa(pauta) !== 'foto';   // v13.3: capa de número/documento não usa foto
@@ -436,6 +457,7 @@ async function gerarArte(pauta, raiz, varianteForcada) {
     // v12.6: agências públicas, Wikimedia, Openverse e Pixabay (ordem no config.yml), com conferência da IA
     try { foto = await require('./foto').buscarFotoDaPauta(pauta); } catch (e) { console.log('arte sem foto de fundo:', e.message); }
   }
+  foto = await fotoNoEstilo(pauta, raiz, foto);
   // v13.1: decide uma vez por pauta (ajuste e nova foto mantêm a escolha)
   if (pauta.formato === 'carrossel' && pauta.com_principio == null) pauta.com_principio = decidirPrincipio(pauta, pautasDoDisco(raiz));
   const { variante, paginas } = montarArtes(pauta, varianteForcada, foto);
@@ -444,4 +466,4 @@ async function gerarArte(pauta, raiz, varianteForcada) {
   return { variante, arquivos, foto: foto ? { credito: foto.credito, url: foto.url, banco: foto.banco || '', licenca: foto.licenca || '', livre: foto.livre || '', conferida: !!foto.conferida } : null };
 }
 
-module.exports = { lerConfig, escolherCapa, tipoDoSlide, CAPAS, comCtaFixo, cartaoNoReel, decidirPrincipio, definirConfigTeste, escolherVariante, montarArtes, extrairValor, valorNoTexto, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor, montarStory, capaDoPost, gerarStory, abrirChrome };
+module.exports = { fotoNoEstilo, lerConfig, escolherCapa, tipoDoSlide, CAPAS, comCtaFixo, cartaoNoReel, decidirPrincipio, definirConfigTeste, escolherVariante, montarArtes, extrairValor, valorNoTexto, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor, montarStory, capaDoPost, gerarStory, abrirChrome };

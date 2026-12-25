@@ -6,6 +6,17 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-24 — [motor] estilos que criam a cena pela fala
+- Pedido do Igor: estilo é código no robô, não cena pronta. Três estilos novos (`robo/encena/`) criam uma cena NOVA pela fala de cada parte: bonecos em cenário 3D, desenho animado e peças 3D (painel, dominó, balança, contador, mergulho, placar).
+- 1 pedido de IA grátis por vídeo; o código confere a receita (texto na tela só se estiver no roteiro). IA fora do ar: a cena sai pelas palavras da fala. Leva menos de 1 min por 2 cenas.
+- Notícia triste não usa esses estilos. Falhou: fotos naturais. Cores e faixa livre de texto: `config.yml` → `estilos` → `cena`.
+- Só no Reel: na capa o título fica no meio e taparia os personagens. No Reel, nesses estilos, os textos sobem.
+
+## 2026-12-24 — [motor] estilos visuais em rodízio
+- Pedido do Igor: mais tipos de vídeo e imagem. `robo/estilos.js` redesenha a foto da capa (`estilo_arte`) e os clipes de fundo do Reel HyperFrames (`estilo_reel`): jornal, risografia, colagem, gravura, cordel, quadrinho, planta, camadas e papel 3D. Lista no config.yml (`estilos`).
+- Com estilo, a capa e o Reel saem sem o filtro preto e branco e com véu mais leve; sem estilo, tudo como antes. Reels 3D e de gráfico não mudam.
+- Tema triste: só estilos sóbrios. Foto de agência: sempre natural. Falhou: foto ou vídeo natural. O render remoto devolve o estilo usado, para o rodízio não repetir.
+
 ## 2026-12-21 — [motor] proteções da fábrica no vídeo pronto (só avisam)
 - `robo/fabrica.js`, igual em todos os canais: primeiro/último quadro preto, imagem parada por 5 s ou mais, volume e pico medidos no MP4. ~10 s por vídeo.
 - Não barra nada: vira a linha "🏭 Só aviso" no Telegram e `avisos_fabrica` na pauta. Depois de uma semana de medidas, decidir o que passa a refazer o vídeo.
