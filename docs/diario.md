@@ -573,3 +573,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Usa até 8 casos publicados no ano com fato confirmado, revezando os meses e sem repetir assunto; também em Actions → especiais → retrospectiva. Link, carrossel ou imagem no pedido = pauta comum.
 - Limite: o acervo começa em novembro/2026; o roteiro é instruído a dizer isso e a não contar desfecho que não foi checado.
 - Testado de ponta a ponta com a IA simulada. Não testado com o Gemini real (a chave desta sessão deu 401).
+
+## 2026-12-25 — Retrospectiva cobre o ano todo, um caso por mês (pedido do Igor) **[motor]**
+- Troca a versão de ontem, que só usava o acervo (nov. e dez.). Mês com pauta publicada usa a melhor; nos outros, `robo/retrospectiva.js` busca manchetes daquele mês e a IA só escolhe entre elas.
+- Cada caso pesquisado passa pela checagem normal (2 veículos ou fonte oficial), com até 3 tentativas por mês. Só fato CONFIRMADO vai ao roteiro. Mês sem caso é avisado no Telegram; com menos de 8 meses, não prepara.
+- `pesquisar` aceita período `{ de, ate }`. Casos pesquisados ficam em `casos` na própria pauta (o ✂️ Reels lê de lá). Gasto estimado: 40 a 150 créditos da Tavily por pedido.
+- Testado com IA, busca e Telegram simulados; falta a rodada real (qualidade das manchetes antigas e tamanho do texto).

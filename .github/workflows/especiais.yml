@@ -33,7 +33,7 @@ concurrency:
 jobs:
   especial:
     runs-on: ubuntu-latest
-    timeout-minutes: 40   # v13.2: os especiais com pesquisa podem tentar até 5 temas
+    timeout-minutes: 60   # v13.2: os especiais com pesquisa podem tentar até 5 temas
     steps:
       - uses: actions/checkout@v4
         with:

@@ -41,8 +41,8 @@ function formatoDoPedido(texto, permitidos) {
   return achado && (permitidos || []).includes(achado) ? achado : '';
 }
 
-// "/pauta retrospectiva 2026", "vídeo longo de retrospectiva do ano": não é notícia, é o especial Retrospectiva (vídeo longo com o
-// que já foi publicado). Link, carrossel ou imagem = pauta comum. "Retrospectiva" no meio de uma manchete também.
+// "/pauta retrospectiva 2026", "vídeo longo de retrospectiva do ano": não é notícia, é o especial Retrospectiva (vídeo longo com
+// um caso por mês do ano, robo/retrospectiva.js). Link, carrossel ou imagem = pauta comum. "Retrospectiva" no meio de uma manchete também.
 function ehRetrospectiva(texto) {
   const t = String(texto || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   if (linkDoPedido(t) || /\b(carrossel|imagem|card|reels?)\b/.test(t)) return false;
