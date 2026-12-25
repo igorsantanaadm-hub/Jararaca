@@ -1,0 +1,256 @@
+{
+  "id": "J261224-52",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-25T01:35:00.218Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Empresa pública para assumir dívidas do BRB",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Câmara Legislativa do DF aprova projeto que cria empresa pública para assumir dívidas e obrigações do BRB",
+      "link": "sem link (pauta sob encomenda)",
+      "data": 1798162376380,
+      "chave": "camara legislativa do df aprova projeto que cria empresa publica para ",
+      "assunto": "Empresa pública para assumir dívidas do BRB",
+      "veiculo": "pedido do Igor",
+      "encomenda": true
+    },
+    "tema_manual": "Estatais e privatizações"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A Câmara Legislativa do Distrito Federal (CLDF) aprovou, em dois turnos e por 17 votos a 7, o projeto de lei que autoriza a criação de uma empresa pública para administrar dívidas, depósitos judiciais, precatórios e obrigações financeiras do Banco de Brasília (BRB).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          6
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "Estadão"
+        ]
+      },
+      {
+        "texto": "A medida faz parte de um acordo firmado entre o Governo do Distrito Federal (GDF) e a União, homologado pelo ministro Luiz Fux, do Supremo Tribunal Federal (STF), em 18 de dezembro de 2026, para enfrentar os efeitos das operações do BRB com o Banco Master.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          5
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "advfn.com",
+          "congressoemfoco.com.br"
+        ]
+      },
+      {
+        "texto": "O projeto prevê que a nova empresa pública assuma cerca de R$ 24 bilhões em depósitos judiciais, precatórios e outras obrigações atualmente administradas pelo BRB, recebendo em contrapartida ativos ligados ao Banco Master.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          5
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "congressoemfoco.com.br"
+        ]
+      },
+      {
+        "texto": "A proposta aprovada pela CLDF segue para sanção da governadora Celina Leão.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          2,
+          3,
+          6
+        ],
+        "veiculos": [
+          "Agência Brasil",
+          "g1",
+          "Estadão"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "A governadora Celina Leão enviou o Projeto de Lei nº 2.567/2026 em regime de urgência à Câmara Legislativa do DF em dezembro de 2026, defendendo a criação da empresa pública como parte de uma engenharia para manter o banco público e salvar o BRB.",
+    "lado_b": "A votação do projeto ocorreu na CLDF, sendo aprovado por 17 votos a 7, conforme enviado pelo Executivo distrital [2][6].",
+    "ato_oficial": "Projeto de Lei nº 2.567/2026 aprovado pela Câmara Legislativa do Distrito Federal",
+    "consulta_oficial": "Projeto de Lei 2567 2026 Câmara Legislativa do Distrito Federal",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar a sanção do projeto pela governadora Celina Leão no Diário Oficial do Distrito Federal.",
+    "nao_da_para_afirmar": "Que a empresa pública já esteja em funcionamento, visto que a lei ainda depende de sanção e de posteriores atos de constituição e estatuto.",
+    "falta": "Publicação da sanção do projeto de lei no Diário Oficial do Distrito Federal.",
+    "veredito": "PASSA",
+    "motivo": "O fato central da aprovação do projeto pela Câmara Legislativa do DF está plenamente confirmado por múltiplas matérias.",
+    "ajustes": []
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — Ironiza o ato de criar uma estrutura estatal para resolver problemas financeiros com o tom crítico característico."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "br.advfn.com",
+      "titulo": "Câmara do DF vota projeto que autoriza reestruturação do Banco de Brasília (BRB) e transferência de ativos do Banco Master | ADVFN News",
+      "url": "https://br.advfn.com/jornal/2026/12/camara-do-df-vota-projeto-que-autoriza-reestruturacao-do-banco-de-brasilia-brb-e-transferencia-de-ativos-do-banco-master",
+      "data": "Wed, 23 Dec 2026 10:42:19 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "CLDF aprova criação de empresa pública para gerir dívidas do BRB | Radioagência Nacional",
+      "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/politica/audio/2026-12/cldf-aprova-criacao-de-empresa-publica-para-gerir-dividas-do-brb",
+      "data": "Thu, 24 Dec 2026 15:58:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "g1.globo.com",
+      "titulo": "Câmara do DF vota projeto que cria empresa pública para assumir dívidas do BRB nesta quarta | G1",
+      "url": "https://g1.globo.com/df/distrito-federal/noticia/2026/12/23/camara-do-df-vota-projeto-que-cria-empresa-publica-para-assumir-dividas-do-brb-nesta-quarta.ghtml",
+      "data": "Wed, 23 Dec 2026 05:00:01 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "brasil247.com",
+      "titulo": "Deputados do DF votam em 23 de dezembro criação de estatal para socorrer o BRB – Brasil 247",
+      "url": "https://www.brasil247.com/brasilia/deputados-do-df-votam-em-23-de-dezembro-criacao-de-estatal-para-socorrer-o-brb",
+      "data": "Mon, 21 Dec 2026 15:48:48 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "congressoemfoco.com.br",
+      "titulo": "Câmara do DF vota criação de estatal para assumir passivos do BRB",
+      "url": "https://www.congressoemfoco.com.br/noticia/132750/camara-do-df-vota-criacao-de-estatal-para-assumir-passivos-do-brb",
+      "data": "Wed, 23 Dec 2026 10:34:10 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "estadao.com.br",
+      "titulo": "Câmara do DF aprova projeto que cria empresa para socorrer BRB - Estadão",
+      "url": "https://www.estadao.com.br/economia/camara-df-aprova-projeto-empresa-socorrer-brb",
+      "data": "Thu, 24 Dec 2026 00:10:04 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "GDF encaminha projeto que cria empresa para gerir obrigações do BRB | Radioagência Nacional",
+      "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-12/gdf-encaminha-projeto-que-cria-empresa-para-gerir-obrigacoes-do-brb",
+      "data": "Wed, 23 Dec 2026 01:54:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Empresa pública para assumir dívidas do BRB",
+    "cartao_aconteceu": "A Câmara Legislativa do DF aprovou projeto para criar empresa pública que assumirá cerca de R$ 24 bilhões em dívidas e obrigações do BRB.",
+    "cartao_debate": "Criar estatal para absorver rombo bancário resolve o problema ou só muda o prejuízo de prateleira?",
+    "cartao_lado": "O governo cria o rombo com operações bancárias e inventa uma nova estatal para blindar a decisão, socializando o estrago.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O governo usa o aparato estatal para criar uma estrutura que absorve o prejuízo de operações duvidosas, afastando a responsabilidade do mercado.",
+    "principio": "A intervenção estatal gera novos problemas que exigem ainda mais intervenção, criando estruturas burocráticas para blindar decisões ruins.",
+    "divergencia": "Liberais divergem apenas se o banco deveria ter quebrado sozinho ou se a intervenção antecipada apenas atrasa o custo real.",
+    "contra": "O governo pode gastar sem cobrar imposto",
+    "rebatida": "A inflação é o jeito mais eficiente de o Estado financiar gastos sem imposto, e quem paga é quem tem o dinheiro corroído.",
+    "evitar": "Culpar a ganância de gestores ou pedir uma regulação mais rígida para o setor bancário.",
+    "incoerencia_tipo": "meios x fins",
+    "gancho": "Criaram uma estatal só para guardar os pepinos.",
+    "ganchos_alternativos": [
+      "Criaram uma estatal só para guardar os pepinos do BRB.",
+      "Vinte e quatro bilhões em dívidas ganharam uma nova casa."
+    ],
+    "legenda": "Criaram mais uma estatal só para assumir os pepinos financeiros do Banco de Brasília. Segundo a Agência Brasil e o Estadão, a Câmara Legislativa do Distrito Federal aprovou o projeto que enfia uma empresa pública nova no mapa para absorver R$ 24 bilhões em depósitos judiciais, precatórios e obrigações do BRB. Em troca, a nova estrutura recebe ativos do Banco Master, como parte de acordo homologado no STF. A pressa foi tanta que passou com 17 votos a 7, esperando só a sanção da governadora Celina Leão.",
+    "cta": "Manda pra quem gosta de estatal nova",
+    "story": "Você acha que criar estatal resolve dívida de banco?",
+    "enquete": [
+      "Resolve o buraco",
+      "Só muda de prateleira"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Caso redigido com forte apelo cênico, fatos checados e alinhado ao manual.",
+    "capa": "numero",
+    "slides": [
+      {
+        "tipo": "numero",
+        "titulo": "R$ 24 BILHÕES",
+        "texto": "O tamanho do pacote de dívidas e obrigações que vai passear de uma prateleira para a outra.",
+        "visual": "Número gigante em destaque na tarja amarela com fundo preto.",
+        "destaque": "R$ 24 BILHÕES"
+      },
+      {
+        "tipo": "fato",
+        "titulo": "A genialidade da nova estatal",
+        "texto": "Segundo a Agência Brasil, a Câmara Legislativa do Distrito Federal aprovou o projeto que cria uma empresa pública só para administrar os pepinos do BRB.",
+        "visual": "Texto em caixa preta com detalhes em amarelo forte."
+      },
+      {
+        "tipo": "promessa",
+        "titulo": "Acordo com selo oficial",
+        "texto": "A medida nasceu de um acordo homologado pelo ministro Luiz Fux no STF para lidar com as operações envolvendo o Banco Master.",
+        "visual": "Linhas cortadas simulando documentos oficiais carimbados.",
+        "antes": "Acordo no STF",
+        "depois": "Nova estatal na praça"
+      },
+      {
+        "tipo": "linha",
+        "titulo": "Velocidade impressionante",
+        "texto": "O texto passou correndo pela CLDF por 17 votos a 7 e agora vai direto para a sanção da governadora Celina Leão.",
+        "visual": "Linha do tempo curta mostrando a tramitação relâmpago.",
+        "etapas": [
+          {
+            "quando": "Passo 1",
+            "o_que": "Acordo no STF"
+          },
+          {
+            "quando": "Passo 2",
+            "o_que": "Aprovado na CLDF"
+          },
+          {
+            "quando": "Passo 3",
+            "o_que": "Sanção do governo"
+          }
+        ]
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Mudou de prateleira",
+        "texto": "O banco gerou o rombo, a burocracia inventou uma empresa nova para esconder a conta, e a vida segue igual para quem decide.",
+        "visual": "Design final com a marca Jararaca e faixa de CTA."
+      },
+      {
+        "titulo": "Manda pra quem gosta de estatal nova",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "capa_numero": "R$ 24 BI",
+    "capa_numero_apoio": "em dívidas que ganharam uma estatal nova",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": []
+  },
+  "historico": [
+    {
+      "ts": "2026-12-25T01:35:00.218Z",
+      "acao": "criado"
+    }
+  ],
+  "encomenda": {
+    "pedido": "carrossel: Câmara Legislativa do DF aprova projeto da governadora Celina Leão que cria empresa pública para assumir dívidas e obrigações do BRB",
+    "origem": "github",
+    "pedida_em": "2026-12-25T01:35:00.218Z"
+  },
+  "mensagem_pendente": "🐍 JARARACA · 24/12 · PAUTA (encomenda) · nota 8/10\nID: J261224-52\n🗂️ Carrossel — O pedido especificou o formato e o tema exige explicar a estrutura da manobra. (2ª opção: reel_narrado)\nEmpresa pública para assumir dívidas do BRB\n📰 Câmara Legislativa do DF aprova projeto que cria empresa pública para assumir dívidas e obrigações do BRB — pedido do Igor\n\n🔎 CHECAGEM (Tavily + Gemini, regras no código)\n✅ A Câmara Legislativa do Distrito Federal (CLDF) aprovou, em dois turnos e por 17 votos a 7, o projeto de lei que autoriza a criação de uma empresa pública para administrar dívidas, depósitos judiciais, precatórios e obrigações financeiras do Banco de Brasília (BRB). — CONFIRMADO (Agência Brasil, Estadão) [2][6]\n✅ A medida faz parte de um acordo firmado entre o Governo do Distrito Federal (GDF) e a União, homologado pelo ministro Luiz Fux, do Supremo Tribunal Federal (STF), em 18 de dezembro de 2026, para enfrentar os efeitos das operações do BRB com o Banco Master. — CONFIRMADO (Agência Brasil, advfn.com, congressoemfoco.com.br) [1][2][5]\n✅ O projeto prevê que a nova empresa pública assuma cerca de R$ 24 bilhões em depósitos judiciais, precatórios e outras obrigações atualmente administradas pelo BRB, recebendo em contrapartida ativos ligados ao Banco Master. — CONFIRMADO (Agência Brasil, congressoemfoco.com.br) [2][5]\n✅ A proposta aprovada pela CLDF segue para sanção da governadora Celina Leão. — CONFIRMADO (Agência Brasil, g1, Estadão) [2][3][6]\n🅰️ Lado A: A governadora Celina Leão enviou o Projeto de Lei nº 2.567/2026 em regime de urgência à Câmara Legislativa do DF em dezembro de 2026, defendendo a criação da empresa pública como parte de uma engenharia para manter o banco público e salvar o BRB.\n🅱️ Lado B: A votação do projeto ocorreu na CLDF, sendo aprovado por 17 votos a 7, conforme enviado pelo Executivo distrital [2][6].\n🏛️ Ato: Projeto de Lei nº 2.567/2026 aprovado pela Câmara Legislativa do Distrito Federal\n📍 Status atual: AINDA NÃO VALE — REVISAR NA VÉSPERA: Verificar a sanção do projeto pela governadora Celina Leão no Diário Oficial do Distrito Federal.\n🚫 Não dá para afirmar: Que a empresa pública já esteja em funcionamento, visto que a lei ainda depende de sanção e de posteriores atos de constituição e estatuto.\n⚠️ Falta: Publicação da sanção do projeto de lei no Diário Oficial do Distrito Federal.\n\n🧭 Linha: liberal clássico — O governo usa o aparato estatal para criar uma estrutura que absorve o prejuízo de operações duvidosas, afastando a responsabilidade do mercado.\n📚 Princípio: A intervenção estatal gera novos problemas que exigem ainda mais intervenção, criando estruturas burocráticas para blindar decisões ruins.\n   Onde liberais divergem: Liberais divergem apenas se o banco deveria ter quebrado sozinho ou se a intervenção antecipada apenas atrasa o custo real.\n   Contra: O governo pode gastar sem cobrar imposto → A inflação é o jeito mais eficiente de o Estado financiar gastos sem imposto, e quem paga é quem tem o dinheiro corroído.\n   Evitar: Culpar a ganância de gestores ou pedir uma regulação mais rígida para o setor bancário.\n\n🎯 INCOERÊNCIA (meios x fins)\nFactual: —\nIrônica: —\n\n🪝 Gancho: Criaram uma estatal só para guardar os pepinos.\n   Alternativas: Criaram uma estatal só para guardar os pepinos do BRB. / Vinte e quatro bilhões em dívidas ganharam uma nova casa.\n\n🗂️ SLIDES (4:5 · 1080×1350) · 🔢 capa de número: R$ 24 BI — em dívidas que ganharam uma estatal nova\n1) R$ 24 BILHÕES — O tamanho do pacote de dívidas e obrigações que vai passear de uma prateleira para a outra. [número: R$ 24 BILHÕES]\n   🎨 Número gigante em destaque na tarja amarela com fundo preto.\n2) A GENIALIDADE DA NOVA ESTATAL — Segundo a Agência Brasil, a Câmara Legislativa do Distrito Federal aprovou o projeto que cria uma empresa pública só para administrar os pepinos do BRB.\n   🎨 Texto em caixa preta com detalhes em amarelo forte.\n3) ACORDO COM SELO OFICIAL — A medida nasceu de um acordo homologado pelo ministro Luiz Fux no STF para lidar com as operações envolvendo o Banco Master. [prometeram: Acordo no STF × fizeram: Nova estatal na praça]\n   🎨 Linhas cortadas simulando documentos oficiais carimbados.\n4) VELOCIDADE IMPRESSIONANTE — O texto passou correndo pela CLDF por 17 votos a 7 e agora vai direto para a sanção da governadora Celina Leão. [linha do tempo: Passo 1 — Acordo no STF → Passo 2 — Aprovado na CLDF → Passo 3 — Sanção do governo]\n   🎨 Linha do tempo curta mostrando a tramitação relâmpago.\n5) MUDOU DE PRATELEIRA — O banco gerou o rombo, a burocracia inventou uma empresa nova para esconder a conta, e a vida segue igual para quem decide.\n   🎨 Design final com a marca Jararaca e faixa de CTA.\n6) MANDA PRA QUEM GOSTA DE ESTATAL NOVA — @jararacacorp\n   🎨 Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.\n\n✍️ LEGENDA (com citação e CTA):\nCriaram mais uma estatal só para assumir os pepinos financeiros do Banco de Brasília. Segundo a Agência Brasil e o Estadão, a Câmara Legislativa do Distrito Federal aprovou o projeto que enfia uma empresa pública nova no mapa para absorver R$ 24 bilhões em depósitos judiciais, precatórios e obrigações do BRB. Em troca, a nova estrutura recebe ativos do Banco Master, como parte de acordo homologado no STF. A pressa foi tanta que passou com 17 votos a 7, esperando só a sanção da governadora Celina Leão.\n\nManda pra quem gosta de estatal nova\n\n📱 STORY: Você acha que criar estatal resolve dívida de banco? — Enquete: Resolve o buraco / Só muda de prateleira\n🏷️ Rodapé da arte: Fonte: Agência Brasil e Estadão, 24/12/2026\n\n🧐 REVISOR:\n🪝 gancho trocado pela opção mais forte — Ironiza o ato de criar uma estrutura estatal para resolver problemas financeiros com o tom crítico característico.\n🛡️ TRAVAS: ✅ nenhum alerta\n🔧 Corrigido automaticamente: gancho com 11 palavras (máx. 10)\n\n🧾 PARECER\n✅ formato: 🗂️ Carrossel\n✅ fatos e números checados com fonte\n✅ sem comparação enganosa\n⚠️ status atual da medida — AINDA NÃO VALE; revisar na véspera\n👤 tema e princípio certos para o caso (Estatais e privatizações)\n✅ linha do dia: liberal clássico\n✅ sem termo de risco, imputação, intenção ou vida privada\n✅ citação (nenhuma)\n✅ CTA único\n✅ incoerência com Lado A e Lado B documentados\n👤 visual dentro da identidade (a arte ainda não foi gerada)\n\n⚖️ VEREDITO DA IA: APROVÁVEL — Caso redigido com forte apelo cênico, fatos checados e alinhado ao manual.\nNada foi publicado: material para a sua aprovação.\n\n🔗 MATÉRIAS\n[0] Notícia original — sem link (pauta sob encomenda)\n[1] br.advfn.com — https://br.advfn.com/jornal/2026/12/camara-do-df-vota-projeto-que-autoriza-reestruturacao-do-banco-de-brasilia-brb-e-transferencia-de-ativos-do-banco-master\n[2] agenciabrasil.ebc.com.br — https://agenciabrasil.ebc.com.br/radioagencia-nacional/politica/audio/2026-12/cldf-aprova-criacao-de-empresa-publica-para-gerir-dividas-do-brb\n[3] g1.globo.com — https://g1.globo.com/df/distrito-federal/noticia/2026/12/23/camara-do-df-vota-projeto-que-cria-empresa-publica-para-assumir-dividas-do-brb-nesta-quarta.ghtml\n[4] brasil247.com — https://www.brasil247.com/brasilia/deputados-do-df-votam-em-23-de-dezembro-criacao-de-estatal-para-socorrer-o-brb\n[5] congressoemfoco.com.br — https://www.congressoemfoco.com.br/noticia/132750/camara-do-df-vota-criacao-de-estatal-para-assumir-passivos-do-brb\n[6] estadao.com.br — https://www.estadao.com.br/economia/camara-df-aprova-projeto-empresa-socorrer-brb\n[7] agenciabrasil.ebc.com.br — https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-12/gdf-encaminha-projeto-que-cria-empresa-para-gerir-obrigacoes-do-brb",
+  "cartao_pendente": "📝 PAUTA SOB ENCOMENDA — você pediu: \"carrossel: Câmara Legislativa do DF aprova projeto da governadora Celina Leão que cria empresa pública para assumir dívidas e obrigações do BRB\"\n\n🐍 PAUTA J261224-52 · 🗂️ Carrossel · nota 8/10\n\n📌 TEMA: Empresa pública para assumir dívidas do BRB\n📰 O QUE ACONTECEU: A Câmara Legislativa do DF aprovou projeto para criar empresa pública que assumirá cerca de R$ 24 bilhões em dívidas e obrigações do BRB.\n💬 O QUE VAMOS DEBATER: Criar estatal para absorver rombo bancário resolve o problema ou só muda o prejuízo de prateleira?\n🎯 NOSSO LADO: O governo cria o rombo com operações bancárias e inventa uma nova estatal para blindar a decisão, socializando o estrago.\n🪝 GANCHO: \"Criaram uma estatal só para guardar os pepinos.\"\n\n⚠️ Ainda não vale. Antes de publicar: verificar a sanção do projeto pela governadora Celina Leão no Diário Oficial do Distrito Federal.\n✅ Checado · IA: aprovável"
+}
