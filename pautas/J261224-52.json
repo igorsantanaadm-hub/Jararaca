@@ -1,6 +1,6 @@
 {
   "id": "J261224-52",
-  "status": "pendente",
+  "status": "aprovado",
   "versao": 1,
   "criado": "2026-12-25T01:35:00.218Z",
   "formato": "carrossel",
@@ -252,11 +252,38 @@
     {
       "ts": "2026-12-25T01:35:06.129Z",
       "acao": "enviada ao Telegram (pauta sob encomenda)"
+    },
+    {
+      "ts": "2026-12-25T01:37:37.495Z",
+      "acao": "aprovado"
+    },
+    {
+      "ts": "2026-12-25T01:37:37.514Z",
+      "acao": "agendado para 2026-12-26T22:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-25T01:39:32.187Z",
+      "acao": "arte gerada (carrossel, 6 imagem(ns))"
     }
   ],
   "encomenda": {
     "pedido": "carrossel: Câmara Legislativa do DF aprova projeto da governadora Celina Leão que cria empresa pública para assumir dívidas e obrigações do BRB",
     "origem": "github",
     "pedida_em": "2026-12-25T01:35:00.218Z"
+  },
+  "agendado": "2026-12-26T22:00:00.000Z",
+  "com_principio": false,
+  "arte": {
+    "variante": "carrossel",
+    "arquivos": [
+      "pautas/J261224-52-arte/01-capa.png",
+      "pautas/J261224-52-arte/02-numero.png",
+      "pautas/J261224-52-arte/03-fato.png",
+      "pautas/J261224-52-arte/04-promessa.png",
+      "pautas/J261224-52-arte/05-linha.png",
+      "pautas/J261224-52-arte/06-fato.png"
+    ],
+    "gerada": "2026-12-25T01:39:32.187Z",
+    "foto": null
   }
 }
