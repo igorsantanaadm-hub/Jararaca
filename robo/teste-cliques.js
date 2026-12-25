@@ -135,6 +135,30 @@ t('pauta sob encomenda: /pauta lido, pedido limpo, link e formato pedidos', () =
   assert.strictEqual(e.formatoDoPedido('https://site.com/video/123 taxa', todos), '', 'palavra dentro do link não conta');
   assert.strictEqual(e.formatoDoPedido('reel_trecho? reel', ['carrossel']), '', 'formato não permitido não vale');
 });
+t('retrospectiva (24/12): o pedido vira o especial de vídeo longo, não uma notícia; manchete, link e carrossel seguem comuns', () => {
+  const { ehRetrospectiva } = require('./encomenda');
+  for (const s of ['retrospectiva 2026', 'Retrospectiva', 'vídeo longo de retrospectiva do ano', 'faz uma retrospectiva 2026', 'youtube: retrospectiva']) assert.ok(ehRetrospectiva(s), s);
+  for (const s of ['Câmara divulga retrospectiva 2026', 'retrospectiva https://g1.globo.com/x', 'carrossel retrospectiva 2026', 'taxa das blusinhas', '']) assert.ok(!ehRetrospectiva(s), s);
+});
+t('retrospectiva (24/12): só o publicado do ano com fato checado, revezando os meses, sem repetir assunto, em ordem de data', () => {
+  const e = require('./especiais');
+  const pub = (id, quando, nota, mais) => Object.assign({ id, status: 'publicado', criado: quando, publicacao: { quando }, pauta: { nota, titulo_curto: id },
+    checagem: { afirmacoes: [{ texto: 'Fato.', status: 'CONFIRMADO' }] } }, mais);
+  const dez = Array.from({ length: 10 }, (_, i) => pub('dez' + i, '2026-12-' + (10 + i) + 'T15:00:00Z', 9));
+  const ps = dez.concat([pub('nov1', '2026-11-20T15:00:00Z', 5), pub('nov2', '2026-11-22T15:00:00Z', 6),
+    pub('velha', '2025-12-01T15:00:00Z', 10), pub('virada', '2027-01-01T01:00:00Z', 10), pub('especial', '2026-11-21T15:00:00Z', 10, { especial: 'bote' }),
+    pub('pendente', '2026-11-21T15:00:00Z', 10, { status: 'pendente' }), pub('semfato', '2026-11-21T15:00:00Z', 10, { checagem: { afirmacoes: [] } })]);
+  const r = e.escolherRetrospectiva(ps, 2026).map(p => p.id);
+  assert.strictEqual(r.length, 8);
+  assert.deepStrictEqual(r.slice(0, 2), ['nov1', 'nov2'], 'novembro entra mesmo com nota menor');
+  assert.strictEqual(r[7], 'virada', '31/12 22h em Brasília ainda é 2026');
+  for (const fora of ['velha', 'especial', 'pendente', 'semfato']) assert.ok(!r.includes(fora), fora);
+  assert.strictEqual(e.escolherRetrospectiva(dez, 2026, () => true).length, 1, 'assunto repetido entra uma vez');
+  assert.strictEqual(e.anoDaRetrospectiva('retrospectiva 2026', Date.parse('2027-03-01T12:00:00Z')), 2026);
+  assert.strictEqual(e.anoDaRetrospectiva('', Date.parse('2026-12-25T12:00:00Z')), 2026);
+  assert.strictEqual(e.anoDaRetrospectiva('', Date.parse('2027-01-05T12:00:00Z')), 2026, 'em janeiro, o ano que acabou');
+  assert.ok(!Object.values(e.DIA_PREPARO).includes('retrospectiva'), 'só quando você pede');
+});
 t('pauta sob encomenda: números em faixa própria (51+), o diário e os especiais seguem do 1', () => {
   const { proximoNumero } = require('./diario');
   const dia = ['J261203-1.json', 'J261203-2.json', 'J261203-51.json', 'J261203-52-arte'];

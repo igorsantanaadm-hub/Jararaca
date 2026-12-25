@@ -291,6 +291,7 @@ const textoAjuda = () => ['🐍 O que dá para fazer aqui', '',
   '/agenda — posts agendados e aprovados sem horário, com botões para trocar horário, publicar agora, tirar da agenda ou descartar.',
   '/pauta <notícia ou assunto> — o robô faz UMA pauta na hora (pode colar link e dizer o formato).',
   '/pauta roteiro <reel|carrossel|imagem|youtube>: texto — post com o seu texto exato.',
+  '/pauta retrospectiva 2026 — vídeo longo do YouTube com o que já foi publicado no ano.',
   '/ajuda — esta mensagem.', '',
   'Botões das pautas:',
   '✅ Aprovar — aprova e já reserva o próximo horário livre (' + horariosAgenda().map(h => h + 'h').join(' e ') + '; especiais às ' + horarioEspeciais() + 'h do dia de publicar). A arte chega com "vai ao ar <dia hora>".',
@@ -1097,6 +1098,8 @@ async function principal() {
         const ehRoteiro = !!require('./roteiro').lerRoteiro(pedido);
         await tg('sendMessage', { chat_id: dono, link_preview_options: { is_disabled: true }, text: ok && ehRoteiro
           ? '✍️ Roteiro recebido (' + require('./roteiro').lerRoteiro(pedido).formato.replace('_', ' ') + '). Sem pesquisa e sem checagem; o texto fica exatamente como você escreveu. Chega aqui em uns 3 a 5 minutos, com os botões de sempre.'
+          : ok && require('./encomenda').ehRetrospectiva(pedido)
+          ? '🎆 Retrospectiva recebida. O robô monta o roteiro do vídeo longo com o que já foi publicado no ano (fatos já checados, sem pesquisa nova); chega aqui em uns 3 a 5 minutos, com os botões de sempre.'
           : ok
           ? '📝 Pauta recebida: "' + pedido.slice(0, 200) + '".\nO robô vai pesquisar e checar agora (mesmas regras das pautas do dia); chega aqui em uns 5 a 10 minutos, com os botões de sempre. Se não passar na checagem, ele explica o motivo.'
           : '⚠️ Não consegui começar a pauta "' + pedido.slice(0, 200) + '" agora. Para fazer na hora: GitHub → aba Actions → "Pauta sob encomenda" → "Run workflow" → cole o pedido.' });

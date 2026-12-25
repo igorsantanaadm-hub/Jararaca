@@ -39,6 +39,14 @@ function formatoDoPedido(texto, permitidos) {
   return achado && (permitidos || []).includes(achado) ? achado : '';
 }
 
+// "/pauta retrospectiva 2026", "vídeo longo de retrospectiva do ano": não é notícia, é o especial Retrospectiva (vídeo longo com o
+// que já foi publicado). Link, carrossel ou imagem = pauta comum. "Retrospectiva" no meio de uma manchete também.
+function ehRetrospectiva(texto) {
+  const t = String(texto || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (linkDoPedido(t) || /\b(carrossel|imagem|card|reels?)\b/.test(t)) return false;
+  return /^(?:(?:faz|faca|fazer|quero|queria|um|uma|video|longo|youtube|para|pro|o|a|de|da|do|com)[\s:,-]+)*retrospectiva\b/.test(t);
+}
+
 // título da página do link (og:title ou <title>), para a IA saber de que notícia se trata. Falhou = '' (segue sem).
 async function tituloDoLink(url) {
   if (!url) return '';
@@ -106,6 +114,12 @@ async function montar() {
     console.log('pedido: ' + pedido);
     const rot = require('./roteiro').lerRoteiro(pedido);
     if (rot) { passo = 'montar o roteiro'; await montarRoteiro(d, rot, pedido); return; }
+    if (ehRetrospectiva(pedido)) {
+      passo = 'montar a retrospectiva';
+      await require('./especiais').prepararEspecial('retrospectiva', { cfg: d.cfg, forcar: true,
+        encomenda: { pedido, origem: process.env.ORIGEM || 'github', pedida_em: new Date().toISOString() } });
+      return;
+    }
     const link = linkDoPedido(pedido);
     const p = await virarPauta(d, P, pedido, link, await tituloDoLink(link));
     console.log('→ ' + p.titulo_curto + ' [' + p.formato + '] — ' + p.noticia.titulo);
@@ -170,4 +184,4 @@ if (require.main === module) {
   (process.argv.includes('--enviar') ? enviar() : process.argv.includes('--falhou') ? falhou() : montar())
     .catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { LIMITE_ROTEIRO, limparPedido, linkDoPedido, formatoDoPedido, LIMITE, montar, enviar };
+module.exports = { LIMITE_ROTEIRO, limparPedido, linkDoPedido, formatoDoPedido, ehRetrospectiva, LIMITE, montar, enviar };

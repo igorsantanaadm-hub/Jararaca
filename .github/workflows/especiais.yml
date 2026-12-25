@@ -16,7 +16,7 @@ on:
       tipo:
         description: 'Qual especial (hoje = o do dia da semana)'
         type: choice
-        options: [hoje, explica, quanto_custa, bote, youtube, na_conta, aconteceu, reserva]
+        options: [hoje, explica, quanto_custa, bote, youtube, na_conta, aconteceu, reserva, retrospectiva]
         default: hoje
       forcar:
         description: 'Fazer de novo mesmo se já saiu nas últimas 20 h'

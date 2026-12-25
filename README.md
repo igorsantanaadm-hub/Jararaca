@@ -42,6 +42,7 @@ Todo dia às 7h (horário de Brasília) o robô faz isto:
 - **Foto de fundo:** vem de bancos grátis na ordem de `fotos_bancos` no `config.yml` (foto da própria matéria da Agência Brasil/Senado/Câmara, Wikimedia, Openverse, Pixabay), preferindo prédios e plenários; a IA confere se a foto bate com a pauta. Crédito automático no rodapé e, quando a licença pede, na legenda.
 - **Rodar na hora:** aba **Actions** → **Jararaca Diário** → **Run workflow**.
 - **Pauta sob encomenda:** no Telegram, `/pauta <notícia ou assunto>` (pode colar o link; se quiser, diga o formato: carrossel, reel ou imagem). O robô faz UMA pauta com as mesmas regras de checagem e manda com os botões em 5 a 10 min; se não passar, explica o motivo. Também roda em **Actions → Pauta sob encomenda → Run workflow**.
+- **Retrospectiva:** `/pauta retrospectiva 2026` monta o roteiro de um vídeo longo do YouTube com até 8 casos já publicados no ano (fatos já checados, sem pesquisa nova). Também em **Actions → Jararaca Especiais → retrospectiva**.
 - **O robô não roda mais sozinho quando você publica uma alteração.** Só no horário ou pelo botão acima (assim não gasta créditos nem queima pautas à toa).
 - **Deu erro:** chega um aviso no Telegram e um e-mail do GitHub. Abra a aba Actions, clique na execução com ❌ e veja o passo que falhou. Se o passo for "Testar as regras", uma alteração no código quebrou uma regra.
 - **Mudar o horário:** em `.github/workflows/diario.yml`, a linha `cron: '7 10 * * *'` está em UTC (minuto e hora). Brasília = UTC − 3, então 7h07 = `7 10`, 8h07 = `7 11`, 6h07 = `7 9`.
