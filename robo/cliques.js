@@ -46,7 +46,7 @@ function lerCallback(data) {
   if (d) return { acao: 'dt', id: d[1], slot: d[2] };
   // v12.5: dx = confirma o descarte de pauta aprovada · dv = desiste do descarte
   // v12.7: yu = "✅ Já subi no YouTube" (vídeo longo, que o Buffer não publica)
-  const m = s.match(/^(ap|aj|de|dx|dv|gc|ca|ft|ct|mc|ma|of|ei|pb|ag|ah|a0|a1|a2|a3|st|vg|yu|pv)\|(J\d{6}-\d+)$/);
+  const m = s.match(/^(ap|aj|de|dx|dv|gc|ca|ft|ct|mc|ma|of|ei|pb|ag|ah|a0|a1|a2|a3|st|vg|yu|pv|vr)\|(J\d{6}-\d+)$/);
   return m ? { acao: m[1], id: m[2] } : null;
 }
 // resposta escrita no Telegram: só vale se for resposta à mensagem em que o robô pediu a instrução
@@ -292,6 +292,8 @@ const textoAjuda = () => ['🐍 O que dá para fazer aqui', '',
   '/pauta <notícia ou assunto> — o robô faz UMA pauta na hora (pode colar link e dizer o formato).',
   '/pauta roteiro <reel|carrossel|imagem|youtube>: texto — post com o seu texto exato.',
   '/pauta retrospectiva 2026 — vídeo longo do YouTube com o que já foi publicado no ano.',
+  '/pauta vídeo longo: <assunto> — vídeo de 3 a 6 minutos para o YouTube.',
+  '/pauta reels do J261220-2 — tira Reels de um vídeo longo, um por capítulo (ou toque em ✂️ na mensagem dele).',
   '/ajuda — esta mensagem.', '',
   'Botões das pautas:',
   '✅ Aprovar — aprova e já reserva o próximo horário livre (' + horariosAgenda().map(h => h + 'h').join(' e ') + '; especiais às ' + horarioEspeciais() + 'h do dia de publicar). A arte chega com "vai ao ar <dia hora>".',
@@ -433,6 +435,11 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
     if (pauta.story_publicado) return { resposta: 'o story desta pauta já foi publicado' };
     if (!pauta.story_arte) return { gerarStory: true, resposta: 'a arte do story não estava pronta — gerando agora' };
     return { publicarStory: true, resposta: 'publicando o story… o resultado chega aqui' };
+  }
+  // ✂️ virar Reels (24/12/2026): vale antes e depois de o vídeo longo ir ao ar; os Reels chegam como pautas novas, para aprovar
+  if (acao === 'vr') {
+    if (pauta.formato !== 'youtube_longo') return { resposta: 'só o vídeo longo vira Reels' };
+    return { virarReels: true, resposta: 'virando Reels, um por capítulo: chegam aqui em 5 a 15 min, para você aprovar' };
   }
   // post no ar: o texto já está publicado, então só o botão Voltar faz sentido
   if (pauta.status === 'publicado' && acao !== 'ca') return { resposta: 'já publicado no Instagram — nada a mudar por aqui' };
@@ -1092,7 +1099,7 @@ async function principal() {
       // pauta sob encomenda: /pauta <notícia ou assunto> → o workflow "Pauta sob encomenda" faz UMA pauta agora
       const pedido = lerComandoPauta(u.message);
       if (pedido !== null) {
-        if (!pedido) { await tg('sendMessage', { chat_id: dono, text: 'Escreva a notícia ou o assunto depois do comando. Ex.: /pauta Câmara aprova taxa das blusinhas (pode colar o link da matéria; se quiser um formato, diga: carrossel, reel ou imagem).' }); continue; }
+        if (!pedido) { await tg('sendMessage', { chat_id: dono, text: 'Escreva a notícia ou o assunto depois do comando. Ex.: /pauta Câmara aprova taxa das blusinhas (pode colar o link da matéria; se quiser um formato, diga: carrossel, reel, imagem ou vídeo longo).' }); continue; }
         log('pauta sob encomenda: ' + pedido);
         const ok = await dispararEncomenda(pedido);
         const ehRoteiro = !!require('./roteiro').lerRoteiro(pedido);
@@ -1175,6 +1182,9 @@ async function principal() {
     // story (v9.2)
     if (r.gerarStory) await storyDaPauta(pauta);
     if (r.publicarStory) await publicarStoryDaPauta(pauta);
+    // vídeo longo → Reels (robo/cortes.js), pelo mesmo workflow da pauta sob encomenda
+    if (r.virarReels && !(await dispararEncomenda('reels do ' + cb.id)))
+      await tg('sendMessage', { chat_id: dono, text: '⚠️ Não consegui pedir os Reels do ' + cb.id + '. Para fazer na hora, mande: /pauta reels do ' + cb.id });
     // aprovou → gera e manda a arte (Fase 3)
     if (r.salvar && cb && cb.acao === 'ap') await arteDaPauta(pauta);
     if (r.previa) await arteDaPauta(pauta);   // v15.1: prévia (pauta ainda pendente)
@@ -1244,7 +1254,9 @@ async function longoPronto(pauta, r) {
     await tgForm('sendVideo', form);
   } else await tg('sendMessage', { chat_id: dono, text: pauta.id + ' · vídeo longo pronto (' + min + '). Prévia grande demais para o Telegram: ' + url });
   const k = pauta.conteudo || {};
-  await tg('sendMessage', { chat_id: dono, reply_markup: PRONTA(pauta.id, pauta.agendado), link_preview_options: { is_disabled: true },
+  const teclado = PRONTA(pauta.id, pauta.agendado);
+  teclado.inline_keyboard = teclado.inline_keyboard.concat([[{ text: '✂️ Virar Reels (um por capítulo)', callback_data: 'vr|' + pauta.id }]]);
+  await tg('sendMessage', { chat_id: dono, reply_markup: teclado, link_preview_options: { is_disabled: true },
     text: ('▶️ ' + pauta.id + (pauta.agendado ? ' — vai ao ar no YouTube ' + diaHoraBR(pauta.agendado) : ' — publicar no YouTube?') + '\n\nTÍTULO: ' + (k.titulo_youtube || k.gancho) + '\n\nDESCRIÇÃO:\n' + descricaoYoutube(pauta)).slice(0, 4000) });
 }
 

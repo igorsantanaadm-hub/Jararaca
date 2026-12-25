@@ -43,6 +43,8 @@ Todo dia às 7h (horário de Brasília) o robô faz isto:
 - **Rodar na hora:** aba **Actions** → **Jararaca Diário** → **Run workflow**.
 - **Pauta sob encomenda:** no Telegram, `/pauta <notícia ou assunto>` (pode colar o link; se quiser, diga o formato: carrossel, reel ou imagem). O robô faz UMA pauta com as mesmas regras de checagem e manda com os botões em 5 a 10 min; se não passar, explica o motivo. Também roda em **Actions → Pauta sob encomenda → Run workflow**.
 - **Retrospectiva:** `/pauta retrospectiva 2026` monta o roteiro de um vídeo longo do YouTube com até 8 casos já publicados no ano (fatos já checados, sem pesquisa nova). Também em **Actions → Jararaca Especiais → retrospectiva**.
+- **Vídeo longo sob encomenda:** `/pauta vídeo longo: <assunto>`. Um assunto só, de 3 a 6 minutos, com as mesmas regras de checagem; vai para o YouTube depois do seu ✅.
+- **Vídeo longo → Reels:** botão ✂️ na mensagem do vídeo longo, ou `/pauta reels do J261220-2`. Cada capítulo vira um Reel vertical, com texto novo e só os fatos já checados, para você aprovar. Assunto que já saiu em Reel ou que você descartou fica de fora. Aprovado, vai para o estoque de reserva (`robo/cortes.js`).
 - **O robô não roda mais sozinho quando você publica uma alteração.** Só no horário ou pelo botão acima (assim não gasta créditos nem queima pautas à toa).
 - **Deu erro:** chega um aviso no Telegram e um e-mail do GitHub. Abra a aba Actions, clique na execução com ❌ e veja o passo que falhou. Se o passo for "Testar as regras", uma alteração no código quebrou uma regra.
 - **Mudar o horário:** em `.github/workflows/diario.yml`, a linha `cron: '7 10 * * *'` está em UTC (minuto e hora). Brasília = UTC − 3, então 7h07 = `7 10`, 8h07 = `7 11`, 6h07 = `7 9`.

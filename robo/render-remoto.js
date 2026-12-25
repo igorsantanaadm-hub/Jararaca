@@ -31,6 +31,7 @@ function juntarComOMain(feita, doMain = pautaNoMain(feita.id)) {
     marca('vídeo montado para uma versão antiga: não usado'); return doMain;
   }
   doMain.arte = feita.arte;
+  if (feita.estilo_reel) doMain.estilo_reel = feita.estilo_reel;   // o rodízio de estilos precisa saber o que já saiu
   delete doMain.previa_pedida; if (!feita.arte.previa) delete doMain.falhas_arte;
   marca(); return doMain;
 }

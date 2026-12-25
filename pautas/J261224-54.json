@@ -1,0 +1,261 @@
+{
+  "id": "J261224-54",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-25T01:58:36.390Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Fim da alíquota zero para água mineral",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Água mineral perde alíquota zero de tributos",
+      "link": "sem link (pauta sob encomenda)",
+      "data": 1797203554232,
+      "chave": "agua mineral perde aliquota zero de tributos",
+      "assunto": "Fim da alíquota zero para água mineral",
+      "veiculo": "pedido do Igor",
+      "encomenda": true
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A água mineral natural ficou fora da cesta básica nacional e terá tributação de 10,5% a partir de janeiro de 2027.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "UOL",
+          "Veja",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "Atualmente, a água mineral natural tem alíquota zero de PIS e Cofins e não recolhe IPI.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "UOL",
+          "ndmais.com.br"
+        ]
+      },
+      {
+        "texto": "O deputado federal Nikolas Ferreira apresentou um projeto de lei complementar para incluir a água mineral natural na Cesta Básica Nacional.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          3
+        ],
+        "veiculos": [
+          "Veja"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "Verificar tramitação do projeto de lei na Câmara dos Deputados.",
+    "nao_da_para_afirmar": "Que a alteração tributária já está em vigor.",
+    "falta": "Texto oficial do projeto de lei apresentado.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a tributação da água mineral a partir de 2027 está confirmado por múltiplas fontes.",
+    "ajustes": []
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "⚠️ revisar [intenção atribuída] \"para tentar incluir\" — sugestão: \"para incluir\" — Atribui intenção específica a um ato do deputado sem respaldo nos fatos checados.",
+    "🪝 gancho trocado pela opção mais forte — Usa ironia forte e específica com o tema da tributação da água."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "ndmais.com.br",
+      "titulo": "Água mineral fica fora da cesta básica e terá imposto de 10,5% a partir de janeiro de 2027",
+      "url": "https://ndmais.com.br/economia/agua-mineral-imposto-reforma-tributaria-governo-lula",
+      "data": "Sat, 12 Dec 2026 19:52:01 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "bandnewstv.uol.com.br",
+      "titulo": "Água mineral fica fora da cesta básica e terá CBS de 10,5% em 2027 | BandNews",
+      "url": "https://bandnewstv.uol.com.br/geral/agua-mineral-fica-fora-da-cesta-basica-e-tera-cbs-de-105-em-2027",
+      "data": "Fri, 11 Dec 2026 12:12:43 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "veja.abril.com.br",
+      "titulo": "Nikolas apresenta projeto para evitar imposto sobre água mineral | VEJA",
+      "url": "https://veja.abril.com.br/politica/nikolas-apresenta-projeto-para-evitar-imposto-sobre-agua-mineral",
+      "data": "Sun, 13 Dec 2026 15:42:52 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "maps.google.com",
+      "titulo": "Gruta dos Anões – Google Maps",
+      "url": "https://maps.google.com/maps/search/cave+of+dwarves/data=!4m2!3m1!1s0x94c7aff60d86484f:0xc21cefec20d77912?hl=pt_pt&gl=pt",
+      "data": "Sat, 12 Dec 2026 23:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Tributação da água mineral natural",
+    "cartao_aconteceu": "A água mineral natural ficou de fora da cesta básica e terá tributação de 10,5% a partir de janeiro de 2027.",
+    "cartao_debate": "Até onde vai a criatividade para cobrar tributos da população?",
+    "cartao_lado": "O imposto sobre a água mineral transforma um item essencial em fonte de receita forçada.",
+    "linha": "libertário",
+    "linha_motivo": "O imposto sobre a água é a forma mais direta de coerção estatal sobre a sobrevivência.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade entre pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre a eficácia de isenções pontuais versus a reforma completa do sistema.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos.",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Filtro com boleto",
+    "ganchos_alternativos": [
+      "Água com imposto",
+      "Taxaram a água"
+    ],
+    "legenda": "A criatividade para arrecadar chegou no galão de água. A partir de janeiro de 2027, a água mineral natural terá tributação de 10,5 por cento, segundo o UOL e a Veja. Hoje, o produto tem alíquota zero de PIS e Cofins e não recolhe IPI. Segundo a Veja, o deputado federal Nikolas Ferreira apresentou um projeto de lei complementar para tentar incluir o item na Cesta Básica Nacional. O líquido essencial para a sobrevivência virou carnê. Chuta: qual vai ser o próximo item essencial a receber uma cobrança inédita?",
+    "cta": "Manda pra quem bebe água",
+    "story": "Você sabia que a água mineral vai perder a alíquota zero?",
+    "enquete": [
+      "Sim, absurdo",
+      "Já esperava"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Roteiro direto, factual e com forte apelo visual dentro das regras.",
+    "roteiro": [
+      {
+        "tempo": "0-5s",
+        "fala": "Filtro com boleto. A água mineral natural ficou de fora da cesta básica.",
+        "tela": "ÁGUA",
+        "visual": "Galão de água com etiqueta de imposto colada.",
+        "destaques": [
+          "Água",
+          "imposto",
+          "fora da cesta"
+        ],
+        "busca": "water bottle kitchen",
+        "cena3d": {
+          "cenario": "mercado",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "10,5%"
+          }
+        }
+      },
+      {
+        "tempo": "5-12s",
+        "fala": "Em janeiro de dois mil e vinte e sete, a tributação chega a dez vírgula cinco por cento.",
+        "tela": "10,5%",
+        "visual": "Zoom na prateleira de supermercado com garrafas.",
+        "destaques": [
+          "janeiro",
+          "dez vírgula cinco",
+          "por cento"
+        ],
+        "busca": "grocery store aisle",
+        "cena3d": {
+          "cenario": "mercado",
+          "personagens": [
+            {
+              "cargo": "comerciante",
+              "acao": "apontar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "TRIBUTO"
+          }
+        }
+      },
+      {
+        "tempo": "12-20s",
+        "fala": "Hoje o item tem alíquota zero e não recolhe IPI. Mas a máquina não larga o osso.",
+        "tela": "ZERO",
+        "visual": "Gráfico simples mostrando a mudança da alíquota.",
+        "destaques": [
+          "alíquota zero",
+          "não recolhe",
+          "máquina"
+        ],
+        "busca": "calculator bills money",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "executivo",
+              "acao": "comemorar",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "blocos",
+            "rotulos": [
+              "2026",
+              "2027"
+            ],
+            "titulo": "ALÍQUOTA"
+          }
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "Água mineral com tributação",
+    "nota_visual": "Fundo preto, texto grande em amarelo e destaque em blocos 3D.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      1090,
+      1091
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-25T01:58:36.390Z",
+      "acao": "criado"
+    },
+    {
+      "ts": "2026-12-25T01:58:40.627Z",
+      "acao": "enviada ao Telegram (pauta sob encomenda)"
+    }
+  ],
+  "encomenda": {
+    "pedido": "reels do J261220-2",
+    "origem": "github",
+    "pedida_em": "2026-12-25T01:58:36.390Z"
+  },
+  "corte_de": {
+    "id": "J261220-2",
+    "capitulo": "A Taxa da Água"
+  },
+  "fontes_pautas": [
+    "J261213-51"
+  ],
+  "reserva": true
+}

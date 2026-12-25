@@ -134,6 +134,10 @@ t('pauta sob encomenda: /pauta lido, pedido limpo, link e formato pedidos', () =
   assert.strictEqual(e.formatoDoPedido('taxa das blusinhas', todos), '', 'sem formato: a IA escolhe');
   assert.strictEqual(e.formatoDoPedido('https://site.com/video/123 taxa', todos), '', 'palavra dentro do link não conta');
   assert.strictEqual(e.formatoDoPedido('reel_trecho? reel', ['carrossel']), '', 'formato não permitido não vale');
+  assert.strictEqual(e.formatoDoPedido('vídeo longo: a reforma tributária', todos), 'youtube_longo');
+  assert.strictEqual(e.formatoDoPedido('YouTube tira canal do ar', todos), '', 'citar o YouTube não é pedir vídeo longo');
+  assert.strictEqual(e.longoParaCortar('reels do J261220-2'), 'J261220-2');
+  assert.strictEqual(e.longoParaCortar('reel do governo sobre a taxa'), '');
 });
 t('retrospectiva (24/12): o pedido vira o especial de vídeo longo, não uma notícia; manchete, link e carrossel seguem comuns', () => {
   const { ehRetrospectiva } = require('./encomenda');
@@ -828,3 +832,49 @@ console.log('✅ testes da v15.1 (prévia) passaram.');
   assert.ok(avisos.length === 1 && /sobraram: 1/.test(avisos[0]) && m.pautas[0].agendado === agora.toISOString());
   console.log('✅ reserva: temas sem data e cobertura do dia passaram.');
 })().catch(e => { console.error('❌ reserva:', e); process.exitCode = 1; });
+
+// ✂️ vídeo longo → Reels (24/12/2026): um por capítulo, sem repetir assunto e sem aprovar nada
+(async () => {
+  const fs = require('fs'), path = require('path'), os = require('os'), d = require('./diario'), ct = require('./cortes'), kc = require('./cliques'), en = require('./encomenda');
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'cortes-'));
+  const fato = t => ({ afirmacoes: [{ texto: t, status: 'CONFIRMADO', fontes: [1], veiculos: ['g1.globo.com'] }], veredito: 'PASSA', status_atual: 'EM VIGOR' });
+  const pauta = (id, titulo, fatos, mais) => Object.assign({ id, status: 'publicado', formato: 'imagem', criado: '2026-12-18T12:00:00Z',
+    pauta: { titulo_curto: titulo, noticia: { titulo, link: 'https://x', data: Date.parse('2026-12-18T12:00:00Z') } }, checagem: fato(fatos), materias: [], conteudo: {}, historico: [] }, mais);
+  const agua = 'Água mineral perde alíquota zero e paga tributo de 10,5% na cesta básica em janeiro', luz = 'Conta de luz sobe com encargo na tarifa da distribuidora paulista';
+  const bloco = (capitulo, fala) => ({ capitulo, fala, tela: 'x' });
+  const longo = pauta('J261220-2', 'Jararaca no YouTube', 'tudo', { status: 'aprovado', formato: 'youtube_longo', fontes_pautas: ['J261213-51', 'J261214-1', 'J261215-1'],
+    conteudo: { roteiro: [bloco('Abertura', 'Oi'), bloco('A taxa da água', 'Enquanto isso, ' + agua), bloco('', 'Água mineral na cesta básica'), bloco('Conta de luz', luz), bloco('Futebol', 'gol do time'), bloco('Fechamento', 'Tchau')] } });
+  const base = [longo, pauta('J261213-51', 'Água mineral', agua), pauta('J261214-1', 'Conta de luz', luz), pauta('J261215-1', 'Correios', 'Correios têm prejuízo no trimestre')];
+  const motivo = lista => ct.planejar(d, longo, lista).map(x => x.pular || 'faz ' + x.fonte.id);
+  assert.deepStrictEqual(motivo(base), ['faz J261213-51', 'faz J261214-1', 'não achei com segurança a pauta de onde saíram os fatos'], 'abertura e fechamento ficam de fora');
+  const troca = (id, mais) => base.map(p => p.id === id ? Object.assign({}, p, mais) : p);
+  assert.match(motivo(troca('J261214-1', { formato: 'reel_narrado' }))[1], /já saiu em Reel/);
+  assert.match(motivo(troca('J261214-1', { status: 'descartado' }))[1], /você descartou/);
+  assert.match(motivo(base.concat(pauta('J261222-1', 'Quanto custa?', 'x', { formato: 'reel_narrado', especial: 'quanto_custa', fontes_pautas: ['J261214-1'] })))[1], /já saiu em Reel \(J261222-1\)/);
+
+  // caminho inteiro, sem IA nem internet: grava pautas PENDENTES, na reserva, e o 2º pedido não repete
+  base.forEach(p => fs.writeFileSync(path.join(pasta, p.id + '.json'), JSON.stringify(p)));
+  const ditos = [], pedidos = []; let n = 50;
+  const falso = Object.assign({}, d, { DIR_PAUTAS: pasta, telegram: async t => { ditos.push(t); return [1]; },
+    redigir: async (p, ordem, id, c) => { pedidos.push({ p, c }); return { ok: true, msg: 'm', cartao: 'c', k: { roteiro: [] }, c, materias: [], alertas: [], revisao: [] }; },
+    salvarPauta: (id, p, r, ids, extra) => fs.writeFileSync(path.join(pasta, id + '.json'), JSON.stringify(Object.assign({ id, status: 'pendente', formato: p.formato, conteudo: r.k }, extra))) });
+  assert.deepStrictEqual(await ct.virarReels(falso, 'J261220-2', () => 'J261224-' + (++n)), ['J261224-51', 'J261224-52']);
+  const g = JSON.parse(fs.readFileSync(path.join(pasta, 'J261224-51.json'), 'utf8'));
+  assert.ok(g.status === 'pendente' && g.reserva === true && g.formato === 'reel_narrado' && g.corte_de.id === 'J261220-2' && g.mensagem_pendente === 'm');
+  assert.ok(pedidos[0].c.afirmacoes.length === 1 && /10,5%/.test(pedidos[0].c.afirmacoes[0].texto), 'só os fatos da pauta de origem, nunca os do vídeo inteiro');
+  assert.deepStrictEqual(await ct.virarReels(falso, 'J261220-2', () => 'J261224-99'), [], 'pedir de novo não duplica');
+  assert.match(ditos[1], /já virou Reel \(J261224-51\)/);
+  await ct.virarReels(falso, 'J261213-51', () => 'x'); assert.match(ditos[2], /não é um vídeo longo/);
+
+  // botão: vale até com o vídeo já publicado; só em vídeo longo
+  assert.deepStrictEqual(kc.lerCallback('vr|J261220-2'), { acao: 'vr', id: 'J261220-2' });
+  assert.ok(kc.aplicarAcao(Object.assign({}, longo, { status: 'publicado' }), 'vr', '').virarReels);
+  assert.ok(!kc.aplicarAcao(base[1], 'vr', '').virarReels);
+
+  // vídeo longo por encomenda: o formato pedido não volta para carrossel
+  const ia = { formato: 'imagem', titulo_curto: 't', manchete: 'm', busca: 'b', nota: 8 };
+  const vp = await en.virarPauta(Object.assign({}, d, { gemini: async () => Object.assign({}, ia) }), { SYS_ENCOMENDA: '' }, 'vídeo longo: a reforma', '', '');
+  assert.strictEqual(vp.formato, 'youtube_longo');
+  fs.rmSync(pasta, { recursive: true, force: true });
+  console.log('✅ vídeo longo: encomenda e Reels por capítulo passaram.');
+})().catch(e => { console.error('❌ vídeo longo:', e); process.exitCode = 1; });

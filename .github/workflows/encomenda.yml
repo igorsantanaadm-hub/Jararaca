@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       pauta:
-        description: 'Notícia ou assunto da pauta (pode colar o link; formato opcional: carrossel, reel ou imagem). Roteiro seu: comece por "roteiro reel:" (ou carrossel, imagem, youtube) e separe as partes com linha em branco'
+        description: 'Notícia ou assunto da pauta (pode colar o link; formato opcional: carrossel, reel, imagem ou vídeo longo). Para tirar Reels de um vídeo longo: "reels do J261220-2". Roteiro seu: comece por "roteiro reel:" (ou carrossel, imagem, youtube) e separe as partes com linha em branco'
         type: string
         required: true
       origem:
