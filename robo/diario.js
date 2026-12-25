@@ -900,9 +900,13 @@ async function produzir(p, ordem, pautaId) {
     oficial.oficial = true; materias = numerar(materias.concat([oficial]));
     c.afirmacoes[0].fontes.push(oficial.n);
   }
-  // texto, revisor, travas
+  return redigir(p, ordem, pautaId, c, materias, oficial);
+}
+// 2ª metade do caminho (texto → revisor → travas → mensagem), com os fatos JÁ checados.
+// Separada em 24/12/2026: os Reels tirados do vídeo longo (robo/cortes.js) entram aqui, sem pesquisar de novo.
+async function redigir(p, ordem, pautaId, c, materias, oficial) {
   const cab = ['🐍 JARARACA · ' + hoje() + ' · PAUTA ' + ordem + ' · nota ' + p.nota + '/10', 'ID: ' + pautaId,
-    (FORMATOS[p.formato] || p.formato) + (p.formato_motivo ? ' — ' + p.formato_motivo : '') + (p.segundo_formato ? ' (2ª opção: ' + p.segundo_formato + ')' : ''),
+    (FORMATOS[p.formato] || (p.formato === 'youtube_longo' ? '▶️ Vídeo longo do YouTube' : p.formato)) + (p.formato_motivo ? ' — ' + p.formato_motivo : '') + (p.segundo_formato ? ' (2ª opção: ' + p.segundo_formato + ')' : ''),
     p.titulo_curto, '📰 ' + p.noticia.titulo + ' — ' + p.noticia.veiculo, ''];
   if (c.status_atual === 'REVERTIDO OU SUSPENSO') cab.push('🚨 ATENÇÃO: segundo as matérias, a medida foi revertida ou suspensa.', '');
   if (oficial) cab.push('📜 Fonte oficial conferida: ' + oficial.dominio + ' — ' + oficial.titulo, '');
@@ -1193,6 +1197,6 @@ if (require.main === module) {
 module.exports = { schemaConteudo, emPortugues, textosDoPost, principal, avisoDoDia, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
   reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero, resumoDoDia, ehRodadaDaTarde, datasDoCalendario, rodadaAgendada, rodadaLigada,
   // usados pela pauta sob encomenda (robo/encomenda.js)
-  produzir, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,
+  produzir, redigir, chaves, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,
   // usados pelos especiais (robo/especiais.js)
   listaFatos, gemini, telegram, cartao, blocosDetalhes, schemaConteudo, corrigirTravas, SISTEMA_TEXTO, salvarPauta, botoesPauta, revisar, fmtData, DIR_PAUTAS, numerosDe, cfg };

@@ -33,11 +33,32 @@ function linkDoPedido(texto) {
 // formato escrito no pedido ("/pauta carrossel: …", "faz um reel sobre…"); '' = a IA escolhe, como no diário
 function formatoDoPedido(texto, permitidos) {
   const t = String(texto || '').toLowerCase().replace(/https?:\/\/\S+/g, ' ');   // palavra dentro do link não conta
+  // vídeo longo do YouTube: fora da lista de formatos do diário (a IA nunca escolhe sozinha), só vale quando você pede
+  if (/\bv[ií]deo longo\b/.test(t)) return 'youtube_longo';
   const achado = /\bcarross[eé]l\b/.test(t) ? 'carrossel'
     : /\b(reel|reels|v[ií]deo)\b/.test(t) ? 'reel_narrado'
     : /\b(imagem|imagem [uú]nica|post [uú]nico|card)\b/.test(t) ? 'imagem' : '';
   return achado && (permitidos || []).includes(achado) ? achado : '';
 }
+
+// "reels do J261220-2" (é o que o botão ✂️ do vídeo longo manda) → o id do vídeo longo; senão ''
+function longoParaCortar(pedido) {
+  const m = String(pedido || '').match(/^reels?\s+d[oe]\s+(J\d{6}-\d+)$/i);
+  return m ? m[1].toUpperCase() : '';
+}
+
+// Vídeo longo sob encomenda: UM assunto só, dividido em capítulos (os do domingo juntam 5 assuntos)
+const LONGO = {
+  duracao: [120, 480],
+  instrucao: 'VÍDEO LONGO DO YOUTUBE SOBRE UM ASSUNTO SÓ — vídeo HORIZONTAL de 3 a 6 minutos (450 a 900 palavras de fala no total). '
+    + 'Estrutura em CAPÍTULOS: no 1º bloco de cada capítulo, preencha "capitulo" com o título curto dele (até 40 caracteres); nos outros, deixe vazio. '
+    + 'Capítulos: "Abertura" (o gancho e por que importa, 2 a 3 blocos), de 3 a 5 capítulos de 4 a 6 blocos, cada um respondendo UMA pergunta diferente '
+    + '(o que aconteceu, os números, quem paga, o que diz cada lado quando estiver nos fatos, o princípio liberal no caso), e "Fechamento" (conclusão e CTA). '
+    + 'Cada capítulo tem de fazer sentido sozinho, porque depois vira um Reel. Cada bloco com 2 a 4 frases curtas. '
+    + 'NÃO encha linguiça: se os fatos checados forem poucos, faça um vídeo mais curto em vez de repetir ou inventar. '
+    + '"titulo_youtube": até 70 caracteres, forte, sem < nem >. "texto_capa": até 5 palavras (números em algarismos). '
+    + 'A "legenda" vira a descrição do vídeo: 2 a 3 parágrafos.'
+};
 
 // título da página do link (og:title ou <title>), para a IA saber de que notícia se trata. Falhou = '' (segue sem).
 async function tituloDoLink(url) {
@@ -65,7 +86,7 @@ async function virarPauta(d, P, pedido, link, tituloLink) {
     + (tituloLink ? '\nTÍTULO DA PÁGINA DO LINK: ' + tituloLink : ''), schema, 0.4, 'Encomenda');
   const pedido_formato = formatoDoPedido(pedido, permitidos);
   if (pedido_formato && pedido_formato !== r.formato) { r.formato = pedido_formato; r.formato_motivo = 'você pediu esse formato'; }
-  if (!permitidos.includes(r.formato)) r.formato = 'carrossel';
+  if (!permitidos.includes(r.formato) && r.formato !== pedido_formato) r.formato = 'carrossel';
   const manchete = String(tituloLink || r.manchete || pedido).trim();
   const noticia = {
     titulo: manchete, link: link || 'sem link (pauta sob encomenda)', data: Date.now(), chave: d.chave(manchete), assunto: r.titulo_curto,
@@ -106,11 +127,14 @@ async function montar() {
     console.log('pedido: ' + pedido);
     const rot = require('./roteiro').lerRoteiro(pedido);
     if (rot) { passo = 'montar o roteiro'; await montarRoteiro(d, rot, pedido); return; }
+    const longo = longoParaCortar(pedido);
+    if (longo) { passo = 'virar Reels'; await require('./cortes').virarReels(d, longo, () => novoId(d)); return; }
     const link = linkDoPedido(pedido);
     const p = await virarPauta(d, P, pedido, link, await tituloDoLink(link));
     console.log('→ ' + p.titulo_curto + ' [' + p.formato + '] — ' + p.noticia.titulo);
 
     const id = novoId(d);
+    if (p.formato === 'youtube_longo') Object.assign(p, { duracao: LONGO.duracao, instrucao_especial: LONGO.instrucao });
 
     passo = 'pesquisa, checagem e texto';
     const r = await d.produzir(p, '(encomenda)', id);
@@ -124,6 +148,8 @@ async function montar() {
     // você pediu, então o robô não barra assunto já entregue: só avisa
     const memoria = d.lerMemoria();
     const repetido = (memoria._temas || []).some(t => d.mesmoAssunto(p.titulo_curto + ' ' + p.noticia.titulo, t.t));
+    if (p.formato === 'youtube_longo') r.msg = '▶️ Título: ' + (r.k.titulo_youtube || r.k.gancho) + '\n🖼️ Capa: ' + (r.k.texto_capa || '—')
+      + '\n📑 Capítulos: ' + (r.k.roteiro || []).map(b => b.capitulo).filter(Boolean).join(' · ') + '\n\n' + r.msg;
     const cabeca = '📝 PAUTA SOB ENCOMENDA — você pediu: ' + resumo + (repetido ? '\n⚠️ assunto parecido com uma pauta entregue nos últimos dias' : '') + '\n\n';
     d.salvarPauta(id, p, r, [], {
       encomenda: { pedido, origem: process.env.ORIGEM || 'github', pedida_em: new Date().toISOString() },
@@ -170,4 +196,4 @@ if (require.main === module) {
   (process.argv.includes('--enviar') ? enviar() : process.argv.includes('--falhou') ? falhou() : montar())
     .catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { LIMITE_ROTEIRO, limparPedido, linkDoPedido, formatoDoPedido, LIMITE, montar, enviar };
+module.exports = { longoParaCortar, virarPauta, LONGO, LIMITE_ROTEIRO, limparPedido, linkDoPedido, formatoDoPedido, LIMITE, montar, enviar };
