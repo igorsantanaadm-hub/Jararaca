@@ -613,15 +613,44 @@ function fecharCarrossel(k) {
   if (cta) k.slides.push({ titulo: cta, texto: '@jararacacorp', visual: 'Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.', final: true });
 }
 const pedeFormato = p => ehReel(p) ? "o 'roteiro' (3 a 5 blocos)" : p.formato === 'carrossel' ? "os 'slides' (4 a 7 telas, sem o slide de CTA)" : "a 'manchete' e a 'nota_visual'";
+// v16.1: a IA não lembra o que escreveu ontem e caía sempre na mesma receita. Mostramos os últimos textos só para ela fugir da FORMA deles.
+function ultimosTextos(pautas, n = 6) {
+  return (pautas || []).filter(d => d && d.conteudo && String(d.conteudo.legenda || '').trim())
+    .sort((a, b) => String(b.criado || '').localeCompare(String(a.criado || ''))).slice(0, n)
+    .map(d => {
+      const k = d.conteudo, leg = String(k.legenda).replace(/\s+/g, ' ').trim();
+      const partes = ehReel(d) ? (k.roteiro || []).map(b => b.fala) : (k.slides || []).filter(x => !x.final).map(x => x.titulo);
+      const fim = String(partes.filter(Boolean).pop() || '').slice(-140);
+      return '- começo: "' + String(k.gancho || '').slice(0, 90) + '" · legenda abre: "' + leg.slice(0, 90) + '" · legenda fecha: "' + leg.slice(-110) + '"' + (fim ? ' · fim do ' + (ehReel(d) ? 'roteiro' : 'carrossel') + ': "' + fim + '"' : '');
+    }).join('\n');
+}
+function avisoRepeticao(pautas) {
+  const t = ultimosTextos(pautas);
+  return t ? '\n\nSEUS ÚLTIMOS TEXTOS (são de OUTROS casos: não tire daqui nenhum fato, número ou frase). Servem só para você NÃO repetir a forma: comece, conte e termine este de um jeito diferente deles:\n' + t : '';
+}
+// v16.2: primeiro a voz (texto corrido), depois o formato. Se a 1ª etapa falhar, a pauta sai como antes, sem rascunho.
+async function rascunhar(p, c, ia = gemini) {
+  if (p.instrucao_especial) return '';   // especiais têm estrutura própria
+  try {
+    const r = await ia(P.SYS_RASCUNHO, 'NOTÍCIA: ' + p.titulo_curto + '\n\nFATOS CHECADOS:\n' + listaFatos(c) + '\nNão dá para afirmar: ' + (c.nao_da_para_afirmar || 'nada'),
+      { type: 'OBJECT', properties: { texto: { type: 'STRING' } }, required: ['texto'] }, 1, 'Rascunho', cfg.modelo_texto);
+    return String((r && r.texto) || '').trim();
+  } catch (e) { log('  rascunho falhou (' + e.message + '): escrevendo direto no formato'); return ''; }
+}
+const blocoRascunho = t => t ? '\n\nRASCUNHO (o dono contando este caso a um amigo). É a VOZ do post: monte a legenda, os slides, a manchete ou a fala a partir dele, mantendo as palavras, a opinião e as tiradas; só corte e ajuste ao formato. '
+  + 'NÃO traduza de volta para linguagem de notícia. Se algo nele não estiver nos FATOS CHECADOS, deixe de fora:\n' + t : '';
 async function escrever(p, c) {
   const schema = schemaConteudo(p);
   const tema = temaDaPauta(p);
+  const rascunho = await rascunhar(p, c);
   const pedido = 'HOJE: ' + fmtData(new Date(), { day: '2-digit', month: '2-digit', year: 'numeric' }) + '\nFORMATO: ' + p.formato + '\nPAUTA: ' + p.titulo_curto + ' — ' + p.noticia.titulo + '\nTema do manual sugerido: ' + p.tema_manual
     + (tema ? '\n\nTEMA DO MANUAL MAIS PRÓXIMO (use o princípio, a objeção e o erro DESTE tema, escolhendo a objeção que mais combina com o caso; só troque de tema se outro for claramente melhor):\n' + tema : '')
     + '\n\nFATOS CHECADOS:\n' + listaFatos(c)
     + '\nLado A e Lado B documentados: ' + (temLadoAB(c) ? 'SIM' : 'NÃO (incoerencia_tipo = "não se aplica")')
     + '\nFalta confirmar: ' + (c.falta || 'nada') + '\nNão dá para afirmar: ' + (c.nao_da_para_afirmar || 'nada')
-    + (p.instrucao_especial ? '\n\nESTE É UM ESPECIAL FIXO — esta instrução vale acima das outras sobre estrutura e tom (as regras de fatos continuam):\n' + p.instrucao_especial : '');
+    + (p.instrucao_especial ? '\n\nESTE É UM ESPECIAL FIXO — esta instrução vale acima das outras sobre estrutura e tom (as regras de fatos continuam):\n' + p.instrucao_especial : '')
+    + (p.instrucao_especial ? '' : avisoRepeticao(pautasNoDisco()))
+    + blocoRascunho(rascunho);
   const completo = k => ehReel(p) ? (k.roteiro || []).length >= 3 : p.formato === 'carrossel' ? (k.slides || []).length >= 3 : !!String(k.manchete || '').trim();
   let k = await gemini(SISTEMA_TEXTO(), pedido, schema, 0.7, 'Texto', cfg.modelo_texto);
   if (!completo(k)) {
@@ -734,7 +763,6 @@ function travas(p, k, c) {
   const batidas = frasesBatidas(campos);
   if (batidas.length) alertas.push('frase batida: ' + batidas.join(', ') + ' — troque por um deboche específico deste caso');
   const segundos = (String(k.legenda || '').match(/\b(segundo|de acordo com|conforme)\b/gi) || []).length;
-  if (!p.instrucao_especial && String(k.legenda || '').trim() && !/\?\s*$/.test(String(k.legenda).trim())) alertas.push('legenda não termina com pergunta ao leitor (os comentários vêm dela)');
   if (segundos > 2) alertas.push('legenda com ' + segundos + ' "segundo…": parece matéria de jornal; nomeie as fontes no máximo 2 vezes');
   // a 1ª linha da legenda é o que aparece no feed: começar por "Segundo o…" desperdiça o gancho (análise de 27/11).
   // v12.1: o aviso não bastava (9 de 12 posts de 24/11 a 01/12 saíram assim) — o código põe o gancho na frente sozinho
@@ -981,7 +1009,7 @@ async function corrigirTravas(p, c, k) {
 // A checagem NÃO é refeita: os fatos, as fontes e o rodapé continuam os mesmos — só o texto muda.
 const INSTRUCOES = {
   curto: 'Deixe tudo mais curto e seco: corte adjetivo, repetição e rodeio. A manchete e os títulos dos slides têm de caber em uma linha, e a legenda deve perder pelo menos um terço do tamanho. Mantenha o mesmo fato, o mesmo número e o mesmo princípio.',
-  acido: 'Suba o tom: mais deboche e mais graça. Troque explicação por detalhe concreto do caso, use outra arma da lista ACIDEZ (falsa boa notícia, elogio falso, tradução, exagero óbvio), e faça a punchline específica deste caso, com cara de print. Nada de frase batida ("a conta sobra pra você", "com o seu dinheiro"). Continua proibido imputar crime ou dizer que alguém mentiu, roubou ou é corrupto — ataque o ato, a fala e o privilégio ("incoerente", "defendeu X e votou Y"). Nada de vida privada nem de família.',
+  acido: 'Suba o tom: mais deboche e mais graça. Troque explicação por detalhe concreto do caso, deixe a opinião mais clara e a mordida mais funda, com voz de gente contando o caso, sem empilhar frases de efeito, e termine com algo que só serve para este caso. Nada de frase batida ("a conta sobra pra você", "com o seu dinheiro"). Continua proibido imputar crime ou dizer que alguém mentiu, roubou ou é corrupto — ataque o ato, a fala e o privilégio ("incoerente", "defendeu X e votou Y"). Nada de vida privada nem de família.',
   formato: 'Reescreva o conteúdo para o novo formato, aproveitando os mesmos fatos checados e o mesmo princípio.'
 };
 // atalho do botão → instrução; 'livre' é a frase que o editor escreveu
@@ -1190,7 +1218,7 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { schemaConteudo, emPortugues, textosDoPost, principal, avisoDoDia, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
+module.exports = { rascunhar, blocoRascunho, ultimosTextos, avisoRepeticao, schemaConteudo, emPortugues, textosDoPost, principal, avisoDoDia, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
   reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero, resumoDoDia, ehRodadaDaTarde, datasDoCalendario, rodadaAgendada, rodadaLigada,
   // usados pela pauta sob encomenda (robo/encomenda.js)
   produzir, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,

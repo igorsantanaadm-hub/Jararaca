@@ -89,8 +89,18 @@ t('v15.0: frase batida e legenda com "segundo" demais geram alerta; texto espec�
   assert.ok(/legenda com 3 "segundo…"/.test(a), a);
   assert.ok(!/termina com pergunta/.test(a), a);
   const semPergunta = Object.assign(base(), { manchete: 'Show de R$ 320 mil', legenda: 'Show caro. Segundo o g1, custou R$ 320 mil.' });
-  assert.ok(/não termina com pergunta/.test(r.travas(img, semPergunta, c0).alertas.join()));
+  assert.ok(!/pergunta/.test(r.travas(img, semPergunta, c0).alertas.join()));   // v16.1: o fim da legenda é livre
   const P = require('./prompts');
+  // v16.0: o fim copiado do exemplo do prompt é barrado, e o prompt não traz mais o exemplo que a IA copiava
+  const chuta = Object.assign(base(), { manchete: 'Show de R$ 320 mil', legenda: 'Show caro. Segundo o g1, custou R$ 320 mil. Chuta: quanto tempo até o próximo?' });
+  assert.ok(/"chuta" \(legenda\)/.test(r.travas(img, chuta, c0).alertas.join()));
+  for (const x of ['VOZ (v16.1', 'REPERTÓRIO, não lista de tarefas', 'MESMA RÉGUA']) assert.ok(P.SYS_CONTEUDO.includes(x), x);
+  const velho = { formato: 'reel_narrado', criado: '2026-12-01', conteudo: { gancho: 'antigo', legenda: 'Legenda antiga.', roteiro: [{ fala: 'a' }, { fala: 'fim antigo' }] } };
+  const novo = { formato: 'carrossel', criado: '2026-12-20', conteudo: { gancho: 'novo', legenda: 'Legenda nova.', slides: [{ titulo: 'fim novo' }, { titulo: 'Manda', final: true }] } };
+  const u = r.ultimosTextos([velho, novo, { criado: '2026-12-21' }, null]);
+  assert.ok(u.indexOf('fim novo') >= 0 && u.indexOf('fim novo') < u.indexOf('fim antigo') && !/Manda/.test(u), u);
+  assert.strictEqual(r.ultimosTextos([velho, novo], 1).split('\n').length, 1); assert.strictEqual(r.avisoRepeticao([]), '');
+  assert.ok(!/Que eficiência|item da cesta/.test(P.SYS_CONTEUDO));
   assert.ok(/ACIDEZ/.test(P.SYS_CONTEUDO) && /TEMA DIFERENTE/.test(P.SYS_TRIAGEM));
 });
 t('linguagem, CTA, enquete e incoerência sem Lado A/B geram alerta', () => {
@@ -530,5 +540,19 @@ t('hospedar: 403 de "rule timeout" do GitHub é passageiro (tenta de novo), 403 
     console.log('✅ hospedar: no render remoto o arquivo sobe por git push, sem a API (e cai na API se o push falhar)');
   } catch (e) { console.error('❌ hospedar (assíncrono):', e.message); process.exitCode = 1; }
   finally { global.fetch = fetch0; if (pat0 === undefined) delete process.env.JARARACA_PAT; else process.env.JARARACA_PAT = pat0; h.github.espera = 20000; }
+})();
+// v16.2: rascunho na voz do dono antes do formato (assíncrono)
+(async () => {
+  try {
+    const c = { afirmacoes: [{ texto: 'O show custou R$ 320 mil', status: 'CONFIRMADO', fontes: [1, 2], veiculos: ['g1', 'Estadão'] }] };
+    const p = { titulo_curto: 'Show caro', formato: 'carrossel' };
+    let visto; const ia = async (sis, ped) => { visto = [sis, ped]; return { texto: ' Olha que beleza. ' }; };
+    assert.strictEqual(await r.rascunhar(p, c, ia), 'Olha que beleza.');
+    assert.ok(/R\$ 320 mil/.test(visto[1]) && /amigo/.test(visto[0]));
+    assert.strictEqual(await r.rascunhar(p, c, async () => { throw new Error('sem cota'); }), '', 'falha não derruba a pauta');
+    visto = null; assert.strictEqual(await r.rascunhar(Object.assign({ instrucao_especial: 'x' }, p), c, ia), ''); assert.strictEqual(visto, null);
+    assert.strictEqual(r.blocoRascunho(''), ''); assert.ok(r.blocoRascunho('oi').endsWith('oi'));
+    console.log('✅ rascunho: escreve a voz antes do formato, não vale para especiais e não trava se a IA cair');
+  } catch (e) { console.error('❌ rascunho (assíncrono):', e.message); process.exitCode = 1; }
 })();
 console.log('\n' + n + ' testes passaram.');
