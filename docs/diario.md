@@ -550,3 +550,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Descartadas 7 pendentes: J261211-2, J261214-1, J261216-52, J261216-54, J261217-1, J261218-2 e J261220-4. Só mudou o status; nenhuma tinha arte nem horário. Depois, também as 3 aprovadas sem horário: J261213-1, J261218-51 e J261220-2.
 - J261223-1 (reserva) segue pendente: o roteiro chama de MITO o que o FATO confirma (Ipea, Gini −15,9%). O Igor pediu a correção: roteiro reescrito (v2, só com os fatos já checados), travas ok, aprovada.
 - Editor-chefe: tarefa agendada no Claude, todo dia às 15h12 (a rodada das 14h07 já terminou às 14h27), lê as pautas e só recomenda (não aprova, não descarta, não publica).
+
+## 2026-12-24 — Vídeo longo por encomenda e vídeo longo → Reels (pedido do Igor)
+- `/pauta vídeo longo: assunto` faz um vídeo de um assunto só. `/pauta reels do <id>` ou o botão ✂️ tiram um Reel por capítulo (`robo/cortes.js`).
+- Reel novo em vez de corte: o longo é horizontal e o capítulo não se sustenta sozinho. Usa só os fatos já checados da pauta de origem.
+- Ficam de fora os assuntos que já saíram em Reel ou foram descartados. Aprovado, vai para a reserva, para não tomar a vaga da notícia do dia.
+- `diario.produzir` foi dividido: `redigir` é a metade do texto, sem mudar o caminho das pautas do dia.
