@@ -1,14 +1,6 @@
 {
   "_temas": [
     {
-      "t": "Piscinão milionário alaga antes da inauguração em SP (Piscinão de R$ 145 milhões alaga antes da inauguração em SP) Piscinão de R$ 145 milhões alaga antes da inauguração",
-      "ts": 1797757874669
-    },
-    {
-      "t": "Salários de juízes acima do teto (96,7% dos juízes ganham acima do teto de R$ 46 mil mesmo após regra do STF) Salários de juízes acima do teto",
-      "ts": 1797786482932
-    },
-    {
       "t": "Medida provisória exige bens do DF para BRB (MP de Lula exige bens e receitas do DF para recuperação do BRB) MP de Lula exige bens do DF",
       "ts": 1797786765701
     },
@@ -23,8 +15,6 @@
   ],
   "_barradas": {},
   "_rodadas": {
-    "2026-12-17-manha": "2026-12-17T09:09:19.322Z",
-    "2026-12-17-tarde": "2026-12-17T17:08:01.063Z",
     "2026-12-18-manha": "2026-12-18T09:09:10.497Z",
     "2026-12-18-tarde": "2026-12-18T17:07:59.405Z",
     "2026-12-19-manha": "2026-12-19T09:09:21.888Z",
@@ -35,11 +25,10 @@
     "2026-12-21-tarde": "2026-12-21T17:08:02.297Z",
     "2026-12-22-tarde": "2026-12-22T17:08:02.491Z",
     "2026-12-23-tarde": "2026-12-23T17:08:05.296Z",
-    "2026-12-24-tarde": "2026-12-24T17:07:56.954Z"
+    "2026-12-24-tarde": "2026-12-24T17:07:56.954Z",
+    "2026-12-25-tarde": "2026-12-25T17:08:23.455Z"
   },
-  "_worker": "2026-12-24T17:07:56.954Z",
-  "piscinao de r 145 milhoes alaga antes da inauguracao em sp": 1797757874669,
-  "96 7 dos juizes ganham acima do teto de r 46 mil mesmo apos regra do s": 1797786482932,
+  "_worker": "2026-12-25T17:08:23.455Z",
   "mp de lula exige bens e receitas do df para recuperacao do brb": 1797786765701,
   "congresso aprova loa 2027 com superavit de r 108 5 bilhoes e r 7 5 tri": 1797844231911,
   "anvisa proibe protetor solar e perfume sem registro sanitario veja mar": 1798132326499

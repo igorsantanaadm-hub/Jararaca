@@ -579,3 +579,13 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Cada caso pesquisado passa pela checagem normal (2 veículos ou fonte oficial), com até 3 tentativas por mês. Só fato CONFIRMADO vai ao roteiro. Mês sem caso é avisado no Telegram; com menos de 8 meses, não prepara.
 - `pesquisar` aceita período `{ de, ate }`. Casos pesquisados ficam em `casos` na própria pauta (o ✂️ Reels lê de lá). Gasto estimado: 40 a 150 créditos da Tavily por pedido.
 - Testado com IA, busca e Telegram simulados; falta a rodada real (qualidade das manchetes antigas e tamanho do texto).
+
+## 2026-12-25 — Piloto de vídeo com IA no Fafito **[motor]**
+- Pedido do Igor: vídeo de piada com cenas de IA. O piloto fica no repositório `fafito-ofertas` (`src/piada.py`) e não publica; nada mudou no código do Jararaca.
+- Vale para todos os robôs: nenhum gerador de vídeo ou imagem da API do Gemini é grátis (tabela oficial de 25/12). O Veo foi desligado em 22/10/2026; o substituto, Gemini Omni 1.2 Flash, custa cerca de US$ 0,07 por segundo em 720p.
+- Decisão do Igor: custo 0. O robô escreve o roteiro e monta; as cenas são feitas à mão num app grátis (Google Vids ou Flow) e entram pelo link do Google Drive.
+
+## 25/12/2026 — [motor] filtro de assunto sério ampliado nos estilos
+- Pedido do Igor: o filtro só pegava morte e tragédia; "homem é baleado" ou "casos de câncer" podiam sair com bonecos coloridos.
+- `estilos.assuntoSerio` agora pega também violência, crime, doença, preconceito, desaparecimento, demissão em massa e fome. Nesses, só os estilos sóbrios da lista do canal.
+- Ficam de fora de propósito: "tiro de meta", "presa" (bicho), técnico demitido. Mesmo `robo/estilos.js` nos cinco canais. Teste novo.
