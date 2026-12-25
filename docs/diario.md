@@ -567,3 +567,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Reel novo em vez de corte: o longo é horizontal e o capítulo não se sustenta sozinho. Usa só os fatos já checados da pauta de origem.
 - Ficam de fora os assuntos que já saíram em Reel ou foram descartados. Aprovado, vai para a reserva, para não tomar a vaga da notícia do dia.
 - `diario.produzir` foi dividido: `redigir` é a metade do texto, sem mudar o caminho das pautas do dia.
+
+## 25/12/2026 — [motor] filtro de assunto sério ampliado nos estilos
+- Pedido do Igor: o filtro só pegava morte e tragédia; "homem é baleado" ou "casos de câncer" podiam sair com bonecos coloridos.
+- `estilos.assuntoSerio` agora pega também violência, crime, doença, preconceito, desaparecimento, demissão em massa e fome. Nesses, só os estilos sóbrios da lista do canal.
+- Ficam de fora de propósito: "tiro de meta", "presa" (bicho), técnico demitido. Mesmo `robo/estilos.js` nos cinco canais. Teste novo.
