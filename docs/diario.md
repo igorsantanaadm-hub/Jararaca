@@ -567,3 +567,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Reel novo em vez de corte: o longo é horizontal e o capítulo não se sustenta sozinho. Usa só os fatos já checados da pauta de origem.
 - Ficam de fora os assuntos que já saíram em Reel ou foram descartados. Aprovado, vai para a reserva, para não tomar a vaga da notícia do dia.
 - `diario.produzir` foi dividido: `redigir` é a metade do texto, sem mudar o caminho das pautas do dia.
+
+## 2026-12-25 — Piloto de vídeo com IA no Fafito **[motor]**
+- Pedido do Igor: vídeo de piada com cenas de IA. O piloto fica no repositório `fafito-ofertas` (`src/piada.py`) e não publica; nada mudou no código do Jararaca.
+- Vale para todos os robôs: o Veo foi desligado na API do Gemini em 22/10/2026. O substituto é o Gemini Omni 1.2 Flash (`gemini-omni-1.2-flash`), cerca de US$ 0,07 por segundo em 720p, sem versão grátis.
+- Usar chave de um projeto do Google separado para o vídeo: ligar a cobrança no projeto da chave grátis faz o texto e a voz serem cobrados também.
