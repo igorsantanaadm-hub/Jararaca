@@ -1,0 +1,273 @@
+{
+  "id": "J261224-53",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-25T01:42:50.607Z",
+  "formato": "carrossel",
+  "pauta": {
+    "titulo_curto": "Novas diretrizes econômicas do governo federal",
+    "nota": 7,
+    "noticia": {
+      "titulo": "Governo federal anuncia novas diretrizes econômicas e fiscais para o próximo período",
+      "link": "sem link (pauta sob encomenda)",
+      "data": 1798162920313,
+      "chave": "governo federal anuncia novas diretrizes economicas e fiscais para o p",
+      "assunto": "Novas diretrizes econômicas do governo federal",
+      "veiculo": "pedido do Igor",
+      "encomenda": true
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O futuro ministro da Fazenda, Luiz Carlos Trabuco, anunciou nesta quarta-feira (23) os nomes que vão integrar a equipe econômica, incluindo Felipe Salto para a Secretaria do Tesouro Nacional.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          8
+        ],
+        "veiculos": [
+          "g1",
+          "Agência Brasil"
+        ]
+      },
+      {
+        "texto": "Trabuco também anunciou George Santoro para a Secretaria Executiva e Samuel Pessôa para a Secretaria de Política Econômica.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          2
+        ],
+        "veiculos": [
+          "Agência Brasil"
+        ]
+      },
+      {
+        "texto": "Felipe Salto defendeu em artigo no blog do Ibre uma proposta chamada \"2+4\", que prevê um superávit primário estrutural de 2% do PIB e meta de inflação de 4%.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          6,
+          7,
+          9
+        ],
+        "veiculos": [
+          "g1",
+          "kdbnoticias.com.br",
+          "enmagora.com.br"
+        ]
+      },
+      {
+        "texto": "A taxa básica de juros está atualmente em 13,75% ao ano.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          6,
+          8
+        ],
+        "veiculos": [
+          "g1",
+          "kdbnoticias.com.br"
+        ]
+      },
+      {
+        "texto": "As diretrizes e propostas econômicas divulgadas fazem parte de estudos e posições defendidas por economistas e não de decisões já adotadas pelo governo.",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          9
+        ],
+        "veiculos": [
+          "enmagora.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "AINDA NÃO VALE",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Que as propostas e diretrizes citadas já sejam medidas oficiais do governo.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": [
+      "rechecado com 5 matéria(s) a mais (busca por fato)",
+      "rebaixei \"Trabuco também anunciou George Santoro para a Secr…\" (só 1 veículo independente)",
+      "rebaixei \"As diretrizes e propostas econômicas divulgadas fa…\" (só 1 veículo independente)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "⚠️ revisar [fato sem apoio] \"Luiz Carlos Trabuco\" — sugestão: \"o novo ministro\" — O nome do futuro ministro não está confirmado nos fatos fornecidos.",
+    "🪝 gancho trocado pela opção mais forte — É o gancho mais irônico, engraçado e específico sobre o perfil dos anúncios econômicos.",
+    "✏️ corrigido [imprecisão] \"Luiz Carlos Trabuco\" → \"o novo ministro\" — Nome do futuro ministro da Fazenda está incorreto segundo os fatos checados. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "g1.globo.com",
+      "titulo": "Trabuco anuncia Felipe Salto no Tesouro Nacional; veja as propostas para meta de inflação e ajuste das contas públicas | G1",
+      "url": "https://g1.globo.com/economia/noticia/2026/12/23/trabuco-anuncia-felipe-salto-no-tesouro-nacional-veja-suas-propostas-para-meta-de-inflacao-e-ajuste-das-contas-publicas.ghtml",
+      "data": "Wed, 23 Dec 2026 16:14:35 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "agenciabrasil.ebc.com.br",
+      "titulo": "Trabuco anuncia equipe econômica do Ministério da Fazenda | Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/trabuco-anuncia-equipe-economica-do-ministerio-da-fazenda",
+      "data": "Thu, 24 Dec 2026 01:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "infomoney.com.br",
+      "titulo": "Quem é Samuel Pessôa, economista convidado por Trabuco para integrar a Fazenda",
+      "url": "https://www.infomoney.com.br/politica/quem-e-samuel-pessoa-economista-convidado-por-trabuco-para-integrar-a-fazenda",
+      "data": "Tue, 22 Dec 2026 20:19:47 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "oglobo.globo.com",
+      "titulo": "Entre o rigor fiscal e os limites políticos de Lula: quem é quem na equipe econômica que Trabuco está montando",
+      "url": "https://oglobo.globo.com/economia/noticia/2026/12/23/entre-o-rigor-fiscal-e-os-limites-politicos-de-lula-quem-e-quem-na-equipe-economica-que-trabuco-esta-montando.ghtml",
+      "data": "Wed, 23 Dec 2026 03:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "estadao.com.br",
+      "titulo": "Governabilidade e ajuste fiscal vão pautar primeiros 100 dias de Lula 4 - Estadão",
+      "url": "https://www.estadao.com.br/politica/governabilidade-e-ajuste-fiscal-vao-pautar-primeiros-100-dias-de-lula-4",
+      "data": "Tue, 22 Dec 2026 08:30:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "kdbnoticias.com.br",
+      "titulo": "Trabuco anuncia Felipe Salto no Tesouro Nacional — kdbnoticias",
+      "url": "https://kdbnoticias.com.br/noticia/trabuco-anuncia-felipe-salto-no-tesouro-nacional-227593",
+      "data": "Wed, 23 Dec 2026 16:14:35 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "enmagora.com.br",
+      "titulo": "Inflação de 4% e dez cortes: conheça plano de Felipe Salto",
+      "url": "https://enmagora.com.br/felipe-salto-inflacao-4-por-cento-propostas-ajuste-fiscal",
+      "data": "Wed, 23 Dec 2026 17:24:44 GMT",
+      "oficial": false
+    },
+    {
+      "n": 8,
+      "dominio": "g1.globo.com",
+      "titulo": "Trabuco anuncia nomes da nova equipe econômica do próximo mandato de Lula | G1",
+      "url": "https://g1.globo.com/economia/noticia/2026/12/23/trabuco-anuncia-equipe-economica-do-proximo-mandato-de-lula.ghtml",
+      "data": "Wed, 23 Dec 2026 16:02:43 GMT",
+      "oficial": false
+    },
+    {
+      "n": 9,
+      "dominio": "enmagora.com.br",
+      "titulo": "Quem é quem na nova equipe econômica de Trabuco",
+      "url": "https://enmagora.com.br/quem-e-quem-equipe-economica-trabuco-lula",
+      "data": "Wed, 23 Dec 2026 17:14:12 GMT",
+      "oficial": false
+    },
+    {
+      "n": 10,
+      "dominio": "oglobo.globo.com",
+      "titulo": "Trabuco deve anunciar equipe da Fazenda nesta semana, diz agência. Veja quem são os cotados",
+      "url": "https://oglobo.globo.com/economia/noticia/2026/12/22/trabuco-deve-anunciar-equipe-da-fazenda-nesta-semana-diz-agencia-veja-quem-sao-os-cotados.ghtml",
+      "data": "Tue, 22 Dec 2026 19:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Novas diretrizes econômicas da equipe econômica",
+    "cartao_aconteceu": "O futuro ministro da Fazenda, Luiz Carlos Trabuco, anunciou a equipe econômica e Felipe Salto defendeu a proposta 2+4 com superávit de 2% do PIB e inflação de 4%.",
+    "cartao_debate": "Metas e diretrizes econômicas no papel resolvem a vida de quem trabalha?",
+    "cartao_lado": "Enquanto economistas debatem metas em artigos e gabinetes, a taxa básica de juros segue em 13,75% ao ano e a fatura continua vindo para quem acorda cedo.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Foca na limitação do apetite estatal por metas e na ilusão de que o planejamento de gabinetes substitui o mercado.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
+    "divergencia": "Liberais divergem sobre a eficácia de metas fiscais fixadas por burocratas versus a disciplina espontânea do mercado.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Promessa de superávit é o novo horóscopo da Faria Lima.",
+    "ganchos_alternativos": [
+      "Adivinha quem vai pagar a conta da nova planilha.",
+      "Mais uma meta no papel, mais um boleto na sua mesa."
+    ],
+    "legenda": "Mais uma temporada de metas e planilhas animando os gabinetes. Segundo o g1, a equipe econômica anunciada já vem com proposta de superávit de 2% do PIB e inflação de 4% no papel. Enquanto isso, a taxa básica de juros segue firme em 13,75% ao ano, longe da ficção dos artigos. É muita projeção bonita para pouco boleto a menos. Chuta: quanto tempo até a meta de superávit virar mais imposto novo?",
+    "cta": "Manda pra quem não aguenta mais meta no papel",
+    "story": "Você confia em meta de inflação divulgada em artigo de economista?",
+    "enquete": [
+      "Acredito sim",
+      "Só acredito na fatura"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Dentro do tom e das regras factuais do Jararaca.",
+    "capa": "foto",
+    "slides": [
+      {
+        "tipo": "fato",
+        "titulo": "A nova equipe e os planos",
+        "texto": "Segundo o g1, o futuro ministro o novo ministro anunciou nomes para a Fazenda e propostas de metas para o próximo período.",
+        "visual": "Foto com tratamento escuro e tarja amarela destacando o anúncio."
+      },
+      {
+        "tipo": "numero",
+        "titulo": "A meta no papel",
+        "texto": "A proposta ventilada inclui superávit de 2% do PIB e inflação de 4% em artigo recente.",
+        "visual": "Números gigantes em amarelo na tela preta.",
+        "destaque": "2% do PIB"
+      },
+      {
+        "tipo": "fato",
+        "titulo": "Enquanto isso, na vida real",
+        "texto": "A taxa básica de juros continua estagnada em 13,75% ao ano, longe das promessas dos gabinetes.",
+        "visual": "Gráfico simples com o valor atual dos juros."
+      },
+      {
+        "tipo": "fato",
+        "titulo": "A conta não fecha sozinha",
+        "texto": "Projetos e diretrizes ficam no artigo, mas a cobrança no CNPJ chega sempre no vencimento.",
+        "visual": "Ilustração minimalista de um documento oficial com carimbo."
+      },
+      {
+        "titulo": "Manda pra quem não aguenta mais meta no papel",
+        "texto": "@jararacacorp",
+        "visual": "Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.",
+        "final": true
+      }
+    ],
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": []
+  },
+  "historico": [
+    {
+      "ts": "2026-12-25T01:42:50.607Z",
+      "acao": "criado"
+    }
+  ],
+  "encomenda": {
+    "pedido": "Lula",
+    "origem": "github",
+    "pedida_em": "2026-12-25T01:42:50.606Z"
+  },
+  "mensagem_pendente": "🐍 JARARACA · 24/12 · PAUTA (encomenda) · nota 7/10\nID: J261224-53\n🗂️ Carrossel — Permite detalhar os anúncios e medidas de forma didática para o leitor. (2ª opção: imagem)\nNovas diretrizes econômicas do governo federal\n📰 Governo federal anuncia novas diretrizes econômicas e fiscais para o próximo período — pedido do Igor\n\n🔎 CHECAGEM (Tavily + Gemini, regras no código)\n✅ O futuro ministro da Fazenda, Luiz Carlos Trabuco, anunciou nesta quarta-feira (23) os nomes que vão integrar a equipe econômica, incluindo Felipe Salto para a Secretaria do Tesouro Nacional. — CONFIRMADO (g1, Agência Brasil) [1][2][8]\n🟡 Trabuco também anunciou George Santoro para a Secretaria Executiva e Samuel Pessôa para a Secretaria de Política Econômica. — FONTE ÚNICA (Agência Brasil) [2]\n✅ Felipe Salto defendeu em artigo no blog do Ibre uma proposta chamada \"2+4\", que prevê um superávit primário estrutural de 2% do PIB e meta de inflação de 4%. — CONFIRMADO (g1, kdbnoticias.com.br, enmagora.com.br) [1][6][7][9]\n✅ A taxa básica de juros está atualmente em 13,75% ao ano. — CONFIRMADO (g1, kdbnoticias.com.br) [1][6][8]\n🟡 As diretrizes e propostas econômicas divulgadas fazem parte de estudos e posições defendidas por economistas e não de decisões já adotadas pelo governo. — FONTE ÚNICA (enmagora.com.br) [9]\n📍 Status atual: AINDA NÃO VALE\n🚫 Não dá para afirmar: Que as propostas e diretrizes citadas já sejam medidas oficiais do governo.\n⚠️ Falta: nada\n🛡️ Ajustes do código: rechecado com 5 matéria(s) a mais (busca por fato); rebaixei \"Trabuco também anunciou George Santoro para a Secr…\" (só 1 veículo independente); rebaixei \"As diretrizes e propostas econômicas divulgadas fa…\" (só 1 veículo independente)\n\n🧭 Linha: liberal clássico — Foca na limitação do apetite estatal por metas e na ilusão de que o planejamento de gabinetes substitui o mercado.\n📚 Princípio: Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos\n   Onde liberais divergem: Liberais divergem sobre a eficácia de metas fiscais fixadas por burocratas versus a disciplina espontânea do mercado.\n   Contra: o governo devolve em serviços → a ação fiscal divide a sociedade entre pagadores e consumidores de impostos\n   Evitar: defender reforma tributária para simplificar como se tornasse o imposto justo\n\n🪝 Gancho: Promessa de superávit é o novo horóscopo da Faria Lima.\n   Alternativas: Adivinha quem vai pagar a conta da nova planilha. / Mais uma meta no papel, mais um boleto na sua mesa.\n\n🗂️ SLIDES (4:5 · 1080×1350) · 📷 capa com foto\n1) A NOVA EQUIPE E OS PLANOS — Segundo o g1, o futuro ministro o novo ministro anunciou nomes para a Fazenda e propostas de metas para o próximo período.\n   🎨 Foto com tratamento escuro e tarja amarela destacando o anúncio.\n2) A META NO PAPEL — A proposta ventilada inclui superávit de 2% do PIB e inflação de 4% em artigo recente. [número: 2% do PIB]\n   🎨 Números gigantes em amarelo na tela preta.\n3) ENQUANTO ISSO, NA VIDA REAL — A taxa básica de juros continua estagnada em 13,75% ao ano, longe das promessas dos gabinetes.\n   🎨 Gráfico simples com o valor atual dos juros.\n4) A CONTA NÃO FECHA SOZINHA — Projetos e diretrizes ficam no artigo, mas a cobrança no CNPJ chega sempre no vencimento.\n   🎨 Ilustração minimalista de um documento oficial com carimbo.\n5) MANDA PRA QUEM NÃO AGUENTA MAIS META NO PAPEL — @jararacacorp\n   🎨 Fundo amarelo #FEC901, CTA em preto (Anton) e logo grande.\n\n✍️ LEGENDA (com citação e CTA):\nMais uma temporada de metas e planilhas animando os gabinetes. Segundo o g1, a equipe econômica anunciada já vem com proposta de superávit de 2% do PIB e inflação de 4% no papel. Enquanto isso, a taxa básica de juros segue firme em 13,75% ao ano, longe da ficção dos artigos. É muita projeção bonita para pouco boleto a menos. Chuta: quanto tempo até a meta de superávit virar mais imposto novo?\n\nManda pra quem não aguenta mais meta no papel\n\n📱 STORY: Você confia em meta de inflação divulgada em artigo de economista? — Enquete: Acredito sim / Só acredito na fatura\n🏷️ Rodapé da arte: Fonte: g1 e Agência Brasil, 24/12/2026\n\n🧐 REVISOR:\n⚠️ revisar [fato sem apoio] \"Luiz Carlos Trabuco\" — sugestão: \"o novo ministro\" — O nome do futuro ministro não está confirmado nos fatos fornecidos.\n🪝 gancho trocado pela opção mais forte — É o gancho mais irônico, engraçado e específico sobre o perfil dos anúncios econômicos.\n✏️ corrigido [imprecisão] \"Luiz Carlos Trabuco\" → \"o novo ministro\" — Nome do futuro ministro da Fazenda está incorreto segundo os fatos checados. (2ª revisão)\n🛡️ TRAVAS: ⚠️ há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")\n🔧 Corrigido automaticamente: frase batida: \"quem produz\" (slide 4) — troque por um deboche específico deste caso\n\n🧾 PARECER\n✅ formato: 🗂️ Carrossel\n⚠️ fatos e números checados com fonte\n✅ sem comparação enganosa\n⚠️ status atual da medida — AINDA NÃO VALE\n👤 tema e princípio certos para o caso (Tributação)\n✅ linha do dia: liberal clássico\n✅ sem termo de risco, imputação, intenção ou vida privada\n✅ citação (nenhuma)\n✅ CTA único\n➖ módulo incoerência: não se aplica\n👤 visual dentro da identidade (a arte ainda não foi gerada)\n\n⚖️ VEREDITO DA IA: APROVÁVEL — Dentro do tom e das regras factuais do Jararaca. (revise os alertas)\nNada foi publicado: material para a sua aprovação.\n\n🔗 MATÉRIAS\n[0] Notícia original — sem link (pauta sob encomenda)\n[1] g1.globo.com — https://g1.globo.com/economia/noticia/2026/12/23/trabuco-anuncia-felipe-salto-no-tesouro-nacional-veja-suas-propostas-para-meta-de-inflacao-e-ajuste-das-contas-publicas.ghtml\n[2] agenciabrasil.ebc.com.br — https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/trabuco-anuncia-equipe-economica-do-ministerio-da-fazenda\n[3] infomoney.com.br — https://www.infomoney.com.br/politica/quem-e-samuel-pessoa-economista-convidado-por-trabuco-para-integrar-a-fazenda\n[4] oglobo.globo.com — https://oglobo.globo.com/economia/noticia/2026/12/23/entre-o-rigor-fiscal-e-os-limites-politicos-de-lula-quem-e-quem-na-equipe-economica-que-trabuco-esta-montando.ghtml\n[5] estadao.com.br — https://www.estadao.com.br/politica/governabilidade-e-ajuste-fiscal-vao-pautar-primeiros-100-dias-de-lula-4\n[6] kdbnoticias.com.br — https://kdbnoticias.com.br/noticia/trabuco-anuncia-felipe-salto-no-tesouro-nacional-227593\n[7] enmagora.com.br — https://enmagora.com.br/felipe-salto-inflacao-4-por-cento-propostas-ajuste-fiscal\n[8] g1.globo.com — https://g1.globo.com/economia/noticia/2026/12/23/trabuco-anuncia-equipe-economica-do-proximo-mandato-de-lula.ghtml\n[9] enmagora.com.br — https://enmagora.com.br/quem-e-quem-equipe-economica-trabuco-lula\n[10] oglobo.globo.com — https://oglobo.globo.com/economia/noticia/2026/12/22/trabuco-deve-anunciar-equipe-da-fazenda-nesta-semana-diz-agencia-veja-quem-sao-os-cotados.ghtml",
+  "cartao_pendente": "📝 PAUTA SOB ENCOMENDA — você pediu: \"Lula\"\n\n🐍 PAUTA J261224-53 · 🗂️ Carrossel · nota 7/10\n\n📌 TEMA: Novas diretrizes econômicas da equipe econômica\n📰 O QUE ACONTECEU: O futuro ministro da Fazenda, Luiz Carlos Trabuco, anunciou a equipe econômica e Felipe Salto defendeu a proposta 2+4 com superávit de 2% do PIB e inflação de 4%.\n💬 O QUE VAMOS DEBATER: Metas e diretrizes econômicas no papel resolvem a vida de quem trabalha?\n🎯 NOSSO LADO: Enquanto economistas debatem metas em artigos e gabinetes, a taxa básica de juros segue em 13,75% ao ano e a fatura continua vindo para quem acorda cedo.\n🪝 GANCHO: \"Promessa de superávit é o novo horóscopo da Faria Lima.\"\n\n⚠️ Ainda não vale\n⚠️ há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")\n✅ Checado · IA: aprovável"
+}
