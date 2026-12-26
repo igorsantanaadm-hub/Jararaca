@@ -510,6 +510,10 @@
     {
       "ts": "2026-12-26T23:10:53.854Z",
       "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2026-12-26T23:14:22.776Z",
+      "acao": "vídeo longo gerado (163 s, 20 MB)"
     }
   ],
   "especial": "youtube",
@@ -519,5 +523,44 @@
     "J261220-1",
     "J261226-1"
   ],
-  "render_pedido": "2026-12-26T23:10:53.854Z"
+  "arte": {
+    "variante": "youtube",
+    "video_url": "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261226-2/longo.mp4",
+    "arquivos": [
+      "pautas/J261226-2-arte/capa.jpg"
+    ],
+    "segundos": 163,
+    "mb": 19.6,
+    "capitulos": [
+      {
+        "ini": 0,
+        "titulo": "Abertura"
+      },
+      {
+        "ini": 19.127,
+        "titulo": "O Resgate do BRB"
+      },
+      {
+        "ini": 69.249,
+        "titulo": "O Piscinão de R$ 145 Milhões"
+      },
+      {
+        "ini": 107.847,
+        "titulo": "Arrecadação Trilionária"
+      },
+      {
+        "ini": 143.259,
+        "titulo": "Fechamento"
+      }
+    ],
+    "voz": "Gemini (Kore)",
+    "trilha": {
+      "arquivo": "propria-trap.mp3",
+      "titulo": "Trap — 808 deslizando, chimbal rápido, sino em tom menor (70/140 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-12-26T23:14:22.776Z"
+  }
 }
