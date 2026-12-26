@@ -1,6 +1,6 @@
 {
   "id": "J261226-2",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-12-26T23:08:52.128Z",
   "formato": "youtube_longo",
@@ -502,6 +502,14 @@
     {
       "ts": "2026-12-26T23:08:52.128Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-26T23:10:52.059Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-12-26T23:10:53.854Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
     }
   ],
   "especial": "youtube",
@@ -510,5 +518,6 @@
     "J261220-3",
     "J261220-1",
     "J261226-1"
-  ]
+  ],
+  "render_pedido": "2026-12-26T23:10:53.854Z"
 }
