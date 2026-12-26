@@ -1,6 +1,6 @@
 {
   "id": "J261224-52",
-  "status": "aprovado",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-12-25T01:35:00.218Z",
   "formato": "carrossel",
@@ -264,6 +264,14 @@
     {
       "ts": "2026-12-25T01:39:32.187Z",
       "acao": "arte gerada (carrossel, 6 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-26T22:02:04.117Z",
+      "acao": "publicado no Instagram (18171831811492324)"
+    },
+    {
+      "ts": "2026-12-26T22:02:13.565Z",
+      "acao": "arte do story gerada"
     }
   ],
   "encomenda": {
@@ -271,7 +279,6 @@
     "origem": "github",
     "pedida_em": "2026-12-25T01:35:00.218Z"
   },
-  "agendado": "2026-12-26T22:00:00.000Z",
   "com_principio": false,
   "arte": {
     "variante": "carrossel",
@@ -285,5 +292,35 @@
     ],
     "gerada": "2026-12-25T01:39:32.187Z",
     "foto": null
+  },
+  "publicacao": {
+    "id": "18171831811492324",
+    "permalink": "https://www.instagram.com/p/DhbYMnxjX5i/",
+    "quando": "2026-12-26T22:01:45+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261224-52/01-capa.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261224-52/02-numero.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261224-52/03-fato.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261224-52/04-promessa.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261224-52/05-linha.jpg",
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261224-52/06-fato.jpg"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "113428610355794_1889898212714184",
+      "permalink": "https://www.facebook.com/1838872944483378/posts/1889898212714184",
+      "pagina": "Jararaca Corporation"
+    },
+    "buffer": [
+      {
+        "servico": "twitter",
+        "nome": "jararacacorp",
+        "id": "6b3039592b0a87107475282a"
+      }
+    ]
+  },
+  "story_arte": {
+    "arquivo": "pautas/J261224-52-arte/story.png",
+    "gerada": "2026-12-26T22:02:13.565Z"
   }
 }
