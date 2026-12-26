@@ -14,6 +14,6 @@
   "scripts": {
     "start": "node robo/diario.js",
     "cliques": "node robo/cliques.js",
-    "test": "node robo/teste.js && node robo/teste-cliques.js && node robo/teste-arte.js"
+    "test": "node robo/teste.js && node robo/teste-cliques.js && node robo/teste-retrospectiva.js && node robo/teste-arte.js"
   }
 }

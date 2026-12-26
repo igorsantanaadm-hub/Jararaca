@@ -41,6 +41,14 @@ function formatoDoPedido(texto, permitidos) {
   return achado && (permitidos || []).includes(achado) ? achado : '';
 }
 
+// "/pauta retrospectiva 2026", "vídeo longo de retrospectiva do ano": não é notícia, é o especial Retrospectiva (vídeo longo com
+// um caso por mês do ano, robo/retrospectiva.js). Link, carrossel ou imagem = pauta comum. "Retrospectiva" no meio de uma manchete também.
+function ehRetrospectiva(texto) {
+  const t = String(texto || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (linkDoPedido(t) || /\b(carrossel|imagem|card|reels?)\b/.test(t)) return false;
+  return /^(?:(?:faz|faca|fazer|quero|queria|um|uma|video|longo|youtube|para|pro|o|a|de|da|do|com)[\s:,-]+)*retrospectiva\b/.test(t);
+}
+
 // "reels do J261220-2" (é o que o botão ✂️ do vídeo longo manda) → o id do vídeo longo; senão ''
 function longoParaCortar(pedido) {
   const m = String(pedido || '').match(/^reels?\s+d[oe]\s+(J\d{6}-\d+)$/i);
@@ -127,6 +135,12 @@ async function montar() {
     console.log('pedido: ' + pedido);
     const rot = require('./roteiro').lerRoteiro(pedido);
     if (rot) { passo = 'montar o roteiro'; await montarRoteiro(d, rot, pedido); return; }
+    if (ehRetrospectiva(pedido)) {
+      passo = 'montar a retrospectiva';
+      await require('./especiais').prepararEspecial('retrospectiva', { cfg: d.cfg, forcar: true,
+        encomenda: { pedido, origem: process.env.ORIGEM || 'github', pedida_em: new Date().toISOString() } });
+      return;
+    }
     const longo = longoParaCortar(pedido);
     if (longo) { passo = 'virar Reels'; await require('./cortes').virarReels(d, longo, () => novoId(d)); return; }
     const link = linkDoPedido(pedido);
@@ -196,4 +210,4 @@ if (require.main === module) {
   (process.argv.includes('--enviar') ? enviar() : process.argv.includes('--falhou') ? falhou() : montar())
     .catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { longoParaCortar, virarPauta, LONGO, LIMITE_ROTEIRO, limparPedido, linkDoPedido, formatoDoPedido, LIMITE, montar, enviar };
+module.exports = { longoParaCortar, virarPauta, LONGO, LIMITE_ROTEIRO, limparPedido, linkDoPedido, formatoDoPedido, ehRetrospectiva, LIMITE, montar, enviar };

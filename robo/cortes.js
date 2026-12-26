@@ -44,7 +44,7 @@ function jaSaiuEmReel(d, fonte, pautas) {
 // o que fazer com cada capítulo: { cap, fonte, pular } — pular = motivo, em português, para a mensagem
 function planejar(d, longo, pautas) {
   const ids = longo.fontes_pautas || [];
-  const fontes = ids.map(id => pautas.find(p => p.id === id)).filter(Boolean);
+  const fontes = ids.map(id => pautas.find(p => p.id === id) || (longo.casos || []).find(p => p.id === id)).filter(Boolean);
   return capitulosDoLongo(longo).map(cap => {
     const ja = pautas.find(p => p.corte_de && p.corte_de.id === longo.id && p.corte_de.capitulo === cap.titulo && p.status !== 'descartado');
     if (ja) return { cap, pular: 'já virou Reel (' + ja.id + ')' };

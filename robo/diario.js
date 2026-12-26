@@ -207,6 +207,7 @@ async function gemini(sistema, pedido, schema, temperatura, rotulo, modelo) {
 // ------------------------------------------------------------------ Tavily
 async function pesquisar(consulta, modo, dias) {
   // dias: janela da busca de notícias (padrão cfg.dias_busca); 0 = sem limite de data (especiais de história e de impostos, v13.2)
+  // { de, ate } = período fechado, em AAAA-MM-DD (retrospectiva do ano)
   // modo: 'avancada' (imprensa, 2 créditos), 'basica' (imprensa, 1 crédito), 'oficial' (sites oficiais, 1 crédito)
   const q = String(consulta || '').slice(0, 380);
   if (!q.trim()) return [];
@@ -215,7 +216,7 @@ async function pesquisar(consulta, modo, dias) {
     // v12.4: 'days' sumiu da documentação da Tavily; a janela vai por start_date (AAAA-MM-DD).
     // 'geral' = reserva sem o filtro de notícias (topic news às vezes volta vazio)
     : { query: q, topic: modo === 'geral' || dias === 0 ? 'general' : 'news',
-        ...(dias === 0 ? {} : { start_date: new Date(Date.now() - (dias || cfg.dias_busca || 4) * 86400000).toISOString().slice(0, 10) }),
+        ...(dias === 0 ? {} : dias && dias.de ? { start_date: dias.de, ...(dias.ate ? { end_date: dias.ate } : {}) } : { start_date: new Date(Date.now() - (dias || cfg.dias_busca || 4) * 86400000).toISOString().slice(0, 10) }),
         max_results: 8, search_depth: modo === 'avancada' ? 'advanced' : 'basic', include_answer: false, include_raw_content: true, exclude_domains: FORA_DA_BUSCA,
         ...(modo === 'geral' ? { country: 'brazil' } : {}) };
   CONTA.tavily += modo === 'avancada' ? 2 : 1;
@@ -1198,5 +1199,7 @@ module.exports = { schemaConteudo, emPortugues, textosDoPost, principal, avisoDo
   reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero, resumoDoDia, ehRodadaDaTarde, datasDoCalendario, rodadaAgendada, rodadaLigada,
   // usados pela pauta sob encomenda (robo/encomenda.js)
   produzir, redigir, chaves, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,
+  // usados pela retrospectiva (robo/retrospectiva.js)
+  pesquisar, pesquisarPauta, prepararTexto, reforcarChecagem,
   // usados pelos especiais (robo/especiais.js)
   listaFatos, gemini, telegram, cartao, blocosDetalhes, schemaConteudo, corrigirTravas, SISTEMA_TEXTO, salvarPauta, botoesPauta, revisar, fmtData, DIR_PAUTAS, numerosDe, cfg };

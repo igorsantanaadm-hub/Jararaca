@@ -46,6 +46,19 @@ const TIPOS = {
       + '(números em algarismos). A "legenda" vira a descrição do vídeo: 2 a 3 parágrafos resumindo, sem hashtags em excesso. '
       + 'Use fonte_id = o ID do 1º tema.'
   },
+  // só quando você pede (/pauta retrospectiva 2026, ou Actions → especiais → retrospectiva). Os casos vêm de robo/retrospectiva.js
+  retrospectiva: {
+    nome: 'Retrospectiva', emoji: '🎆', publicar: 'data que você escolher (só no YouTube)', temas: 12, escolhe: 12, formato: 'youtube_longo', duracao: [300, 660],
+    instrucao: 'ESPECIAL "RETROSPECTIVA DO ANO" — vídeo HORIZONTAL de 6 a 9 minutos (900 a 1300 palavras de fala no total) que conta o ano mês a mês '
+      + 'com os casos abaixo, NA ORDEM dada. Estrutura em CAPÍTULOS: no 1º bloco de cada capítulo, preencha "capitulo" com o título curto dele '
+      + '(até 40 caracteres); nos outros blocos, deixe "capitulo" vazio. Capítulos: "Abertura" (2 blocos: o que une o ano), um por caso, com o título '
+      + 'no modelo "Março: o caso" (3 blocos cada, 70 a 100 palavras de fala: o que aconteceu, o número ou quem paga, a ironia de sempre) e "Fechamento" '
+      + '(o que o ano mostrou, o princípio liberal e o CTA). TODOS os casos entram, nenhum fica de fora. '
+      + 'Conte no passado e situe pelo mês por extenso; nunca diga "hoje", "agora" nem "esta semana", mesmo que o fato checado diga. '
+      + 'A "SITUAÇÃO CONHECIDA ATÉ" de cada caso manda: se for um mês, não diga como o caso terminou; se o status é "AINDA NÃO VALE", diga que era proposta. '
+      + 'Cada bloco com 2 a 4 frases curtas. "titulo_youtube": até 70 caracteres, com a palavra Retrospectiva e o ano, sem caixa alta inteira, sem < nem >. '
+      + '"texto_capa": até 5 palavras (números em algarismos). A "legenda" vira a descrição do vídeo: 2 a 3 parágrafos. Use fonte_id = o ID do 1º caso.'
+  },
   bote: {
     nome: 'O Bote da Semana', emoji: '🐍', publicar: 'sexta', temas: 3, escolhe: 3, duracao: [55, 95],
     instrucao: 'ESPECIAL "O BOTE DA SEMANA" — o resumo da semana em 60 a 90 segundos (150 a 230 palavras de fala) com os temas '
@@ -228,7 +241,16 @@ async function prepararEspecial(tipo, opcoes = {}) {
   const feito = tipo === 'aconteceu' ? jaFeito(pautas, 'aconteceu') || jaFeito(pautas, 'mito') : jaFeito(pautas, tipo);
   if (!opcoes.forcar && feito) { log(t.nome + ': já preparado nas últimas 20 h — nada a fazer'); return null; }
   if (t.pesquisa) return prepararPesquisado(tipo, opcoes, d, pautas);
-  const candidatas = escolherPautas(pautas, tipo);
+  const retro = tipo === 'retrospectiva';
+  const R = require('./retrospectiva');
+  const ano = retro ? R.anoDoPedido((opcoes.encomenda || {}).pedido) : 0;
+  const { casos, faltam } = retro ? await R.casosDoAno(d, pautas, ano) : { casos: null, faltam: [] };
+  const candidatas = casos || escolherPautas(pautas, tipo);
+  const semMes = faltam.map(f => '• ' + R.MESES[f.mes - 1] + ': ' + f.motivo).join('\n');
+  if (retro && candidatas.length < R.MINIMO) {
+    await d.telegram(t.emoji + ' Retrospectiva ' + ano + ': não preparei. Só ' + candidatas.length + ' mês(es) com caso checado (mínimo ' + R.MINIMO + ').' + (semMes ? '\n' + semMes : ''));
+    return null;
+  }
   if (candidatas.length < (t.temas > 1 ? 2 : 1)) {
     await d.telegram(t.emoji + ' ' + t.nome + ': não preparei desta vez — a semana não tem pautas aprovadas ou publicadas suficientes'
       + (t.exigeNumero ? ' com um número checado' : '') + '.');
@@ -236,17 +258,22 @@ async function prepararEspecial(tipo, opcoes = {}) {
   }
   // a IA recebe só os fatos checados de cada pauta
   const blocoPauta = p => '[' + p.id + '] ' + ((p.pauta || {}).titulo_curto || '') + ' — ' + (((p.pauta || {}).noticia || {}).titulo || '')
+    + (retro ? '\nMÊS: ' + R.MESES[p.mes - 1] + ' de ' + ano + '\nSITUAÇÃO CONHECIDA ATÉ: ' + p.situacao_ate
+      + ((p.checagem || {}).nao_da_para_afirmar ? '\nNÃO DÁ PARA AFIRMAR: ' + p.checagem.nao_da_para_afirmar : '') : '')
     + '\nFATOS CHECADOS:\n' + d.listaFatos(Object.assign({ afirmacoes: [] }, p.checagem));
   const p = { formato: t.formato || 'reel_narrado', duracao: t.duracao, titulo_curto: t.nome, tema_manual: '', nota: 10,
-    noticia: { titulo: t.nome + ' — ' + candidatas.map(c => (c.pauta || {}).titulo_curto).join(' · '),
-      veiculo: 'pautas ' + candidatas.map(c => c.id).join(', '), data: Date.now(), link: candidatas.map(c => (c.publicacao || {}).permalink || c.id).join(' ') } };
+    noticia: { titulo: t.nome + (retro ? ' ' + ano : '') + ' — ' + candidatas.map(c => (c.pauta || {}).titulo_curto).join(' · '),
+      veiculo: 'pautas ' + candidatas.map(c => c.id).join(', '), data: Date.now(), link: candidatas.map(c => (c.publicacao || {}).permalink || c.id).join(' '),
+      ...(retro ? { encomenda: true } : {}) } };   // número no título de um caso não vale como checado
   const schema = d.schemaConteudo(p);
   schema.properties.fonte_id = { type: 'STRING' }; schema.required.push('fonte_id');
   const pedido = 'HOJE: ' + d.fmtData(new Date(), { day: '2-digit', month: '2-digit', year: 'numeric' }) + '\nFORMATO: ' + p.formato + '\n\n' + t.instrucao
     + '\n\nRegras que o especial não revoga: nenhum número, data, nome ou fato fora dos FATOS CHECADOS abaixo; números em algarismos na '
     + 'tela e por extenso na fala (a LEGENDA é texto escrito: algarismos); nada de imputar crime. Na legenda, cite os veículos dos fatos.'
-    + (t.formato === 'youtube_longo' ? '\n\nDURAÇÃO É OBRIGATÓRIA: no mínimo 750 palavras de fala no total (conte!). O vídeo de 22/11 saiu com 3 minutos — curto demais.' : '')
-    + '\n\nTEMAS DA SEMANA:\n\n'
+    + (retro ? '\n\nDURAÇÃO É OBRIGATÓRIA: no mínimo 900 palavras de fala no total (conte!).' : t.formato === 'youtube_longo' ? '\n\nDURAÇÃO É OBRIGATÓRIA: no mínimo 750 palavras de fala no total (conte!). O vídeo de 22/11 saiu com 3 minutos — curto demais.' : '')
+    + (retro ? '\n\nANO: ' + ano + '.' + (faltam.length ? ' Não há caso de ' + faltam.map(f => R.MESES[f.mes - 1]).join(', ') + ': não diga que o vídeo cobre todos os meses.' : '')
+      + (opcoes.encomenda ? '\nPEDIDO DO DONO (vale para o enfoque, não como fato): ' + opcoes.encomenda.pedido : '') : '')
+    + (retro ? '\n\nCASOS DO ANO:\n\n' : '\n\nTEMAS DA SEMANA:\n\n')
     + candidatas.map(blocoPauta).join('\n\n');
   let k = await d.gemini(d.SISTEMA_TEXTO(), pedido, schema, 0.6, t.nome, (opcoes.cfg || {}).modelo_texto);
   // fontes do especial: as pautas usadas (no Explica e no Quanto custa?, só a escolhida)
@@ -262,21 +289,25 @@ async function prepararEspecial(tipo, opcoes = {}) {
 
   // pauta salva como as outras (mesmo número do dia), com a marca do especial
   const prefixo = 'J' + new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: '2-digit', month: '2-digit', day: '2-digit' }).format(new Date()).replace(/-/g, '');
-  const id = prefixo + '-' + d.proximoNumero(fs.existsSync(DIR) ? fs.readdirSync(DIR) : [], prefixo);
+  // pedida pelo /pauta: número na faixa das encomendas (51+), para não brigar com o diário rodando junto
+  const id = prefixo + '-' + d.proximoNumero(fs.existsSync(DIR) ? fs.readdirSync(DIR) : [], prefixo, !!opcoes.encomenda);
   const msg = [t.emoji + ' ' + t.nome.toUpperCase() + ' · para publicar na ' + t.publicar, 'ID: ' + id,
-    'Temas: ' + fontes.map(f => '\n• ' + (f.pauta || {}).titulo_curto + ' (' + f.id + (f.publicacao && f.publicacao.permalink ? ', ' + f.publicacao.permalink : '') + ')').join(''),
+    'Temas: ' + fontes.map(f => '\n• ' + (f.pauta || {}).titulo_curto + ' (' + f.id + (f.publicacao && f.publicacao.permalink ? ', ' + f.publicacao.permalink : f.pesquisado ? ', ' + f.pauta.noticia.link : '') + ')').join('')
+      + (semMes ? '\n\n⚠️ Meses sem caso (nada passou na checagem):\n' + semMes : ''),
     '', '🪝 Gancho: ' + k.gancho].concat(k.titulo_youtube ? ['▶️ Título: ' + k.titulo_youtube, '🖼️ Capa: ' + (k.texto_capa || '—')] : [],
     (k.roteiro || []).some(b => b.capitulo) ? ['📑 Capítulos: ' + k.roteiro.filter(b => b.capitulo).map(b => b.capitulo).join(' · ')] : [], ['']).concat(corpo, [
     '', '✍️ LEGENDA:', d.legendaFinal(k),
     '', '🧐 REVISOR:' + (revisao.length ? '\n' + revisao.join('\n') : ' ✅ nada a corrigir'),
     '🛡️ TRAVAS: ' + (alertas.length ? '⚠️ ' + alertas.join(' | ') : '✅ nenhum alerta'),
-    '', 'Só fatos já checados das pautas acima, sem pesquisa nova. Aprove para gerar o vídeo; depois 📤 Publicar ou 🕗 Agendar.']).join('\n');
-  const ids = await d.telegram(msg, d.botoesPauta(id));
-  d.salvarPauta(id, p, { c, alertas, revisao, materias: [], k }, ids);
+    '', (retro ? 'Um caso por mês. Os do seu perfil têm os fatos da época; os outros (R' + ano + '-…) foram pesquisados e checados agora.' : 'Só fatos já checados das pautas acima, sem pesquisa nova.') + ' Aprove para gerar o vídeo; depois 📤 Publicar ou 🕗 Agendar.']).join('\n');
+  // na encomenda, quem manda no Telegram é o 2º tempo (encomenda.js --enviar), depois de salvar no GitHub
+  const ids = opcoes.encomenda ? [] : await d.telegram(msg, d.botoesPauta(id));
+  d.salvarPauta(id, p, { c, alertas, revisao, materias: [], k }, ids, opcoes.encomenda ? { encomenda: opcoes.encomenda, mensagem_pendente: msg } : {});
   // marca de especial + de onde veio (evita repetir tema no mesmo especial)
   const arq = path.join(DIR, id + '.json');
   const salva = lerJson(arq);
-  Object.assign(salva, { especial: tipo, fontes_pautas: fontes.map(f => f.id) });
+  Object.assign(salva, { especial: tipo, fontes_pautas: fontes.map(f => f.id) },
+    retro ? { casos: fontes.filter(f => f.pesquisado) } : {});   // casos pesquisados não têm arquivo próprio: ficam aqui (o ✂️ Reels usa)
   salva.pauta.duracao = t.duracao;
   fs.writeFileSync(arq, JSON.stringify(salva, null, 2) + '\n');
   log(t.nome + ': ' + id + ' enviado (' + fontes.map(f => f.id).join(', ') + ')');

@@ -139,6 +139,11 @@ t('pauta sob encomenda: /pauta lido, pedido limpo, link e formato pedidos', () =
   assert.strictEqual(e.longoParaCortar('reels do J261220-2'), 'J261220-2');
   assert.strictEqual(e.longoParaCortar('reel do governo sobre a taxa'), '');
 });
+t('retrospectiva (24/12): o pedido vira o especial de vídeo longo, não uma notícia; manchete, link e carrossel seguem comuns', () => {
+  const { ehRetrospectiva } = require('./encomenda');
+  for (const s of ['retrospectiva 2026', 'Retrospectiva', 'vídeo longo de retrospectiva do ano', 'faz uma retrospectiva 2026', 'youtube: retrospectiva']) assert.ok(ehRetrospectiva(s), s);
+  for (const s of ['Câmara divulga retrospectiva 2026', 'retrospectiva https://g1.globo.com/x', 'carrossel retrospectiva 2026', 'taxa das blusinhas', '']) assert.ok(!ehRetrospectiva(s), s);
+});
 t('pauta sob encomenda: números em faixa própria (51+), o diário e os especiais seguem do 1', () => {
   const { proximoNumero } = require('./diario');
   const dia = ['J261203-1.json', 'J261203-2.json', 'J261203-51.json', 'J261203-52-arte'];
