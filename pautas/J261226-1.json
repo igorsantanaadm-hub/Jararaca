@@ -340,7 +340,30 @@
     {
       "ts": "2026-12-26T17:12:43.828Z",
       "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2026-12-26T17:18:17.161Z",
+      "acao": "vídeo gerado (28 s, 4 telas, 3.6 MB)"
     }
   ],
-  "render_pedido": "2026-12-26T17:12:43.828Z"
+  "arte": {
+    "variante": "reel",
+    "avisos_fabrica": [],
+    "arquivos": [
+      "pautas/J261226-1-arte/reel.mp4"
+    ],
+    "segundos": 28,
+    "mb": 3.6,
+    "voz": "Gemini (Kore)",
+    "estilo": "3d",
+    "trilha": {
+      "arquivo": "propria-suspense.mp3",
+      "titulo": "Suspense — tímpano, relógio e piano em meio-tom (70 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-12-26T17:18:17.161Z",
+    "foto": null
+  }
 }
