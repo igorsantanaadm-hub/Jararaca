@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>{{base}}
+.arte{overflow:hidden}
+.arte > .raios{position:absolute !important;left:-300px;top:-420px;width:1680px;height:1680px;background:repeating-conic-gradient(#FEC901 0 7.5deg,#E3B200 7.5deg 15deg)}
+.arte > .chao{position:absolute !important;left:-100px;right:-100px;top:790px;height:800px;background:#0C0C0C;transform:rotate(-4deg)}
+.arte > .objeto{position:absolute !important;width:700px;left:190px;top:110px;filter:drop-shadow(0 26px 22px rgba(0,0,0,.45))}
+</style></head><body>
+<div class="arte">
+  <div class="raios"></div><div class="chao"></div><img class="objeto" src="{{html_figura}}" alt="">
+  <div class="tarja-linha"><div class="tarja" style="background:#0C0C0C;color:#FEC901">{{tarja}}</div></div>
+  <div style="flex:1 1 auto"></div>
+  <div class="anton" style="font-size:{{frase_px}}px; line-height:1.12; text-transform:uppercase; margin-bottom:36px">{{frase_inicio}} <span class="amarelo">{{frase_fim}}</span></div>
+  <div class="rodape"><div class="fontes">{{rodape}}</div><div class="assinatura"><img class="assin-logo" src="{{logo_icone}}" alt=""><div class="arroba">@jararacacorp</div></div></div>
+</div>
+</body></html>

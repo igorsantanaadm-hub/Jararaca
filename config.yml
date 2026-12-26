@@ -350,6 +350,11 @@ cta_no_ultimo_slide: true       # o CTA vai numa faixa amarela embaixo da punchl
 principio_por_semana: 2
 principio_nota_min: 8           # nota de encaixe (0 a 10) que a IA dá ao princípio no caso
 
+# Rodízio de capas do carrossel (26/12/2026). Sai a que está há mais tempo sem sair, entre as que servem para o assunto:
+#   cupom = cupom fiscal (só com valor em R$) · objeto = desenho grande (nunca em assunto sério) · atual = foto, número ou documento
+# Para tirar um modelo, apague o nome. Para voltar só à capa de antes: capas_rodizio: [atual]
+capas_rodizio: [cupom, objeto, atual]
+
 # ------------------------------------------------------------------ estilos visuais (24/12/2026)
 # A foto da capa e os vídeos de fundo do Reel são redesenhados num estilo diferente a cada post (o que está há mais tempo sem sair).
 # Texto, números, tarja e rodapé não mudam. Falhou? Sai com a foto ou o vídeo natural. Os Reels 3D (bonecos) e de gráfico seguem iguais.
