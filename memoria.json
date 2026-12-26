@@ -1,22 +1,35 @@
 {
   "_temas": [
     {
-      "t": "Medida provisória exige bens do DF para BRB (MP de Lula exige bens e receitas do DF para recuperação do BRB) MP de Lula exige bens do DF",
-      "ts": 1797786765701
-    },
-    {
-      "t": "Congresso aprova LOA com trilhões em despesas (Congresso aprova LOA 2027 com superávit de R$ 108,5 bilhões e R$ 7,5 trilhões em despesas) Congresso aprova Orçamento de 2027",
-      "ts": 1797844231911
-    },
-    {
       "t": "Anvisa proíbe marcas de cosméticos sem registro (Anvisa proíbe protetor solar e perfume sem registro sanitário; veja marcas) Anvisa proíbe protetor solar sem registro",
       "ts": 1798132326499
+    },
+    {
+      "t": "Nova estatal para assumir passivos do BRB (Câmara Legislativa do DF aprova criação de estatal para assumir passivos e obrigações do BRB) Nova estatal para assumir passivos do BRB",
+      "ts": 1798304884026
+    },
+    {
+      "t": "Empresa pública para assumir dívidas do BRB (Câmara Legislativa do DF aprova projeto que cria empresa pública para assumir dívidas e obrigações do BRB) Empresa pública para assumir dívidas do BRB",
+      "ts": 1798304884026
+    },
+    {
+      "t": "Novas diretrizes econômicas do governo federal (Governo federal anuncia novas diretrizes econômicas e fiscais para o próximo período) Novas diretrizes econômicas do governo federal",
+      "ts": 1798304884026
+    },
+    {
+      "t": "Fim da alíquota zero para água mineral (Água mineral perde alíquota zero de tributos) Fim da alíquota zero para água mineral",
+      "ts": 1798304884026
+    },
+    {
+      "t": "Arrecadação de impostos supera quatro trilhões (Governo Lula arrecada mais de R$ 4 trilhões em impostos) Governo arrecada mais de 4 trilhões",
+      "ts": 1798305071034
     }
   ],
-  "_barradas": {},
+  "_barradas": {
+    "governo lula quer pegar parte do premio de mais de r 1 bilhao da mega ": 1798305009429,
+    "governo que cria taxa para big techs usa amazon google e microsoft em ": 1798305034901
+  },
   "_rodadas": {
-    "2026-12-18-manha": "2026-12-18T09:09:10.497Z",
-    "2026-12-18-tarde": "2026-12-18T17:07:59.405Z",
     "2026-12-19-manha": "2026-12-19T09:09:21.888Z",
     "2026-12-19-tarde": "2026-12-19T17:07:54.787Z",
     "2026-12-20-manha": "2026-12-20T09:09:03.729Z",
@@ -26,10 +39,14 @@
     "2026-12-22-tarde": "2026-12-22T17:08:02.491Z",
     "2026-12-23-tarde": "2026-12-23T17:08:05.296Z",
     "2026-12-24-tarde": "2026-12-24T17:07:56.954Z",
-    "2026-12-25-tarde": "2026-12-25T17:08:23.455Z"
+    "2026-12-25-tarde": "2026-12-25T17:08:23.455Z",
+    "2026-12-26-tarde": "2026-12-26T17:08:03.991Z"
   },
-  "_worker": "2026-12-25T17:08:23.455Z",
-  "mp de lula exige bens e receitas do df para recuperacao do brb": 1797786765701,
-  "congresso aprova loa 2027 com superavit de r 108 5 bilhoes e r 7 5 tri": 1797844231911,
-  "anvisa proibe protetor solar e perfume sem registro sanitario veja mar": 1798132326499
+  "_worker": "2026-12-26T17:08:03.991Z",
+  "anvisa proibe protetor solar e perfume sem registro sanitario veja mar": 1798132326499,
+  "camara legislativa do df aprova criacao de estatal para assumir passiv": 1798304884025,
+  "camara legislativa do df aprova projeto que cria empresa publica para ": 1798304884026,
+  "governo federal anuncia novas diretrizes economicas e fiscais para o p": 1798304884026,
+  "agua mineral perde aliquota zero de tributos": 1798304884026,
+  "governo lula arrecada mais de r 4 trilhoes em impostos": 1798305071034
 }

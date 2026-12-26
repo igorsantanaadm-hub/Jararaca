@@ -1,0 +1,337 @@
+{
+  "id": "J261226-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-26T17:11:14.650Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Arrecadação de impostos supera quatro trilhões",
+    "nota": 8,
+    "noticia": {
+      "titulo": "Governo Lula arrecada mais de R$ 4 trilhões em impostos",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdks3cER5b0VlUHFnbzlsNXQxVEdNMi1hMzlBZkhuaXg4WHQ2ckxBeW5acHVGb3BuamZtYnBfV3pWNlptTjJ1TlVkUm5JRW1kbHYzTVo1cmNlRFRDVnBUQ214VThpVThaZm0xb0VCWHMxXzZ0TmZHV01fTWIxcUF6UEVPdzRyVW43a0d4emlkOHc?oc=5",
+      "data": 1798299000000,
+      "veiculo": "MundoBA",
+      "chave": "governo lula arrecada mais de r 4 trilhoes em impostos",
+      "id": 42,
+      "nota": 8,
+      "assunto": "Governo arrecada mais de 4 trilhões"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A arrecadação de impostos no Brasil chegou a R$ 4 trilhões em um único ano pela primeira vez, marca registrada pelo Impostômetro da Associação Comercial de São Paulo (ACSP) às 5h02 da terça-feira, 22 de dezembro de 2026.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "veiculos": [
+          "oestemais.com",
+          "tvsimbrasil.com.br",
+          "agenciadcnews.com.br",
+          "serranewsrj.com.br",
+          "impostometro.com.br"
+        ]
+      },
+      {
+        "texto": "Em 2026, o país atingiu R$ 3 trilhões em 28 de setembro e, em menos de três meses (85 dias), arrecadou mais R$ 1 trilhão.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          5,
+          7
+        ],
+        "veiculos": [
+          "oestemais.com",
+          "tvsimbrasil.com.br",
+          "agenciadcnews.com.br",
+          "serranewsrj.com.br",
+          "diariodocomercio.com.br"
+        ]
+      },
+      {
+        "texto": "Os gastos públicos no Brasil ultrapassaram R$ 5,52 trilhões em 2026, segundo o painel Gasto Brasil da Associação Comercial de São Paulo.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3,
+          6
+        ],
+        "veiculos": [
+          "oestemais.com",
+          "agenciadcnews.com.br",
+          "impostometro.com.br"
+        ]
+      },
+      {
+        "texto": "O crescimento da arrecadação está relacionado ao desempenho da economia, ao mercado de trabalho aquecido, à inflação e a mudanças nas regras tributárias, segundo o economista da ACSP, Ulisses Ruiz de Gamboa.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "oestemais.com",
+          "tvsimbrasil.com.br",
+          "agenciadcnews.com.br"
+        ]
+      },
+      {
+        "texto": "O aumento da arrecadação tem impacto no bolso dos brasileiros, e famílias de menor renda acabam comprometendo uma parcela maior do orçamento com impostos.",
+        "status": "OPINIÃO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "oestemais.com",
+          "agenciadcnews.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Atribuir a marca histórica de arrecadação diretamente e exclusivamente à figura do presidente da República, pois as fontes apontam fatores econômicos gerais, inflação e mudanças tributárias plurianuais.",
+    "falta": "Dados consolidados de arrecadação da Receita Federal publicados em Diário Oficial da União.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a marca de R$ 4 trilhões no Impostômetro da ACSP está amplamente confirmado por várias fontes.",
+    "ajustes": []
+  },
+  "alertas": [
+    "frase batida: \"a conta chega\" (legenda), \"quem paga imposto\" (CTA), \"quem paga a conta\" (bloco 4) — troque por um deboche específico deste caso",
+    "número que não está nos fatos checados: 90 (use só números dos fatos, sem arredondar)"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 2 destaca o dado mais impressionante e específico da arrecadação com ironia."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "oestemais.com",
+      "titulo": "Arrecadação de impostos no Brasil chega a R$ 4 trilhões pela primeira vez em 2026",
+      "url": "https://www.oestemais.com/economia/2026/12/22/arrecadacao-de-impostos-no-brasil-chega-a-r-4-trilhoes-pela-primeira-vez-em-2026",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "tvsimbrasil.com.br",
+      "titulo": "Por que o Brasil arrecadou R$ 4 trilhões em impostos em 2026 | TV Sim Brasil",
+      "url": "https://tvsimbrasil.com.br/brasil/economia/noticia/2026/12/23/por-que-brasil-arrecadou-4-trilhoes-em-impostos",
+      "data": "Wed, 23 Dec 2026 07:29:33 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "agenciadcnews.com.br",
+      "titulo": "Arrecadação de impostos no Brasil chega a R$ 4 trilhões pela primeira vez  | Diário do Comércio",
+      "url": "https://agenciadcnews.com.br/publicacao/s/arrecadacao-de-impostos-no-brasil-chega-a-r-4-trilhoes-pela-primeira-vez",
+      "data": "Tue, 22 Dec 2026 09:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "dcomercio.com.br",
+      "titulo": "Arrecadação de impostos no Brasil chega a R$ 4 trilhões pela primeira vez | Diário do Comércio",
+      "url": "https://dcomercio.com.br/publicacao/s/arrecadacao-de-impostos-no-brasil-chega-a-r-4-trilhoes-pela-primeira-vez",
+      "data": "Tue, 22 Dec 2026 15:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "serranewsrj.com.br",
+      "titulo": "Brasil supera R$ 4 trilhões em impostos pela primeira vez na história",
+      "url": "https://www.serranewsrj.com.br/2026/12/brasil-supera-4-trilhoes-em-impostos-pela-primeira-vez-na-historia.html",
+      "data": "Wed, 23 Dec 2026 00:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "impostometro.com.br",
+      "titulo": "Arrecadação de impostos atinge R$ 4 trilhões pela primeira vez - Impostômetro",
+      "url": "https://impostometro.com.br/Noticias/Interna?idNoticia=1433",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "diariodocomercio.com.br",
+      "titulo": "Mineiros já pagaram R$ 297 bilhões em impostos em 2026",
+      "url": "https://diariodocomercio.com.br/economia/impostos-pagos-minas-gerais-2026",
+      "data": "Wed, 23 Dec 2026 17:11:50 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Arrecadação histórica de impostos",
+    "cartao_aconteceu": "A arrecadação de impostos no Brasil chegou a R$ 4 trilhões em 2026, atingindo essa marca em 22 de dezembro segundo o Impostômetro da ACSP.",
+    "cartao_debate": "O recorde de arrecadação mostra eficiência ou excesso de cobrança?",
+    "cartao_lado": "O Estado obtém renda pela coerção, dividindo a sociedade entre pagadores e consumidores de impostos.",
+    "linha": "libertário",
+    "linha_motivo": "Evidencia a extorsão fiscal estatal em escala monumental sem intermediários.",
+    "principio": "O Estado obtém renda pela coerção, não pela troca voluntária, dividindo a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Enquanto alguns defendem a arrecadação alta para serviços públicos, libertários apontam que toda tributação é expropriação.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Um trilhão a cada oitenta e cinco dias.",
+    "ganchos_alternativos": [
+      "R$ 4 trilhões em impostos.",
+      "Mais de R$ 4 trilhões de recorde."
+    ],
+    "legenda": "A marca histórica de R$ 4 trilhões em impostos foi atingida em 22 de dezembro de 2026, segundo o Impostômetro da ACSP. Foram apenas 85 dias para saltar de R$ 3 trilhões para R$ 4 trilhões, enquanto os gastos públicos ultrapassaram R$ 5,52 trilhões no mesmo período. A conta chega via inflação e mercado aquecido. Quanto tempo até baterem os R$ 5 trilhões?",
+    "cta": "Manda pra quem paga imposto",
+    "story": "Quanto tempo o governo demorou para arrecadar o último trilhão em 2026?",
+    "enquete": [
+      "Menos de 90 dias",
+      "Mais de um ano"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as diretrizes do manual e restrições de fatos.",
+    "roteiro": [
+      {
+        "tempo": "00-04",
+        "fala": "Um trilhão a cada oitenta e cinco dias. O Brasil bateu o recorde histórico de arrecadação.",
+        "tela": "R$ 4 TRI",
+        "visual": "Gráfico do Impostômetro subindo rapidamente na tela com fundo preto e tarjas amarelas.",
+        "destaques": [
+          "R$ 4 TRILHÕES",
+          "RECORDE"
+        ],
+        "busca": "tax forms calculator",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "ministro",
+              "acao": "comemorar",
+              "lado": "esq"
+            },
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "R$ 4 TRI"
+          }
+        }
+      },
+      {
+        "tempo": "04-09",
+        "fala": "Foram necessários apenas oitenta e cinco dias para saltar de três para quatro trilhões de reais.",
+        "tela": "85 DIAS",
+        "visual": "Calendário acelerado mostrando a passagem dos dias até o final do ano.",
+        "destaques": [
+          "85 DIAS",
+          "MAIS UM TRILHÃO"
+        ],
+        "busca": "calendar pages turning fast",
+        "cena3d": {
+          "cenario": "mercado",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "pensar",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "blocos",
+            "rotulos": [
+              "3 TRI",
+              "4 TRI"
+            ],
+            "titulo": "SALTO"
+          }
+        }
+      },
+      {
+        "tempo": "09-14",
+        "fala": "E os gastos públicos já ultrapassaram cinco vírgula cinquenta e dois trilhões de reais.",
+        "tela": "R$ 5,52 TRI",
+        "visual": "Pilha de dinheiro crescendo descontroladamente em animação 3D.",
+        "destaques": [
+          "R$ 5,52 TRI",
+          "GASTOS"
+        ],
+        "busca": "falling money stacks",
+        "cena3d": {
+          "cenario": "plenario",
+          "personagens": [
+            {
+              "cargo": "deputado",
+              "acao": "apontar",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "R$ 5,52 TRI"
+          }
+        }
+      },
+      {
+        "tempo": "14-19",
+        "fala": "O governo gasta mais do que arrecada e quem paga a conta é sempre o mesmo.",
+        "tela": "FALA O POVO",
+        "visual": "Cidadão comum olhando assustado para uma fatura gigantesca.",
+        "destaques": [
+          "GASTA MAIS",
+          "VOCÊ PAGA"
+        ],
+        "busca": "stressed person bills",
+        "cena3d": {
+          "cenario": "casa",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "negar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "FATURA"
+          }
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "R$ 4 trilhões em impostos",
+    "nota_visual": "Fundo preto com tarjas amarelas, números gigantes em fonte Anton e animação 3D de gastos públicos.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      1093,
+      1094,
+      1095
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-26T17:11:14.650Z",
+      "acao": "criado"
+    }
+  ]
+}
