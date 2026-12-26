@@ -54,11 +54,12 @@ function rodapeDe(pauta) {
 // acha o número forte: dinheiro > percentual > número grande com unidade
 function extrairValor(textos) {
   const t = textos.filter(Boolean).join(' | ');
-  let m = t.match(/R\$\s?[\d.,]+\s?(?:mil(?:h[õo]es|h[ãa]o)?|bilh(?:[õo]es|[ãa]o)|trilh(?:[õo]es|[ãa]o))?/i);
+  // 26/12/2026: "R$ 24 BI" saía como "R$ 24" na capa (J261224-52): as abreviações mi, bi e tri também contam
+  let m = t.match(/R\$\s?[\d.,]+(?:\s?(?:mil(?:h[õo]es|h[ãa]o)?|bilh(?:[õo]es|[ãa]o)|trilh(?:[õo]es|[ãa]o)|mi|bi|tri)(?![a-zà-ú]))?/i);
   if (m) return m[0].replace(/\s+/g, ' ').trim().toUpperCase();
   m = t.match(/\d+(?:[.,]\d+)?\s?%/);
   if (m) return m[0].trim();
-  m = t.match(/\d[\d.,]*\s?(?:mil(?:h[õo]es|h[ãa]o)?|bilh(?:[õo]es|[ãa]o)|anos|vezes|meses)/i);
+  m = t.match(/\d[\d.,]*\s?(?:mil(?:h[õo]es|h[ãa]o)?|bilh(?:[õo]es|[ãa]o)|trilh(?:[õo]es|[ãa]o)|anos|vezes|meses|(?:mi|bi|tri)(?![a-zà-ú]))/i);
   if (m) return m[0].replace(/\s+/g, ' ').trim().toUpperCase();
   return null;
 }
@@ -256,9 +257,21 @@ function montarArtes(pauta, varianteForcada, foto) {
     const extras = (comCta ? 1 : 0) + (comPrincipio ? 1 : 0);
     const maxFatos = MAX_FATOS + 2 - extras;
     if (slides.length > maxFatos) slides = slides.slice(0, maxFatos - 1).concat(slides.slice(-1));
-    const capa = escolherCapa(pauta);
+    // 26/12/2026: rodízio de capas (robo/capas.js); "atual" = a de foto, número ou documento
+    const modelo = ['cupom', 'objeto'].includes(pauta.modelo_capa) && require('./capas').possiveis(pauta, lerConfig(), extrairValor([k.capa_numero])).includes(pauta.modelo_capa) ? pauta.modelo_capa : '';
+    const capa = modelo || escolherCapa(pauta);
     const rodapeSemFoto = rodapeDe(pauta);   // capa sem foto: o crédito da foto não entra
-    if (capa === 'numero') {
+    if (capa === 'cupom') {
+      const valor = extrairValor([k.capa_numero]);
+      paginas.push({ nome: '01-capa', capa, html: preencher('capa-cupom', { tarja, valor, apoio: String(k.capa_numero_apoio).replace(/^\p{Ll}/u, l => l.toUpperCase()), frase_inicio: f.inicio, frase_fim: f.fim,
+        rodape: rodapeSemFoto + ' · Cupom ilustrativo; valor conforme as fontes',
+        valor_px: valor.length <= 7 ? 200 : valor.length <= 9 ? 160 : valor.length <= 13 ? 116 : 84,
+        apoio_px: tamanho(k.capa_numero_apoio, [[60, 46], [110, 40], [9e9, 34]]), frase_px: tamanho(gancho, [[28, 120], [50, 92], [80, 76], [9e9, 60]]) }) });
+    } else if (capa === 'objeto') {
+      const svg = require('./encena/diretor').svgDaFigura(require('./capas').figuraDaPauta(pauta));
+      paginas.push({ nome: '01-capa', capa, html: preencher('capa-objeto', { tarja, html_figura: 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64'),
+        frase_inicio: f.inicio, frase_fim: f.fim, rodape: rodapeSemFoto, frase_px: tamanho(gancho, [[28, 150], [50, 112], [80, 88], [9e9, 68]]) }) });
+    } else if (capa === 'numero') {
       const valor = extrairValor([k.capa_numero]);
       paginas.push({ nome: '01-capa', capa, html: preencher('capa-numero', { tarja, valor, apoio: k.capa_numero_apoio, gancho, rodape: rodapeSemFoto,
         valor_px: valor.length <= 4 ? 440 : valor.length <= 7 ? 330 : valor.length <= 12 ? 220 : 150,
@@ -280,7 +293,7 @@ function montarArtes(pauta, varianteForcada, foto) {
       const ultimo = i === slides.length - 1;
       let tipo = ultimo ? 'fato' : tipoDoSlide(s);   // o último é a punchline: sempre o slide simples
       // 18/12/2026 (J261218-51): o "O número" repetia o 40% da capa logo na página seguinte → vira slide de fato comum
-      if (tipo === 'numero' && capa === 'numero' && extrairValor([s.destaque]) === extrairValor([k.capa_numero])) tipo = 'fato';
+      if (tipo === 'numero' && ['numero', 'cupom'].includes(capa) && extrairValor([s.destaque]) === extrairValor([k.capa_numero])) tipo = 'fato';
       const comum = { rodape, pagina: (i + 2) + '/' + total, html_cta: ultimo ? faixa : '' };
       if (tipo !== 'fato') {
         paginas.push({ nome: String(i + 2).padStart(2, '0') + '-' + tipo, tipo, html: preencher('slide-livre', Object.assign({ num: ROTULOS[tipo], html_miolo: mioloDoSlide(s, tipo) }, comum)) });
@@ -452,7 +465,11 @@ async function fotoNoEstilo(pauta, raiz, foto) {
 
 async function gerarArte(pauta, raiz, varianteForcada) {
   let foto = null;
-  const semFotoNaCapa = pauta.formato === 'carrossel' && escolherCapa(pauta) !== 'foto';   // v13.3: capa de número/documento não usa foto
+  if (pauta.formato === 'carrossel') {   // 26/12: de quem é a vez no rodízio de capas (fica gravado na pauta)
+    pauta.modelo_capa = require('./capas').escolherModelo(pauta, pautasDoDisco(raiz), lerConfig(), extrairValor([(pauta.conteudo || {}).capa_numero]));
+    console.log('arte: capa do rodízio = ' + pauta.modelo_capa);
+  }
+  const semFotoNaCapa = pauta.formato === 'carrossel' && (pauta.modelo_capa !== 'atual' || escolherCapa(pauta) !== 'foto');   // v13.3: capa de número/documento não usa foto
   if (!pauta.sem_foto && !semFotoNaCapa) {
     // v12.6: agências públicas, Wikimedia, Openverse e Pixabay (ordem no config.yml), com conferência da IA
     try { foto = await require('./foto').buscarFotoDaPauta(pauta); } catch (e) { console.log('arte sem foto de fundo:', e.message); }

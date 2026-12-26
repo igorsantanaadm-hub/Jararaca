@@ -577,3 +577,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Pedido do Igor: o filtro só pegava morte e tragédia; "homem é baleado" ou "casos de câncer" podiam sair com bonecos coloridos.
 - `estilos.assuntoSerio` agora pega também violência, crime, doença, preconceito, desaparecimento, demissão em massa e fome. Nesses, só os estilos sóbrios da lista do canal.
 - Ficam de fora de propósito: "tiro de meta", "presa" (bicho), técnico demitido. Mesmo `robo/estilos.js` nos cinco canais. Teste novo.
+
+## 26/12/2026 — Rodízio de capas e o "R$ 24" que era R$ 24 bilhões
+- Pedido do Igor: as capas saíam todas iguais. `robo/capas.js` reveza cupom fiscal (só com valor em R$), objeto gigante (só com figura certa, nunca em assunto sério) e a atual. Fica gravado em `modelo_capa`; liga e desliga em `config.yml → capas_rodizio`.
+- Achado: `extrairValor` cortava as abreviações, e "R$ 24 BI" saiu "R$ 24" na capa da J261224-52 (agendada para 26/12 às 19h). Corrigido, com teste, e a capa dela foi refeita no mesmo modelo.
+- Comparar os três pelo `modelo_capa` depois de umas 4 semanas: com 10 a 27 de alcance por post, antes disso é sorte.

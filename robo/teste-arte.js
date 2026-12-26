@@ -441,6 +441,39 @@ t('v13.3: 3 capas (foto, número, documento) e slides variados, sempre com volta
     assert.ok(!capaDoc.html.includes('Foto: Fulano'), 'capa sem foto não leva crédito de foto');
   } finally { a.definirConfigTeste({ slide_cta: true }); }
 });
+t('valor com abreviação não perde o "bi" (26/12/2026, J261224-52: "R$ 24 BI" saiu "R$ 24")', () => {
+  assert.deepStrictEqual(['R$ 24 BI', 'R$ 7,5 TRI', 'R$ 90 mi', 'R$4,9 bi', 'R$ 15 bilhões', 'R$ 300 mil', 'R$ 24', '24 bi de reais', '2 trilhões'].map(x => a.extrairValor([x])),
+    ['R$ 24 BI', 'R$ 7,5 TRI', 'R$ 90 MI', 'R$4,9 BI', 'R$ 15 BILHÕES', 'R$ 300 MIL', 'R$ 24', '24 BI', '2 TRILHÕES']);
+  assert.strictEqual(a.extrairValor(['R$ 24 bitributados']), 'R$ 24');
+  assert.strictEqual(a.extrairValor(['custa R$ 5 mirins']), 'R$ 5');
+});
+t('rodízio de capas (26/12/2026): cupom, objeto e atual se revezam; assunto sério fica na atual', () => {
+  const cp = require('./capas'), cfg = { capas_rodizio: ['cupom', 'objeto', 'atual'] };
+  const mk = (id, gancho, extra = {}) => ({ id, formato: 'carrossel', status: 'pendente', pauta: { titulo_curto: gancho, tema_manual: 'Tributação' }, checagem: {},
+    conteudo: Object.assign({ gancho, slides: [{ tipo: 'numero', titulo: 'Total', texto: 'em impostos', destaque: 'R$ 4 tri' }, { titulo: 'a', texto: 'b' }, { titulo: 'c', texto: 'd' }] }, extra) });
+  const num = { capa: 'numero', capa_numero: 'R$ 4 tri', capa_numero_apoio: 'em impostos no ano' }, valor = 'R$ 4 TRI';
+  const p = mk('J1', 'O imposto bateu recorde', num);
+  const feita = (id, modelo, dia, status) => ({ id, formato: 'carrossel', status: status || 'publicado', modelo_capa: modelo, arte: { gerada: '2026-12-' + dia + 'T12:00:00Z' } });
+  assert.strictEqual(cp.escolherModelo(p, [], cfg, valor), 'cupom');
+  assert.strictEqual(cp.escolherModelo(p, [feita('a', 'cupom', '26'), feita('b', undefined, '24')], cfg, valor), 'objeto', 'nunca saiu = é a vez');
+  assert.strictEqual(cp.escolherModelo(p, [feita('a', 'cupom', '26'), feita('b', undefined, '24'), feita('c', 'objeto', '27')], cfg, valor), 'atual', 'pauta antiga conta como atual');
+  assert.strictEqual(cp.escolherModelo(p, [feita('a', 'cupom', '26', 'descartado')], cfg, valor), 'cupom', 'descartada não conta');
+  assert.strictEqual(cp.escolherModelo(Object.assign({}, p, { modelo_capa: 'objeto' }), [feita('c', 'objeto', '27')], cfg, valor), 'objeto', 'refazer mantém');
+  assert.deepStrictEqual(cp.possiveis(p, cfg, '96,7%'), ['objeto', 'atual'], 'cupom só com R$');
+  assert.deepStrictEqual(cp.possiveis(mk('J2', 'Homem é baleado por causa de imposto', num), cfg, valor), ['atual'], 'assunto sério');
+  assert.strictEqual(cp.escolherModelo(p, [], {}, valor), 'atual', 'sem a linha no config: a de antes');
+  const figs = JSON.parse(require('zlib').brotliDecompressSync(require('fs').readFileSync(require('path').join(__dirname, 'encena', 'figuras.json.br'))));
+  assert.ok(cp.FIGURAS.every(([, n]) => figs[n]), 'toda figura da lista existe');
+  a.definirConfigTeste(Object.assign({ cta_no_ultimo_slide: true }, cfg));
+  try {
+    const c1 = a.montarArtes(Object.assign({}, p, { modelo_capa: 'cupom', com_principio: false })).paginas;
+    assert.ok(c1[0].capa === 'cupom' && c1[0].html.includes('Cupom fiscal') && c1[0].html.includes('R$ 4 TRI') && c1[0].html.includes('Cupom ilustrativo'));
+    assert.strictEqual(c1[1].tipo, 'fato', 'o valor do cupom não se repete no slide seguinte');
+    const c2 = a.montarArtes(Object.assign({}, p, { modelo_capa: 'objeto', com_principio: false })).paginas[0];
+    assert.ok(c2.capa === 'objeto' && c2.html.includes('data:image/svg+xml;base64,') && !/\{\{/.test(c2.html));
+    assert.strictEqual(a.montarArtes(Object.assign({}, p, { modelo_capa: 'atual' })).paginas[0].capa, 'numero');
+  } finally { a.definirConfigTeste({ slide_cta: true }); }
+});
 t('CTA fixo: legenda, slide final e fim do Reel viram "Compartilhe"', () => {
   const cta = require('./cta'); cta.definir('Compartilhe');
   try {

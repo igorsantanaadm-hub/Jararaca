@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>{{base}}
+.cupom{position:relative;width:800px;margin:0 auto;background:#F6F3EA;color:#161616;transform:rotate(-2.5deg);padding:48px 60px 84px;filter:drop-shadow(0 24px 40px #000);
+ clip-path:polygon(0 0,100% 0,100% 96%,95% 100%,90% 96%,85% 100%,80% 96%,75% 100%,70% 96%,65% 100%,60% 96%,55% 100%,50% 96%,45% 100%,40% 96%,35% 100%,30% 96%,25% 100%,20% 96%,15% 100%,10% 96%,5% 100%,0 96%)}
+.picote{border-top:5px dashed #161616;margin:24px 0}
+</style></head><body>
+<div class="arte">
+  <div class="anton" style="font-size:{{frase_px}}px; line-height:1.12; text-transform:uppercase">{{frase_inicio}} <span class="amarelo">{{frase_fim}}</span></div>
+  <div class="miolo">
+    <div class="cupom">
+      <div class="anton" style="font-size:58px;text-align:center;text-transform:uppercase">Cupom fiscal</div>
+      <div style="font-size:32px;text-align:center;margin-top:6px">{{tarja}}</div>
+      <div class="picote"></div>
+      <div style="font-size:{{apoio_px}}px;line-height:1.3;font-weight:700">{{apoio}}</div>
+      <div class="picote"></div>
+      <div style="font-size:34px;font-weight:700">Total</div>
+      <div class="anton" style="font-size:{{valor_px}}px;line-height:1.2;display:inline-block;background:#FEC901;padding:0 26px;white-space:nowrap">{{valor}}</div>
+    </div>
+  </div>
+  <div class="rodape"><div class="fontes">{{rodape}}</div><div class="assinatura"><img class="assin-logo" src="{{logo_icone}}" alt=""><div class="arroba">@jararacacorp</div></div></div>
+</div>
+</body></html>
