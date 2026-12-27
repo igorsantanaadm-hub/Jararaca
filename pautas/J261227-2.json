@@ -1,0 +1,247 @@
+{
+  "id": "J261227-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-27T23:08:35.225Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Explica em 30 s",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Explica em 30 s — Arrecadação de impostos supera quatro trilhões",
+      "veiculo": "pautas J261226-1",
+      "data": 1798412891851,
+      "link": "J261226-1"
+    },
+    "tema_manual": "",
+    "duracao": [
+      25,
+      45
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A arrecadação de impostos no Brasil chegou a R$ 4 trilhões em um único ano pela primeira vez, marca registrada pelo Impostômetro da Associação Comercial de São Paulo (ACSP) às 5h02 da terça-feira, 22 de dezembro de 2026.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "oestemais.com",
+          "tvsimbrasil.com.br",
+          "agenciadcnews.com.br",
+          "serranewsrj.com.br",
+          "impostometro.com.br"
+        ]
+      },
+      {
+        "texto": "Em 2026, o país atingiu R$ 3 trilhões em 28 de setembro e, em menos de três meses (85 dias), arrecadou mais R$ 1 trilhão.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "oestemais.com",
+          "tvsimbrasil.com.br",
+          "agenciadcnews.com.br",
+          "serranewsrj.com.br",
+          "diariodocomercio.com.br"
+        ]
+      },
+      {
+        "texto": "Os gastos públicos no Brasil ultrapassaram R$ 5,52 trilhões em 2026, segundo o painel Gasto Brasil da Associação Comercial de São Paulo.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "oestemais.com",
+          "agenciadcnews.com.br",
+          "impostometro.com.br"
+        ]
+      },
+      {
+        "texto": "O crescimento da arrecadação está relacionado ao desempenho da economia, ao mercado de trabalho aquecido, à inflação e a mudanças nas regras tributárias, segundo o economista da ACSP, Ulisses Ruiz de Gamboa.",
+        "status": "CONFIRMADO",
+        "fontes": [],
+        "veiculos": [
+          "oestemais.com",
+          "tvsimbrasil.com.br",
+          "agenciadcnews.com.br"
+        ]
+      },
+      {
+        "texto": "O aumento da arrecadação tem impacto no bolso dos brasileiros, e famílias de menor renda acabam comprometendo uma parcela maior do orçamento com impostos.",
+        "status": "OPINIÃO",
+        "fontes": [],
+        "veiculos": [
+          "oestemais.com",
+          "agenciadcnews.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "",
+    "lado_b": "",
+    "ato_oficial": "",
+    "status_atual": "EM VIGOR",
+    "nao_da_para_afirmar": "Atribuir a marca histórica de arrecadação diretamente e exclusivamente à figura do presidente da República, pois as fontes apontam fatores econômicos gerais, inflação e mudanças tributárias plurianuais.",
+    "falta": "",
+    "veredito": "PASSA",
+    "ajustes": []
+  },
+  "alertas": [
+    "número por extenso no texto escrito (\"vinte\"): na tela, nos slides e na legenda use algarismos"
+  ],
+  "revisao": [
+    "✏️ corrigido [post no ar] \"segundo o oestemais.com e o tvsimbrasil.com.br\" → \"batendo a marca histórica\" — Citar fontes diretamente no texto da legenda quebra a imersão da rede social."
+  ],
+  "materias": [],
+  "conteudo": {
+    "cartao_tema": "Arrecadação bate R$ 4 trilhões",
+    "cartao_aconteceu": "A arrecadação de impostos no Brasil chegou a R$ 4 trilhões em um único ano pela primeira vez em 22 de dezembro de 2026, segundo a ACSP.",
+    "cartao_debate": "Como o governo gasta mais do que arrecada e bate recordes?",
+    "cartao_lado": "O Estado bate recorde de arrecadação enquanto as famílias sentem o peso dos impostos.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Abordagem didática e focada na relação entre carga tributária e governo limitado.",
+    "principio": "A tributação e o gasto público impactam diretamente a renda e o orçamento das famílias.",
+    "divergencia": "Economistas divergem sobre o peso exato da inflação versus o crescimento econômico no resultado.",
+    "contra": "O aumento da arrecadação reflete o crescimento da economia e o mercado aquecido.",
+    "rebatida": "O crescimento econômico não justifica que o governo recolha mais recursos da sociedade.",
+    "evitar": "Fazer sermão ou usar termos fora dos fatos checados.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O QUE SIGNIFICA A ARRECADAÇÃO DE R$ 4 TRILHÕES?",
+    "ganchos_alternativos": [
+      "QUANTO O GOVERNO ARRECADOU?",
+      "ENTENDA A MARCA DE R$ 4 TRILHÕES"
+    ],
+    "legenda": "O Brasil registrou pela primeira vez a marca de R$ 4 trilhões em arrecadação de impostos, batendo a marca histórica. O marco foi atingido em vinte e dois de dezembro de dois mil e vinte e seis pelo Impostômetro da Associação Comercial de São Paulo. Em dois mil e vinte e seis, o país atingiu R$ 3 trilhões em vinte e oito de setembro e arrecadou mais R$ 1 trilhão em oitenta e cinco dias. Os gastos públicos ultrapassaram R$ 5,52 trilhões no mesmo período. Qual vai ser o próximo recorde do Impostômetro?",
+    "cta": "Manda pra quem paga impostos",
+    "story": "Você sabia que a arrecadação chegou a R$ 4 trilhões?",
+    "enquete": [
+      "Sim",
+      "Não"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post informativo e dentro das regras do especial e do manual.",
+    "roteiro": [
+      {
+        "tempo": "0-5s",
+        "fala": "O que significa a marca de quatro trilhões de reais em impostos. A arrecadação no Brasil bateu esse recorde inédito.",
+        "tela": "R$ 4 TRILHÕES",
+        "visual": "Gráfico de crescimento da arrecadação surgindo na tela.",
+        "destaques": [
+          "quatro trilhões",
+          "recorde inédito"
+        ],
+        "busca": "tax forms calculator",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "executivo",
+              "acao": "parado",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "R$ 4 TRILHÕES"
+          }
+        }
+      },
+      {
+        "tempo": "5-12s",
+        "fala": "Segundo a Associação Comercial de São Paulo, o país atingiu três trilhões de reais em vinte e oito de setembro.",
+        "tela": "R$ 3 TRILHÕES",
+        "visual": "Linha do tempo mostrando a evolução do Impostômetro.",
+        "destaques": [
+          "três trilhões",
+          "vinte e oito de setembro"
+        ],
+        "busca": "calendar dates",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "executivo",
+              "acao": "apontar",
+              "lado": "dir"
+            }
+          ]
+        }
+      },
+      {
+        "tempo": "12-19s",
+        "fala": "Em menos de três meses, o governo arrecadou mais um trilhão de reais. O total chegou a quatro trilhões em vinte e dois de dezembro.",
+        "tela": "MAIS R$ 1 TRILHÃO",
+        "visual": "Pilhas de dados numéricos subindo na tela.",
+        "destaques": [
+          "três meses",
+          "quatro trilhões"
+        ],
+        "busca": "growing chart animation",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "R$ 4 TRILHÕES"
+          }
+        }
+      },
+      {
+        "tempo": "19-25s",
+        "fala": "Os gastos públicos ultrapassaram cinco trilhões e quinhentos e vinte bilhões de reais no mesmo ano.",
+        "tela": "R$ 5,52 TRILHÕES",
+        "visual": "Comparativo entre arrecadação e gastos públicos.",
+        "destaques": [
+          "cinco trilhões",
+          "gastos públicos"
+        ],
+        "busca": "financial balance sheet",
+        "cena3d": {
+          "cenario": "casa",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "pensar",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "R$ 5,52 TRILHÕES"
+          }
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "Arrecadação supera quatro trilhões",
+    "nota_visual": "Fundo preto com tarjas amarelas destacando os números da arrecadação.",
+    "fonte_id": "J261226-1",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "principio_encaixe": 9,
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      1116
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-27T23:08:35.225Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "explica",
+  "fontes_pautas": [
+    "J261226-1"
+  ]
+}
