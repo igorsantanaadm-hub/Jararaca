@@ -1,6 +1,6 @@
 {
   "id": "J261227-1",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2026-12-27T17:09:48.321Z",
   "formato": "reel_narrado",
@@ -290,6 +290,20 @@
     {
       "ts": "2026-12-27T17:09:48.321Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-27T17:11:19.420Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2026-12-27T17:11:19.444Z",
+      "acao": "agendado para 2026-12-27T22:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-27T17:11:23.315Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
     }
-  ]
+  ],
+  "agendado": "2026-12-27T22:00:00.000Z",
+  "render_pedido": "2026-12-27T17:11:23.315Z"
 }
