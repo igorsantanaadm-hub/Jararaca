@@ -1,0 +1,295 @@
+{
+  "id": "J261227-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-27T17:09:48.321Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Multa para uso de bebê reborn em filas",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Pernambuco prevê multa de até R$ 20 mil por uso de bebê reborn para obter prioridade indevida",
+      "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPNFI5bllwMlRsek1QcHMxZmpwRTBlbnp2ajJseXpIN3BLb2t4WmIxanRidkNYWTdxUk4zbzZmY0llS015T2l1U3hoWjFvOGFfWFdrdXhGZ0hrVHZTRVFNcXpobFZKdERFcnRYaTZ2cmhOYzVPcHJPcUtaZWI3Z3ZKWU1iNUpZWjdTbjEtaERFUF9DTUM3cC04T3ozd1ozUk5mVlJVekFOYWVxbTVUc054Y25ISk1XX2tXWHl2UUs0a0pUUHNURmllRDdVUE9wX1VqSGdKWjRWTENhYTZOQV9zTURCZExyRVFWWk9ZSFV3RTlBdjgw?oc=5",
+      "data": 1798387620000,
+      "veiculo": "Tribuna do Sertão",
+      "chave": "pernambuco preve multa de ate r 20 mil por uso de bebe reborn para obt",
+      "id": 19,
+      "nota": 9,
+      "assunto": "Multa por uso de bebe reborn"
+    },
+    "tema_manual": "Regulação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Foi promulgada em Pernambuco a Lei estadual nº 19.441, que prevê multa de R$ 1 mil a R$ 20 mil por uso de bebê reborn para obter prioridade indevida.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "veiculos": [
+          "g1",
+          "tribunadosertao.com.br",
+          "francesnews.com.br",
+          "portalmais360.com.br",
+          "diariodepernambuco.com.br",
+          "cnf.net.br"
+        ]
+      },
+      {
+        "texto": "A lei foi promulgada pelo presidente da Assembleia Legislativa de Pernambuco (Alepe), deputado Álvaro Porto, e publicada no Diário Oficial em 22 de dezembro de 2026, com entrada em vigor em 21 de dezembro de 2026.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "veiculos": [
+          "g1",
+          "tribunadosertao.com.br",
+          "francesnews.com.br",
+          "portalmais360.com.br"
+        ]
+      },
+      {
+        "texto": "A legislação tem origem em propostas dos deputados estaduais Romero Albuquerque (PSB) e Coronel Alberto Feitosa (PL).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "veiculos": [
+          "g1",
+          "tribunadosertao.com.br",
+          "francesnews.com.br",
+          "diariodepernambuco.com.br"
+        ]
+      },
+      {
+        "texto": "A proibição abrange tentativas de obter assistência médica em redes públicas ou privadas, ocupar assentos preferenciais, usar vagas de estacionamento reservadas, obter atendimento prioritário em repartições e conseguir benefícios sociais, assistenciais ou fiscais.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "veiculos": [
+          "g1",
+          "UOL",
+          "tribunadosertao.com.br",
+          "francesnews.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "O presidente da Alepe, deputado Álvaro Porto, promulgou a Lei nº 19.441 em 21 de dezembro de 2026, conforme noticiado em [1] e [2].",
+    "ato_oficial": "Lei estadual nº 19.441, promulgada em 21 de dezembro de 2026 e publicada no Diário Oficial de Pernambuco em 22 de dezembro de 2026",
+    "consulta_oficial": "Lei estadual 19.441 Pernambuco Diário Oficial 22 de dezembro 2026",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "A ocorrência de casos reais ou frequentes de pessoas utilizando bebês reborn para obter prioridade em Pernambuco.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "O fato central e os desdobramentos estão amplamente confirmados por múltiplas fontes e documentos oficiais citados.",
+    "ajustes": []
+  },
+  "alertas": [
+    "duração estimada 26s (referência: 15–25s)"
+  ],
+  "revisao": [],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "tribunadosertao.com.br",
+      "titulo": "Pernambuco prevê multa de até R$ 20 mil por uso de bebê reborn para obter prioridade indevida",
+      "url": "https://www.tribunadosertao.com.br/violencia-e-lei/2026/12/27/1053817-pernambuco-preve-multa-de-ate-r-20-mil-por-uso-de-bebe-reborn-para-obter-prioridade-indevida",
+      "data": "Sun, 27 Dec 2026 16:17:20 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "g1.globo.com",
+      "titulo": "Nova lei proíbe uso de bebê reborn para ter prioridade em filas em PE | G1",
+      "url": "https://g1.globo.com/pe/pernambuco/noticia/2026/12/23/nova-lei-preve-multa-de-ate-r-20-mil-para-quem-usar-bebe-reborn-para-furar-fila-ou-receber-beneficios.ghtml",
+      "data": "Wed, 23 Dec 2026 05:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "francesnews.com.br",
+      "titulo": "Pernambuco sanciona lei que proíbe uso de “bebês reborn” para obter atendimento prioritário; multa chega a R$ 20 mil | Francês News",
+      "url": "https://francesnews.com.br/post/2026/12/23/50706-pernambuco-sanciona-lei-que-proibe-uso-de-bebes-reborn-para-obter-atendimento-prioritario-multa-chega-a-r-20-mil",
+      "data": "Wed, 23 Dec 2026 17:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "noticias.uol.com.br",
+      "titulo": "Bebê reborn: lei em Pernambuco prevê multa de até R$ 20 mil",
+      "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/24/pernambuco-preve-multa-de-ate-r-20-mil-por-furar-fila-com-bebe-reborn.ghtm",
+      "data": "Thu, 24 Dec 2026 19:15:15 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "portalmais360.com.br",
+      "titulo": "Lei proíbe uso de bebês reborn para obter atendimento prioritário em Pernambuco; multa chega a R$ 20 mil - Portal Mais 360",
+      "url": "https://portalmais360.com.br/2026/12/24/lei-proibe-bebes-reborn-atendimento-prioritario-pernambuco.html",
+      "data": "Thu, 24 Dec 2026 10:58:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "diariodepernambuco.com.br",
+      "titulo": "Pernambuco multa em até R$ 20 mil quem usar \"bebê reborn\" para obter prioridade ou benefícios | Diario de Pernambuco - Conectando gerações desde 1825",
+      "url": "https://www.diariodepernambuco.com.br/pernambuco/2026/12/11732388-pernambuco-multa-em-ate-rs-20-mil-quem-usar-bebe-reborn-para-obter-prioridade-ou-beneficios.html",
+      "data": "Thu, 24 Dec 2026 12:08:22 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "cnf.net.br",
+      "titulo": "Nova lei prevê multa de até R$ 20 mil para quem usar bebê reborn para 'furar' fila ou receber benefícios em Pernambuco - Portal CNF",
+      "url": "https://cnf.net.br/2026/12/24/nova-lei-preve-multa-de-ate-r-20-mil-para-quem-usar-bebe-reborn-para-furar-fila-ou-receber-beneficios-em-pernambuco",
+      "data": "Thu, 24 Dec 2026 14:45:35 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Multa para uso de bebê reborn em filas em PE",
+    "cartao_aconteceu": "Pernambuco promulgou a Lei estadual nº 19.441, prevendo multa de R$ 1 mil a R$ 20 mil para quem usar bebê reborn para obter prioridade em filas e vagas.",
+    "cartao_debate": "Até onde a burocracia precisa ir para legislar sobre o bom senso?",
+    "cartao_lado": "Toda intervenção descabida cria uma nova regra estatal para consertar o vazio da anterior.",
+    "linha": "minarquista",
+    "linha_motivo": "O caso escancara o Estado gastando tempo e tinta para legislar sobre o óbvio e criar mais burocracia.",
+    "principio": "Regulação substitui o bom senso pelo decreto do burocrata e gera nova intervenção.",
+    "divergencia": "Liberais divergem sobre o limite da lei para coibir fraudes sem expandir a máquina.",
+    "contra": "A regulação pode ser pontual para coibir abusos específicos em locais públicos.",
+    "rebatida": "Toda intervenção pede outra para corrigir a anterior, transformando o absurdo em código.",
+    "evitar": "Propor agências reguladoras mais eficientes ou tabelas de multas proporcionais.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Multa de até R$ 20 mil para boneca na fila.",
+    "ganchos_alternativos": [
+      "O estado agora decide se a sua boneca tem prioridade.",
+      "Nova lei em Pernambuco: boneca reborn na fila dá cadeia de multa."
+    ],
+    "legenda": "Pernambuco agora tem uma lei específica para punir quem tenta furar fila com boneca de silicone. Segundo o g1, a Lei estadual nº 19.441 prevê multa de R$ 1 mil a R$ 20 mil para quem usar bebê reborn em vagas reservadas, repartições e atendimento médico. Quando a realidade imita a comédia, a caneta pública não perde tempo e cria mais uma taxa para o currículo. Chuta: qual vai ser o próximo brinquedo a exigir fiscalização na catraca?",
+    "cta": "Manda pra quem vive pegando fila",
+    "story": "Você já viu alguém tentando usar boneca para furar fila?",
+    "enquete": [
+      "Falta de senso",
+      "Excesso de lei"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as diretrizes de tom, formatação e restrições de fatos.",
+    "roteiro": [
+      {
+        "tempo": "00-04",
+        "fala": "Multa de até vinte mil reais para quem usar bebê reborn na fila. Pernambuco conseguiu criar uma lei só para boneca de silicone.",
+        "tela": "R$ 20 MIL",
+        "visual": "Zoom rápido em documento oficial com texto em destaque amarelo.",
+        "destaques": [
+          "R$ 20 MIL",
+          "BEBÊ REBORN",
+          "LEI EM PE"
+        ],
+        "busca": "toy doll store shopping",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "deputado",
+              "acao": "apontar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "LEI 19.441"
+          }
+        }
+      },
+      {
+        "tempo": "04-10",
+        "fala": "A nova regra pega quem tentar usar o brinquedo em vaga reservada ou atendimento médico. O estado legislou sobre a imaginação.",
+        "tela": "R$ 20 MIL",
+        "visual": "Gráfico de barras cortado mostrando os valores da multa.",
+        "destaques": [
+          "VAGA RESERVADA",
+          "ATENDIMENTO MÉDICO",
+          "BRINQUEDO"
+        ],
+        "busca": "hospital queue waiting room",
+        "cena3d": {
+          "cenario": "hospital",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "R$ 20 MIL"
+          }
+        }
+      },
+      {
+        "tempo": "10-16",
+        "fala": "Quando o absurdo vira projeto, a caneta não para. O bom senso foi revogado e agora tem tabela de preço.",
+        "tela": "FIM",
+        "visual": "Câmera afasta revelando uma pilha de papéis com carimbo de aprovado.",
+        "destaques": [
+          "PROJETO",
+          "CANETA",
+          "TABELA DE PREÇO"
+        ],
+        "busca": "stamped official papers",
+        "cena3d": {
+          "cenario": "plenario",
+          "personagens": [
+            {
+              "cargo": "deputado",
+              "acao": "comemorar",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "R$ 1 MIL"
+          }
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "Multa de até R$ 20 mil para bebê reborn em Pernambuco",
+    "nota_visual": "Fundo preto, texto amarelo forte em fonte grande, com destaque para o valor da multa no topo.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      1109,
+      1110,
+      1111
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-27T17:09:48.321Z",
+      "acao": "criado"
+    }
+  ]
+}

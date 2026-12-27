@@ -23,15 +23,14 @@
     {
       "t": "Arrecadação de impostos supera quatro trilhões (Governo Lula arrecada mais de R$ 4 trilhões em impostos) Governo arrecada mais de 4 trilhões",
       "ts": 1798305071034
+    },
+    {
+      "t": "Multa para uso de bebê reborn em filas (Pernambuco prevê multa de até R$ 20 mil por uso de bebê reborn para obter prioridade indevida) Multa por uso de bebe reborn",
+      "ts": 1798391384295
     }
   ],
-  "_barradas": {
-    "governo lula quer pegar parte do premio de mais de r 1 bilhao da mega ": 1798305009429,
-    "governo que cria taxa para big techs usa amazon google e microsoft em ": 1798305034901
-  },
+  "_barradas": {},
   "_rodadas": {
-    "2026-12-19-manha": "2026-12-19T09:09:21.888Z",
-    "2026-12-19-tarde": "2026-12-19T17:07:54.787Z",
     "2026-12-20-manha": "2026-12-20T09:09:03.729Z",
     "2026-12-20-tarde": "2026-12-20T17:08:02.910Z",
     "2026-12-21-manha": "2026-12-21T09:09:08.915Z",
@@ -40,13 +39,15 @@
     "2026-12-23-tarde": "2026-12-23T17:08:05.296Z",
     "2026-12-24-tarde": "2026-12-24T17:07:56.954Z",
     "2026-12-25-tarde": "2026-12-25T17:08:23.455Z",
-    "2026-12-26-tarde": "2026-12-26T17:08:03.991Z"
+    "2026-12-26-tarde": "2026-12-26T17:08:03.991Z",
+    "2026-12-27-tarde": "2026-12-27T17:08:23.459Z"
   },
-  "_worker": "2026-12-26T17:08:03.991Z",
+  "_worker": "2026-12-27T17:08:23.459Z",
   "anvisa proibe protetor solar e perfume sem registro sanitario veja mar": 1798132326499,
   "camara legislativa do df aprova criacao de estatal para assumir passiv": 1798304884025,
   "camara legislativa do df aprova projeto que cria empresa publica para ": 1798304884026,
   "governo federal anuncia novas diretrizes economicas e fiscais para o p": 1798304884026,
   "agua mineral perde aliquota zero de tributos": 1798304884026,
-  "governo lula arrecada mais de r 4 trilhoes em impostos": 1798305071034
+  "governo lula arrecada mais de r 4 trilhoes em impostos": 1798305071034,
+  "pernambuco preve multa de ate r 20 mil por uso de bebe reborn para obt": 1798391384295
 }
