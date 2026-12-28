@@ -582,3 +582,7 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Pedido do Igor: as capas saíam todas iguais. `robo/capas.js` reveza cupom fiscal (só com valor em R$), objeto gigante (só com figura certa, nunca em assunto sério) e a atual. Fica gravado em `modelo_capa`; liga e desliga em `config.yml → capas_rodizio`.
 - Achado: `extrairValor` cortava as abreviações, e "R$ 24 BI" saiu "R$ 24" na capa da J261224-52 (agendada para 26/12 às 19h). Corrigido, com teste, e a capa dela foi refeita no mesmo modelo.
 - Comparar os três pelo `modelo_capa` depois de umas 4 semanas: com 10 a 27 de alcance por post, antes disso é sorte.
+
+## 2026-12-28 — Fonte única confiável aprova **[motor]**
+- Pedido do Igor: "se tiver uma fonte única e ela for confiável, pode aprovar". Antes, fato com 1 veículo só virava FONTE ÚNICA (alerta "só pode aparecer atribuído") e, no fato central, derrubava a pauta.
+- Agora vale como confirmado se o veículo for de confiança: Agência Brasil, g1, O Globo, Valor, Folha, Estadão, CNN Brasil, BBC, Reuters, AP e AFP (`diario.js → FONTES_UNICAS_CONFIAVEIS`; mais em `config.yml → fontes_unicas_confiaveis`). Os outros continuam precisando de um 2º veículo; o veto da IA vale. +1 teste. Mesma regra no Giro 60, VARzeiro, E Você? e Sabia Não.

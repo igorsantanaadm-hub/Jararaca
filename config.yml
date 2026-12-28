@@ -55,6 +55,10 @@ buffer_redes: [tiktok, youtube, twitter]   # twitter = X (@jararacacorp), ligado
 busca_avancada: true            # busca mais completa (gasta 2 créditos da Tavily em vez de 1)
 busca_oficial: true             # procura também em sites oficiais (Diário Oficial, Câmara, Senado, STF, gov.br)
 materias_texto_completo: 3      # quantas matérias a IA lê inteiras (as outras, só o trecho)
+# Fonte única confiável (28/12/2026, pedido do Igor): fato que só 1 veículo traz vale como confirmado se o veículo for de confiança.
+# O robô já conhece: Agência Brasil, g1, O Globo, Valor, Folha, Estadão, CNN Brasil, BBC, Reuters, AP e AFP (robo/diario.js).
+# Para pôr mais, escreva o endereço sem www. Fonte oficial continua valendo sozinha.
+fontes_unicas_confiaveis: []
 fatos_verificados: 3            # quantos fatos fracos ganham uma busca própria (1 crédito Tavily cada)
 pausa_ia_seg: 4                 # pausa entre chamadas à IA (evita o limite por minuto da cota grátis)
 

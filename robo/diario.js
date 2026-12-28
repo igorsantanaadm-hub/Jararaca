@@ -437,7 +437,15 @@ function nomeVeiculo(d) {
   return NOMES_VEICULO[d] || NOMES_VEICULO[grupoVeiculo(d)] || grupoVeiculo(d);
 }
 const CONHECIDOS = new Set(Object.values(NOMES_VEICULO));
-function aplicarRegras(c, materias) {
+// 28/12/2026 (pedido do Igor): fonte única CONFIÁVEL pode aprovar. Lista curta de propósito: agências e grandes redações com
+// apuração própria (os outros continuam precisando de um 2º veículo). Mais nomes: config.yml → fontes_unicas_confiaveis.
+const FONTES_UNICAS_CONFIAVEIS = ['agenciabrasil.ebc.com.br', 'g1.globo.com', 'oglobo.globo.com', 'valor.globo.com',
+  'folha.uol.com.br', 'estadao.com.br', 'cnnbrasil.com.br', 'bbc.com', 'bbc.co.uk', 'reuters.com', 'apnews.com', 'afp.com'];
+const ehConfiavel = (dominio, extras = []) => {
+  const d = String(dominio || '').toLowerCase().replace(/^www\d*\./, '');
+  return FONTES_UNICAS_CONFIAVEIS.concat(extras || []).some(x => d === x || d.endsWith('.' + x));
+};
+function aplicarRegras(c, materias, confiaveis = cfg.fontes_unicas_confiaveis || []) {
   const porN = new Map(materias.map(m => [m.n, m])); const ajustes = [];
   // texto de agência republicado em vários sites conta como 1 veículo só
   const assinatura = m => { const t = norm(m.trecho || '').slice(0, 120); return t.length >= 60 ? t : ''; };
@@ -456,14 +464,19 @@ function aplicarRegras(c, materias) {
     }
     const veiculos = grupos.size;
     const oficial = a.fontes.some(n => porN.get(n).oficial);   // fonte oficial confirma sozinha
-    if (a.status === 'CONFIRMADO' && veiculos < 2 && !oficial) { a.status = veiculos === 1 ? 'FONTE ÚNICA' : 'NÃO ENCONTRADO'; ajustes.push('rebaixei "' + a.texto.slice(0, 50) + '…" (só ' + veiculos + ' veículo independente)'); }
+    // um veículo só, e ele é confiável: vale como confirmado (fica anotado em a.fonte_unica_confiavel)
+    const unicaConfiavel = veiculos === 1 && !oficial && a.fontes.some(n => ehConfiavel(porN.get(n).dominio, confiaveis));
+    if (unicaConfiavel && (a.status === 'CONFIRMADO' || a.status === 'FONTE ÚNICA')) {
+      if (a.status === 'FONTE ÚNICA') ajustes.push('aceitei "' + a.texto.slice(0, 50) + '…" com fonte única confiável');
+      a.status = 'CONFIRMADO'; a.fonte_unica_confiavel = nomeVeiculo(porN.get(a.fontes[0]).dominio);
+    } else if (a.status === 'CONFIRMADO' && veiculos < 2 && !oficial) { a.status = veiculos === 1 ? 'FONTE ÚNICA' : 'NÃO ENCONTRADO'; ajustes.push('rebaixei "' + a.texto.slice(0, 50) + '…" (só ' + veiculos + ' veículo independente)'); }
     if (a.status === 'FONTE ÚNICA' && veiculos === 0) a.status = 'NÃO ENCONTRADO';
     // veículos conhecidos primeiro (são os que a IA deve citar no texto)
     a.veiculos = [...new Set(a.fontes.map(n => nomeVeiculo(porN.get(n).dominio)))].sort((x, y) => CONHECIDOS.has(y) - CONHECIDOS.has(x));
   }
   const confirmadas = c.afirmacoes.filter(a => a.status === 'CONFIRMADO').length;
   if (!confirmadas && c.veredito === 'PASSA') {
-    c.veredito = 'NÃO PUBLICAR'; c.motivo = 'Nenhuma afirmação confirmada por 2 veículos. ' + (c.motivo || ''); ajustes.push('veredito trocado para NÃO PUBLICAR');
+    c.veredito = 'NÃO PUBLICAR'; c.motivo = 'Nenhuma afirmação confirmada por 2 veículos (ou 1 fonte oficial ou 1 fonte única confiável). ' + (c.motivo || ''); ajustes.push('veredito trocado para NÃO PUBLICAR');
   }
   // o veto da IA (NÃO PUBLICAR) é sempre respeitado: o código só endurece, nunca afrouxa
   const central = c.afirmacoes[0];
@@ -1194,7 +1207,7 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { schemaConteudo, emPortugues, textosDoPost, principal, avisoDoDia, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
+module.exports = { ehConfiavel, schemaConteudo, emPortugues, textosDoPost, principal, avisoDoDia, travas, checar, aplicarRegras, grupoVeiculo, nomeVeiculo, rodape, coletar, relevantes, mesmoAssunto, triagem, chaves, legendaFinal, checklist, aplicarGrupos,
   reescrever, instrucaoDe, outroFormato, INSTRUCOES, proximoNumero, resumoDoDia, ehRodadaDaTarde, datasDoCalendario, rodadaAgendada, rodadaLigada,
   // usados pela pauta sob encomenda (robo/encomenda.js)
   produzir, redigir, chaves, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,

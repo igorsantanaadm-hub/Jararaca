@@ -46,6 +46,14 @@ t('veículos: texto de agência repetido conta como 1; fonte oficial confirma so
   assert.strictEqual(c.afirmacoes[0].status, 'FONTE ÚNICA');
   assert.strictEqual(c.afirmacoes[1].status, 'CONFIRMADO');
 });
+t('veículos: fonte única confiável aprova (28/12/2026); fonte única comum não', () => {
+  const mats = [{ n: 1, dominio: 'g1.globo.com' }, { n: 2, dominio: 'oglobo.globo.com' }, { n: 3, dominio: 'blogqualquer.com.br' }, { n: 4, dominio: 'meusite.com.br' }];
+  const c = r.aplicarRegras({ afirmacoes: [{ texto: 'central', status: 'FONTE ÚNICA', fontes: [1, 2] }, { texto: 'outro', status: 'CONFIRMADO', fontes: [3] }], veredito: 'PASSA' }, mats, []);
+  assert.strictEqual(c.afirmacoes[0].status, 'CONFIRMADO'); assert.strictEqual(c.afirmacoes[0].fonte_unica_confiavel, 'g1');
+  assert.strictEqual(c.afirmacoes[1].status, 'FONTE ÚNICA'); assert.strictEqual(c.veredito, 'PASSA');
+  assert.strictEqual(r.aplicarRegras({ afirmacoes: [{ texto: 'a', status: 'CONFIRMADO', fontes: [4] }], veredito: 'PASSA' }, mats, ['meusite.com.br']).afirmacoes[0].status, 'CONFIRMADO');
+  assert.strictEqual(r.aplicarRegras({ afirmacoes: [{ texto: 'a', status: 'CONFIRMADO', fontes: [1] }], veredito: 'NÃO PUBLICAR' }, mats, []).veredito, 'NÃO PUBLICAR');
+});
 t('veto da IA é respeitado', () => {
   const mats = [{ n: 1, dominio: 'g1.globo.com' }, { n: 2, dominio: 'poder360.com.br' }];
   const c = r.aplicarRegras({ afirmacoes: [{ texto: 'a', status: 'CONFIRMADO', fontes: [1, 2] }, { texto: 'b', status: 'CONFIRMADO', fontes: [1, 2] }], veredito: 'NÃO PUBLICAR', motivo: 'a medida foi revogada ontem' }, mats);
