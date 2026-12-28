@@ -1,6 +1,6 @@
 {
   "id": "J261226-2",
-  "status": "aprovado_com_alertas",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-12-26T23:08:52.128Z",
   "formato": "youtube_longo",
@@ -514,6 +514,10 @@
     {
       "ts": "2026-12-26T23:14:22.776Z",
       "acao": "vídeo longo gerado (163 s, 20 MB)"
+    },
+    {
+      "ts": "2026-12-28T14:27:20.262Z",
+      "acao": "publicado no YouTube pela API (https://youtu.be/kkmxAe_24G8)"
     }
   ],
   "especial": "youtube",
@@ -562,5 +566,15 @@
       "fonte": "composta por código, sem amostras de terceiros"
     },
     "gerada": "2026-12-26T23:14:22.776Z"
+  },
+  "publicacao": {
+    "youtube": {
+      "id": "kkmxAe_24G8",
+      "url": "https://youtu.be/kkmxAe_24G8",
+      "capa": true
+    },
+    "video": "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261226-2/longo.mp4",
+    "quando": "2026-12-28T14:27:20.262Z",
+    "agendada": false
   }
 }
