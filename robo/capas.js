@@ -8,7 +8,7 @@
 const MODELOS = ['cupom', 'objeto', 'atual'];   // a ordem desempata quando nenhum saiu ainda
 
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-// assunto → figura (robo/encena/figuras.json.br). A primeira que bater vale: do mais específico para o mais geral.
+// assunto → figura (fabrica/robos/encena/figuras.json.br). A primeira que bater vale: do mais específico para o mais geral.
 const FIGURAS = [
   [/combustive|gasolina|diesel|etanol/, 'fuel-pump'], [/petrole|petrobras|pre-sal/, 'oil-drum'], [/energia|conta de luz|eletric|aneel/, 'high-voltage'],
   [/correios|encomenda|importa(cao|do)|blusinha/, 'package'], [/frete|caminh/, 'delivery-truck'], [/\bporto\b|navio/, 'ship'],

@@ -590,3 +590,9 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 ## 2026-12-28 — Short do YouTube pela API primeiro, Buffer de reserva **[motor]**
 - Pedido do Igor: os canais postam 2 vezes por dia e o Buffer grátis só deixa 1 post por dia no YouTube. Agora o Reel sobe no YouTube pela API oficial (os mesmos 3 segredos YOUTUBE_* do vídeo longo); se a API falhar, vai pelo Buffer como antes (`buffer.js → publicarNasRedes`, `config.yml → youtube_direto`).
 - Se as duas falharem, o aviso no Telegram mostra os dois erros. As métricas do Buffer pulam o post que foi pela API (`via: 'api'`). +1 teste. Igual ao que já vale no Giro 60, VARzeiro, E Você? e Sabia Não.
+
+## 2026-12-28 — Conferência do vídeo e estilos passam a vir da fábrica **[motor]**
+- `robo/fabrica.js` e `robo/estilos.js` viraram ligações para `github.com/igorsantanaadm-hub/fabrica` (pasta `robos/`), presa no mesmo commit do Giro 60, VARzeiro, E Você? e Sabia Não. Saíram daqui `estilos-desenho.js`, `encena/` e `papel3d/`.
+- Ganho: a conferência daqui deixava passar vídeo que começa com quadro preto (o conserto de 25/12 só existia na fábrica).
+- Continuam próprios: `cotas.js` (o vídeo é montado no jararaca-midia) e `youtube.js` (aqui ele envia; o da fábrica só lê números).
+- Cuidado: a fábrica precisa continuar pública, ou o `npm ci` falha aqui e no jararaca-midia. Voltar atrás = desfazer este pedido.

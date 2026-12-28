@@ -268,7 +268,7 @@ function montarArtes(pauta, varianteForcada, foto) {
         valor_px: valor.length <= 7 ? 200 : valor.length <= 9 ? 160 : valor.length <= 13 ? 116 : 84,
         apoio_px: tamanho(k.capa_numero_apoio, [[60, 46], [110, 40], [9e9, 34]]), frase_px: tamanho(gancho, [[28, 120], [50, 92], [80, 76], [9e9, 60]]) }) });
     } else if (capa === 'objeto') {
-      const svg = require('./encena/diretor').svgDaFigura(require('./capas').figuraDaPauta(pauta));
+      const svg = require('fabrica/robos/encena/diretor').svgDaFigura(require('./capas').figuraDaPauta(pauta));
       paginas.push({ nome: '01-capa', capa, html: preencher('capa-objeto', { tarja, html_figura: 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64'),
         frase_inicio: f.inicio, frase_fim: f.fim, rodape: rodapeSemFoto, frase_px: tamanho(gancho, [[28, 150], [50, 112], [80, 88], [9e9, 68]]) }) });
     } else if (capa === 'numero') {
