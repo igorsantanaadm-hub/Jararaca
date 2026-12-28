@@ -344,11 +344,34 @@
     {
       "ts": "2026-12-28T23:29:47.707Z",
       "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2026-12-28T23:33:24.547Z",
+      "acao": "vídeo gerado (25 s, 3 telas, 3.0 MB)"
     }
   ],
   "especial": "na_conta",
   "tema_especial": "cesta básica",
   "fontes_pautas": [],
   "agendado": "2026-12-29T22:00:00.000Z",
-  "render_pedido": "2026-12-28T23:29:47.707Z"
+  "arte": {
+    "variante": "reel",
+    "avisos_fabrica": [],
+    "arquivos": [
+      "pautas/J261228-1-arte/reel.mp4"
+    ],
+    "segundos": 25,
+    "mb": 3,
+    "voz": "Gemini (Kore)",
+    "estilo": "3d",
+    "trilha": {
+      "arquivo": "propria-tensao.mp3",
+      "titulo": "Tensão — batida média, baixo grave, arpejo (92 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-12-28T23:33:24.547Z",
+    "foto": null
+  }
 }
