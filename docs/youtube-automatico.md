@@ -46,3 +46,9 @@ node ferramentas/youtube-autorizar.js
 - Se o aviso disser `invalid_grant`, a autorização foi revogada (troca de senha, app voltou para "Teste" ou foi apagado).
   Rode o passo 2 de novo e troque o `YOUTUBE_REFRESH_TOKEN`.
 - O YouTube só aceita vídeo de mais de 15 minutos de canal verificado. O Jararaca faz de 4 a 11 minutos.
+
+## Shorts (Reels) também pela API (28/12/2026)
+Os mesmos 3 segredos agora servem para o Short. Quando o Reel vai ao ar, o robô sobe o vídeo direto no YouTube pela API.
+Se a API falhar (chave vencida, cota, canal errado) ou faltar segredo, o Short vai pelo Buffer como antes. O Buffer grátis aceita
+só 1 post por dia no YouTube, por isso a API vem primeiro. Se as duas falharem, o aviso no Telegram mostra os dois erros.
+Para voltar a usar só o Buffer: `config.yml → youtube_direto: false`.

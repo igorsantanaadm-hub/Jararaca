@@ -41,7 +41,7 @@ function postsParaMedir(pautas, agora = Date.now(), dias = DIAS) {
       horas_no_ar: Math.round((agora - quando) / 3600000) };
     if (pub.facebook && pub.facebook.id) lista.push(Object.assign({ rede: 'facebook', post: String(pub.facebook.id),
       reel: /\/reel\//.test(pub.facebook.permalink || ''), link: pub.facebook.permalink || '' }, base));
-    for (const b of pub.buffer || []) if (b && b.id && b.servico) lista.push(Object.assign({ rede: b.servico, post: String(b.id), via: 'buffer' }, base));
+    for (const b of pub.buffer || []) if (b && b.id && b.servico && b.via !== 'api') lista.push(Object.assign({ rede: b.servico, post: String(b.id), via: 'buffer' }, base));
   }
   return lista;
 }
@@ -92,7 +92,7 @@ function jaGravadas(linhas, dia) {
 
 // nome do canal do YouTube no Buffer: o da publicação mais recente que foi para o YouTube
 function nomeYoutube(pautas) {
-  const com = (pautas || []).map(p => ((p && p.publicacao && p.publicacao.buffer) || []).find(b => b && b.servico === 'youtube' && b.nome))
+  const com = (pautas || []).map(p => ((p && p.publicacao && p.publicacao.buffer) || []).find(b => b && b.servico === 'youtube' && b.nome && b.via !== 'api'))
     .filter(Boolean);
   return com.length ? com[com.length - 1].nome : '';
 }

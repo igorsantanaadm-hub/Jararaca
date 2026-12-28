@@ -586,3 +586,7 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 ## 2026-12-28 — Fonte única confiável aprova **[motor]**
 - Pedido do Igor: "se tiver uma fonte única e ela for confiável, pode aprovar". Antes, fato com 1 veículo só virava FONTE ÚNICA (alerta "só pode aparecer atribuído") e, no fato central, derrubava a pauta.
 - Agora vale como confirmado se o veículo for de confiança: Agência Brasil, g1, O Globo, Valor, Folha, Estadão, CNN Brasil, BBC, Reuters, AP e AFP (`diario.js → FONTES_UNICAS_CONFIAVEIS`; mais em `config.yml → fontes_unicas_confiaveis`). Os outros continuam precisando de um 2º veículo; o veto da IA vale. +1 teste. Mesma regra no Giro 60, VARzeiro, E Você? e Sabia Não.
+
+## 2026-12-28 — Short do YouTube pela API primeiro, Buffer de reserva **[motor]**
+- Pedido do Igor: os canais postam 2 vezes por dia e o Buffer grátis só deixa 1 post por dia no YouTube. Agora o Reel sobe no YouTube pela API oficial (os mesmos 3 segredos YOUTUBE_* do vídeo longo); se a API falhar, vai pelo Buffer como antes (`buffer.js → publicarNasRedes`, `config.yml → youtube_direto`).
+- Se as duas falharem, o aviso no Telegram mostra os dois erros. As métricas do Buffer pulam o post que foi pela API (`via: 'api'`). +1 teste. Igual ao que já vale no Giro 60, VARzeiro, E Você? e Sabia Não.

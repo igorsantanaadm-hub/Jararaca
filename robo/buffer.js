@@ -115,30 +115,55 @@ const CRIAR = 'mutation Criar($input: CreatePostInput!) { createPost(input: $inp
   + ' ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }';
 
 // publica nas redes escolhidas. Nunca lança: devolve, por rede, { servico, nome, id } ou { servico, nome, erro }
-async function publicarNasRedes(k, urls, permalink, cfg, video) {
+// m: troca de peças nos testes ({ youtube })
+async function publicarNasRedes(k, urls, permalink, cfg, video, m = {}) {
   const redes = redesEscolhidas(cfg);
-  if (!redes.length || !temBuffer()) return [];
+  const res = [];
+  // 28/12/2026 (pedido do Igor): Short do YouTube pela API OFICIAL primeiro (sem o limite de 1 post por dia do Buffer grátis).
+  // Se a API falhar, ou faltarem os 3 segredos YOUTUBE_*, o Short vai pelo Buffer como antes. Desliga com youtube_direto: false.
+  const yt = m.youtube || require('./youtube');
+  let apiErro = '';
+  let ytFeito = false;
+  if (video && urls && urls[0] && redes.includes('youtube') && (cfg || {}).youtube_direto !== false && yt.configurado()) {
+    try {
+      const r = await yt.publicarNoYoutube({ url: urls[0], titulo: semSinais(cortar((k || {}).gancho || '', 90)) || 'Jararaca',
+        descricao: semSinais(textoParaRede('youtube', k, permalink)) });
+      res.push({ servico: 'youtube', nome: 'YouTube (API)', id: r.id, url: r.url, via: 'api' });
+      ytFeito = true; log('YouTube pela API: ' + r.id + (r.repetido ? ' (já estava no canal)' : ''));
+    } catch (e) { apiErro = e.message; log('YouTube pela API falhou, vai pelo Buffer: ' + e.message); }
+  }
+  const pelaApi = x => ytFeito && x === 'youtube';
+  // se a API falhou e o Buffer não salvar, o aviso mostra os dois erros
+  const comApi = r => {
+    if (r.servico !== 'youtube' || !apiErro) return r;
+    if (r.erro) r.erro = 'API: ' + apiErro + ' · Buffer: ' + r.erro; else r.api_erro = apiErro;
+    return r;
+  };
+  if (!redes.filter(x => !pelaApi(x)).length) return res;
+  if (!temBuffer()) {
+    if (apiErro) res.push({ servico: 'youtube', nome: 'YouTube', erro: 'API: ' + apiErro + ' · sem Buffer de reserva (falta BUFFER_API_KEY)' });
+    return res;
+  }
   let lista;
-  try { lista = await canais(); } catch (e) { return [{ servico: 'buffer', nome: 'Buffer', erro: e.message }]; }
+  try { lista = await canais(); } catch (e) { return res.concat([comApi({ servico: 'buffer', nome: 'Buffer', erro: e.message })]); }
   // trava (07/12): se a mesma conta do Buffer tiver canais de outro perfil (ex.: Fafito), eles nunca recebem post do Jararaca
   const deOutroPerfil = c => /fafito|sabia|giro|varzeiro|e ?voc/i.test((c.name || '') + ' ' + (c.displayName || ''));
-  const alvo = lista.filter(c => redes.includes(c.service) && !deOutroPerfil(c));
-  const res = [];
-  for (const s of redes.filter(s => !alvo.some(c => c.service === s))) res.push({ servico: s, nome: s, erro: 'nenhum canal ' + s + ' conectado no Buffer' });
+  const alvo = lista.filter(c => redes.includes(c.service) && !pelaApi(c.service) && !deOutroPerfil(c));
+  for (const s of redes.filter(s => !pelaApi(s) && !alvo.some(c => c.service === s))) res.push(comApi({ servico: s, nome: s, erro: 'nenhum canal ' + s + ' conectado no Buffer' }));
   for (const c of alvo) {
     const nome = c.displayName || c.name || c.service;
-    if (c.isDisconnected || c.isLocked) { res.push({ servico: c.service, nome, erro: 'canal desconectado ou bloqueado no Buffer' }); continue; }
+    if (c.isDisconnected || c.isLocked) { res.push(comApi({ servico: c.service, nome, erro: 'canal desconectado ou bloqueado no Buffer' })); continue; }
     // rede só de vídeo (YouTube) num post de imagem: pula em silêncio — não é erro, é o formato
     if (!video && !(REDES[c.service] || {}).imagens && REDES[c.service]) continue;
     // TikTok só com vídeo: post de foto vindo de fora teve 0 visualização (análise de 27/11)
     if (!video && c.service === 'tiktok') continue;
-    const m = montarPost(c, k, urls, permalink, video);
-    if (m.pular) { res.push({ servico: c.service, nome, erro: m.pular }); continue; }
+    const mp = montarPost(c, k, urls, permalink, video);
+    if (mp.pular) { res.push(comApi({ servico: c.service, nome, erro: mp.pular })); continue; }
     try {
-      const r = (await gql(CRIAR, { input: m.input })).createPost || {};
-      if (r.post && r.post.id) { res.push({ servico: c.service, nome, id: r.post.id }); log('Buffer ' + c.service + ': ' + r.post.id); }
-      else res.push({ servico: c.service, nome, erro: r.message || 'o Buffer não devolveu o post' });
-    } catch (e) { res.push({ servico: c.service, nome, erro: e.message }); }
+      const r = (await gql(CRIAR, { input: mp.input })).createPost || {};
+      if (r.post && r.post.id) { res.push(comApi({ servico: c.service, nome, id: r.post.id })); log('Buffer ' + c.service + ': ' + r.post.id); }
+      else res.push(comApi({ servico: c.service, nome, erro: r.message || 'o Buffer não devolveu o post' }));
+    } catch (e) { res.push(comApi({ servico: c.service, nome, erro: e.message })); }
   }
   return res;
 }
