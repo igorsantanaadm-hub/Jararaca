@@ -854,3 +854,35 @@ console.log('✅ testes da v15.1 (prévia) passaram.');
   fs.rmSync(pasta, { recursive: true, force: true });
   console.log('✅ vídeo longo: encomenda e Reels por capítulo passaram.');
 })().catch(e => { console.error('❌ vídeo longo:', e); process.exitCode = 1; });
+
+// 28/12/2026: Short do YouTube pela API primeiro, Buffer de reserva
+(async () => {
+  const b = require('./buffer');
+  const antes = process.env.BUFFER_API_KEY; delete process.env.BUFFER_API_KEY;   // sem Buffer: só a API conta
+  try {
+    const cfg = { buffer_redes: ['tiktok', 'youtube'] };
+    const k = { gancho: 'Imposto <novo> no Pix', legenda: 'texto' };
+    let chamadas = [];
+    const ok = { configurado: () => true, publicarNoYoutube: async a => { chamadas.push(a); return { id: 'v1', url: 'https://youtu.be/v1' }; } };
+    const r1 = await b.publicarNasRedes(k, ['https://x/v.mp4'], 'https://ig/p', cfg, true, { youtube: ok });
+    assert.deepStrictEqual(r1.map(x => [x.servico, x.id, x.via]), [['youtube', 'v1', 'api']]);
+    assert.strictEqual(chamadas[0].url, 'https://x/v.mp4'); assert.ok(!/[<>]/.test(chamadas[0].titulo));
+    // post de imagem, youtube_direto: false ou sem os segredos: a API nem é chamada
+    chamadas = [];
+    await b.publicarNasRedes(k, ['https://x/a.jpg'], '', cfg, false, { youtube: ok });
+    await b.publicarNasRedes(k, ['https://x/v.mp4'], '', Object.assign({ youtube_direto: false }, cfg), true, { youtube: ok });
+    assert.deepStrictEqual(await b.publicarNasRedes(k, ['https://x/v.mp4'], '', cfg, true, { youtube: Object.assign({}, ok, { configurado: () => false }) }), []);
+    assert.strictEqual(chamadas.length, 0);
+    // a API falhou e não há Buffer: o aviso mostra o erro (não passa calado)
+    const ruim = { configurado: () => true, publicarNoYoutube: async () => { throw new Error('login no Google: 400 invalid_grant'); } };
+    const r2 = await b.publicarNasRedes(k, ['https://x/v.mp4'], '', cfg, true, { youtube: ruim });
+    assert.strictEqual(r2.length, 1); assert.ok(/API: login no Google[\s\S]*sem Buffer/.test(r2[0].erro));
+    // métricas: o post da API não é lido como post do Buffer
+    const md = require('./metricas-diarias');
+    if (md.postsParaMedir) {
+      const p = { id: 'J1', status: 'publicado', publicacao: { quando: new Date(Date.now() - 3600000).toISOString(), buffer: [{ servico: 'youtube', id: 'v1', via: 'api' }, { servico: 'tiktok', id: 'b2' }] } };
+      assert.deepStrictEqual(md.postsParaMedir([p]).map(x => x.rede), ['tiktok']);
+    }
+    console.log('✅ Short do YouTube: API primeiro, Buffer de reserva, erro da API não passa calado.');
+  } finally { if (antes !== undefined) process.env.BUFFER_API_KEY = antes; }
+})().catch(e => { console.error('❌ Short do YouTube pela API:', e); process.exitCode = 1; });

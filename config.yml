@@ -50,6 +50,9 @@ publicar_no_facebook: true      # true = o mesmo post vai também para a Página
 # Opções: threads, twitter, linkedin, bluesky, mastodon, tiktok, pinterest. Instagram e Facebook seguem pela Meta.
 # Lista vazia [] = Buffer desligado.
 buffer_redes: [tiktok, youtube, twitter]   # twitter = X (@jararacacorp), ligado em 07/12/2026
+# 28/12/2026: o Short do YouTube vai pela API OFICIAL primeiro (os 3 segredos YOUTUBE_*, os mesmos do vídeo longo);
+# se a API falhar ou faltar segredo, vai pelo Buffer como antes. false = só Buffer.
+youtube_direto: true
 
 # Checagem
 busca_avancada: true            # busca mais completa (gasta 2 créditos da Tavily em vez de 1)
