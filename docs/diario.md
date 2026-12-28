@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-28 — [motor] sem conferência, sem imagem
+- Pedido do Igor. Arte: IA fora do ar ou teto de conferências → sai sem foto (antes entrava foto que ninguém olhou). Só `fotos_conferir: false` libera.
+- Reel: clipe sem conferência sai; depois de 2 falhas seguidas a IA não é mais chamada. Sem clipe nenhum, fundo escuro da marca.
+- O Reel de reserva e o vídeo longo (`reel2.js`) não conferiam clipe nenhum: agora conferem contra o título da pauta.
+
 ## 2026-12-24 — [motor] estilos que criam a cena pela fala
 - Pedido do Igor: estilo é código no robô, não cena pronta. Três estilos novos (`robo/encena/`) criam uma cena NOVA pela fala de cada parte: bonecos em cenário 3D, desenho animado e peças 3D (painel, dominó, balança, contador, mergulho, placar).
 - 1 pedido de IA grátis por vídeo; o código confere a receita (texto na tela só se estiver no roteiro). IA fora do ar: a cena sai pelas palavras da fala. Leva menos de 1 min por 2 cenas.

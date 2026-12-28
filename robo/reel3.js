@@ -507,7 +507,10 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
     const lista = [gerais.slice()];
     revisao.push(...await revisor.revisarFundos([titulo], lista, async () => [], dir, usados, () => 'geral'));
     gerais.splice(0, gerais.length, ...lista[0]);
-  } catch (e) { log('revisor: fundos sem conferência (' + e.message + ')'); }
+  } catch (e) {
+    // sem conferência, sem imagem (28/12/2026): nenhum clipe entra; o Reel sai com o fundo escuro da marca
+    log('revisor: fundos sem conferência (' + e.message + '): saem todos'); gerais.length = 0; doBloco.forEach(l => { l.length = 0; });
+  }
   const fundos = gerais.concat(...doBloco);
   // estilo visual (24/12/2026, robo/estilos.js): os clipes do fundo são redesenhados (jornal, cordel, papel 3D...), sem repetir os últimos.
   // Roda depois do revisor de fundos, que confere o clipe original. Falhou? Ficam os clipes naturais.

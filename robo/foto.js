@@ -323,7 +323,7 @@ function lerVeredito(resp) {
   const aprovada = !!resp && resp.aprovada === true;
   return { aprovada, problemas: aprovada ? [] : (problemas.length ? problemas : ['foto reprovada pela conferência']) };
 }
-// 1 tentativa só (a cota grátis é curta e a arte não pode esperar minutos por foto); erro → quem chama segue sem conferir
+// 1 tentativa só (a cota grátis é curta e a arte não pode esperar minutos por foto); erro → a foto não entra (28/12/2026)
 async function conferirComGemini(buf, pauta, cand, regra, cfg) {
   const chave = process.env.GEMINI_API_KEY;
   if (!chave) throw new Error('sem GEMINI_API_KEY');
@@ -356,12 +356,16 @@ async function buscarFotoDaPauta(pauta, opcoes = {}) {
   const cfg = opcoes.cfg || configFoto();
   const bancos = opcoes.bancos || BANCOS;
   const baixar = opcoes.baixar || baixarBuf;
-  const usarIA = cfg.fotos_conferir !== false && (opcoes.conferir || process.env.GEMINI_API_KEY);
+  // SEM CONFERÊNCIA, SEM FOTO (28/12/2026): sem chave, com a IA fora do ar ou no teto de conferências, a arte sai sem foto.
+  // Só fotos_conferir: false no config.yml (decisão do dono) deixa entrar foto que ninguém olhou.
+  const exigir = cfg.fotos_conferir !== false;
+  const usarIA = exigir && (opcoes.conferir || process.env.GEMINI_API_KEY);
   const conferir = opcoes.conferir || ((buf, cand, regra) => conferirComGemini(buf, pauta, cand, regra, cfg));
   const teto = Number(cfg.fotos_conferencias_max) || 4;
   const regra = regraPessoas(pauta, cfg);
   const evitar = opcoes.evitar || new Set();
   let feitas = 0, iaFora = !usarIA;
+  if (exigir && iaFora) { log('foto: sem chave da IA para conferir — a arte sai sem foto'); return null; }
   for (const banco of ordemBancos(cfg)) {
     if (!opcoes.bancos && !bancoDisponivel(banco)) continue;
     for (const termo of buscasDoBanco(banco, pauta)) {
@@ -373,6 +377,7 @@ async function buscarFotoDaPauta(pauta, opcoes = {}) {
         if (!pessoaPermitida(cand.meta || '', pauta, regra)) { log('foto: ' + cand.id.slice(0, 70) + ' tem pessoa (' + regra + ') — fora'); continue; }
         // a foto da matéria quase sempre é de gente: sem a IA para olhar, só entra se a regra deixa pessoas
         if (cand.materia && iaFora && regra !== 'livre') continue;
+        if (exigir && feitas >= teto) { log('foto: teto de conferências atingido — a arte sai sem foto'); return null; }
         let buf;
         try { buf = await baixar(cand.url); } catch (e) { log('foto: download falhou (' + e.message + ')'); continue; }
         let conferida = false;
@@ -382,8 +387,8 @@ async function buscarFotoDaPauta(pauta, opcoes = {}) {
             const v = await conferir(buf, cand, regra);
             if (!v.aprovada) { log('foto reprovada na conferência (' + cand.id.slice(0, 60) + '): ' + v.problemas.join('; ').slice(0, 160)); continue; }
             conferida = true;
-          } catch (e) { iaFora = true; log('foto: conferência indisponível (' + String(e.message).slice(0, 100) + ') — segue sem conferir'); if (cand.materia && regra !== 'livre') continue; }
-        } else if (cand.materia && regra !== 'livre') continue;   // teto atingido: a foto de gente não entra sem olhar
+          } catch (e) { log('foto: conferência indisponível (' + String(e.message).slice(0, 100) + ') — a arte sai sem foto'); return null; }
+        }
         log('foto: ' + banco + ' — ' + cand.id.slice(0, 80) + (conferida ? ' (conferida)' : ' (sem conferência)'));
         return { dataUri: 'data:' + mimeDaImagem(buf) + ';base64,' + buf.toString('base64'), credito: cand.credito, url: cand.pagina || cand.url,
           banco, licenca: cand.licenca || '', livre: cand.livre || (cand.materia ? 'agencia' : ''), conferida };

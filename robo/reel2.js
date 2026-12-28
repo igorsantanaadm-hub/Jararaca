@@ -249,6 +249,15 @@ async function gerarReelDinamico(pauta, raiz, opcoes) {
 
   // fundos: clipes de vídeo; sem eles, a foto; sem foto, escuro
   let fundos = (await buscarVideos(pauta, dir, Math.min(H ? 12 : 6, lista.length), { horizontal: H })).map(v => Object.assign(v, { video: true }));
+  // este Reel (reserva e vídeo longo) usava os clipes sem ninguém olhar; agora passam pela mesma conferência do outro, contra o
+  // título da pauta. Reprovado ou sem conferência sai; sem nenhum, tenta a foto conferida e, por fim, o fundo escuro (28/12/2026)
+  if (fundos.length) {
+    try {
+      const titulo = { fala: ((pauta.pauta || {}).titulo_curto || '') + '. ' + (((pauta.pauta || {}).noticia || {}).titulo || ''), tela: '' }, l = [fundos.slice()];
+      await require('./revisor').revisarFundos([titulo], l, async () => [], dir, new Set(), () => 'geral');
+      fundos = l[0];
+    } catch (e) { log('reel dinâmico: clipes sem conferência (' + e.message + '): saem todos'); fundos = []; }
+  }
   let foto = null;
   if (!fundos.length && !pauta.sem_foto) {
     try {
