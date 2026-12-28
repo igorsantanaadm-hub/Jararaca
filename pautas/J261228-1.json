@@ -1,6 +1,6 @@
 {
   "id": "J261228-1",
-  "status": "pendente",
+  "status": "aprovado",
   "versao": 1,
   "criado": "2026-12-28T23:08:45.468Z",
   "formato": "reel_narrado",
@@ -332,9 +332,23 @@
     {
       "ts": "2026-12-28T23:08:45.468Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-28T23:29:45.795Z",
+      "acao": "aprovado"
+    },
+    {
+      "ts": "2026-12-28T23:29:45.822Z",
+      "acao": "agendado para 2026-12-29T22:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-28T23:29:47.707Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
     }
   ],
   "especial": "na_conta",
   "tema_especial": "cesta básica",
-  "fontes_pautas": []
+  "fontes_pautas": [],
+  "agendado": "2026-12-29T22:00:00.000Z",
+  "render_pedido": "2026-12-28T23:29:47.707Z"
 }
