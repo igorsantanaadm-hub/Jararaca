@@ -6,6 +6,12 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-28 — [motor] foco em alcance: capas, temas e chamada final
+- Pedido do Igor (alcance, não venda de camiseta). Capa nova "colagem" (jornal rasgado, última palavra gigante), preferida: um carrossel sim, um não. Assunto sério: nunca.
+- Reel ganhou capa própria no Instagram (`reel_capa`, chega no Telegram com o vídeo) e o título já aparece inteiro no 1º quadro. A Meta recusou a capa: vai sem ela.
+- Triagem dá +2 para coisa do dia a dia; fonte nova "Dia a dia". Chamadas aceitas: manda, marca, salva, comenta (`cta.js`); venda e palavra-chave por link são barradas.
+- Problema achado: da 2ª imagem em diante a arte esperava 20 s à toa; agora é uma aba por imagem.
+
 ## 2026-12-28 — [motor] sem conferência, sem imagem
 - Pedido do Igor. Arte: IA fora do ar ou teto de conferências → sai sem foto (antes entrava foto que ninguém olhou). Só `fotos_conferir: false` libera.
 - Reel: clipe sem conferência sai; depois de 2 falhas seguidas a IA não é mais chamada. Sem clipe nenhum, fundo escuro da marca.

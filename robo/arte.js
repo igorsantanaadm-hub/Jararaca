@@ -112,7 +112,7 @@ function cartaoNoReel() {
   try { return (require('js-yaml').load(fs.readFileSync(path.join(__dirname, '..', 'config.yml'), 'utf8')) || {}).reel_cartao_final !== false; }
   catch (e) { return true; }
 }
-const ehBlocoCta = b => /\b(manda (pro|pra|para|no|na|pros|pras)\b|compartilh|salva (pra|para|esse|este|o post)|marca (um|o|a|aquele|quem)\b|segue o perfil|me segue)/i
+const ehBlocoCta = b => /\b(manda (pro|pra|para|no|na|pros|pras)\b|compartilh|salva (pra|para|antes|esse|este|o post)|comenta (aqui|qual|quanto|onde|como|o que)\b|marca (um|o|a|aquele|quem)\b|segue o perfil|me segue)/i
   .test(String(b.tela || '') + ' ' + String(b.fala || ''));
 // opcoes.cartao: true/false força; sem ela, vale o config (o vídeo longo do YouTube passa true)
 function comCtaFixo(roteiro, opcoes) {
@@ -231,6 +231,38 @@ function mioloDoSlide(s, tipo) {
   return null;
 }
 
+// Capa "colagem de jornal" (28/12/2026): com foto aprovada, a foto entra no papel rasgado; sem foto, a figura do assunto;
+// sem as duas, só o título. alta: capa do Reel (1080×1920). Assunto sério: fundo preto, sem figura e sem inclinação.
+const JORNAL = 'imposto taxa tarifa alíquota decreto portaria orçamento gasto regra licença multa carimbo '.repeat(170);
+function htmlColagem(pauta, { foto, rodape, alta } = {}) {
+  const k = pauta.conteudo || {}, p = pauta.pauta || {}, cp = require('./capas'), est = require('./estilos');
+  const gancho = String(k.gancho || k.manchete || p.titulo_curto || '').trim(), f = partirFrase(gancho);
+  // "R$ 20 mil" nunca quebra no meio, nem entre o começo e a palavra gigante
+  const solto = f.inicio.match(/\s*R\$(\s?[\d.,]+)?$/);
+  if (solto && (!solto[1] || /^(mil|mi|bi|tri|milh|bilh|trilh)/i.test(f.fim))) { f.fim = solto[0].trim() + ' ' + f.fim; f.inicio = f.inicio.slice(0, solto.index); }
+  f.inicio = f.inicio.replace(/(R\$)\s+(?=\d)/g, '$1\u00a0').replace(/(\d)\s+(?=(mil|mi|bi|tri|milh|bilh|trilh))/gi, '$1\u00a0');
+  const serio = est.assuntoSerio([gancho, p.titulo_curto, k.manchete, (p.noticia || {}).titulo].filter(Boolean).join(' '));
+  const figura = serio || (foto && foto.dataUri) ? '' : cp.figuraDaPauta(pauta);
+  const svg = figura && require('./encena/diretor').svgDaFigura(figura);
+  // no máximo 95 letras (2 linhas): corta na palavra inteira; não repete o gancho
+  let apoio = [k.subtitulo, k.manchete, p.titulo_curto].map(t => String(t || '').trim()).find(t => t && t.toLowerCase() !== gancho.toLowerCase()) || '';
+  if (apoio.length > 95) apoio = apoio.slice(0, 94).replace(/\s+\S*$/, '').replace(/[,;:]$/, '') + '…';
+  const temPainel = !!svg || !!(foto && foto.dataUri && !serio);
+  return preencher('capa-colagem', {
+    classes: [alta ? 'alta' : '', serio ? 'sobria' : '', temPainel ? '' : 'limpa', est.semente(pauta.id) % 2 ? 'lado' : ''].filter(Boolean).join(' '),
+    jornal: JORNAL, tarja: p.tema_manual || '', frase_inicio: f.inicio, frase_fim: f.fim, apoio, rodape: rodape || rodapeDe(pauta),
+    alto: temPainel ? (alta ? 640 : 540) : (alta ? 900 : 820),
+    html_retrato: foto && foto.dataUri && !serio ? '<div class="retrato" style="background-image:url(\'' + foto.dataUri + '\')"></div>' : '',
+    html_figura: svg ? '<div class="figura"><img src="data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64') + '" alt=""></div>' : '' });
+}
+// Capa do Reel (28/12/2026): sem ela, o Instagram usa o 1º quadro do vídeo. Devolve o caminho do JPEG.
+async function gerarCapaReel(pauta, raiz) {
+  const [png] = await renderizar([{ nome: 'reel-capa', corte: { x: 0, y: 0, width: 1080, height: 1920 }, html: htmlColagem(pauta, { alta: true }) }],
+    path.join(raiz, 'pautas', pauta.id + '-arte'));
+  fs.rmSync(png, { force: true });   // só o JPEG vai para o repositório
+  return png.replace(/\.png$/, '.jpg');
+}
+
 function montarArtes(pauta, varianteForcada, foto) {
   const k = pauta.conteudo || {}, c = pauta.checagem || {};
   const rodape = rodapeDe(pauta) + (foto && foto.credito ? ' · ' + foto.credito : '');
@@ -258,10 +290,11 @@ function montarArtes(pauta, varianteForcada, foto) {
     const maxFatos = MAX_FATOS + 2 - extras;
     if (slides.length > maxFatos) slides = slides.slice(0, maxFatos - 1).concat(slides.slice(-1));
     // 26/12/2026: rodízio de capas (robo/capas.js); "atual" = a de foto, número ou documento
-    const modelo = ['cupom', 'objeto'].includes(pauta.modelo_capa) && require('./capas').possiveis(pauta, lerConfig(), extrairValor([k.capa_numero])).includes(pauta.modelo_capa) ? pauta.modelo_capa : '';
+    const modelo = ['cupom', 'objeto', 'colagem'].includes(pauta.modelo_capa) && require('./capas').possiveis(pauta, lerConfig(), extrairValor([k.capa_numero])).includes(pauta.modelo_capa) ? pauta.modelo_capa : '';
     const capa = modelo || escolherCapa(pauta);
     const rodapeSemFoto = rodapeDe(pauta);   // capa sem foto: o crédito da foto não entra
-    if (capa === 'cupom') {
+    if (capa === 'colagem') paginas.push({ nome: '01-capa', capa, html: htmlColagem(pauta, { foto, rodape }) });
+    else if (capa === 'cupom') {
       const valor = extrairValor([k.capa_numero]);
       paginas.push({ nome: '01-capa', capa, html: preencher('capa-cupom', { tarja, valor, apoio: String(k.capa_numero_apoio).replace(/^\p{Ll}/u, l => l.toUpperCase()), frase_inicio: f.inicio, frase_fim: f.fim,
         rodape: rodapeSemFoto + ' · Cupom ilustrativo; valor conforme as fontes',
@@ -417,8 +450,9 @@ async function renderizar(paginas, dirSaida) {
   const browser = await abrirChrome();
   const arquivos = [];
   try {
-    const page = await browser.newPage();
     for (const p of paginas) {
+      // 28/12/2026: uma aba por imagem. Na mesma aba, da 2ª em diante a espera da rede nunca terminava (20 s perdidos por slide)
+      const page = await browser.newPage();
       // o Reel é 1080×1920; o resto do perfil é 1080×1350
       const corte = p.corte || CORTE;
       await page.setViewport({ width: corte.width, height: corte.height });
@@ -429,13 +463,14 @@ async function renderizar(paginas, dirSaida) {
       // Pede as fontes pelo nome: o document.fonts.ready sozinho resolvia antes de o @import começar a baixar,
       // e a 1ª página saía na fonte reserva (aconteceu na 1ª tela do Reel J261121-2).
       await Promise.race([page.evaluate(() => Promise.all(['400 100px Anton', '400 40px Archivo', '700 40px Archivo']
-        .map(f => document.fonts.load(f))).then(() => document.fonts.ready)), new Promise(x => setTimeout(x, 15000))]);
+        .map(f => document.fonts.load(f))).then(() => document.fonts.ready).then(() => window.__ajuste)), new Promise(x => setTimeout(x, 15000))]);
       const arq = path.join(dirSaida, p.nome + '.png');
       await page.screenshot({ path: arq, clip: corte });
       // o PNG é o original (Telegram); o JPEG é o que o Instagram aceita publicar (v4.0).
       // Sai do mesmo carregamento da página: não custa render nenhum a mais.
       if (!p.semJpeg) await page.screenshot({ path: path.join(dirSaida, p.nome + '.jpg'), type: 'jpeg', quality: 92, clip: corte });
       arquivos.push(arq);
+      await page.close();
     }
   } finally { await browser.close(); }
   return arquivos;
@@ -469,12 +504,13 @@ async function gerarArte(pauta, raiz, varianteForcada) {
     pauta.modelo_capa = require('./capas').escolherModelo(pauta, pautasDoDisco(raiz), lerConfig(), extrairValor([(pauta.conteudo || {}).capa_numero]));
     console.log('arte: capa do rodízio = ' + pauta.modelo_capa);
   }
-  const semFotoNaCapa = pauta.formato === 'carrossel' && (pauta.modelo_capa !== 'atual' || escolherCapa(pauta) !== 'foto');   // v13.3: capa de número/documento não usa foto
+  const colagem = pauta.formato === 'carrossel' && pauta.modelo_capa === 'colagem';
+  const semFotoNaCapa = pauta.formato === 'carrossel' && !colagem && (pauta.modelo_capa !== 'atual' || escolherCapa(pauta) !== 'foto');   // v13.3: capa de número/documento não usa foto
   if (!pauta.sem_foto && !semFotoNaCapa) {
     // v12.6: agências públicas, Wikimedia, Openverse e Pixabay (ordem no config.yml), com conferência da IA
     try { foto = await require('./foto').buscarFotoDaPauta(pauta); } catch (e) { console.log('arte sem foto de fundo:', e.message); }
   }
-  foto = await fotoNoEstilo(pauta, raiz, foto);
+  if (!colagem) foto = await fotoNoEstilo(pauta, raiz, foto);   // a colagem já tem o tratamento dela (preto e branco, como a capa de foto)
   // v13.1: decide uma vez por pauta (ajuste e nova foto mantêm a escolha)
   if (pauta.formato === 'carrossel' && pauta.com_principio == null) pauta.com_principio = decidirPrincipio(pauta, pautasDoDisco(raiz));
   const { variante, paginas } = montarArtes(pauta, varianteForcada, foto);
@@ -483,4 +519,4 @@ async function gerarArte(pauta, raiz, varianteForcada) {
   return { variante, arquivos, foto: foto ? { credito: foto.credito, url: foto.url, banco: foto.banco || '', licenca: foto.licenca || '', livre: foto.livre || '', conferida: !!foto.conferida } : null };
 }
 
-module.exports = { fotoNoEstilo, lerConfig, escolherCapa, tipoDoSlide, CAPAS, comCtaFixo, cartaoNoReel, decidirPrincipio, definirConfigTeste, escolherVariante, montarArtes, extrairValor, valorNoTexto, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor, montarStory, capaDoPost, gerarStory, abrirChrome };
+module.exports = { htmlColagem, gerarCapaReel, fotoNoEstilo, lerConfig, escolherCapa, tipoDoSlide, CAPAS, comCtaFixo, cartaoNoReel, decidirPrincipio, definirConfigTeste, escolherVariante, montarArtes, extrairValor, valorNoTexto, partirFrase, partirCitacao, rodapeDe, gerarArte, renderizar, pngParaJpeg, montarReel, destacarValor, montarStory, capaDoPost, gerarStory, abrirChrome };

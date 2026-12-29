@@ -647,7 +647,12 @@ async function publicarPauta(pauta, agendada) {
       // marca ANTES de chamar a Meta: se a resposta se perder, a próxima tentativa sabe que precisa conferir
       pauta.publicando = new Date().toISOString();
       salvarPauta(pauta);
-      r = video ? await publicarReel(urls[0], legenda) : await publicar(urls, legenda);
+      let capa = '';   // capa do Reel: se não subir, o Reel vai sem ela
+      if (video && (pauta.arte || {}).capa) {
+        try { capa = await require('./hospedar').subir(path.join(RAIZ, pauta.arte.capa), 'posts/' + pauta.id + '/reel-capa.jpg'); }
+        catch (e) { log('capa do Reel não subiu: ' + e.message); }
+      }
+      r = video ? await publicarReel(urls[0], legenda, capa) : await publicar(urls, legenda);
     } else log(pauta.id + ' já estava no Instagram (' + r.id + ') — não publico de novo');
     // Facebook é opcional e nunca derruba o Instagram: se falhar, o post do Instagram já está no ar.
     // Se o Instagram já estava no ar, a tentativa anterior já tinha passado pelo Facebook.
@@ -951,6 +956,11 @@ async function videoDaPauta(pauta) {
   pauta.arte = { variante: 'reel', avisos_fabrica: avisosFabrica, arquivos: [path.relative(RAIZ, destino)], segundos: Math.round(r.segundos), mb: Math.round(mb * 10) / 10,
     voz: r.voz || '', estilo: r.estilo || 'simples', trilha: r.trilha && r.trilha.arquivo ? r.trilha : null,
     gerada: new Date().toISOString(), foto: r.foto || null };
+  let capa = '';   // 28/12/2026: capa com título grande; falhou, o vídeo segue sem ela
+  if (cfg.reel_capa !== false) {
+    try { capa = await require('./arte').gerarCapaReel(pauta, RAIZ); pauta.arte.capa = path.relative(RAIZ, capa); }
+    catch (e) { capa = ''; log('capa do Reel falhou: ' + e.message); }
+  }
   const previa = ehPrevia(pauta);
   if (previa) { pauta.arte.previa = true; delete pauta.previa_pedida; } else delete pauta.falhas_arte;
   pauta.historico.push({ ts: new Date().toISOString(), acao: (previa ? 'prévia do vídeo' : 'vídeo gerado') + ' (' + Math.round(r.segundos) + ' s, ' + r.trechos + ' telas, ' + mb.toFixed(1) + ' MB)' });
@@ -967,6 +977,7 @@ async function videoDaPauta(pauta) {
     form.append('video', new Blob([fs.readFileSync(destino)], { type: 'video/mp4' }), 'reel.mp4');
     await tgForm('sendVideo', form);
   } else await tg('sendMessage', { chat_id: dono, text: legenda + '\n⚠️ o vídeo tem ' + mb.toFixed(0) + ' MB, grande demais para o Telegram mostrar.' });
+  if (capa) { try { await tgFotos('🖼️ ' + pauta.id + ' · capa do Reel no Instagram', [capa]); } catch (e) { log('capa do Reel não foi ao Telegram: ' + e.message); } }
   if (previa) { await previaPronta(pauta, null, 'reel'); return; }
   await tg('sendMessage', { chat_id: dono, reply_markup: PRONTA(pauta.id, pauta.agendado, undefined, undefined, horasDaPauta(pauta)), link_preview_options: { is_disabled: true },
     text: textoPronta(pauta.id, legendaDoPost(pauta), pauta.agendado) });
