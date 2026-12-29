@@ -4,7 +4,8 @@
 // Segredos: YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET e YOUTUBE_REFRESH_TOKEN (gerado uma vez com
 // `node ferramentas/youtube-autorizar.js`; passo a passo em docs/youtube-automatico.md).
 
-const ESCOPOS = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.readonly'];
+const ESCOPOS = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.readonly',
+  'https://www.googleapis.com/auth/yt-analytics.readonly'];   // 28/12/2026: retenção (robo/retencao.js). Autorização antiga continua enviando vídeo
 const env = n => String(process.env[n] || '').trim();
 const configurado = () => !!(env('YOUTUBE_CLIENT_ID') && env('YOUTUBE_CLIENT_SECRET') && env('YOUTUBE_REFRESH_TOKEN'));
 
@@ -87,4 +88,4 @@ async function publicarNoYoutube({ url, titulo, descricao, capa, ia = true }) {
   return res;
 }
 
-module.exports = { ESCOPOS, configurado, metadados, publicarNoYoutube, limpo };
+module.exports = { ESCOPOS, configurado, tokenDeAcesso, metadados, publicarNoYoutube, limpo };

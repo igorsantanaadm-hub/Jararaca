@@ -6,6 +6,11 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-28 — [motor] retenção no YouTube
+- Pedido do Igor: saber quanta gente fica nos 3 primeiros segundos, na metade e no fim de cada vídeo do YouTube (API oficial YouTube Analytics, grátis, só leitura). Roda com as métricas de todo dia e grava dados/retencao.jsonl.
+- Falta o Igor ligar a API no Google Cloud e autorizar o canal de novo (docs/youtube-automatico.md → "Medir a retenção"). Até lá só pula; o envio dos vídeos não muda.
+- Relatório das melhores e piores aberturas: node robo/retencao.js relatorio. Ainda não testado com o YouTube de verdade.
+
 ## 2026-12-24 — [motor] estilos que criam a cena pela fala
 - Pedido do Igor: estilo é código no robô, não cena pronta. Três estilos novos (`robo/encena/`) criam uma cena NOVA pela fala de cada parte: bonecos em cenário 3D, desenho animado e peças 3D (painel, dominó, balança, contador, mergulho, placar).
 - 1 pedido de IA grátis por vídeo; o código confere a receita (texto na tela só se estiver no roteiro). IA fora do ar: a cena sai pelas palavras da fala. Leva menos de 1 min por 2 cenas.
