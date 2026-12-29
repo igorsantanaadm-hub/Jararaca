@@ -158,6 +158,7 @@ const ESQUEMAS = {
     objetos: LI(OB({ figura: S, quantos: N, onde: E(ONDE), tam: E(TAM), faz: E(FAZ) })) }),
   palco: OB({ cenario: E(CENARIOS), elementos: LI(OB({ id: S, peca: S, x: N, tam: N, apoio: E(['chao', 'ar']), altura: N, entra: E(ENTRADAS), quando: S, quantos: N, forma: E(['fila', 'nuvem', 'circulo']), vira: B, camada: N, acoes: LI(OB({ faz: E(ACOES_P), quando: S, para_x: N, para_altura: N })) })),
     efeitos: LI(OB({ tipo: E(EFEITOS), em: S, quando: S })), camera: OB({ faz: E(CAMERAS_P), em: S, quando: S }) }),
+  get palito() { return ESQUEMAS.bonecos; },   // o palito encena a mesma receita dos bonecos
   pecas3d: OB({ peca: E(PECAS), linhas: LI(S), etiquetas: LI(S), fim: S, lado_a: S, lado_b: S, pesa: E(['a', 'b', 'igual']), ano_de: S, ano_ate: S }),
 };
 const COMUM = 'Você é diretor de animação de vídeos curtos. Para CADA parte do roteiro, na ordem, invente a imagem que EXPLICA a fala para quem assiste sem som. Uma receita por parte, em "partes".\n' +
@@ -168,6 +169,7 @@ const PEDIDOS = {
     '"segura": figura na mão. "pensa_em": figura num balão de pensamento (só 1 pessoa por cena). "entra": true se a pessoa chega andando. "objetos": onde = chao | ceu (no alto) | fundo (atrás). "clima" cai na tela toda (moedas, papeis, confete, chuva...), só se fizer sentido. "placa": até 12 letras, copiadas da fala; quase sempre vazio (o vídeo já tem título na tela).\n',
   palco: COMUM + 'ESTILO: desenho animado com figuras. x vai de 0 (esquerda) a 100 (direita); tam é a largura em % da tela (principal 38 a 54, outros 14 a 28); apoio chao ou ar, com altura de 0 a 100. De 2 a 4 elementos; o 1º é o assunto principal e já está na tela. "quando" é UMA palavra copiada da fala, em que aquilo acontece.\n' +
     'Cada cena tem ação com causa e efeito (algo cai e o outro treme; a nuvem anda e tapa o sol), não objetos parados. Sem o bicho ou objeto exato na lista, conte com outra coisa: nunca troque por um bicho diferente.\n',
+  get palito() { return PEDIDOS.bonecos.replace('bonecos de desenho num cenário 3D', 'bonecos de palito em papel quadriculado; o gesto e a cara contam a história, então prefira ações bem diferentes entre "acao" e "depois_acao"'); },
   pecas3d: COMUM + 'ESTILO: uma peça 3D por parte. Escolha a que melhor explica a fala; o painel só quando nenhuma outra serve:\n- painel: painel de aeroporto que vira letras; "linhas" com 2 a 5 linhas de até 9 letras.\n- domino: uma coisa leva à outra; "etiquetas" com 2 a 4 causas (até 11 letras) e "fim" com o resultado.\n- balanca: compara "lado_a" e "lado_b" (até 12 letras); "pesa" diz qual a fala diz que é maior.\n' +
     '- astrolabio: viagem no tempo até "ano_ate" (4 números, dito na fala), saindo de "ano_de".\n- mergulho: só para assunto do fundo do mar.\n- placar: resultado de jogo dito na fala; "lado_a" e "lado_b" são os times.\n',
 };
@@ -188,12 +190,14 @@ async function receitas(estilo, itens, o = {}) {
   let ultimo = '', tinhaPlaca = false;
   return itens.map((x, i) => {
     let r;
-    if (estilo === 'bonecos') { r = conferirBonecos(ideias[i] || reservaBonecos(x), x); if (r.lugar === ultimo && !ideias[i]) r.lugar = ['rua', 'sala', 'praca', 'loja'].filter(l => l !== ultimo)[x.semente % 3]; ultimo = r.lugar; if (tinhaPlaca) r.placa = ''; tinhaPlaca = !!r.placa; }
+    if (estilo === 'bonecos' || estilo === 'palito') { r = conferirBonecos(ideias[i] || reservaBonecos(x), x); if (r.lugar === ultimo && !ideias[i]) r.lugar = ['rua', 'sala', 'praca', 'loja'].filter(l => l !== ultimo)[x.semente % 3]; ultimo = r.lugar; if (tinhaPlaca) r.placa = ''; tinhaPlaca = !!r.placa; }
     else if (estilo === 'palco') r = conferirPalco(ideias[i] || reservaPalco(x), x, dur);
     else r = conferirPecas(ideias[i], x, o);
     return Object.assign(r, { semente: 1 + x.semente % 9973 });
   });
 }
-const figurasDa = r => [...new Set([].concat((r.pessoas || []).flatMap(q => [q.segura, q.pensa_em]), (r.objetos || []).map(x => x.figura), (r.elementos || []).map(e => e.peca)).filter(Boolean))];
+// o palito põe o lugar no fundo como figura: precisa dela também
+const FUNDO_PALITO = JSON.parse(fs.readFileSync(path.join(__dirname, 'palito.js'), 'utf8').match(/const FUNDO = (\{[^}]+\})/)[1].replace(/(\w+):/g, '"$1":').replace(/'/g, '"'));
+const figurasDa = (r, estilo) => [...new Set([].concat(estilo === 'palito' ? FUNDO_PALITO[r.lugar] : [], (r.pessoas || []).flatMap(q => [q.segura, q.pensa_em]), (r.objetos || []).map(x => x.figura), (r.elementos || []).map(e => e.peca)).filter(Boolean))];
 
-module.exports = { PISTAS, receitas, conferirBonecos, conferirPalco, conferirPecas, emLinhas, reservaBonecos, reservaPalco, textoDito, acharFigura, figuras, svgDaFigura, figurasDa, LUGARES, PAPEIS, ACOES, HUMORES, CENARIOS, PECAS };
+module.exports = { PISTAS, receitas, conferirBonecos, conferirPalco, conferirPecas, emLinhas, reservaBonecos, reservaPalco, textoDito, acharFigura, figuras, svgDaFigura, figurasDa, FUNDO_PALITO, LUGARES, PAPEIS, ACOES, HUMORES, CENARIOS, PECAS };

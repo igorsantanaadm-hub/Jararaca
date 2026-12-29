@@ -27,6 +27,7 @@ const CATALOGO = {
   papel3d:    { nome: 'mundo de papel 3D', demorado: true },
   // estes não redesenham a foto: criam uma cena nova com a fala de cada parte (robo/encena/), no lugar da foto
   bonecos:    { nome: 'bonecos em cenário 3D', cria: true },
+  palito:     { nome: 'bonecos de palito', cria: true },   // 28/12/2026
   palco:      { nome: 'desenho animado', cria: true },
   pecas3d:    { nome: 'peças 3D', cria: true },
 };

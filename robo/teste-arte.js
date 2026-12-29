@@ -33,6 +33,13 @@ let n = 0; const t = (nome, f) => { f(); n++; console.log('✅ ' + nome); };
     ['', 'oi', 'a burocracia quer controlar a sua tela'].forEach(fala => assertC.ok(d.conferirPalco(null, { fala, tela: '' }, 7).elementos.length, fala));
     ['money-bag', 'soccer-ball', 'octopus', 'red-heart'].forEach(x => assertC.strictEqual(d.acharFigura(x), x)); assertC.strictEqual(d.acharFigura('constructor'), '');
   });
+  t('cenas: o palito sabe todas as ações, papéis e lugares que o diretor pede, e só sai se estiver na lista', () => {
+    const src = require('fs').readFileSync(require('path').join(__dirname, 'encena', 'palito.js'), 'utf8'), P = new Function(src + ';return PALITO')();
+    assertC.deepStrictEqual(d.ACOES.filter(x => !P.ACOES.includes(x)), []); assertC.deepStrictEqual(d.PAPEIS.filter(x => !P.PAPEIS.includes(x)), []);
+    d.LUGARES.forEach(x => assertC.strictEqual(d.acharFigura(P.FUNDO[x]), P.FUNDO[x], x)); assertC.deepStrictEqual(d.FUNDO_PALITO, P.FUNDO);
+    for (let i = 0; i < 12; i++) assertC.strictEqual(est.escolher({ estilos: { ativo: true, lista: ['natural', 'palito'] } }, { id: 'T' + i, texto: 'Incêndio deixa dois mortos' }), 'natural');
+    assertC.ok(!require('./arte').lerConfig().estilos.lista.includes('palito'), 'entra desligado: quem liga é o Igor');
+  });
   t('cenas: não entram em notícia triste nem quando o editor mandou refazer; a abertura começa do 1º quadro', () => {
     const cfg = { estilos: { ativo: true, lista: ['natural', 'bonecos', 'palco', 'pecas3d'] } };
     for (let i = 0; i < 12; i++) assertC.strictEqual(est.escolher(cfg, { id: 'T' + i, texto: 'Incêndio deixa dois mortos' }), 'natural');
@@ -44,6 +51,7 @@ let n = 0; const t = (nome, f) => { f(); n++; console.log('✅ ' + nome); };
 async function testeCenasSemIA() {
   const d = require('./encena/diretor'), assertC = require('assert'), ITENS = [{ fala: 'O salário mínimo sobe para 1.743 reais em janeiro.', tela: 'Salário *sobe*' }, { fala: 'O Flamengo venceu o Santos por 3 a 2 no estádio.', tela: 'Virada' }];
     for (const ia of [null, async () => { throw new Error('fora do ar'); }, async () => ({ partes: [{ lugar: 'xis', pessoas: 'oi' }, null] })]) {
+      const l = await d.receitas('palito', ITENS, { id: 'P1', ia }); assertC.ok(l.every(r => r.pessoas.length && r.lugar));
       const b = await d.receitas('bonecos', ITENS, { id: 'P1', ia }), p = await d.receitas('palco', ITENS, { id: 'P1', ia }), k = await d.receitas('pecas3d', ITENS, { id: 'P1', ia });
       assertC.deepStrictEqual(b.map(r => r.lugar), ['escritorio', 'estadio']); assertC.ok(b.every(r => r.pessoas.length + r.objetos.length));
       assertC.ok(p.every(r => r.elementos.length && r.elementos[0].entra === 'ja_esta')); assertC.notStrictEqual(p[0].elementos[0].peca, p[1].elementos[0].peca);
