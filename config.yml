@@ -355,6 +355,7 @@ cta_fixo: Manda pra quem precisa ver isso   # 28/12/2026 (era "Compartilhe"): fo
 # "Manda pra quem", "Marca aquele amigo que", "Salva pra/antes" ou "Comenta qual/quanto"; nada de venda (28/12/2026);
 # fora desse molde, volta o cta_fixo. Apague a linha para usar sempre o cta_fixo.
 cta_modo: direcionado
+redator_final: true             # 29/12/2026: última leitura do texto pronto; conserta português e frase sem sentido (1 pedido a mais à IA por pauta). false = desliga
 cta_no_ultimo_slide: true       # o CTA vai numa faixa amarela embaixo da punchline (último slide), sem slide só para ele
 # Slide de princípio com moderação (v13.1): só quando o caso encaixa muito e no máximo X por semana
 principio_por_semana: 2
