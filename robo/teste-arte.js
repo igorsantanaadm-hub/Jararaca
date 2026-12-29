@@ -727,16 +727,23 @@ t('fotos (v13.1): banco "oficiais" só aceita autor de conta oficial, sem ligar 
     assert2.deepStrictEqual(vistos, ['agencia:1', 'w:2', 'w:3']);
     assert2.ok(r && r.banco === 'wikimedia' && r.credito === 'Foto: STF' && r.conferida && r.livre === 'pdm' && /^data:image\/jpeg;base64,/.test(r.dataUri));
     assert2.strictEqual(chamados[0], 'Supremo Tribunal Federal fachada');
-    // IA fora do ar: não trava — segue sem conferir, mas a foto da matéria (quase sempre gente) fica de fora
+    // sem conferência, sem foto (28/12/2026): IA fora do ar ou teto atingido → a arte sai sem foto; só com fotos_conferir: false entra
     r = await ft.buscarFotoDaPauta(p, { cfg, bancos, baixar: async () => jpg, conferir: async () => { throw new Error('Gemini 429'); } });
-    assert2.ok(r && r.banco === 'wikimedia' && r.conferida === false && r.credito === 'c2', 'a 1ª que sobra, sem conferência');
-    // teto de conferências: depois dele, foto de banco passa sem olhar
+    assert2.strictEqual(r, null, 'ninguém olhou: não entra');
     let n = 0;
     r = await ft.buscarFotoDaPauta(p, { cfg: Object.assign({}, cfg, { fotos_conferencias_max: 1, fotos_bancos: ['wikimedia'] }), bancos, baixar: async () => jpg,
       conferir: async () => { n++; return { aprovada: false, problemas: ['x'] }; } });
-    assert2.ok(n === 1 && r.credito === 'Foto: STF' && r.conferida === false);
+    assert2.ok(n === 1 && r === null);
+    r = await ft.buscarFotoDaPauta(p, { cfg: Object.assign({}, cfg, { fotos_conferir: false }), bancos, baixar: async () => jpg });
+    assert2.ok(r && r.banco === 'wikimedia' && r.conferida === false);
+    // clipe do Reel: sem conferência sai; com a IA caída, para de perguntar depois de 2 tentativas
+    const rev = require('./revisor'), serve = rev.fundoServe; let perguntas = 0;
+    rev.fundoServe = async () => { perguntas++; throw new Error('503'); };
+    const clipes = [[{ url: 'a' }, { url: 'b' }, { url: 'c' }]];
+    try { await rev.revisarFundos([{ fala: 'x', tela: '' }], clipes, async () => [], '.', new Set()); } finally { rev.fundoServe = serve; }
+    assert2.deepStrictEqual([clipes[0].length, perguntas], [0, 2]);
     // nada serve: null (a arte sai sem foto); download que falha pula para a próxima
     assert2.strictEqual(await ft.buscarFotoDaPauta(p, { cfg, bancos, baixar: async () => { throw new Error('404'); }, conferir: async () => ({ aprovada: true, problemas: [] }) }), null);
-    console.log('✅ fotos: a busca confere com a IA, pula retrato de outra pessoa pelo metadado e não trava se a IA cair');
+    console.log('✅ fotos: a busca confere com a IA, pula retrato de outra pessoa pelo metadado e, sem conferência, fica sem foto nem clipe');
   } catch (e) { console.error('❌ busca de fotos com bancos de mentira:', e.message); process.exitCode = 1; }
 })();
