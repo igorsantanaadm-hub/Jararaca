@@ -595,3 +595,7 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 ## 2026-12-28 — Short do YouTube pela API primeiro, Buffer de reserva **[motor]**
 - Pedido do Igor: os canais postam 2 vezes por dia e o Buffer grátis só deixa 1 post por dia no YouTube. Agora o Reel sobe no YouTube pela API oficial (os mesmos 3 segredos YOUTUBE_* do vídeo longo); se a API falhar, vai pelo Buffer como antes (`buffer.js → publicarNasRedes`, `config.yml → youtube_direto`).
 - Se as duas falharem, o aviso no Telegram mostra os dois erros. As métricas do Buffer pulam o post que foi pela API (`via: 'api'`). +1 teste. Igual ao que já vale no Giro 60, VARzeiro, E Você? e Sabia Não.
+
+## 2026-12-28 — Bonecos de palito como estilo do Reel (desligado) **[motor]**
+- Pedido do Igor, retomando a decisão de 11/12. `robo/encena/palito.js` encena a MESMA receita dos bonecos 3D (papel, ação, humor, objetos, clima) em 2D, no papel quadriculado; por isso o diretor de cena, a reserva sem IA e as travas são os mesmos.
+- Entra desligado: para ligar, acrescentar `palito` em `config.yml → estilos.lista`. Não sai em assunto triste nem na capa. +1 teste.
