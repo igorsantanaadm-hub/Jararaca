@@ -535,6 +535,13 @@ t('voz (Gemini): corta o áudio inteiro no silêncio mais perto da divisa de cad
   assert.deepStrictEqual(v.escolherCortes(sil, 12, [40, 40, 20]), [4.1, 9.2]);
   assert.deepStrictEqual(v.escolherCortes([], 10, [50, 50]), [5], 'sem silêncio perto, corta na divisa esperada');
 });
+t('voz: o corte entre as falas cai na pausa de verdade, não na pausinha da vírgula [motor]', () => {
+  const corta = require('./voz').escolherCortes;
+  const sil = [[3.3, 5.36], [5.6, 5.75], [6.72, 7.06], [9.44, 11.49], [12.43, 13.63], [15.65, 17.87]].map(([inicio, fim]) => ({ inicio, fim }));
+  assert.deepStrictEqual(corta(sil, 21.7, [64, 63, 65, 76]), [4.33, 10.465, 16.76]);
+  assert.deepStrictEqual(corta([{ inicio: 31, fim: 31.2 }, { inicio: 35.8, fim: 36.6 }], 58, [50, 50]), [31.1], 'não salta para uma pausa longe');
+});
+
 t('trilhas (Openverse): só domínio público, com cara de música, sem voz nem terror; sorteio não repete', () => {
   const tr = require('./trilhas');
   const item = (x) => Object.assign({ id: Math.random().toString(36), url: 'u', license: 'cc0', duration: 60000, title: 'Tension music loop', tags: [] }, x);

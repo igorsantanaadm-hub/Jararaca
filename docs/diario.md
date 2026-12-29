@@ -607,3 +607,7 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - `robo/redator.js` (igual nos 5 canais): 1) limpeza pelo código (acento que falta, palavra dobrada, pontuação), que roda também no texto que você manda reescrever; 2) 1 pedido à IA por pauta, que devolve só o trecho errado e o certo. O código recusa correção que mexa em número, nome, negação ou "segundo/investigado", e desfaz a que cria alerta.
 - O que contradiz os fatos vira alerta na mensagem do Telegram, antes do botão Aprovar.
 - Fica gravado na parte REVISOR da mensagem o que ele mudou, recusou e barrou. IA fora do ar: vale a limpeza do código. Desliga em `config.yml → redator_final`. Testes em `robo/teste-redator.js`.
+
+## 29/12/2026 — [motor] corte entre as falas na pausa de verdade
+- O Igor viu no E Você? (E261229-1): legenda fora da voz. O corte entre os trechos caía na pausinha de uma vírgula, e a 1ª palavra de um trecho ia parar no anterior. `voz.escolherCortes`: a pausa comprida vale mais que a mais perto, sem saltar para uma longe.
+- A hora de cada palavra aqui já vinha do faster-whisper (`ferramentas/palavras.py`): não mudou. +1 teste.
