@@ -6,6 +6,17 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-28 — [motor] foco em alcance: capas, temas e chamada final
+- Pedido do Igor (alcance, não venda de camiseta). Capa nova "colagem" (jornal rasgado, última palavra gigante), preferida: um carrossel sim, um não. Assunto sério: nunca.
+- Reel ganhou capa própria no Instagram (`reel_capa`, chega no Telegram com o vídeo) e o título já aparece inteiro no 1º quadro. A Meta recusou a capa: vai sem ela.
+- Triagem dá +2 para coisa do dia a dia; fonte nova "Dia a dia". Chamadas aceitas: manda, marca, salva, comenta (`cta.js`); venda e palavra-chave por link são barradas.
+- Problema achado: da 2ª imagem em diante a arte esperava 20 s à toa; agora é uma aba por imagem.
+
+## 2026-12-28 — [motor] sem conferência, sem imagem
+- Pedido do Igor. Arte: IA fora do ar ou teto de conferências → sai sem foto (antes entrava foto que ninguém olhou). Só `fotos_conferir: false` libera.
+- Reel: clipe sem conferência sai; depois de 2 falhas seguidas a IA não é mais chamada. Sem clipe nenhum, fundo escuro da marca.
+- O Reel de reserva e o vídeo longo (`reel2.js`) não conferiam clipe nenhum: agora conferem contra o título da pauta.
+
 ## 2026-12-24 — [motor] estilos que criam a cena pela fala
 - Pedido do Igor: estilo é código no robô, não cena pronta. Três estilos novos (`robo/encena/`) criam uma cena NOVA pela fala de cada parte: bonecos em cenário 3D, desenho animado e peças 3D (painel, dominó, balança, contador, mergulho, placar).
 - 1 pedido de IA grátis por vídeo; o código confere a receita (texto na tela só se estiver no roteiro). IA fora do ar: a cena sai pelas palavras da fala. Leva menos de 1 min por 2 cenas.
@@ -596,3 +607,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Ganho: a conferência daqui deixava passar vídeo que começa com quadro preto (o conserto de 25/12 só existia na fábrica).
 - Continuam próprios: `cotas.js` (o vídeo é montado no jararaca-midia) e `youtube.js` (aqui ele envia; o da fábrica só lê números).
 - Cuidado: a fábrica precisa continuar pública, ou o `npm ci` falha aqui e no jararaca-midia. Voltar atrás = desfazer este pedido.
+## 2026-12-29 — Redator final: a última leitura do texto antes da voz **[motor]**
+- Pedido do Igor: um passo de redator/editor final em todos os canais, para prevenir erro. O editor apontava o defeito, mas quem consertava era a reescrita do roteiro inteiro; se o defeito voltava, saía com "ficou assim". Foi ao ar, no E Você?, "Agora e com voce", sem nenhum acento.
+- `robo/redator.js` (igual nos 5 canais): 1) limpeza pelo código (acento que falta, palavra dobrada, pontuação), que roda também no texto que você manda reescrever; 2) 1 pedido à IA por pauta, que devolve só o trecho errado e o certo. O código recusa correção que mexa em número, nome, negação ou "segundo/investigado", e desfaz a que cria alerta.
+- O que contradiz os fatos vira alerta na mensagem do Telegram, antes do botão Aprovar.
+- Fica gravado na parte REVISOR da mensagem o que ele mudou, recusou e barrou. IA fora do ar: vale a limpeza do código. Desliga em `config.yml → redator_final`. Testes em `robo/teste-redator.js`.

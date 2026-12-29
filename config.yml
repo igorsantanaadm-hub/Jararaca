@@ -43,7 +43,7 @@ fotos_oficiais: [Agência Senado, Senado Federal, Câmara dos Deputados, Agênci
 fotos_licencas: [cc0, pdm, by, by-sa]
 # Pessoa identificável na foto: nunca · so_quando_sobre_ela (só se a pauta é sobre ela e o tom não é 🌶️ Mais ácido) · livre
 fotos_pessoas: so_quando_sobre_ela
-fotos_conferir: true            # a IA (Gemini, mesma chave) olha a foto e compara com a pauta; se ela falhar, a arte segue sem conferir
+fotos_conferir: true            # a IA (Gemini, mesma chave) olha a foto e compara com a pauta; se ela falhar, a arte sai SEM foto (28/12/2026)
 fotos_conferencias_max: 4       # no máximo X conferências por arte (cota grátis da IA)
 publicar_no_facebook: true      # true = o mesmo post vai também para a Página do Facebook (precisa do token do caminho do Facebook)
 # Outras redes pelo Buffer (precisa do segredo BUFFER_API_KEY). Sai junto com o Instagram, no mesmo clique.
@@ -141,6 +141,8 @@ fontes:
     busca: '(proíbe OR proibição OR "passa a exigir" OR obrigatoriedade OR "nova regra") (Anvisa OR Anatel OR Detran OR Contran OR governo OR lei)'
   - nome: Google News – Mordomias                     # v15.0: privilégio com detalhe concreto
     busca: '("carro oficial" OR jatinho OR "avião da FAB" OR diárias OR "cartão corporativo" OR lagosta OR mordomia OR "reforma do gabinete") (ministro OR deputado OR senador OR juiz OR desembargador)'
+  - nome: Google News – Dia a dia                     # 28/12/2026: o que a pessoa compra, bebe, dirige e usa (alcance)
+    busca: '(cerveja OR refrigerante OR gasolina OR "conta de luz" OR Pix OR IPVA OR IPTU OR streaming OR Uber OR remédio OR supermercado OR "material escolar") (imposto OR taxa OR tarifa OR "nova regra")'
   - nome: Agência Câmara
     busca: 'site:camara.leg.br'
   - nome: Agência Senado
@@ -348,10 +350,12 @@ voz: pf_dora                    # voz do Kokoro (reserva). Outras em português:
 velocidade_voz: 1.05            # velocidade do Kokoro (1.0 = normal)
 # CTA fixo (22/11/2026: os CTAs da IA saíam estranhos). Vale para a legenda, o último slide do carrossel e o fim do Reel.
 # Apague a linha (ou deixe vazio) para voltar ao CTA que a IA escreve.
-cta_fixo: Compartilhe
-# v13.1 (10/12/2026): CTA direcionado. "direcionado" = vale o "Manda pra quem …" da IA (4 a 9 palavras, sem número);
+cta_fixo: Manda pra quem precisa ver isso   # 28/12/2026 (era "Compartilhe"): foco em alcance
+# v13.1 (10/12/2026): CTA direcionado. "direcionado" = vale a chamada da IA (4 a 9 palavras, sem número) que comece por
+# "Manda pra quem", "Marca aquele amigo que", "Salva pra/antes" ou "Comenta qual/quanto"; nada de venda (28/12/2026);
 # fora desse molde, volta o cta_fixo. Apague a linha para usar sempre o cta_fixo.
 cta_modo: direcionado
+redator_final: true             # 29/12/2026: última leitura do texto pronto; conserta português e frase sem sentido (1 pedido a mais à IA por pauta). false = desliga
 cta_no_ultimo_slide: true       # o CTA vai numa faixa amarela embaixo da punchline (último slide), sem slide só para ele
 # Slide de princípio com moderação (v13.1): só quando o caso encaixa muito e no máximo X por semana
 principio_por_semana: 2
@@ -360,7 +364,10 @@ principio_nota_min: 8           # nota de encaixe (0 a 10) que a IA dá ao princ
 # Rodízio de capas do carrossel (26/12/2026). Sai a que está há mais tempo sem sair, entre as que servem para o assunto:
 #   cupom = cupom fiscal (só com valor em R$) · objeto = desenho grande (nunca em assunto sério) · atual = foto, número ou documento
 # Para tirar um modelo, apague o nome. Para voltar só à capa de antes: capas_rodizio: [atual]
-capas_rodizio: [cupom, objeto, atual]
+#   colagem = jornal rasgado, título torto e a última palavra gigante (nunca em assunto sério)
+capas_rodizio: [colagem, cupom, objeto, atual]
+capa_preferida: colagem        # 28/12/2026: sai um carrossel sim, um não. Apague a linha para o rodízio igual entre todas
+reel_capa: true                # 28/12/2026: capa própria no Reel (no Instagram; chega no Telegram junto do vídeo). false = 1º quadro do vídeo
 
 # ------------------------------------------------------------------ estilos visuais (24/12/2026)
 # A foto da capa e os vídeos de fundo do Reel são redesenhados num estilo diferente a cada post (o que está há mais tempo sem sair).

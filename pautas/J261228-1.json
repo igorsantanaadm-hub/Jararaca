@@ -1,0 +1,377 @@
+{
+  "id": "J261228-1",
+  "status": "aprovado",
+  "versao": 1,
+  "criado": "2026-12-28T23:08:45.468Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Na conta de quem? cesta básica",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Quanto do preço de cesta básica é imposto",
+      "link": "especial Na conta de quem?",
+      "veiculo": "Na conta de quem?",
+      "data": 1798499288482,
+      "chave": "quanto do preco de cesta basica e imposto",
+      "assunto": "Na conta de quem? cesta básica",
+      "encomenda": true
+    },
+    "tema_manual": "",
+    "duracao": [
+      15,
+      30
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A carga tributária sobre a cesta básica no Brasil pode ultrapassar 20% do valor final, a depender do estado, segundo estudo do Instituto para Desenvolvimento do Varejo (IDV) em parceria com o Instituto Brasileiro de Planejamento e Tributação (IBPT).",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          3
+        ],
+        "veiculos": [
+          "idv.org.br",
+          "abras.com.br"
+        ]
+      },
+      {
+        "texto": "A cesta básica possui isenção de tributos federais como PIS e Cofins, conforme apontado em estudos e legislações citadas nas matérias.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          9,
+          11
+        ],
+        "veiculos": [
+          "idv.org.br",
+          "abras.com.br",
+          "tjsc.jus.br"
+        ]
+      },
+      {
+        "texto": "O Imposto sobre Circulação de Mercadorias e Serviços (ICMS) possui autonomia estadual, o que gera diferentes alíquotas e regras para os produtos da cesta básica em cada unidade federativa.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "idv.org.br",
+          "ipea.gov.br"
+        ]
+      },
+      {
+        "texto": "A Reforma Tributária aprovada em 2024 substitui impostos por um IVA dual (CBS e IBS) e prevê a criação de uma Cesta Básica Nacional unificada.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          7,
+          9
+        ],
+        "veiculos": [
+          "Correio Braziliense",
+          "idv.org.br",
+          "abras.com.br"
+        ]
+      },
+      {
+        "texto": "O uso de cashback como mecanismo de devolução parcial de impostos aos mais pobres gera debates entre entidades como a ABRAS e estudos do Banco Mundial sobre a eficácia em comparação à isenção ampla.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          3,
+          12
+        ],
+        "veiculos": [
+          "g1",
+          "abras.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "não documentado",
+    "consulta_oficial": "",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Que todos os estados praticam exatamente a mesma alíquota de ICMS sobre os alimentos essenciais.",
+    "falta": "Dados consolidados de todos os 27 estados da federação sobre as alíquotas vigentes individuais de ICMS para cada item alimentício.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a carga tributária da cesta básica e os tributos incidentes está devidamente confirmado pelas fontes especializadas.",
+    "ajustes": [
+      "rechecado com 5 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — A pergunta direta sobre o dinheiro indo para o governo gera mais curiosidade para o feed."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "idv.org.br",
+      "titulo": "A “cesta básica” tem mais imposto que comida. Mesmo isenta de tributos federais, a carga tributária, a depender do estado, pode ultrapassar 20% do valor final - IDV",
+      "url": "https://www.idv.org.br/noticia/a-cesta-basica-tem-mais-imposto-que-comida",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "repositorio.ipea.gov.br",
+      "titulo": "DESONERAÇÃO DO ICMS DA CESTA BÁSICA",
+      "url": "https://repositorio.ipea.gov.br/server/api/core/bitstreams/86f9e41e-1b9d-4942-9467-46974cf69e20/content",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "static.abras.com.br",
+      "titulo": "estudo abras sobre a desoneração ou choque de impostos sobre a ...",
+      "url": "https://static.abras.com.br/pdf/estudo-cesta-basica2.pdf",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "oglobo.globo.com",
+      "titulo": "Imposto da cesta básica no país supera valor de EUA e Japão - Jornal O Globo",
+      "url": "https://oglobo.globo.com/economia/imposto-da-cesta-basica-no-pais-supera-valor-de-eua-japao-6776184",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "semanaacademica.org.br",
+      "titulo": "IMPOSTOS PAGOS PELO CONSUMIDOR NOS PRODUTOS DA CESTA BÁSICA | Revista Científica Semana Acadêmica ISSN 2236-6717",
+      "url": "https://www.semanaacademica.org.br/artigo/impostos-pagos-pelo-consumidor-nos-produtos-da-cesta-basica",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "portaldeperiodicos.idp.edu.br",
+      "titulo": "imas da cesta básica brasileira",
+      "url": "https://www.portaldeperiodicos.idp.edu.br/rbgp/article/download/7394/3103/24967",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "correiobraziliense.com.br",
+      "titulo": "Reforma tributária: cesta básica será isenta de imposto",
+      "url": "https://www.correiobraziliense.com.br/politica/2024/04/6845689-reforma-tributaria-cesta-basica-sera-isenta-de-imposto.html",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 8,
+      "dominio": "taxgroup.com.br",
+      "titulo": "Regulamentação da Reforma Tributária: confira os principais pontos",
+      "url": "https://www.taxgroup.com.br?p=14734",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 9,
+      "dominio": "static.abras.com.br",
+      "titulo": "Cesta Básica Nacional de Alimentos",
+      "url": "https://static.abras.com.br/pdf/relatorio-estudo-abras-cesta-basica-nacional-de-alimentos-2024.pdf",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 10,
+      "dominio": "conjur.com.br",
+      "titulo": "O impacto da Isenção do IR e da mitigação de benefícios fiscais",
+      "url": "https://www.conjur.com.br/2026-jan-27/isencao-do-imposto-de-renda-ate-r-5-mil-e-mitigacao-de-beneficios-tributarios-sobre-bens-de-consumo-na-lei-complementar-no-224-de-2025",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 11,
+      "dominio": "revistadocejur.tjsc.jus.br",
+      "titulo": "LIMITAÇÕES DAS POLÍTICAS DE SELETIVIDADE COMO",
+      "url": "https://revistadocejur.tjsc.jus.br/cejur/article/download/409/239/788",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 12,
+      "dominio": "g1.globo.com",
+      "titulo": "Cesta básica: supermercados e agro criticam 'cashback' na reforma tributária e pedem alíquota menor em itens | G1",
+      "url": "https://g1.globo.com/economia/noticia/2023/11/01/cesta-basica-supermercados-e-agro-criticam-cashback-na-reforma-tributaria-e-pedem-aliquota-menor.ghtml",
+      "data": "",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Carga tributária sobre a cesta básica",
+    "cartao_aconteceu": "A carga tributária sobre a cesta básica no Brasil pode ultrapassar 20% do valor final, a depender do estado, segundo estudo do Instituto para Desenvolvimento do Varejo e do Instituto Brasileiro de Planejamento e Tributação.",
+    "cartao_debate": "Quanto do preço da comida é imposto?",
+    "cartao_lado": "O imposto sobre o consumo encarece os alimentos e reduz a renda de quem trabalha.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Aborda o peso do imposto no consumo e a intervenção do Estado na economia.",
+    "principio": "A tributação obtém renda pela coerção e divide a sociedade entre pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o uso de cashback em vez de isenção ampla.",
+    "contra": "O governo devolve em serviços.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores de impostos e consumidores de impostos.",
+    "evitar": "Defender reforma tributária para simplificar como se tornasse o imposto justo.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Quanto do mercado vai direto pro governo?",
+    "ganchos_alternativos": [
+      "Mais de vinte por cento de imposto na comida.",
+      "O preço do prato cheio com o imposto dentro."
+    ],
+    "legenda": "Mais de 20% do valor da cesta básica é imposto, segundo estudo do IDV com o IBPT. A comida chega mais cara na mesa porque a mordida do Estado vai na frente. Chuta: quanto tempo até o governo inventar imposto sobre a fome?",
+    "cta": "Manda pra quem faz mercado",
+    "story": "Você sabia que mais de 20% da cesta básica é imposto?",
+    "enquete": [
+      "Absurdo",
+      "Normal"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as regras do especial e do manual Jararaca.",
+    "roteiro": [
+      {
+        "tempo": "0-5s",
+        "fala": "Mais de vinte por cento da cesta básica é imposto. Segundo o IDV e o IBPT.",
+        "tela": "20% É IMPOSTO",
+        "visual": "Carrinho de supermercado cheio em fundo preto com letras amarelas",
+        "destaques": [
+          "20%",
+          "IMPOSTO",
+          "IDV E IBPT"
+        ],
+        "busca": "grocery store cart",
+        "cena3d": {
+          "cenario": "mercado",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "20%"
+          }
+        }
+      },
+      {
+        "tempo": "5-12s",
+        "fala": "A comida na prateleira carrega a carga tributária estadual do ICMS. Enquanto os federais PIS e Cofins têm isenção.",
+        "tela": "ICMS PESA",
+        "visual": "Prateleiras de supermercado com destaque na etiqueta de preço",
+        "destaques": [
+          "ICMS",
+          "PESA",
+          "ISENÇÃO"
+        ],
+        "busca": "supermarket shelves food",
+        "cena3d": {
+          "cenario": "mercado",
+          "personagens": [
+            {
+              "cargo": "comerciante",
+              "acao": "apontar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "ICMS"
+          }
+        }
+      },
+      {
+        "tempo": "12-20s",
+        "fala": "O imposto entra no preço final e quem enche o carrinho paga a conta do estado.",
+        "tela": "VOCÊ PAGA",
+        "visual": "Caixa de mercado registrando produtos com tarja amarela",
+        "destaques": [
+          "ENTRA",
+          "PREÇO",
+          "PAGA"
+        ],
+        "busca": "supermarket checkout counter",
+        "cena3d": {
+          "cenario": "casa",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "pensar",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "20%"
+          }
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "Mais de 20% de imposto na cesta básica",
+    "nota_visual": "Fundo preto, texto amarelo em fonte Anton, carrinho de compras em 3D.",
+    "principio_encaixe": 9,
+    "subtitulo": "Segundo estudo do IDV e IBPT",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      1119,
+      1120
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-28T23:08:45.468Z",
+      "acao": "criado"
+    },
+    {
+      "ts": "2026-12-28T23:29:45.795Z",
+      "acao": "aprovado"
+    },
+    {
+      "ts": "2026-12-28T23:29:45.822Z",
+      "acao": "agendado para 2026-12-29T22:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-28T23:29:47.707Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2026-12-28T23:33:24.547Z",
+      "acao": "vídeo gerado (25 s, 3 telas, 3.0 MB)"
+    }
+  ],
+  "especial": "na_conta",
+  "tema_especial": "cesta básica",
+  "fontes_pautas": [],
+  "agendado": "2026-12-29T22:00:00.000Z",
+  "arte": {
+    "variante": "reel",
+    "avisos_fabrica": [],
+    "arquivos": [
+      "pautas/J261228-1-arte/reel.mp4"
+    ],
+    "segundos": 25,
+    "mb": 3,
+    "voz": "Gemini (Kore)",
+    "estilo": "3d",
+    "trilha": {
+      "arquivo": "propria-tensao.mp3",
+      "titulo": "Tensão — batida média, baixo grave, arpejo (92 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-12-28T23:33:24.547Z",
+    "foto": null
+  }
+}

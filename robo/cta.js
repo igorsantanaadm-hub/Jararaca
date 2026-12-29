@@ -21,11 +21,15 @@ function ctaModo() {
   }
   return modo;
 }
+// 28/12/2026 (foco em alcance): além de "Manda pra quem …", valem "Marca aquele amigo que …", "Salva pra/antes …" e
+// "Comenta qual/quanto …" (pergunta de verdade). Nada de vender nem de pedir palavra-chave em troca de link.
+const MOLDES = /^(manda (pra|pro|para) quem|marca (quem|(o|um|aquele) amigo que|(a|uma|aquela) amiga que)|salva (pra|para|antes)|comenta (aqui )?(qual|quanto|onde|como|o que))(?![\wà-ú])/i;
+const VENDA = /camis|\bloja\b|\blinks?\b|compr(a|e|ar)\b|cupom|desconto|\bbio\b|direct|\bdm\b|te mando/i;
 // "Manda pra quem tem LCI" (puro, testável)
 function ctaDirecionado(t) {
   const s = String(t || '').trim().replace(/[.!…]+$/, '');
   const n = s.split(/\s+/).filter(Boolean).length;
-  return /^manda (pra|pro|para) quem\b/i.test(s) && n >= 4 && n <= 9 && !/\d/.test(s) ? s : '';
+  return MOLDES.test(s) && !VENDA.test(s) && n >= 4 && n <= 9 && !/\d/.test(s) ? s : '';
 }
 // o CTA que vale para este conteúdo
 const ctaDe = k => (ctaModo() === 'direcionado' && ctaDirecionado((k || {}).cta)) || ctaFixo() || String((k || {}).cta || '').trim();

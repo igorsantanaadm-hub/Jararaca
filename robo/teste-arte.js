@@ -474,6 +474,40 @@ t('rodízio de capas (26/12/2026): cupom, objeto e atual se revezam; assunto sé
     assert.strictEqual(a.montarArtes(Object.assign({}, p, { modelo_capa: 'atual' })).paginas[0].capa, 'numero');
   } finally { a.definirConfigTeste({ slide_cta: true }); }
 });
+t('28/12/2026: capa colagem é a preferida (um sim, um não), nunca em assunto sério; figura do dia a dia ganha da genérica', () => {
+  const cp = require('./capas'), cfg = { capas_rodizio: ['colagem', 'cupom', 'objeto', 'atual'], capa_preferida: 'colagem' };
+  const mk = (id, gancho, titulo) => ({ id, formato: 'carrossel', status: 'pendente', pauta: { titulo_curto: titulo || gancho, tema_manual: 'Tributação' }, checagem: {},
+    conteudo: { gancho, subtitulo: 'Apoio curto', slides: [{ titulo: 'a', texto: 'b' }, { titulo: 'c', texto: 'd' }] } });
+  const feita = (id, modelo, dia) => ({ id, formato: 'carrossel', status: 'publicado', modelo_capa: modelo, arte: { gerada: '2026-12-' + dia + 'T12:00:00Z' } });
+  const p = mk('J1', 'O imposto subiu de novo');
+  assert.strictEqual(cp.escolherModelo(p, [], cfg, ''), 'colagem');
+  assert.strictEqual(cp.escolherModelo(p, [feita('a', 'colagem', '27')], cfg, ''), 'objeto', 'não repete a preferida');
+  assert.strictEqual(cp.escolherModelo(p, [feita('a', 'colagem', '26'), feita('b', 'objeto', '27')], cfg, ''), 'colagem', 'volta depois da outra');
+  assert.strictEqual(cp.escolherModelo(mk('J2', 'Homem é baleado na fila'), [], cfg, ''), 'atual', 'assunto sério');
+  assert.strictEqual(cp.figuraDaPauta(mk('J3', 'Quanto do mercado vai pro governo?', 'cesta básica')), 'shopping-cart');
+  assert.strictEqual(cp.figuraDaPauta(mk('J4', 'A sede agora vem com imposto', 'Fim da alíquota zero para água mineral')), 'droplet');
+  a.definirConfigTeste(Object.assign({ cta_no_ultimo_slide: true }, cfg));
+  try {
+    const capa = (x, foto) => a.montarArtes(Object.assign({}, x, { modelo_capa: 'colagem', com_principio: false }), null, foto).paginas[0];
+    const c = capa(mk('J5', 'Multa de R$ 20 mil para boneca na fila'));
+    assert.ok(c.capa === 'colagem' && c.html.includes('class="figura"') && c.html.includes('R$\u00a020\u00a0mil') && c.html.includes('<div class="fim">na fila</div>') && !/\{\{/.test(c.html));
+    assert.ok(a.htmlColagem(mk('J6', 'O show que custou R$ 20 mil')).includes('<div class="fim">R$ 20 mil</div>'), 'o valor não se parte');
+    const f = capa(p, { dataUri: 'data:image/png;base64,AA', credito: 'Foto: Fulano' });
+    assert.ok(f.html.includes('class="retrato"') && !f.html.includes('class="figura"') && f.html.includes('Foto: Fulano'), 'com foto: sem figura por cima, com crédito');
+    const s = a.htmlColagem(mk('J7', 'Homem é baleado na fila do SUS'), { alta: true });
+    assert.ok(/class="arte alta sobria/.test(s) && !s.includes('class="figura"'), 'Reel sério: capa sóbria');
+  } finally { a.definirConfigTeste({ slide_cta: true }); }
+});
+t('28/12/2026: o título do Reel já está visível no 1º quadro (capa no TikTok e no Shorts)', () => {
+  const { html } = require('./reel3').montarComposicao({ total: 5, blocos: [{ tela: 'X', fala: 'a', ini: 0, fim: 5, segundos: 4.5, destaques: [] }], cortes: [{ ini: 0, dur: 5, bloco: 0 }],
+    palavras: [], fundos: [], rodape: 'Fonte', tarja: 'T', gancho: 'Multa na fila', fontesCss: '', logo: '', audio: '' });
+  assert.ok(/id="g" style="visibility:visible/.test(html) && !/fromTo\('#g0', \{[^}]*opacity:0/.test(html));
+});
+t('28/12/2026: chamadas de alcance (manda, marca, salva, comenta), sem venda nem palavra-chave por link', () => {
+  const d = require('./cta').ctaDirecionado;
+  for (const x of ['Manda pra quem racha a conta do bar', 'Marca aquele amigo que vive na fila', 'Salva pra conferir na próxima conta', 'Comenta qual foi a pior fila']) assert.strictEqual(d(x), x);
+  for (const x of ['Comenta EU QUERO que eu mando', 'Manda pra quem quer a camiseta nova', 'Salva o link da bio agora', 'Marca quem', 'Marca o ministro que fez isso', 'Comenta como pegar o cupom de desconto']) assert.strictEqual(d(x), '', x);
+});
 t('CTA fixo: legenda, slide final e fim do Reel viram "Compartilhe"', () => {
   const cta = require('./cta'); cta.definir('Compartilhe');
   try {
@@ -727,16 +761,23 @@ t('fotos (v13.1): banco "oficiais" só aceita autor de conta oficial, sem ligar 
     assert2.deepStrictEqual(vistos, ['agencia:1', 'w:2', 'w:3']);
     assert2.ok(r && r.banco === 'wikimedia' && r.credito === 'Foto: STF' && r.conferida && r.livre === 'pdm' && /^data:image\/jpeg;base64,/.test(r.dataUri));
     assert2.strictEqual(chamados[0], 'Supremo Tribunal Federal fachada');
-    // IA fora do ar: não trava — segue sem conferir, mas a foto da matéria (quase sempre gente) fica de fora
+    // sem conferência, sem foto (28/12/2026): IA fora do ar ou teto atingido → a arte sai sem foto; só com fotos_conferir: false entra
     r = await ft.buscarFotoDaPauta(p, { cfg, bancos, baixar: async () => jpg, conferir: async () => { throw new Error('Gemini 429'); } });
-    assert2.ok(r && r.banco === 'wikimedia' && r.conferida === false && r.credito === 'c2', 'a 1ª que sobra, sem conferência');
-    // teto de conferências: depois dele, foto de banco passa sem olhar
+    assert2.strictEqual(r, null, 'ninguém olhou: não entra');
     let n = 0;
     r = await ft.buscarFotoDaPauta(p, { cfg: Object.assign({}, cfg, { fotos_conferencias_max: 1, fotos_bancos: ['wikimedia'] }), bancos, baixar: async () => jpg,
       conferir: async () => { n++; return { aprovada: false, problemas: ['x'] }; } });
-    assert2.ok(n === 1 && r.credito === 'Foto: STF' && r.conferida === false);
+    assert2.ok(n === 1 && r === null);
+    r = await ft.buscarFotoDaPauta(p, { cfg: Object.assign({}, cfg, { fotos_conferir: false }), bancos, baixar: async () => jpg });
+    assert2.ok(r && r.banco === 'wikimedia' && r.conferida === false);
+    // clipe do Reel: sem conferência sai; com a IA caída, para de perguntar depois de 2 tentativas
+    const rev = require('./revisor'), serve = rev.fundoServe; let perguntas = 0;
+    rev.fundoServe = async () => { perguntas++; throw new Error('503'); };
+    const clipes = [[{ url: 'a' }, { url: 'b' }, { url: 'c' }]];
+    try { await rev.revisarFundos([{ fala: 'x', tela: '' }], clipes, async () => [], '.', new Set()); } finally { rev.fundoServe = serve; }
+    assert2.deepStrictEqual([clipes[0].length, perguntas], [0, 2]);
     // nada serve: null (a arte sai sem foto); download que falha pula para a próxima
     assert2.strictEqual(await ft.buscarFotoDaPauta(p, { cfg, bancos, baixar: async () => { throw new Error('404'); }, conferir: async () => ({ aprovada: true, problemas: [] }) }), null);
-    console.log('✅ fotos: a busca confere com a IA, pula retrato de outra pessoa pelo metadado e não trava se a IA cair');
+    console.log('✅ fotos: a busca confere com a IA, pula retrato de outra pessoa pelo metadado e, sem conferência, fica sem foto nem clipe');
   } catch (e) { console.error('❌ busca de fotos com bancos de mentira:', e.message); process.exitCode = 1; }
 })();

@@ -290,9 +290,10 @@ function montarComposicao(d) {
   let ganchoHtml = '';
   if (d.gancho) {
     const ws = d.gancho.split(/\s+/);
-    ganchoHtml = `<div class="gancho" id="g" style="font-size:${pxGancho(d.gancho)}px">` + ws.map((w, j) => `<span id="g${j}" class="gw${j === ws.length - 1 ? ' am' : ''}">${esc(w)}</span>`).join(' ') + '</div>';
+    ganchoHtml = `<div class="gancho" id="g" style="visibility:visible;font-size:${pxGancho(d.gancho)}px">` + ws.map((w, j) => `<span id="g${j}" class="gw${j === ws.length - 1 ? ' am' : ''}">${esc(w)}</span>`).join(' ') + '</div>';
     at(0, `tl.set('#g', {visibility:'visible'}, @);`);
-    ws.forEach((w, j) => at(0.04 + j * 0.065, `tl.fromTo('#g${j}', {scale:2.2, opacity:0}, {scale:1, opacity:1, duration:.16, ease:'expo.out'}, @);`));
+    // 28/12/2026: o título inteiro já está no 1º quadro (é a capa no TikTok e no Shorts, e o que segura o dedo); as palavras só batem
+    ws.forEach((w, j) => at(0.04 + j * 0.065, `tl.fromTo('#g${j}', {scale:.9}, {scale:1, duration:.18, ease:'back.out(3)'}, @);`));
     batidas.push(0.1);
     at(FIM_GANCHO - 0.22, `tl.to('#g', {scale:.7, y:-260, opacity:0, duration:.22, ease:'power3.in'}, @);`);
     at(FIM_GANCHO, `tl.set('#g', {visibility:'hidden'}, @);`);
@@ -507,7 +508,10 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
     const lista = [gerais.slice()];
     revisao.push(...await revisor.revisarFundos([titulo], lista, async () => [], dir, usados, () => 'geral'));
     gerais.splice(0, gerais.length, ...lista[0]);
-  } catch (e) { log('revisor: fundos sem conferência (' + e.message + ')'); }
+  } catch (e) {
+    // sem conferência, sem imagem (28/12/2026): nenhum clipe entra; o Reel sai com o fundo escuro da marca
+    log('revisor: fundos sem conferência (' + e.message + '): saem todos'); gerais.length = 0; doBloco.forEach(l => { l.length = 0; });
+  }
   const fundos = gerais.concat(...doBloco);
   // estilo visual (24/12/2026, robo/estilos.js): os clipes do fundo são redesenhados (jornal, cordel, papel 3D...), sem repetir os últimos.
   // Roda depois do revisor de fundos, que confere o clipe original. Falhou? Ficam os clipes naturais.
