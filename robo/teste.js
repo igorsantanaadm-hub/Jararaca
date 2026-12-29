@@ -540,4 +540,5 @@ t('hospedar: 403 de "rule timeout" do GitHub é passageiro (tenta de novo), 403 
   finally { global.fetch = fetch0; if (pat0 === undefined) delete process.env.JARARACA_PAT; else process.env.JARARACA_PAT = pat0; h.github.espera = 20000; }
 })();
 console.log('\n' + n + ' testes passaram.');
+require('./teste-redator');   // redator final (29/12/2026)
 require('./teste-retencao');   // retenção no YouTube (28/12/2026)
