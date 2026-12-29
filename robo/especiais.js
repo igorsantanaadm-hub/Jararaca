@@ -257,8 +257,9 @@ async function prepararEspecial(tipo, opcoes = {}) {
   // correção automática das travas, como nas pautas diárias (faltava aqui: os especiais de 22/11 saíram com alertas)
   const corr = await d.corrigirTravas(p, c, k);
   k = corr.k;
-  const { alertas, corpo } = corr;
   if (corr.nota) revisao.push(corr.nota);
+  const { alertas, corpo, notas } = await d.redatorFinal(p, c, k);   // última leitura (29/12/2026)
+  revisao = revisao.concat(notas);
 
   // pauta salva como as outras (mesmo número do dia), com a marca do especial
   const prefixo = 'J' + new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: '2-digit', month: '2-digit', day: '2-digit' }).format(new Date()).replace(/-/g, '');

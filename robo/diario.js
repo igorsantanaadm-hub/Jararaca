@@ -949,6 +949,8 @@ async function redigir(p, ordem, pautaId, c, materias, oficial) {
       }
     } catch (e) { log('  correção automática falhou:', e.message); }
   }
+  const lido = await redatorFinal(p, c, k);
+  ({ alertas, corpo } = lido); revisao = revisao.concat(lido.notas);
   const incoerencia = k.incoerencia_tipo && k.incoerencia_tipo !== 'não se aplica'
     ? ['', '🎯 INCOERÊNCIA (' + k.incoerencia_tipo + ')', 'Factual: ' + (k.flagrante_factual || '—'), 'Irônica: ' + (k.flagrante_ironico || '—')] : [];
   const msg = cab.concat(blocoChecagem(c), [
@@ -972,6 +974,19 @@ async function redigir(p, ordem, pautaId, c, materias, oficial) {
     'Nada foi publicado: material para a sua aprovação.'
   ], blocoFontes(p, materias));
   return { ok: true, msg: msg.join('\n'), cartao: cartao(p, c, k, alertas, pautaId), k, c, materias, alertas, revisao };
+}
+
+// ------------------------------------------------------------------ redator final (29/12/2026, robo/redator.js) [motor]
+// Última leitura do texto pronto: conserta português e frase sem sentido, trecho por trecho, sem mexer no deboche nem em número.
+// O que contradiz os fatos vira alerta (aqui quem decide é o editor, no Telegram).
+async function redatorFinal(p, c, k) {
+  const rd = require('./redator'), copia = x => JSON.parse(JSON.stringify(x));
+  if (!rd.ligado(cfg)) return Object.assign(travas(p, k, c), { notas: [] });
+  const x = await rd.passar(k, { cfg, log, fatos: listaFatos(c), travas: k2 => travas(p, copia(k2), c).alertas,
+    ia: (sistema, pedido, esquema) => gemini(sistema, pedido, esquema, 0, 'Redator final', cfg.modelo_revisor) });
+  const t = travas(p, k, c);
+  return { alertas: t.alertas.concat(x.graves), corpo: t.corpo,
+    notas: x.feitas.map(f => '✍️ redator final: "' + f.antes.slice(0, 80) + '" → "' + f.depois.slice(0, 80) + '"').concat(x.avisos.map(a => 'ℹ️ ' + a)) };
 }
 
 // correção automática das travas (a mesma das pautas diárias), reaproveitada pelos especiais:
@@ -1024,7 +1039,7 @@ async function reescrever(salva, instrucao, novoFormato) {
   // o que a IA não devolver fica como estava (ex.: ganchos alternativos, citação)
   k = Object.assign({}, k0, k);
   delete k.citacaoExibida;   // travas remonta a partir do manual
-  const { alertas, corpo } = travas(p, k, c);
+  const { alertas, corpo } = await redatorFinal(p, c, k);
   return { k, alertas, corpo, formato: p.formato };
 }
 
@@ -1212,4 +1227,4 @@ module.exports = { ehConfiavel, schemaConteudo, emPortugues, textosDoPost, princ
   // usados pela pauta sob encomenda (robo/encomenda.js)
   produzir, redigir, chaves, formatosPermitidos, lerMemoria, lembrarEncomendas, ENCOMENDA_BASE, FORMATOS, chave, host,
   // usados pelos especiais (robo/especiais.js)
-  listaFatos, gemini, telegram, cartao, blocosDetalhes, schemaConteudo, corrigirTravas, SISTEMA_TEXTO, salvarPauta, botoesPauta, revisar, fmtData, DIR_PAUTAS, numerosDe, cfg };
+  listaFatos, gemini, telegram, cartao, blocosDetalhes, schemaConteudo, corrigirTravas, redatorFinal, SISTEMA_TEXTO, salvarPauta, botoesPauta, revisar, fmtData, DIR_PAUTAS, numerosDe, cfg };
