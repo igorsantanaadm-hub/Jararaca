@@ -113,6 +113,7 @@ async function fundoServe(clipe, b, pasta) {
 // nome: como o log chama o fundo ('do bloco 2', 'geral'); sem troca, o reprovado sai e entra o geral (ou, se já é geral, sai do rodízio)
 async function revisarFundos(blocos, doBloco, buscar, pasta, usados, nome) {
   const feitas = [];
+  let caidas = 0;   // 2 conferências seguidas sem resposta: a IA está fora do ar, nem pergunta mais (os clipes que faltam saem)
   const qual = nome || (i => 'do bloco ' + (i + 1));
   const semTroca = nome ? ' — saiu do rodízio' : ' — ficou o fundo geral';
   for (const [i, b] of blocos.entries()) {
@@ -121,7 +122,11 @@ async function revisarFundos(blocos, doBloco, buscar, pasta, usados, nome) {
       let clipe = lista[k];
       for (let tentativa = 0; tentativa < 3 && clipe; tentativa++) {
         let v;
-        try { v = await fundoServe(clipe, b, pasta); } catch (e) { log('revisor: fundo ' + qual(i) + ' sem conferência (' + e.message + ')'); break; }
+        try { if (caidas >= 2) throw new Error('IA fora do ar'); v = await module.exports.fundoServe(clipe, b, pasta); caidas = 0; } catch (e) {
+          caidas++;
+          // sem conferência, sem imagem (28/12/2026): o clipe que ninguém olhou sai
+          log('revisor: fundo ' + qual(i) + ' sem conferência (' + e.message + '): sai'); feitas.push('fundo ' + qual(i) + ' sem conferência: saiu'); clipe = null; break;
+        }
         if (v.serve) break;
         log('revisor: fundo ' + qual(i) + ' reprovado — ' + v.motivo);
         const novo = tentativa < 2 ? ((await buscar(b, usados).catch(() => []))[0]) : null;
@@ -189,4 +194,4 @@ async function legivel(video, segundos, pasta) {
     { type: 'OBJECT', properties: { legivel: { type: 'BOOLEAN' }, problemas: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['legivel', 'problemas'] });
 }
 
-module.exports = { perguntar, revisarTextos, revisarFundos, medirTextos, encolher, legivel, textosDaTela, aplicarCorrecoes, letraQueCabe };
+module.exports = { fundoServe, perguntar, revisarTextos, revisarFundos, medirTextos, encolher, legivel, textosDaTela, aplicarCorrecoes, letraQueCabe };

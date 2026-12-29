@@ -43,7 +43,7 @@ fotos_oficiais: [Agência Senado, Senado Federal, Câmara dos Deputados, Agênci
 fotos_licencas: [cc0, pdm, by, by-sa]
 # Pessoa identificável na foto: nunca · so_quando_sobre_ela (só se a pauta é sobre ela e o tom não é 🌶️ Mais ácido) · livre
 fotos_pessoas: so_quando_sobre_ela
-fotos_conferir: true            # a IA (Gemini, mesma chave) olha a foto e compara com a pauta; se ela falhar, a arte segue sem conferir
+fotos_conferir: true            # a IA (Gemini, mesma chave) olha a foto e compara com a pauta; se ela falhar, a arte sai SEM foto (28/12/2026)
 fotos_conferencias_max: 4       # no máximo X conferências por arte (cota grátis da IA)
 publicar_no_facebook: true      # true = o mesmo post vai também para a Página do Facebook (precisa do token do caminho do Facebook)
 # Outras redes pelo Buffer (precisa do segredo BUFFER_API_KEY). Sai junto com o Instagram, no mesmo clique.
