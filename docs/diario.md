@@ -6,6 +6,10 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 
 ---
 
+## 2026-12-28 — [motor] retenção no YouTube
+- Pedido do Igor: saber quanta gente fica nos 3 primeiros segundos, na metade e no fim de cada vídeo do YouTube (API oficial YouTube Analytics, grátis, só leitura). Roda com as métricas de todo dia e grava dados/retencao.jsonl.
+- Falta o Igor ligar a API no Google Cloud e autorizar o canal de novo (docs/youtube-automatico.md → "Medir a retenção"). Até lá só pula; o envio dos vídeos não muda.
+- Relatório das melhores e piores aberturas: node robo/retencao.js relatorio. Ainda não testado com o YouTube de verdade.
 ## 2026-12-28 — [motor] foco em alcance: capas, temas e chamada final
 - Pedido do Igor (alcance, não venda de camiseta). Capa nova "colagem" (jornal rasgado, última palavra gigante), preferida: um carrossel sim, um não. Assunto sério: nunca.
 - Reel ganhou capa própria no Instagram (`reel_capa`, chega no Telegram com o vídeo) e o título já aparece inteiro no 1º quadro. A Meta recusou a capa: vai sem ela.

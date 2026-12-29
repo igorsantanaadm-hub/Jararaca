@@ -541,3 +541,4 @@ t('hospedar: 403 de "rule timeout" do GitHub é passageiro (tenta de novo), 403 
 })();
 console.log('\n' + n + ' testes passaram.');
 require('./teste-redator');   // redator final (29/12/2026)
+require('./teste-retencao');   // retenção no YouTube (28/12/2026)
