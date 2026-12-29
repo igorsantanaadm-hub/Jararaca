@@ -27,7 +27,7 @@ function juntarComOMain(feita, doMain = pautaNoMain(feita.id)) {
   if (!feita.arte) { doMain.falhas_arte = feita.falhas_arte; delete doMain.previa_pedida; marca(); return doMain; }
   if ((doMain.versao || 1) !== (feita.versao || 1) || doMain.status === 'descartado' || doMain.arte) {
     log(feita.id + ': a pauta mudou enquanto o vídeo era montado — o vídeo não vale para a versão nova');
-    for (const a of feita.arte.arquivos || []) { try { require('fs').rmSync(require('path').join(__dirname, '..', a), { force: true }); } catch (e) {} }
+    for (const a of (feita.arte.arquivos || []).concat(feita.arte.capa || [])) { try { require('fs').rmSync(require('path').join(__dirname, '..', a), { force: true }); } catch (e) {} }
     marca('vídeo montado para uma versão antiga: não usado'); return doMain;
   }
   doMain.arte = feita.arte;

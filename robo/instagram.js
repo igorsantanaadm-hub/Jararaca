@@ -127,15 +127,21 @@ async function publicar(urls, legenda) {
 }
 
 // publica um Reel (vídeo 9:16). A Meta baixa o MP4 da URL e processa — leva de 30 s a alguns minutos.
-async function publicarReel(url, legenda) {
+// capa (28/12/2026): JPEG público 9:16; se a Meta recusar a capa, o Reel vai sem ela (nada foi ao ar ainda nesse ponto).
+async function publicarReel(url, legenda, capa) {
   const id = await idDaConta();
   if (!url) throw Object.assign(new Error('nenhum vídeo para publicar'), { antesDePublicar: true });
   const ruim = problemaLegenda(legenda);
   if (ruim) throw Object.assign(new Error(ruim), { antesDePublicar: true });
   let container;
   try {
-    container = (await api('/' + id + '/media', { media_type: 'REELS', video_url: url, caption: legenda, share_to_feed: 'true' }, 'POST')).id;
-    await esperarPronto(container, 60, 5000);   // até 5 min
+    const preparar = async extra => {
+      const c = (await api('/' + id + '/media', Object.assign({ media_type: 'REELS', video_url: url, caption: legenda, share_to_feed: 'true' }, extra), 'POST')).id;
+      await esperarPronto(c, 60, 5000);   // até 5 min
+      return c;
+    };
+    if (capa) { try { container = await preparar({ cover_url: capa }); } catch (e) { log('Reel com capa falhou (' + e.message + ') — tentando sem capa'); } }
+    if (!container) container = await preparar({});
   } catch (e) { e.antesDePublicar = true; throw e; }
   return publicarContainer(id, container);
 }
