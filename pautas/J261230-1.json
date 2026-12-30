@@ -373,10 +373,20 @@
     {
       "ts": "2026-12-30T23:10:00.636Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-30T23:33:31.340Z",
+      "acao": "prévia pedida"
+    },
+    {
+      "ts": "2026-12-30T23:33:32.468Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
     }
   ],
   "especial": "na_conta",
   "tema_especial": "celular",
   "fontes_pautas": [],
-  "reserva": true
+  "reserva": true,
+  "previa_pedida": "2026-12-30T23:33:31.340Z",
+  "render_pedido": "2026-12-30T23:33:32.468Z"
 }
