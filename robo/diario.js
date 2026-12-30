@@ -815,6 +815,9 @@ function travas(p, k, c) {
   // incoerência só com Lado A e Lado B documentados
   if (k.incoerencia_tipo && k.incoerencia_tipo !== 'não se aplica' && !temLadoAB(c)) alertas.push('cobra incoerência sem Lado A e Lado B documentados (use "não se aplica" e critique o ato)');
   travasExtras(p, k, c, alertas);
+  // 30/12/2026: prejuízo de banco ou empresa pública não é "privado" (J261229-1, BRB)
+  const pub = require('./publico'), erradas = pub.prejuizoPrivado(k, [p.titulo_curto, (p.noticia || {}).titulo].concat(c.afirmacoes.map(a => a.texto)).filter(Boolean).join(' . '));
+  if (erradas.length) alertas.push(pub.alerta(erradas));
   if (c.afirmacoes.some(a => a.status === 'FONTE ÚNICA')) alertas.push('há fato de FONTE ÚNICA: só pode aparecer atribuído ("segundo…")');
   if (c.afirmacoes.some(a => a.status === 'DIVERGENTE')) alertas.push('há número DIVERGENTE entre veículos: confira se o texto não usa a versão em disputa');
   if (c.status_atual === 'REVERTIDO OU SUSPENSO') alertas.push('a medida foi REVERTIDA OU SUSPENSA segundo as matérias: confira se o texto não a trata como se estivesse valendo');

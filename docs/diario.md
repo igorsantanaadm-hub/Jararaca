@@ -611,3 +611,10 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 ## 29/12/2026 — [motor] corte entre as falas na pausa de verdade
 - O Igor viu no E Você? (E261229-1): legenda fora da voz. O corte entre os trechos caía na pausinha de uma vírgula, e a 1ª palavra de um trecho ia parar no anterior. `voz.escolherCortes`: a pausa comprida vale mais que a mais perto, sem saltar para uma longe.
 - A hora de cada palavra aqui já vinha do faster-whisper (`ferramentas/palavras.py`): não mudou. +1 teste.
+
+## 30/12/2026 — J261229-1 (BRB) saiu da agenda; trava "prejuízo privado" **[motor]**
+- Pedido do Igor: a pauta das 19h de hoje dizia "O prejuízo é privado", mas o BRB é banco público (GDF). Saiu da agenda, voltou para pendente (v2) e o vídeo antigo foi apagado. Não chegou a ir ao ar.
+- Texto: "BANCO PÚBLICO" no lugar de "PREJUÍZO PRIVADO"; "rombo" virou "dívida" e a manchete diz "obrigações": é como Agência Brasil e Congresso em Foco descrevem os R$ 24 bilhões. Prévia nova pedida; aprovar é com o Igor.
+- `robo/publico.js` (+1 teste): texto que chama de privado o prejuízo de banco ou empresa pública vira alerta na revisão e não deixa aprovar, agendar nem publicar. Tirar da agenda continua funcionando.
+- O despertador da Cloudflare pode tocar às 19h, mas só acorda o robô: quem decide é o horário gravado na pauta, que não existe mais.
+- A lei foi sancionada em 24/12 (Lei 7.986/2026) e parte da imprensa fala em R$ 22 bilhões; o texto segue com "cerca de R$ 24 bilhões".

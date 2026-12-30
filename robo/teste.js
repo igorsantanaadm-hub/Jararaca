@@ -54,6 +54,27 @@ t('veículos: fonte única confiável aprova (28/12/2026); fonte única comum n�
   assert.strictEqual(r.aplicarRegras({ afirmacoes: [{ texto: 'a', status: 'CONFIRMADO', fontes: [4] }], veredito: 'PASSA' }, mats, ['meusite.com.br']).afirmacoes[0].status, 'CONFIRMADO');
   assert.strictEqual(r.aplicarRegras({ afirmacoes: [{ texto: 'a', status: 'CONFIRMADO', fontes: [1] }], veredito: 'NÃO PUBLICAR' }, mats, []).veredito, 'NÃO PUBLICAR');
 });
+t('prejuízo de banco ou empresa pública não é "privado": a revisão alerta e o Aprovar barra (BRB, 30/12/2026)', () => {
+  const pub = require('./publico'), brb = 'Empresa pública assume obrigações do Banco de Brasília (BRB)';
+  for (const f of ['O prejuízo é privado, mas a fatura cai no colo de quem trabalha.', 'PREJUÍZO PRIVADO', 'Socializar o prejuízo privado premia a gestão ruim.',
+    'O rombo do BRB é privado', 'As dívidas da estatal são privadas', 'mutualiza o prejuízo privado']) assert.strictEqual(pub.prejuizoPrivado({ legenda: f }, brb).length, 1, f);
+  for (const f of ['O banco é público, a dívida também.', 'O prejuízo não é privado: é público.', 'O prejuízo é público e o lucro é privado.', 'A dívida com o banco privado cresceu.',
+    'O prejuízo do Banco Master é privado.', 'O lucro é privado.', 'O BRB é público. Privado é o Master.']) assert.deepStrictEqual(pub.prejuizoPrivado({ legenda: f }, brb), [], f);
+  assert.deepStrictEqual(pub.prejuizoPrivado({ legenda: 'O prejuízo é privado.' }, 'Rede de lojas pede recuperação judicial'), [], 'empresa privada: a frase está certa');
+  assert.deepStrictEqual(pub.prejuizoPrivado({ evitar: 'dizer que o prejuízo é privado' }, brb), [], 'o campo "evitar" não é afirmação');
+  // na revisão: destaque, rebatida e fala contam, e o alerta é dos que o robô manda corrigir
+  const k = { gancho: 'Olha isso', legenda: 'Texto?', cta: 'x', enquete: ['a', 'b'], linha: 'liberal clássico', rebatida: 'Socializar o prejuízo privado.', roteiro: [{ fala: 'O prejuízo é privado.', tela: 'A FATURA', destaques: ['PREJUÍZO PRIVADO'] }] };
+  const p = { formato: 'reel_narrado', titulo_curto: 'BRB', noticia: { titulo: brb } }, c = { afirmacoes: [{ texto: brb, status: 'CONFIRMADO', veiculos: [] }] };
+  assert.ok(r.travas(p, k, c).alertas.some(a => /chama de privado o prejuízo/.test(a)));
+  // no Telegram: não aprova, não agenda e não publica; tirar da agenda continua valendo
+  const { aplicarAcao } = require('./cliques');
+  const nova = x => Object.assign({ id: 'J261229-9', status: 'pendente', formato: 'reel_narrado', alertas: [], historico: [], conteudo: k, checagem: c, pauta: p }, x);
+  const a = nova(), ra = aplicarAcao(a, 'ap', '10:00', new Date(), null, []);
+  assert.strictEqual(a.status, 'pendente'); assert.ok(!ra.salvar && /não foi aprovada/.test(ra.mensagem));
+  const b = nova({ status: 'aprovado', arte: {}, agendado: '2027-01-01T22:00:00.000Z' });
+  assert.ok(!aplicarAcao(b, 'pb', '10:00', new Date(), null, []).publicar);
+  assert.ok(aplicarAcao(b, 'a0', '10:00', new Date(), null, []).salvar); assert.ok(!b.agendado);
+});
 t('veto da IA é respeitado', () => {
   const mats = [{ n: 1, dominio: 'g1.globo.com' }, { n: 2, dominio: 'poder360.com.br' }];
   const c = r.aplicarRegras({ afirmacoes: [{ texto: 'a', status: 'CONFIRMADO', fontes: [1, 2] }, { texto: 'b', status: 'CONFIRMADO', fontes: [1, 2] }], veredito: 'NÃO PUBLICAR', motivo: 'a medida foi revogada ontem' }, mats);

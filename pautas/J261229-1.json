@@ -78,26 +78,26 @@
   ],
   "materias": [],
   "conteudo": {
-    "cartao_tema": "Empresa pública criada no DF para assumir dívidas do BRB",
-    "cartao_aconteceu": "A Câmara Legislativa do Distrito Federal aprovou o projeto que cria empresa pública para assumir R$ 24 bilhões em obrigações do BRB.",
-    "cartao_debate": "Quem deve arcar com o rombo de operações de banco público?",
+    "cartao_tema": "Projeto cria empresa pública no DF para assumir obrigações do BRB",
+    "cartao_aconteceu": "A Câmara Legislativa do Distrito Federal aprovou o projeto que cria empresa pública para assumir cerca de R$ 24 bilhões em obrigações do BRB.",
+    "cartao_debate": "Quem deve responder pelas obrigações de um banco público?",
     "cartao_lado": "O intervencionismo cria o problema e usa o aparato estatal para transferir o passivo para a sociedade.",
     "linha": "liberal clássico",
     "linha_motivo": "O liberal clássico rejeita o uso do aparato estatal para socorrer instituições com recursos públicos.",
     "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
-    "divergencia": "Alguns liberais aceitam reestruturações estatais de emergência para evitar falências sistêmicas, enquanto outros apontam que isso apenas mutualiza o prejuízo privado.",
+    "divergencia": "Alguns liberais aceitam reestruturações estatais de emergência para evitar falências sistêmicas, enquanto outros apontam que isso apenas empurra a conta de um banco público para a sociedade.",
     "contra": "O socorro é necessário para evitar a quebra do sistema financeiro local.",
-    "rebatida": "Socializar o prejuízo privado apenas premia a gestão ineficiente com o dinheiro de quem trabalha.",
+    "rebatida": "O banco é público e a conta também: cobri-la com dinheiro público apenas premia a gestão ineficiente à custa de quem trabalha.",
     "evitar": "Propor uma regulação mais rígida para o banco em vez de encerrar o monopólio estatal.",
     "incoerencia_tipo": "não se aplica",
-    "gancho": "Vinte e quatro bilhões de reais em dívidas",
+    "gancho": "Vinte e quatro bilhões de reais",
     "ganchos_alternativos": [
       "Quanto custa salvar um banco com dinheiro público?",
       "A conta do banco público vai para a sua mesa"
     ],
-    "legenda": "Quanto custa salvar o Banco de Brasília? Segundo a Agência Brasil e o Estadão, a Câmara Legislativa do Distrito Federal aprovou o projeto que cria uma nova empresa pública para assumir R$ 24 bilhões em depósitos judiciais, precatórios e obrigações do BRB. A manobra faz parte de um acordo com a União homologado no STF. O Executivo envia a conta e o contribuinte financia o arranjo. Chuta: quanto tempo até o próximo rombo?",
+    "legenda": "Qual é o tamanho da conta do Banco de Brasília? Segundo a Agência Brasil e o Estadão, a Câmara Legislativa do Distrito Federal aprovou o projeto que cria uma nova empresa pública para assumir cerca de R$ 24 bilhões em depósitos judiciais, precatórios e outras obrigações do BRB, que é um banco público. A manobra faz parte de um acordo com a União homologado no STF. O Executivo envia a conta e o contribuinte financia o arranjo. Chuta: quanto tempo até a próxima conta?",
     "cta": "Manda pra quem tem conta no DF",
-    "story": "Você acha justo criar empresa para assumir dívida de banco?",
+    "story": "Você acha justo criar empresa pública para assumir as obrigações de um banco?",
     "enquete": [
       "Justo",
       "Absurdo"
@@ -109,7 +109,7 @@
     "roteiro": [
       {
         "tempo": "00-06",
-        "fala": "Quanto custa gerenciar vinte e quatro bilhões em obrigações? Vinte e quatro bilhões de reais em dívidas.",
+        "fala": "Vinte e quatro bilhões de reais. É o tamanho da conta do banco público de Brasília.",
         "tela": "R$ 24 BILHÕES",
         "visual": "Gráfico grande com o valor na tela preta.",
         "destaques": [
@@ -159,11 +159,11 @@
       },
       {
         "tempo": "12-18",
-        "fala": "O prejuízo é privado, mas a fatura cai no colo de quem trabalha.",
+        "fala": "O banco é público, a dívida também. E a fatura cai no colo de quem trabalha.",
         "tela": "A FATURA",
         "visual": "Balanço com a palavra fatura gigante.",
         "destaques": [
-          "PREJUÍZO PRIVADO",
+          "BANCO PÚBLICO",
           "FATURA"
         ],
         "busca": "crowded bus commute",
@@ -180,7 +180,7 @@
       }
     ],
     "estilo_visual": "3d",
-    "manchete": "R$ 24 bilhões em dívidas do BRB vão para nova empresa pública",
+    "manchete": "R$ 24 bilhões em obrigações do BRB vão para nova empresa pública",
     "nota_visual": "Fundo preto, texto em amarelo e branco com destaque em caixa alta.",
     "fonte_id": "J261224-52",
     "citacaoExibida": ""
@@ -226,10 +226,19 @@
     {
       "ts": "2026-12-30T20:25:06.373Z",
       "acao": "voltou para revisão (pedido do dono): o BRB é banco público e o texto dizia \"prejuízo privado\"; vídeo antigo descartado"
+    },
+    {
+      "ts": "2026-12-30T20:27:37.882Z",
+      "acao": "texto corrigido (v2): banco público, obrigações em vez de rombo"
+    },
+    {
+      "ts": "2026-12-30T20:27:37.883Z",
+      "acao": "prévia pedida"
     }
   ],
   "especial": "quanto_custa",
   "fontes_pautas": [
     "J261224-52"
-  ]
+  ],
+  "previa_pedida": "2026-12-30T20:27:37.883Z"
 }

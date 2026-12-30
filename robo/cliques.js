@@ -369,6 +369,8 @@ const textoConflito = (pauta, iso, dono, agora) => '⛔ ' + pauta.id + ': ' + ro
 const diaHoraBR = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 // pauta pronta para ir ao ar? (aprovada e com arte) — devolve o motivo se não estiver
 // v12.5: para agendar basta estar aprovada (a arte pode chegar depois); o Reel com trecho real fica de fora (é montado à mão)
+// 30/12/2026: texto que chama de "privado" o prejuízo de banco ou empresa pública não é aprovado, agendado nem publicado (robo/publico.js)
+const barrada = p => { const pub = require('./publico'), f = pub.daPauta(p); return f.length ? pub.alerta(f) + ' — ajuste o texto antes' : null; };
 const naoAgendavel = p => !aprovada(p) ? 'aprove a pauta primeiro'
   : (p.formato === 'reel_trecho' ? 'Reel com trecho real é montado à mão: não entra na agenda automática' : null);
 const naoPronta = p => !aprovada(p) ? 'aprove a pauta primeiro'
@@ -474,6 +476,8 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
     return { salvar: true, previa: true, resposta: ehVideo(pauta) ? 'montando a prévia do vídeo (5 a 15 min)…' : 'montando a prévia da arte…' };
   }
   if (acao === 'ap') {
+    const errada = barrada(pauta);
+    if (errada) return { resposta: 'não aprovei: ' + errada, mensagem: '🛑 ' + pauta.id + ' não foi aprovada: ' + errada + '. Use ✏️ Ajustar.' };
     const comAlertas = (pauta.alertas || []).length > 0;
     pauta.status = comAlertas ? 'aprovado_com_alertas' : 'aprovado';
     marca(pauta.status);
@@ -555,7 +559,7 @@ function aplicarAcao(pauta, acao, hora, agora = new Date(), slot = null, lista) 
   // ---- publicação (v4.0): nada vai ao ar sem este clique
   if (acao === 'pb' || acao === 'ag' || acao === 'ah' || acao === 'a0' || acao === 'dt' || SLOTS[acao]) {
     // publicar precisa da arte; agendar, trocar ou tirar da agenda só precisa da pauta aprovada (v12.5)
-    const motivo = acao === 'pb' ? naoPronta(pauta) : naoAgendavel(pauta);
+    const motivo = (acao === 'pb' ? naoPronta(pauta) : naoAgendavel(pauta)) || (acao === 'a0' ? null : barrada(pauta));
     if (motivo) return { resposta: motivo };
     if (acao === 'pb') return { publicar: true, resposta: 'publicando… se alguma rede falhar, chega um aviso aqui' };
     if (acao === 'ag') return { botoes: 'agenda', resposta: 'escolha o horário' };
@@ -627,7 +631,7 @@ async function publicarPauta(pauta, agendada) {
     const { publicar, publicarReel, jaNoAr, problemaLegenda } = require('./instagram');
     const legenda = legendaDoPost(pauta);
     // confere antes de subir as imagens: legenda longa demais só falhava depois do upload
-    const ruim = problemaLegenda(legenda);
+    const ruim = problemaLegenda(legenda) || barrada(pauta);
     // (sem marcar antesDePublicar: se uma tentativa anterior ficou pela metade, a conferência no perfil continua valendo)
     if (ruim) throw new Error(ruim);
     // à prova de repetição: se uma tentativa anterior chegou ao Instagram (resposta perdida, rodada que
@@ -1340,7 +1344,7 @@ async function pacoteManual(pauta, agendada, dono) {
 // resposta ao "🕗 horário para J…": entende o texto, confere a pauta e agenda
 async function aplicarHorarioEscrito(hor, dono) {
   const pauta = lerPauta(hor.id);
-  const motivo = !pauta ? 'não achei a pauta no repositório' : (pauta.status === 'publicado' ? 'já está publicada' : naoAgendavel(pauta));
+  const motivo = !pauta ? 'não achei a pauta no repositório' : (pauta.status === 'publicado' ? 'já está publicada' : naoAgendavel(pauta) || barrada(pauta));
   if (motivo) { await tg('sendMessage', { chat_id: dono, text: '⚠️ ' + hor.id + ': ' + motivo + '.' }); return; }
   const h = interpretarHorario(hor.texto);
   if (h.erro) {
