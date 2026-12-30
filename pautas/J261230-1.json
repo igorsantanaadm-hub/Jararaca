@@ -381,12 +381,36 @@
     {
       "ts": "2026-12-30T23:33:32.468Z",
       "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2026-12-30T23:38:54.342Z",
+      "acao": "prévia do vídeo (34 s, 4 telas, 3.9 MB)"
     }
   ],
   "especial": "na_conta",
   "tema_especial": "celular",
   "fontes_pautas": [],
   "reserva": true,
-  "previa_pedida": "2026-12-30T23:33:31.340Z",
-  "render_pedido": "2026-12-30T23:33:32.468Z"
+  "arte": {
+    "variante": "reel",
+    "avisos_fabrica": [],
+    "arquivos": [
+      "pautas/J261230-1-arte/reel.mp4"
+    ],
+    "segundos": 34,
+    "mb": 3.9,
+    "voz": "Gemini (Kore)",
+    "estilo": "3d",
+    "trilha": {
+      "arquivo": "propria-trap.mp3",
+      "titulo": "Trap — 808 deslizando, chimbal rápido, sino em tom menor (70/140 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2026-12-30T23:38:50.467Z",
+    "foto": null,
+    "capa": "pautas/J261230-1-arte/reel-capa.jpg",
+    "previa": true
+  }
 }
