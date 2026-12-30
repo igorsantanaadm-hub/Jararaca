@@ -1,0 +1,382 @@
+{
+  "id": "J261230-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-30T23:10:00.636Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Na conta de quem? celular",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Quanto do preço de celular é imposto",
+      "link": "especial Na conta de quem?",
+      "veiculo": "Na conta de quem?",
+      "data": 1798672104121,
+      "chave": "quanto do preco de celular e imposto",
+      "assunto": "Na conta de quem? celular",
+      "encomenda": true
+    },
+    "tema_manual": "",
+    "duracao": [
+      15,
+      30
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "A carga tributária sobre smartphones importados no Brasil varia entre aproximadamente 60% e 68,76% do preço final, segundo levantamentos e especialistas [1][2][3][7].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          7
+        ],
+        "veiculos": [
+          "canaltech.com.br",
+          "lopesenonoadv.com.br",
+          "odiadf.com.br"
+        ]
+      },
+      {
+        "texto": "A carga tributária sobre smartphones produzidos no Brasil fica em torno de 37% a 36,55%, conforme estimativas e dados do IBPT [1][4][7].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          4,
+          7
+        ],
+        "veiculos": [
+          "canaltech.com.br",
+          "tecnoblog.net",
+          "odiadf.com.br"
+        ]
+      },
+      {
+        "texto": "Os principais tributos federais e estaduais que incidem sobre celulares incluem ICMS, IPI, PIS/Cofins e o Imposto de Importação para aparelhos estrangeiros [1][2][3].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "canaltech.com.br",
+          "lopesenonoadv.com.br"
+        ]
+      },
+      {
+        "texto": "O sistema brasileiro passa por um período de transição da reforma tributária estabelecida pela Emenda Constitucional 132/23 [1][8][9].",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          8,
+          9
+        ],
+        "veiculos": [
+          "canaltech.com.br",
+          "planning.com.br",
+          "artcont.com.br"
+        ]
+      },
+      {
+        "texto": "Em fevereiro de 2026, o governo chegou a subir o Imposto de Importação de smartphones para 20%, mas recuou dias depois e a alíquota voltou a 16% [5].",
+        "status": "FONTE ÚNICA",
+        "fontes": [
+          5
+        ],
+        "veiculos": [
+          "comvcscala.com"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "",
+    "consulta_oficial": "",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "O impacto exato na decisão de compra do consumidor final e se os preços vão subir obrigatoriamente em 2026.",
+    "falta": "Dados consolidados oficiais recentes sobre a arrecadação exata por aparelho.",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a carga tributária dos celulares está amplamente confirmado pelas fontes.",
+    "ajustes": [
+      "rechecado com 5 matéria(s) a mais (busca por fato)"
+    ]
+  },
+  "alertas": [
+    "há fato de FONTE ÚNICA: só pode aparecer atribuído (\"segundo…\")"
+  ],
+  "revisao": [
+    "⚠️ revisar [fato sem apoio] \"segundo levantamentos e dados do IBPT\" — sugestão: \"segundo levantamentos\" — Os dados do IBPT aplicam-se apenas aos celulares nacionais, não aos importados.",
+    "🪝 gancho trocado pela opção mais forte — É mais forte, irônico e específico sobre o peso dos tributos no preço do celular."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "canaltech.com.br",
+      "titulo": "Quanto você paga de imposto em um celular no Brasil? Entenda - Canaltech",
+      "url": "https://canaltech.com.br/smartphone/quanto-voce-paga-de-imposto-em-um-celular-no-brasil-entenda",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "lopesenonoadv.com.br",
+      "titulo": "Quanto você paga de imposto no seu celular? -",
+      "url": "https://lopesenonoadv.com.br/quanto-voce-paga-de-imposto-no-seu-celular",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "lopesenonoadv.com.br",
+      "titulo": "Quanto eu pago de imposto no meu celular? -",
+      "url": "https://lopesenonoadv.com.br/quanto-eu-pago-de-imposto-no-meu-celular",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "tecnoblog.net",
+      "titulo": "Não vamos reduzir o preço do celular no Brasil, diz chefe da indústria • Tecnoblog",
+      "url": "https://tecnoblog.net/noticias/nao-vamos-reduzir-o-preco-do-celular-diz-chefe-da-industria-saiba-motivo",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "comvcscala.com",
+      "titulo": "Por que o iPhone é tão caro no Brasil? Os impostos explicados",
+      "url": "https://www.comvcscala.com/post/por-que-o-iphone-%C3%A9-t%C3%A3o-caro-no-brasil-entenda-a-taxa%C3%A7%C3%A3o-de-produtos-importados",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "brasil61.com",
+      "titulo": "Quanto pago de imposto? Com reforma tributária, consumidor saberá o peso dos tributos | Brasil 61",
+      "url": "https://brasil61.com/n/quanto-pago-de-imposto-com-reforma-tributaria-consumidor-sabera-o-peso-dos-tributos-pind244507",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "odiadf.com.br",
+      "titulo": "Veja quanto de imposto você paga no celular, PC e mais eletrônicos",
+      "url": "https://odiadf.com.br/noticia/52682/veja-quanto-de-imposto-voce-paga-no-celular-pc-e-mais-eletronicos",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 8,
+      "dominio": "planning.com.br",
+      "titulo": "Reforma Tributária 2026: o que mudou e como | Planning",
+      "url": "https://planning.com.br/reforma-tributaria-2026-preparar-empresa",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 9,
+      "dominio": "artcont.com.br",
+      "titulo": "Emenda Constitucional 132/2023 | Reforma Tributária",
+      "url": "https://artcont.com.br/reforma-tributaria/legislacao/emenda-constitucional-132-2023",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 10,
+      "dominio": "confirp.com.br",
+      "titulo": "IBS e CBS na Reforma Tributária: o que muda para empresas e consumidores na prática? - CONFIRP",
+      "url": "https://confirp.com.br/ibs-e-cbs-reforma-tributaria-o-que-muda-empresas-consumidores",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 11,
+      "dominio": "lawletter.com.br",
+      "titulo": "Reforma tributária: EC 132, IBS, CBS e a transição",
+      "url": "https://lawletter.com.br/index.php/articulista/kezia-emilly/reforma-tributaria-ec-132-ibs-cbs",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 12,
+      "dominio": "omegacomputer.com.br",
+      "titulo": "Reforma Tributária 2026: O que muda para contadores e empresas — OmegaComputer",
+      "url": "https://omegacomputer.com.br/artigos/reforma-tributaria-2026",
+      "data": "",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Carga tributária sobre smartphones no Brasil",
+    "cartao_aconteceu": "A carga tributária sobre smartphones no Brasil varia entre 37% e 68,76% do preço final, conforme levantamentos de especialistas e dados do IBPT.",
+    "cartao_debate": "Quanto da tecnologia que você compra vai direto para os cofres do governo?",
+    "cartao_lado": "O peso dos impostos sobre os aparelhos revela como o consumo é penalizado pela sanção estatal.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Mostra como a tributação pesada sufoca o consumo e a escolha individual no mercado.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos",
+    "divergencia": "Liberais divergem sobre o nível ideal de tributação para financiamento mínimo, mas concordam que a carga atual é confiscatória.",
+    "contra": "o governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "O celular que você paga em dobro",
+    "ganchos_alternativos": [
+      "Até 68% de imposto",
+      "Metade do seu smartphone é governo"
+    ],
+    "legenda": "Até 68,76% do preço de um smartphone importado vai direto para o governo, segundo levantamentos e dados do IBPT. ICMS, IPI, PIS/Cofins e Imposto de Importação formam a fatia que o governo abocanha antes do aparelho chegar na sua mão. E tem quem ache que o Estado está apenas ajudando a indústria nacional. Chuta: quanto tempo até o imposto subir de novo?",
+    "cta": "Manda pra quem vai trocar de celular",
+    "story": "Você sabia quanto de imposto tem no seu celular?",
+    "enquete": [
+      "Absurdo total",
+      "Já esperava"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Post alinhado com o especial e as regras de fatos e tom.",
+    "roteiro": [
+      {
+        "tempo": "0-5s",
+        "fala": "O celular que você paga em dobro. É o que vai para o governo no preço de um smartphone importado, segundo especialistas.",
+        "tela": "68,76% É IMPOSTO",
+        "visual": "Gráfico grande com a fatia de imposto destacada em amarelo.",
+        "destaques": [
+          "68,76% DE IMPOSTO",
+          "GOVERNO",
+          "IMPORTADO"
+        ],
+        "busca": "tax forms calculator",
+        "cena3d": {
+          "cenario": "mercado",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "esq"
+            },
+            {
+              "cargo": "executivo",
+              "acao": "apontar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "68,76%"
+          }
+        }
+      },
+      {
+        "tempo": "5-11s",
+        "fala": "Mesmo nos aparelhos produzidos no Brasil, a carga tributária fica em torno de trinta e sete por cento, conforme dados do IBPT.",
+        "tela": "37% NACIONAL",
+        "visual": "Comparativo de barras subindo na tela com os percentuais.",
+        "destaques": [
+          "37%",
+          "BRASIL",
+          "IBPT"
+        ],
+        "busca": "smartphone price tag",
+        "cena3d": {
+          "cenario": "loja",
+          "personagens": [
+            {
+              "cargo": "trabalhador",
+              "acao": "pensar",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "barras",
+            "itens": [
+              {
+                "rotulo": "Nacional",
+                "valor": 37,
+                "texto": "37%"
+              },
+              {
+                "rotulo": "Importado",
+                "valor": 68.76,
+                "texto": "68,76%"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "tempo": "11-18s",
+        "fala": "ICMS, IPI, PIS, Cofins e Imposto de Importação formam a fatia que o estado morde de cada aparelho.",
+        "tela": "A LISTA DE TRIBUTOS",
+        "visual": "Lista de impostos aparecendo rapidamente com carimbos.",
+        "destaques": [
+          "ICMS",
+          "IPI",
+          "PIS E COFINS"
+        ],
+        "busca": "government tax documents",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "ministro",
+              "acao": "falar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "TRIBUTOS"
+          }
+        }
+      },
+      {
+        "tempo": "18-24s",
+        "fala": "Você compra um celular para você e outro de presente para a repartição pública.",
+        "tela": "DOIS PRA REPARTIÇÃO",
+        "visual": "Dois celulares na tela, um sendo puxado por uma mão mecânica.",
+        "destaques": [
+          "UM PARA VOCÊ",
+          "OUTRO PRO ESTADO"
+        ],
+        "busca": "empty wallet cash",
+        "cena3d": {
+          "cenario": "casa",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "desanimar",
+              "lado": "esq"
+            }
+          ]
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "Quanto do preço do seu celular é imposto?",
+    "nota_visual": "Fundo preto, texto amarelo gigante com a porcentagem dos tributos e animação 3D mostrando a divisão do valor.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      1137,
+      1138,
+      1139
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-30T23:10:00.636Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "na_conta",
+  "tema_especial": "celular",
+  "fontes_pautas": [],
+  "reserva": true
+}
