@@ -1,6 +1,6 @@
 {
   "id": "J261230-1",
-  "status": "aprovado_com_alertas",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-12-30T23:10:00.636Z",
   "formato": "reel_narrado",
@@ -393,12 +393,19 @@
     {
       "ts": "2026-12-30T23:43:25.743Z",
       "acao": "arte da prévia aproveitada na aprovação"
+    },
+    {
+      "ts": "2026-12-30T23:44:09.352Z",
+      "acao": "reserva usada no horário de 2026-12-30T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-30T23:45:25.299Z",
+      "acao": "publicado no Instagram (17964782910280100)"
     }
   ],
   "especial": "na_conta",
   "tema_especial": "celular",
   "fontes_pautas": [],
-  "reserva": true,
   "arte": {
     "variante": "reel",
     "avisos_fabrica": [],
@@ -419,5 +426,39 @@
     "gerada": "2026-12-30T23:38:50.467Z",
     "foto": null,
     "capa": "pautas/J261230-1-arte/reel-capa.jpg"
+  },
+  "usada_no_lugar": "2026-12-30T22:00:00.000Z",
+  "publicacao": {
+    "id": "17964782910280100",
+    "permalink": "https://www.instagram.com/reel/Dhl3ITVJ9Qw/",
+    "quando": "2026-12-30T23:44:52+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261230-1/reel.mp4"
+    ],
+    "agendada": true,
+    "facebook": {
+      "id": "1512994987468960",
+      "permalink": "https://www.facebook.com/reel/1512994987468960/",
+      "pagina": "Jararaca Corporation"
+    },
+    "buffer": [
+      {
+        "servico": "youtube",
+        "nome": "YouTube (API)",
+        "id": "AKqrI7cWHTU",
+        "url": "https://youtu.be/AKqrI7cWHTU",
+        "via": "api"
+      },
+      {
+        "servico": "twitter",
+        "nome": "jararacacorp",
+        "id": "6b3597856fcef7f14c3defd0"
+      },
+      {
+        "servico": "tiktok",
+        "nome": "jararacacorp",
+        "id": "6b35978abb0f54f22d92906e"
+      }
+    ]
   }
 }
