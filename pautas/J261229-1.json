@@ -1,6 +1,6 @@
 {
   "id": "J261229-1",
-  "status": "pendente",
+  "status": "aprovado",
   "versao": 1,
   "criado": "2026-12-29T23:08:31.543Z",
   "formato": "reel_narrado",
@@ -206,6 +206,18 @@
     {
       "ts": "2026-12-30T00:54:53.093Z",
       "acao": "prévia do vídeo (22 s, 3 telas, 2.4 MB)"
+    },
+    {
+      "ts": "2026-12-30T00:59:09.009Z",
+      "acao": "aprovado"
+    },
+    {
+      "ts": "2026-12-30T00:59:09.032Z",
+      "acao": "agendado para 2026-12-30T22:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2026-12-30T00:59:10.534Z",
+      "acao": "arte da prévia aproveitada na aprovação"
     }
   ],
   "especial": "quanto_custa",
@@ -231,7 +243,7 @@
     },
     "gerada": "2026-12-30T00:54:44.345Z",
     "foto": null,
-    "capa": "pautas/J261229-1-arte/reel-capa.jpg",
-    "previa": true
-  }
+    "capa": "pautas/J261229-1-arte/reel-capa.jpg"
+  },
+  "agendado": "2026-12-30T22:00:00.000Z"
 }
