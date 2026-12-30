@@ -1,7 +1,7 @@
 {
   "id": "J261229-1",
-  "status": "aprovado",
-  "versao": 1,
+  "status": "pendente",
+  "versao": 2,
   "criado": "2026-12-29T23:08:31.543Z",
   "formato": "reel_narrado",
   "pauta": {
@@ -218,32 +218,18 @@
     {
       "ts": "2026-12-30T00:59:10.534Z",
       "acao": "arte da prévia aproveitada na aprovação"
+    },
+    {
+      "ts": "2026-12-30T20:25:06.372Z",
+      "acao": "agendamento cancelado"
+    },
+    {
+      "ts": "2026-12-30T20:25:06.373Z",
+      "acao": "voltou para revisão (pedido do dono): o BRB é banco público e o texto dizia \"prejuízo privado\"; vídeo antigo descartado"
     }
   ],
   "especial": "quanto_custa",
   "fontes_pautas": [
     "J261224-52"
-  ],
-  "arte": {
-    "variante": "reel",
-    "avisos_fabrica": [],
-    "arquivos": [
-      "pautas/J261229-1-arte/reel.mp4"
-    ],
-    "segundos": 22,
-    "mb": 2.4,
-    "voz": "Gemini (Kore)",
-    "estilo": "3d",
-    "trilha": {
-      "arquivo": "propria-documentario.mp3",
-      "titulo": "Documentário — piano de feltro e cordas, sem bateria forte (80 bpm)",
-      "autor": "Robô Jararaca (ferramentas/compor.py)",
-      "licenca": "própria",
-      "fonte": "composta por código, sem amostras de terceiros"
-    },
-    "gerada": "2026-12-30T00:54:44.345Z",
-    "foto": null,
-    "capa": "pautas/J261229-1-arte/reel-capa.jpg"
-  },
-  "agendado": "2026-12-30T22:00:00.000Z"
+  ]
 }
