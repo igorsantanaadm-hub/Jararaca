@@ -194,10 +194,20 @@
     {
       "ts": "2026-12-29T23:08:31.543Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-30T00:49:20.242Z",
+      "acao": "prévia pedida"
+    },
+    {
+      "ts": "2026-12-30T00:49:21.536Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
     }
   ],
   "especial": "quanto_custa",
   "fontes_pautas": [
     "J261224-52"
-  ]
+  ],
+  "previa_pedida": "2026-12-30T00:49:20.241Z",
+  "render_pedido": "2026-12-30T00:49:21.536Z"
 }
