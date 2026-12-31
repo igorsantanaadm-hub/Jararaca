@@ -7,6 +7,8 @@
 //
 // Como o texto vira post (separe as partes com uma linha em branco):
 //   reel / youtube → cada parte é um bloco da narração (a fala é o seu texto). No youtube, uma linha "# Título" abre um capítulo.
+//                    linha que começa com ">>" não é falada: vira um RECORTE de jornal na tela (30/12/2026), nesta ordem:
+//                    >> Veículo | data | frase copiada da matéria | quem falou (opcional) | palavras da fala em que ele entra (opcional)
 //   carrossel      → cada parte é um slide: 1ª linha = título, o resto = texto.
 //   imagem         → 1ª linha = título, o resto = texto de apoio.
 
@@ -33,6 +35,16 @@ const frases = t => String(t).match(/[^.!?…]+[.!?…]+["”')]*|[^.!?…]+$/g)
 const palavras = t => String(t || '').split(/\s+/).filter(Boolean).length;
 const mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
 
+// ">> O Povo | 11/05/2021 | frase da matéria | Fulano, deputado | ele diz" → { veiculo, data, trecho, autor, quando }
+// sem veículo, data ou frase não há prova para mostrar: devolve null
+function lerRecorte(linha) {
+  const m = String(linha || '').match(/^\s*>>\s*(.+)$/);
+  if (!m) return null;
+  const [veiculo, data, trecho, autor, quando] = m[1].split('|').map(x => x.trim());
+  if (!veiculo || !data || !trecho) return null;
+  return { veiculo, data, trecho: trecho.replace(/^["“]|["”]$/g, ''), autor: autor || '', quando: quando || '' };
+}
+
 // o esqueleto do post, só com o texto do Igor (a IA completa o resto)
 function esqueleto(formato, texto) {
   const ps = partes(texto);
@@ -43,9 +55,11 @@ function esqueleto(formato, texto) {
     for (const parte of ps) {
       const linhas = parte.split('\n');
       while (linhas.length && /^#/.test(linhas[0].trim())) capitulo = linhas.shift().replace(/^#+\s*/, '').trim();
-      const fala = linhas.join(' ').replace(/\s+/g, ' ').trim();
+      const recortes = linhas.map(lerRecorte).filter(Boolean);
+      const fala = linhas.filter(l => !/^\s*>>/.test(l)).join(' ').replace(/\s+/g, ' ').trim();
       if (!fala) continue;
       const b = { tempo: mmss(seg), fala };
+      if (recortes.length && formato === 'reel_narrado') b.recortes = recortes;
       if (formato === 'youtube_longo' && capitulo) { b.capitulo = capitulo; capitulo = ''; }
       seg += palavras(fala) / 2.5;
       roteiro.push(b);
@@ -66,6 +80,12 @@ function pautaDoRoteiro(d, rot, esq) {
   return { id: 1, titulo_curto: titulo, tema_manual: '', formato: rot.formato, formato_motivo: 'você pediu esse formato', segundo_formato: '',
     nota: 10, duracao: [5, 3600],   // a duração é a do seu texto: o robô não reclama
     noticia: { titulo, link: 'roteiro do Igor', data: Date.now(), chave: d.chave(titulo), assunto: titulo, veiculo: 'roteiro do Igor', encomenda: true, roteiro: true } };
+}
+
+// os recortes que vão aparecer, para o Igor conferir antes de aprovar
+function linhasDeRecorte(roteiro) {
+  const l = (roteiro || []).flatMap((b, i) => (b.recortes || []).map(r => (i + 1) + ') ' + r.veiculo + ', ' + r.data + ': "' + r.trecho + '"' + (r.autor ? ' — ' + r.autor : '')));
+  return l.length ? ['', '📰 RECORTES NA TELA:'].concat(l) : [];
 }
 
 // faz o post. Mesmo formato de resposta que diario.produzir: { ok, msg, cartao, k, c, materias, alertas, revisao }
@@ -107,6 +127,7 @@ async function produzir(d, rot, id) {
   const { alertas, corpo } = d.travas(p, k, c);
   const cartao = d.cartao(p, c, k, alertas, id);
   const msg = ['✍️ ROTEIRO SEU — sem pesquisa e sem checagem (você pediu). O texto saiu exatamente como você escreveu.', ''].concat(corpo, [
+    ...linhasDeRecorte(k.roteiro),
     '', '✍️ LEGENDA (escrita pela IA a partir do roteiro):', d.legendaFinal(k),
     '', '📱 STORY: ' + k.story + ' — Enquete: ' + ((k.enquete || []).filter(Boolean).join(' / ') || '—'),
     '', '🛡️ TRAVAS: ' + (alertas.length ? '⚠️ ' + alertas.join(' | ') : '✅ nenhum alerta'),
@@ -114,4 +135,4 @@ async function produzir(d, rot, id) {
   return { ok: true, p, msg, cartao, k, c, materias: [], alertas, revisao: [] };
 }
 
-module.exports = { lerRoteiro, esqueleto, produzir, FORMATO_ROTEIRO };
+module.exports = { lerRoteiro, lerRecorte, linhasDeRecorte, esqueleto, produzir, FORMATO_ROTEIRO };

@@ -165,6 +165,7 @@ function usar3d(pauta, cfg) {
   if (modo === 'nunca' || pauta.formato !== 'reel_narrado') return false;
   const k = pauta.conteudo || {}, rot = (k.roteiro || []).filter(b => String(b.fala || '').trim());
   if (!rot.length) return false;
+  if (rot.some(b => (b.recortes || []).length)) return false;   // recorte de jornal só existe no Reel HyperFrames
   if (modo === 'sempre') return true;
   const comCena = rot.filter(b => b.cena3d && (b.cena3d.objeto && b.cena3d.objeto.tipo || (b.cena3d.personagens || []).length)).length;
   return k.estilo_visual === '3d' && comCena >= Math.ceil(rot.length * 2 / 3);

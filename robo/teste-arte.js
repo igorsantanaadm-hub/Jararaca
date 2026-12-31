@@ -498,6 +498,19 @@ t('28/12/2026: capa colagem é a preferida (um sim, um não), nunca em assunto s
     assert.ok(/class="arte alta sobria/.test(s) && !s.includes('class="figura"'), 'Reel sério: capa sóbria');
   } finally { a.definirConfigTeste({ slide_cta: true }); }
 });
+t('30/12/2026: recorte de jornal no Reel — linha ">>" do roteiro, fora da voz, na hora da fala', () => {
+  const R = require('./roteiro'), r3 = require('./reel3');
+  const e = R.esqueleto('reel_narrado', 'Perdeu?\n\nEle mandou verba. Ele diz que foi certo.\n>> O Povo | 11/05/2021 | "Os R$ 110 milhões" | | mandou\n>> O Povo | 11/05/2021 | É legítimo | Fulano | ele diz\n>> sem data');
+  assert.strictEqual(e.roteiro[1].fala, 'Ele mandou verba. Ele diz que foi certo.', 'o recorte não é falado');
+  assert.strictEqual(e.roteiro[1].recortes.length, 2, 'sem veículo, data e frase não vira recorte');
+  const pal = 'Ele mandou verba. Ele diz que foi certo.'.split(' ').map((p, i) => ({ p, ini: 5 + i, fim: 5.9 + i, bloco: 1 }));
+  const b = Object.assign({ ini: 5, fim: 14, tela: 'X', segundos: 8.5, destaques: [] }, e.roteiro[1]);
+  const j = r3.janelasDeRecorte(b, 1, pal, 5.05);
+  assert.deepStrictEqual(j.map(x => x.t), [6, 8]); assert.strictEqual(j[0].fim, 8);
+  const { html } = r3.montarComposicao({ total: 14, blocos: [{ ini: 0, fim: 5, tela: 'A', segundos: 4.5 }, b], cortes: [], palavras: pal, fundos: [], rodape: '', tarja: 'T', gancho: '', fontesCss: '', logo: '', audio: '' });
+  assert.ok(html.includes('id="r1"') && html.includes('“É legítimo”') && html.includes('11/05/2021'));
+  assert.strictEqual(require('./reel3d').usar3d({ formato: 'reel_narrado', conteudo: { estilo_visual: '3d', roteiro: [b] } }, { reel_3d: 'sempre' }), false);
+});
 t('28/12/2026: o título do Reel já está visível no 1º quadro (capa no TikTok e no Shorts)', () => {
   const { html } = require('./reel3').montarComposicao({ total: 5, blocos: [{ tela: 'X', fala: 'a', ini: 0, fim: 5, segundos: 4.5, destaques: [] }], cortes: [{ ini: 0, dur: 5, bloco: 0 }],
     palavras: [], fundos: [], rodape: 'Fonte', tarja: 'T', gancho: 'Multa na fila', fontesCss: '', logo: '', audio: '' });

@@ -133,6 +133,26 @@ const COBRA = '<svg id="cobra" viewBox="0 0 760 500" xmlns="http://www.w3.org/20
 // textura de granulação (ruído de filme) como imagem: SVG com feTurbulence, sem arquivo externo
 const GRAO = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>');
 
+// recorte de jornal (30/12/2026): veículo, data e a frase copiada da matéria, na hora em que a voz fala do assunto.
+// Entra na palavra marcada em "quando"; sem ela (ou se não achar), os recortes dividem o bloco por igual.
+const RECORTE_MIN = 1.8;   // menos que isso não dá para ler
+function janelasDeRecorte(b, bi, palavras, entra) {
+  const rs = b.recortes || [];
+  if (!rs.length) return [];
+  const ditas = palavras.filter(p => p.bloco === bi);
+  const ws = ditas.map(p => semAcento(p.p));
+  const de = entra + 0.7, ate = b.fim - 0.35;
+  let ant = de - RECORTE_MIN;
+  const ini = rs.map((r, k) => {
+    const alvo = semAcento(r.quando).split(' ').filter(Boolean);
+    const j = alvo.length ? ws.findIndex((_, x) => alvo.every((a, y) => ws[x + y] === a)) : -1;
+    const t = Math.max(j >= 0 ? ditas[j].ini : de + (ate - de) * k / rs.length, ant + RECORTE_MIN);
+    return (ant = t);
+  });
+  return rs.map((r, k) => ({ r, t: ini[k], fim: k + 1 < rs.length ? ini[k + 1] : ate })).filter(w => w.fim - w.t > 0.8);
+}
+const pxRecorte = t => { const n = String(t || '').length; return n <= 60 ? 66 : n <= 95 ? 58 : n <= 130 ? 51 : 44; };
+
 // d: { total, blocos:[{ini, fim, tela, final}], cortes:[{ini, dur, bloco}], palavras, fundos:['assets/fundo-1.mp4'|imagem],
 //      rodape, tarja, gancho, fontesCss, logo (data URI), audio: 'assets/audio.m4a' }
 // devolve { html, sons: { botes:[s], batidas:[s] } } — os horários dos efeitos sonoros saem da mesma coreografia
@@ -219,8 +239,25 @@ function montarComposicao(d) {
   // palavra-chave do que a voz diz nela (frase longa de 7 s também ganha imagem nova, não só a troca de frase)
   const JANELA = 2.6;
   let nk = 0;
+  let recHtml = '', nr = 0;
   blocos.forEach((b, bi) => {
     if (b.final) return;
+    // bloco com recorte: a prova ocupa o lugar das palavras-chave
+    const recs = janelasDeRecorte(b, bi, d.palavras, bi === 0 ? Math.max(b.ini, FIM_GANCHO) : b.ini + 0.05);
+    recs.forEach((w, k) => {
+      const i = nr++, dir = i % 2 ? 1 : -1;
+      if (k === 0) at(Math.max(b.ini, w.t - 0.1), `tl.to('#w${bi}', {y:-${sobe ? 20 : 250}, scale:.5, duration:.35, ease:'power3.inOut'}, @);`);
+      recHtml += `<div class="rec" id="r${i}"><div class="papel"><div class="rtopo"><span class="rv">${esc(w.r.veiculo)}</span><span class="rd">${esc(w.r.data)}</span></div>`
+        + `<div class="rt" style="font-size:${pxRecorte(w.r.trecho)}px"><span class="rm" id="rm${i}">“${esc(w.r.trecho)}”</span></div>${w.r.autor ? `<div class="ra">${esc(w.r.autor)}</div>` : ''}</div></div>`;
+      at(w.t, `tl.set('#r${i}', {visibility:'visible'}, @);`);
+      at(w.t, `tl.fromTo('#r${i}', {y:500, rotation:${dir * 9}, opacity:0}, {y:0, rotation:${dir * 1.5}, opacity:1, duration:.38, ease:'back.out(1.4)'}, @);`);
+      at(w.t + 0.35, `tl.fromTo('#rm${i}', {backgroundSize:'0% 100%'}, {backgroundSize:'100% 100%', duration:${f2(Math.min(1.1, (w.fim - w.t) * 0.4))}, ease:'power1.inOut'}, @);`);
+      at(w.t + 0.4, `tl.to('#r${i}', {scale:1.03, duration:${f2(Math.max(0.3, w.fim - w.t - 0.55))}, ease:'none'}, @);`);
+      at(w.fim - 0.12, `tl.to('#r${i}', {opacity:0, duration:.12}, @);`);
+      at(w.fim, `tl.set('#r${i}', {visibility:'hidden'}, @);`);
+      batidas.push(w.t + 0.1);
+    });
+    if (recs.length) return;
     const ditas = d.palavras.filter(p => p.bloco === bi);
     const entra = bi === 0 ? Math.max(b.ini, FIM_GANCHO) : b.ini + 0.05;
     // a frase que está sendo dita num instante (para usar o destaque que a IA escreveu para ela)
@@ -362,6 +399,13 @@ html, body { width:${L}px; height:${A}px; overflow:hidden; background:var(--pr);
 .chave .kbox { position:relative; display:inline-block; max-width:960px; }
 .chave .marca { position:absolute; left:0; right:0; top:-6px; bottom:-10px; background:var(--am); transform-origin:0 50%; }
 .chave .ktx { position:relative; display:block; font-family:'Anton'; color:var(--pr); line-height:1.02; text-transform:uppercase; padding:14px 30px 6px; }
+.rec { position:absolute; left:70px; right:70px; top:${590 - sobe}px; height:660px; display:flex; align-items:center; visibility:hidden; }
+.papel { width:100%; background:#F4F0E4; color:#141414; padding:38px 46px 42px; box-shadow:0 26px 70px rgba(0,0,0,.65); }
+.rtopo { display:flex; justify-content:space-between; align-items:baseline; gap:24px; border-bottom:5px solid #141414; padding-bottom:14px; margin-bottom:28px; }
+.rv { font-weight:800; font-size:44px; line-height:1.05; } .rd { font-size:32px; color:#555; white-space:nowrap; }
+.rt { font-weight:700; line-height:1.28; }
+.rm { background:linear-gradient(#FEC901,#FEC901) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break:slice; padding:2px 4px; }
+.ra { margin-top:24px; font-size:36px; color:#444; }
 .gancho { position:absolute; left:70px; right:70px; top:${560 - sobe}px; text-align:center; font-family:'Anton'; line-height:1.02; text-transform:uppercase; visibility:hidden; }
 .gancho span { display:inline-block; }
 .leg { position:absolute; left:50px; right:50px; top:1290px; text-align:center; font-family:'Anton'; font-size:100px; line-height:1.05; text-transform:uppercase; visibility:hidden; }
@@ -386,6 +430,7 @@ html, body { width:${L}px; height:${A}px; overflow:hidden; background:var(--pr);
   ${ganchoHtml}
   ${telasHtml}
   ${chavesHtml}
+  ${recHtml}
   ${legHtml}
   <div class="topo"><span class="tarja">${esc(d.tarja)}</span><span class="arroba">@jararacacorp</span></div>
   <div class="fonte">${esc(d.rodape)}</div>
@@ -471,7 +516,8 @@ async function gerarReelHyperframes(pauta, raiz, opcoes) {
   let t0 = 0;
   const blocos = roteiro.map((b, i) => { const ini = t0; t0 += vozes[i].segundos + RESPIRO;
     return { ini, fim: t0, tela: b.tela || '', fala: String(b.fala).trim(), frases: vozes[i].frases, segundos: vozes[i].segundos, final: cartao && i === roteiro.length - 1,
-      destaques: Array.isArray(b.destaques) ? b.destaques.map(x => String(x || '').trim()).filter(Boolean) : [], busca: String(b.busca || '').trim() }; });
+      destaques: Array.isArray(b.destaques) ? b.destaques.map(x => String(x || '').trim()).filter(Boolean) : [], busca: String(b.busca || '').trim(),
+      recortes: Array.isArray(b.recortes) ? b.recortes : [] }; });
   const total = t0;
   // ---- revisor (v12.0): conserta antes de montar; nada aqui derruba o vídeo
   const revisor = require('./revisor');
@@ -621,5 +667,5 @@ async function previa(id) {
 }
 
 if (require.main === module) previa(process.argv[2]).catch(e => { console.error(e); process.exit(1); });
-module.exports = { planoGrafico, escolherFundo, valorComUnidade, gerarReelHyperframes, resumoRevisao, montarComposicao, palavrasNoTempo, trechosDeLegenda, numeroDe, palavraChave, fimDoGancho,
+module.exports = { planoGrafico, escolherFundo, valorComUnidade, gerarReelHyperframes, resumoRevisao, montarComposicao, janelasDeRecorte, palavrasNoTempo, trechosDeLegenda, numeroDe, palavraChave, fimDoGancho,
   medirPalavras, mixarAudio, renderizarProjeto, GSAP, RESPIRO };   // os cinco últimos também servem ao Reel 3D (reel3d.js)

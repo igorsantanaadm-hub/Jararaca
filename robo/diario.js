@@ -709,7 +709,7 @@ function contemCitacao(texto) {
 // textos que o público LÊ (tela, slides, legenda…) e textos que o público OUVE (fala do Reel)
 function textosDoPost(p, k) {
   const escritos = [k.gancho, k.legenda, k.cta, k.story].concat(k.enquete || []); const falas = [];
-  if (ehReel(p)) (k.roteiro || []).forEach(b => { falas.push(b.fala); escritos.push(b.tela, ...textosDaCena(b.cena3d)); });
+  if (ehReel(p)) (k.roteiro || []).forEach(b => { falas.push(b.fala); escritos.push(b.tela, ...textosDaCena(b.cena3d), ...(b.recortes || []).map(r => r.trecho)); });
   else if (p.formato === 'carrossel') { (k.slides || []).forEach(s => escritos.push(s.titulo, s.texto, ...extrasDoSlide(s))); escritos.push(...extrasDaCapa(k)); }
   else escritos.push(k.manchete, k.subtitulo);
   if (ehReel(p)) escritos.shift();   // no Reel, o gancho é falado (já está na fala do 1º bloco)

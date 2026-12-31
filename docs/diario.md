@@ -618,3 +618,14 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - `robo/publico.js` (+1 teste): texto que chama de privado o prejuízo de banco ou empresa pública vira alerta na revisão e não deixa aprovar, agendar nem publicar. Tirar da agenda continua funcionando.
 - O despertador da Cloudflare pode tocar às 19h, mas só acorda o robô: quem decide é o horário gravado na pauta, que não existe mais.
 - A lei foi sancionada em 24/12 (Lei 7.986/2026) e parte da imprensa fala em R$ 22 bilhões; o texto segue com "cerca de R$ 24 bilhões".
+
+## 30/12/2026 — Roteiro "novos ministros" (20 nomes anunciados hoje)
+- Pedido do Igor: Reel reclamando de cada indicado. Texto em `roteiros/2026-12-30-novos-ministros.txt`; fontes ao lado, em `-fontes.md`. Gancho: 5 dos 20 perderam a eleição em outubro.
+- Vai pelo `/pauta roteiro reel:` (texto exato, sem checagem do robô), por isso a checagem foi feita antes, à mão.
+- Versão 2, a pedido do Igor: mais claro e sem obrigação de citar todos ("relatou plano da educação não choca"). Ficaram 9 nomes, só casos que se entendem sem contexto.
+- Fora de propósito: buscas da PF, denúncias e condenações (risco de imputar crime). Os 20 ministros anunciados antes ficam para uma parte 2.
+
+## 30/12/2026 — Recorte de jornal na tela do Reel **[motor]**
+- Pedido do Igor: mostrar a prova (matéria e aspas) enquanto a voz fala. No roteiro, linha `>> Veículo | data | frase | quem falou | palavras da fala em que entra`: não é narrada, vira um cartão com marca-texto (`reel3.js → janelasDeRecorte`).
+- A frase tem de ser copiada letra por letra da matéria. O cartão usa só o nome do veículo, sem logotipo nem imitar a página. Os recortes saem listados na mensagem do Telegram e passam pelas travas.
+- Pauta com recorte não vira Reel 3D (lá o cartão não existe). +1 teste. Levar aos outros canais só depois de aprovado aqui.
