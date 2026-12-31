@@ -243,7 +243,7 @@ function htmlColagem(pauta, { foto, rodape, alta } = {}) {
   f.inicio = f.inicio.replace(/(R\$)\s+(?=\d)/g, '$1\u00a0').replace(/(\d)\s+(?=(mil|mi|bi|tri|milh|bilh|trilh))/gi, '$1\u00a0');
   const serio = est.assuntoSerio([gancho, p.titulo_curto, k.manchete, (p.noticia || {}).titulo].filter(Boolean).join(' '));
   const figura = serio || (foto && foto.dataUri) ? '' : cp.figuraDaPauta(pauta);
-  const svg = figura && require('./encena/diretor').svgDaFigura(figura);
+  const svg = figura && require('fabrica/robos/encena/diretor').svgDaFigura(figura);
   // no máximo 95 letras (2 linhas): corta na palavra inteira; não repete o gancho
   let apoio = [k.subtitulo, k.manchete, p.titulo_curto].map(t => String(t || '').trim()).find(t => t && t.toLowerCase() !== gancho.toLowerCase()) || '';
   if (apoio.length > 95) apoio = apoio.slice(0, 94).replace(/\s+\S*$/, '').replace(/[,;:]$/, '') + '…';
@@ -301,7 +301,7 @@ function montarArtes(pauta, varianteForcada, foto) {
         valor_px: valor.length <= 7 ? 200 : valor.length <= 9 ? 160 : valor.length <= 13 ? 116 : 84,
         apoio_px: tamanho(k.capa_numero_apoio, [[60, 46], [110, 40], [9e9, 34]]), frase_px: tamanho(gancho, [[28, 120], [50, 92], [80, 76], [9e9, 60]]) }) });
     } else if (capa === 'objeto') {
-      const svg = require('./encena/diretor').svgDaFigura(require('./capas').figuraDaPauta(pauta));
+      const svg = require('fabrica/robos/encena/diretor').svgDaFigura(require('./capas').figuraDaPauta(pauta));
       paginas.push({ nome: '01-capa', capa, html: preencher('capa-objeto', { tarja, html_figura: 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64'),
         frase_inicio: f.inicio, frase_fim: f.fim, rodape: rodapeSemFoto, frase_px: tamanho(gancho, [[28, 150], [50, 112], [80, 88], [9e9, 68]]) }) });
     } else if (capa === 'numero') {

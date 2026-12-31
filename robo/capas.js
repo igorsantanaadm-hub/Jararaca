@@ -10,7 +10,7 @@
 const MODELOS = ['cupom', 'objeto', 'atual', 'colagem'];   // a ordem desempata quando nenhum saiu ainda
 
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-// assunto → figura (robo/encena/figuras.json.br). A primeira que bater vale: do mais específico para o mais geral.
+// assunto → figura (fabrica/robos/encena/figuras.json.br). A primeira que bater vale: do mais específico para o mais geral.
 const FIGURAS = [
   // 28/12/2026: coisas do dia a dia primeiro (quase tudo caía em "prédio" ou "saco de dinheiro")
   [/cervej|chope|\bbar\b|drinque|cachaca|bebida alcoolica/, 'beer-mug'], [/\bvinhos?\b/, 'wine-glass'], [/refrigerante|\bsucos?\b/, 'cup-with-straw'],
