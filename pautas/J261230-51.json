@@ -241,12 +241,19 @@
     "citacaoExibida": ""
   },
   "telegram": {
-    "message_ids": []
+    "message_ids": [
+      1150,
+      1151
+    ]
   },
   "historico": [
     {
       "ts": "2026-12-31T02:00:51.218Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2026-12-31T02:00:55.262Z",
+      "acao": "enviada ao Telegram (pauta sob encomenda)"
     }
   ],
   "encomenda": {
@@ -254,7 +261,5 @@
     "origem": "github",
     "pedida_em": "2026-12-31T02:00:51.217Z",
     "roteiro": true
-  },
-  "mensagem_pendente": "✍️ ROTEIRO SEU — sem pesquisa e sem checagem (você pediu). O texto saiu exatamente como você escreveu.\n\n🎙️ ROTEIRO (~62s) — vídeo entregue SEM áudio; a voz é gerada a partir da fala\n0:00 | 🗣 Perdeu a eleição? O Lula te dá um ministério! | 📺 PERDEU A ELEIÇÃO? | 🎨 Texto amarelo gigante na tela preta com animação de impacto.\n0:04 | 🗣 João Campos perdeu. Renan Filho perdeu. Paulo Pimenta perdeu. Joênia Wapichana perdeu. Jorge Viana perdeu. O eleitor disse não, e os cinco viraram ministros. | 📺 FORA DA URNA | 🎨 Nomes surgem na tela em sequência rápida com fundo vermelho escuro.\n0:13 | 🗣 O Jorge Viana já teve um cargo de sessenta e cinco mil por mês que exigia inglês. Ele não dominava. Aí mudaram a regra. | 📺 MUDARAM A REGRA | 🎨 Gráfico de salário subindo e texto alterado na tela.\n0:23 | 🗣 Em dois mil e vinte, Domingos Neto mandou cento e dez milhões pra cidade onde a mãe tinha acabado de se eleger prefeita. Ele diz que foi tudo certo. Ganhou a Agricultura. | 📺 CENTO E DEZ MILHÕES | 🎨 Pilha de dinheiro aparecendo ao lado de um mapa.\n0:36 | 🗣 A família do Jader Filho tem rádio e TV. Adivinha quem vai cuidar de rádio e TV no governo? O Jader Filho. | 📺 RÁDIO E TV | 🎨 Antena parabólica e microfones antigos estilizados.\n0:44 | 🗣 Cláudio Cajado defendeu a PEC que dificultava processar deputado. Ganhou o Esporte. De defesa ele entende. | 📺 DEFESA | 🎨 Documentos carimbados voando para fora da tela.\n0:51 | 🗣 E pra cuidar de quem abre empresa? Luciana Santos, do Partido Comunista. Não é piada, é nomeação. | 📺 ABRE EMPRESA | 🎨 Símbolo de empresa cortado por uma regra burocrática.\n0:58 | 🗣 São quarenta e um ministérios. Qual desses você demitia primeiro? | 📺 QUARENTA E UM | 🎨 Número gigante na tela inteira com faixa amarela de CTA.\n\n📰 RECORTES NA TELA:\n2) Agência Brasil, 30/12/2026: \"Candidato derrotado ao governo de Pernambuco\" — Sobre João Campos\n2) Jornal do Comércio, 04/10/2026: \"'As urnas são soberanas', reconhece Pimenta, após 4º lugar na disputa ao Senado\"\n3) Jornal de Brasília, 14/04/2023: \"Ele fala inglês, mas não a ponto de fazer um discurso\" — Assessoria de Jorge Viana, ao Estadão\n3) Jornal de Brasília, 14/04/2023: \"Sem saber inglês, Jorge Viana muda estatuto da Apex-Brasil para ficar no cargo\"\n4) O Povo, 11/05/2021: \"Os R$ 110,3 milhões que o relator-geral do orçamento, Domingos Neto (PSD-CE), destinou a Tauá\"\n4) O Povo, 11/05/2021: \"É plenamente legítimo o parlamentar destinar melhorias para os municípios de sua base\" — Domingos Neto, deputado\n5) IPNews, 22/12/2026: \"conglomerado de mídia da família Barbalho no Pará, com atuação em televisão, rádio, jornal e internet\" — Sobre o Grupo RBA\n5) IPNews, 22/12/2026: \"políticas públicas de telecomunicações, radiodifusão e serviços postais\" — O que o Ministério das Comunicações coordena\n6) A Tarde, 17/09/2025: \"garantias indispensáveis à própria viabilidade institucional do Legislativo\" — Cláudio Cajado, sobre a PEC da Blindagem\n7) Blog do Magno, 29/12/2026: \"Pense numa escolha estapafúrdia numa formação de um governo\" — Roberto Freire, ex-ministro\n\n✍️ LEGENDA (escrita pela IA a partir do roteiro):\nPerdeu nas urnas? Não tem problema, a Esplanada tem quarenta e um ministérios esperando por você, parentes de políticos e aliados. O voto do eleitor manda um recado, mas o arranjo político dá o cargo. Qual desses você demitia primeiro?\n\nManda pra quem odeia cabide de emprego\n\n📱 STORY: Você aceitaria trabalhar num lugar onde você perde o emprego mas ganha promoção? — Enquete: Demitia todos / Cabide infinito\n\n🛡️ TRAVAS: ⚠️ número por extenso no texto escrito (\"quarenta\"): na tela, nos slides e na legenda use algarismos\nNada foi publicado: material para a sua aprovação.",
-  "cartao_pendente": "✍️ ROTEIRO SEU\n\n🐍 PAUTA J261230-51 · 🎙️ Reel narrado\n\n📌 TEMA: Ministérios dados a derrotados e aliados na Esplanada\n📰 O QUE ACONTECEU: Candidatos derrotados na eleição, parentes de políticos e parlamentares que votaram com o governo ganharam cargos de ministro na Esplanada.\n💬 O QUE VAMOS DEBATER: Quem perde na urna tem direito a cargo com salário de ministro?\n🎯 NOSSO LADO: A escolha de cargos públicos ignora o voto da população para acomodar aliados em quarenta e um ministérios.\n🪝 GANCHO: \"Perdeu a eleição?\"\n\n⚠️ número por extenso no texto escrito (\"quarenta\"): na tela, nos slides e na legenda use algarismos\n✍️ Roteiro seu, sem checagem · IA: aprovável"
+  }
 }
