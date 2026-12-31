@@ -88,6 +88,20 @@ function linhasDeRecorte(roteiro) {
   return l.length ? ['', '📰 RECORTES NA TELA:'].concat(l) : [];
 }
 
+// 30/12/2026: 8 blocos exatos + cena3d (cheia de enums) = HTTP 400 "too many states" no Gemini, como no vídeo longo em 20/12.
+// Roteiro com recorte (que nunca sai em 3D) ou com mais de 6 blocos vai com o esquema leve: sem cena 3D, sem slides e sem
+// quantidade travada. O pedido já diz quantos blocos são, e a fala vem sempre do texto do Igor.
+function ajustarEsquema(schema, esq) {
+  const props = schema.properties;
+  if (esq.roteiro) {
+    const n = esq.roteiro.length;
+    if (n > 6 || esq.roteiro.some(b => (b.recortes || []).length)) { delete props.roteiro.items.properties.cena3d; delete props.slides; }
+    else Object.assign(props.roteiro, { minItems: n, maxItems: n });
+  }
+  if (esq.slides) Object.assign(props.slides, { minItems: esq.slides.length, maxItems: esq.slides.length });
+  return schema;
+}
+
 // faz o post. Mesmo formato de resposta que diario.produzir: { ok, msg, cartao, k, c, materias, alertas, revisao }
 async function produzir(d, rot, id) {
   const esq = esqueleto(rot.formato, rot.texto);
@@ -96,10 +110,8 @@ async function produzir(d, rot, id) {
   // sem checagem: o próprio roteiro vale como "fato" (assim as travas não acusam os números do seu texto)
   const c = { afirmacoes: [{ texto: rot.texto.replace(/\s+/g, ' '), status: 'ROTEIRO DO IGOR', fontes: [], veiculos: [] }], status_atual: 'EM VIGOR' };
 
-  const schema = d.schemaConteudo(p);
+  const schema = ajustarEsquema(d.schemaConteudo(p), esq);
   const n = (esq.roteiro || esq.slides || []).length;
-  if (esq.roteiro) Object.assign(schema.properties.roteiro, { minItems: n, maxItems: n });
-  if (esq.slides) Object.assign(schema.properties.slides, { minItems: n, maxItems: n });
   const fixo = esq.roteiro ? 'ROTEIRO (blocos numerados; a fala de cada bloco é esta, palavra por palavra):\n' + esq.roteiro.map((b, i) => (i + 1) + '. ' + b.fala).join('\n')
     : esq.slides ? 'SLIDES (título — texto):\n' + esq.slides.map((s, i) => (i + 1) + '. ' + s.titulo + ' — ' + s.texto).join('\n')
     : 'IMAGEM:\nTítulo: ' + esq.manchete + '\nApoio: ' + esq.subtitulo;
@@ -119,7 +131,9 @@ async function produzir(d, rot, id) {
     const ia = (k.roteiro || [])[i] || {};
     const nf = frases(b.fala).length;
     let dest = (ia.destaques || []).filter(Boolean).slice(0, nf);
-    return Object.assign({ tela: '', visual: '', busca: '' }, ia, b, { destaques: dest });
+    const bloco = Object.assign({ tela: '', visual: '', busca: '' }, ia, b, { destaques: dest });
+    if (!String(bloco.tela || '').trim()) bloco.tela = require('./reel3').palavraChave(b.fala);   // a IA devolveu bloco a menos: a tela não fica vazia
+    return bloco;
   });
   if (esq.slides) k.slides = esq.slides.map((s, i) => Object.assign({ visual: '' }, (k.slides || [])[i] || {}, s));
   if (esq.manchete !== undefined) { k.manchete = esq.manchete; k.subtitulo = esq.subtitulo; }
@@ -135,4 +149,4 @@ async function produzir(d, rot, id) {
   return { ok: true, p, msg, cartao, k, c, materias: [], alertas, revisao: [] };
 }
 
-module.exports = { lerRoteiro, lerRecorte, linhasDeRecorte, esqueleto, produzir, FORMATO_ROTEIRO };
+module.exports = { lerRoteiro, lerRecorte, linhasDeRecorte, ajustarEsquema, esqueleto, produzir, FORMATO_ROTEIRO };

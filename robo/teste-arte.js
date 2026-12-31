@@ -503,6 +503,10 @@ t('30/12/2026: recorte de jornal no Reel — linha ">>" do roteiro, fora da voz,
   const e = R.esqueleto('reel_narrado', 'Perdeu?\n\nEle mandou verba. Ele diz que foi certo.\n>> O Povo | 11/05/2021 | "Os R$ 110 milhões" | | mandou\n>> O Povo | 11/05/2021 | É legítimo | Fulano | ele diz\n>> sem data');
   assert.strictEqual(e.roteiro[1].fala, 'Ele mandou verba. Ele diz que foi certo.', 'o recorte não é falado');
   assert.strictEqual(e.roteiro[1].recortes.length, 2, 'sem veículo, data e frase não vira recorte');
+  const D = require('./diario'), leve = R.ajustarEsquema(D.schemaConteudo({ formato: 'reel_narrado' }), e).properties;
+  assert.ok(!leve.roteiro.items.properties.cena3d && !leve.slides && leve.roteiro.maxItems === undefined, 'com recorte: esquema leve (HTTP 400 do Gemini em 30/12)');
+  assert.ok(D.schemaConteudo({ formato: 'reel_narrado' }).properties.roteiro.items.properties.cena3d, 'as pautas do dia seguem com cena 3D');
+  assert.strictEqual(R.ajustarEsquema(D.schemaConteudo({ formato: 'reel_narrado' }), R.esqueleto('reel_narrado', 'Um.\n\nDois.')).properties.roteiro.minItems, 2, 'roteiro curto não muda');
   const pal = 'Ele mandou verba. Ele diz que foi certo.'.split(' ').map((p, i) => ({ p, ini: 5 + i, fim: 5.9 + i, bloco: 1 }));
   const b = Object.assign({ ini: 5, fim: 14, tela: 'X', segundos: 8.5, destaques: [] }, e.roteiro[1]);
   const j = r3.janelasDeRecorte(b, 1, pal, 5.05);

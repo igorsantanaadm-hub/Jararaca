@@ -628,4 +628,4 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 ## 30/12/2026 — Recorte de jornal na tela do Reel **[motor]**
 - Pedido do Igor: mostrar a prova (matéria e aspas) enquanto a voz fala. No roteiro, linha `>> Veículo | data | frase | quem falou | palavras da fala em que entra`: não é narrada, vira um cartão com marca-texto (`reel3.js → janelasDeRecorte`).
 - A frase tem de ser copiada letra por letra da matéria. O cartão usa só o nome do veículo, sem logotipo nem imitar a página. Os recortes saem listados na mensagem do Telegram e passam pelas travas.
-- Pauta com recorte não vira Reel 3D (lá o cartão não existe). +1 teste. Levar aos outros canais só depois de aprovado aqui.
+- Pauta com recorte não vira Reel 3D (lá o cartão não existe). +1 teste. A 1ª encomenda deu HTTP 400 no Gemini (8 blocos + cena 3D): roteiro com recorte ou mais de 6 blocos vai com esquema leve. Levar aos outros canais só depois de aprovado aqui.
