@@ -1,0 +1,25 @@
+name: Teste do cofre (temporário)
+on:
+  push:
+    branches: [claude/receita-no-cofre]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar a receita do canal (cofre privado)
+        uses: actions/checkout@v4
+        with:
+          repository: igorsantanaadm-hub/cofre
+          ssh-key: ${{ secrets.COFRE_CHAVE }}
+          path: .cofre
+          sparse-checkout: jararaca
+          persist-credentials: false
+      - run: bash ferramentas/cofre.sh && git status --short
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci --no-audit --no-fund
+      - run: npm test > /tmp/t 2>&1 && grep -aoE '[0-9]+ testes[^.]*passaram' /tmp/t
