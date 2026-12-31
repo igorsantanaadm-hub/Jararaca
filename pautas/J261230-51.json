@@ -285,6 +285,10 @@
     {
       "ts": "2026-12-31T22:00:48.549Z",
       "acao": "falha ao publicar: GitHub 422: Sorry, the file is too large to be processed. Consider creating/updating the file in a local clone and pushing it to GitHub."
+    },
+    {
+      "ts": "2026-12-31T22:21:19.963Z",
+      "acao": "falha ao publicar: GitHub 422: Sorry, the file is too large to be processed. Consider creating/updating the file in a local clone and pushing it to GitHub."
     }
   ],
   "encomenda": {
@@ -315,5 +319,5 @@
     "capa": "pautas/J261230-51-arte/reel-capa.jpg"
   },
   "agendado": "2026-12-31T22:00:00.000Z",
-  "falhas_publicacao": 1
+  "falhas_publicacao": 2
 }
