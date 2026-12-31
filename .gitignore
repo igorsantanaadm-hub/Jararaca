@@ -22,3 +22,11 @@ experimentos/hyperframes/amostra/.hyperframes/
 
 # galeria das caricaturas: imagens geradas na hora
 experimentos/galeria-caricaturas/saida/
+
+# receita do canal: fica no repositório privado "cofre" (ferramentas/cofre.sh copia para cá)
+.cofre/
+/config.yml
+/manual.txt
+/CLAUDE.md
+/docs/
+/robo/prompts.js
