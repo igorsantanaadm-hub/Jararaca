@@ -72,6 +72,13 @@ function lerComandoPauta(msg) {
   const m = String((msg && msg.text) || '').match(/^\/pauta(?:@\w+)?(?:\s+([\s\S]*))?$/i);
   return m ? require('./encomenda').limparPedido(m[1]) : null;
 }
+// 31/12/2026: "/pauta aprovar J…" e "/pauta descartar J…" (botões da Central, que só escreve o texto: quem envia é o Igor).
+// Vale como o clique em ✅/🗑. Usa o /pauta porque o Worker já o deixa passar: não precisa publicar o Worker de novo.
+// Só a frase exata: qualquer palavra a mais ("aprovar J… taxa") segue como pauta sob encomenda.
+function lerDecisao(msg) {
+  const m = String((msg && msg.text) || '').trim().match(/^\/pauta(?:@\w+)?\s+(aprovar|descartar)\s+(J\d{6}-\d+)$/i);
+  return m ? (m[1].toLowerCase() === 'aprovar' ? 'ap|' : 'de|') + m[2].toUpperCase() : null;
+}
 // v12.5: /agenda (posts marcados, com botões) e /ajuda (o que dá para fazer). Devolve 'agenda', 'ajuda' ou null.
 function lerComando(msg) {
   const m = String((msg && msg.text) || '').trim().match(/^\/(agenda|ajuda|help|start)(?:@\w+)?$/i);
@@ -293,6 +300,7 @@ const textoAjuda = () => ['🐍 O que dá para fazer aqui', '',
   '/pauta roteiro <reel|carrossel|imagem|youtube>: texto — post com o seu texto exato.',
   '/pauta vídeo longo: <assunto> — vídeo de 3 a 6 minutos para o YouTube.',
   '/pauta reels do J261220-2 — tira Reels de um vídeo longo, um por capítulo (ou toque em ✂️ na mensagem dele).',
+  '/pauta aprovar J261220-2 — o mesmo que tocar em ✅ Aprovar (também vale: /pauta descartar J261220-2). É o que a Central escreve para você.',
   '/ajuda — esta mensagem.', '',
   'Botões das pautas:',
   '✅ Aprovar — aprova e já reserva o próximo horário livre (' + horariosAgenda().map(h => h + 'h').join(' e ') + '; especiais às ' + horarioEspeciais() + 'h do dia de publicar). A arte chega com "vai ao ar <dia hora>".',
@@ -1108,7 +1116,8 @@ async function principal() {
   for (const u of ups) {
     offset = Math.max(offset, u.update_id);
     // instrução escrita (resposta à mensagem em que o robô pediu)
-    if (u.message) {
+    const decisao = lerDecisao(u.message);   // aprovar/descartar escrito: segue o caminho do clique, lá embaixo
+    if (u.message && !decisao) {
       if (String(u.message.from && u.message.from.id) !== dono) continue;
       // pauta sob encomenda: /pauta <notícia ou assunto> → o workflow "Pauta sob encomenda" faz UMA pauta agora
       const pedido = lerComandoPauta(u.message);
@@ -1143,20 +1152,20 @@ async function principal() {
       await reescreverPauta(pauta, 'livre', esc.texto);
       continue;
     }
-    const q = u.callback_query;
+    const q = decisao ? { from: u.message.from, data: decisao } : u.callback_query;   // sem id: não há reloginho de botão para apagar
     if (!q) continue;
     // segurança: só vale clique do dono do bot
-    if (String(q.from && q.from.id) !== dono) { log('clique de desconhecido ignorado'); await tg('answerCallbackQuery', { callback_query_id: q.id }); continue; }
+    if (String(q.from && q.from.id) !== dono) { log('clique de desconhecido ignorado'); if (q.id) await tg('answerCallbackQuery', { callback_query_id: q.id }); continue; }
     const cb = lerCallback(q.data);
     const pauta = cb && lerPauta(cb.id);
     const antes = pauta ? pauta.agendado || null : null;
     const r = aplicarAcao(pauta, cb ? cb.acao : '?', horaBR(), new Date(), cb && cb.slot);
     if (r.salvar) salvarPauta(pauta);
     if (pauta && (pauta.agendado || null) !== antes) await avisarAgenda(pauta.id, pauta.agendado || null);
-    await tg('answerCallbackQuery', { callback_query_id: q.id, text: String(r.resposta || 'feito ✅').slice(0, 190) });
+    if (q.id) await tg('answerCallbackQuery', { callback_query_id: q.id, text: String(r.resposta || 'feito ✅').slice(0, 190) });
     // com o Worker, o "recebido" já foi mostrado na hora e este aviso chega tarde demais para aparecer:
     // quando ele é a única resposta do clique (sem botão novo nem mensagem), vira mensagem no chat
-    if (WORKER && r.resposta && !r.botoes && !r.mensagem)
+    if ((WORKER || decisao) && r.resposta && !r.botoes && !r.mensagem)
       await tg('sendMessage', { chat_id: dono, text: 'ℹ️ ' + (cb ? cb.id + ': ' : '') + r.resposta });
     const msgId = q.message ? q.message.message_id
       : pauta && pauta.telegram && (pauta.telegram.message_ids || []).slice(-1)[0];
@@ -1368,4 +1377,4 @@ if (require.main === module) {
   (process.argv.includes('--confirmar') ? confirmar() : principal()).catch(e => { console.error(e); process.exit(1); });
 }
 module.exports = { enderecoWorker, publicarLongo, textoYoutubeManual, BOTOES_YOUTUBE_MANUAL, arteDaPauta, lerPauta, salvarPauta, PRONTA, AGENDA, GERENCIAR, CONFIRMA_DESCARTE, lerCallback, lerComando, mensagensAgenda, textoAjuda,
-  AGENDA_TESTE, cobrirHorarios, avisoPublicacao, proximaVaga, vagaGuardadaDoEspecial, limiteDaNoticia, conflito, horasDaPauta, agendar, horariosProximos, textoAgenda, isoDoSlot, codigoSlot, lerInstrucaoEscrita, lerHorarioEscrito, lerComandoPauta, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };
+  AGENDA_TESTE, cobrirHorarios, avisoPublicacao, proximaVaga, vagaGuardadaDoEspecial, limiteDaNoticia, conflito, horasDaPauta, agendar, horariosProximos, textoAgenda, isoDoSlot, codigoSlot, lerInstrucaoEscrita, lerHorarioEscrito, lerDecisao, lerComandoPauta, interpretarHorario, aplicarAcao, diagnosticoFilaVazia, textoPronta, principal };

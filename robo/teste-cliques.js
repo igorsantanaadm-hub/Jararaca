@@ -116,6 +116,14 @@ t('número da pauta: maior existente + 1, não a contagem', () => {
   assert.strictEqual(proximoNumero(['J261119-1.json', 'J261119-3.json', 'J261118-7.json', 'J261119-2-arte'], 'J261119'), 4);
 });
 
+t('/pauta aprovar e /pauta descartar (botões da Central) valem como o clique; frase com algo a mais é pauta comum', () => {
+  const { lerDecisao, lerCallback } = require('./cliques');
+  assert.strictEqual(lerDecisao({ text: '/pauta aprovar J261229-1' }), 'ap|J261229-1');
+  assert.strictEqual(lerDecisao({ text: ' /pauta@JararacaBot Descartar j261229-51 ' }), 'de|J261229-51');
+  assert.deepStrictEqual(lerCallback(lerDecisao({ text: '/pauta aprovar J261229-1' })), { acao: 'ap', id: 'J261229-1' });
+  for (const text of ['/pauta aprovar', '/pauta aprovar J261229-1 com foto', '/pauta Câmara vai aprovar J261229-1', 'aprovar J261229-1', '/pauta aprovar S261229-1', '']) assert.strictEqual(lerDecisao({ text }), null, text);
+  assert.strictEqual(lerDecisao(undefined), null);
+});
 t('pauta sob encomenda: /pauta lido, pedido limpo, link e formato pedidos', () => {
   const { lerComandoPauta } = require('./cliques');
   const e = require('./encomenda');
