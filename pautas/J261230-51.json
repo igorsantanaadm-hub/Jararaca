@@ -1,0 +1,260 @@
+{
+  "id": "J261230-51",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-31T02:00:51.218Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Perdeu a eleição?",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Perdeu a eleição?",
+      "link": "roteiro do Igor",
+      "data": 1798682435968,
+      "chave": "perdeu a eleicao",
+      "assunto": "Perdeu a eleição?",
+      "veiculo": "roteiro do Igor",
+      "encomenda": true,
+      "roteiro": true
+    },
+    "tema_manual": ""
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "Perdeu a eleição? O Lula te dá um ministério! João Campos perdeu. Renan Filho perdeu. Paulo Pimenta perdeu. Joênia Wapichana perdeu. Jorge Viana perdeu. O eleitor disse não, e os cinco viraram ministros. >> Agência Brasil | 30/12/2026 | Candidato derrotado ao governo de Pernambuco | Sobre João Campos | João Campos >> Jornal do Comércio | 04/10/2026 | 'As urnas são soberanas', reconhece Pimenta, após 4º lugar na disputa ao Senado | | Paulo Pimenta O Jorge Viana já teve um cargo de sessenta e cinco mil por mês que exigia inglês. Ele não dominava. Aí mudaram a regra. >> Jornal de Brasília | 14/04/2023 | Ele fala inglês, mas não a ponto de fazer um discurso | Assessoria de Jorge Viana, ao Estadão | já teve >> Jornal de Brasília | 14/04/2023 | Sem saber inglês, Jorge Viana muda estatuto da Apex-Brasil para ficar no cargo | | Ele não Em dois mil e vinte, Domingos Neto mandou cento e dez milhões pra cidade onde a mãe tinha acabado de se eleger prefeita. Ele diz que foi tudo certo. Ganhou a Agricultura. >> O Povo | 11/05/2021 | Os R$ 110,3 milhões que o relator-geral do orçamento, Domingos Neto (PSD-CE), destinou a Tauá | | cento e dez >> O Povo | 11/05/2021 | É plenamente legítimo o parlamentar destinar melhorias para os municípios de sua base | Domingos Neto, deputado | Ele diz A família do Jader Filho tem rádio e TV. Adivinha quem vai cuidar de rádio e TV no governo? O Jader Filho. >> IPNews | 22/12/2026 | conglomerado de mídia da família Barbalho no Pará, com atuação em televisão, rádio, jornal e internet | Sobre o Grupo RBA | tem rádio >> IPNews | 22/12/2026 | políticas públicas de telecomunicações, radiodifusão e serviços postais | O que o Ministério das Comunicações coordena | vai cuidar Cláudio Cajado defendeu a PEC que dificultava processar deputado. Ganhou o Esporte. De defesa ele entende. >> A Tarde | 17/09/2025 | garantias indispensáveis à própria viabilidade institucional do Legislativo | Cláudio Cajado, sobre a PEC da Blindagem | que dificultava E pra cuidar de quem abre empresa? Luciana Santos, do Partido Comunista. Não é piada, é nomeação. >> Blog do Magno | 29/12/2026 | Pense numa escolha estapafúrdia numa formação de um governo | Roberto Freire, ex-ministro | Luciana São quarenta e um ministérios. Qual desses você demitia primeiro?",
+        "status": "ROTEIRO DO IGOR",
+        "fontes": [],
+        "veiculos": []
+      }
+    ],
+    "status_atual": "EM VIGOR"
+  },
+  "alertas": [
+    "número por extenso no texto escrito (\"quarenta\"): na tela, nos slides e na legenda use algarismos"
+  ],
+  "revisao": [],
+  "materias": [],
+  "conteudo": {
+    "cartao_tema": "Ministérios dados a derrotados e aliados na Esplanada",
+    "cartao_aconteceu": "Candidatos derrotados na eleição, parentes de políticos e parlamentares que votaram com o governo ganharam cargos de ministro na Esplanada.",
+    "cartao_debate": "Quem perde na urna tem direito a cargo com salário de ministro?",
+    "cartao_lado": "A escolha de cargos públicos ignora o voto da população para acomodar aliados em quarenta e um ministérios.",
+    "linha": "liberal clássico",
+    "linha_motivo": "Mostra como o aparato estatal serve aos interesses de grupos políticos e não aos cidadãos.",
+    "principio": "Monopólio: monopólio é privilégio concedido pelo governo (licença, tarifa, concessão)",
+    "divergencia": "Liberais divergem sobre a legitimidade de qualquer estrutura ministerial ampliada.",
+    "contra": "Acomodar aliados garante governabilidade e estabilidade institucional.",
+    "rebatida": "Governabilidade baseada em distribuição de cargos apenas expande o privilégio estatal às custas de quem produz.",
+    "evitar": "Achar que o problema é moralidade pessoal e não o arranjo de poder do Estado.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Perdeu a eleição?",
+    "ganchos_alternativos": [],
+    "legenda": "Perdeu nas urnas? Não tem problema, a Esplanada tem quarenta e um ministérios esperando por você, parentes de políticos e aliados. O voto do eleitor manda um recado, mas o arranjo político dá o cargo. Qual desses você demitia primeiro?",
+    "cta": "Manda pra quem odeia cabide de emprego",
+    "story": "Você aceitaria trabalhar num lugar onde você perde o emprego mas ganha promoção?",
+    "enquete": [
+      "Demitia todos",
+      "Cabide infinito"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Roteiro fornecido exatamente como pedido pelo usuário.",
+    "roteiro": [
+      {
+        "tela": "PERDEU A ELEIÇÃO?",
+        "visual": "Texto amarelo gigante na tela preta com animação de impacto.",
+        "busca": "sad politician campaign poster",
+        "tempo": "0:00",
+        "fala": "Perdeu a eleição? O Lula te dá um ministério!",
+        "destaques": [
+          "PERDEU",
+          "MINISTÉRIO"
+        ]
+      },
+      {
+        "tela": "FORA DA URNA",
+        "visual": "Nomes surgem na tela em sequência rápida com fundo vermelho escuro.",
+        "busca": "empty ballot box election",
+        "tempo": "0:04",
+        "fala": "João Campos perdeu. Renan Filho perdeu. Paulo Pimenta perdeu. Joênia Wapichana perdeu. Jorge Viana perdeu. O eleitor disse não, e os cinco viraram ministros.",
+        "destaques": [
+          "PERDEU",
+          "VIRARAM MINISTROS"
+        ],
+        "recortes": [
+          {
+            "veiculo": "Agência Brasil",
+            "data": "30/12/2026",
+            "trecho": "Candidato derrotado ao governo de Pernambuco",
+            "autor": "Sobre João Campos",
+            "quando": "João Campos"
+          },
+          {
+            "veiculo": "Jornal do Comércio",
+            "data": "04/10/2026",
+            "trecho": "'As urnas são soberanas', reconhece Pimenta, após 4º lugar na disputa ao Senado",
+            "autor": "",
+            "quando": "Paulo Pimenta"
+          }
+        ]
+      },
+      {
+        "tela": "MUDARAM A REGRA",
+        "visual": "Gráfico de salário subindo e texto alterado na tela.",
+        "busca": "business office desk",
+        "tempo": "0:13",
+        "fala": "O Jorge Viana já teve um cargo de sessenta e cinco mil por mês que exigia inglês. Ele não dominava. Aí mudaram a regra.",
+        "destaques": [
+          "SESSENTA E CINCO MIL",
+          "MUDARAM A REGRA"
+        ],
+        "recortes": [
+          {
+            "veiculo": "Jornal de Brasília",
+            "data": "14/04/2023",
+            "trecho": "Ele fala inglês, mas não a ponto de fazer um discurso",
+            "autor": "Assessoria de Jorge Viana, ao Estadão",
+            "quando": "já teve"
+          },
+          {
+            "veiculo": "Jornal de Brasília",
+            "data": "14/04/2023",
+            "trecho": "Sem saber inglês, Jorge Viana muda estatuto da Apex-Brasil para ficar no cargo",
+            "autor": "",
+            "quando": "Ele não"
+          }
+        ]
+      },
+      {
+        "tela": "CENTO E DEZ MILHÕES",
+        "visual": "Pilha de dinheiro aparecendo ao lado de um mapa.",
+        "busca": "counting cash money stack",
+        "tempo": "0:23",
+        "fala": "Em dois mil e vinte, Domingos Neto mandou cento e dez milhões pra cidade onde a mãe tinha acabado de se eleger prefeita. Ele diz que foi tudo certo. Ganhou a Agricultura.",
+        "destaques": [
+          "CENTO E DEZ MILHÕES",
+          "AGRICULTURA"
+        ],
+        "recortes": [
+          {
+            "veiculo": "O Povo",
+            "data": "11/05/2021",
+            "trecho": "Os R$ 110,3 milhões que o relator-geral do orçamento, Domingos Neto (PSD-CE), destinou a Tauá",
+            "autor": "",
+            "quando": "cento e dez"
+          },
+          {
+            "veiculo": "O Povo",
+            "data": "11/05/2021",
+            "trecho": "É plenamente legítimo o parlamentar destinar melhorias para os municípios de sua base",
+            "autor": "Domingos Neto, deputado",
+            "quando": "Ele diz"
+          }
+        ]
+      },
+      {
+        "tela": "RÁDIO E TV",
+        "visual": "Antena parabólica e microfones antigos estilizados.",
+        "busca": "television broadcast studio",
+        "tempo": "0:36",
+        "fala": "A família do Jader Filho tem rádio e TV. Adivinha quem vai cuidar de rádio e TV no governo? O Jader Filho.",
+        "destaques": [
+          "TEM RÁDIO E TV",
+          "JADER FILHO"
+        ],
+        "recortes": [
+          {
+            "veiculo": "IPNews",
+            "data": "22/12/2026",
+            "trecho": "conglomerado de mídia da família Barbalho no Pará, com atuação em televisão, rádio, jornal e internet",
+            "autor": "Sobre o Grupo RBA",
+            "quando": "tem rádio"
+          },
+          {
+            "veiculo": "IPNews",
+            "data": "22/12/2026",
+            "trecho": "políticas públicas de telecomunicações, radiodifusão e serviços postais",
+            "autor": "O que o Ministério das Comunicações coordena",
+            "quando": "vai cuidar"
+          }
+        ]
+      },
+      {
+        "tela": "DEFESA",
+        "visual": "Documentos carimbados voando para fora da tela.",
+        "busca": "law courtroom gavel",
+        "tempo": "0:44",
+        "fala": "Cláudio Cajado defendeu a PEC que dificultava processar deputado. Ganhou o Esporte. De defesa ele entende.",
+        "destaques": [
+          "DEFendeu A PEC",
+          "ESPORTE"
+        ],
+        "recortes": [
+          {
+            "veiculo": "A Tarde",
+            "data": "17/09/2025",
+            "trecho": "garantias indispensáveis à própria viabilidade institucional do Legislativo",
+            "autor": "Cláudio Cajado, sobre a PEC da Blindagem",
+            "quando": "que dificultava"
+          }
+        ]
+      },
+      {
+        "tela": "ABRE EMPRESA",
+        "visual": "Símbolo de empresa cortado por uma regra burocrática.",
+        "busca": "factory smoke chimneys",
+        "tempo": "0:51",
+        "fala": "E pra cuidar de quem abre empresa? Luciana Santos, do Partido Comunista. Não é piada, é nomeação.",
+        "destaques": [
+          "PARTIDO COMUNISTA",
+          "NOMEAÇÃO"
+        ],
+        "recortes": [
+          {
+            "veiculo": "Blog do Magno",
+            "data": "29/12/2026",
+            "trecho": "Pense numa escolha estapafúrdia numa formação de um governo",
+            "autor": "Roberto Freire, ex-ministro",
+            "quando": "Luciana"
+          }
+        ]
+      },
+      {
+        "tela": "QUARENTA E UM",
+        "visual": "Número gigante na tela inteira com faixa amarela de CTA.",
+        "busca": "empty government chairs",
+        "tempo": "0:58",
+        "fala": "São quarenta e um ministérios. Qual desses você demitia primeiro?",
+        "destaques": [
+          "QUARENTA E UM",
+          "DEMITIA PRIMEIRO"
+        ]
+      }
+    ],
+    "estilo_visual": "padrao",
+    "manchete": "Os derrotados da urna ganham ministérios na Esplanada",
+    "nota_visual": "Fundo preto com tarjas amarelas e letras gigantes em estilo tipográfico forte.",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": []
+  },
+  "historico": [
+    {
+      "ts": "2026-12-31T02:00:51.218Z",
+      "acao": "criado"
+    }
+  ],
+  "encomenda": {
+    "pedido": "roteiro reel: Perdeu a eleição? O Lula te dá um ministério!\n\nJoão Campos perdeu. Renan Filho perdeu. Paulo Pimenta perdeu. Joênia Wapichana perdeu. Jorge Viana perdeu. O eleitor disse não, e os cinco viraram ministros.\n>> Agência Brasil | 30/12/2026 | Candidato derrotado ao governo de Pernambuco | Sobre João Campos | João Campos\n>> Jornal do Comércio | 04/10/2026 | 'As urnas são soberanas', reconhece Pimenta, após 4º lugar na disputa ao Senado | | Paulo Pimenta\n\nO Jorge Viana já teve um cargo de sessenta e cinco mil por mês que exigia inglês. Ele não dominava. Aí mudaram a regra.\n>> Jornal de Brasília | 14/04/2023 | Ele fala inglês, mas não a ponto de fazer um discurso | Assessoria de Jorge Viana, ao Estadão | já teve\n>> Jornal de Brasília | 14/04/2023 | Sem saber inglês, Jorge Viana muda estatuto da Apex-Brasil para ficar no cargo | | Ele não\n\nEm dois mil e vinte, Domingos Neto mandou cento e dez milhões pra cidade onde a mãe tinha acabado de se eleger prefeita. Ele diz que foi tudo certo. Ganhou a Agricultura.\n>> O Povo | 11/05/2021 | Os R$ 110,3 milhões que o relator-geral do orçamento, Domingos Neto (PSD-CE), destinou a Tauá | | cento e dez\n>> O Povo | 11/05/2021 | É plenamente legítimo o parlamentar destinar melhorias para os municípios de sua base | Domingos Neto, deputado | Ele diz\n\nA família do Jader Filho tem rádio e TV. Adivinha quem vai cuidar de rádio e TV no governo? O Jader Filho.\n>> IPNews | 22/12/2026 | conglomerado de mídia da família Barbalho no Pará, com atuação em televisão, rádio, jornal e internet | Sobre o Grupo RBA | tem rádio\n>> IPNews | 22/12/2026 | políticas públicas de telecomunicações, radiodifusão e serviços postais | O que o Ministério das Comunicações coordena | vai cuidar\n\nCláudio Cajado defendeu a PEC que dificultava processar deputado. Ganhou o Esporte. De defesa ele entende.\n>> A Tarde | 17/09/2025 | garantias indispensáveis à própria viabilidade institucional do Legislativo | Cláudio Cajado, sobre a PEC da Blindagem | que dificultava\n\nE pra cuidar de quem abre empresa? Luciana Santos, do Partido Comunista. Não é piada, é nomeação.\n>> Blog do Magno | 29/12/2026 | Pense numa escolha estapafúrdia numa formação de um governo | Roberto Freire, ex-ministro | Luciana\n\nSão quarenta e um ministérios. Qual desses você demitia primeiro?",
+    "origem": "github",
+    "pedida_em": "2026-12-31T02:00:51.217Z",
+    "roteiro": true
+  },
+  "mensagem_pendente": "✍️ ROTEIRO SEU — sem pesquisa e sem checagem (você pediu). O texto saiu exatamente como você escreveu.\n\n🎙️ ROTEIRO (~62s) — vídeo entregue SEM áudio; a voz é gerada a partir da fala\n0:00 | 🗣 Perdeu a eleição? O Lula te dá um ministério! | 📺 PERDEU A ELEIÇÃO? | 🎨 Texto amarelo gigante na tela preta com animação de impacto.\n0:04 | 🗣 João Campos perdeu. Renan Filho perdeu. Paulo Pimenta perdeu. Joênia Wapichana perdeu. Jorge Viana perdeu. O eleitor disse não, e os cinco viraram ministros. | 📺 FORA DA URNA | 🎨 Nomes surgem na tela em sequência rápida com fundo vermelho escuro.\n0:13 | 🗣 O Jorge Viana já teve um cargo de sessenta e cinco mil por mês que exigia inglês. Ele não dominava. Aí mudaram a regra. | 📺 MUDARAM A REGRA | 🎨 Gráfico de salário subindo e texto alterado na tela.\n0:23 | 🗣 Em dois mil e vinte, Domingos Neto mandou cento e dez milhões pra cidade onde a mãe tinha acabado de se eleger prefeita. Ele diz que foi tudo certo. Ganhou a Agricultura. | 📺 CENTO E DEZ MILHÕES | 🎨 Pilha de dinheiro aparecendo ao lado de um mapa.\n0:36 | 🗣 A família do Jader Filho tem rádio e TV. Adivinha quem vai cuidar de rádio e TV no governo? O Jader Filho. | 📺 RÁDIO E TV | 🎨 Antena parabólica e microfones antigos estilizados.\n0:44 | 🗣 Cláudio Cajado defendeu a PEC que dificultava processar deputado. Ganhou o Esporte. De defesa ele entende. | 📺 DEFESA | 🎨 Documentos carimbados voando para fora da tela.\n0:51 | 🗣 E pra cuidar de quem abre empresa? Luciana Santos, do Partido Comunista. Não é piada, é nomeação. | 📺 ABRE EMPRESA | 🎨 Símbolo de empresa cortado por uma regra burocrática.\n0:58 | 🗣 São quarenta e um ministérios. Qual desses você demitia primeiro? | 📺 QUARENTA E UM | 🎨 Número gigante na tela inteira com faixa amarela de CTA.\n\n📰 RECORTES NA TELA:\n2) Agência Brasil, 30/12/2026: \"Candidato derrotado ao governo de Pernambuco\" — Sobre João Campos\n2) Jornal do Comércio, 04/10/2026: \"'As urnas são soberanas', reconhece Pimenta, após 4º lugar na disputa ao Senado\"\n3) Jornal de Brasília, 14/04/2023: \"Ele fala inglês, mas não a ponto de fazer um discurso\" — Assessoria de Jorge Viana, ao Estadão\n3) Jornal de Brasília, 14/04/2023: \"Sem saber inglês, Jorge Viana muda estatuto da Apex-Brasil para ficar no cargo\"\n4) O Povo, 11/05/2021: \"Os R$ 110,3 milhões que o relator-geral do orçamento, Domingos Neto (PSD-CE), destinou a Tauá\"\n4) O Povo, 11/05/2021: \"É plenamente legítimo o parlamentar destinar melhorias para os municípios de sua base\" — Domingos Neto, deputado\n5) IPNews, 22/12/2026: \"conglomerado de mídia da família Barbalho no Pará, com atuação em televisão, rádio, jornal e internet\" — Sobre o Grupo RBA\n5) IPNews, 22/12/2026: \"políticas públicas de telecomunicações, radiodifusão e serviços postais\" — O que o Ministério das Comunicações coordena\n6) A Tarde, 17/09/2025: \"garantias indispensáveis à própria viabilidade institucional do Legislativo\" — Cláudio Cajado, sobre a PEC da Blindagem\n7) Blog do Magno, 29/12/2026: \"Pense numa escolha estapafúrdia numa formação de um governo\" — Roberto Freire, ex-ministro\n\n✍️ LEGENDA (escrita pela IA a partir do roteiro):\nPerdeu nas urnas? Não tem problema, a Esplanada tem quarenta e um ministérios esperando por você, parentes de políticos e aliados. O voto do eleitor manda um recado, mas o arranjo político dá o cargo. Qual desses você demitia primeiro?\n\nManda pra quem odeia cabide de emprego\n\n📱 STORY: Você aceitaria trabalhar num lugar onde você perde o emprego mas ganha promoção? — Enquete: Demitia todos / Cabide infinito\n\n🛡️ TRAVAS: ⚠️ número por extenso no texto escrito (\"quarenta\"): na tela, nos slides e na legenda use algarismos\nNada foi publicado: material para a sua aprovação.",
+  "cartao_pendente": "✍️ ROTEIRO SEU\n\n🐍 PAUTA J261230-51 · 🎙️ Reel narrado\n\n📌 TEMA: Ministérios dados a derrotados e aliados na Esplanada\n📰 O QUE ACONTECEU: Candidatos derrotados na eleição, parentes de políticos e parlamentares que votaram com o governo ganharam cargos de ministro na Esplanada.\n💬 O QUE VAMOS DEBATER: Quem perde na urna tem direito a cargo com salário de ministro?\n🎯 NOSSO LADO: A escolha de cargos públicos ignora o voto da população para acomodar aliados em quarenta e um ministérios.\n🪝 GANCHO: \"Perdeu a eleição?\"\n\n⚠️ número por extenso no texto escrito (\"quarenta\"): na tela, nos slides e na legenda use algarismos\n✍️ Roteiro seu, sem checagem · IA: aprovável"
+}
