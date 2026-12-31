@@ -1,6 +1,6 @@
 {
   "id": "J261224-51",
-  "status": "pendente",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-12-24T22:56:19.852Z",
   "formato": "carrossel",
@@ -283,6 +283,10 @@
     {
       "ts": "2026-12-24T23:06:11.157Z",
       "acao": "prévia da arte (carrossel, 6 imagem(ns))"
+    },
+    {
+      "ts": "2026-12-31T15:19:59.325Z",
+      "acao": "descartado"
     }
   ],
   "encomenda": {
@@ -290,19 +294,5 @@
     "origem": "github",
     "pedida_em": "2026-12-24T22:56:19.852Z"
   },
-  "com_principio": false,
-  "arte": {
-    "variante": "carrossel",
-    "arquivos": [
-      "pautas/J261224-51-arte/01-capa.png",
-      "pautas/J261224-51-arte/02-fato.png",
-      "pautas/J261224-51-arte/03-fato.png",
-      "pautas/J261224-51-arte/04-fato.png",
-      "pautas/J261224-51-arte/05-fato.png",
-      "pautas/J261224-51-arte/06-fato.png"
-    ],
-    "gerada": "2026-12-24T23:06:11.157Z",
-    "foto": null,
-    "previa": true
-  }
+  "com_principio": false
 }
