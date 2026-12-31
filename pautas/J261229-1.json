@@ -1,6 +1,6 @@
 {
   "id": "J261229-1",
-  "status": "pendente",
+  "status": "descartado",
   "versao": 2,
   "criado": "2026-12-29T23:08:31.543Z",
   "formato": "reel_narrado",
@@ -238,32 +238,14 @@
     {
       "ts": "2026-12-30T20:32:44.675Z",
       "acao": "prévia do vídeo (21 s, 3 telas, 2.4 MB)"
+    },
+    {
+      "ts": "2026-12-31T11:45:11.803Z",
+      "acao": "descartado"
     }
   ],
   "especial": "quanto_custa",
   "fontes_pautas": [
     "J261224-52"
-  ],
-  "arte": {
-    "variante": "reel",
-    "avisos_fabrica": [],
-    "arquivos": [
-      "pautas/J261229-1-arte/reel.mp4"
-    ],
-    "segundos": 21,
-    "mb": 2.4,
-    "voz": "Gemini (Kore)",
-    "estilo": "3d",
-    "trilha": {
-      "arquivo": "propria-documentario.mp3",
-      "titulo": "Documentário — piano de feltro e cordas, sem bateria forte (80 bpm)",
-      "autor": "Robô Jararaca (ferramentas/compor.py)",
-      "licenca": "própria",
-      "fonte": "composta por código, sem amostras de terceiros"
-    },
-    "gerada": "2026-12-30T20:32:34.908Z",
-    "foto": null,
-    "capa": "pautas/J261229-1-arte/reel-capa.jpg",
-    "previa": true
-  }
+  ]
 }
