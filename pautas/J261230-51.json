@@ -257,6 +257,14 @@
     {
       "ts": "2026-12-31T02:01:37.134Z",
       "acao": "telas e legenda corrigidas antes da aprovação (números em algarismos; trecho sem base saiu da legenda)"
+    },
+    {
+      "ts": "2026-12-31T02:02:04.722Z",
+      "acao": "prévia pedida"
+    },
+    {
+      "ts": "2026-12-31T02:02:05.832Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
     }
   ],
   "encomenda": {
@@ -264,5 +272,7 @@
     "origem": "github",
     "pedida_em": "2026-12-31T02:00:51.217Z",
     "roteiro": true
-  }
+  },
+  "previa_pedida": "2026-12-31T02:02:04.722Z",
+  "render_pedido": "2026-12-31T02:02:05.832Z"
 }
