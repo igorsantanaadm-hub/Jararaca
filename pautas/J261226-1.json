@@ -352,7 +352,12 @@
     {
       "ts": "2026-12-31T11:51:37.176Z",
       "acao": "agendado para 2027-01-01T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-31T11:52:32.968Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
     }
   ],
-  "agendado": "2027-01-01T22:00:00.000Z"
+  "agendado": "2027-01-01T22:00:00.000Z",
+  "render_pedido": "2026-12-31T11:52:32.968Z"
 }
