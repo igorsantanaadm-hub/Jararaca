@@ -1,46 +1,38 @@
 {
   "_temas": [
     {
-      "t": "Nova estatal para assumir passivos do BRB (Câmara Legislativa do DF aprova criação de estatal para assumir passivos e obrigações do BRB) Nova estatal para assumir passivos do BRB",
-      "ts": 1798304884026
-    },
-    {
-      "t": "Empresa pública para assumir dívidas do BRB (Câmara Legislativa do DF aprova projeto que cria empresa pública para assumir dívidas e obrigações do BRB) Empresa pública para assumir dívidas do BRB",
-      "ts": 1798304884026
-    },
-    {
-      "t": "Novas diretrizes econômicas do governo federal (Governo federal anuncia novas diretrizes econômicas e fiscais para o próximo período) Novas diretrizes econômicas do governo federal",
-      "ts": 1798304884026
-    },
-    {
-      "t": "Fim da alíquota zero para água mineral (Água mineral perde alíquota zero de tributos) Fim da alíquota zero para água mineral",
-      "ts": 1798304884026
-    },
-    {
       "t": "Arrecadação de impostos supera quatro trilhões (Governo Lula arrecada mais de R$ 4 trilhões em impostos) Governo arrecada mais de 4 trilhões",
       "ts": 1798305071034
     },
     {
       "t": "Multa para uso de bebê reborn em filas (Pernambuco prevê multa de até R$ 20 mil por uso de bebê reborn para obter prioridade indevida) Multa por uso de bebe reborn",
       "ts": 1798391384295
+    },
+    {
+      "t": "Perdeu a eleição? (Perdeu a eleição?) Perdeu a eleição?",
+      "ts": 1798736889494
+    },
+    {
+      "t": "Previsão de imposto menor na gasolina para 2027 (Gasolina em janeiro de 2027: imposto federal volta menor) Imposto federal sobre gasolina em janeiro",
+      "ts": 1798736979213
     }
   ],
-  "_barradas": {},
+  "_barradas": {
+    "gasolina perde 10 centavos de desconto no imposto nesta sexta mas a al": 1798736940620
+  },
   "_rodadas": {
-    "2026-12-23-tarde": "2026-12-23T17:08:05.296Z",
     "2026-12-24-tarde": "2026-12-24T17:07:56.954Z",
     "2026-12-25-tarde": "2026-12-25T17:08:23.455Z",
     "2026-12-26-tarde": "2026-12-26T17:08:03.991Z",
     "2026-12-27-tarde": "2026-12-27T17:08:23.459Z",
     "2026-12-28-tarde": "2026-12-28T17:08:09.518Z",
     "2026-12-29-tarde": "2026-12-29T17:08:00.702Z",
-    "2026-12-30-tarde": "2026-12-30T17:07:48.527Z"
+    "2026-12-30-tarde": "2026-12-30T17:07:48.527Z",
+    "2026-12-31-tarde": "2026-12-31T17:08:09.468Z"
   },
-  "_worker": "2026-12-30T17:07:48.527Z",
-  "camara legislativa do df aprova criacao de estatal para assumir passiv": 1798304884025,
-  "camara legislativa do df aprova projeto que cria empresa publica para ": 1798304884026,
-  "governo federal anuncia novas diretrizes economicas e fiscais para o p": 1798304884026,
-  "agua mineral perde aliquota zero de tributos": 1798304884026,
+  "_worker": "2026-12-31T17:08:09.468Z",
   "governo lula arrecada mais de r 4 trilhoes em impostos": 1798305071034,
-  "pernambuco preve multa de ate r 20 mil por uso de bebe reborn para obt": 1798391384295
+  "pernambuco preve multa de ate r 20 mil por uso de bebe reborn para obt": 1798391384295,
+  "perdeu a eleicao": 1798736889494,
+  "gasolina em janeiro de 2027 imposto federal volta menor": 1798736979213
 }

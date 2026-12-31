@@ -1,0 +1,283 @@
+{
+  "id": "J261231-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2026-12-31T17:09:41.398Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Previsão de imposto menor na gasolina para 2027",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Gasolina em janeiro de 2027: imposto federal volta menor",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOQThGSVBKOW5QUHpXNzVKTjBsNXRaU0dWcURYelNXQXNNQmE5ZFdRVldPc0ZDa0NsLU85VmZNcFdVODdXZlpWWlhrZjNNeEw1ZHZvZGdqUGhhVUwtOTFBb2FyZEdoQXZfZGJjcWhNbVFMWU0xSEFpaGxMRE9PQnVrNjFJbw?oc=5",
+      "data": 1798727573000,
+      "veiculo": "Imprensa 24h",
+      "chave": "gasolina em janeiro de 2027 imposto federal volta menor",
+      "id": 91,
+      "nota": 9,
+      "assunto": "Imposto federal sobre gasolina em janeiro"
+    },
+    "tema_manual": "Tributação"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O governo federal prorrogou a desoneração da gasolina até 31 de janeiro de 2027 e reduziu o desconto no imposto de R$ 0,89 para R$ 0,79 por litro, conforme o Decreto nº 13.226, publicado em 31 de dezembro de 2026 no Diário Oficial da União.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          5,
+          6
+        ],
+        "veiculos": [
+          "otempo.com.br",
+          "claudiodantas.com.br",
+          "itatiaia.com.br"
+        ]
+      },
+      {
+        "texto": "O PIS/Pasep e a Cofins voltam a ser cobrados em parte, somando R$ 100,02 por mil litros, o equivalente a 10 centavos por litro.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          5
+        ],
+        "veiculos": [
+          "otempo.com.br",
+          "claudiodantas.com.br"
+        ]
+      },
+      {
+        "texto": "A Cide continua zerada até o fim de janeiro.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          5
+        ],
+        "veiculos": [
+          "otempo.com.br",
+          "claudiodantas.com.br"
+        ]
+      },
+      {
+        "texto": "O ICMS da gasolina passará de R$ 1,57 para R$ 1,64 por litro em todo o país a partir de 1º de fevereiro, conforme o Convênio ICMS nº 127.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "otempo.com.br",
+          "agorarn.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Decreto nº 13.226, publicado no Diário Oficial da União em 31 de dezembro de 2026",
+    "consulta_oficial": "Decreto nº 13.226 desoneração gasolina 31 de janeiro de 2027",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "Que a alteração represente uma redução de imposto em termos absolutos comparada ao período imediatamente anterior (o imposto parcial está voltando, embora menor do que o desconto máximo concedido anteriormente).",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "O fato central sobre a prorrogação da desoneração com desconto menor está confirmado em fontes oficiais e jornalísticas.",
+    "ajustes": []
+  },
+  "alertas": [
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)"
+  ],
+  "revisao": [
+    "🪝 gancho trocado pela opção mais forte — O gancho 1 usa ironia fina ao chamar o retorno do imposto de boa notícia."
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "otempo.com.br",
+      "titulo": "Gasolina perde 10 centavos de desconto no imposto nesta sexta, mas a alta maior pode vir depois, em dose dupla",
+      "url": "https://www.otempo.com.br/economia/2026/12/31/gasolina-perde-10-centavos-de-desconto-no-imposto-nesta-sexta-mas-a-alta-maior-pode-vir",
+      "data": "Thu, 31 Dec 2026 15:43:43 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "agorarn.com.br",
+      "titulo": "Gasolina pode subir em 1º de janeiro de 2027 com imposto",
+      "url": "https://agorarn.com.br/economia/gasolina-pode-subir-1-janeiro-2027",
+      "data": "Wed, 30 Dec 2026 09:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "otempo.com.br",
+      "titulo": "Imposto zero da gasolina acaba na quinta, e sem novo decreto a cobrança também volta para o etanol",
+      "url": "https://www.otempo.com.br/economia/2026/12/28/imposto-zero-da-gasolina-acaba-na-quinta-e-sem-novo-decreto-a-cobranca-tambem-volta-para",
+      "data": "Mon, 28 Dec 2026 22:50:29 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "bnewsrn.com.br",
+      "titulo": "Gasolina pode ficar mais cara a partir de janeiro com retomada de imposto federal",
+      "url": "https://www.bnewsrn.com.br/noticias/geral/gasolina-pode-ficar-mais-cara-a-partir-de-janeiro-com-retomada-de-imposto-federal.html",
+      "data": "Wed, 30 Dec 2026 17:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "claudiodantas.com.br",
+      "titulo": "Desoneração da gasolina é prorrogada com alívio menor",
+      "url": "https://claudiodantas.com.br/desoneracao-da-gasolina-prorrogada",
+      "data": "Thu, 31 Dec 2026 12:49:23 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "itatiaia.com.br",
+      "titulo": "Governo prorroga redução de impostos sobre gasolina e etanol até janeiro | Rádio Itatiaia",
+      "url": "https://www.itatiaia.com.br/economia/governo-prorroga-reducao-de-impostos-sobre-gasolina-e-etanol-ate-janeiro",
+      "data": "Thu, 31 Dec 2026 10:54:48 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "redeondadigital.com.br",
+      "titulo": "Governo mantém redução de impostos sobre combustíveis até 31 de janeiro",
+      "url": "https://redeondadigital.com.br/economia/governo-mantem-reducao-de-impostos-sobre-combustiveis-ate-31-de-janeiro",
+      "data": "Thu, 31 Dec 2026 14:00:00 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Desoneração parcial da gasolina e alta do ICMS",
+    "cartao_aconteceu": "O governo prorrogou a desoneração da gasolina até 31 de janeiro de 2027 com desconto menor e o ICMS vai subir para R$ 1,64 por litro em fevereiro.",
+    "cartao_debate": "O alívio temporário no imposto compensa a volta parcial da cobrança e o novo aumento que vem aí?",
+    "cartao_lado": "O imposto não some, só muda de ritmo enquanto a conta continua pesando no tanque.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O foco é mostrar que o alívio tributário é apenas uma pausa na cobrança compulsória.",
+    "principio": "Tributação: o Estado obtém renda pela coerção, não pela troca voluntária; divide a sociedade em pagadores e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre se a desoneração parcial alivia o consumidor ou apenas adia o ajuste fiscal.",
+    "contra": "O governo devolve em serviços",
+    "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
+    "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Boa notícia: o imposto de dez centavos voltou.",
+    "ganchos_alternativos": [
+      "O imposto abaixa, mas a gasolina continua pesando no bolso.",
+      "Alívio no tanque: o desconto agora é menor."
+    ],
+    "legenda": "O imposto da gasolina teve o desconto reduzido de R$ 0,89 para R$ 0,79 por litro segundo o otempo.com.br, trazendo a cobrança parcial de R$ 100,02 por mil litros. E em fevereiro o ICMS ainda vai para R$ 1,64 por litro em todo o país conforme o otempo.com.br. A conta do tanque sempre acha um jeito de voltar. Chuta: quanto tempo até o desconto sumir de vez?",
+    "cta": "Manda pra quem enche o tanque",
+    "story": "Você sentiu o alívio na bomba?",
+    "enquete": [
+      "Sim, diminuiu",
+      "Tudo igual"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Pauta clara, números corretos conforme os fatos e tom adequado.",
+    "roteiro": [
+      {
+        "tempo": "00-05",
+        "fala": "O desconto no imposto da gasolina caiu. Agora o desconto é de R$ 0,79 por litro e o imposto voltou.",
+        "tela": "DESCONTO MENOR",
+        "visual": "Carro na bomba de combustível",
+        "destaques": [
+          "DESCONTO",
+          "CAIU",
+          "VOLTOU"
+        ],
+        "busca": "gas station pump cars",
+        "cena3d": {
+          "cenario": "posto",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "esq"
+            },
+            {
+              "cargo": "executivo",
+              "acao": "apontar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "R$ 0,79"
+          }
+        }
+      },
+      {
+        "tempo": "05-12",
+        "fala": "O PIS e a Cofins voltaram cobrando R$ 100,02 por mil litros. E em fevereiro o ICMS vai para R$ 1,64.",
+        "tela": "R$ 100,02 POR MIL",
+        "visual": "Zoom na tela da bomba de gasolina",
+        "destaques": [
+          "VOLTARAM",
+          "CEM REAIS",
+          "FEVEREIRO"
+        ],
+        "busca": "fuel price digits",
+        "cena3d": {
+          "cenario": "posto",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "negar",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "R$ 100,02"
+          }
+        }
+      },
+      {
+        "tempo": "12-20",
+        "fala": "O imposto diminui o ritmo, mas o tanque continua pagando a fatura inteira.",
+        "tela": "A CONTA FICA",
+        "visual": "Motorista olhando o valor no painel",
+        "destaques": [
+          "DIMINUI",
+          "RITMO",
+          "FATURA"
+        ],
+        "busca": "driver looking dashboard",
+        "cena3d": {
+          "cenario": "casa",
+          "personagens": [
+            {
+              "cargo": "contribuinte",
+              "acao": "pensar",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "documento",
+            "titulo": "FATURA"
+          }
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "Imposto da gasolina muda, mas o preço continua apertando",
+    "nota_visual": "Post com dados da desoneração e do novo ICMS em fundo preto e amarelo.",
+    "citacaoExibida": ""
+  },
+  "telegram": {
+    "message_ids": [
+      1177,
+      1178
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2026-12-31T17:09:41.398Z",
+      "acao": "criado"
+    }
+  ]
+}
