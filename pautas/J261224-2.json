@@ -1,6 +1,6 @@
 {
   "id": "J261224-2",
-  "status": "pendente",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-12-24T23:08:14.520Z",
   "formato": "reel_narrado",
@@ -298,32 +298,15 @@
     {
       "ts": "2026-12-24T23:14:47.140Z",
       "acao": "prévia do vídeo (33 s, 4 telas, 4.1 MB)"
+    },
+    {
+      "ts": "2026-12-31T15:17:02.817Z",
+      "acao": "descartado"
     }
   ],
   "especial": "bote",
   "fontes_pautas": [
     "J261220-3",
     "J261220-1"
-  ],
-  "arte": {
-    "variante": "reel",
-    "avisos_fabrica": [],
-    "arquivos": [
-      "pautas/J261224-2-arte/reel.mp4"
-    ],
-    "segundos": 33,
-    "mb": 4.1,
-    "voz": "Gemini (Kore)",
-    "estilo": "3d",
-    "trilha": {
-      "arquivo": "propria-tensao.mp3",
-      "titulo": "Tensão — batida média, baixo grave, arpejo (92 bpm)",
-      "autor": "Robô Jararaca (ferramentas/compor.py)",
-      "licenca": "própria",
-      "fonte": "composta por código, sem amostras de terceiros"
-    },
-    "gerada": "2026-12-24T23:14:47.140Z",
-    "foto": null,
-    "previa": true
-  }
+  ]
 }
