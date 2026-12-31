@@ -1,6 +1,6 @@
 {
   "id": "J261224-54",
-  "status": "pendente",
+  "status": "descartado",
   "versao": 1,
   "criado": "2026-12-25T01:58:36.390Z",
   "formato": "reel_narrado",
@@ -243,6 +243,10 @@
     {
       "ts": "2026-12-25T01:58:40.627Z",
       "acao": "enviada ao Telegram (pauta sob encomenda)"
+    },
+    {
+      "ts": "2026-12-31T11:46:48.341Z",
+      "acao": "descartado"
     }
   ],
   "encomenda": {
