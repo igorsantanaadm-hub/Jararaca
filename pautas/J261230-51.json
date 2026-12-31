@@ -31,7 +31,7 @@
     "status_atual": "EM VIGOR"
   },
   "alertas": [
-    "número por extenso no texto escrito (\"quarenta\"): na tela, nos slides e na legenda use algarismos"
+    "número que não está nos fatos checados: 41, 110 (use só números dos fatos, sem arredondar)"
   ],
   "revisao": [],
   "materias": [],
@@ -50,7 +50,7 @@
     "incoerencia_tipo": "não se aplica",
     "gancho": "Perdeu a eleição?",
     "ganchos_alternativos": [],
-    "legenda": "Perdeu nas urnas? Não tem problema, a Esplanada tem quarenta e um ministérios esperando por você, parentes de políticos e aliados. O voto do eleitor manda um recado, mas o arranjo político dá o cargo. Qual desses você demitia primeiro?",
+    "legenda": "Perdeu a eleição? A Esplanada tem 41 ministérios, e 5 dos novos ministros foram derrotados nas urnas em outubro.\n\nOs recortes do vídeo trazem o veículo e a data de cada matéria. Domingos Neto nega irregularidade nos repasses para Tauá.\n\nQual desses você demitia primeiro?",
     "cta": "Manda pra quem odeia cabide de emprego",
     "story": "Você aceitaria trabalhar num lugar onde você perde o emprego mas ganha promoção?",
     "enquete": [
@@ -74,13 +74,13 @@
         ]
       },
       {
-        "tela": "FORA DA URNA",
+        "tela": "5 DERROTADOS",
         "visual": "Nomes surgem na tela em sequência rápida com fundo vermelho escuro.",
         "busca": "empty ballot box election",
         "tempo": "0:04",
         "fala": "João Campos perdeu. Renan Filho perdeu. Paulo Pimenta perdeu. Joênia Wapichana perdeu. Jorge Viana perdeu. O eleitor disse não, e os cinco viraram ministros.",
         "destaques": [
-          "PERDEU",
+          "PERDERAM",
           "VIRARAM MINISTROS"
         ],
         "recortes": [
@@ -107,8 +107,8 @@
         "tempo": "0:13",
         "fala": "O Jorge Viana já teve um cargo de sessenta e cinco mil por mês que exigia inglês. Ele não dominava. Aí mudaram a regra.",
         "destaques": [
-          "SESSENTA E CINCO MIL",
-          "MUDARAM A REGRA"
+          "R$ 65 MIL POR MÊS",
+          "EXIGIA INGLÊS"
         ],
         "recortes": [
           {
@@ -128,13 +128,13 @@
         ]
       },
       {
-        "tela": "CENTO E DEZ MILHÕES",
+        "tela": "R$ 110 MILHÕES",
         "visual": "Pilha de dinheiro aparecendo ao lado de um mapa.",
         "busca": "counting cash money stack",
         "tempo": "0:23",
         "fala": "Em dois mil e vinte, Domingos Neto mandou cento e dez milhões pra cidade onde a mãe tinha acabado de se eleger prefeita. Ele diz que foi tudo certo. Ganhou a Agricultura.",
         "destaques": [
-          "CENTO E DEZ MILHÕES",
+          "CIDADE DA MÃE",
           "AGRICULTURA"
         ],
         "recortes": [
@@ -182,13 +182,13 @@
         ]
       },
       {
-        "tela": "DEFESA",
+        "tela": "PEC DA BLINDAGEM",
         "visual": "Documentos carimbados voando para fora da tela.",
         "busca": "law courtroom gavel",
         "tempo": "0:44",
         "fala": "Cláudio Cajado defendeu a PEC que dificultava processar deputado. Ganhou o Esporte. De defesa ele entende.",
         "destaques": [
-          "DEFendeu A PEC",
+          "DEFENDEU A PEC",
           "ESPORTE"
         ],
         "recortes": [
@@ -202,14 +202,14 @@
         ]
       },
       {
-        "tela": "ABRE EMPRESA",
+        "tela": "PARTIDO COMUNISTA",
         "visual": "Símbolo de empresa cortado por uma regra burocrática.",
         "busca": "factory smoke chimneys",
         "tempo": "0:51",
         "fala": "E pra cuidar de quem abre empresa? Luciana Santos, do Partido Comunista. Não é piada, é nomeação.",
         "destaques": [
-          "PARTIDO COMUNISTA",
-          "NOMEAÇÃO"
+          "EMPREENDEDORISMO",
+          "NÃO É PIADA"
         ],
         "recortes": [
           {
@@ -222,14 +222,13 @@
         ]
       },
       {
-        "tela": "QUARENTA E UM",
+        "tela": "41 MINISTÉRIOS",
         "visual": "Número gigante na tela inteira com faixa amarela de CTA.",
         "busca": "empty government chairs",
         "tempo": "0:58",
         "fala": "São quarenta e um ministérios. Qual desses você demitia primeiro?",
         "destaques": [
-          "QUARENTA E UM",
-          "DEMITIA PRIMEIRO"
+          "QUEM SAI PRIMEIRO?"
         ]
       }
     ],
@@ -254,6 +253,10 @@
     {
       "ts": "2026-12-31T02:00:55.262Z",
       "acao": "enviada ao Telegram (pauta sob encomenda)"
+    },
+    {
+      "ts": "2026-12-31T02:01:37.134Z",
+      "acao": "telas e legenda corrigidas antes da aprovação (números em algarismos; trecho sem base saiu da legenda)"
     }
   ],
   "encomenda": {
