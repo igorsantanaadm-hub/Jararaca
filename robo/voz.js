@@ -243,12 +243,24 @@ async function gerarKokoroBlocos(textos, cfg, pasta) {
 }
 
 // textos = fala de cada bloco → { audios: [{ arquivo, segundos, frases }], motor: 'o que mostrar no Telegram' }
+const filaDaFabrica = () => require('fabrica/robos/voz')({
+  RAIZ: path.join(__dirname, '..'), log, dormir: ms => new Promise(r => setTimeout(r, ms)), segredo: n => process.env[n] || '',
+  buscar: (url, o, ms) => fetch(url, Object.assign({}, o, { signal: AbortSignal.timeout(ms) })),
+}, { cotas, estilo: ESTILO_PADRAO, reservas: ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'] });
+
 // O vídeo nunca deixa de sair por causa da voz: se o Gemini falhar, o Kokoro grava, e o motivo vai junto.
 async function narrarRoteiro(textos, pasta, cfg) {
   cfg = cfg || {};
   fs.mkdirSync(pasta, { recursive: true });
   if ((cfg.voz_motor || 'gemini') === 'gemini') {
-    try { return { audios: await gerarGemini(textos, cfg, pasta), motor: 'Gemini (' + (cfg.voz_gemini || 'Kore') + ')' }; }
+    try {
+      // 31/12/2026: outros modelos de voz do Gemini antes do Kokoro (peça da fábrica; cada modelo tem a cota dele)
+      const blocos = textos.map(texto => ({ texto })), principal = cfg.voz_gemini_modelo || 'gemini-3.1-flash-tts-preview';
+      const { audios, nota } = await filaDaFabrica().filaGemini(blocos, cfg, async k => k.voz_gemini_modelo === principal
+        ? (await gerarGemini(textos, k, pasta)).map(a => Object.assign(a, { duracao: a.segundos }))
+        : (await filaDaFabrica().gerarGemini(blocos, k, pasta)).map((a, i) => ({ arquivo: a.destino, segundos: a.duracao, duracao: a.duracao, frases: estimarFrases(textos[i], a.duracao) })));
+      return { audios, motor: 'Gemini (' + (cfg.voz_gemini || 'Kore') + ')' + nota };
+    }
     catch (e) {
       log('voz do Gemini falhou, usando o Kokoro: ' + e.message);
       return { audios: await gerarKokoroBlocos(textos, cfg, pasta), motor: 'Kokoro (reserva: ' + e.message.slice(0, 120) + ')' };
@@ -257,4 +269,4 @@ async function narrarRoteiro(textos, pasta, cfg) {
   return { audios: await gerarKokoroBlocos(textos, cfg, pasta), motor: 'Kokoro (' + (cfg.voz || 'pf_dora') + ')' };
 }
 
-module.exports = { narrarRoteiro, escolherCortes, lerSilencios, ESTILO_PADRAO, narrar, narrarVarios, estimarFrases, duracao, comCabecalhoWav, baixarModelo, VOZES_EDGE, VOZES_GEMINI, VOZES_KOKORO };
+module.exports = { narrarRoteiro, filaDaFabrica, escolherCortes, lerSilencios, ESTILO_PADRAO, narrar, narrarVarios, estimarFrases, duracao, comCabecalhoWav, baixarModelo, VOZES_EDGE, VOZES_GEMINI, VOZES_KOKORO };

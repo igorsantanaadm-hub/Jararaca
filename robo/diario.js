@@ -218,14 +218,18 @@ async function pesquisar(consulta, modo, dias) {
         ...(dias === 0 ? {} : { start_date: new Date(Date.now() - (dias || cfg.dias_busca || 4) * 86400000).toISOString().slice(0, 10) }),
         max_results: 8, search_depth: modo === 'avancada' ? 'advanced' : 'basic', include_answer: false, include_raw_content: true, exclude_domains: FORA_DA_BUSCA,
         ...(modo === 'geral' ? { country: 'brazil' } : {}) };
-  CONTA.tavily += modo === 'avancada' ? 2 : 1;
-  const r = await buscar('https://api.tavily.com/search', {
-    method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + segredo('TAVILY_API_KEY') }, body: JSON.stringify(corpo)
-  }, 90000);
-  cotas.contar('tavily', modo === 'avancada' ? 2 : 1, cotas.apelido('tavily', process.env.TAVILY_API_KEY));
-  if (r.status === 432) cotas.esgotou('tavily', cotas.apelido('tavily', process.env.TAVILY_API_KEY));   // 432 = acabou o plano do mês
-  if (!r.ok) throw new Error('Tavily: HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
-  const j = await r.json();
+  // 31/12/2026: a Tavily falhou (cota, fora do ar)? Entram as buscas grátis da fábrica (Parallel, You.com, Firecrawl)
+  const janela = modo === 'oficial' ? 31 : dias === 0 ? 0 : dias || cfg.dias_busca || 4;
+  const j = await require('fabrica/robos/busca')({ log, buscar }).comReserva({ consulta: q, dias: janela, dominios: modo === 'oficial' ? OFICIAIS : undefined }, async () => {
+    CONTA.tavily += modo === 'avancada' ? 2 : 1;
+    const r = await buscar('https://api.tavily.com/search', {
+      method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + segredo('TAVILY_API_KEY') }, body: JSON.stringify(corpo)
+    }, 90000);
+    cotas.contar('tavily', modo === 'avancada' ? 2 : 1, cotas.apelido('tavily', process.env.TAVILY_API_KEY));
+    if (r.status === 432) cotas.esgotou('tavily', cotas.apelido('tavily', process.env.TAVILY_API_KEY));   // 432 = acabou o plano do mês
+    if (!r.ok) throw new Error('Tavily: HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
+    return r.json();
+  });
   const brutos = j.results || [];
   const nosDominios = brutos.filter(x => x && x.url && !FORA_DA_BUSCA.some(d => host(x.url) === d || host(x.url).endsWith('.' + d)));
   const emPt = nosDominios.filter(x => modo === 'oficial' || emPortugues((x.title || '') + ' ' + (x.content || '')));
