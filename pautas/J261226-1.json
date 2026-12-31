@@ -1,7 +1,7 @@
 {
   "id": "J261226-1",
   "status": "aprovado_com_alertas",
-  "versao": 1,
+  "versao": 2,
   "criado": "2026-12-26T17:11:14.650Z",
   "formato": "reel_narrado",
   "pauta": {
@@ -189,7 +189,7 @@
     "rebatida": "a ação fiscal divide a sociedade entre pagadores e consumidores de impostos",
     "evitar": "defender reforma tributária para simplificar como se tornasse o imposto justo",
     "incoerencia_tipo": "não se aplica",
-    "gancho": "Um trilhão a cada oitenta e cinco dias.",
+    "gancho": "O último trilhão levou só oitenta e cinco dias.",
     "ganchos_alternativos": [
       "R$ 4 trilhões em impostos.",
       "Mais de R$ 4 trilhões de recorde."
@@ -208,7 +208,7 @@
     "roteiro": [
       {
         "tempo": "00-04",
-        "fala": "Um trilhão a cada oitenta e cinco dias. O Brasil bateu o recorde histórico de arrecadação.",
+        "fala": "O último trilhão levou só oitenta e cinco dias. O Brasil bateu o recorde histórico de arrecadação.",
         "tela": "R$ 4 TRI",
         "visual": "Gráfico do Impostômetro subindo rapidamente na tela com fundo preto e tarjas amarelas.",
         "destaques": [
@@ -344,26 +344,15 @@
     {
       "ts": "2026-12-26T17:18:17.161Z",
       "acao": "vídeo gerado (28 s, 4 telas, 3.6 MB)"
+    },
+    {
+      "ts": "2026-12-31T11:51:37.176Z",
+      "acao": "abertura corrigida a pedido do Igor (v2): só o último trilhão levou 85 dias"
+    },
+    {
+      "ts": "2026-12-31T11:51:37.176Z",
+      "acao": "agendado para 2027-01-01T22:00:00.000Z"
     }
   ],
-  "arte": {
-    "variante": "reel",
-    "avisos_fabrica": [],
-    "arquivos": [
-      "pautas/J261226-1-arte/reel.mp4"
-    ],
-    "segundos": 28,
-    "mb": 3.6,
-    "voz": "Gemini (Kore)",
-    "estilo": "3d",
-    "trilha": {
-      "arquivo": "propria-suspense.mp3",
-      "titulo": "Suspense — tímpano, relógio e piano em meio-tom (70 bpm)",
-      "autor": "Robô Jararaca (ferramentas/compor.py)",
-      "licenca": "própria",
-      "fonte": "composta por código, sem amostras de terceiros"
-    },
-    "gerada": "2026-12-26T17:18:17.161Z",
-    "foto": null
-  }
+  "agendado": "2027-01-01T22:00:00.000Z"
 }
