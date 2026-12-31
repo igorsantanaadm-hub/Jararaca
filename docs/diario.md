@@ -634,3 +634,7 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Pedido do Igor: aprovar pela mesa dele no Escritório da Central. Lá o botão só abre este bot com `/pauta aprovar J…` (ou `descartar`) escrito; quem envia é ele.
 - `cliques.js → lerDecisao`: a frase exata segue o mesmo caminho do clique em ✅/🗑 (mesmas travas; descartar pauta já aprovada pede confirmação). Com palavra a mais, continua sendo pauta sob encomenda.
 - Usa o `/pauta` porque o Worker já o aceita: não foi preciso publicar o Worker de novo. +1 teste.
+
+## 31/12/2026 — J261226-1 (R$ 4 trilhões) corrigida e agendada para 01/01 às 19h
+- Pedido do Igor, a partir do aviso "falta o horário" do Escritório. A abertura dizia "um trilhão a cada 85 dias"; só o último trilhão levou 85 dias. Texto corrigido (v2) e vídeo montado de novo.
+- O horário foi gravado direto na pauta, sem passar pelo despertador da Cloudflare: se nada acordar o robô às 19h, ela sai na conferência das 20h30 ou na rodada das 21h23.
