@@ -549,6 +549,21 @@ t('hospedar: 403 de "rule timeout" do GitHub é passageiro (tenta de novo), 403 
     const url = await h.subir(arq, 'posts/J1/longo.mp4');
     assert.ok(/\/jararaca-midia\/main\/posts\/J1\/longo\.mp4$/.test(url));
     assert.strictEqual(cp.execFileSync('git', ['--git-dir', remoto, 'show', 'main:posts/J1/longo.mp4'], { encoding: 'utf8' }), 'video', 'o arquivo chegou ao repositório');
+    // Reel grande demais para a API (J261230-51): cópia temporária + git push, sem a API e sem deixar o token no ambiente
+    delete process.env.MIDIA_DIR;
+    const grande = path.join(tmp, 'grande.mp4'); fs.writeFileSync(grande, Buffer.alloc(h.LIMITE_API + 1, 7));
+    // o endereço do GitHub é trocado pelo repositório local só neste teste
+    const cfg = path.join(tmp, 'gitconfig'), cfg0 = process.env.GIT_CONFIG_GLOBAL;
+    fs.writeFileSync(cfg, '[url "' + remoto.replace(/\\/g, '/') + '"]\n\tinsteadOf = ' + h.urlRepo() + '\n');
+    process.env.GIT_CONFIG_GLOBAL = cfg;
+    try { assert.ok(/posts\/J2\/reel\.mp4$/.test(await h.subir(grande, 'posts/J2/reel.mp4'))); }
+    finally { if (cfg0 === undefined) delete process.env.GIT_CONFIG_GLOBAL; else process.env.GIT_CONFIG_GLOBAL = cfg0; }
+    const noRemoto = p => Number(cp.execFileSync('git', ['--git-dir', remoto, 'cat-file', '-s', 'main:' + p], { encoding: 'utf8' }));
+    assert.strictEqual(noRemoto('posts/J2/reel.mp4'), h.LIMITE_API + 1);
+    assert.strictEqual(noRemoto('posts/J1/longo.mp4'), 5, 'o que já estava no repositório continua lá');
+    assert.strictEqual(process.env.GIT_CONFIG_VALUE_0, undefined);
+    console.log('✅ hospedar: vídeo acima do limite da API sobe por git push numa cópia temporária');
+    process.env.MIDIA_DIR = copia;
     // reserva: push recusado → cai na API
     fs.rmSync(remoto, { recursive: true, force: true });
     let api = 0; global.fetch = async (u, o) => { api++; return { ok: true, status: 200, json: async () => (o && o.method === 'GET' ? {} : { ok: 1 }) }; };
