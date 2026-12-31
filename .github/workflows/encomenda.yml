@@ -30,7 +30,7 @@ concurrency:
 jobs:
   encomenda:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60   # a retrospectiva pesquisa e checa mês a mês
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
