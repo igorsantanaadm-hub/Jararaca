@@ -629,3 +629,8 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 - Pedido do Igor: mostrar a prova (matéria e aspas) enquanto a voz fala. No roteiro, linha `>> Veículo | data | frase | quem falou | palavras da fala em que entra`: não é narrada, vira um cartão com marca-texto (`reel3.js → janelasDeRecorte`).
 - A frase tem de ser copiada letra por letra da matéria. O cartão usa só o nome do veículo, sem logotipo nem imitar a página. Os recortes saem listados na mensagem do Telegram e passam pelas travas.
 - Pauta com recorte não vira Reel 3D (lá o cartão não existe). +1 teste. A 1ª encomenda deu HTTP 400 no Gemini (8 blocos + cena 3D): roteiro com recorte ou mais de 6 blocos vai com esquema leve. Levar aos outros canais só depois de aprovado aqui.
+
+## 31/12/2026 — Aprovar e descartar por mensagem (botões da Central)
+- Pedido do Igor: aprovar pela mesa dele no Escritório da Central. Lá o botão só abre este bot com `/pauta aprovar J…` (ou `descartar`) escrito; quem envia é ele.
+- `cliques.js → lerDecisao`: a frase exata segue o mesmo caminho do clique em ✅/🗑 (mesmas travas; descartar pauta já aprovada pede confirmação). Com palavra a mais, continua sendo pauta sob encomenda.
+- Usa o `/pauta` porque o Worker já o aceita: não foi preciso publicar o Worker de novo. +1 teste.
