@@ -257,9 +257,19 @@
     {
       "ts": "2027-01-01T23:10:20.061Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2027-01-01T23:27:17.278Z",
+      "acao": "prévia pedida"
+    },
+    {
+      "ts": "2027-01-01T23:27:18.470Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
     }
   ],
   "especial": "aconteceu",
   "tema_especial": "Governo Collor bloqueia preços e tenta conter inflação com intervenção estatal na economia",
-  "fontes_pautas": []
+  "fontes_pautas": [],
+  "previa_pedida": "2027-01-01T23:27:17.278Z",
+  "render_pedido": "2027-01-01T23:27:18.470Z"
 }
