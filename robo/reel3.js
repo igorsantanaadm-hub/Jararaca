@@ -388,7 +388,7 @@ html, body { width:${L}px; height:${A}px; overflow:hidden; background:var(--pr);
 .topo { position:absolute; left:80px; right:80px; top:150px; display:flex; justify-content:space-between; align-items:center; }
 .tarja { background:var(--am); color:var(--pr); font-family:'Anton'; font-size:42px; letter-spacing:2px; padding:12px 28px 8px; text-transform:uppercase; }
 .arroba { font-family:'Anton'; font-size:36px; color:var(--am); letter-spacing:2px; }
-.fonte { position:absolute; left:80px; right:80px; top:228px; font-size:21px; color:#9a9a9a; line-height:1.35; }
+.fonte { position:absolute; left:80px; right:80px; top:250px; font-size:21px; color:#9a9a9a; line-height:1.35; }
 #barra { position:absolute; left:0; top:0; height:12px; width:0; background:var(--am); }
 .cena { position:absolute; inset:0; visibility:hidden; }
 .tw { position:absolute; left:0; right:0; top:${-sobe}px; height:${A}px; transform-origin:50% 30%; }

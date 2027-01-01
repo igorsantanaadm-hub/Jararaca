@@ -48,7 +48,11 @@ function rodapeDe(pauta) {
     const d = new Date(bruto);
     data = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric' }).format(d);
   } catch (e) {}
-  return 'Fonte: ' + (v.join(', ') || '—') + (data ? ' · ' + data : '');
+  if (v.length) return 'Fonte: ' + v.join(', ') + (data ? ' · ' + data : '');
+  // sem veículo cadastrado (roteiro mandado pelo dono, 01/01/2027): nunca escrever "Fonte: —". Com recortes de jornal no vídeo,
+  // cada recorte já mostra o veículo e a data dele; sem recorte, fica só a data.
+  const temRecorte = ((pauta.conteudo || {}).roteiro || []).some(b => ((b && b.recortes) || []).length);
+  return temRecorte ? 'Fontes: nos recortes do vídeo' : data;
 }
 
 // acha o número forte: dinheiro > percentual > número grande com unidade

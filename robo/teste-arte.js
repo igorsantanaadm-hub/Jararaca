@@ -144,6 +144,10 @@ t('frase: destaca o fim em amarelo', () => {
 });
 t('rodapé: veículos do fato central + data', () => {
   assert.strictEqual(a.rodapeDe(base()), 'Fonte: vgnoticias.com.br, fatosdematogrosso.com.br · 12/11/2026');
+  const sem = base(); sem.checagem.afirmacoes[0].veiculos = [];
+  assert.strictEqual(a.rodapeDe(sem), '12/11/2026', 'sem veículo, nunca "Fonte: —"');
+  sem.conteudo.roteiro = [{ fala: 'x', recortes: [{ veiculo: 'O Povo', data: '11/05/2021', trecho: 'y' }] }];
+  assert.strictEqual(a.rodapeDe(sem), 'Fontes: nos recortes do vídeo');
 });
 t('imagem única: monta 1 página com o valor e sem {{sobras}}', () => {
   const r = a.montarArtes(base());
