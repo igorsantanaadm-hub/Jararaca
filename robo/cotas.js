@@ -24,6 +24,7 @@ const COTAS = {
   gemini: { nome: 'Texto (Gemini)', unidade: 'pedidos', limite: null, zera: 'pacifico' },
   voz: { nome: 'Voz (Gemini TTS)', unidade: 'pedidos', limite: null, zera: 'pacifico' },
   tavily: { nome: 'Busca (Tavily)', unidade: 'créditos', limite: 1000, zera: 'mes' },
+  groq: { nome: 'IA reserva (Groq)', unidade: 'pedidos', limite: 1000, zera: null },   // 1.000 por dia em cada modelo (01/01/2027)
   pixabay: { nome: 'Fotos (Pixabay)', unidade: 'pedidos', limite: null, zera: null },
 };
 
@@ -45,6 +46,7 @@ function apelido(servico, segredo) {
 }
 // A resposta "429" do Google é de dois tipos: limite por minuto (passa sozinho) ou cota do DIA acabou ("PerDay"/"per_day").
 const ehCotaDiariaGoogle = texto => /per_?day|per day/i.test(String(texto));
+const ehCotaDiariaGroq = texto => /per day|\(RPD\)|\(TPD\)/i.test(String(texto));
 
 function ganchoDeSaida() {
   if (ganchoPosto) return;
@@ -175,5 +177,5 @@ if (require.main === module && process.argv.includes('--gravar')) {
   catch (e) { console.log('cotas: não consegui gravar (' + e.message + ')'); }   // nunca derruba o workflow
 }
 
-module.exports = { COTAS, CONFIG, USO, apelido, ehCotaDiariaGoogle, contar, esgotou, somarUso, guardarRodada, zeraEm, limparErro,
+module.exports = { COTAS, CONFIG, USO, apelido, ehCotaDiariaGoogle, ehCotaDiariaGroq, contar, esgotou, somarUso, guardarRodada, zeraEm, limparErro,
   producaoDasPautas, lerPautas, mesclar, mudou, gravar };

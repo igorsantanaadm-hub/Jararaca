@@ -169,7 +169,12 @@ async function telegramCartao(cartao, detalhes, botoes) {
 }
 
 // ------------------------------------------------------------------ Gemini
-async function gemini(sistema, pedido, schema, temperatura, rotulo, modelo) {
+// 01/01/2027: o Gemini falhou de vez? A mesma pergunta (só texto) vai para o Groq, grátis (peça da fábrica). Sem o segredo GROQ_API_KEY,
+// nada muda. Para trocar o modelo ou desligar: groq_modelo no config.yml (vazio = desligado).
+const gemini = (sistema, pedido, schema, temperatura, rotulo, modelo) => require('fabrica/robos/groq')({ buscar, dormir, log, segredo }, { cotas }).comReserva(
+  { cfg: Object.assign({ groq_modelo: 'openai/gpt-oss-120b' }, cfg), sistema, pedido, schema, rotulo },
+  () => geminiSo(sistema, pedido, schema, temperatura, rotulo, modelo));
+async function geminiSo(sistema, pedido, schema, temperatura, rotulo, modelo) {
   const body = {
     systemInstruction: { parts: [{ text: sistema }] },
     contents: [{ role: 'user', parts: [{ text: pedido }] }],
