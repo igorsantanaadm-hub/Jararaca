@@ -6,6 +6,10 @@ const r = require('./diario');
 const rr = r;
 let n = 0; const t = (nome, f) => { f(); n++; console.log('✅ ' + nome); };
 
+t('reserva Groq: o contador de cotas conhece o Groq e a cota do dia', () => {
+  const q = require('./cotas');
+  assert.ok(q.COTAS.groq); assert.ok(q.ehCotaDiariaGroq('tokens per day (TPD)')); assert.ok(!q.ehCotaDiariaGroq('tokens per minute (TPM)'));
+});
 t('fábrica: as medidas viram avisos em português; vídeo bom não avisa nada; falha na medição não atrapalha', () => {
   const f = require('./fabrica');
   const bom = { inicio: { medio: 90, max: 250 }, fim: { medio: 60, max: 250 }, parados: [], lufs: -14.3, pico: -2 };
