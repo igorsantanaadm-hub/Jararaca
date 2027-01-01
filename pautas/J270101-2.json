@@ -1,0 +1,265 @@
+{
+  "id": "J270101-2",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2027-01-01T23:10:20.061Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Aconteceu nesse dia: Governo Collor bloqueia preços e tenta conter inflação com intervenção estatal na economia",
+    "nota": 10,
+    "noticia": {
+      "titulo": "Governo Collor bloqueia preços e tenta conter inflação com intervenção estatal na economia (02/01/1991)",
+      "link": "especial Aconteceu nesse dia",
+      "veiculo": "Aconteceu nesse dia",
+      "data": 1798844867200,
+      "chave": "governo collor bloqueia precos e tenta conter inflacao com intervencao",
+      "assunto": "Aconteceu nesse dia: Governo Collor bloqueia preços e tenta conter inflação com intervenção estatal na economia",
+      "encomenda": true
+    },
+    "tema_manual": "",
+    "duracao": [
+      15,
+      30
+    ]
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O Plano Collor foi um conjunto de reformas econômicas e planos criados durante a presidência de Fernando Collor de Mello para a estabilização da inflação.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "UOL",
+          "wikipedia.org",
+          "politize.com.br"
+        ]
+      },
+      {
+        "texto": "O Plano Collor I foi instituído em 16 de março de 1990, combinando medidas radicais como o congelamento de preços e o confisco de valores em contas-correntes e cadernetas de poupança.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "veiculos": [
+          "UOL",
+          "wikipedia.org",
+          "politize.com.br",
+          "estrategia.com"
+        ]
+      },
+      {
+        "texto": "Em janeiro de 1991, foi apresentado o Plano Collor II em uma tentativa de conter o aumento dos preços.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "veiculos": [
+          "UOL",
+          "wikipedia.org",
+          "nexojornal.com.br",
+          "historiadomundo.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": true,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Medida Provisória e Plano Brasil Novo (Plano Collor I) em 16 de março de 1990",
+    "consulta_oficial": "Plano Brasil Novo Medida Provisoria 1990",
+    "status_atual": "REVERTIDO OU SUSPENSO",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "A data específica de 02/01/1991 trazida na pauta não corresponde à data de lançamento das principais medidas do Plano Collor.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "",
+    "ajustes": []
+  },
+  "alertas": [
+    "duração estimada 34s (referência: 15–30s)",
+    "a medida foi REVERTIDA OU SUSPENSA segundo as matérias: confira se o texto não a trata como se estivesse valendo"
+  ],
+  "revisao": [
+    "✏️ corrigido [ortografia] \"precos\" → \"preços\" — Falta acento na palavra precos.",
+    "✏️ corrigido [ortografia] \"ja\" → \"já\" — Falta acento na palavra ja.",
+    "✏️ corrigido [ortografia] \"ate\" → \"até\" — Falta acento na palavra ate.",
+    "⚠️ revisar [ortografia] \"precos\" — sugestão: \"preços\" — Falta acento na palavra precos.",
+    "⚠️ revisar [ortografia] \"ja\" — sugestão: \"já\" — Falta acento na palavra ja.",
+    "✏️ corrigido [ortografia] \"preco\" → \"preço\" — Falta acento na palavra preco.",
+    "✏️ corrigido [ortografia] \"ilusao\" → \"ilusão\" — Falta acento na palavra ilusao.",
+    "🪝 gancho trocado pela opção mais forte — É direto, irônico e foca na arrogância estatal de controlar a economia.",
+    "✏️ corrigido [imprecisão] \"O decreto tentava mandar na economia e ignorar o mercado.\" → \"A medida tentava mandar na economia e ignorar o mercado.\" — O Plano Collor II foi apresentado por Medida Provisória, não decreto. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "pt.wikipedia.org",
+      "titulo": "Plano Collor – Wikipédia, a enciclopédia livre",
+      "url": "https://pt.wikipedia.org/wiki/Plano_Collor",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "brasilescola.uol.com.br",
+      "titulo": "Plano Collor: o que foi, medidas, consequências - Brasil Escola",
+      "url": "https://brasilescola.uol.com.br/historiab/plano-collor.htm",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "politize.com.br",
+      "titulo": "O que foi o Plano Collor?",
+      "url": "https://www.politize.com.br/plano-collor",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "nexojornal.com.br",
+      "titulo": "Como o fator inflação apareceu em outros anos eleitorais - Nexo Jornal",
+      "url": "https://www.nexojornal.com.br/expresso/2022/04/08/como-o-fator-inflacao-apareceu-em-outros-anos-eleitorais",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "militares.estrategia.com",
+      "titulo": "Presidentes contemporâneos do Brasil: o governo de Fernando Collor de Mello",
+      "url": "https://militares.estrategia.com/portal/materias-e-dicas/historia/presidentes-contemporaneos-do-brasil-o-governo-de-fernando-collor-de-mello",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "historiadomundo.com.br",
+      "titulo": "Plano Collor: medidas, consequências, resumo - História do Mundo",
+      "url": "https://www.historiadomundo.com.br/idade-contemporanea/plano-collor.htm",
+      "data": "",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "mundoeducacao.uol.com.br",
+      "titulo": "Plano Collor: o que foi, objetivos, resultados - Mundo Educação",
+      "url": "https://mundoeducacao.uol.com.br/historiadobrasil/plano-collor.htm",
+      "data": "",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Plano Collor II e controle de preços em 1991",
+    "cartao_aconteceu": "Em janeiro de 1991, o governo apresentou o Plano Collor II em uma tentativa de conter o aumento dos preços.",
+    "cartao_debate": "O controle estatal de preços consegue conter a inflação?",
+    "cartao_lado": "A intervenção nos preços gera escassez e desabastecimento no mercado.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O caso ilustra a tentativa falha de controle estatal sobre a economia e os preços.",
+    "principio": "Regulação: substitui a escolha do consumidor pelo decreto do burocrata, gera escassez e cartéis; intervenção gera nova intervenção",
+    "divergencia": "Alguns acreditam que o controle rigoroso evita abusos, enquanto liberais apontam o desabastecimento inevitável.",
+    "contra": "controle de preço protege o pobre",
+    "rebatida": "preço abaixo do mercado some com o produto",
+    "evitar": "propor agências reguladoras mais eficientes",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Quando o governo achou que podia mandar nos preços.",
+    "ganchos_alternativos": [
+      "O dia em que tabelaram tudo.",
+      "A ilusao de controlar a inflacao na canetada."
+    ],
+    "legenda": "Em janeiro de 1991, o governo apresentou o Plano Collor II para tentar conter o aumento dos preços. Segundo o UOL e o Nexo Jornal, a medida veio na sequência do Plano Collor I de 1990, que já havia tentado trancar a economia com congelamentos e bloqueios. O resultado de tabelar a realidade todo mundo conhece na prateleira vazia. Chuta: quanto tempo até alguém tentar achar que decreto revoga a matemática?",
+    "cta": "Manda pra quem lembra da prateleira vazia",
+    "story": "Você acha que caneta de burocrata consegue congelar a inflação?",
+    "enquete": [
+      "Funciona",
+      "Gera desabastecimento"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Atende a todas as regras do especial e do manual.",
+    "roteiro": [
+      {
+        "tempo": "0-4s",
+        "fala": "Em janeiro de mil novecentos e noventa e um, o governo apresentou o Plano Collor II. A ideia era tentar conter o aumento dos preços na canetada.",
+        "tela": "JANEIRO 1991",
+        "visual": "Calendário antigo virando as páginas em animação.",
+        "destaques": [
+          "1991",
+          "PLANO",
+          "CANETADA"
+        ],
+        "busca": "vintage calendar turning pages"
+      },
+      {
+        "tempo": "4-9s",
+        "fala": "A medida seguiu os passos do Plano Collor I de mil novecentos e noventa. Que já tinha combinado congelamento de preços e bloqueios nas contas.",
+        "tela": "PLANO COLLOR",
+        "visual": "Gráfico subindo rápido com o preço dos produtos.",
+        "destaques": [
+          "1990",
+          "CONGELAMENTO",
+          "BLOQUEIO"
+        ],
+        "busca": "old inflation charts"
+      },
+      {
+        "tempo": "9-14s",
+        "fala": "A medida tentava mandar na economia e ignorar o mercado. Só que a realidade sempre cobra mais caro.",
+        "tela": "DECRETO",
+        "visual": "Carimbo vermelho batendo sobre uma folha de papel.",
+        "destaques": [
+          "DECRETO",
+          "MERCADO",
+          "REALIDADE"
+        ],
+        "busca": "red ink stamp on paper"
+      },
+      {
+        "tempo": "14-19s",
+        "fala": "Achar que burocrata controla preço é ilusão. O único produto que sobra é a escassez.",
+        "tela": "ESCASSEZ",
+        "visual": "Prateleiras totalmente vazias em um mercado antigo.",
+        "destaques": [
+          "ILUSÃO",
+          "PRODUTO",
+          "ESCASSEZ"
+        ],
+        "busca": "empty supermarket shelves"
+      }
+    ],
+    "estilo_visual": "padrao",
+    "manchete": "O dia em que o governo tabelou a realidade",
+    "nota_visual": "Fundo escuro com uma imagem vintage de mercado com prateleiras vazias e tarjas em amarelo.",
+    "aviso_angulo": "",
+    "flagrante_factual": "",
+    "flagrante_ironico": "",
+    "principio_encaixe": 10,
+    "citacaoExibida": "",
+    "slides": []
+  },
+  "telegram": {
+    "message_ids": [
+      1192,
+      1193,
+      1194
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2027-01-01T23:10:20.061Z",
+      "acao": "criado"
+    }
+  ],
+  "especial": "aconteceu",
+  "tema_especial": "Governo Collor bloqueia preços e tenta conter inflação com intervenção estatal na economia",
+  "fontes_pautas": []
+}
