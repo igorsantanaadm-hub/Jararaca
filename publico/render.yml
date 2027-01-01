@@ -1,6 +1,3 @@
-# ⚠️ Este arquivo vai no repositório PÚBLICO jararaca-midia, em .github/workflows/render.yml
-# (aqui no Jararaca ele é só a cópia de referência — veja publico/LEIAME.md).
-#
 # Render remoto do vídeo (v10.0). Repositório público tem minutos ilimitados no GitHub; o privado acabou com a cota
 # grátis em 30/11/2026. O robô privado pede ("repository_dispatch: render") e este workflow:
 #   1. baixa o código e as pautas do repositório PRIVADO (token ROBO_PAT);
@@ -20,7 +17,7 @@ on:
         required: true
 
 permissions:
-  contents: read
+  contents: write   # 20/12/2026: o vídeo longo sobe por git push neste repositório (antes: API com o ROBO_PAT, que deu 403)
 
 concurrency:
   group: jararaca-render
@@ -45,6 +42,30 @@ jobs:
           ref: main
           token: ${{ secrets.ROBO_PAT }}
           path: robo
+
+      # A receita do Jararaca (config, instruções) mora no repositório privado "cofre". Só roda se o robô já usa o cofre.
+      - name: Baixar a receita do canal (cofre privado)
+        if: hashFiles('robo/ferramentas/cofre.sh') != ''
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/cofre
+          ssh-key: ${{ secrets.COFRE_CHAVE }}   # chave que só lê o cofre
+          path: robo/.cofre
+          sparse-checkout: jararaca
+          persist-credentials: false
+      - name: Pôr a receita no lugar
+        if: hashFiles('robo/ferramentas/cofre.sh') != ''
+        run: bash robo/ferramentas/cofre.sh
+
+      # cópia leve deste repositório (só a pasta .github, sem baixar os vídeos antigos): o vídeo longo entra aqui por git push
+      - name: Baixar este repositório (para subir o vídeo longo)
+        continue-on-error: true   # se falhar, o vídeo sai igual e o upload usa a API (o caminho de antes)
+        uses: actions/checkout@v4
+        with:
+          path: midia
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: .github
 
       - uses: actions/setup-node@v4
         with:
@@ -71,7 +92,8 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          JARARACA_PAT: ${{ secrets.ROBO_PAT }}     # vídeo longo do YouTube sobe direto para este repositório de mídia
+          JARARACA_PAT: ${{ secrets.ROBO_PAT }}     # reserva: só usado se a cópia em MIDIA_DIR não existir
+          MIDIA_DIR: ${{ github.workspace }}/midia   # vídeo longo do YouTube sobe por git push nesta cópia
           GITHUB_DONO: ${{ github.repository_owner }}
         run: node robo/render-remoto.js "$PAUTA"
 

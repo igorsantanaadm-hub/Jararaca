@@ -31,6 +31,17 @@ jobs:
           # trabalharia sobre pautas velhas e podia publicar de novo um post já no ar (revisão de 19/11)
           ref: main
 
+      - name: Baixar a receita do canal (cofre privado)
+        uses: actions/checkout@v4
+        with:
+          repository: igorsantanaadm-hub/cofre
+          ssh-key: ${{ secrets.COFRE_CHAVE }}   # chave que só lê o cofre
+          path: .cofre
+          sparse-checkout: jararaca
+          persist-credentials: false
+      - name: Pôr a receita no lugar
+        run: bash ferramentas/cofre.sh
+
       - name: Preparar o Node
         uses: actions/setup-node@v4
         with:
