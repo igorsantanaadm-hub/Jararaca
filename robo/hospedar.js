@@ -72,6 +72,26 @@ async function subirPorGit(dir, arquivoLocal, caminhoRemoto) {
   return urlPublica(caminhoRemoto);
 }
 
+// 31/12/2026 (J261230-51): a API de arquivos recusou um Reel de 41 MB (422 "file is too large"; 29 MB ainda passava).
+// Acima do limite, o arquivo vai por git push numa cópia rasa e temporária do repositório de mídia (sem baixar as artes antigas).
+// O token vai por variável de ambiente: na linha de comando ele apareceria na mensagem de erro, que segue para o Telegram.
+const LIMITE_API = 30 * 1024 * 1024;
+const urlRepo = () => 'https://github.com/' + DONO() + '/' + REPO_MIDIA() + '.git';
+async function subirGrande(arquivoLocal, caminhoRemoto, origem = urlRepo()) {
+  const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'midia-')), dir = path.join(tmp, 'copia');
+  const chaves = { GIT_TERMINAL_PROMPT: '0', GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'http.https://github.com/.extraheader',
+    GIT_CONFIG_VALUE_0: 'AUTHORIZATION: basic ' + Buffer.from('x-access-token:' + pat()).toString('base64') };
+  const antes = {};
+  for (const k of Object.keys(chaves)) { antes[k] = process.env[k]; process.env[k] = chaves[k]; }
+  try {
+    git(tmp, 'clone', '-q', '--depth', '1', '--filter=blob:none', '--sparse', '--branch', RAMO(), origem, dir);
+    return await subirPorGit(dir, arquivoLocal, caminhoRemoto);
+  } finally {
+    for (const k of Object.keys(chaves)) { if (antes[k] === undefined) delete process.env[k]; else process.env[k] = antes[k]; }
+    try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) { /* sobra de pasta temporária não derruba a publicação */ }
+  }
+}
+
 // sobe um arquivo (sobrescreve se já existir) e devolve a URL pública
 async function subir(arquivoLocal, caminhoRemoto) {
   const dir = process.env.MIDIA_DIR;
@@ -80,6 +100,7 @@ async function subir(arquivoLocal, caminhoRemoto) {
     try { return await subirPorGit(dir, arquivoLocal, caminhoRemoto); }
     catch (e) { console.log(new Date().toISOString(), 'git push falhou (' + String(e.message).slice(0, 160) + '): subindo pela API'); }
   }
+  if (fs.statSync(arquivoLocal).size > LIMITE_API) return subirGrande(arquivoLocal, caminhoRemoto);
   const conteudo = fs.readFileSync(arquivoLocal).toString('base64');
   const api = '/repos/' + DONO() + '/' + REPO_MIDIA() + '/contents/' + caminhoRemoto;
   let sha;
@@ -114,4 +135,4 @@ async function hospedarArtes(pautaId, arquivosPng, raiz) {
   return urls;
 }
 
-module.exports = { hospedarArtes, subir, subirPorGit, urlPublica, comoJpeg, github, passageiro };
+module.exports = { hospedarArtes, subir, subirPorGit, subirGrande, LIMITE_API, urlRepo, urlPublica, comoJpeg, github, passageiro };

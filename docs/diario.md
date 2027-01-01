@@ -638,3 +638,7 @@ O que vale para os dois projetos (Jararaca e Sabia Não?) leva a marca **[motor]
 ## 31/12/2026 — J261226-1 (R$ 4 trilhões) corrigida e agendada para 01/01 às 19h
 - Pedido do Igor, a partir do aviso "falta o horário" do Escritório. A abertura dizia "um trilhão a cada 85 dias"; só o último trilhão levou 85 dias. Texto corrigido (v2) e vídeo montado de novo.
 - O horário foi gravado direto na pauta, sem passar pelo despertador da Cloudflare: se nada acordar o robô às 19h, ela sai na conferência das 20h30 ou na rodada das 21h23.
+
+## 31/12/2026 — Vídeo grande não subia para o repositório de mídia **[motor]**
+- J261230-51 (Reel de 41 MB) falhou às 19h com 422 "file is too large": a API de arquivos do GitHub não aceita esse tamanho (o maior até então tinha 29 MB).
+- `hospedar.js`: acima de 30 MB, o arquivo vai por git push numa cópia rasa e temporária do `jararaca-midia`, com o mesmo JARARACA_PAT. Abaixo disso nada muda. +1 teste.
