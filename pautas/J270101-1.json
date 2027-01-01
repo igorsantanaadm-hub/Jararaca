@@ -286,6 +286,16 @@
     {
       "ts": "2027-01-01T17:11:57.302Z",
       "acao": "criado"
+    },
+    {
+      "ts": "2027-01-01T17:38:17.192Z",
+      "acao": "prévia pedida"
+    },
+    {
+      "ts": "2027-01-01T17:38:18.628Z",
+      "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
     }
-  ]
+  ],
+  "previa_pedida": "2027-01-01T17:38:17.192Z",
+  "render_pedido": "2027-01-01T17:38:18.628Z"
 }
