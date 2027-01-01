@@ -1,0 +1,291 @@
+{
+  "id": "J270101-1",
+  "status": "pendente",
+  "versao": 1,
+  "criado": "2027-01-01T17:11:57.302Z",
+  "formato": "reel_narrado",
+  "pauta": {
+    "titulo_curto": "Lula sanciona Orçamento mantendo reajuste de auxílio",
+    "nota": 9,
+    "noticia": {
+      "titulo": "Lula sanciona Orçamento de 2027 com vetos e mantém reajuste de auxílio-moradia de parlamentares",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPNGtvNXBHVXhLaVRhR3ppSGhZbl9idmNSd2dmeC1nQVlHUHc4YWpWZ3RKQVlBUEI0RDBhVXVKR1EwVUxXUllMU214aUJWYXp5aldBUTBFd2hCSHFkc2JHT2Q4b3ZvMmpSTWpLNnNnbmZxaDRBVEFPYjhzSDF3ZV9hRkk1MFhMU05mQ19MRlE4MTlXVGVxajF4bGhaVHpndGxRWnlDdlFuOWRSWnhONFFaQ0FCcUFSQUgwZkNFVm8tYUV5bDQtTFpNOFJSdkp3Y2lvR2I5VGw4OFFpeEpSTGUw?oc=5",
+      "data": 1798820820000,
+      "veiculo": "Rádio Metrópole",
+      "chave": "lula sanciona orcamento de 2027 com vetos e mantem reajuste de auxilio",
+      "id": 11,
+      "nota": 9,
+      "assunto": "Lula sanciona Orçamento de 2027"
+    },
+    "tema_manual": "Gastos Públicos"
+  },
+  "checagem": {
+    "afirmacoes": [
+      {
+        "texto": "O presidente Luiz Inácio Lula da Silva sancionou em 31 de dezembro de 2026, com vetos, a Lei de Diretrizes Orçamentárias (LDO) de 2027, publicada no Diário Oficial da União.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Metrópoles",
+          "metro1.com.br",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "A LDO de 2027 estabelece uma meta de superávit primário de R$ 73,2 bilhões, podendo ser cumprida com metade desse valor (R$ 36,6 bilhões) devido à margem de tolerância.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          3
+        ],
+        "veiculos": [
+          "Metrópoles",
+          "metro1.com.br",
+          "brasil247.com"
+        ]
+      },
+      {
+        "texto": "Lula manteve a autorização que permitirá à Câmara e ao Senado reajustar o auxílio-moradia dos parlamentares.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2
+        ],
+        "veiculos": [
+          "Metrópoles",
+          "metro1.com.br"
+        ]
+      },
+      {
+        "texto": "No Senado, o auxílio-moradia deverá subir cerca de 90% a partir de fevereiro, passando de cerca de R$ 5,5 mil para aproximadamente R$ 10,4 mil por mês.",
+        "status": "CONFIRMADO",
+        "fontes": [
+          1,
+          2,
+          4
+        ],
+        "veiculos": [
+          "Metrópoles",
+          "metro1.com.br",
+          "espacodopovo.com.br"
+        ]
+      }
+    ],
+    "envolve_politico": false,
+    "lado_a": "não documentado",
+    "lado_b": "não documentado",
+    "ato_oficial": "Lei de Diretrizes Orçamentárias (LDO) de 2027, sancionada em 31 de dezembro de 2026 e publicada em edição extra do Diário Oficial da União.",
+    "consulta_oficial": "Diário Oficial da União 31 dezembro 2026 LDO 2027 sanção vetos",
+    "status_atual": "EM VIGOR",
+    "revisar_vespera": "",
+    "nao_da_para_afirmar": "que o presidente criou o reajuste do auxílio-moradia por iniciativa própria, visto que a autorização decorre de alteração feita pelo Congresso nas diretrizes do Orçamento e de atos da Mesa Diretora do Senado.",
+    "falta": "",
+    "veredito": "PASSA",
+    "motivo": "O fato central e os desdobramentos estão amplamente confirmados pelas matérias baseadas na sanção oficial da LDO e nos atos do Senado.",
+    "ajustes": []
+  },
+  "alertas": [
+    "fala com algarismo: na narração, escreva os números por extenso (a voz de IA lê melhor)"
+  ],
+  "revisao": [
+    "✏️ corrigido [imprecisão] \"na sanção do Orçamento publicada\" → \"na sanção da LDO publicada\" — Os fatos dizem que foi a LDO, não o Orçamento.",
+    "🪝 gancho trocado pela opção mais forte — É o gancho mais específico e impactante sobre o salto do valor.",
+    "✏️ corrigido [imprecisão] \"sanção do Orçamento de 2027\" → \"sanção da LDO de 2027\" — A fonte confirma a sanção da LDO (Lei de Diretrizes Orçamentárias) e não do Orçamento geral. (2ª revisão)"
+  ],
+  "materias": [
+    {
+      "n": 1,
+      "dominio": "metropoles.com",
+      "titulo": "Lula sanciona diretrizes do Orçamento de 2027; meta é superávit de R$ 73 bi",
+      "url": "https://www.metropoles.com/brasil/lula-sanciona-diretrizes-do-orcamento-de-2027-meta-e-superavit-de-r-73-bi",
+      "data": "Fri, 01 Jan 2027 15:52:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 2,
+      "dominio": "metro1.com.br",
+      "titulo": "Lula sanciona Orçamento de 2027 com vetos e mantém reajuste de auxílio-moradia de parlamentares - Metro 1",
+      "url": "https://www.metro1.com.br/noticias/politica/193711,lula-sanciona-orcamento-de-2027-com-vetos-e-mantem-reajuste-de-auxilio-moradia-de-parlamentares",
+      "data": "Fri, 01 Jan 2027 16:00:00 GMT",
+      "oficial": false
+    },
+    {
+      "n": 3,
+      "dominio": "brasil247.com",
+      "titulo": "Lula sanciona diretrizes do Orçamento de 2027 com meta de superávit primário de R$ 73,2 bilhões – Brasil 247",
+      "url": "https://www.brasil247.com/economia/lula-sanciona-diretrizes-do-orcamento-de-2027-com-meta-de-superavit-primario-de-r-732-bilhoes",
+      "data": "Fri, 01 Jan 2027 16:39:54 GMT",
+      "oficial": false
+    },
+    {
+      "n": 4,
+      "dominio": "espacodopovo.com.br",
+      "titulo": "Auxílio-moradia dos senadores sobe quase 90% em 2027",
+      "url": "https://espacodopovo.com.br/alcolumbre-auxilio-moradia-cota-parlamentar",
+      "data": "Tue, 29 Dec 2026 22:16:08 GMT",
+      "oficial": false
+    },
+    {
+      "n": 5,
+      "dominio": "portalvv8.com.br",
+      "titulo": "Presidente do Senado autoriza reajuste no auxílio-moradia e na cota parlamentar",
+      "url": "https://portalvv8.com.br/noticia/94341/presidente-do-senado-autoriza-reajuste-no-auxilio-moradia-e-na-cota-parlamentar",
+      "data": "Tue, 29 Dec 2026 07:45:20 GMT",
+      "oficial": false
+    },
+    {
+      "n": 6,
+      "dominio": "oaltoacre.com",
+      "titulo": "Justiça nega prisão domiciliar a Deolane após incidentes",
+      "url": "https://oaltoacre.com/deolane-prisao-domiciliar-negada",
+      "data": "Tue, 29 Dec 2026 21:52:22 GMT",
+      "oficial": false
+    },
+    {
+      "n": 7,
+      "dominio": "oaltoacre.com",
+      "titulo": "Suspeito de matar pai e filho em propriedade rural se apresenta à Polícia Civil em Boca do Acre - O Alto Acre",
+      "url": "https://oaltoacre.com/suspeito-de-matar-pai-e-filho-em-propriedade-rural-se-apresenta-a-policia-civil-em-boca-do-acre",
+      "data": "Tue, 29 Dec 2026 22:08:45 GMT",
+      "oficial": false
+    }
+  ],
+  "conteudo": {
+    "cartao_tema": "Auxílio-moradia de parlamentares no Orçamento",
+    "cartao_aconteceu": "Lula sancionou a LDO de 2027 mantendo o reajuste do auxílio-moradia para parlamentares, que no Senado pode subir cerca de 90%.",
+    "cartao_debate": "Quem paga o reajuste do auxílio-moradia de parlamentares sancionado no Orçamento?",
+    "cartao_lado": "O Estado utiliza recursos obtidos por coerção da sociedade para financiar privilégios de quem decide.",
+    "linha": "liberal clássico",
+    "linha_motivo": "O foco é mostrar como o gasto público financia privilégios estatais com o dinheiro de quem produz.",
+    "principio": "A ação fiscal divide a sociedade entre pagadores de impostos e consumidores de impostos.",
+    "divergencia": "Liberais divergem sobre o teto de gastos ideal, mas concordam que privilégios estatais violam a propriedade.",
+    "contra": "O governo devolve em serviços.",
+    "rebatida": "A ação fiscal divide a sociedade entre pagadores e consumidores de impostos.",
+    "evitar": "Defender ajuste fiscal mantendo privilégios da classe política.",
+    "incoerencia_tipo": "não se aplica",
+    "gancho": "Subiu quase noventa por cento",
+    "ganchos_alternativos": [
+      "Auxílio de R$ 10,4 mil",
+      "Bora pra mais um reajuste"
+    ],
+    "legenda": "Auxílio-moradia no Senado passando de cerca de R$ 5,5 mil para aproximadamente R$ 10,4 mil por mês. Enquanto a meta de superávit da LDO de 2027 é de R$ 73,2 bilhões, a caneta passou o reajuste dos parlamentares. Segundo o Metrópoles, o aval foi mantido na sanção da LDO publicada no Diário Oficial da União. Chuta: quanto tempo até o aluguel do brasileiro comum subir isso tudo?",
+    "cta": "Manda pra quem paga aluguel",
+    "story": "Você acha justo parlamentar ganhar auxílio-moradia de cerca de R$ 10,4 mil?",
+    "enquete": [
+      "Absurdo total",
+      "Normalidade de Brasília"
+    ],
+    "citacao_tipo": "nenhuma",
+    "citacao": "",
+    "veredito": "APROVÁVEL",
+    "veredito_motivo": "Pronto para postagem seguindo todas as regras e o tom jararaca.",
+    "roteiro": [
+      {
+        "tempo": "00-05",
+        "fala": "Subiu quase noventa por cento. O reajuste de cerca de noventa por cento foi mantido na sanção da LDO de 2027.",
+        "tela": "R$ 10,4 MIL",
+        "visual": "Zoom rápido em gráfico de subida nos valores do auxílio",
+        "destaques": [
+          "R$ 10,4 MIL",
+          "90%",
+          "ORÇAMENTO"
+        ],
+        "busca": "luxury office building",
+        "cena3d": {
+          "cenario": "plenario",
+          "personagens": [
+            {
+              "cargo": "senador",
+              "acao": "comemorar",
+              "lado": "dir"
+            },
+            {
+              "cargo": "contribuinte",
+              "acao": "susto",
+              "lado": "esq"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "90%"
+          }
+        }
+      },
+      {
+        "tempo": "05-12",
+        "fala": "No Senado o valor passa de cerca de R$ 5,5 mil para aproximadamente R$ 10,4 mil mensais.",
+        "tela": "R$ 5,5 MIL",
+        "visual": "Câmera passando por pilhas de documentos oficiais",
+        "destaques": [
+          "SENADO",
+          "R$ 5,5 MIL",
+          "MENSAL"
+        ],
+        "busca": "counting cash stacks",
+        "cena3d": {
+          "cenario": "escritorio",
+          "personagens": [
+            {
+              "cargo": "deputado",
+              "acao": "apontar",
+              "lado": "centro"
+            }
+          ],
+          "objeto": {
+            "tipo": "pilha",
+            "texto": "R$ 5,5 MIL"
+          }
+        }
+      },
+      {
+        "tempo": "12-20",
+        "fala": "Enquanto isso a LDO estabelece superávit de R$ 73,2 bilhões. Privilégio garantido.",
+        "tela": "R$ 73,2 BI",
+        "visual": "Alerta amarelo piscando na tela com números do orçamento",
+        "destaques": [
+          "SUPERÁVIT",
+          "R$ 73,2 BI",
+          "PRIVILÉGIO"
+        ],
+        "busca": "calculator and bills",
+        "cena3d": {
+          "cenario": "congresso",
+          "personagens": [
+            {
+              "cargo": "ministro",
+              "acao": "falar",
+              "lado": "dir"
+            }
+          ],
+          "objeto": {
+            "tipo": "numero",
+            "texto": "R$ 73,2 BI"
+          }
+        }
+      }
+    ],
+    "estilo_visual": "3d",
+    "manchete": "Auxílio de R$ 10,4 mil mantido no Orçamento",
+    "nota_visual": "Fundo preto com tarjas amarelas e o valor destacado em destaque máximo.",
+    "aviso_angulo": "",
+    "citacaoExibida": "",
+    "slides": []
+  },
+  "telegram": {
+    "message_ids": [
+      1185,
+      1186
+    ]
+  },
+  "historico": [
+    {
+      "ts": "2027-01-01T17:11:57.302Z",
+      "acao": "criado"
+    }
+  ]
+}
