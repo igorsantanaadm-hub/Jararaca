@@ -31,6 +31,20 @@ jobs:
           token: ${{ secrets.ROBO_PAT }}
           path: robo
 
+      # A receita do Jararaca (config, instruções) mora no repositório privado "cofre". Só roda se o robô já usa o cofre.
+      - name: Baixar a receita do canal (cofre privado)
+        if: hashFiles('robo/ferramentas/cofre.sh') != ''
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/cofre
+          ssh-key: ${{ secrets.COFRE_CHAVE }}   # chave que só lê o cofre
+          path: robo/.cofre
+          sparse-checkout: jararaca
+          persist-credentials: false
+      - name: Pôr a receita no lugar
+        if: hashFiles('robo/ferramentas/cofre.sh') != ''
+        run: bash robo/ferramentas/cofre.sh
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
