@@ -1,6 +1,6 @@
 {
   "id": "J261230-51",
-  "status": "aprovado_com_alertas",
+  "status": "publicado",
   "versao": 1,
   "criado": "2026-12-31T02:00:51.218Z",
   "formato": "reel_narrado",
@@ -293,6 +293,10 @@
     {
       "ts": "2026-12-31T22:41:54.443Z",
       "acao": "falha ao publicar: GitHub 422: Sorry, the file is too large to be processed. Consider creating/updating the file in a local clone and pushing it to GitHub."
+    },
+    {
+      "ts": "2027-01-01T13:36:30.096Z",
+      "acao": "publicado no Instagram (18147074599618018)"
     }
   ],
   "encomenda": {
@@ -322,5 +326,37 @@
     "foto": null,
     "capa": "pautas/J261230-51-arte/reel-capa.jpg"
   },
-  "falhas_publicacao": 3
+  "publicacao": {
+    "id": "18147074599618018",
+    "permalink": "https://www.instagram.com/reel/Dhp6-hphucY/",
+    "quando": "2027-01-01T13:35:48+0000",
+    "imagens": [
+      "https://raw.githubusercontent.com/igorsantanaadm-hub/jararaca-midia/main/posts/J261230-51/reel.mp4"
+    ],
+    "agendada": false,
+    "facebook": {
+      "id": "1162350953495724",
+      "permalink": "https://www.facebook.com/reel/1162350953495724/",
+      "pagina": "Jararaca Corporation"
+    },
+    "buffer": [
+      {
+        "servico": "youtube",
+        "nome": "YouTube (API)",
+        "id": "Lm4nWew3-XI",
+        "url": "https://youtu.be/Lm4nWew3-XI",
+        "via": "api"
+      },
+      {
+        "servico": "twitter",
+        "nome": "jararacacorp",
+        "id": "6b37abcb392b2fb2d3b4903a"
+      },
+      {
+        "servico": "tiktok",
+        "nome": "jararacacorp",
+        "id": "6b37abd34ded4d9c91f4b925"
+      }
+    ]
+  }
 }
