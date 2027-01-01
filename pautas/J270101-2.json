@@ -265,11 +265,35 @@
     {
       "ts": "2027-01-01T23:27:18.470Z",
       "acao": "vídeo pedido ao render remoto (igorsantanaadm-hub/jararaca-midia)"
+    },
+    {
+      "ts": "2027-01-01T23:35:05.686Z",
+      "acao": "prévia do vídeo (41 s, 8 telas, 25.0 MB)"
     }
   ],
   "especial": "aconteceu",
   "tema_especial": "Governo Collor bloqueia preços e tenta conter inflação com intervenção estatal na economia",
   "fontes_pautas": [],
-  "previa_pedida": "2027-01-01T23:27:17.278Z",
-  "render_pedido": "2027-01-01T23:27:18.470Z"
+  "arte": {
+    "variante": "reel",
+    "avisos_fabrica": [],
+    "arquivos": [
+      "pautas/J270101-2-arte/reel.mp4"
+    ],
+    "segundos": 41,
+    "mb": 25,
+    "voz": "Gemini (Kore)",
+    "estilo": "hyperframes",
+    "trilha": {
+      "arquivo": "propria-tensao.mp3",
+      "titulo": "Tensão — batida média, baixo grave, arpejo (92 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros"
+    },
+    "gerada": "2027-01-01T23:35:03.914Z",
+    "foto": null,
+    "capa": "pautas/J270101-2-arte/reel-capa.jpg",
+    "previa": true
+  }
 }
