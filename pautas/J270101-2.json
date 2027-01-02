@@ -1,6 +1,6 @@
 {
   "id": "J270101-2",
-  "status": "pendente",
+  "status": "aprovado_com_alertas",
   "versao": 1,
   "criado": "2027-01-01T23:10:20.061Z",
   "formato": "reel_narrado",
@@ -269,6 +269,18 @@
     {
       "ts": "2027-01-01T23:35:05.686Z",
       "acao": "prévia do vídeo (41 s, 8 telas, 25.0 MB)"
+    },
+    {
+      "ts": "2027-01-02T00:55:21.585Z",
+      "acao": "aprovado_com_alertas"
+    },
+    {
+      "ts": "2027-01-02T00:55:21.605Z",
+      "acao": "agendado para 2027-01-02T22:00:00.000Z (reserva automática ao aprovar)"
+    },
+    {
+      "ts": "2027-01-02T00:55:23.156Z",
+      "acao": "arte da prévia aproveitada na aprovação"
     }
   ],
   "especial": "aconteceu",
@@ -293,7 +305,7 @@
     },
     "gerada": "2027-01-01T23:35:03.914Z",
     "foto": null,
-    "capa": "pautas/J270101-2-arte/reel-capa.jpg",
-    "previa": true
-  }
+    "capa": "pautas/J270101-2-arte/reel-capa.jpg"
+  },
+  "agendado": "2027-01-02T22:00:00.000Z"
 }
